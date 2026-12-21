@@ -7,7 +7,7 @@ import {
   ChartNoAxesCombined,
   Network,
 } from "lucide-react";
-import { dsaModules } from "@/lib/curriculum";
+import { dsaModules, dsaRegistry } from "@/lib/curriculum";
 import { SiteHeader } from "@/components/site-header";
 import {
   ButtonLink,
@@ -26,79 +26,104 @@ export default function DsaCoursePage() {
     <>
       <SiteHeader />
       <main id="main-content">
-      <div className="container course-page">
-        <Link href="/" className="course-back-link">
-          <ArrowLeft aria-hidden="true" size={14} />
-          Back to home
-        </Link>
+        <div className="container course-page">
+          <Link href="/" className="course-back-link">
+            <ArrowLeft aria-hidden="true" size={14} />
+            Back to home
+          </Link>
 
-        <section className="course-hero">
-          <Eyebrow>Course / Engineering fundamentals</Eyebrow>
-          <h1 className="course-title">
-            Data Structures
-            <br />&amp; Algorithms
-          </h1>
-          <p className="course-description">
-            Develop the ability to reason about computational problems, select
-            the right abstractions, design correct algorithms, and defend
-            their performance characteristics.
-          </p>
-          <div className="course-meta">
-            <span>
-              <BookOpen aria-hidden="true" size={14} /> 6 learning domains
-            </span>
-            <span>
-              <Braces aria-hidden="true" size={14} /> Implementation-led
-            </span>
-            <span>
-              <ChartNoAxesCombined aria-hidden="true" size={14} /> Analysis-focused
-            </span>
-          </div>
-        </section>
-
-        <section className="course-curriculum" aria-labelledby="curriculum-title">
-          <Eyebrow>Curriculum</Eyebrow>
-          <h2 id="curriculum-title" className="course-section-title">
-            A deliberate progression
-          </h2>
-          <div className="module-list">
-            {dsaModules.map((module) => (
-              <SurfaceCard className="module-card" key={module.id}>
-                <span className="module-number">{module.id}</span>
-                <div>
-                  <h3 className="module-title">{module.title}</h3>
-                  <p className="module-topics">{module.topics.join(" · ")}</p>
-                </div>
-                <span className="module-level">{module.level}</span>
-              </SurfaceCard>
-            ))}
-          </div>
-        </section>
-
-        <SurfaceCard className="principle-card">
-          <div>
-            <Eyebrow>Learning principle</Eyebrow>
-            <h2 className="principle-title">
-              Understand why before learning how.
-            </h2>
-            <p className="principle-description">
-              Lessons, visual labs, implementations, and analytical exercises
-              will connect each concept.
+          <section className="course-hero">
+            <Eyebrow>Course / Engineering fundamentals</Eyebrow>
+            <h1 className="course-title">
+              Data Structures
+              <br />&amp; Algorithms
+            </h1>
+            <p className="course-description">
+              Develop the ability to reason about computational problems, select
+              the right abstractions, design correct algorithms, and defend
+              their performance characteristics.
             </p>
-          </div>
-          <Network
-            aria-hidden="true"
-            size={30}
-            color="var(--color-accent)"
-          />
-        </SurfaceCard>
+            <div className="course-meta">
+              <span>
+                <BookOpen aria-hidden="true" size={14} /> {dsaRegistry.domains.length} learning domains
+              </span>
+              <span>
+                <Braces aria-hidden="true" size={14} /> {dsaModules.length} modules
+              </span>
+              <span>
+                <ChartNoAxesCombined aria-hidden="true" size={14} /> Analysis-focused
+              </span>
+            </div>
+          </section>
 
-        <div style={{ marginTop: 26 }}>
-          <ButtonLink href="/" variant="secondary">
-            <ArrowLeft aria-hidden="true" size={14} /> Back to platform
-          </ButtonLink>
+          <section className="course-curriculum" aria-labelledby="curriculum-title">
+            <Eyebrow>Curriculum</Eyebrow>
+            <h2 id="curriculum-title" className="course-section-title">
+              A deliberate progression
+            </h2>
+            <div className="module-list">
+              {dsaModules.map((module) => (
+                <SurfaceCard className="module-card" key={module.id}>
+                  <span className="module-number">{module.id}</span>
+                  <div>
+                    <h3 className="module-title">{module.title}</h3>
+                    <p className="module-topics">{module.topics.join(" · ")}</p>
+                    <p className="module-topics">
+                      {module.lessonCount} {module.lessonCount === 1 ? "lesson" : "lessons"} currently published
+                    </p>
+                  </div>
+                  <span className="module-level">{module.level}</span>
+                </SurfaceCard>
+              ))}
+            </div>
+          </section>
+
+          <section className="course-curriculum" aria-labelledby="domains-title">
+            <Eyebrow>Learning domains</Eyebrow>
+            <h2 id="domains-title" className="course-section-title">
+              How the curriculum is organised
+            </h2>
+            <div className="module-list">
+              {dsaRegistry.domains.map((domain) => (
+                <SurfaceCard className="module-card" key={domain.id}>
+                  <span className="module-number">{String(domain.sequence).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="module-title">{domain.title}</h3>
+                    <p className="module-topics">{domain.description}</p>
+                    <p className="module-topics">
+                      {dsaRegistry.getModulesForDomain(domain.id).length} modules
+                    </p>
+                  </div>
+                  <span className="module-level">{domain.level}</span>
+                </SurfaceCard>
+              ))}
+            </div>
+          </section>
+
+          <SurfaceCard className="principle-card">
+            <div>
+              <Eyebrow>Learning principle</Eyebrow>
+              <h2 className="principle-title">
+                Understand why before learning how.
+              </h2>
+              <p className="principle-description">
+                Lessons, visual labs, implementations, and analytical exercises
+                will connect each concept.
+              </p>
+            </div>
+            <Network
+              aria-hidden="true"
+              size={30}
+              color="var(--color-accent)"
+            />
+          </SurfaceCard>
+
+          <div style={{ marginTop: 26 }}>
+            <ButtonLink href="/" variant="secondary">
+              <ArrowLeft aria-hidden="true" size={14} /> Back to platform
+            </ButtonLink>
+          </div>
         </div>
-      </div>
       </main>
       <footer className="site-footer">
         <div className="container site-footer-inner">
