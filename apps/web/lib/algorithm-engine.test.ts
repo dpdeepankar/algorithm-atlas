@@ -578,3 +578,96 @@ describe("Minimum spanning tree trace engine", () => {
     })).toThrow(/finite number/);
   });
 });
+
+
+describe("Topological sort trace engine", () => {
+  it("Kahn's algorithm emits a valid deterministic ordering", async () => {
+    const { createTopologicalSortTrace, DEFAULT_TOPOLOGICAL_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    const trace = createTopologicalSortTrace("kahn", DEFAULT_TOPOLOGICAL_GRAPH);
+    expect(trace.finalModel.topologicalOrder).toEqual(["A", "B", "C", "D", "E", "F"]);
+    expect(trace.finalModel.cycleDetected).toBe(false);
+    const position = new Map(trace.finalModel.topologicalOrder?.map((id, index) => [id, index]));
+    for (const edge of DEFAULT_TOPOLOGICAL_GRAPH.edges) {
+      expect(position.get(edge.source)).toBeLessThan(position.get(edge.target));
+    }
+    expect(trace.finalModel.indegree).toEqual({ A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 });
+  });
+
+  it("DFS reverse finishing order is a valid topological ordering", async () => {
+    const { createTopologicalSortTrace, DEFAULT_TOPOLOGICAL_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    const trace = createTopologicalSortTrace("dfs", DEFAULT_TOPOLOGICAL_GRAPH);
+    expect(trace.finalModel.topologicalOrder).toEqual(["B", "D", "A", "C", "E", "F"]);
+    expect(trace.finalModel.cycleDetected).toBe(false);
+    const position = new Map(trace.finalModel.topologicalOrder?.map((id, index) => [id, index]));
+    for (const edge of DEFAULT_TOPOLOGICAL_GRAPH.edges) {
+      expect(position.get(edge.source)).toBeLessThan(position.get(edge.target));
+    }
+  });
+
+  it("detects directed cycles and distinguishes cycle members from blocked downstream nodes", async () => {
+    const { createTopologicalSortTrace } = await import("../../../packages/algorithm-engine/src");
+    const graph = {
+      directed: true,
+      nodes: ["A", "B", "C", "D"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "AB", source: "A", target: "B" },
+        { id: "BC", source: "B", target: "C" },
+        { id: "CA", source: "C", target: "A" },
+        { id: "CD", source: "C", target: "D" },
+      ],
+    };
+    const kahn = createTopologicalSortTrace("kahn", graph);
+    expect(kahn.finalModel.cycleDetected).toBe(true);
+    expect(kahn.finalModel.topologicalOrder).toEqual([]);
+    expect(kahn.finalModel.blockedNodeIds).toEqual(["A", "B", "C", "D"]);
+    const dfs = createTopologicalSortTrace("dfs", graph);
+    expect(dfs.finalModel.cycleDetected).toBe(true);
+    expect(dfs.finalModel.topologicalOrder).toEqual([]);
+    expect(dfs.finalModel.cycleNodeIds).toEqual(["A", "B", "C"]);
+  });
+
+  it("handles disconnected DAG components and self-loop cycles", async () => {
+    const { createTopologicalSortTrace } = await import("../../../packages/algorithm-engine/src");
+    const disconnected = {
+      directed: true,
+      nodes: ["A", "B", "C", "D"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "AB", source: "A", target: "B" },
+        { id: "CD", source: "C", target: "D" },
+      ],
+    };
+    const trace = createTopologicalSortTrace("kahn", disconnected);
+    expect(trace.finalModel.topologicalOrder).toHaveLength(4);
+    const selfLoop = {
+      directed: true,
+      nodes: [{ id: "X", label: "X" }],
+      edges: [{ id: "XX", source: "X", target: "X" }],
+    };
+    expect(createTopologicalSortTrace("dfs", selfLoop).finalModel.cycleDetected).toBe(true);
+  });
+
+  it("does not mutate inputs and stores independent graph snapshots", async () => {
+    const { createTopologicalSortTrace, DEFAULT_TOPOLOGICAL_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    const before = JSON.stringify(DEFAULT_TOPOLOGICAL_GRAPH);
+    const trace = createTopologicalSortTrace("kahn", DEFAULT_TOPOLOGICAL_GRAPH);
+    expect(JSON.stringify(DEFAULT_TOPOLOGICAL_GRAPH)).toBe(before);
+    expect(trace.events[0].model).not.toBe(trace.events[1].model);
+    expect(trace.events[0].model.edges).not.toBe(trace.events[1].model.edges);
+    expect(trace.events[0].model.indegree).not.toBe(trace.events[1].model.indegree);
+  });
+
+  it("rejects undirected graphs, duplicate IDs, and invalid edge references", async () => {
+    const { createTopologicalSortTrace, DEFAULT_TOPOLOGICAL_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    expect(() => createTopologicalSortTrace("kahn", { ...DEFAULT_TOPOLOGICAL_GRAPH, directed: false })).toThrow(/directed graph/);
+    expect(() => createTopologicalSortTrace("dfs", {
+      directed: true,
+      nodes: [{ id: "A", label: "A" }, { id: "A", label: "again" }],
+      edges: [],
+    })).toThrow(/unique/);
+    expect(() => createTopologicalSortTrace("kahn", {
+      directed: true,
+      nodes: [{ id: "A", label: "A" }],
+      edges: [{ id: "AB", source: "A", target: "B" }],
+    })).toThrow(/existing nodes/);
+  });
+});
