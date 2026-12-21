@@ -10,7 +10,8 @@ test.describe("M1 homepage and course navigation", () => {
     await expect(page).toHaveURL(/\/courses\/dsa$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Data Structures");
     await expect(page.getByRole("heading", { name: "A deliberate progression" })).toBeVisible();
-    await expect(page.locator(".module-card")).toHaveCount(6);
+    await expect(page.locator("#curriculum-title").locator("xpath=..").locator(".module-card")).toHaveCount(6);
+    await expect(page.locator("#domains-title").locator("xpath=..").locator(".module-card")).toHaveCount(4);
   });
 
   test("primary navigation links work and the brand returns home", async ({ page }) => {
