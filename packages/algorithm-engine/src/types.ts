@@ -74,6 +74,7 @@ export type GraphVisualizationModel = {
   totalWeight?: number;
   componentCount?: number;
   currentEdgeId?: string | null;
+  currentNodeId?: string | null;
   indegree?: Record<string, number>;
   topologicalOrder?: string[];
   cycleDetected?: boolean;
