@@ -459,7 +459,7 @@ describe("Floyd-Warshall all-pairs shortest-path trace engine", () => {
     expect(trace.finalModel.negativeCyclePairs[index("T")][index("S")]).toBe(false);
   });
 
-  it("handles disconnected graphs, undirected edges, and negative edges without cycles", async () => {
+  it("handles disconnected pairs and treats an undirected negative edge as a negative cycle", async () => {
     const { createFloydWarshallTrace } = await import("../../../packages/algorithm-engine/src");
     const graph = {
       directed: false,

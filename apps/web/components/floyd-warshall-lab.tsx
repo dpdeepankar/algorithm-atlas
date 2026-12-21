@@ -39,7 +39,11 @@ export function FloydWarshallLab() {
   const pathIds = affected ? [] : reconstructPath(finalModel.nextHops, finalModel.nodeIds, sourceIndex, destinationIndex);
   const pathLabels = pathIds.map((id) => finalModel.labels[finalModel.nodeIds.indexOf(id)]);
   const focused = new Set((event?.focus.cells ?? []).map((cell) => cell.row + ":" + cell.column));
-  const cycleCount = finalModel.negativeCyclePairs.filter((row, index) => row[index]).length;
+  const affectedPairCount = model.negativeCyclePairs.flat().filter(Boolean).length;
+  const currentSourceIndex = model.nodeIds.indexOf(source);
+  const currentDestinationIndex = model.nodeIds.indexOf(destination);
+  const currentPairCell = currentSourceIndex >= 0 && currentDestinationIndex >= 0 ? model.cells[currentSourceIndex][currentDestinationIndex] : null;
+  const currentPairAffected = currentSourceIndex >= 0 && currentDestinationIndex >= 0 && model.negativeCyclePairs[currentSourceIndex][currentDestinationIndex];
 
   useEffect(() => {
     if (!playing) return;
@@ -115,11 +119,11 @@ export function FloydWarshallLab() {
 
         <div className="graph-state-panels">
           <section className="graph-state-panel" aria-label="Pair result"><h3>Selected pair</h3>
-            <p>{finalCell ? source + " → " + destination + ": " + displayValue(finalCell.value) : "Select a valid pair."}</p>
-            <p>{affected ? "Affected by a negative cycle" : reachable ? "A route exists" : "No route exists"}</p>
+            <p>{currentPairCell ? source + " → " + destination + ": " + displayValue(currentPairCell.value) : "Select a valid pair."}</p>
+            <p>{currentPairAffected ? "Affected by a negative cycle" : currentPairCell?.value !== null && currentPairCell !== null ? "A route exists" : "No route exists"}</p>
           </section>
           <section className="graph-state-panel" aria-label="Negative cycle summary"><h3>Negative cycles</h3>
-            <p>{cycleCount ? cycleCount + " source/destination pairs are affected" : "No negative cycle detected"}</p>
+            <p>{affectedPairCount ? affectedPairCount + " pairs affected by negative cycles" : "No negative cycle detected"}</p>
           </section>
         </div>
 

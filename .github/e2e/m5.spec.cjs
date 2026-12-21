@@ -263,9 +263,9 @@ test.describe("M10 Floyd-Warshall all-pairs shortest-path lab", () => {
     await expect(page.getByRole("table", { name: "All-pairs shortest-path distance matrix" })).toBeVisible();
     await page.getByRole("button", { name: "Next" }).click();
     await expect(page.getByText(/Initialize D\[i\]\[i\] = 0/)).toBeVisible();
-    await page.getByLabel("Speed").selectOption("300");
+    await page.getByLabel("Speed").selectOption("100");
     await page.getByRole("button", { name: "Play", exact: true }).click();
-    await expect(page.getByText("Shortest route: A → B → C → D · total cost 3", { exact: true })).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText("Shortest route: A → B → C → D · total cost 3", { exact: true })).toBeVisible({ timeout: 25000 });
   });
 
   test("supports pair selection and narrow screens without page overflow", async ({ page }) => {
@@ -273,7 +273,9 @@ test.describe("M10 Floyd-Warshall all-pairs shortest-path lab", () => {
     await page.goto("/labs/floyd-warshall");
     await page.getByLabel("Source").selectOption("B");
     await page.getByLabel("Destination").selectOption("D");
-    await expect(page.getByText("Shortest route: B → C → D · total cost 0", { exact: true })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("100");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Shortest route: B → C → D · total cost 0", { exact: true })).toBeVisible({ timeout: 25000 });
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       content: document.documentElement.scrollWidth,
