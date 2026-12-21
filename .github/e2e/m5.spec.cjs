@@ -48,3 +48,56 @@ test.describe("M5 interactive algorithm labs", () => {
     await expect(page.getByRole("button", { name: "Next" })).toBeVisible();
   });
 });
+
+
+const { test, expect } = require("@playwright/test");
+
+test.describe("M5.1 reproducible seeded input", () => {
+  async function readValues(page) {
+    return page.locator(".lab-array-item strong").allTextContents();
+  }
+
+  test("restores the exact generated input from a shared experiment URL", async ({ page }) => {
+    const url = "/labs/bubble-sort?seed=12345&size=10&min=-5&max=25&generator=mulberry32-v1";
+    await page.goto(url);
+    await expect(page.getByLabel("Seed")).toHaveValue("12345");
+    await expect(page.getByLabel("Array size")).toHaveValue("10");
+    const firstRun = await readValues(page);
+    await page.reload();
+    await expect(page.getByLabel("Seed")).toHaveValue("12345");
+    await expect.poll(() => readValues(page)).toEqual(firstRun);
+    expect(firstRun).toHaveLength(10);
+    expect(firstRun.every((value) => Number(value) >= -5 && Number(value) <= 25)).toBe(true);
+  });
+
+  test("generates and shares a new reproducible seed", async ({ page }) => {
+    await page.goto("/labs/insertion-sort");
+    await page.getByLabel("Seed").fill("98765");
+    await page.getByLabel("Array size").fill("6");
+    await page.getByLabel("Minimum value").fill("1");
+    await page.getByLabel("Maximum value").fill("50");
+    await page.getByRole("button", { name: "Generate from seed" }).click();
+    await expect(page).toHaveURL(/seed=98765/);
+    await expect(page).toHaveURL(/size=6/);
+    const generated = await readValues(page);
+    await page.reload();
+    await expect.poll(() => readValues(page)).toEqual(generated);
+  });
+
+  test("keeps binary search input sorted after seeded generation", async ({ page }) => {
+    await page.goto("/labs/binary-search?seed=77&size=12&min=-10&max=90&generator=mulberry32-v1");
+    const values = (await readValues(page)).map(Number);
+    expect(values).toHaveLength(12);
+    expect(values).toEqual([...values].sort((a, b) => a - b));
+  });
+
+  test("reports invalid generation bounds without replacing the current input", async ({ page }) => {
+    await page.goto("/labs/bubble-sort");
+    const before = await readValues(page);
+    await page.getByLabel("Minimum value").fill("100");
+    await page.getByLabel("Maximum value").fill("10");
+    await page.getByRole("button", { name: "Generate from seed" }).click();
+    await expect(page.getByRole("alert")).toContainText("Minimum cannot be greater");
+    await expect.poll(() => readValues(page)).toEqual(before);
+  });
+});
