@@ -404,7 +404,7 @@ describe("Bellman-Ford shortest-path trace engine", () => {
 
   it("preserves input and independent snapshots and stops early on convergence", async () => {
     const { createBellmanFordTrace } = await import("../../../packages/algorithm-engine/src");
-    const source = { directed: true, nodes: [{ id: "S", label: "S" }, { id: "A", label: "A" }], edges: [{ id: "SA", source: "S", target: "A", weight: 2 }] };
+    const source = { directed: true, nodes: [{ id: "S", label: "S" }, { id: "A", label: "A" }, { id: "Z", label: "Z" }], edges: [{ id: "SA", source: "S", target: "A", weight: 2 }] };
     const before = JSON.stringify(source);
     const trace = createBellmanFordTrace(source, "S");
     expect(JSON.stringify(source)).toBe(before);
