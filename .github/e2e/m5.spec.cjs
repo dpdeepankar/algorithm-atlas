@@ -29,7 +29,9 @@ test.describe("M5 interactive algorithm labs", () => {
   test("binary search accepts target changes and exposes sorted-input precondition", async ({ page }) => {
     await page.goto("/labs/binary-search");
     await expect(page.getByText("Ascending input")).toBeVisible();
-    await page.getByLabel("Target value").fill("46");
+    const values = (await page.locator(".lab-array-item strong").allTextContents()).map(Number);
+    const target = values[Math.floor(values.length / 2)];
+    await page.getByLabel("Target value").fill(String(target));
     await page.getByRole("button", { name: "Next" }).click();
     await expect(page.getByText(/Check middle index/)).toBeVisible();
     await page.getByLabel("Speed").selectOption("300");
@@ -94,7 +96,7 @@ test.describe("M5.1 reproducible seeded input", () => {
     await page.getByLabel("Minimum value").fill("100");
     await page.getByLabel("Maximum value").fill("10");
     await page.getByRole("button", { name: "Generate from seed" }).click();
-    await expect(page.getByRole("alert")).toContainText("Minimum cannot be greater");
+    await expect(page.getByRole("alert")).toHaveText("Minimum cannot be greater than maximum.");
     await expect.poll(() => readValues(page)).toEqual(before);
   });
 

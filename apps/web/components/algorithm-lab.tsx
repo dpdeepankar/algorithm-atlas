@@ -33,14 +33,15 @@ function writeConfigToUrl(config: ArrayGenerationConfig): void {
 export function AlgorithmLab({ algorithm, initialConfig, initialGenerationError }: { algorithm: AlgorithmId; initialConfig: ArrayGenerationConfig | null; initialGenerationError: string }) {
   const definition = getAlgorithmDefinition(algorithm);
   const startingConfig = initialConfig ?? DEFAULT_CONFIG;
-  const [values, setValues] = useState(() => valuesForAlgorithm(algorithm, generateArrayInput(startingConfig).values));
+  const startingValues = valuesForAlgorithm(algorithm, generateArrayInput(startingConfig).values);
+  const [values, setValues] = useState(startingValues);
   const [config, setConfig] = useState(startingConfig);
   const [seedDraft, setSeedDraft] = useState(String(startingConfig.seed));
   const [sizeDraft, setSizeDraft] = useState(String(startingConfig.size));
   const [minDraft, setMinDraft] = useState(String(startingConfig.min));
   const [maxDraft, setMaxDraft] = useState(String(startingConfig.max));
   const [generationError, setGenerationError] = useState(initialGenerationError);
-  const [target, setTarget] = useState("46");
+  const [target, setTarget] = useState(String(startingValues[Math.floor(startingValues.length / 2)]));
   const [step, setStep] = useState(0);
   const [speed, setSpeed] = useState(650);
   const [playing, setPlaying] = useState(false);
@@ -73,7 +74,11 @@ export function AlgorithmLab({ algorithm, initialConfig, initialGenerationError 
       setSizeDraft(String(nextConfig.size));
       setMinDraft(String(nextConfig.min));
       setMaxDraft(String(nextConfig.max));
-      setValues(valuesForAlgorithm(algorithm, generated.values));
+      const nextValues = valuesForAlgorithm(algorithm, generated.values);
+      setValues(nextValues);
+      if (algorithm === "linear-search" || algorithm === "binary-search") {
+        setTarget(String(nextValues[Math.floor(nextValues.length / 2)]));
+      }
       setGenerationError("");
       writeConfigToUrl(nextConfig);
     } catch (error) {
