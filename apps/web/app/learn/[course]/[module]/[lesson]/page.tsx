@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, Clock3 } from "lucide-react";
+import { ArrowLeft, BookOpen, Clock3 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow } from "@/components/ui/primitives";
 import { LessonMarkdown } from "@/components/lesson-markdown";
@@ -36,9 +36,9 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
   const lesson = findLesson(routeParams);
   if (!lesson) notFound();
 
-  const module = dsaRegistry.getModule(lesson.moduleId);
+  const lessonModule = dsaRegistry.getModule(lesson.moduleId);
   const domain = dsaRegistry.getDomain(lesson.domainId);
-  if (!module || !domain) notFound();
+  if (!lessonModule || !domain) notFound();
 
   const contentRoot = resolve(process.cwd(), "content");
   const absolutePath = resolve(contentRoot, lesson.contentPath);
@@ -51,7 +51,7 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
     notFound();
   }
 
-  const moduleLessons = dsaRegistry.getLessonsForModule(module.id).filter((item) => item.status === "published");
+  const moduleLessons = dsaRegistry.getLessonsForModule(lessonModule.id).filter((item) => item.status === "published");
   const currentIndex = dsaRegistry.lessons.findIndex((item) => item.id === lesson.id);
   const previous = dsaRegistry.lessons.slice(0, currentIndex).reverse().find((item) => item.status === "published");
   const next = dsaRegistry.lessons.slice(currentIndex + 1).find((item) => item.status === "published");
@@ -79,7 +79,7 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
 
         <article className="lesson-main">
           <nav className="lesson-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/courses/dsa">DSA</Link><span>/</span><span>{domain.title}</span><span>/</span><span>{module.title}</span>
+            <Link href="/courses/dsa">DSA</Link><span>/</span><span>{domain.title}</span><span>/</span><span>{lessonModule.title}</span>
           </nav>
           <header className="lesson-header">
             <Eyebrow>{domain.title} / {lesson.difficulty}</Eyebrow>
