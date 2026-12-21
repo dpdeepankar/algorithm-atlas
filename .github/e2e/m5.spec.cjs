@@ -301,7 +301,7 @@ test.describe("M11 minimum spanning tree lab", () => {
 
   test("Kruskal processes edges and also reaches the minimum total weight", async ({ page }) => {
     await page.goto("/labs/minimum-spanning-tree");
-    await page.getByLabel("Algorithm").selectOption("kruskal");
+    await page.locator("#mst-algorithm").selectOption("kruskal");
     await page.getByLabel("Speed").selectOption("100");
     await page.getByRole("button", { name: "Play", exact: true }).click();
     await expect(page.getByText("Minimum spanning forest: 5 edges · total weight 11 · 1 component(s)", { exact: true })).toBeVisible({ timeout: 20000 });
