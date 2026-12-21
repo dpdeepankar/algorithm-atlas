@@ -1344,3 +1344,14 @@ button {
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
+
+
+/* M7 graph traversal visualization */
+.graph-canvas { display: flex; justify-content: center; overflow: hidden; margin-block: 24px; padding: 12px 4px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-muted); }
+.graph-canvas svg { display: block; width: 100%; max-height: 460px; }
+.graph-edge { stroke: var(--color-border-strong); stroke-width: 2.5; transition: stroke 120ms ease, stroke-width 120ms ease; }
+.graph-edge.is-focused { stroke: var(--color-accent); stroke-width: 5; }
+.graph-node circle { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 2; transition: fill 120ms ease, stroke 120ms ease; }
+.graph-node text { fill: var(--color-foreground); font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+.graph-node.is-visited circle { fill: color-mix(in srgb, var(--color-success) 18%, var(--color-surface)); stroke: var(--color-success); }
+.graph-node.is-current circle { fill: var(--color-accent-soft); stroke: var(--color-accent); stroke-width: 4; }

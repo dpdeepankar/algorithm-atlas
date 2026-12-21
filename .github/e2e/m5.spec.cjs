@@ -164,3 +164,33 @@ test.describe("M6 generic visualization and tree lab", () => {
     await expect(page.getByRole("button", { name: "Next" })).toBeVisible();
   });
 });
+
+
+test.describe("M7 graph traversal labs", () => {
+  test("catalogue exposes BFS and DFS under Graphs", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("heading", { name: "Graphs" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Breadth-First Search/ })).toHaveAttribute("href", "/labs/breadth-first-search");
+    await expect(page.getByRole("link", { name: /Depth-First Search/ })).toHaveAttribute("href", "/labs/depth-first-search");
+  });
+  test("BFS exposes queue operations, visits nodes level by level, and replays", async ({ page }) => {
+    await page.goto("/labs/breadth-first-search");
+    await expect(page.getByRole("heading", { level: 1, name: "Breadth-First Search" })).toBeVisible();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText(/Enqueue the start node A/)).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText(/BFS traversal complete\. Visited 7 of 7 nodes/)).toBeVisible({ timeout: 15000 });
+    await page.getByRole("button", { name: "Replay" }).click();
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+  });
+  test("DFS uses a stack and remains usable on a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/depth-first-search");
+    await expect(page.getByText("LIFO stack")).toBeVisible();
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText(/Visit node A/)).toBeVisible();
+  });
+});
