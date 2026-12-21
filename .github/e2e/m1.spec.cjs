@@ -94,3 +94,26 @@ test.describe("M1 homepage and course navigation", () => {
     expect(pageErrors).toEqual([]);
   });
 });
+
+
+test.describe("M2 published lesson reading", () => {
+  test("published lesson opens from the curriculum with content and navigation", async ({ page }) => {
+    await page.goto("/courses/dsa");
+    await page.getByRole("link", { name: "Modelling a computational problem" }).click();
+
+    await expect(page).toHaveURL(/\/learn\/dsa\/algorithmic-foundations\/problem-modelling$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Modelling a computational problem" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Start with the contract" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "A modelling checklist" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "On this page" })).toContainText("Why constraints matter");
+    await expect(page.getByRole("link", { name: /Next lesson/ })).toBeVisible();
+  });
+
+  test("lesson navigation moves to the next published lesson", async ({ page }) => {
+    await page.goto("/learn/dsa/algorithmic-foundations/problem-modelling");
+    await page.getByRole("link", { name: /Next lesson/ }).click();
+
+    await expect(page).toHaveURL(/\/learn\/dsa\/algorithmic-foundations\/asymptotic-analysis$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Asymptotic analysis and growth" })).toBeVisible();
+  });
+});
