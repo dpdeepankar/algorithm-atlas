@@ -30,11 +30,12 @@ A function's *domain* matters. Binary search is not a correct search function ov
 
 A relation describes which pairs of elements are related. An ordering relation is especially important for sorting and search trees.
 
-A total order has three important properties:
+A total order has four important properties:
 
 - **Reflexivity:** every element is related to itself.
 - **Antisymmetry:** if a is no greater than b and b is no greater than a, they are equal.
 - **Transitivity:** if a is no greater than b and b is no greater than c, then a is no greater than c.
+- **Totality:** for any a and b, either a is no greater than b or b is no greater than a.
 
 For ordinary integers, the less-than-or-equal relation is a total order. Custom comparators used in sorting should behave consistently with the ordering assumptions of the algorithm. An inconsistent comparator can make results meaningless.
 
