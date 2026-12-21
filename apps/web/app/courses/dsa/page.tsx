@@ -8,6 +8,7 @@ import {
   Network,
 } from "lucide-react";
 import { dsaModules, dsaRegistry } from "@/lib/curriculum";
+import { CourseProgressPanel } from "@/components/course-progress-panel";
 import { SiteHeader } from "@/components/site-header";
 import {
   ButtonLink,
@@ -55,6 +56,8 @@ export default function DsaCoursePage() {
               </span>
             </div>
           </section>
+
+          <CourseProgressPanel lessons={dsaRegistry.lessons.filter((lesson) => lesson.status === "published").map((lesson) => ({ id: lesson.id }))} />
 
           <section className="course-curriculum" aria-labelledby="curriculum-title">
             <Eyebrow>Curriculum</Eyebrow>
