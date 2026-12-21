@@ -27,7 +27,7 @@ function writeConfigToUrl(config: ArrayGenerationConfig): void {
   params.set("min", String(config.min));
   params.set("max", String(config.max));
   params.set("generator", ARRAY_GENERATOR_VERSION);
-  window.history.replaceState(null, "", window.location.pathname + "?" + params.toString());
+  window.history.replaceState(null, "", window.location.pathname + "?" + params.toString() + window.location.hash);
 }
 
 export function AlgorithmLab({ algorithm, initialConfig, initialGenerationError }: { algorithm: AlgorithmId; initialConfig: ArrayGenerationConfig | null; initialGenerationError: string }) {

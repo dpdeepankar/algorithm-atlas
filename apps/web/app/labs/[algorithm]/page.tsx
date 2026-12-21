@@ -84,6 +84,7 @@ export default async function AlgorithmLabPage({
       <SiteHeader />
       <main id="main-content">
         <AlgorithmLab
+          key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}
           algorithm={definition.id}
           initialConfig={initialGeneration.config}
           initialGenerationError={initialGeneration.error}
