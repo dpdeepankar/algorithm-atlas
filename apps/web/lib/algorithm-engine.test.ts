@@ -588,7 +588,7 @@ describe("Topological sort trace engine", () => {
     expect(trace.finalModel.cycleDetected).toBe(false);
     const position = new Map(trace.finalModel.topologicalOrder?.map((id, index) => [id, index]));
     for (const edge of DEFAULT_TOPOLOGICAL_GRAPH.edges) {
-      expect(position.get(edge.source)).toBeLessThan(position.get(edge.target));
+      expect(position.get(edge.source)!).toBeLessThan(position.get(edge.target)!);
     }
     expect(trace.finalModel.indegree).toEqual({ A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 });
   });
