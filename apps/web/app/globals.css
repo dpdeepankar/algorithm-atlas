@@ -1614,3 +1614,41 @@ button {
 @media (max-width: 520px) {
   .floyd-matrix { min-width: 380px; }
 }
+
+
+/* M11 minimum spanning tree state */
+.graph-edge.is-selected {
+  stroke: var(--color-success);
+  stroke-width: 4;
+}
+.graph-edge.is-rejected {
+  stroke: var(--color-subtle);
+  stroke-dasharray: 5 4;
+  opacity: .65;
+}
+.mst-total-weight {
+  color: var(--color-success);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 800;
+}
+.mst-algorithm-control { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 16px; }
+.mst-algorithm-control label { display: flex; flex-direction: column; gap: 6px; color: var(--color-muted); font-size: 11px; }
+.mst-algorithm-control select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font: 12px var(--font-mono);
+}
+.mst-edge-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mst-edge-chip {
+  padding: 5px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font: 10px var(--font-mono);
+}

@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall";
+export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -50,7 +50,7 @@ export type GraphVisualizationEdge = {
   source: string;
   target: string;
   weight?: number;
-  status?: "unexplored" | "explored";
+  status?: "unexplored" | "explored" | "selected" | "rejected";
 };
 
 export type GraphVisualizationModel = {
@@ -67,6 +67,13 @@ export type GraphVisualizationModel = {
   currentPass?: number;
   negativeCycleDetected?: boolean;
   negativeCycleNodeIds?: string[];
+  selectedEdgeIds?: string[];
+  rejectedEdgeIds?: string[];
+  candidateEdgeIds?: string[];
+  componentIds?: Record<string, string>;
+  totalWeight?: number;
+  componentCount?: number;
+  currentEdgeId?: string | null;
 };
 
 export type DPCell = { value: number | string | null; status: "unvisited" | "active" | "computed" };
@@ -107,7 +114,11 @@ export type VisualizationEventType =
   | "choose-transition"
   | "start-pass"
   | "finish-pass"
-  | "detect-negative-cycle";
+  | "detect-negative-cycle"
+  | "choose-edge"
+  | "reject-cycle"
+  | "merge-components"
+  | "start-component";
 
 export type VisualizationFocus = {
   indices?: number[];
