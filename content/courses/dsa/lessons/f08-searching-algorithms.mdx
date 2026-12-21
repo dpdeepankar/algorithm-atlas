@@ -1,0 +1,159 @@
+# Searching algorithms
+
+Searching asks whether a target exists in a collection and, if it does, where it occurs. The right algorithm depends on what the input guarantees and what operations are cheap.
+
+## 1. Define the contract
+
+For this lesson, a search takes an array A and target x. It returns an index i such that A[i] = x, or a not-found result if no such index exists.
+
+For an unsorted array, no ordering information can be assumed. For binary search, the array must be sorted in ascending order. This precondition is not a performance hint. It is part of the algorithm's correctness contract.
+
+If duplicates exist, the basic binary-search implementation may return any matching index. Finding the first or last occurrence is a related but different contract.
+
+## 2. Linear search
+
+Linear search examines elements from left to right until it finds the target or exhausts the array.
+
+~~~text
+LINEAR-SEARCH(A, x):
+    for i = 0 to length(A) - 1:
+        if A[i] == x:
+            return i
+    return NOT_FOUND
+~~~
+
+### Worked example
+
+For A = [18, 7, 31, 12, 9] and x = 12, the algorithm compares 18, then 7, then 31, then 12. It returns index 3.
+
+For x = 4, it checks all five elements and returns NOT_FOUND.
+
+### Correctness invariant
+
+At the start of iteration i, every index smaller than i has already been checked and none contains x. If A[i] equals x, returning i is valid. Otherwise the invariant is preserved for the next iteration. If the loop terminates, all valid indices have been checked, so returning NOT_FOUND is correct.
+
+### Complexity
+
+- Best case: Θ(1), when the first element matches.
+- Worst case: Θ(n), when the target is last or absent.
+- Auxiliary space: Θ(1).
+
+Linear search is appropriate for small collections, unsorted data, or data that is searched only occasionally. It does not require preprocessing.
+
+## 3. Binary search
+
+Binary search uses sorted order to eliminate half of the remaining candidates after each comparison.
+
+Maintain an inclusive candidate interval [low, high]. Initially low = 0 and high = n - 1.
+
+~~~text
+BINARY-SEARCH(A, x):
+    low = 0
+    high = length(A) - 1
+
+    while low <= high:
+        mid = low + floor((high - low) / 2)
+
+        if A[mid] == x:
+            return mid
+        else if A[mid] < x:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return NOT_FOUND
+~~~
+
+The midpoint expression avoids the potential overflow of adding low and high directly in fixed-width integer languages.
+
+### Worked example
+
+Let A = [3, 8, 12, 17, 21, 29, 34, 41] and x = 29.
+
+1. The interval is [0, 7], midpoint 3, value 17. Since 17 is smaller than 29, discard indices 0 through 3.
+2. The interval is [4, 7], midpoint 5, value 29. Return index 5.
+
+Only two comparisons were needed.
+
+### Correctness invariant
+
+If x occurs in A, at least one occurrence remains inside the current interval [low, high].
+
+- Initially the interval contains every valid index, so the invariant holds.
+- If A[mid] is smaller than x, sorted order proves that no index at or left of mid can contain x. Moving low to mid+1 preserves the invariant.
+- If A[mid] is greater than x, no index at or right of mid can contain x. Moving high to mid-1 preserves the invariant.
+- If the loop stops, low > high and the candidate interval is empty. By the invariant, x cannot occur in A.
+
+The loop terminates because every unsuccessful iteration strictly reduces the interval size.
+
+### Complexity derivation
+
+After each iteration, at most half of the candidates remain. After k iterations, the interval size is at most approximately n / 2ᵏ. It reaches zero after O(log n) iterations.
+
+- Best case: Θ(1).
+- Worst case: Θ(log n).
+- Auxiliary space: Θ(1) for the iterative implementation.
+
+A recursive implementation uses call-stack space proportional to recursion depth, which is Θ(log n).
+
+## 4. Duplicates and boundary searches
+
+The basic binary search returns any matching index when duplicates exist. For A = [2, 4, 4, 4, 9], searching for 4 may return any of the three matching positions.
+
+To find the first occurrence, use a lower-bound algorithm: keep searching left after finding a value that is not smaller than the target, then verify the final position. To find the last occurrence, use the symmetric upper-bound approach.
+
+These variants are common in production APIs because a boundary is often more useful than an arbitrary match.
+
+## 5. Choosing between the algorithms
+
+Linear search:
+- Works on unsorted data.
+- Has no preprocessing requirement.
+- Is simple and often efficient for tiny collections.
+- Takes linear time in the worst case.
+
+Binary search:
+- Requires sorted data and a reliable ordering.
+- Reduces the search interval logarithmically.
+- Is attractive when the data is already sorted or many searches amortize the sorting cost.
+- May be a poor choice when maintaining sorted order makes updates expensive.
+
+If data is unsorted and only one search is needed, sorting first just to use binary search is usually unnecessary. Sorting costs at least O(n log n) for comparison sorting in the general case, while one linear scan costs O(n).
+
+## 6. Failure modes
+
+- Running binary search on unsorted input.
+- Updating low or high without excluding the midpoint, causing an infinite loop.
+- Mixing inclusive and half-open interval conventions.
+- Computing the midpoint as (low + high) / 2 in a language where integer overflow is possible.
+- Forgetting empty arrays.
+- Assuming binary search returns the first duplicate.
+- Returning a stale index after the input is modified.
+
+## 7. Practice and assessment
+
+**Recall**
+1. What precondition does binary search require?
+2. What is the difference between an arbitrary match and a lower bound?
+3. Why does linear search not need sorted input?
+
+**Trace**
+1. Trace linear search for 6 in [9, 2, 6, 4, 6].
+2. Trace binary search for 21 in [3, 8, 12, 17, 21, 29, 34, 41].
+3. Trace binary search for a missing target in an array of even length.
+
+**Derive**
+1. Prove the binary-search interval invariant.
+2. Derive the logarithmic iteration bound.
+3. Explain why the iterative implementation uses constant auxiliary space.
+
+**Implement**
+Implement linear search, binary search, lower bound, and upper bound. Test empty arrays, one element, duplicates, first/last positions, and missing targets.
+
+**Defend**
+A dataset is updated frequently and searched only once in a while. Explain when sorting plus binary search is justified and when a linear scan is simpler.
+
+## Further reading
+
+- MIT OpenCourseWare, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- *Introduction to Algorithms*, Cormen et al., searching and sorting chapters.

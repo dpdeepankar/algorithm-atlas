@@ -23,10 +23,17 @@ The browser component renders the selected event snapshot by index. Previous/nex
 
 - The first lab set is intentionally limited to array sorting and searching.
 - Events store full array snapshots. This is easy to inspect and replay, but memory use grows with event count and array size. It is appropriate for the current 40-element cap; a future large-input engine should consider deltas/checkpoints.
-- Randomized input is not seeded. Determinism applies to trace generation for a given input, not to the random input generator.
+- Input generation uses a versioned seed and explicit size/value bounds. The same seed and configuration reproduce the same array, and the configuration is encoded in the experiment URL. Trace generation is deterministic for a given algorithm and input.
 - The current visualizer is numeric-array-specific. Trees, graphs, heaps, and DP will need richer state projections rather than forcing every structure into this renderer.
 - Complexity labels are explanatory metadata, not empirical benchmark measurements.
 - This milestone does not execute learner-submitted code. No untrusted code runs in the web process.
+
+## Teaching alignment
+
+- F08 Searching Algorithms links to the Linear Search and Binary Search labs.
+- F09 Sorting Fundamentals links to the Bubble, Selection, and Insertion Sort labs.
+- F10 Elementary Sorting Algorithms uses the same three sorting labs for detailed trace exercises.
+- The lesson establishes the algorithm's contract, invariants, and complexity. The lab exposes concrete execution events and counters; it is not a substitute for the proof or analysis.
 
 ## Verification
 
