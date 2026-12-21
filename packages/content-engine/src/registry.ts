@@ -36,5 +36,10 @@ export function buildCurriculumRegistry(input: unknown): CurriculumRegistry {
       bySequence(lessons.filter((lesson) => lesson.moduleId === moduleId)),
     getModulesForDomain: (domainId) =>
       bySequence(modules.filter((module) => module.domainId === domainId)),
+    getLessonRoute: (lessonId) => {
+      const lesson = lessonById.get(lessonId);
+      const parent = lesson ? moduleById.get(lesson.moduleId) : undefined;
+      return lesson && parent ? `/learn/dsa/${parent.slug}/${lesson.slug}` : undefined;
+    },
   };
 }

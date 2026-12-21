@@ -72,4 +72,5 @@ export type CurriculumRegistry = {
   getLesson(id: string): Lesson | undefined;
   getLessonsForModule(moduleId: string): Lesson[];
   getModulesForDomain(domainId: string): CurriculumModule[];
+  getLessonRoute(lessonId: string): string | undefined;
 };

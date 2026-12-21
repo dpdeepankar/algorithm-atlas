@@ -71,6 +71,19 @@ export default function DsaCoursePage() {
                     <p className="module-topics">
                       {module.lessonCount} {module.lessonCount === 1 ? "lesson" : "lessons"} currently published
                     </p>
+                    <ul className="course-lesson-links">
+                      {dsaRegistry.getLessonsForModule(dsaRegistry.modules.find((item) => item.title === module.title)?.id ?? "").map((lesson) => {
+                        const parent = dsaRegistry.getModule(lesson.moduleId);
+                        return (
+                          <li key={lesson.id}>
+                            <Link href={`/learn/dsa/${parent?.slug}/${lesson.slug}`}>
+                              {lesson.title}
+                            </Link>
+                            <span>{lesson.estimatedMinutes} min</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
                   <span className="module-level">{module.level}</span>
                 </SurfaceCard>

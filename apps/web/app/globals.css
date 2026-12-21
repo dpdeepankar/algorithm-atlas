@@ -881,3 +881,85 @@ button {
     gap: 9px;
   }
 }
+
+
+/* Lesson reading experience */
+.lesson-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 190px;
+  gap: 38px;
+  align-items: start;
+  padding-block: 34px 90px;
+}
+.lesson-sidebar, .lesson-toc {
+  position: sticky;
+  top: 94px;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+}
+.lesson-sidebar-title {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+.lesson-nav-group { margin-bottom: 22px; }
+.lesson-nav-group-title {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.lesson-nav-link {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 6px;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.lesson-nav-link:hover, .lesson-nav-link[aria-current="page"] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.lesson-main { min-width: 0; }
+.lesson-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 30px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+.lesson-header { padding-bottom: 28px; border-bottom: 1px solid var(--color-border); }
+.lesson-title {
+  margin: 12px 0;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -.06em;
+}
+.lesson-summary { color: var(--color-muted); font-size: 15px; line-height: 1.75; }
+.lesson-meta { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; color:var(--color-muted); font-size:11px; }
+.lesson-prose { padding-top: 20px; color:var(--color-foreground); font-size:15px; line-height:1.85; }
+.lesson-prose h2 { margin:38px 0 12px; font-size:25px; line-height:1.2; letter-spacing:-.04em; }
+.lesson-prose h3 { margin:28px 0 10px; font-size:19px; letter-spacing:-.03em; }
+.lesson-prose p { margin: 12px 0 18px; color:var(--color-muted); }
+.lesson-prose ul, .lesson-prose ol { margin:14px 0 22px; padding-left:24px; color:var(--color-muted); }
+.lesson-prose li { margin:7px 0; padding-left:4px; }
+.lesson-prose strong { color:var(--color-foreground); font-weight:700; }
+.lesson-prose code { padding:2px 5px; border-radius:4px; background:var(--color-surface-muted); font-family:var(--font-mono); font-size:.88em; }
+.lesson-prose pre { overflow:auto; padding:16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface-muted); }
+.lesson-prose pre code { padding:0; background:transparent; }
+.lesson-prose blockquote { margin:20px 0; padding:4px 18px; border-left:3px solid var(--color-accent); color:var(--color-muted); }
+.lesson-prose .math-block { overflow:auto; margin:20px 0; padding:15px 18px; border:1px solid var(--color-border); border-radius:9px; background:var(--color-surface-muted); font-family:var(--font-mono); white-space:pre-wrap; }
+.lesson-toc a { display:block; padding:6px 0; color:var(--color-muted); font-size:11px; line-height:1.5; }
+.lesson-toc a:hover { color:var(--color-accent); }
+.lesson-pagination { display:flex; justify-content:space-between; gap:16px; margin-top:48px; padding-top:22px; border-top:1px solid var(--color-border); }
+.lesson-pagination a { max-width:48%; color:var(--color-accent); font-size:12px; line-height:1.6; }
+.course-lesson-links { display:grid; gap:6px; margin:12px 0 0; padding:0; list-style:none; }
+.course-lesson-links li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; color:var(--color-subtle); font-size:11px; }
+.course-lesson-links a { color:var(--color-accent); }
+.course-lesson-links a:hover { text-decoration:underline; }
+@media (max-width: 1050px) { .lesson-layout { grid-template-columns:190px minmax(0,1fr); } .lesson-toc { display:none; } }
+@media (max-width: 700px) { .lesson-layout { display:block; padding-top:20px; } .lesson-sidebar { position:static; max-height:none; margin-bottom:25px; padding:14px; border:1px solid var(--color-border); border-radius:9px; } .lesson-sidebar .lesson-nav-group:not(:first-of-type) { display:none; } .lesson-title { font-size:36px; } }

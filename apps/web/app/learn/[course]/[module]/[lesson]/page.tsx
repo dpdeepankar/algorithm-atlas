@@ -1,0 +1,107 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, BookOpen, Clock3 } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+import { Eyebrow } from "@/components/ui/primitives";
+import { LessonMarkdown } from "@/components/lesson-markdown";
+import { dsaRegistry } from "@/lib/curriculum";
+
+type RouteParams = { course: string; module: string; lesson: string };
+
+function findLesson(params: RouteParams) {
+  if (params.course !== "dsa") return undefined;
+  return dsaRegistry.lessons.find((item) => {
+    const parent = dsaRegistry.getModule(item.moduleId);
+    return parent?.slug === params.module && item.slug === params.lesson && item.status === "published";
+  });
+}
+
+export function generateStaticParams() {
+  return dsaRegistry.lessons.filter((lesson) => lesson.status === "published").flatMap((lesson) => {
+    const parent = dsaRegistry.getModule(lesson.moduleId);
+    return parent ? [{ course: "dsa", module: parent.slug, lesson: lesson.slug }] : [];
+  });
+}
+
+export async function generateMetadata({ params }: { params: Promise<RouteParams> }): Promise<Metadata> {
+  const lesson = findLesson(await params);
+  return lesson ? { title: lesson.title, description: lesson.summary } : {};
+}
+
+export default async function LessonPage({ params }: { params: Promise<RouteParams> }) {
+  const routeParams = await params;
+  const lesson = findLesson(routeParams);
+  if (!lesson) notFound();
+
+  const module = dsaRegistry.getModule(lesson.moduleId);
+  const domain = dsaRegistry.getDomain(lesson.domainId);
+  if (!module || !domain) notFound();
+
+  const contentRoot = resolve(process.cwd(), "content");
+  const absolutePath = resolve(contentRoot, lesson.contentPath);
+  if (!absolutePath.startsWith(contentRoot + "/")) notFound();
+
+  let source: string;
+  try {
+    source = readFileSync(absolutePath, "utf8");
+  } catch {
+    notFound();
+  }
+
+  const moduleLessons = dsaRegistry.getLessonsForModule(module.id).filter((item) => item.status === "published");
+  const currentIndex = dsaRegistry.lessons.findIndex((item) => item.id === lesson.id);
+  const previous = dsaRegistry.lessons.slice(0, currentIndex).reverse().find((item) => item.status === "published");
+  const next = dsaRegistry.lessons.slice(currentIndex + 1).find((item) => item.status === "published");
+  const previousModule = previous ? dsaRegistry.getModule(previous.moduleId) : undefined;
+  const nextModule = next ? dsaRegistry.getModule(next.moduleId) : undefined;
+  const headings = source.split("\n").filter((line) => /^##\s+/.test(line)).map((line) => line.replace(/^##\s+/, ""));
+
+  return (
+    <>
+      <SiteHeader />
+      <main id="main-content" className="container lesson-layout">
+        <aside className="lesson-sidebar" aria-label="Course lessons">
+          <Link href="/courses/dsa" className="course-back-link"><ArrowLeft size={13} /> DSA curriculum</Link>
+          <h2 className="lesson-sidebar-title" style={{ marginTop: 18 }}>Course contents</h2>
+          {dsaRegistry.modules.map((item) => (
+            <div className="lesson-nav-group" key={item.id}>
+              <span className="lesson-nav-group-title">{item.title}</span>
+              {dsaRegistry.getLessonsForModule(item.id).filter((entry) => entry.status === "published").map((entry) => (
+                <Link key={entry.id} className="lesson-nav-link" aria-current={entry.id === lesson.id ? "page" : undefined}
+                  href={dsaRegistry.getLessonRoute(entry.id) ?? "#"}>{entry.title}</Link>
+              ))}
+            </div>
+          ))}
+        </aside>
+
+        <article className="lesson-main">
+          <nav className="lesson-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/courses/dsa">DSA</Link><span>/</span><span>{domain.title}</span><span>/</span><span>{module.title}</span>
+          </nav>
+          <header className="lesson-header">
+            <Eyebrow>{domain.title} / {lesson.difficulty}</Eyebrow>
+            <h1 className="lesson-title">{lesson.title}</h1>
+            <p className="lesson-summary">{lesson.summary}</p>
+            <div className="lesson-meta">
+              <span><Clock3 size={13} /> {lesson.estimatedMinutes} min read</span>
+              <span><BookOpen size={13} /> Lesson {moduleLessons.findIndex((item) => item.id === lesson.id) + 1} of {moduleLessons.length} in module</span>
+            </div>
+          </header>
+          <LessonMarkdown source={source} />
+          <nav className="lesson-pagination" aria-label="Lesson navigation">
+            {previous && previousModule ? <Link href={dsaRegistry.getLessonRoute(previous.id) ?? "#"}><span>← Previous lesson</span><br />{previous.title}</Link> : <span />}
+            {next && nextModule ? <Link href={dsaRegistry.getLessonRoute(next.id) ?? "#"}><span>Next lesson →</span><br />{next.title}</Link> : <Link href="/courses/dsa">Back to curriculum →</Link>}
+          </nav>
+        </article>
+
+        <aside className="lesson-toc" aria-label="On this page">
+          <h2 className="lesson-sidebar-title">On this page</h2>
+          {headings.map((heading) => <a key={heading} href={`#${heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{heading}</a>)}
+        </aside>
+      </main>
+    </>
+  );
+}
