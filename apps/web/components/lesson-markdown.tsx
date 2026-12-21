@@ -24,6 +24,8 @@ export function LessonMarkdown({ source }: { source: string }) {
   let listType: "ul" | "ol" | null = null;
   let code: string[] = [];
   let inCode = false;
+  let inMath = false;
+  let math: string[] = [];
 
   const flushParagraph = () => {
     if (paragraph.length) {
@@ -40,6 +42,12 @@ export function LessonMarkdown({ source }: { source: string }) {
   };
 
   lines.forEach((line) => {
+    if (line.trim() === "\\\\[") { flushParagraph(); flushList(); inMath = true; math = []; return; }
+    if (line.trim() === "\\\\]") {
+      blocks.push(<div className="math-block" key={blocks.length}>{math.join("\\n")}</div>);
+      inMath = false; math = []; return;
+    }
+    if (inMath) { math.push(line); return; }
     if (line.startsWith("```")) {
       flushParagraph(); flushList();
       if (inCode) {
