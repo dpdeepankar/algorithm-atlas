@@ -7,6 +7,7 @@ import { useLearningProgress } from "@/components/learning-progress-provider";
 export function CourseProgressPanel({ lessons }: { lessons: PublishedLesson[] }) {
   const { progress, hydrated } = useLearningProgress();
   const summary = calculateCourseProgress(lessons, progress);
+  const savedCount = lessons.filter((lesson) => progress.bookmarkedLessonIds.includes(lesson.id)).length;
   const percentage = hydrated ? summary.percentage : 0;
   return (
     <section className="course-progress-panel surface-card" aria-labelledby="course-progress-title">
@@ -19,7 +20,7 @@ export function CourseProgressPanel({ lessons }: { lessons: PublishedLesson[] })
       </div>
       <div className="course-progress-footer">
         <span><CheckCircle2 size={14} /> {hydrated ? summary.completedCount : 0} of {summary.totalCount} lessons completed</span>
-        <Link href="/bookmarks"><Bookmark size={14} /> {hydrated ? progress.bookmarkedLessonIds.length : 0} saved lessons</Link>
+        <Link href="/bookmarks"><Bookmark size={14} /> {hydrated ? savedCount : 0} saved lessons</Link>
       </div>
       <p className="course-progress-note">Progress is saved in this browser. Completion is your own check-off, not demonstrated proficiency.</p>
     </section>
