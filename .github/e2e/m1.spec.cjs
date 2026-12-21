@@ -96,6 +96,32 @@ test.describe("M1 homepage and course navigation", () => {
 });
 
 
+test.describe("M3 learner progress and bookmarks", () => {
+  test("lesson completion persists and updates the course progress summary", async ({ page }) => {
+    await page.goto("/learn/dsa/algorithmic-foundations/problem-modelling");
+    await page.getByRole("button", { name: "Mark as complete" }).click();
+    await expect(page.getByRole("button", { name: "Completed" })).toHaveAttribute("aria-pressed", "true");
+
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Completed" })).toHaveAttribute("aria-pressed", "true");
+
+    await page.goto("/courses/dsa");
+    await expect(page.getByText("1 of 4 lessons completed")).toBeVisible();
+    await expect(page.getByRole("progressbar", { name: "Published lessons completed" })).toHaveAttribute("aria-valuenow", "25");
+  });
+
+  test("bookmarks persist, appear in the saved lessons page, and can be removed", async ({ page }) => {
+    await page.goto("/learn/dsa/algorithmic-foundations/problem-modelling");
+    await page.getByRole("button", { name: "Save lesson" }).click();
+    await expect(page.getByRole("button", { name: "Saved" })).toHaveAttribute("aria-pressed", "true");
+
+    await page.goto("/bookmarks");
+    await expect(page.getByRole("heading", { name: "Modelling a computational problem" })).toBeVisible();
+    await page.getByRole("button", { name: "Remove" }).click();
+    await expect(page.getByRole("heading", { name: "No saved lessons yet" })).toBeVisible();
+  });
+});
+
 test.describe("M2 published lesson reading", () => {
   test("published lesson opens from the curriculum with content and navigation", async ({ page }) => {
     await page.goto("/courses/dsa");
