@@ -352,3 +352,33 @@ test.describe("M12 topological sort lab", () => {
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
   });
 });
+
+
+test.describe("M13 binary heap lab", () => {
+  test("catalogue exposes the binary heap lab", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("link", { name: /Binary Heap/ })).toHaveAttribute("href", "/labs/binary-heap");
+  });
+
+  test("min-heap playback exposes root extraction", async ({ page }) => {
+    await page.goto("/labs/binary-heap");
+    await expect(page.getByRole("heading", { level: 1, name: /Binary Heap/ })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("100");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Last result: 7", { exact: true })).toBeVisible({ timeout: 20000 });
+  });
+
+  test("switching to max-heap resets the trace and changes the invariant", async ({ page }) => {
+    await page.goto("/labs/binary-heap");
+    await page.locator("#heap-mode").selectOption("max");
+    await expect(page.getByRole("heading", { name: "Parent ≥ children" })).toBeVisible();
+    await expect(page.getByText("Step 0 /")).toBeVisible();
+  });
+
+  test("heap visualizer fits a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/binary-heap");
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+});

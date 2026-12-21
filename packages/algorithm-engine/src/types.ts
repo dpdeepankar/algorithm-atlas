@@ -28,7 +28,7 @@ export type AlgorithmTrace = {
 export type AlgorithmDefinition = {
   id: LabId;
   name: string;
-  category: "Sorting" | "Searching" | "Trees" | "Graphs";
+  category: "Sorting" | "Searching" | "Trees" | "Graphs" | "Data Structures";
   description: string;
   timeComplexity: string;
   spaceComplexity: string;

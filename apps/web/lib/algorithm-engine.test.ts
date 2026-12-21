@@ -671,3 +671,58 @@ describe("Topological sort trace engine", () => {
     })).toThrow(/existing nodes/);
   });
 });
+
+
+describe("binary heap trace engine", () => {
+  it("maintains min-heap and max-heap invariants after every event", async () => {
+    const { createHeapTrace, DEFAULT_HEAP_OPERATIONS } = await import("../../../packages/algorithm-engine/src");
+    for (const mode of ["min", "max"] as const) {
+      const trace = createHeapTrace(mode, DEFAULT_HEAP_OPERATIONS);
+      for (const event of trace.events) {
+        const values = event.model.values;
+        for (let index = 1; index < values.length; index += 1) {
+          const parent = Math.floor((index - 1) / 2);
+          if (mode === "min") expect(values[parent]).toBeLessThanOrEqual(values[index]);
+          else expect(values[parent]).toBeGreaterThanOrEqual(values[index]);
+        }
+      }
+    }
+  });
+
+  it("builds a heap bottom-up and extracts values in priority order", async () => {
+    const { createHeapTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createHeapTrace("min", [
+      { type: "build", values: [9, 4, 7, 1, 6, 2] },
+      { type: "extract" }, { type: "extract" }, { type: "extract" },
+    ]);
+    expect(trace.finalModel.values[0]).toBe(6);
+    expect(trace.events.filter((event) => event.type === "extract-node").map((event) => event.model.extractedValue)).toEqual([1, 2, 4]);
+  });
+
+  it("supports duplicate and negative values deterministically", async () => {
+    const { createHeapTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createHeapTrace("max", [
+      { type: "insert", value: -4 }, { type: "insert", value: 8 },
+      { type: "insert", value: 8 }, { type: "insert", value: -10 },
+    ]);
+    expect(trace.finalModel.values[0]).toBe(8);
+    expect(trace.finalModel.values).toHaveLength(4);
+  });
+
+  it("does not mutate operation inputs and keeps snapshots independent", async () => {
+    const { createHeapTrace } = await import("../../../packages/algorithm-engine/src");
+    const values = [5, 2, 9, 1];
+    const operations = [{ type: "build" as const, values }];
+    const trace = createHeapTrace("min", operations);
+    expect(values).toEqual([5, 2, 9, 1]);
+    expect(trace.events[0].model).not.toBe(trace.events[1].model);
+    expect(trace.events[0].model.values).not.toBe(trace.events[1].model.values);
+  });
+
+  it("rejects invalid values, modes, and oversized input", async () => {
+    const { createHeapTrace } = await import("../../../packages/algorithm-engine/src");
+    expect(() => createHeapTrace("min", [{ type: "insert", value: Number.NaN }])).toThrow(/finite/);
+    expect(() => createHeapTrace("min", [{ type: "build", values: Array(32).fill(1) }])).toThrow(/31/);
+    expect(() => createHeapTrace("min", [])).toThrow(/operations/);
+  });
+});
