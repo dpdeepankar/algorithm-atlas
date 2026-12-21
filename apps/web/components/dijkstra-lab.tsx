@@ -50,7 +50,7 @@ export function DijkstraLab() {
       <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
       <header className="lab-detail-header">
         <p className="eyebrow">Interactive lab / Weighted graphs</p>
-        <h1>Dijkstra's shortest path</h1>
+        <h1>Dijkstra&apos;s shortest path</h1>
         <p>Find minimum-cost paths from a source node in a graph with non-negative edge weights. Watch tentative distances improve before nodes become settled.</p>
         <div className="lab-complexity">
           <span><strong>Time</strong>O((V + E) log V)</span>
