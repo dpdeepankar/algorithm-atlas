@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import catalog from "../../../content/courses/dsa/search-catalog.json";
+import rawCatalog from "../../../content/courses/dsa/search-catalog.json";
+import type { SearchCatalogEntry } from "../../../packages/content-engine/src/search";
 import { buildCurriculumRegistry } from "../../../packages/content-engine/src";
 import { buildSearchDocuments, searchCurriculum, searchDocuments } from "../../../packages/content-engine/src/search";
 import manifest from "../../../content/courses/dsa/manifest.json";
 
+const catalog = rawCatalog as SearchCatalogEntry[];
 const registry = buildCurriculumRegistry(manifest);
 const documents = buildSearchDocuments(registry, catalog);
 
