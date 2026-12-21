@@ -53,7 +53,8 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
           : definition.id === "bellman-ford" ? <BellmanFordLab />
           : definition.id === "floyd-warshall" ? <FloydWarshallLab />
           : definition.id === "minimum-spanning-tree" ? <MinimumSpanningTreeLab />
-          : definition.id === "topological-sort" ? <TopologicalSortLab />\n          : definition.id === "binary-heap" ? <HeapLab />
+          : definition.id === "topological-sort" ? <TopologicalSortLab />
+          : definition.id === "binary-heap" ? <HeapLab />
           : definition.id === "breadth-first-search" || definition.id === "depth-first-search" ? <GraphTraversalLab algorithm={definition.id} />
           : <AlgorithmLab
               key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}
