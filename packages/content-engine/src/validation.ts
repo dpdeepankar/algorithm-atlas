@@ -25,77 +25,58 @@ function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every(isString);
 }
 
-function hasId(value: unknown): value is Record<string, unknown> {
-  return isRecord(value) && isString(value.id);
+function addIssue(issues: ValidationIssue[], code: string, path: string, message: string) {
+  issues.push({ code, path, message });
 }
 
-function uniqueById(
-  items: unknown[],
-  path: string,
-  issues: ValidationIssue[],
-): void {
-  const seen = new Set<string>();
-  items.forEach((item, index) => {
-    if (!hasId(item)) return;
-    if (seen.has(item.id)) {
-      issues.push({
-        code: "duplicate_id",
-        path: `${path}[${index}].id`,
-        message: `Duplicate identifier "${item.id}".`,
-      });
-    }
-    seen.add(item.id);
-  });
-}
-
-function validateEntityFields(
+function validateObject(
   value: unknown,
-  requiredStrings: string[],
+  required: string[],
   path: string,
   issues: ValidationIssue[],
 ): value is Record<string, unknown> {
   if (!isRecord(value)) {
-    issues.push({ code: "invalid_type", path, message: "Expected an object." });
+    addIssue(issues, "invalid_type", path, "Expected an object.");
     return false;
   }
-
-  for (const field of requiredStrings) {
+  required.forEach((field) => {
     if (!isString(value[field])) {
-      issues.push({
-        code: "required_string",
-        path: `${path}.${field}`,
-        message: `Expected a non-empty string for "${field}".`,
-      });
+      addIssue(issues, "required_string", `${path}.${field}`, `Expected a non-empty string for "${field}".`);
     }
-  }
+  });
   return true;
 }
 
+function validateSequence(value: unknown, path: string, issues: ValidationIssue[]) {
+  if (!Number.isInteger(value) || Number(value) < 1) {
+    addIssue(issues, "invalid_sequence", path, "Sequence must be a positive integer.");
+  }
+}
+
 function validateCourse(value: unknown, issues: ValidationIssue[]): value is Course {
-  const path = "course";
-  if (!validateEntityFields(value, ["id", "slug", "title", "description"], path, issues)) return false;
+  if (!validateObject(value, ["id", "slug", "title", "description"], "course", issues)) return false;
   if (!Number.isInteger(value.version) || Number(value.version) < 1) {
-    issues.push({ code: "invalid_version", path: "course.version", message: "Version must be a positive integer." });
+    addIssue(issues, "invalid_version", "course.version", "Version must be a positive integer.");
   }
   if (!isStringArray(value.domainIds)) {
-    issues.push({ code: "invalid_domain_ids", path: "course.domainIds", message: "Expected an array of domain identifiers." });
+    addIssue(issues, "invalid_domain_ids", "course.domainIds", "Expected an array of domain identifiers.");
+  } else if (new Set(value.domainIds).size !== value.domainIds.length) {
+    addIssue(issues, "duplicate_reference", "course.domainIds", "Domain identifiers must be unique.");
   }
   return true;
 }
 
 function validateDomains(value: unknown, issues: ValidationIssue[]): value is Domain[] {
   if (!Array.isArray(value)) {
-    issues.push({ code: "invalid_type", path: "domains", message: "Expected an array." });
+    addIssue(issues, "invalid_type", "domains", "Expected an array.");
     return false;
   }
   value.forEach((item, index) => {
     const path = `domains[${index}]`;
-    if (!validateEntityFields(item, ["id", "courseId", "slug", "title", "description"], path, issues)) return;
-    if (!Number.isInteger(item.sequence) || Number(item.sequence) < 1) {
-      issues.push({ code: "invalid_sequence", path: `${path}.sequence`, message: "Sequence must be a positive integer." });
-    }
+    if (!validateObject(item, ["id", "courseId", "slug", "title", "description"], path, issues)) return;
+    validateSequence(item.sequence, `${path}.sequence`, issues);
     if (!LEVELS.has(item.level as LearningLevel)) {
-      issues.push({ code: "invalid_level", path: `${path}.level`, message: "Level must be Foundation, Core, or Advanced." });
+      addIssue(issues, "invalid_level", `${path}.level`, "Level must be Foundation, Core, or Advanced.");
     }
   });
   return true;
@@ -103,20 +84,18 @@ function validateDomains(value: unknown, issues: ValidationIssue[]): value is Do
 
 function validateModules(value: unknown, issues: ValidationIssue[]): value is CurriculumModule[] {
   if (!Array.isArray(value)) {
-    issues.push({ code: "invalid_type", path: "modules", message: "Expected an array." });
+    addIssue(issues, "invalid_type", "modules", "Expected an array.");
     return false;
   }
   value.forEach((item, index) => {
     const path = `modules[${index}]`;
-    if (!validateEntityFields(item, ["id", "courseId", "domainId", "slug", "title", "description"], path, issues)) return;
-    if (!Number.isInteger(item.sequence) || Number(item.sequence) < 1) {
-      issues.push({ code: "invalid_sequence", path: `${path}.sequence`, message: "Sequence must be a positive integer." });
-    }
+    if (!validateObject(item, ["id", "courseId", "domainId", "slug", "title", "description"], path, issues)) return;
+    validateSequence(item.sequence, `${path}.sequence`, issues);
     if (!LEVELS.has(item.level as LearningLevel)) {
-      issues.push({ code: "invalid_level", path: `${path}.level`, message: "Level must be Foundation, Core, or Advanced." });
+      addIssue(issues, "invalid_level", `${path}.level`, "Level must be Foundation, Core, or Advanced.");
     }
     if (!isStringArray(item.topicLabels) || item.topicLabels.length === 0) {
-      issues.push({ code: "invalid_topics", path: `${path}.topicLabels`, message: "Expected at least one non-empty topic label." });
+      addIssue(issues, "invalid_topics", `${path}.topicLabels`, "Expected at least one non-empty topic label.");
     }
   });
   return true;
@@ -124,55 +103,82 @@ function validateModules(value: unknown, issues: ValidationIssue[]): value is Cu
 
 function validateLessons(value: unknown, issues: ValidationIssue[]): value is Lesson[] {
   if (!Array.isArray(value)) {
-    issues.push({ code: "invalid_type", path: "lessons", message: "Expected an array." });
+    addIssue(issues, "invalid_type", "lessons", "Expected an array.");
     return false;
   }
   value.forEach((item, index) => {
     const path = `lessons[${index}]`;
-    if (!validateEntityFields(item, ["id", "courseId", "domainId", "moduleId", "slug", "title", "summary", "contentPath"], path, issues)) return;
-    if (!Number.isInteger(item.sequence) || Number(item.sequence) < 1) {
-      issues.push({ code: "invalid_sequence", path: `${path}.sequence`, message: "Sequence must be a positive integer." });
-    }
+    if (!validateObject(item, ["id", "courseId", "domainId", "moduleId", "slug", "title", "summary", "contentPath"], path, issues)) return;
+    validateSequence(item.sequence, `${path}.sequence`, issues);
     if (!Number.isInteger(item.estimatedMinutes) || Number(item.estimatedMinutes) < 1) {
-      issues.push({ code: "invalid_estimate", path: `${path}.estimatedMinutes`, message: "Estimated minutes must be a positive integer." });
+      addIssue(issues, "invalid_estimate", `${path}.estimatedMinutes`, "Estimated minutes must be a positive integer.");
     }
     if (!DIFFICULTIES.has(String(item.difficulty))) {
-      issues.push({ code: "invalid_difficulty", path: `${path}.difficulty`, message: "Difficulty is not supported." });
+      addIssue(issues, "invalid_difficulty", `${path}.difficulty`, "Difficulty is not supported.");
     }
     if (!STATUSES.has(item.status as ContentStatus)) {
-      issues.push({ code: "invalid_status", path: `${path}.status`, message: "Status must be draft or published." });
+      addIssue(issues, "invalid_status", `${path}.status`, "Status must be draft or published.");
     }
     if (!isStringArray(item.conceptIds) || !isStringArray(item.prerequisiteLessonIds)) {
-      issues.push({ code: "invalid_relationships", path, message: "Concept and prerequisite references must be arrays of non-empty identifiers." });
+      addIssue(issues, "invalid_relationships", path, "Concept and prerequisite references must be arrays of non-empty identifiers.");
     }
     if (isString(item.contentPath) && (
       !item.contentPath.startsWith("courses/") ||
       !item.contentPath.endsWith(".mdx") ||
       item.contentPath.split("/").includes("..") ||
-      item.contentPath.includes("\\")
+      item.contentPath.includes("\\") ||
+      item.contentPath.startsWith("/")
     )) {
-      issues.push({ code: "unsafe_content_path", path: `${path}.contentPath`, message: "Content paths must be relative .mdx paths under courses/ and cannot traverse directories." });
+      addIssue(issues, "unsafe_content_path", `${path}.contentPath`, "Content paths must be relative .mdx paths under courses/ and cannot traverse directories.");
     }
   });
   return true;
 }
 
-function detectPrerequisiteCycles(lessons: Lesson[], issues: ValidationIssue[]): void {
+function checkUniqueIds(items: unknown[], path: string, issues: ValidationIssue[]) {
+  const seen = new Set<string>();
+  items.forEach((item, index) => {
+    if (!isRecord(item) || !isString(item.id)) return;
+    if (seen.has(item.id)) addIssue(issues, "duplicate_id", `${path}[${index}].id`, `Duplicate identifier "${item.id}".`);
+    seen.add(item.id);
+  });
+}
+
+function checkScopedUnique(
+  items: Array<{ slug: string; sequence: number; parent: string }>,
+  path: string,
+  issues: ValidationIssue[],
+) {
+  const slugs = new Set<string>();
+  const sequences = new Set<string>();
+  items.forEach((item, index) => {
+    const slugKey = `${item.parent}:${item.slug}`;
+    const sequenceKey = `${item.parent}:${item.sequence}`;
+    if (slugs.has(slugKey)) addIssue(issues, "duplicate_slug", `${path}[${index}].slug`, "Slug must be unique within its parent.");
+    if (sequences.has(sequenceKey)) addIssue(issues, "duplicate_sequence", `${path}[${index}].sequence`, "Sequence must be unique within its parent.");
+    slugs.add(slugKey);
+    sequences.add(sequenceKey);
+  });
+}
+
+function detectPrerequisiteCycles(lessons: Lesson[], issues: ValidationIssue[]) {
   const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
   const visiting = new Set<string>();
   const visited = new Set<string>();
 
-  function visit(id: string): void {
+  function visit(id: string) {
     if (visited.has(id)) return;
     if (visiting.has(id)) {
-      issues.push({ code: "prerequisite_cycle", path: `lessons.${id}.prerequisiteLessonIds`, message: "Prerequisite relationships must form a directed acyclic graph." });
+      addIssue(issues, "prerequisite_cycle", `lessons.${id}.prerequisiteLessonIds`, "Prerequisite relationships must form a directed acyclic graph.");
       return;
     }
     visiting.add(id);
     const lesson = byId.get(id);
-    lesson?.prerequisiteLessonIds.forEach((dependency) => {
-      if (byId.has(dependency)) visit(dependency);
-    });
+    if (lesson && Array.isArray(lesson.prerequisiteLessonIds)) {
+      lesson.prerequisiteLessonIds.forEach((dependency) => {
+        if (byId.has(dependency)) visit(dependency);
+      });
+    }
     visiting.delete(id);
     visited.add(id);
   }
@@ -190,57 +196,58 @@ export function validateCurriculumManifest(input: unknown): ValidationIssue[] {
   const domainsValid = validateDomains(input.domains, issues);
   const modulesValid = validateModules(input.modules, issues);
   const lessonsValid = validateLessons(input.lessons, issues);
-
   const domains = domainsValid ? input.domains as Domain[] : [];
   const modules = modulesValid ? input.modules as CurriculumModule[] : [];
   const lessons = lessonsValid ? input.lessons as Lesson[] : [];
-  if (courseValid && isRecord(input.course)) {
-    const course = input.course;
-    const domainIds = new Set(domains.map((domain) => domain.id));
-    const declaredDomainIds = isStringArray(course.domainIds) ? course.domainIds : [];
-    declaredDomainIds.forEach((id, index) => {
-      if (!domainIds.has(id)) issues.push({ code: "unknown_domain", path: `course.domainIds[${index}]`, message: `Unknown domain "${id}".` });
-    });
+
+  if (courseValid) {
+    const declared = new Set(Array.isArray(input.course.domainIds) ? input.course.domainIds : []);
+    const actual = new Set(domains.map((domain) => domain.id));
     domains.forEach((domain, index) => {
-      if (domain.courseId !== course.id) issues.push({ code: "course_mismatch", path: `domains[${index}].courseId`, message: "Domain belongs to a different course." });
+      if (domain.courseId !== input.course.id) addIssue(issues, "course_mismatch", `domains[${index}].courseId`, "Domain belongs to a different course.");
+      if (!declared.has(domain.id)) addIssue(issues, "undeclared_domain", `domains[${index}].id`, "Domain is not declared by its course.");
+    });
+    declared.forEach((id, index) => {
+      if (!actual.has(id)) addIssue(issues, "unknown_domain", `course.domainIds[${index}]`, `Unknown domain "${id}".`);
     });
   }
 
-  const domainIds = new Set(domains.map((domain) => domain.id));
-  const moduleIds = new Set(modules.map((module) => module.id));
+  const domainById = new Map(domains.map((domain) => [domain.id, domain]));
+  const moduleById = new Map(modules.map((module) => [module.id, module]));
   const lessonIds = new Set(lessons.map((lesson) => lesson.id));
 
   modules.forEach((module, index) => {
-    if (!domainIds.has(module.domainId)) issues.push({ code: "unknown_domain", path: `modules[${index}].domainId`, message: `Unknown domain "${module.domainId}".` });
-    if (courseValid && module.courseId !== input.course.id) issues.push({ code: "course_mismatch", path: `modules[${index}].courseId`, message: "Module belongs to a different course." });
+    if (!domainById.has(module.domainId)) addIssue(issues, "unknown_domain", `modules[${index}].domainId`, `Unknown domain "${module.domainId}".`);
+    if (courseValid && module.courseId !== input.course.id) addIssue(issues, "course_mismatch", `modules[${index}].courseId`, "Module belongs to a different course.");
   });
+
   lessons.forEach((lesson, index) => {
-    if (!domainIds.has(lesson.domainId)) issues.push({ code: "unknown_domain", path: `lessons[${index}].domainId`, message: `Unknown domain "${lesson.domainId}".` });
-    if (!moduleIds.has(lesson.moduleId)) issues.push({ code: "unknown_module", path: `lessons[${index}].moduleId`, message: `Unknown module "${lesson.moduleId}".` });
-    const parentModule = modules.find((module) => module.id === lesson.moduleId);
-    if (parentModule && parentModule.domainId !== lesson.domainId) issues.push({ code: "hierarchy_mismatch", path: `lessons[${index}].domainId`, message: "Lesson domain must match its parent module domain." });
-    if (courseValid && lesson.courseId !== input.course.id) issues.push({ code: "course_mismatch", path: `lessons[${index}].courseId`, message: "Lesson belongs to a different course." });
-    lesson.prerequisiteLessonIds.forEach((id, dependencyIndex) => {
-      if (!lessonIds.has(id)) issues.push({ code: "unknown_prerequisite", path: `lessons[${index}].prerequisiteLessonIds[${dependencyIndex}]`, message: `Unknown prerequisite lesson "${id}".` });
-      if (id === lesson.id) issues.push({ code: "self_prerequisite", path: `lessons[${index}].prerequisiteLessonIds[${dependencyIndex}]`, message: "A lesson cannot depend on itself." });
-    });
+    const parentModule = moduleById.get(lesson.moduleId);
+    if (!domainById.has(lesson.domainId)) addIssue(issues, "unknown_domain", `lessons[${index}].domainId`, `Unknown domain "${lesson.domainId}".`);
+    if (!parentModule) addIssue(issues, "unknown_module", `lessons[${index}].moduleId`, `Unknown module "${lesson.moduleId}".`);
+    if (parentModule && parentModule.domainId !== lesson.domainId) addIssue(issues, "hierarchy_mismatch", `lessons[${index}].domainId`, "Lesson domain must match its parent module domain.");
+    if (courseValid && lesson.courseId !== input.course.id) addIssue(issues, "course_mismatch", `lessons[${index}].courseId`, "Lesson belongs to a different course.");
+    if (Array.isArray(lesson.prerequisiteLessonIds)) {
+      lesson.prerequisiteLessonIds.forEach((id, dependencyIndex) => {
+        if (!lessonIds.has(id)) addIssue(issues, "unknown_prerequisite", `lessons[${index}].prerequisiteLessonIds[${dependencyIndex}]`, `Unknown prerequisite lesson "${id}".`);
+        if (id === lesson.id) addIssue(issues, "self_prerequisite", `lessons[${index}].prerequisiteLessonIds[${dependencyIndex}]`, "A lesson cannot depend on itself.");
+      });
+    }
   });
 
-  uniqueById(domains, "domains", issues);
-  uniqueById(modules, "modules", issues);
-  uniqueById(lessons, "lessons", issues);
-  const sequenceGroups = new Map<string, Set<number>>();
-  const checkSequence = (group: string, sequence: number, path: string) => {
-    const values = sequenceGroups.get(group) ?? new Set<number>();
-    if (values.has(sequence)) issues.push({ code: "duplicate_sequence", path, message: "Sequence must be unique within its parent." });
-    values.add(sequence);
-    sequenceGroups.set(group, values);
-  };
-  domains.forEach((domain, index) => checkSequence("domains", domain.sequence, `domains[${index}].sequence`));
-  modules.forEach((module, index) => checkSequence(`modules:${module.domainId}`, module.sequence, `modules[${index}].sequence`));
-  lessons.forEach((lesson, index) => checkSequence(`lessons:${lesson.moduleId}`, lesson.sequence, `lessons[${index}].sequence`));
-  detectPrerequisiteCycles(lessons, issues);
+  checkUniqueIds(domains, "domains", issues);
+  checkUniqueIds(modules, "modules", issues);
+  checkUniqueIds(lessons, "lessons", issues);
+  checkScopedUnique(domains.map((item) => ({ ...item, parent: item.courseId })), "domains", issues);
+  checkScopedUnique(modules.map((item) => ({ ...item, parent: item.domainId })), "modules", issues);
+  checkScopedUnique(lessons.map((item) => ({ ...item, parent: item.moduleId })), "lessons", issues);
 
+  const contentPaths = new Set<string>();
+  lessons.forEach((lesson, index) => {
+    if (contentPaths.has(lesson.contentPath)) addIssue(issues, "duplicate_content_path", `lessons[${index}].contentPath`, "Each lesson must point to a unique content file.");
+    contentPaths.add(lesson.contentPath);
+  });
+  detectPrerequisiteCycles(lessons, issues);
   return issues;
 }
 
@@ -248,7 +255,7 @@ export function parseCurriculumManifest(input: unknown): CurriculumManifest {
   const issues = validateCurriculumManifest(input);
   if (issues.length > 0) {
     const details = issues.map((issue) => `${issue.path}: ${issue.message}`).join("\n");
-    throw new Error(`Invalid curriculum manifest ( ${issues.length} issue(s) ):\n${details}`);
+    throw new Error(`Invalid curriculum manifest (${issues.length} issue(s)):\n${details}`);
   }
   return input as CurriculumManifest;
 }
