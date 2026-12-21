@@ -51,8 +51,6 @@ export function createTopologicalSortTrace(
   if (algorithm !== "kahn" && algorithm !== "dfs") throw new Error("Unsupported topological sorting algorithm.");
   validate(graph);
   const ids = graph.nodes.map((node) => node.id);
-  const nodeById = new Map(model.nodes.map((node) => [node.id, node]));
-  const edgeById = new Map(model.edges.map((edge) => [edge.id, edge]));
   const adjacency = new Map(ids.map((id) => [id, [] as GraphInput["edges"]]));
   const indegree: Record<string, number> = Object.fromEntries(ids.map((id) => [id, 0]));
   for (const edge of graph.edges) {
@@ -75,6 +73,8 @@ export function createTopologicalSortTrace(
     blockedNodeIds: [],
     currentNodeId: null,
   };
+  const nodeById = new Map(model.nodes.map((node) => [node.id, node]));
+  const edgeById = new Map(model.edges.map((edge) => [edge.id, edge]));
   const initialModel = clone(model);
   const events: VisualizationEvent<GraphVisualizationModel>[] = [];
   let comparisons = 0;
