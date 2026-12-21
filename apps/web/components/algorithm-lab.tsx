@@ -34,24 +34,19 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
   const maxMagnitude = Math.max(1, ...visibleValues.map((value) => Math.abs(value)));
 
   useEffect(() => {
-    setPlaying(false);
-    setStep(0);
-  }, [algorithm, values, target]);
-
-  useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => {
-      setStep((current) => Math.min(current + 1, trace.events.length));
+    const timer = window.setTimeout(() => {
+      const nextStep = Math.min(step + 1, trace.events.length);
+      setStep(nextStep);
+      if (nextStep >= trace.events.length) setPlaying(false);
     }, speed);
-    return () => window.clearInterval(timer);
-  }, [playing, speed, trace.events.length]);
-
-  useEffect(() => {
-    if (playing && step >= trace.events.length) setPlaying(false);
-  }, [playing, step, trace.events.length]);
+    return () => window.clearTimeout(timer);
+  }, [playing, step, speed, trace.events.length]);
 
   function randomize() {
     const next = Array.from({ length: 8 }, () => Math.floor(Math.random() * 90) + 10);
+    setPlaying(false);
+    setStep(0);
     setValues(algorithm === "binary-search" ? [...next].sort((a, b) => a - b) : next);
   }
 
@@ -98,7 +93,7 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
 
         {isSearching ? (
           <label className="lab-target-control">Target value
-            <input aria-label="Target value" type="number" value={target} onChange={(e) => setTarget(e.target.value)} />
+            <input aria-label="Target value" type="number" value={target} onChange={(e) => { setPlaying(false); setStep(0); setTarget(e.target.value); }} />
           </label>
         ) : null}
 
