@@ -7,6 +7,7 @@ import {
   Menu,
   Moon,
   Network,
+  Search,
   Sun,
   X,
 } from "lucide-react";
@@ -44,6 +45,9 @@ export function SiteHeader() {
         >
           <Link className="nav-link" href="/courses/dsa" onClick={closeMenu}>
             Courses
+          </Link>
+          <Link className="nav-link" href="/search" onClick={closeMenu}>
+            <Search aria-hidden="true" size={14} /> Search
           </Link>
           <Link className="nav-link" href="/#method" onClick={closeMenu}>
             Method
