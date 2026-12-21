@@ -106,34 +106,41 @@
       "id": "dsa-module-04",
       "courseId": "dsa",
       "domainId": "dsa-domain-graph-theory",
-      "slug": "graphs-and-graph-algorithms",
-      "title": "Graphs and graph algorithms",
-      "description": "Represent and solve connectivity, traversal, path, and optimisation problems.",
+      "slug": "graph-theory-and-traversal",
+      "title": "Graph Theory and Traversal",
+      "description": "Model relationships, networks, reachability, and traversal algorithms.",
       "sequence": 1,
       "level": "Advanced",
       "topicLabels": [
+        "Graph fundamentals",
         "Representations",
         "BFS",
         "DFS",
-        "Shortest paths",
-        "MST",
-        "Topological sort"
+        "Connectivity",
+        "Cycle detection",
+        "DAGs",
+        "Topological sorting"
       ]
     },
     {
       "id": "dsa-module-05",
       "courseId": "dsa",
-      "domainId": "dsa-domain-algorithm-design",
-      "slug": "algorithmic-paradigms",
-      "title": "Algorithmic paradigms",
-      "description": "Recognise and apply reusable strategies for constructing algorithms.",
-      "sequence": 1,
+      "domainId": "dsa-domain-graph-theory",
+      "slug": "graph-optimisation",
+      "title": "Graph Optimisation",
+      "description": "Solve shortest-path and network connectivity optimisation problems.",
+      "sequence": 2,
       "level": "Advanced",
       "topicLabels": [
-        "Divide and conquer",
-        "Greedy",
-        "Backtracking",
-        "Dynamic programming"
+        "Weighted graphs",
+        "Shortest paths",
+        "Dijkstra",
+        "Bellman-Ford",
+        "Floyd-Warshall",
+        "Minimum spanning trees",
+        "Disjoint Set Union",
+        "Prim",
+        "Kruskal"
       ]
     },
     {
@@ -141,15 +148,18 @@
       "courseId": "dsa",
       "domainId": "dsa-domain-algorithm-design",
       "slug": "advanced-problem-solving",
-      "title": "Advanced problem solving",
-      "description": "Develop stronger techniques for strings, range queries, and amortised reasoning.",
-      "sequence": 2,
+      "title": "Algorithm Design and Advanced Problem Solving",
+      "description": "Develop and prove reusable algorithmic strategies and advanced data-query techniques.",
+      "sequence": 1,
       "level": "Advanced",
       "topicLabels": [
-        "String algorithms",
+        "Greedy algorithms",
+        "Backtracking",
+        "Dynamic programming",
+        "String matching",
         "Range queries",
-        "Disjoint sets",
-        "Amortized analysis"
+        "Amortized analysis",
+        "Computational complexity"
       ]
     }
   ],
@@ -182,7 +192,7 @@
       "slug": "asymptotic-analysis",
       "title": "Asymptotic analysis and growth",
       "summary": "Compare algorithms by how resource requirements grow as input size increases.",
-      "sequence": 2,
+      "sequence": 3,
       "difficulty": "Introductory",
       "estimatedMinutes": 35,
       "conceptIds": [
@@ -191,7 +201,7 @@
         "asymptotic-notation"
       ],
       "prerequisiteLessonIds": [
-        "dsa-lesson-problem-modelling"
+        "dsa-lesson-f02"
       ],
       "contentPath": "courses/dsa/lessons/asymptotic-analysis.mdx",
       "status": "published"
@@ -204,7 +214,7 @@
       "slug": "correctness-and-invariants",
       "title": "Correctness, invariants, and proof",
       "summary": "Move beyond examples and build arguments that an algorithm is correct for every valid input.",
-      "sequence": 3,
+      "sequence": 5,
       "difficulty": "Intermediate",
       "estimatedMinutes": 40,
       "conceptIds": [
@@ -213,7 +223,8 @@
         "postcondition"
       ],
       "prerequisiteLessonIds": [
-        "dsa-lesson-problem-modelling"
+        "dsa-lesson-problem-modelling",
+        "dsa-lesson-f02"
       ],
       "contentPath": "courses/dsa/lessons/correctness-and-invariants.mdx",
       "status": "published"
@@ -226,7 +237,7 @@
       "slug": "arrays",
       "title": "Arrays: contiguous storage and indexed access",
       "summary": "Understand array memory layout, indexed access, insertion costs, and the assumptions behind constant-time access.",
-      "sequence": 1,
+      "sequence": 2,
       "difficulty": "Introductory",
       "estimatedMinutes": 30,
       "conceptIds": [
@@ -235,11 +246,1273 @@
         "random-access"
       ],
       "prerequisiteLessonIds": [
-        "dsa-lesson-problem-modelling",
+        "dsa-lesson-ds01",
         "dsa-lesson-asymptotic-analysis"
       ],
       "contentPath": "courses/dsa/lessons/arrays.mdx",
       "status": "published"
+    },
+    {
+      "id": "dsa-lesson-f02",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "mathematical-foundations-for-dsa",
+      "title": "Mathematical Foundations for DSA",
+      "summary": "Use sets, functions, relations, logarithms, summations, and basic proof language.",
+      "sequence": 3,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "f02"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-problem-modelling"
+      ],
+      "contentPath": "courses/dsa/lessons/f02-mathematical-foundations-for-dsa.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-f04",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "time-and-space-complexity",
+      "title": "Time and Space Complexity",
+      "summary": "Analyse loops, nested loops, recursion, and auxiliary memory.",
+      "sequence": 4,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "f04"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-asymptotic-analysis"
+      ],
+      "contentPath": "courses/dsa/lessons/f04-time-and-space-complexity.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-f06",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "recursion-and-the-call-stack",
+      "title": "Recursion and the Call Stack",
+      "summary": "Design recursive solutions with valid base and progress cases.",
+      "sequence": 5,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "f06"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f02",
+        "dsa-lesson-correctness-invariants"
+      ],
+      "contentPath": "courses/dsa/lessons/f06-recursion-and-the-call-stack.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-f07",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "recurrence-relations",
+      "title": "Recurrence Relations",
+      "summary": "Derive and solve recurrences using expansion, substitution, and the Master Theorem where applicable.",
+      "sequence": 6,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "f07"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-asymptotic-analysis",
+        "dsa-lesson-f06"
+      ],
+      "contentPath": "courses/dsa/lessons/f07-recurrence-relations.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-f08",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "searching-algorithms",
+      "title": "Searching Algorithms",
+      "summary": "Derive linear and binary search and state their preconditions.",
+      "sequence": 7,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "f08"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-asymptotic-analysis",
+        "dsa-lesson-correctness-invariants"
+      ],
+      "contentPath": "courses/dsa/lessons/f08-searching-algorithms.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-f09",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "sorting-fundamentals",
+      "title": "Sorting Fundamentals",
+      "summary": "Explain comparison sorting, stability, in-place behaviour, and lower bounds.",
+      "sequence": 8,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "f09"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-asymptotic-analysis",
+        "dsa-lesson-correctness-invariants"
+      ],
+      "contentPath": "courses/dsa/lessons/f09-sorting-fundamentals.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-f10",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "elementary-sorting-algorithms",
+      "title": "Elementary Sorting Algorithms",
+      "summary": "Derive Bubble, Selection, and Insertion Sort.",
+      "sequence": 9,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "f10"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f04",
+        "dsa-lesson-correctness-invariants",
+        "dsa-lesson-f09"
+      ],
+      "contentPath": "courses/dsa/lessons/f10-elementary-sorting-algorithms.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-f11",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "divide-and-conquer",
+      "title": "Divide and Conquer",
+      "summary": "Decompose problems and analyse recursive subproblems.",
+      "sequence": 10,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "f11"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f06",
+        "dsa-lesson-f07"
+      ],
+      "contentPath": "courses/dsa/lessons/f11-divide-and-conquer.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-f12",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "efficient-comparison-sorting",
+      "title": "Efficient Comparison Sorting",
+      "summary": "Derive Merge Sort and Quick Sort, including partitioning and worst-case behaviour.",
+      "sequence": 11,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "f12"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f07",
+        "dsa-lesson-f09",
+        "dsa-lesson-f11"
+      ],
+      "contentPath": "courses/dsa/lessons/f12-efficient-comparison-sorting.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ds01",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "memory-representation-and-references",
+      "title": "Memory Representation and References",
+      "summary": "Explain addresses, contiguous storage, references, and pointer-based links.",
+      "sequence": 2,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "ds01"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f02",
+        "dsa-lesson-asymptotic-analysis"
+      ],
+      "contentPath": "courses/dsa/lessons/ds01-memory-representation-and-references.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ds03",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "dynamic-arrays",
+      "title": "Dynamic Arrays",
+      "summary": "Explain capacity, resizing, and amortized append complexity.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "ds03"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-arrays",
+        "dsa-lesson-f04"
+      ],
+      "contentPath": "courses/dsa/lessons/ds03-dynamic-arrays.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ds04",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "strings",
+      "title": "Strings",
+      "summary": "Explain string representation, immutability trade-offs, and common operations.",
+      "sequence": 4,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "ds04"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-arrays"
+      ],
+      "contentPath": "courses/dsa/lessons/ds04-strings.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ds05",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "linked-lists",
+      "title": "Linked Lists",
+      "summary": "Implement singly and doubly linked lists and analyse operation costs.",
+      "sequence": 5,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "ds05"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ds01",
+        "dsa-lesson-asymptotic-analysis"
+      ],
+      "contentPath": "courses/dsa/lessons/ds05-linked-lists.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ds06",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "stacks",
+      "title": "Stacks",
+      "summary": "Implement a stack and apply LIFO reasoning to parsing and call execution.",
+      "sequence": 6,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "ds06"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-arrays",
+        "dsa-lesson-correctness-invariants"
+      ],
+      "contentPath": "courses/dsa/lessons/ds06-stacks.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ds07",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "queues-circular-queues-and-deques",
+      "title": "Queues, Circular Queues, and Deques",
+      "summary": "Implement FIFO and double-ended operations without confusing capacity and occupancy.",
+      "sequence": 7,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "ds07"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-arrays",
+        "dsa-lesson-ds03"
+      ],
+      "contentPath": "courses/dsa/lessons/ds07-queues-circular-queues-and-deques.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ds08",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "hashing-fundamentals",
+      "title": "Hashing Fundamentals",
+      "summary": "Explain hash functions, key distribution, and the role of load factor.",
+      "sequence": 8,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "ds08"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-arrays",
+        "dsa-lesson-asymptotic-analysis"
+      ],
+      "contentPath": "courses/dsa/lessons/ds08-hashing-fundamentals.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ds09",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "collision-resolution",
+      "title": "Collision Resolution",
+      "summary": "Implement chaining and open addressing; compare probing strategies.",
+      "sequence": 9,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "ds09"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ds08"
+      ],
+      "contentPath": "courses/dsa/lessons/ds09-collision-resolution.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ds10",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "hash-table-engineering",
+      "title": "Hash Table Engineering",
+      "summary": "Explain resizing, tombstones, expected versus worst-case costs, and amortized behaviour.",
+      "sequence": 10,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "ds10"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ds03",
+        "dsa-lesson-ds09"
+      ],
+      "contentPath": "courses/dsa/lessons/ds10-hash-table-engineering.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr01",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "tree-fundamentals",
+      "title": "Tree Fundamentals",
+      "summary": "Explain tree terminology, structural properties, and representations.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "tr01"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ds01",
+        "dsa-lesson-asymptotic-analysis"
+      ],
+      "contentPath": "courses/dsa/lessons/tr01-tree-fundamentals.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr02",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "binary-trees",
+      "title": "Binary Trees",
+      "summary": "Distinguish structural forms and derive height-related properties.",
+      "sequence": 2,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "tr02"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr01"
+      ],
+      "contentPath": "courses/dsa/lessons/tr02-binary-trees.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr03",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "tree-traversals",
+      "title": "Tree Traversals",
+      "summary": "Derive preorder, inorder, postorder, and level-order traversal.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "tr03"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr02",
+        "dsa-lesson-f06",
+        "dsa-lesson-ds06",
+        "dsa-lesson-ds07"
+      ],
+      "contentPath": "courses/dsa/lessons/tr03-tree-traversals.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr04",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "binary-search-trees",
+      "title": "Binary Search Trees",
+      "summary": "Implement search and insertion and prove the ordering invariant.",
+      "sequence": 4,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "tr04"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr02",
+        "dsa-lesson-tr03",
+        "dsa-lesson-correctness-invariants"
+      ],
+      "contentPath": "courses/dsa/lessons/tr04-binary-search-trees.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr05",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "bst-deletion-and-complexity",
+      "title": "BST Deletion and Complexity",
+      "summary": "Implement deletion cases and analyse balanced versus degenerate shapes.",
+      "sequence": 5,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "tr05"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr04"
+      ],
+      "contentPath": "courses/dsa/lessons/tr05-bst-deletion-and-complexity.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr06",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "balanced-search-tree-fundamentals",
+      "title": "Balanced Search Tree Fundamentals",
+      "summary": "Explain why height control is necessary and compare balancing strategies.",
+      "sequence": 6,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "tr06"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr05"
+      ],
+      "contentPath": "courses/dsa/lessons/tr06-balanced-search-tree-fundamentals.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr07",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "avl-trees",
+      "title": "AVL Trees",
+      "summary": "Explain balance factors and derive single and double rotations.",
+      "sequence": 7,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "tr07"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr06"
+      ],
+      "contentPath": "courses/dsa/lessons/tr07-avl-trees.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr08",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "red-black-trees",
+      "title": "Red-Black Trees",
+      "summary": "Explain colouring invariants and how they bound tree height.",
+      "sequence": 8,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "tr08"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr06"
+      ],
+      "contentPath": "courses/dsa/lessons/tr08-red-black-trees.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr09",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "binary-heaps",
+      "title": "Binary Heaps",
+      "summary": "Derive complete-tree array indexing and the heap-order invariant.",
+      "sequence": 9,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "tr09"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr02",
+        "dsa-lesson-arrays"
+      ],
+      "contentPath": "courses/dsa/lessons/tr09-binary-heaps.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr10",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "heap-operations-and-build-heap",
+      "title": "Heap Operations and Build-Heap",
+      "summary": "Derive sift-up, sift-down, extract-root, and linear-time bottom-up heap construction.",
+      "sequence": 10,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "tr10"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr09",
+        "dsa-lesson-f04"
+      ],
+      "contentPath": "courses/dsa/lessons/tr10-heap-operations-and-build-heap.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr11",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "priority-queues",
+      "title": "Priority Queues",
+      "summary": "Distinguish the abstract data type from heap-based and alternative implementations.",
+      "sequence": 11,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "tr11"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr09",
+        "dsa-lesson-tr10"
+      ],
+      "contentPath": "courses/dsa/lessons/tr11-priority-queues.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr12",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "tries-and-prefix-structures",
+      "title": "Tries and Prefix Structures",
+      "summary": "Implement prefix lookup and analyse space and lookup trade-offs.",
+      "sequence": 12,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "tr12"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ds04",
+        "dsa-lesson-tr01"
+      ],
+      "contentPath": "courses/dsa/lessons/tr12-tries-and-prefix-structures.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-gr01",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "graph-fundamentals",
+      "title": "Graph Fundamentals",
+      "summary": "Explain vertices, edges, degree, paths, cycles, and graph families.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "gr01"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-problem-modelling",
+        "dsa-lesson-f02"
+      ],
+      "contentPath": "courses/dsa/lessons/gr01-graph-fundamentals.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-gr02",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "graph-representations",
+      "title": "Graph Representations",
+      "summary": "Compare adjacency lists, matrices, and edge lists by operation and space cost.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "gr02"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr01",
+        "dsa-lesson-arrays"
+      ],
+      "contentPath": "courses/dsa/lessons/gr02-graph-representations.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-gr03",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "traversal-state-and-invariants",
+      "title": "Traversal State and Invariants",
+      "summary": "Explain visited, frontier, discovery, and traversal correctness.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "gr03"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr02",
+        "dsa-lesson-ds06",
+        "dsa-lesson-ds07",
+        "dsa-lesson-correctness-invariants"
+      ],
+      "contentPath": "courses/dsa/lessons/gr03-traversal-state-and-invariants.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-gr04",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "breadth-first-search",
+      "title": "Breadth-First Search",
+      "summary": "Derive BFS and prove shortest-path distances in unweighted graphs.",
+      "sequence": 4,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "gr04"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr03"
+      ],
+      "contentPath": "courses/dsa/lessons/gr04-breadth-first-search.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-gr05",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "depth-first-search",
+      "title": "Depth-First Search",
+      "summary": "Derive iterative and recursive DFS and explain discovery/finish states.",
+      "sequence": 5,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "gr05"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr03",
+        "dsa-lesson-f06"
+      ],
+      "contentPath": "courses/dsa/lessons/gr05-depth-first-search.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-gr06",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "connectivity-and-components",
+      "title": "Connectivity and Components",
+      "summary": "Find reachable sets and connected components.",
+      "sequence": 6,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "gr06"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr04",
+        "dsa-lesson-gr05"
+      ],
+      "contentPath": "courses/dsa/lessons/gr06-connectivity-and-components.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-gr07",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "cycle-detection",
+      "title": "Cycle Detection",
+      "summary": "Detect cycles in directed and undirected graphs.",
+      "sequence": 7,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "gr07"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr05"
+      ],
+      "contentPath": "courses/dsa/lessons/gr07-cycle-detection.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-gr08",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "directed-acyclic-graphs",
+      "title": "Directed Acyclic Graphs",
+      "summary": "Explain DAG properties and dependency ordering.",
+      "sequence": 8,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "gr08"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr01",
+        "dsa-lesson-gr07"
+      ],
+      "contentPath": "courses/dsa/lessons/gr08-directed-acyclic-graphs.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-gr09",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "topological-sorting",
+      "title": "Topological Sorting",
+      "summary": "Derive Kahn's algorithm and DFS finishing-order method.",
+      "sequence": 9,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "gr09"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr05",
+        "dsa-lesson-gr08"
+      ],
+      "contentPath": "courses/dsa/lessons/gr09-topological-sorting.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-go01",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-05",
+      "slug": "weighted-graphs-and-path-costs",
+      "title": "Weighted Graphs and Path Costs",
+      "summary": "Model weighted paths and distinguish path cost from hop count.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "go01"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr02"
+      ],
+      "contentPath": "courses/dsa/lessons/go01-weighted-graphs-and-path-costs.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-go02",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-05",
+      "slug": "shortest-path-foundations-and-relaxation",
+      "title": "Shortest-Path Foundations and Relaxation",
+      "summary": "Explain relaxation, path optimality, and predecessor reconstruction.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "go02"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-go01",
+        "dsa-lesson-gr04",
+        "dsa-lesson-correctness-invariants"
+      ],
+      "contentPath": "courses/dsa/lessons/go02-shortest-path-foundations-and-relaxation.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-go03",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-05",
+      "slug": "dijkstra-s-algorithm",
+      "title": "Dijkstra's Algorithm",
+      "summary": "Derive the greedy invariant and explain the non-negative-weight precondition.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "go03"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-go02",
+        "dsa-lesson-tr11"
+      ],
+      "contentPath": "courses/dsa/lessons/go03-dijkstra-s-algorithm.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-go04",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-05",
+      "slug": "bellman-ford",
+      "title": "Bellman-Ford",
+      "summary": "Derive repeated relaxation and reachable negative-cycle detection.",
+      "sequence": 4,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "go04"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-go02"
+      ],
+      "contentPath": "courses/dsa/lessons/go04-bellman-ford.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-go05",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-05",
+      "slug": "floyd-warshall",
+      "title": "Floyd-Warshall",
+      "summary": "Derive the all-pairs dynamic-programming recurrence and negative-cycle effects.",
+      "sequence": 5,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "go05"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-go01",
+        "dsa-lesson-f07"
+      ],
+      "contentPath": "courses/dsa/lessons/go05-floyd-warshall.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-go06",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-05",
+      "slug": "minimum-spanning-tree-fundamentals",
+      "title": "Minimum Spanning Tree Fundamentals",
+      "summary": "Define spanning trees, forests, cut and cycle properties.",
+      "sequence": 6,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "go06"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr01",
+        "dsa-lesson-go01",
+        "dsa-lesson-correctness-invariants"
+      ],
+      "contentPath": "courses/dsa/lessons/go06-minimum-spanning-tree-fundamentals.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-go07",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-05",
+      "slug": "disjoint-set-union",
+      "title": "Disjoint Set Union",
+      "summary": "Implement find/union, path compression, and union by rank/size.",
+      "sequence": 7,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "go07"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-arrays",
+        "dsa-lesson-f04"
+      ],
+      "contentPath": "courses/dsa/lessons/go07-disjoint-set-union.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-go08",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-05",
+      "slug": "prim-s-algorithm",
+      "title": "Prim's Algorithm",
+      "summary": "Derive the cut-based greedy expansion using a priority queue.",
+      "sequence": 8,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "go08"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-go06",
+        "dsa-lesson-tr11"
+      ],
+      "contentPath": "courses/dsa/lessons/go08-prim-s-algorithm.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-go09",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-05",
+      "slug": "kruskal-s-algorithm",
+      "title": "Kruskal's Algorithm",
+      "summary": "Derive edge selection using cycle avoidance and DSU.",
+      "sequence": 9,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "go09"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-go06",
+        "dsa-lesson-go07"
+      ],
+      "contentPath": "courses/dsa/lessons/go09-kruskal-s-algorithm.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad01",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "greedy-algorithm-foundations",
+      "title": "Greedy Algorithm Foundations",
+      "summary": "Identify candidate greedy choices and test whether local choices can be globally optimal.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "ad01"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-correctness-invariants",
+        "dsa-lesson-f11"
+      ],
+      "contentPath": "courses/dsa/lessons/ad01-greedy-algorithm-foundations.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad02",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "greedy-correctness-proofs",
+      "title": "Greedy Correctness Proofs",
+      "summary": "Use exchange arguments, stays-ahead arguments, and cut properties.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "ad02"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ad01",
+        "dsa-lesson-go06"
+      ],
+      "contentPath": "courses/dsa/lessons/ad02-greedy-correctness-proofs.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad03",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "backtracking",
+      "title": "Backtracking",
+      "summary": "Model state-space search and apply safe pruning.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "ad03"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f06",
+        "dsa-lesson-ds06"
+      ],
+      "contentPath": "courses/dsa/lessons/ad03-backtracking.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad04",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "dynamic-programming-foundations",
+      "title": "Dynamic Programming Foundations",
+      "summary": "Identify optimal substructure and overlapping subproblems.",
+      "sequence": 4,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "ad04"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f06",
+        "dsa-lesson-f07"
+      ],
+      "contentPath": "courses/dsa/lessons/ad04-dynamic-programming-foundations.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad05",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "memoization",
+      "title": "Memoization",
+      "summary": "Derive top-down DP states and cache dependencies.",
+      "sequence": 5,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "ad05"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ad04"
+      ],
+      "contentPath": "courses/dsa/lessons/ad05-memoization.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad06",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "tabulation",
+      "title": "Tabulation",
+      "summary": "Derive bottom-up evaluation order and boundary conditions.",
+      "sequence": 6,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "ad06"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ad04"
+      ],
+      "contentPath": "courses/dsa/lessons/ad06-tabulation.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad07",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "dp-optimisation",
+      "title": "DP Optimisation",
+      "summary": "Reduce state space and memory where dependency structure permits.",
+      "sequence": 7,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "ad07"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ad05",
+        "dsa-lesson-ad06",
+        "dsa-lesson-f04"
+      ],
+      "contentPath": "courses/dsa/lessons/ad07-dp-optimisation.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad08",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "string-matching",
+      "title": "String Matching",
+      "summary": "Derive naive matching, prefix-function reasoning, and KMP.",
+      "sequence": 8,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "ad08"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ds04",
+        "dsa-lesson-correctness-invariants"
+      ],
+      "contentPath": "courses/dsa/lessons/ad08-string-matching.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad09",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "range-queries",
+      "title": "Range Queries",
+      "summary": "Derive prefix sums, Fenwick trees, and segment trees for different update/query models.",
+      "sequence": 9,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "ad09"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-arrays",
+        "dsa-lesson-f04"
+      ],
+      "contentPath": "courses/dsa/lessons/ad09-range-queries.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad10",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "amortized-analysis",
+      "title": "Amortized Analysis",
+      "summary": "Apply aggregate, accounting, and potential methods.",
+      "sequence": 10,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "ad10"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-asymptotic-analysis",
+        "dsa-lesson-f04",
+        "dsa-lesson-ds03"
+      ],
+      "contentPath": "courses/dsa/lessons/ad10-amortized-analysis.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad11",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "computational-complexity-and-np-completeness",
+      "title": "Computational Complexity and NP-Completeness",
+      "summary": "Explain P, NP, reductions, and what NP-completeness does and does not imply.",
+      "sequence": 11,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "ad11"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f02",
+        "dsa-lesson-asymptotic-analysis"
+      ],
+      "contentPath": "courses/dsa/lessons/ad11-computational-complexity-and-np-completeness.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-ad12",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-06",
+      "slug": "integrated-problem-solving-strategy",
+      "title": "Integrated Problem-Solving Strategy",
+      "summary": "Select structures and paradigms, justify trade-offs, and defend a complete solution.",
+      "sequence": 12,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "ad12"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f12",
+        "dsa-lesson-ds10",
+        "dsa-lesson-tr12",
+        "dsa-lesson-gr09",
+        "dsa-lesson-go09",
+        "dsa-lesson-ad07",
+        "dsa-lesson-ad10",
+        "dsa-lesson-ad11"
+      ],
+      "contentPath": "courses/dsa/lessons/ad12-integrated-problem-solving-strategy.mdx",
+      "status": "draft"
     }
   ]
 }
