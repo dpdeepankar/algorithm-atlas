@@ -18,6 +18,7 @@ test.describe("M5 interactive algorithm labs", () => {
     await expect(page.getByRole("button", { name: "Previous" })).toBeEnabled();
     await page.getByRole("button", { name: "Previous" }).click();
     await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
     await expect(page.getByText(/Execution complete\./)).toBeVisible({ timeout: 15000 });
     await expect(page.getByText("Sorted correctly")).toBeVisible();
@@ -31,6 +32,7 @@ test.describe("M5 interactive algorithm labs", () => {
     await page.getByLabel("Target value").fill("46");
     await page.getByRole("button", { name: "Next" }).click();
     await expect(page.getByText(/Check middle index/)).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
     await expect(page.getByText("Target found")).toBeVisible({ timeout: 10000 });
   });

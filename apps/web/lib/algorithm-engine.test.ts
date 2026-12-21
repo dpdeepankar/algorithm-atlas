@@ -3,6 +3,13 @@ import { createSearchingTrace, createSortingTrace } from "../../../packages/algo
 
 const input = [7, 3, 9, 1, 5];
 
+function permutations(values: number[]): number[][] {
+  if (values.length <= 1) return [values];
+  return values.flatMap((value, index) =>
+    permutations([...values.slice(0, index), ...values.slice(index + 1)]).map((rest) => [value, ...rest]),
+  );
+}
+
 describe("sorting trace engine", () => {
   it.each(["bubble-sort", "selection-sort", "insertion-sort"] as const)(
     "%s sorts values without mutating the caller input",
@@ -18,10 +25,25 @@ describe("sorting trace engine", () => {
     },
   );
 
+  it.each(["bubble-sort", "selection-sort", "insertion-sort"] as const)(
+    "%s sorts every permutation of five distinct values",
+    (algorithm) => {
+      for (const permutation of permutations([1, 2, 3, 4, 5])) {
+        expect(createSortingTrace(algorithm, permutation).result).toEqual([1, 2, 3, 4, 5]);
+      }
+    },
+  );
+
   it("produces deterministic event sequences", () => {
     expect(createSortingTrace("insertion-sort", input)).toEqual(
       createSortingTrace("insertion-sort", input),
     );
+  });
+
+  it("keeps event snapshots independent from later state changes", () => {
+    const trace = createSortingTrace("bubble-sort", [3, 1, 2]);
+    expect(trace.events[0].values).toEqual([3, 1, 2]);
+    expect(trace.events[1].values).not.toBe(trace.events[0].values);
   });
 
   it("handles duplicates and already sorted input", () => {
@@ -48,9 +70,14 @@ describe("search trace engine", () => {
     expect(trace.events.some((event) => event.type === "found" && event.indices[0] === 3)).toBe(true);
   });
 
-  it("reports missing values and rejects unsorted binary-search input", () => {
+  it("reports missing values without counting a mutation", () => {
     const trace = createSearchingTrace("linear-search", input, 100);
-    expect(trace.events.some((event) => event.message.includes("was not found"))).toBe(true);
+    expect(trace.events.some((event) => event.type === "not-found")).toBe(true);
+    expect(trace.writes).toBe(0);
+  });
+
+  it("rejects unsorted binary-search input and non-finite targets", () => {
     expect(() => createSearchingTrace("binary-search", input, 7)).toThrow(/sorted in ascending order/);
+    expect(() => createSearchingTrace("linear-search", input, Number.NaN)).toThrow(/finite number/);
   });
 });

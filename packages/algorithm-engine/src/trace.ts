@@ -12,7 +12,8 @@ export function createEventRecorder(initialValues: number[]) {
     message: string,
   ) {
     if (type === "compare") comparisons += 1;
-    if (type === "swap" || type === "write") writes += type === "swap" ? 2 : 1;
+    if (type === "swap") writes += 2;
+    if (type === "write") writes += 1;
     events.push({
       sequence: events.length,
       type,

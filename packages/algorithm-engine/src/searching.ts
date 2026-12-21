@@ -41,7 +41,7 @@ export function createSearchingTrace(
     }
   }
 
-  if (!found) recorder.record("write", values, [], `Target ${target} was not found.`);
+  if (!found) recorder.record("not-found", values, [], `Target ${target} was not found.`);
   const completed = recorder.finish(values);
   return {
     algorithm,

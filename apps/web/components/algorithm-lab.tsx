@@ -30,6 +30,7 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
   const activeIndices = event?.indices ?? [];
   const isSearching = algorithm === "linear-search" || algorithm === "binary-search";
   const complete = step >= trace.events.length;
+  const targetFound = trace.events.some((item) => item.type === "found");
 
   useEffect(() => {
     setPlaying(false);
@@ -130,8 +131,9 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
         <div className="lab-metrics">
           <span><strong>{event?.comparisons ?? 0}</strong> comparisons</span>
           <span><strong>{event?.writes ?? 0}</strong> writes / swaps</span>
-          {event?.type === "found" ? <span className="lab-result-found">Target found</span> : null}
+          {targetFound ? <span className="lab-result-found">Target found</span> : null}
           {complete && algorithm.endsWith("sort") ? <span className="lab-result-found">Sorted correctly</span> : null}
+          {complete && isSearching && !targetFound ? <span>Target not found</span> : null}
         </div>
       </section>
 

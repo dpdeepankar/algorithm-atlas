@@ -1,7 +1,7 @@
 export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sort";
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
-export type TraceEventType = "compare" | "swap" | "write" | "found" | "complete";
+export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
   sequence: number;
