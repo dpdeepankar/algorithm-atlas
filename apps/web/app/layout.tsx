@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,14 +9,27 @@ export const metadata: Metadata = {
   },
   description:
     "A rigorous, interactive learning environment for data structures, algorithms, and computer science.",
+  applicationName: "Algorithm Atlas",
+  keywords: [
+    "data structures",
+    "algorithms",
+    "computer science",
+    "interactive learning",
+    "algorithm visualization",
+  ],
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
