@@ -108,3 +108,59 @@ test.describe("M5.1 reproducible seeded input", () => {
     await expect.poll(() => readValues(page)).toEqual(initial);
   });
 });
+
+
+test.describe("M6 generic visualization and tree lab", () => {
+  test("catalogue exposes the tree lab", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("heading", { name: "Trees" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Binary Search Tree/ })).toHaveAttribute("href", "/labs/binary-search-tree");
+  });
+
+  test("BST lab steps through comparisons and insertions, then replays", async ({ page }) => {
+    await page.goto("/labs/binary-search-tree");
+    await expect(page.getByRole("heading", { level: 1, name: "Binary Search Tree" })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Binary Search Tree with 0 nodes" })).toHaveCount(0);
+    await expect(page.getByText(/The tree is empty/)).toBeVisible();
+
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByRole("img", { name: "Binary Search Tree with 1 nodes" })).toBeVisible();
+    await expect(page.getByText(/Insert 50 as the root node/)).toBeVisible();
+
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText(/Compare 30 with node 50/)).toBeVisible();
+
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Tree contains 7 nodes")).toBeVisible({ timeout: 15000 });
+    await page.getByRole("button", { name: "Replay" }).click();
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+  });
+
+  test("BST lab supports user insertions and reports duplicates", async ({ page }) => {
+    await page.goto("/labs/binary-search-tree");
+    await page.getByLabel("Value to insert").fill("55");
+    await page.getByRole("button", { name: "Insert value" }).click();
+    await expect(page.getByText("Insertion order: 50 → 30 → 70 → 20 → 40 → 60 → 80 → 55")).toBeVisible();
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Tree contains 8 nodes")).toBeVisible({ timeout: 15000 });
+
+    await page.getByLabel("Value to insert").fill("55");
+    await page.getByRole("button", { name: "Insert value" }).click();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText(/already exists\. Duplicate insertion is ignored/)).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText("Tree contains 8 nodes")).toBeVisible({ timeout: 10000 });
+  });
+
+  test("tree lab remains within a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/binary-search-tree");
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+    await expect(page.getByRole("button", { name: "Next" })).toBeVisible();
+  });
+});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, toArrayVisualizationTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -116,5 +116,57 @@ describe("seeded array input generation", () => {
     [{ seed: 1, size: 8, min: 0, max: Number.MAX_SAFE_INTEGER }, /range/],
   ])("rejects invalid configuration %#", (config, error) => {
     expect(() => generateArrayInput(config)).toThrow(error);
+  });
+});
+
+
+describe("generic visualization trace adapter", () => {
+  it("converts array traces into the shared discriminated visualization model", () => {
+    const source = createSortingTrace("bubble-sort", [3, 1, 2]);
+    const trace = toArrayVisualizationTrace(source);
+    expect(trace.initialModel).toEqual({ kind: "array", values: [3, 1, 2] });
+    expect(trace.events[0].model.kind).toBe("array");
+    expect(trace.events[0].focus.indices).toEqual(source.events[0].indices);
+    expect(trace.finalModel).toEqual({ kind: "array", values: [1, 2, 3] });
+  });
+});
+
+describe("Binary Search Tree trace engine", () => {
+  it("builds the expected ordering and stable parent-child references", () => {
+    const trace = createBinarySearchTreeTrace([50, 30, 70, 20, 40, 60, 80]);
+    const nodes = trace.finalModel.nodes;
+    const byValue = new Map(nodes.map((node) => [node.value, node]));
+    expect(trace.finalModel.kind).toBe("tree");
+    expect(trace.finalModel.rootId).toBe("node-0");
+    expect(byValue.get(50)?.leftId).toBe(byValue.get(30)?.id);
+    expect(byValue.get(50)?.rightId).toBe(byValue.get(70)?.id);
+    expect(byValue.get(30)?.leftId).toBe(byValue.get(20)?.id);
+    expect(byValue.get(30)?.rightId).toBe(byValue.get(40)?.id);
+    expect(byValue.get(70)?.leftId).toBe(byValue.get(60)?.id);
+    expect(byValue.get(70)?.rightId).toBe(byValue.get(80)?.id);
+  });
+
+  it("records semantic comparisons and insertions with independent snapshots", () => {
+    const trace = createBinarySearchTreeTrace([10, 5, 15]);
+    expect(trace.events.map((event) => event.type)).toContain("compare-node");
+    expect(trace.events.map((event) => event.type)).toContain("insert-node");
+    expect(trace.events.at(-1)?.type).toBe("complete");
+    expect(trace.events[0].model.nodes).toHaveLength(1);
+    expect(trace.events[0].model.nodes).not.toBe(trace.events[1].model.nodes);
+  });
+
+  it("ignores duplicate values and records the decision", () => {
+    const trace = createBinarySearchTreeTrace([10, 5, 10]);
+    expect(trace.finalModel.nodes.map((node) => node.value)).toEqual([10, 5]);
+    expect(trace.events.some((event) => event.type === "duplicate-value")).toBe(true);
+  });
+
+  it("does not mutate the caller input and rejects invalid or oversized inputs", () => {
+    const values = [8, 4, 12];
+    createBinarySearchTreeTrace(values);
+    expect(values).toEqual([8, 4, 12]);
+    expect(() => createBinarySearchTreeTrace([])).toThrow(/at least one/);
+    expect(() => createBinarySearchTreeTrace(Array.from({ length: 16 }, (_, index) => index))).toThrow(/15/);
+    expect(() => createBinarySearchTreeTrace([1, Number.POSITIVE_INFINITY])).toThrow(/finite/);
   });
 });

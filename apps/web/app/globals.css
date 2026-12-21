@@ -1255,3 +1255,92 @@ button {
 @media (max-width: 620px) {
   .lab-generation-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* M6 generic tree visualization */
+.tree-canvas {
+  display: flex;
+  min-height: 190px;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  margin-block: 24px;
+  padding: 12px 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+}
+.tree-svg {
+  display: block;
+  width: 100%;
+  max-height: 470px;
+}
+.tree-edge {
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+}
+.tree-node circle {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+.tree-node text {
+  fill: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 650;
+}
+.tree-node.is-focused circle {
+  fill: var(--color-accent-soft);
+  stroke-width: 3;
+}
+.tree-empty-state {
+  display: grid;
+  min-height: 190px;
+  place-items: center;
+  margin-block: 24px;
+  padding: 20px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 8px;
+  color: var(--color-muted);
+  font-size: 13px;
+  text-align: center;
+}
+.tree-input-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.tree-input-controls label {
+  display: flex;
+  min-width: 150px;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+.tree-input-controls input {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font: 12px var(--font-mono);
+}
+.tree-input-controls button {
+  min-height: 38px;
+  padding-inline: 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.tree-insertion-order {
+  margin-top: 12px;
+  color: var(--color-subtle);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}

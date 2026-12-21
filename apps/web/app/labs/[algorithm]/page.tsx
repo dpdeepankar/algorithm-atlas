@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { AlgorithmLab } from "@/components/algorithm-lab";
+import { BinarySearchTreeLab } from "@/components/binary-search-tree-lab";
 import { algorithmDefinitions, getAlgorithmDefinition } from "@/lib/lab-catalog";
 import { ARRAY_GENERATOR_VERSION, generateArrayInput } from "../../../../../packages/algorithm-engine/src";
-import type { ArrayGenerationConfig } from "../../../../../packages/algorithm-engine/src";
+import type { ArrayGenerationConfig, AlgorithmId } from "../../../../../packages/algorithm-engine/src";
 
 type SearchParams = {
   seed?: string | string[];
@@ -83,12 +84,16 @@ export default async function AlgorithmLabPage({
     <>
       <SiteHeader />
       <main id="main-content">
-        <AlgorithmLab
-          key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}
-          algorithm={definition.id}
-          initialConfig={initialGeneration.config}
-          initialGenerationError={initialGeneration.error}
-        />
+        {definition.id === "binary-search-tree" ? (
+          <BinarySearchTreeLab />
+        ) : (
+          <AlgorithmLab
+            key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}
+            algorithm={definition.id as AlgorithmId}
+            initialConfig={initialGeneration.config}
+            initialGenerationError={initialGeneration.error}
+          />
+        )}
       </main>
     </>
   );

@@ -46,6 +46,15 @@ export const algorithmDefinitions: AlgorithmDefinition[] = [
     spaceComplexity: "O(1)",
     requiresSortedInput: true,
   },
+  {
+    id: "binary-search-tree",
+    name: "Binary Search Tree",
+    category: "Trees",
+    description: "Build an ordered tree by comparing each value and following left or right child links.",
+    timeComplexity: "O(log n) average / O(n) worst",
+    spaceComplexity: "O(n)",
+    requiresSortedInput: false,
+  },
 ];
 
 export function getAlgorithmDefinition(id: string) {
