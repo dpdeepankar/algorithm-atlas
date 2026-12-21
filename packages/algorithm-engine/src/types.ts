@@ -75,6 +75,7 @@ export type GraphVisualizationModel = {
   edges: GraphVisualizationEdge[];
   frontier: string[];
   frontierMode: "queue" | "stack";
+  visitedOrder: string[];
 };
 
 export type DPCell = {

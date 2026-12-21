@@ -183,7 +183,7 @@ test.describe("M7 graph traversal labs", () => {
     await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
     await expect(page.getByText("A → B → C → D → E → F → G", { exact: true })).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText("Visited 7 of 7 nodes")).toBeVisible();
+    await expect(page.getByText("Visited 7 of 7 nodes", { exact: true })).toBeVisible();
   });
 
   test("DFS exposes stack state and has a different deterministic order", async ({ page }) => {

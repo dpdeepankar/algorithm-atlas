@@ -56,6 +56,7 @@ function cloneModel(model: GraphVisualizationModel): GraphVisualizationModel {
     edges: model.edges.map((edge) => ({ ...edge })),
     frontier: [...model.frontier],
     frontierMode: model.frontierMode,
+    visitedOrder: [...model.visitedOrder],
   };
 }
 
@@ -82,6 +83,7 @@ export function createGraphTraversalTrace(
     edges: graph.edges.map((edge) => ({ ...edge, status: "unexplored" })),
     frontier: [],
     frontierMode,
+    visitedOrder: [],
   };
   const initialModel = cloneModel(model);
   const events: VisualizationEvent<GraphVisualizationModel>[] = [];
@@ -149,6 +151,7 @@ export function createGraphTraversalTrace(
     }
 
     visited.add(currentId);
+    model.visitedOrder.push(currentId);
     currentNode.status = "visited";
     writes += 1;
     record("visit-node", [currentId], [], "Visit node " + currentNode.label + ".");

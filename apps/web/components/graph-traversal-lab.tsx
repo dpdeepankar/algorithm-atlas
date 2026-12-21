@@ -96,7 +96,7 @@ export function GraphTraversalLab({ algorithm }: { algorithm: GraphTraversalAlgo
   const focusedNodeIds = event?.focus.nodeIds ?? [];
   const focusedEdgeIds = event?.focus.edgeIds ?? [];
   const complete = step >= trace.events.length;
-  const visitedOrder = model.nodes.filter((node) => node.status === "visited").map((node) => node.label);
+  const visitedOrder = model.visitedOrder.map((id) => model.nodes.find((node) => node.id === id)?.label ?? id);
   const frontierLabels = model.frontier.map((id) => model.nodes.find((node) => node.id === id)?.label ?? id);
   const title = algorithm === "breadth-first-search" ? "Breadth-First Search" : "Depth-First Search";
   const structureName = algorithm === "breadth-first-search" ? "Queue (FIFO)" : "Stack (LIFO)";
