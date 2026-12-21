@@ -57,7 +57,9 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
   const next = dsaRegistry.lessons.slice(currentIndex + 1).find((item) => item.status === "published");
   const previousModule = previous ? dsaRegistry.getModule(previous.moduleId) : undefined;
   const nextModule = next ? dsaRegistry.getModule(next.moduleId) : undefined;
-  const headings = source.split("\n").filter((line) => /^##\s+/.test(line)).map((line) => line.replace(/^##\s+/, ""));
+  const firstLine = source.split(/\r?\n/, 1)[0];
+  const lessonBody = firstLine === `# ${lesson.title}` ? source.slice(firstLine.length).replace(/^\r?\n+/, "") : source;
+  const headings = lessonBody.split("\n").filter((line) => /^##\s+/.test(line)).map((line) => line.replace(/^##\s+/, ""));
 
   return (
     <>
@@ -90,7 +92,7 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
               <span><BookOpen size={13} /> Lesson {moduleLessons.findIndex((item) => item.id === lesson.id) + 1} of {moduleLessons.length} in module</span>
             </div>
           </header>
-          <LessonMarkdown source={source} />
+          <LessonMarkdown source={lessonBody} />
           <nav className="lesson-pagination" aria-label="Lesson navigation">
             {previous && previousModule ? <Link href={dsaRegistry.getLessonRoute(previous.id) ?? "#"}><span>← Previous lesson</span><br />{previous.title}</Link> : <span />}
             {next && nextModule ? <Link href={dsaRegistry.getLessonRoute(next.id) ?? "#"}><span>Next lesson →</span><br />{next.title}</Link> : <Link href="/courses/dsa">Back to curriculum →</Link>}
