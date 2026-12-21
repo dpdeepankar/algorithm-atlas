@@ -14,13 +14,13 @@ If duplicates exist, the basic binary-search implementation may return any match
 
 Linear search examines elements from left to right until it finds the target or exhausts the array.
 
-~~~text
+```text
 LINEAR-SEARCH(A, x):
     for i = 0 to length(A) - 1:
         if A[i] == x:
             return i
     return NOT_FOUND
-~~~
+```
 
 ### Worked example
 
@@ -46,7 +46,7 @@ Binary search uses sorted order to eliminate half of the remaining candidates af
 
 Maintain an inclusive candidate interval [low, high]. Initially low = 0 and high = n - 1.
 
-~~~text
+```text
 BINARY-SEARCH(A, x):
     low = 0
     high = length(A) - 1
@@ -62,7 +62,7 @@ BINARY-SEARCH(A, x):
             high = mid - 1
 
     return NOT_FOUND
-~~~
+```
 
 The midpoint expression avoids the potential overflow of adding low and high directly in fixed-width integer languages.
 

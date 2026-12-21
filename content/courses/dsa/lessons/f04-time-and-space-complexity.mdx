@@ -14,10 +14,10 @@ Also identify the operation being counted. Depending on the algorithm, useful ba
 
 Consider a loop that visits every array element once:
 
-~~~text
+```text
 for i = 0 to n - 1:
     inspect A[i]
-~~~
+```
 
 It performs n inspections. Its running time is therefore T(n)=an+b for constants a and b in a simple cost model, which is Θ(n).
 
@@ -53,11 +53,11 @@ The exact counts differ, but the asymptotic class is the same.
 
 Consider:
 
-~~~text
+```text
 i = 1
 while i < n:
     i = i * 2
-~~~
+```
 
 After k iterations, i is 2ᵏ. The loop stops when 2ᵏ ≥ n, so the iteration count is ceil(log₂ n), giving Θ(log n).
 

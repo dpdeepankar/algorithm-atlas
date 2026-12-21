@@ -6,7 +6,7 @@ This lesson derives Bubble Sort, Selection Sort, and Insertion Sort. All three a
 
 Bubble Sort repeatedly compares adjacent elements and swaps them when they are out of order. After one complete pass, the largest value in the unsorted prefix has moved to the final position.
 
-~~~text
+```text
 BUBBLE-SORT(A):
     for end = length(A) - 1 down to 1:
         swapped = false
@@ -16,7 +16,7 @@ BUBBLE-SORT(A):
                 swapped = true
         if not swapped:
             break
-~~~
+```
 
 ### Worked example
 
@@ -49,7 +49,7 @@ The early-exit flag is important. Without it, an already sorted array still goes
 
 Selection Sort divides the array into a sorted prefix and an unsorted suffix. On each pass, it finds the minimum value in the suffix and swaps it into the first unsorted position.
 
-~~~text
+```text
 SELECTION-SORT(A):
     for start = 0 to length(A) - 2:
         minimum = start
@@ -58,7 +58,7 @@ SELECTION-SORT(A):
                 minimum = i
         if minimum != start:
             swap A[start], A[minimum]
-~~~
+```
 
 ### Worked example
 
@@ -87,7 +87,7 @@ Selection Sort does nearly the same number of comparisons regardless of initial 
 
 Insertion Sort grows a sorted prefix. It takes the next value, shifts larger prefix values one position to the right, and inserts the value into the gap.
 
-~~~text
+```text
 INSERTION-SORT(A):
     for i = 1 to length(A) - 1:
         key = A[i]
@@ -96,7 +96,7 @@ INSERTION-SORT(A):
             A[j + 1] = A[j]
             j = j - 1
         A[j + 1] = key
-~~~
+```
 
 ### Worked example
 
