@@ -6,12 +6,12 @@ Make algorithm experiments reproducible across reloads and shareable through a U
 
 ## Generator contract
 
-The framework-independent algorithm engine exports \`generateArrayInput(config)\`:
+The framework-independent algorithm engine exports generateArrayInput(config).
 
-- \`seed\`: unsigned 32-bit integer, including zero.
-- \`size\`: integer from 1 through 40, matching the snapshot trace limit.
-- \`min\` and \`max\`: inclusive safe-integer bounds, with \`min <= max\`.
-- \`generator\`: versioned identifier, currently \`mulberry32-v1\`.
+- seed: unsigned 32-bit integer, including zero.
+- size: integer from 1 through 40, matching the snapshot trace limit.
+- min and max: inclusive safe-integer bounds, with min less than or equal to max.
+- generator: versioned identifier, currently mulberry32-v1.
 
 The generator uses a deterministic Mulberry32 pseudo-random number generator. Equal generator version, seed, size, and bounds produce the same values. The algorithm engine does not use browser APIs or ambient randomness.
 
@@ -21,7 +21,7 @@ The generator identifier is deliberately versioned. If its implementation or int
 
 A lab URL can include:
 
-\`?seed=12345&size=8&min=10&max=99&generator=mulberry32-v1\`
+    ?seed=12345&size=8&min=10&max=99&generator=mulberry32-v1
 
 Opening the URL reconstructs the input. Generating a new input updates the current URL using the History API without a page reload. Existing unrelated query parameters are preserved.
 

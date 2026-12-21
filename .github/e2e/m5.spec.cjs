@@ -49,9 +49,6 @@ test.describe("M5 interactive algorithm labs", () => {
   });
 });
 
-
-const { test, expect } = require("@playwright/test");
-
 test.describe("M5.1 reproducible seeded input", () => {
   async function readValues(page) {
     return page.locator(".lab-array-item strong").allTextContents();
@@ -100,8 +97,6 @@ test.describe("M5.1 reproducible seeded input", () => {
     await expect(page.getByRole("alert")).toContainText("Minimum cannot be greater");
     await expect.poll(() => readValues(page)).toEqual(before);
   });
-});
-
 
   test("displayed default seed matches the initial generated input", async ({ page }) => {
     await page.goto("/labs/bubble-sort");
@@ -110,3 +105,4 @@ test.describe("M5.1 reproducible seeded input", () => {
     await page.getByRole("button", { name: "Generate from seed" }).click();
     await expect.poll(() => readValues(page)).toEqual(initial);
   });
+});

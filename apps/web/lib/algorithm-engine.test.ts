@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -81,10 +81,6 @@ describe("search trace engine", () => {
     expect(() => createSearchingTrace("linear-search", input, Number.NaN)).toThrow(/finite number/);
   });
 });
-
-
-import { describe, expect, it } from "vitest";
-import { generateArrayInput } from "../../../packages/algorithm-engine/src";
 
 describe("seeded array input generation", () => {
   it("generates the same values for the same seed and configuration", () => {
