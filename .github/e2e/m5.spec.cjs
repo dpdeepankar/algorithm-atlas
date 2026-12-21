@@ -283,3 +283,38 @@ test.describe("M10 Floyd-Warshall all-pairs shortest-path lab", () => {
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
   });
 });
+
+
+test.describe("M11 minimum spanning tree lab", () => {
+  test("catalogue exposes the MST lab", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("link", { name: /Minimum Spanning Tree/ })).toHaveAttribute("href", "/labs/minimum-spanning-tree");
+  });
+
+  test("Prim grows a tree and reaches the minimum total weight", async ({ page }) => {
+    await page.goto("/labs/minimum-spanning-tree");
+    await expect(page.getByRole("heading", { level: 1, name: "Minimum Spanning Tree" })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("100");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Minimum spanning forest: 5 edges · total weight 11 · 1 component(s)", { exact: true })).toBeVisible({ timeout: 20000 });
+  });
+
+  test("Kruskal processes edges and also reaches the minimum total weight", async ({ page }) => {
+    await page.goto("/labs/minimum-spanning-tree");
+    await page.locator("#mst-algorithm").selectOption("kruskal");
+    await page.getByLabel("Speed").selectOption("100");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Minimum spanning forest: 5 edges · total weight 11 · 1 component(s)", { exact: true })).toBeVisible({ timeout: 20000 });
+  });
+
+  test("MST lab fits a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/minimum-spanning-tree");
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+    await expect(page.getByRole("button", { name: "Next" })).toBeVisible();
+  });
+});
