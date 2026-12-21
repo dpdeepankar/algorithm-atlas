@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Braces, ChartNoAxesCombined, Network, Play, Route, Sparkles } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+import { ArrowRight, BookOpen, Braces, ChartNoAxesCombined, Play, Sparkles } from "lucide-react";
 
 const pillars = [
   { icon: BookOpen, title: "Learn the foundations", text: "Build a precise mental model before memorising implementation details." },
@@ -18,20 +19,7 @@ const domains = [
 export default function HomePage() {
   return (
     <main>
-      <header style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="container" style={{ height: 72, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24 }}>
-          <Link href="/" aria-label="Algorithm Atlas home" style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 750, letterSpacing: "-.04em", fontSize: 18 }}>
-            <span style={{ width: 30, height: 30, display: "grid", placeItems: "center", borderRadius: 8, background: "var(--foreground)", color: "var(--background)" }}><Network size={17} /></span>
-            algorithm atlas<span style={{ color: "var(--accent)" }}>.</span>
-          </Link>
-          <nav aria-label="Main navigation" style={{ display: "flex", alignItems: "center", gap: 26, fontSize: 13, fontWeight: 600 }}>
-            <Link className="muted" href="/courses/dsa">Courses</Link>
-            <a className="muted" href="#method">Method</a>
-            <a className="muted" href="#curriculum">Curriculum</a>
-            <Link href="/courses/dsa" style={{ color: "var(--accent)" }}>Explore DSA <ArrowRight size={14} style={{ verticalAlign: "middle" }} /></Link>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="container" style={{ paddingTop: "clamp(76px, 11vw, 132px)", paddingBottom: 104 }}>
         <div style={{ maxWidth: 760 }}>
