@@ -205,6 +205,9 @@ export function validateCurriculumManifest(input: unknown): ValidationIssue[] {
   }
 
   const courseValid = validateCourse(input.course, issues);
+  const courseRecord = isRecord(input.course) ? input.course : undefined;
+  const courseId = courseRecord && isString(courseRecord.id) ? courseRecord.id : undefined;
+  const declaredDomainIds = courseRecord && isStringArray(courseRecord.domainIds) ? courseRecord.domainIds : [];
   const domainsValid = validateDomains(input.domains, issues);
   const modulesValid = validateModules(input.modules, issues);
   const lessonsValid = validateLessons(input.lessons, issues);
@@ -212,11 +215,11 @@ export function validateCurriculumManifest(input: unknown): ValidationIssue[] {
   const modules = modulesValid ? input.modules as CurriculumModule[] : [];
   const lessons = lessonsValid ? input.lessons as Lesson[] : [];
 
-  if (courseValid) {
-    const declared = new Set(Array.isArray(input.course.domainIds) ? input.course.domainIds : []);
+  if (courseValid && courseId !== undefined) {
+    const declared = new Set(declaredDomainIds);
     const actual = new Set(domains.map((domain) => domain.id));
     domains.forEach((domain, index) => {
-      if (domain.courseId !== input.course.id) addIssue(issues, "course_mismatch", `domains[${index}].courseId`, "Domain belongs to a different course.");
+      if (domain.courseId !== courseId) addIssue(issues, "course_mismatch", `domains[${index}].courseId`, "Domain belongs to a different course.");
       if (!declared.has(domain.id)) addIssue(issues, "undeclared_domain", `domains[${index}].id`, "Domain is not declared by its course.");
     });
     declared.forEach((id, index) => {
@@ -230,7 +233,7 @@ export function validateCurriculumManifest(input: unknown): ValidationIssue[] {
 
   modules.forEach((module, index) => {
     if (!domainById.has(module.domainId)) addIssue(issues, "unknown_domain", `modules[${index}].domainId`, `Unknown domain "${module.domainId}".`);
-    if (courseValid && module.courseId !== input.course.id) addIssue(issues, "course_mismatch", `modules[${index}].courseId`, "Module belongs to a different course.");
+    if (courseId !== undefined && module.courseId !== courseId) addIssue(issues, "course_mismatch", `modules[${index}].courseId`, "Module belongs to a different course.");
   });
 
   lessons.forEach((lesson, index) => {
@@ -238,7 +241,7 @@ export function validateCurriculumManifest(input: unknown): ValidationIssue[] {
     if (!domainById.has(lesson.domainId)) addIssue(issues, "unknown_domain", `lessons[${index}].domainId`, `Unknown domain "${lesson.domainId}".`);
     if (!parentModule) addIssue(issues, "unknown_module", `lessons[${index}].moduleId`, `Unknown module "${lesson.moduleId}".`);
     if (parentModule && parentModule.domainId !== lesson.domainId) addIssue(issues, "hierarchy_mismatch", `lessons[${index}].domainId`, "Lesson domain must match its parent module domain.");
-    if (courseValid && lesson.courseId !== input.course.id) addIssue(issues, "course_mismatch", `lessons[${index}].courseId`, "Lesson belongs to a different course.");
+    if (courseId !== undefined && lesson.courseId !== courseId) addIssue(issues, "course_mismatch", `lessons[${index}].courseId`, "Lesson belongs to a different course.");
     if (Array.isArray(lesson.prerequisiteLessonIds)) {
       lesson.prerequisiteLessonIds.forEach((id, dependencyIndex) => {
         if (!lessonIds.has(id)) addIssue(issues, "unknown_prerequisite", `lessons[${index}].prerequisiteLessonIds[${dependencyIndex}]`, `Unknown prerequisite lesson "${id}".`);
