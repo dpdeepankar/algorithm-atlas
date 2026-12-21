@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm;
+export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -35,24 +35,9 @@ export type AlgorithmDefinition = {
   requiresSortedInput: boolean;
 };
 
-export type ArrayVisualizationModel = {
-  kind: "array";
-  values: number[];
-};
-
-export type TreeVisualizationNode = {
-  id: string;
-  value: number;
-  parentId: string | null;
-  leftId: string | null;
-  rightId: string | null;
-};
-
-export type TreeVisualizationModel = {
-  kind: "tree";
-  rootId: string | null;
-  nodes: TreeVisualizationNode[];
-};
+export type ArrayVisualizationModel = { kind: "array"; values: number[] };
+export type TreeVisualizationNode = { id: string; value: number; parentId: string | null; leftId: string | null; rightId: string | null };
+export type TreeVisualizationModel = { kind: "tree"; rootId: string | null; nodes: TreeVisualizationNode[] };
 
 export type GraphVisualizationNode = {
   id: string;
@@ -74,27 +59,16 @@ export type GraphVisualizationModel = {
   nodes: GraphVisualizationNode[];
   edges: GraphVisualizationEdge[];
   frontier: string[];
-  frontierMode: "queue" | "stack";
+  frontierMode: "queue" | "stack" | "priority-queue";
   visitedOrder: string[];
+  distances?: Record<string, number | null>;
+  predecessors?: Record<string, string | null>;
+  settledNodeIds?: string[];
 };
 
-export type DPCell = {
-  value: number | string | null;
-  status: "unvisited" | "active" | "computed";
-};
-
-export type DPTableVisualizationModel = {
-  kind: "dp-table";
-  rows: number;
-  columns: number;
-  cells: DPCell[][];
-};
-
-export type VisualizationModel =
-  | ArrayVisualizationModel
-  | TreeVisualizationModel
-  | GraphVisualizationModel
-  | DPTableVisualizationModel;
+export type DPCell = { value: number | string | null; status: "unvisited" | "active" | "computed" };
+export type DPTableVisualizationModel = { kind: "dp-table"; rows: number; columns: number; cells: DPCell[][] };
+export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationModel | GraphVisualizationModel | DPTableVisualizationModel;
 
 export type VisualizationEventType =
   | TraceEventType
@@ -110,6 +84,9 @@ export type VisualizationEventType =
   | "enqueue"
   | "dequeue"
   | "relax-edge"
+  | "settle-node"
+  | "skip-stale-entry"
+  | "initialize-distance"
   | "evaluate-cell"
   | "read-dependency"
   | "memo-hit"

@@ -244,3 +244,82 @@ describe("graph traversal trace engine", () => {
     }, "A")).toThrow(/existing nodes/);
   });
 });
+
+
+describe("Dijkstra shortest-path trace engine", () => {
+  const weightedGraph = {
+    directed: false,
+    nodes: ["A", "B", "C", "D", "E", "F"].map((id) => ({ id, label: id })),
+    edges: [
+      { id: "AB", source: "A", target: "B", weight: 4 },
+      { id: "AC", source: "A", target: "C", weight: 2 },
+      { id: "BC", source: "B", target: "C", weight: 1 },
+      { id: "BD", source: "B", target: "D", weight: 5 },
+      { id: "CD", source: "C", target: "D", weight: 8 },
+      { id: "CE", source: "C", target: "E", weight: 10 },
+      { id: "DE", source: "D", target: "E", weight: 2 },
+      { id: "DF", source: "D", target: "F", weight: 6 },
+      { id: "EF", source: "E", target: "F", weight: 3 },
+    ],
+  };
+
+  it("finds canonical shortest distances and predecessors", async () => {
+    const { createDijkstraTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createDijkstraTrace(weightedGraph, "A");
+    expect(trace.finalModel.distances).toEqual({ A: 0, B: 3, C: 2, D: 8, E: 10, F: 13 });
+    expect(trace.finalModel.predecessors).toEqual({ A: null, B: "C", C: "A", D: "B", E: "D", F: "E" });
+    expect(trace.events.at(-1)?.type).toBe("complete");
+    expect(trace.finalModel.settledNodeIds).toHaveLength(6);
+  });
+
+  it("handles directed edges, disconnected nodes, and zero-weight edges", async () => {
+    const { createDijkstraTrace } = await import("../../../packages/algorithm-engine/src");
+    const graph = {
+      directed: true,
+      nodes: ["S", "A", "B", "Z"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "SA", source: "S", target: "A", weight: 0 },
+        { id: "AB", source: "A", target: "B", weight: 2 },
+      ],
+    };
+    const trace = createDijkstraTrace(graph, "S");
+    expect(trace.finalModel.distances).toEqual({ S: 0, A: 0, B: 2, Z: null });
+    expect(trace.finalModel.predecessors?.B).toBe("A");
+    expect(trace.finalModel.nodes.find((node) => node.id === "Z")?.status).toBe("unvisited");
+  });
+
+  it("keeps deterministic predecessors for equal-cost alternatives", async () => {
+    const { createDijkstraTrace } = await import("../../../packages/algorithm-engine/src");
+    const graph = {
+      directed: true,
+      nodes: ["S", "A", "B", "T"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "SA", source: "S", target: "A", weight: 1 },
+        { id: "SB", source: "S", target: "B", weight: 1 },
+        { id: "AT", source: "A", target: "T", weight: 2 },
+        { id: "BT", source: "B", target: "T", weight: 2 },
+      ],
+    };
+    expect(createDijkstraTrace(graph, "S").finalModel.predecessors?.T).toBe("A");
+  });
+
+  it("does not mutate inputs and records independent snapshots", async () => {
+    const { createDijkstraTrace } = await import("../../../packages/algorithm-engine/src");
+    const before = JSON.stringify(weightedGraph);
+    const trace = createDijkstraTrace(weightedGraph, "A");
+    expect(JSON.stringify(weightedGraph)).toBe(before);
+    expect(trace.events[0].model).not.toBe(trace.events[1].model);
+    expect(trace.events[0].model.distances).not.toBe(trace.events[1].model.distances);
+    expect(trace.events.some((event) => event.type === "relax-edge")).toBe(true);
+    expect(trace.events.some((event) => event.type === "settle-node")).toBe(true);
+  });
+
+  it("rejects missing, negative, non-finite weights and invalid graph references", async () => {
+    const { createDijkstraTrace } = await import("../../../packages/algorithm-engine/src");
+    expect(() => createDijkstraTrace({ ...weightedGraph, edges: [{ id: "x", source: "A", target: "B" }] }, "A")).toThrow(/non-negative/);
+    expect(() => createDijkstraTrace({ ...weightedGraph, edges: [{ id: "x", source: "A", target: "B", weight: -1 }] }, "A")).toThrow(/non-negative/);
+    expect(() => createDijkstraTrace({ ...weightedGraph, edges: [{ id: "x", source: "A", target: "B", weight: Number.NaN }] }, "A")).toThrow(/non-negative/);
+    expect(() => createDijkstraTrace(weightedGraph, "missing")).toThrow(/Start node/);
+    expect(() => createDijkstraTrace({ ...weightedGraph, edges: [{ id: "x", source: "A", target: "missing", weight: 1 }] }, "A")).toThrow(/existing nodes/);
+  });
+});
