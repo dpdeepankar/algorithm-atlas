@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { AlgorithmLab } from "@/components/algorithm-lab";
 import { BinarySearchTreeLab } from "@/components/binary-search-tree-lab";
+import { GraphTraversalLab } from "@/components/graph-traversal-lab";
 import { algorithmDefinitions, getAlgorithmDefinition } from "@/lib/lab-catalog";
 import { ARRAY_GENERATOR_VERSION, generateArrayInput } from "../../../../../packages/algorithm-engine/src";
 import type { ArrayGenerationConfig, AlgorithmId } from "../../../../../packages/algorithm-engine/src";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, toArrayVisualizationTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createGraphTraversalTrace, toArrayVisualizationTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -168,5 +168,43 @@ describe("Binary Search Tree trace engine", () => {
     expect(() => createBinarySearchTreeTrace([])).toThrow(/at least one/);
     expect(() => createBinarySearchTreeTrace(Array.from({ length: 16 }, (_, index) => index))).toThrow(/15/);
     expect(() => createBinarySearchTreeTrace([1, Number.POSITIVE_INFINITY])).toThrow(/finite/);
+  });
+});
+
+
+describe("graph traversal trace engine", () => {
+  const graph = { kind: "graph" as const, directed: false,
+    nodes: ["A", "B", "C", "D", "E", "F"].map((id) => ({ id, label: id })),
+    edges: [{ id: "AB", source: "A", target: "B" }, { id: "AC", source: "A", target: "C" },
+      { id: "BD", source: "B", target: "D" }, { id: "CE", source: "C", target: "E" },
+      { id: "EF", source: "E", target: "F" }, { id: "FB", source: "F", target: "B" }],
+  };
+  it("performs BFS in deterministic level order and handles cycles", () => {
+    const trace = createGraphTraversalTrace(graph, "A", "bfs");
+    expect(trace.events.filter((event) => event.type === "visit-node").map((event) => event.focus.nodeIds?.[0])).toEqual(["A", "B", "C", "D", "F", "E"]);
+    expect(trace.events.at(-1)?.type).toBe("complete");
+    expect(trace.writes).toBe(6);
+  });
+  it("performs iterative DFS with declaration-order neighbour priority", () => {
+    const trace = createGraphTraversalTrace(graph, "A", "dfs");
+    expect(trace.events.filter((event) => event.type === "visit-node").map((event) => event.focus.nodeIds?.[0])).toEqual(["A", "B", "D", "F", "E", "C"]);
+    expect(trace).toEqual(createGraphTraversalTrace(graph, "A", "dfs"));
+  });
+  it("respects directed edges and leaves unreachable nodes unvisited", () => {
+    const directed = { kind: "graph" as const, directed: true, nodes: ["A", "B", "C"].map((id) => ({ id, label: id })), edges: [{ id: "AB", source: "A", target: "B" }] };
+    const trace = createGraphTraversalTrace(directed, "B", "bfs");
+    expect(trace.events.filter((event) => event.type === "visit-node").map((event) => event.focus.nodeIds?.[0])).toEqual(["B"]);
+    expect(trace.events.some((event) => event.focus.edgeIds?.includes("AB"))).toBe(false);
+  });
+  it("does not mutate caller-owned graph data", () => {
+    const original = structuredClone(graph);
+    createGraphTraversalTrace(graph, "A", "bfs");
+    expect(graph).toEqual(original);
+  });
+  it("rejects invalid starts, duplicate IDs, invalid endpoints, and oversized graphs", () => {
+    expect(() => createGraphTraversalTrace(graph, "missing", "bfs")).toThrow(/start node/);
+    expect(() => createGraphTraversalTrace({ ...graph, nodes: [...graph.nodes, { id: "A", label: "duplicate" }] }, "A", "bfs")).toThrow(/unique/);
+    expect(() => createGraphTraversalTrace({ ...graph, edges: [{ id: "bad", source: "A", target: "Z" }] }, "A", "bfs")).toThrow(/endpoints/);
+    expect(() => createGraphTraversalTrace({ ...graph, nodes: Array.from({ length: 21 }, (_, i) => ({ id: String(i), label: String(i) })) }, "0", "bfs")).toThrow(/20 nodes/);
   });
 });
