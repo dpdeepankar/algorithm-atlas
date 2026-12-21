@@ -20,28 +20,6 @@ function buildTrace(algorithm: AlgorithmId, values: number[], target: number): A
   return createSortingTrace(algorithm as SortingAlgorithm, values);
 }
 
-function readConfigFromUrl(): ArrayGenerationConfig | null {
-  const params = new URLSearchParams(window.location.search);
-  if (!["seed", "size", "min", "max", "generator"].some((key) => params.has(key))) return null;
-
-  const generator = params.get("generator");
-  if (generator && generator !== ARRAY_GENERATOR_VERSION) {
-    throw new Error("This experiment uses an unsupported generator version.");
-  }
-
-  const config = {
-    seed: Number(params.get("seed")),
-    size: Number(params.get("size")),
-    min: Number(params.get("min")),
-    max: Number(params.get("max")),
-  };
-  if (["seed", "size", "min", "max"].some((key) => !params.has(key))) {
-    throw new Error("Experiment URL is incomplete. It must include seed, size, min, and max.");
-  }
-  generateArrayInput(config);
-  return config;
-}
-
 function writeConfigToUrl(config: ArrayGenerationConfig): void {
   const params = new URLSearchParams(window.location.search);
   params.set("seed", String(config.seed));
@@ -52,15 +30,16 @@ function writeConfigToUrl(config: ArrayGenerationConfig): void {
   window.history.replaceState(null, "", window.location.pathname + "?" + params.toString());
 }
 
-export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
+export function AlgorithmLab({ algorithm, initialConfig, initialGenerationError }: { algorithm: AlgorithmId; initialConfig: ArrayGenerationConfig | null; initialGenerationError: string }) {
   const definition = getAlgorithmDefinition(algorithm);
-  const [values, setValues] = useState(() => valuesForAlgorithm(algorithm, generateArrayInput(DEFAULT_CONFIG).values));
-  const [config, setConfig] = useState(DEFAULT_CONFIG);
-  const [seedDraft, setSeedDraft] = useState(String(DEFAULT_CONFIG.seed));
-  const [sizeDraft, setSizeDraft] = useState(String(DEFAULT_CONFIG.size));
-  const [minDraft, setMinDraft] = useState(String(DEFAULT_CONFIG.min));
-  const [maxDraft, setMaxDraft] = useState(String(DEFAULT_CONFIG.max));
-  const [generationError, setGenerationError] = useState("");
+  const startingConfig = initialConfig ?? DEFAULT_CONFIG;
+  const [values, setValues] = useState(() => valuesForAlgorithm(algorithm, generateArrayInput(startingConfig).values));
+  const [config, setConfig] = useState(startingConfig);
+  const [seedDraft, setSeedDraft] = useState(String(startingConfig.seed));
+  const [sizeDraft, setSizeDraft] = useState(String(startingConfig.size));
+  const [minDraft, setMinDraft] = useState(String(startingConfig.min));
+  const [maxDraft, setMaxDraft] = useState(String(startingConfig.max));
+  const [generationError, setGenerationError] = useState(initialGenerationError);
   const [target, setTarget] = useState("46");
   const [step, setStep] = useState(0);
   const [speed, setSpeed] = useState(650);
@@ -73,23 +52,6 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
   const complete = step >= trace.events.length;
   const targetFound = trace.events.some((item, index) => item.type === "found" && index < step);
   const maxMagnitude = Math.max(1, ...visibleValues.map((value) => Math.abs(value)));
-
-  useEffect(() => {
-    try {
-      const urlConfig = readConfigFromUrl();
-      if (!urlConfig) return;
-      const generated = generateArrayInput(urlConfig);
-      setConfig(urlConfig);
-      setSeedDraft(String(urlConfig.seed));
-      setSizeDraft(String(urlConfig.size));
-      setMinDraft(String(urlConfig.min));
-      setMaxDraft(String(urlConfig.max));
-      setValues(valuesForAlgorithm(algorithm, generated.values));
-      setGenerationError("");
-    } catch (error) {
-      setGenerationError(error instanceof Error ? error.message : "Unable to restore this experiment.");
-    }
-  }, [algorithm]);
 
   useEffect(() => {
     if (!playing) return;
@@ -120,6 +82,10 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
   }
 
   function generateFromDrafts() {
+    if ([seedDraft, sizeDraft, minDraft, maxDraft].some((value) => value.trim() === "")) {
+      setGenerationError("Seed, size, minimum, and maximum are required.");
+      return;
+    }
     applyGeneration({
       seed: Number(seedDraft),
       size: Number(sizeDraft),

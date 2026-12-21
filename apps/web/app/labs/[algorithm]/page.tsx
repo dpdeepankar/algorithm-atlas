@@ -3,6 +3,59 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { AlgorithmLab } from "@/components/algorithm-lab";
 import { algorithmDefinitions, getAlgorithmDefinition } from "@/lib/lab-catalog";
+import { ARRAY_GENERATOR_VERSION, generateArrayInput } from "../../../../../packages/algorithm-engine/src";
+import type { ArrayGenerationConfig } from "../../../../../packages/algorithm-engine/src";
+
+type SearchParams = {
+  seed?: string | string[];
+  size?: string | string[];
+  min?: string | string[];
+  max?: string | string[];
+  generator?: string | string[];
+};
+
+function first(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function resolveInitialGeneration(searchParams: SearchParams): {
+  config: ArrayGenerationConfig | null;
+  error: string;
+} {
+  const keys = ["seed", "size", "min", "max", "generator"] as const;
+  if (!keys.some((key) => first(searchParams[key]) !== undefined)) {
+    return { config: null, error: "" };
+  }
+
+  try {
+    const generator = first(searchParams.generator);
+    if (generator !== ARRAY_GENERATOR_VERSION) {
+      throw new Error("This experiment uses an unsupported or missing generator version.");
+    }
+    const raw = {
+      seed: first(searchParams.seed),
+      size: first(searchParams.size),
+      min: first(searchParams.min),
+      max: first(searchParams.max),
+    };
+    if (Object.values(raw).some((value) => value === undefined)) {
+      throw new Error("Experiment URL is incomplete. It must include seed, size, min, and max.");
+    }
+    const config = {
+      seed: Number(raw.seed),
+      size: Number(raw.size),
+      min: Number(raw.min),
+      max: Number(raw.max),
+    };
+    generateArrayInput(config);
+    return { config, error: "" };
+  } catch (error) {
+    return {
+      config: null,
+      error: error instanceof Error ? error.message : "Unable to restore this experiment.",
+    };
+  }
+}
 
 export function generateStaticParams() {
   return algorithmDefinitions.map((algorithm) => ({ algorithm: algorithm.id }));
@@ -11,18 +64,31 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ algorithm: string }> }): Promise<Metadata> {
   const { algorithm } = await params;
   const definition = getAlgorithmDefinition(algorithm);
-  return { title: definition ? `${definition.name} Lab` : "Algorithm Lab" };
+  return { title: definition ? definition.name + " Lab" : "Algorithm Lab" };
 }
 
-export default async function AlgorithmLabPage({ params }: { params: Promise<{ algorithm: string }> }) {
-  const { algorithm } = await params;
+export default async function AlgorithmLabPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ algorithm: string }>;
+  searchParams: Promise<SearchParams>;
+}) {
+  const [{ algorithm }, query] = await Promise.all([params, searchParams]);
   const definition = getAlgorithmDefinition(algorithm);
   if (!definition) notFound();
+  const initialGeneration = resolveInitialGeneration(query);
 
   return (
     <>
       <SiteHeader />
-      <main id="main-content"><AlgorithmLab algorithm={definition.id} /></main>
+      <main id="main-content">
+        <AlgorithmLab
+          algorithm={definition.id}
+          initialConfig={initialGeneration.config}
+          initialGenerationError={initialGeneration.error}
+        />
+      </main>
     </>
   );
 }
