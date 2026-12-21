@@ -143,3 +143,32 @@ test.describe("M2 published lesson reading", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Asymptotic analysis and growth" })).toBeVisible();
   });
 });
+
+
+test.describe("M4 curriculum search", () => {
+  test("search resolves aliases and opens the DSA curriculum", async ({ page }) => {
+    await page.goto("/search");
+    const input = page.getByRole("searchbox", { name: "Search courses, lessons, concepts, and algorithms" });
+    await input.fill("DFS");
+    await expect(page.getByText("Depth-first search", { exact: true })).toBeVisible();
+    await expect(page.getByText("Matched an alias")).toBeVisible();
+    await page.getByRole("link", { name: /Depth-first search/ }).click();
+    await expect(page).toHaveURL(/\\/courses\\/dsa$/);
+  });
+
+  test("search provides a useful empty state and clear action", async ({ page }) => {
+    await page.goto("/search");
+    const input = page.getByRole("searchbox", { name: "Search courses, lessons, concepts, and algorithms" });
+    await input.fill("unfindable-topic-xyz");
+    await expect(page.getByRole("heading", { name: /No results for/ })).toBeVisible();
+    await page.getByRole("button", { name: "Clear search" }).click();
+    await expect(page.getByText("Explore the curriculum")).toBeVisible();
+  });
+
+  test("search is reachable from primary navigation", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: /Search/ }).click();
+    await expect(page).toHaveURL(/\\/search$/);
+    await expect(page.getByRole("heading", { name: "Find what you need to understand." })).toBeVisible();
+  });
+});
