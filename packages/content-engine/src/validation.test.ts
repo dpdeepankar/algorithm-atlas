@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import manifest from "../../../../content/courses/dsa/manifest.json";
+import { buildCurriculumRegistry } from "./registry";
+import { validateCurriculumManifest } from "./validation";
+
+describe("curriculum manifest validation", () => {
+  it("accepts the DSA curriculum manifest", () => {
+    expect(validateCurriculumManifest(manifest)).toEqual([]);
+  });
+
+  it("rejects duplicate identifiers and unknown hierarchy references", () => {
+    const invalid = structuredClone(manifest);
+    invalid.modules[0]!.id = invalid.modules[1]!.id;
+    invalid.lessons[0]!.moduleId = "missing-module";
+
+    const issues = validateCurriculumManifest(invalid);
+    expect(issues.some((issue) => issue.code === "duplicate_id")).toBe(true);
+    expect(issues.some((issue) => issue.code === "unknown_module")).toBe(true);
+  });
+
+  it("rejects cyclic lesson prerequisites", () => {
+    const invalid = structuredClone(manifest);
+    invalid.lessons[0]!.prerequisiteLessonIds = [invalid.lessons[1]!.id];
+    invalid.lessons[1]!.prerequisiteLessonIds = [invalid.lessons[0]!.id];
+
+    expect(validateCurriculumManifest(invalid).some((issue) => issue.code === "prerequisite_cycle")).toBe(true);
+  });
+
+  it("rejects unsafe content paths", () => {
+    const invalid = structuredClone(manifest);
+    invalid.lessons[0]!.contentPath = "courses/dsa/../../secrets.mdx";
+
+    expect(validateCurriculumManifest(invalid).some((issue) => issue.code === "unsafe_content_path")).toBe(true);
+  });
+
+  it("builds a deterministic registry with ordered lessons and lookups", () => {
+    const registry = buildCurriculumRegistry(manifest);
+    expect(registry.course.slug).toBe("dsa");
+    expect(registry.domains).toHaveLength(4);
+    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(registry.getLesson("dsa-lesson-problem-modelling")?.title).toBe("Modelling a computational problem");
+    expect(registry.getLessonsForModule("dsa-module-01")).toHaveLength(3);
+  });
+});

@@ -1,0 +1,26 @@
+# Arrays: contiguous storage and indexed access
+
+An array stores elements in a sequence of indexed positions. In a conventional contiguous array, the address of an element can be calculated from the base address, element size, and index.
+
+## Why indexed access is constant time
+
+For a zero-based array, the address of element \(i\) is conceptually:
+
+\[
+\text{address}(A[i]) = \text{base}(A) + i \times \text{elementSize}
+\]
+
+The runtime does not need to scan earlier elements. Under the usual random-access memory model, indexed access is therefore \(O(1)\).
+
+## Operation trade-offs
+
+- Read or write by index: \(O(1)\).
+- Search an unsorted array: \(O(n)\).
+- Insert or delete near the beginning: \(O(n)\), because elements may need to shift.
+- Append to a dynamic array: amortized \(O(1)\), with occasional resizing costing \(O(n)\).
+
+The word *amortized* matters. It describes the average cost per operation over a sequence of operations, not a promise that every append is constant time.
+
+## Exercise
+
+A dynamic array doubles its capacity whenever it becomes full. Explain why a resize is expensive, then derive why the total number of copied elements across \(n\) appends is still \(O(n)\). State the resulting amortized append cost.

@@ -1,0 +1,30 @@
+# Asymptotic analysis and growth
+
+Complexity analysis describes how resource use changes as input size grows. It is not a stopwatch prediction. It is a model that helps compare algorithmic behaviour while abstracting away machine-specific constants.
+
+## Define the input size first
+
+Let \(n\) be the number of elements in the input sequence. A loop that visits every element performs work proportional to \(n\), so its running time grows linearly.
+
+If an algorithm compares every pair of distinct positions, the number of comparisons is \(n(n-1)/2\), which grows quadratically.
+
+## Big-O is an upper bound
+
+Big-O notation describes an asymptotic upper bound. It does not automatically mean "worst case"; the case being analysed must be stated separately. For example, the worst-case running time of linear search is \(O(n)\), while its best case is \(O(1)\).
+
+Common growth classes, from slower to faster growth:
+
+- \(O(1)\): constant
+- \(O(\log n)\): logarithmic
+- \(O(n)\): linear
+- \(O(n \log n)\): linearithmic
+- \(O(n^2)\): quadratic
+- \(O(2^n)\): exponential
+
+## Time and space are separate
+
+Time complexity models operations or execution steps. Space complexity models memory use. State whether the analysis includes input storage, auxiliary memory, recursion stack, or output storage. Different conventions can produce different answers.
+
+## Exercise
+
+A function makes one pass over an array and stores every distinct value in a hash set. Give the expected time and auxiliary-space complexity, state the assumptions about hash operations, and explain what changes if the hash table experiences pathological collisions.
