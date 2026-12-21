@@ -1652,3 +1652,52 @@ button {
   color: var(--color-muted);
   font: 10px var(--font-mono);
 }
+
+
+/* M12 topological ordering */
+.graph-edge.is-topology-explored { stroke: var(--color-success); }
+.topology-order-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+.topology-order-node {
+  display: inline-flex;
+  min-width: 30px;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font: 700 11px var(--font-mono);
+}
+.topology-indegree-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+.topology-indegree-grid span {
+  display: grid;
+  min-height: 38px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font: 700 12px var(--font-mono);
+}
+.topology-cycle-warning {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-danger, #b42318);
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+  color: var(--color-foreground);
+  font-size: 12px;
+}

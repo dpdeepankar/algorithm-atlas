@@ -9,3 +9,4 @@ export * from "./dijkstra";
 export * from "./bellman-ford";
 export * from "./floyd-warshall";
 export * from "./minimum-spanning-tree";
+export * from "./topological-sort";
