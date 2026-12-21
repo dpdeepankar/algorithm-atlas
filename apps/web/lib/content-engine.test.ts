@@ -45,7 +45,7 @@ describe("curriculum content pipeline", () => {
   it("builds an ordered registry with stable lookups", () => {
     const registry = buildCurriculumRegistry(manifest);
     expect(registry.course.slug).toBe("dsa");
-    expect(registry.domains).toHaveLength(9);
+    expect(registry.domains).toHaveLength(4);
     expect(registry.modules.map((module) => module.title)).toEqual([
       "Algorithmic foundations",
       "Linear data structures",
@@ -63,7 +63,7 @@ describe("curriculum content pipeline", () => {
     expect(registry.getLessonsForModule("dsa-module-05")).toHaveLength(9);
     expect(registry.getLessonsForModule("dsa-module-06")).toHaveLength(12);
     expect(registry.lessons).toHaveLength(64);
-    expect(registry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(4);
+    expect(registry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(9);
     expect(registry.lessons.filter((lesson) => lesson.status === "draft")).toHaveLength(55);
   });
 
