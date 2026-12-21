@@ -106,8 +106,8 @@ test.describe("M3 learner progress and bookmarks", () => {
     await expect(page.getByRole("button", { name: "Completed" })).toHaveAttribute("aria-pressed", "true");
 
     await page.goto("/courses/dsa");
-    await expect(page.getByText("1 of 4 lessons completed")).toBeVisible();
-    await expect(page.getByRole("progressbar", { name: "Published lessons completed" })).toHaveAttribute("aria-valuenow", "25");
+    await expect(page.getByText("1 of 9 lessons completed")).toBeVisible();
+    await expect(page.getByRole("progressbar", { name: "Published lessons completed" })).toHaveAttribute("aria-valuenow", "11");
   });
 
   test("bookmarks persist, appear in the saved lessons page, and can be removed", async ({ page }) => {
@@ -140,7 +140,7 @@ test.describe("M2 published lesson reading", () => {
     await page.getByRole("link", { name: /Next lesson/ }).click();
 
     await expect(page).toHaveURL(/\/learn\/dsa\/algorithmic-foundations\/asymptotic-analysis$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Asymptotic analysis and growth" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Mathematical foundations for DSA" })).toBeVisible();
   });
 });
 
@@ -172,3 +172,19 @@ test.describe("M4 curriculum search", () => {
     await expect(page.getByRole("heading", { name: "Find what you need to understand." })).toBeVisible();
   });
 });
+
+test.describe("M5 lesson and lab pairing", () => {
+  test("searching lesson links to both search labs", async ({ page }) => {
+    await page.goto("/learn/dsa/algorithmic-foundations/searching-algorithms");
+    await expect(page.getByRole("link", { name: "Linear Search lab" })).toHaveAttribute("href", "/labs/linear-search");
+    await expect(page.getByRole("link", { name: "Binary Search lab" })).toHaveAttribute("href", "/labs/binary-search");
+  });
+
+  test("sorting lessons link to the three elementary sorting labs", async ({ page }) => {
+    await page.goto("/learn/dsa/algorithmic-foundations/sorting-fundamentals");
+    await expect(page.getByRole("link", { name: "Bubble Sort lab" })).toHaveAttribute("href", "/labs/bubble-sort");
+    await expect(page.getByRole("link", { name: "Selection Sort lab" })).toHaveAttribute("href", "/labs/selection-sort");
+    await expect(page.getByRole("link", { name: "Insertion Sort lab" })).toHaveAttribute("href", "/labs/insertion-sort");
+  });
+});
+
