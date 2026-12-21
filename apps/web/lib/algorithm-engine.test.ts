@@ -194,6 +194,7 @@ describe("graph traversal trace engine", () => {
       .map((event) => event.focus.nodeIds?.[0]);
     expect(visited).toEqual(["A", "B", "C", "D", "E", "F", "G"]);
     expect(trace.initialModel.frontierMode).toBe("queue");
+    expect(trace.finalModel.visitedOrder).toEqual(["A", "B", "C", "D", "E", "F", "G"]);
     expect(trace.finalModel.frontier).toEqual([]);
   });
 
@@ -204,6 +205,7 @@ describe("graph traversal trace engine", () => {
       .map((event) => event.focus.nodeIds?.[0]);
     expect(visited).toEqual(["A", "B", "D", "E", "F", "C", "G"]);
     expect(trace.initialModel.frontierMode).toBe("stack");
+    expect(trace.finalModel.visitedOrder).toEqual(["A", "B", "D", "E", "F", "C", "G"]);
   });
 
   it("handles disconnected components and directed edges", () => {
@@ -215,6 +217,7 @@ describe("graph traversal trace engine", () => {
     const trace = createGraphTraversalTrace("breadth-first-search", disconnected, "A");
     expect(trace.finalModel.nodes.filter((node) => node.status === "visited").map((node) => node.id)).toEqual(["A", "B"]);
     expect(trace.finalModel.nodes.find((node) => node.id === "Z")?.status).toBe("unvisited");
+    expect(trace.finalModel.visitedOrder).toEqual(["A", "B"]);
     const fromB = createGraphTraversalTrace("depth-first-search", disconnected, "B");
     expect(fromB.finalModel.nodes.filter((node) => node.status === "visited").map((node) => node.id)).toEqual(["B"]);
   });
