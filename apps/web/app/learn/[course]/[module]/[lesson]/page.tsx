@@ -116,7 +116,7 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
           {relatedLabs[lesson.id] ? (
             <section className="lesson-related-labs" aria-labelledby="related-labs-title">
               <h2 id="related-labs-title">Explore in the interactive lab</h2>
-              <p>Use the visual trace to test the algorithm's behaviour after studying its contract and correctness argument.</p>
+              <p>Use the visual trace to test the algorithm&apos;s behaviour after studying its contract and correctness argument.</p>
               <div>
                 {relatedLabs[lesson.id]!.map((lab) => (
                   <Link className="button-secondary" href={lab.href} key={lab.href}>{lab.label} lab</Link>
