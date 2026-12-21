@@ -100,9 +100,11 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
           </nav>
         </article>
 
-        <aside className="lesson-toc" aria-label="On this page">
-          <h2 className="lesson-sidebar-title">On this page</h2>
-          {headings.map((heading) => <a key={heading} href={`#${heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{heading}</a>)}
+        <aside className="lesson-toc">
+          <nav aria-label="On this page">
+            <h2 className="lesson-sidebar-title">On this page</h2>
+            {headings.map((heading) => <a key={heading} href={`#${heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{heading}</a>)}
+          </nav>
         </aside>
       </main>
     </>
