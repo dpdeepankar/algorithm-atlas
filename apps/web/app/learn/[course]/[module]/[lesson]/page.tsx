@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { isAbsolute, relative, resolve, sep } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,7 +42,8 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
 
   const contentRoot = resolve(process.cwd(), "../../content");
   const absolutePath = resolve(contentRoot, lesson.contentPath);
-  if (!absolutePath.startsWith(contentRoot + "/")) notFound();
+  const relativePath = relative(contentRoot, absolutePath);
+  if (relativePath === ".." || relativePath.startsWith(`..${sep}`) || isAbsolute(relativePath)) notFound();
 
   let source: string;
   try {
