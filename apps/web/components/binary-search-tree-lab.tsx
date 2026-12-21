@@ -1,0 +1,198 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
+import { createBinarySearchTreeTrace } from "../../../packages/algorithm-engine/src";
+import type { TreeVisualizationModel, TreeVisualizationNode } from "../../../packages/algorithm-engine/src";
+
+const EXAMPLE_VALUES = [50, 30, 70, 20, 40, 60, 80];
+
+type Position = { x: number; y: number };
+type TreeLayout = { positions: Map<string, Position>; width: number; height: number };
+
+function layoutTree(model: TreeVisualizationModel): TreeLayout {
+  const positions = new Map<string, Position>();
+  const byId = new Map(model.nodes.map((node) => [node.id, node]));
+  let cursor = 0;
+  let maxDepth = 0;
+
+  function visit(id: string | null, depth: number): void {
+    if (!id) return;
+    const node = byId.get(id);
+    if (!node) return;
+    maxDepth = Math.max(maxDepth, depth);
+    visit(node.leftId, depth + 1);
+    positions.set(node.id, { x: 58 + cursor * 92, y: 52 + depth * 92 });
+    cursor += 1;
+    visit(node.rightId, depth + 1);
+  }
+
+  visit(model.rootId, 0);
+  return {
+    positions,
+    width: Math.max(420, cursor * 92 + 24),
+    height: Math.max(180, (maxDepth + 1) * 92 + 24),
+  };
+}
+
+function TreeRenderer({ model, focusedNodeIds }: { model: TreeVisualizationModel; focusedNodeIds: string[] }) {
+  const layout = layoutTree(model);
+  const byId = new Map(model.nodes.map((node) => [node.id, node]));
+
+  if (model.nodes.length === 0) {
+    return <div className="tree-empty-state">The tree is empty. Start playback to insert the root node.</div>;
+  }
+
+  return (
+    <div className="tree-canvas" role="group" aria-label="Binary search tree visualization">
+      <svg
+        className="tree-svg"
+        viewBox={"0 0 " + layout.width + " " + layout.height}
+        role="img"
+        aria-label={"Binary Search Tree with " + model.nodes.length + " nodes"}
+        preserveAspectRatio="xMidYMin meet"
+      >
+        {model.nodes.map((node: TreeVisualizationNode) => {
+          const parent = node.parentId ? layout.positions.get(node.parentId) : undefined;
+          const child = layout.positions.get(node.id);
+          if (!parent || !child) return null;
+          return <line key={node.id + "-edge"} className="tree-edge" x1={parent.x} y1={parent.y} x2={child.x} y2={child.y} />;
+        })}
+        {model.nodes.map((node) => {
+          const position = layout.positions.get(node.id);
+          if (!position) return null;
+          const focused = focusedNodeIds.includes(node.id);
+          return (
+            <g key={node.id} className={focused ? "tree-node is-focused" : "tree-node"} data-node-id={node.id}>
+              <circle cx={position.x} cy={position.y} r="23" />
+              <text x={position.x} y={position.y + 5} textAnchor="middle">{node.value}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+export function BinarySearchTreeLab() {
+  const [insertions, setInsertions] = useState(EXAMPLE_VALUES);
+  const [newValue, setNewValue] = useState("55");
+  const [inputError, setInputError] = useState("");
+  const [step, setStep] = useState(0);
+  const [speed, setSpeed] = useState(650);
+  const [playing, setPlaying] = useState(false);
+  const trace = useMemo(() => createBinarySearchTreeTrace(insertions), [insertions]);
+  const event = trace.events[step - 1];
+  const model = event?.model ?? trace.initialModel;
+  const focusedNodeIds = event?.focus.nodeIds ?? [];
+  const complete = step >= trace.events.length;
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      const nextStep = Math.min(step + 1, trace.events.length);
+      setStep(nextStep);
+      if (nextStep >= trace.events.length) setPlaying(false);
+    }, speed);
+    return () => window.clearTimeout(timer);
+  }, [playing, step, speed, trace.events.length]);
+
+  function resetPlayback() {
+    setPlaying(false);
+    setStep(0);
+  }
+
+  function insertValue() {
+    if (newValue.trim() === "" || !Number.isFinite(Number(newValue))) {
+      setInputError("Enter a finite numeric value.");
+      return;
+    }
+    if (insertions.length >= 15) {
+      setInputError("The current tree lab is limited to 15 insertion attempts.");
+      return;
+    }
+    setInsertions((current) => [...current, Number(newValue)]);
+    setStep(0);
+    setPlaying(false);
+    setInputError("");
+    setNewValue("");
+  }
+
+  function resetExample() {
+    setInsertions(EXAMPLE_VALUES);
+    setNewValue("55");
+    setInputError("");
+    resetPlayback();
+  }
+
+  return (
+    <div className="container lab-detail-page">
+      <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
+      <header className="lab-detail-header">
+        <p className="eyebrow">Interactive lab / Trees</p>
+        <h1>Binary Search Tree</h1>
+        <p>Watch each insertion compare against existing nodes, then follow the left or right pointer until an empty child position is found.</p>
+        <div className="lab-complexity">
+          <span><strong>Average insertion</strong>O(log n)</span>
+          <span><strong>Worst insertion</strong>O(n)</span>
+          <span><strong>Space</strong>O(n)</span>
+        </div>
+      </header>
+
+      <section className="lab-workspace surface-card" aria-label="Binary Search Tree visualizer">
+        <div className="lab-workspace-heading">
+          <div><p className="eyebrow">Execution state</p><h2>{event?.type ? event.type.replaceAll("-", " ") : "Ready to run"}</h2></div>
+          <span className="lab-step-count">Step {step} / {trace.events.length}</span>
+        </div>
+
+        <TreeRenderer model={model} focusedNodeIds={focusedNodeIds} />
+        <p className="lab-event-message" aria-live="polite">{event?.message ?? "Start playback or step forward to build the tree from the insertion sequence."}</p>
+
+        <div className="tree-input-controls">
+          <label>Insert another value
+            <input aria-label="Value to insert" type="number" step="any" value={newValue} onChange={(event) => setNewValue(event.target.value)} />
+          </label>
+          <button className="button-secondary" type="button" onClick={insertValue}>Insert value</button>
+          <button className="button-secondary" type="button" onClick={resetExample}>Reset example</button>
+        </div>
+        {inputError ? <p className="lab-generation-error" role="alert">{inputError}</p> : null}
+        <p className="tree-insertion-order">Insertion order: {insertions.join(" → ")}</p>
+
+        <div className="lab-controls">
+          <button className="button-primary" type="button" onClick={() => complete ? resetPlayback() : setPlaying((current) => !current)}>
+            {playing ? <Pause size={15} /> : <Play size={15} />}{playing ? "Pause" : complete ? "Replay" : "Play"}
+          </button>
+          <button className="button-secondary" type="button" onClick={() => { setPlaying(false); setStep((current) => Math.max(0, current - 1)); }} disabled={step === 0}>
+            <ChevronLeft size={15} /> Previous
+          </button>
+          <button className="button-secondary" type="button" onClick={() => { setPlaying(false); setStep((current) => Math.min(trace.events.length, current + 1)); }} disabled={complete}>
+            Next <ChevronRight size={15} />
+          </button>
+          <button className="button-secondary" type="button" onClick={resetPlayback}><RotateCcw size={14} /> Reset playback</button>
+          <label className="lab-speed-control">Speed
+            <select aria-label="Playback speed" value={speed} onChange={(event) => setSpeed(Number(event.target.value))}>
+              <option value={1200}>0.5×</option><option value={650}>1×</option><option value={300}>2×</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="lab-progress-track" role="progressbar" aria-label="Tree construction progress" aria-valuemin={0} aria-valuemax={trace.events.length} aria-valuenow={step}>
+          <span style={{ width: (trace.events.length ? (step / trace.events.length) * 100 : 0) + "%" }} />
+        </div>
+
+        <div className="lab-metrics">
+          <span><strong>{model.nodes.length}</strong> nodes in tree</span>
+          <span><strong>{event?.comparisons ?? 0}</strong> comparisons</span>
+          <span><strong>{event?.writes ?? 0}</strong> node insertions</span>
+          {complete ? <span className="lab-result-found">Tree contains {model.nodes.length} nodes</span> : null}
+        </div>
+      </section>
+
+      <section className="lab-explanation">
+        <div><p className="eyebrow">What to observe</p><h2>Ordering invariant</h2></div>
+        <p>For every node, values in its left subtree are smaller and values in its right subtree are larger. This implementation ignores duplicates. An unbalanced insertion order can turn the tree into a chain, making insertion O(n) instead of O(log n).</p>
+      </section>
+    </div>
+  );
+}

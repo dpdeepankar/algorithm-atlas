@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Shuffle } from "lucide-react";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, ARRAY_GENERATOR_VERSION } from "../../../packages/algorithm-engine/src";
-import type { AlgorithmId, AlgorithmTrace, ArrayGenerationConfig, SearchingAlgorithm, SortingAlgorithm } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, ARRAY_GENERATOR_VERSION, toArrayVisualizationTrace } from "../../../packages/algorithm-engine/src";
+import type { AlgorithmId, AlgorithmTrace, ArrayGenerationConfig, ArrayVisualizationModel, SearchingAlgorithm, SortingAlgorithm } from "../../../packages/algorithm-engine/src";
 import { getAlgorithmDefinition } from "@/lib/lab-catalog";
 
 const DEFAULT_CONFIG: ArrayGenerationConfig = { seed: 20261221, size: 8, min: 10, max: 99 };
@@ -45,10 +45,11 @@ export function AlgorithmLab({ algorithm, initialConfig, initialGenerationError 
   const [step, setStep] = useState(0);
   const [speed, setSpeed] = useState(650);
   const [playing, setPlaying] = useState(false);
-  const trace = useMemo(() => buildTrace(algorithm, values, Number(target)), [algorithm, values, target]);
+  const trace = useMemo(() => toArrayVisualizationTrace(buildTrace(algorithm, values, Number(target))), [algorithm, values, target]);
   const event = trace.events[step - 1];
-  const visibleValues = event?.values ?? trace.initialValues;
-  const activeIndices = event?.indices ?? [];
+  const visibleModel: ArrayVisualizationModel = event?.model ?? trace.initialModel;
+  const visibleValues = visibleModel.values;
+  const activeIndices = event?.focus.indices ?? [];
   const isSearching = algorithm === "linear-search" || algorithm === "binary-search";
   const complete = step >= trace.events.length;
   const targetFound = trace.events.some((item, index) => item.type === "found" && index < step);
