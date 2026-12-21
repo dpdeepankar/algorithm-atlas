@@ -215,6 +215,18 @@ export function createMinimumSpanningTreeTrace(
         "Choose " + edge.id + " with weight " + edge.weight + ". It adds " + nextNode.label + " without creating a cycle.");
       addFrontierEdges(nextNodeId);
     }
+    while (heap.size > 0) {
+      const entry = heap.pop();
+      if (!entry) break;
+      const edge = edgeById.get(entry.edge.id);
+      if (!edge) throw new Error("Graph invariant violated: remaining candidate edge is missing.");
+      comparisons += 1;
+      model.currentEdgeId = edge.id;
+      edge.status = "rejected";
+      model.rejectedEdgeIds?.push(edge.id);
+      record("reject-cycle", [edge.source, edge.target], [edge.id],
+        "Reject " + edge.id + ": the tree already contains both endpoints, so adding this edge would create a cycle.");
+    }
     model.candidateEdgeIds = [];
   } else {
     const parent = new Map(ids.map((id) => [id, id]));
