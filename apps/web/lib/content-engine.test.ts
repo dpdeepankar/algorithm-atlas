@@ -46,7 +46,15 @@ describe("curriculum content pipeline", () => {
     const registry = buildCurriculumRegistry(manifest);
     expect(registry.course.slug).toBe("dsa");
     expect(registry.domains).toHaveLength(4);
-    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(registry.modules.map((module) => module.title)).toEqual([
+      "Algorithmic foundations",
+      "Linear data structures",
+      "Trees and hierarchical structures",
+      "Graphs and graph algorithms",
+      "Algorithmic paradigms",
+      "Advanced problem solving",
+    ]);
+    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 1, 1, 1, 2, 2]);
     expect(registry.getLesson("dsa-lesson-problem-modelling")?.title).toBe("Modelling a computational problem");
     expect(registry.getLessonsForModule("dsa-module-01")).toHaveLength(3);
   });

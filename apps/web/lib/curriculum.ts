@@ -11,8 +11,8 @@ export type CurriculumModule = {
 
 export const dsaRegistry = buildCurriculumRegistry(manifest);
 
-export const dsaModules: CurriculumModule[] = dsaRegistry.modules.map((module) => ({
-  id: String(module.sequence).padStart(2, "0"),
+export const dsaModules: CurriculumModule[] = dsaRegistry.modules.map((module, index) => ({
+  id: String(index + 1).padStart(2, "0"),
   title: module.title,
   topics: module.topicLabels,
   level: module.level,
