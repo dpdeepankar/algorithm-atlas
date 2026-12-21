@@ -18,5 +18,5 @@ export const dsaModules: CurriculumModule[] = dsaRegistry.modules.map((module, i
   title: module.title,
   topics: module.topicLabels,
   level: module.level,
-  lessonCount: dsaRegistry.getLessonsForModule(module.id).length,
+  lessonCount: dsaRegistry.getLessonsForModule(module.id).filter((lesson) => lesson.status === "published").length,
 }));

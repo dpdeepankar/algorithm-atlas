@@ -75,7 +75,7 @@ export default function DsaCoursePage() {
                       {module.lessonCount} {module.lessonCount === 1 ? "lesson" : "lessons"} currently published
                     </p>
                     <ul className="course-lesson-links">
-                      {dsaRegistry.getLessonsForModule(module.registryId).map((lesson) => {
+                      {dsaRegistry.getLessonsForModule(module.registryId).filter((lesson) => lesson.status === "published").map((lesson) => {
                         const parent = dsaRegistry.getModule(lesson.moduleId);
                         return (
                           <li key={lesson.id}>

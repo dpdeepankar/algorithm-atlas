@@ -1,12 +1,170 @@
 [
-  {"id":"dsa-algorithm-bfs","kind":"algorithm","title":"Breadth-first search","summary":"Traverse a graph level by level using a queue to discover shortest paths in unweighted graphs.","aliases":["BFS","level order traversal"],"tags":["graph traversal","queue","shortest path","unweighted graph"],"targetModuleId":"dsa-module-04"},
-  {"id":"dsa-algorithm-dfs","kind":"algorithm","title":"Depth-first search","summary":"Explore a graph by following a path as far as possible before backtracking.","aliases":["DFS","depth first traversal"],"tags":["graph traversal","stack","recursion","backtracking"],"targetModuleId":"dsa-module-04"},
-  {"id":"dsa-algorithm-binary-search","kind":"algorithm","title":"Binary search","summary":"Repeatedly halve a sorted search interval to locate a target efficiently.","aliases":["binary search algorithm","logarithmic search"],"tags":["searching","sorted array","divide and conquer","O(log n)"],"targetModuleId":"dsa-module-01"},
-  {"id":"dsa-algorithm-merge-sort","kind":"algorithm","title":"Merge sort","summary":"Sort by recursively dividing a sequence and merging sorted halves.","aliases":["mergesort"],"tags":["sorting","divide and conquer","stable sort","O(n log n)"],"targetModuleId":"dsa-module-05"},
-  {"id":"dsa-algorithm-quick-sort","kind":"algorithm","title":"Quicksort","summary":"Sort by partitioning elements around a pivot and recursively sorting partitions.","aliases":["quick sort","partition sort"],"tags":["sorting","divide and conquer","partition"],"targetModuleId":"dsa-module-05"},
-  {"id":"dsa-concept-bst","kind":"concept","title":"Binary search tree","summary":"A binary tree ordered by a key invariant that supports search, insertion, and deletion.","aliases":["BST","binary tree search"],"tags":["trees","ordered data","invariant"],"targetModuleId":"dsa-module-03"},
-  {"id":"dsa-concept-dp","kind":"concept","title":"Dynamic programming","summary":"Solve overlapping subproblems by storing and reusing results under a defined state model.","aliases":["DP","memoization","tabulation"],"tags":["algorithm design","optimization","overlapping subproblems"],"targetModuleId":"dsa-module-05"},
-  {"id":"dsa-concept-big-o","kind":"concept","title":"Big O notation","summary":"Describe an asymptotic upper bound on how an algorithm's resource use grows.","aliases":["Big-O","O notation","asymptotic upper bound"],"tags":["complexity","time complexity","space complexity"],"targetModuleId":"dsa-module-01","targetLessonId":"dsa-lesson-asymptotic-analysis"},
-  {"id":"dsa-concept-hash-table","kind":"concept","title":"Hash table","summary":"A key-value data structure that uses a hash function to locate storage buckets.","aliases":["hash map","dictionary","unordered map"],"tags":["data structures","hashing","collision resolution"],"targetModuleId":"dsa-module-02"},
-  {"id":"dsa-concept-array","kind":"concept","title":"Array","summary":"A contiguous indexed collection that provides constant-time access under the usual RAM model.","aliases":["static array","contiguous array"],"tags":["data structures","random access","contiguous memory"],"targetModuleId":"dsa-module-02","targetLessonId":"dsa-lesson-arrays"}
+  {
+    "id": "dsa-algorithm-bfs",
+    "kind": "algorithm",
+    "title": "Breadth-first search",
+    "summary": "Traverse a graph level by level using a queue to discover shortest paths in unweighted graphs.",
+    "aliases": [
+      "BFS",
+      "level order traversal"
+    ],
+    "tags": [
+      "graph traversal",
+      "queue",
+      "shortest path",
+      "unweighted graph"
+    ],
+    "targetModuleId": "dsa-module-04"
+  },
+  {
+    "id": "dsa-algorithm-dfs",
+    "kind": "algorithm",
+    "title": "Depth-first search",
+    "summary": "Explore a graph by following a path as far as possible before backtracking.",
+    "aliases": [
+      "DFS",
+      "depth first traversal"
+    ],
+    "tags": [
+      "graph traversal",
+      "stack",
+      "recursion",
+      "backtracking"
+    ],
+    "targetModuleId": "dsa-module-04"
+  },
+  {
+    "id": "dsa-algorithm-binary-search",
+    "kind": "algorithm",
+    "title": "Binary search",
+    "summary": "Repeatedly halve a sorted search interval to locate a target efficiently.",
+    "aliases": [
+      "binary search algorithm",
+      "logarithmic search"
+    ],
+    "tags": [
+      "searching",
+      "sorted array",
+      "divide and conquer",
+      "O(log n)"
+    ],
+    "targetModuleId": "dsa-module-01"
+  },
+  {
+    "id": "dsa-algorithm-merge-sort",
+    "kind": "algorithm",
+    "title": "Merge sort",
+    "summary": "Sort by recursively dividing a sequence and merging sorted halves.",
+    "aliases": [
+      "mergesort"
+    ],
+    "tags": [
+      "sorting",
+      "divide and conquer",
+      "stable sort",
+      "O(n log n)"
+    ],
+    "targetModuleId": "dsa-module-01"
+  },
+  {
+    "id": "dsa-algorithm-quick-sort",
+    "kind": "algorithm",
+    "title": "Quicksort",
+    "summary": "Sort by partitioning elements around a pivot and recursively sorting partitions.",
+    "aliases": [
+      "quick sort",
+      "partition sort"
+    ],
+    "tags": [
+      "sorting",
+      "divide and conquer",
+      "partition"
+    ],
+    "targetModuleId": "dsa-module-01"
+  },
+  {
+    "id": "dsa-concept-bst",
+    "kind": "concept",
+    "title": "Binary search tree",
+    "summary": "A binary tree ordered by a key invariant that supports search, insertion, and deletion.",
+    "aliases": [
+      "BST",
+      "binary tree search"
+    ],
+    "tags": [
+      "trees",
+      "ordered data",
+      "invariant"
+    ],
+    "targetModuleId": "dsa-module-03"
+  },
+  {
+    "id": "dsa-concept-dp",
+    "kind": "concept",
+    "title": "Dynamic programming",
+    "summary": "Solve overlapping subproblems by storing and reusing results under a defined state model.",
+    "aliases": [
+      "DP",
+      "memoization",
+      "tabulation"
+    ],
+    "tags": [
+      "algorithm design",
+      "optimization",
+      "overlapping subproblems"
+    ],
+    "targetModuleId": "dsa-module-06"
+  },
+  {
+    "id": "dsa-concept-big-o",
+    "kind": "concept",
+    "title": "Big O notation",
+    "summary": "Describe an asymptotic upper bound on how an algorithm's resource use grows.",
+    "aliases": [
+      "Big-O",
+      "O notation",
+      "asymptotic upper bound"
+    ],
+    "tags": [
+      "complexity",
+      "time complexity",
+      "space complexity"
+    ],
+    "targetModuleId": "dsa-module-01",
+    "targetLessonId": "dsa-lesson-asymptotic-analysis"
+  },
+  {
+    "id": "dsa-concept-hash-table",
+    "kind": "concept",
+    "title": "Hash table",
+    "summary": "A key-value data structure that uses a hash function to locate storage buckets.",
+    "aliases": [
+      "hash map",
+      "dictionary",
+      "unordered map"
+    ],
+    "tags": [
+      "data structures",
+      "hashing",
+      "collision resolution"
+    ],
+    "targetModuleId": "dsa-module-02"
+  },
+  {
+    "id": "dsa-concept-array",
+    "kind": "concept",
+    "title": "Array",
+    "summary": "A contiguous indexed collection that provides constant-time access under the usual RAM model.",
+    "aliases": [
+      "static array",
+      "contiguous array"
+    ],
+    "tags": [
+      "data structures",
+      "random access",
+      "contiguous memory"
+    ],
+    "targetModuleId": "dsa-module-02",
+    "targetLessonId": "dsa-lesson-arrays"
+  }
 ]

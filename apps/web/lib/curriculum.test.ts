@@ -12,6 +12,7 @@ describe("DSA curriculum", () => {
     expect(dsaModules[0]?.level).toBe("Foundation");
     expect(dsaModules[1]?.level).toBe("Core");
     expect(dsaModules.at(-1)?.level).toBe("Advanced");
+    expect(dsaModules.map((module) => module.lessonCount)).toEqual([3, 1, 0, 0, 0, 0]);
   });
 
   it("does not contain empty modules", () => {
