@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree";
+export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -74,6 +74,12 @@ export type GraphVisualizationModel = {
   totalWeight?: number;
   componentCount?: number;
   currentEdgeId?: string | null;
+  currentNodeId?: string | null;
+  indegree?: Record<string, number>;
+  topologicalOrder?: string[];
+  cycleDetected?: boolean;
+  cycleNodeIds?: string[];
+  blockedNodeIds?: string[];
 };
 
 export type DPCell = { value: number | string | null; status: "unvisited" | "active" | "computed" };
@@ -118,7 +124,11 @@ export type VisualizationEventType =
   | "choose-edge"
   | "reject-cycle"
   | "merge-components"
-  | "start-component";
+  | "start-component"
+  | "dfs-enter"
+  | "dfs-exit"
+  | "decrement-indegree"
+  | "detect-cycle";
 
 export type VisualizationFocus = {
   indices?: number[];

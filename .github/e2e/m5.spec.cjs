@@ -318,3 +318,37 @@ test.describe("M11 minimum spanning tree lab", () => {
     await expect(page.getByRole("button", { name: "Next" })).toBeVisible();
   });
 });
+
+
+test.describe("M12 topological sort lab", () => {
+  test("catalogue exposes topological sorting", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("link", { name: /Topological Sort/ })).toHaveAttribute("href", "/labs/topological-sort");
+  });
+
+  test("Kahn's algorithm emits a valid order", async ({ page }) => {
+    await page.goto("/labs/topological-sort");
+    await expect(page.getByRole("heading", { level: 1, name: "Topological Sort" })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("100");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Valid topological order: A → B → C → D → E → F", { exact: true })).toBeVisible({ timeout: 20000 });
+  });
+
+  test("DFS reverse finishing order also produces a valid order", async ({ page }) => {
+    await page.goto("/labs/topological-sort");
+    await page.locator("#topology-algorithm").selectOption("dfs");
+    await page.getByLabel("Speed").selectOption("100");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Valid topological order: B → D → A → C → E → F", { exact: true })).toBeVisible({ timeout: 20000 });
+  });
+
+  test("topological sort lab fits a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/topological-sort");
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+});
