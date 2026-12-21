@@ -182,7 +182,7 @@ test.describe("M7 graph traversal labs", () => {
     await expect(page.getByText(/Enqueue A into the queue/)).toBeVisible();
     await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
-    await expect(page.getByText("Visited A → B → C → D → E → F → G")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText("A → B → C → D → E → F → G", { exact: true })).toBeVisible({ timeout: 15000 });
     await expect(page.getByText("Visited 7 of 7 nodes")).toBeVisible();
   });
 
@@ -192,7 +192,7 @@ test.describe("M7 graph traversal labs", () => {
     await expect(page.getByRole("region", { name: "Stack (LIFO)" })).toBeVisible();
     await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
-    await expect(page.getByText("Visited A → B → D → E → F → C → G")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText("A → B → D → E → F → C → G", { exact: true })).toBeVisible({ timeout: 15000 });
   });
 
   test("start node can be changed and resets the trace", async ({ page }) => {
@@ -202,7 +202,7 @@ test.describe("M7 graph traversal labs", () => {
     await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
     await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
-    await expect(page.getByText("Visited C → A → F → B → E → G → D")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText("C → A → F → B → E → G → D", { exact: true })).toBeVisible({ timeout: 15000 });
   });
 
   test("graph lab fits narrow viewports", async ({ page }) => {
