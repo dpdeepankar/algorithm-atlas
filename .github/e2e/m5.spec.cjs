@@ -147,6 +147,7 @@ test.describe("M6 generic visualization and tree lab", () => {
 
     await page.getByLabel("Value to insert").fill("55");
     await page.getByRole("button", { name: "Insert value" }).click();
+    await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
     await expect(page.getByText(/already exists\. Duplicate insertion is ignored/)).toBeVisible({ timeout: 10000 });
     await expect(page.getByText("Tree contains 8 nodes")).toBeVisible({ timeout: 10000 });
