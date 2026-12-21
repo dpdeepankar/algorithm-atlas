@@ -71,6 +71,10 @@ function validateDomains(value: unknown, issues: ValidationIssue[]): value is Do
     addIssue(issues, "invalid_type", "domains", "Expected an array.");
     return false;
   }
+  if (!value.every(isRecord)) {
+    addIssue(issues, "invalid_type", "domains", "Every array entry must be an object.");
+    return false;
+  }
   value.forEach((item, index) => {
     const path = `domains[${index}]`;
     if (!validateObject(item, ["id", "courseId", "slug", "title", "description"], path, issues)) return;
@@ -85,6 +89,10 @@ function validateDomains(value: unknown, issues: ValidationIssue[]): value is Do
 function validateModules(value: unknown, issues: ValidationIssue[]): value is CurriculumModule[] {
   if (!Array.isArray(value)) {
     addIssue(issues, "invalid_type", "modules", "Expected an array.");
+    return false;
+  }
+  if (!value.every(isRecord)) {
+    addIssue(issues, "invalid_type", "modules", "Every array entry must be an object.");
     return false;
   }
   value.forEach((item, index) => {
@@ -104,6 +112,10 @@ function validateModules(value: unknown, issues: ValidationIssue[]): value is Cu
 function validateLessons(value: unknown, issues: ValidationIssue[]): value is Lesson[] {
   if (!Array.isArray(value)) {
     addIssue(issues, "invalid_type", "lessons", "Expected an array.");
+    return false;
+  }
+  if (!value.every(isRecord)) {
+    addIssue(issues, "invalid_type", "lessons", "Every array entry must be an object.");
     return false;
   }
   value.forEach((item, index) => {
