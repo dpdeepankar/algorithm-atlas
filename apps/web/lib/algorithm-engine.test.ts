@@ -323,3 +323,102 @@ describe("Dijkstra shortest-path trace engine", () => {
     expect(() => createDijkstraTrace({ ...weightedGraph, edges: [{ id: "x", source: "A", target: "missing", weight: 1 }] }, "A")).toThrow(/existing nodes/);
   });
 });
+
+describe("Bellman-Ford shortest-path trace engine", () => {
+  const graph = {
+    directed: true,
+    nodes: ["A", "B", "C", "D", "E"].map((id) => ({ id, label: id })),
+    edges: [
+      { id: "AB", source: "A", target: "B", weight: 6 },
+      { id: "AC", source: "A", target: "C", weight: 7 },
+      { id: "BC", source: "B", target: "C", weight: 8 },
+      { id: "BD", source: "B", target: "D", weight: 5 },
+      { id: "BE", source: "B", target: "E", weight: -4 },
+      { id: "CD", source: "C", target: "D", weight: -3 },
+      { id: "CE", source: "C", target: "E", weight: 9 },
+      { id: "DB", source: "D", target: "B", weight: -2 },
+      { id: "ED", source: "E", target: "D", weight: 7 },
+    ],
+  };
+
+  it("computes canonical shortest paths with negative edges but no negative cycle", async () => {
+    const { createBellmanFordTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createBellmanFordTrace(graph, "A");
+    expect(trace.finalModel.distances).toEqual({ A: 0, B: 2, C: 7, D: 4, E: -2 });
+    expect(trace.finalModel.predecessors).toEqual({ A: null, B: "D", C: "A", D: "C", E: "B" });
+    expect(trace.finalModel.negativeCycleDetected).toBe(false);
+    expect(trace.events.at(-1)?.type).toBe("complete");
+  });
+
+  it("detects a reachable negative cycle and marks all downstream nodes", async () => {
+    const { createBellmanFordTrace } = await import("../../../packages/algorithm-engine/src");
+    const cycleGraph = {
+      directed: true,
+      nodes: ["S", "A", "B", "T", "Z"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "SA", source: "S", target: "A", weight: 1 },
+        { id: "AB", source: "A", target: "B", weight: -2 },
+        { id: "BA", source: "B", target: "A", weight: 1 },
+        { id: "BT", source: "B", target: "T", weight: 4 },
+      ],
+    };
+    const trace = createBellmanFordTrace(cycleGraph, "S");
+    expect(trace.finalModel.negativeCycleDetected).toBe(true);
+    expect(trace.finalModel.negativeCycleNodeIds).toEqual(["A", "B", "T"]);
+    expect(trace.finalModel.negativeCycleNodeIds).not.toContain("Z");
+    expect(trace.events.some((event) => event.type === "detect-negative-cycle")).toBe(true);
+  });
+
+  it("does not report a negative cycle that is unreachable from the source", async () => {
+    const { createBellmanFordTrace } = await import("../../../packages/algorithm-engine/src");
+    const disconnectedCycle = {
+      directed: true,
+      nodes: ["S", "A", "X", "Y"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "SA", source: "S", target: "A", weight: 3 },
+        { id: "XY", source: "X", target: "Y", weight: -2 },
+        { id: "YX", source: "Y", target: "X", weight: -2 },
+      ],
+    };
+    const trace = createBellmanFordTrace(disconnectedCycle, "S");
+    expect(trace.finalModel.negativeCycleDetected).toBe(false);
+    expect(trace.finalModel.distances).toEqual({ S: 0, A: 3, X: null, Y: null });
+  });
+
+  it("handles unreachable nodes and undirected negative edges", async () => {
+    const { createBellmanFordTrace } = await import("../../../packages/algorithm-engine/src");
+    const disconnected = {
+      directed: true,
+      nodes: ["S", "A", "Z"].map((id) => ({ id, label: id })),
+      edges: [{ id: "SA", source: "S", target: "A", weight: 0 }],
+    };
+    const trace = createBellmanFordTrace(disconnected, "S");
+    expect(trace.finalModel.distances).toEqual({ S: 0, A: 0, Z: null });
+    const undirectedNegative = {
+      directed: false,
+      nodes: [{ id: "S", label: "S" }, { id: "A", label: "A" }],
+      edges: [{ id: "SA", source: "S", target: "A", weight: -1 }],
+    };
+    expect(createBellmanFordTrace(undirectedNegative, "S").finalModel.negativeCycleDetected).toBe(true);
+  });
+
+  it("preserves input and independent snapshots and stops early on convergence", async () => {
+    const { createBellmanFordTrace } = await import("../../../packages/algorithm-engine/src");
+    const source = { directed: true, nodes: [{ id: "S", label: "S" }, { id: "A", label: "A" }, { id: "Z", label: "Z" }], edges: [{ id: "SA", source: "S", target: "A", weight: 2 }] };
+    const before = JSON.stringify(source);
+    const trace = createBellmanFordTrace(source, "S");
+    expect(JSON.stringify(source)).toBe(before);
+    expect(trace.events[0].model).not.toBe(trace.events[1].model);
+    expect(trace.events[0].model.distances).not.toBe(trace.events[1].model.distances);
+    expect(trace.events.some((event) => event.type === "finish-pass" && event.message.includes("no changes"))).toBe(true);
+  });
+
+  it("rejects invalid graph references, duplicate IDs, missing and non-finite weights", async () => {
+    const { createBellmanFordTrace } = await import("../../../packages/algorithm-engine/src");
+    expect(() => createBellmanFordTrace(graph, "missing")).toThrow(/Start node/);
+    expect(() => createBellmanFordTrace({ ...graph, nodes: [{ id: "A", label: "A" }, { id: "A", label: "again" }] }, "A")).toThrow(/unique/);
+    expect(() => createBellmanFordTrace({ ...graph, edges: [{ id: "x", source: "A", target: "B" }] }, "A")).toThrow(/finite number/);
+    expect(() => createBellmanFordTrace({ ...graph, edges: [{ id: "x", source: "A", target: "B", weight: Number.POSITIVE_INFINITY }] }, "A")).toThrow(/finite number/);
+    expect(() => createBellmanFordTrace({ ...graph, edges: [{ id: "x", source: "A", target: "Z", weight: 1 }] }, "A")).toThrow(/existing nodes/);
+  });
+});

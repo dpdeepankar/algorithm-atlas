@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra";
+export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -59,11 +59,14 @@ export type GraphVisualizationModel = {
   nodes: GraphVisualizationNode[];
   edges: GraphVisualizationEdge[];
   frontier: string[];
-  frontierMode: "queue" | "stack" | "priority-queue";
+  frontierMode: "queue" | "stack" | "priority-queue" | "edge-list";
   visitedOrder: string[];
   distances?: Record<string, number | null>;
   predecessors?: Record<string, string | null>;
   settledNodeIds?: string[];
+  currentPass?: number;
+  negativeCycleDetected?: boolean;
+  negativeCycleNodeIds?: string[];
 };
 
 export type DPCell = { value: number | string | null; status: "unvisited" | "active" | "computed" };
@@ -91,7 +94,10 @@ export type VisualizationEventType =
   | "read-dependency"
   | "memo-hit"
   | "memo-miss"
-  | "choose-transition";
+  | "choose-transition"
+  | "start-pass"
+  | "finish-pass"
+  | "detect-negative-cycle";
 
 export type VisualizationFocus = {
   indices?: number[];

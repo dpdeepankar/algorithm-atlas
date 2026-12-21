@@ -1504,3 +1504,38 @@ button {
   .dijkstra-distance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .graph-start-control { flex-wrap: wrap; }
 }
+
+
+/* M9 Bellman-Ford pass and negative-cycle state */
+.bellman-pass-panel { margin-top: 12px; }
+.bellman-pass-panel p { color: var(--color-foreground); }
+.bellman-distance-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.bellman-distance-grid > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+}
+.bellman-distance-grid strong { color: var(--color-muted); font-size: 10px; }
+.bellman-distance-grid span { color: var(--color-foreground); font: 750 18px var(--font-mono); }
+.bellman-distance-grid small { color: var(--color-subtle); font-size: 9px; overflow-wrap: anywhere; }
+.bellman-cycle-warning {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-danger, #b45309);
+  border-radius: 8px;
+  color: var(--color-foreground);
+  background: var(--color-surface-muted);
+  font-size: 12px;
+}
+@media (max-width: 520px) {
+  .bellman-distance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
