@@ -87,6 +87,8 @@ export default async function AlgorithmLabPage({
       <main id="main-content">
         {definition.id === "binary-search-tree" ? (
           <BinarySearchTreeLab />
+        ) : definition.id === "breadth-first-search" || definition.id === "depth-first-search" ? (
+          <GraphTraversalLab strategy={definition.id === "breadth-first-search" ? "bfs" : "dfs"} />
         ) : (
           <AlgorithmLab
             key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}

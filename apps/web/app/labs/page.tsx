@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Search, ArrowDownUp, GitBranch, Network } from "lucide-react";
+import { ArrowRight, Search, ArrowDownUp, GitBranch } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { algorithmDefinitions } from "@/lib/lab-catalog";
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Explore deterministic, step-by-step algorithm visualizations.",
 };
 
-const categories = ["Sorting", "Searching", "Trees", "Graphs"] as const;
+const categories = ["Sorting", "Searching", "Trees"] as const;
 
 export default function LabsPage() {
   return (
@@ -24,7 +24,7 @@ export default function LabsPage() {
         {categories.map((category) => (
           <section className="labs-category" key={category} aria-labelledby={"labs-" + category.toLowerCase() + "-title"}>
             <div className="labs-category-heading">
-              {category === "Sorting" ? <ArrowDownUp size={18} /> : category === "Searching" ? <Search size={18} /> : category === "Trees" ? <GitBranch size={18} /> : <Network size={18} />}
+              {category === "Sorting" ? <ArrowDownUp size={18} /> : category === "Searching" ? <Search size={18} /> : <GitBranch size={18} />}
               <h2 id={"labs-" + category.toLowerCase() + "-title"}>{category}</h2>
             </div>
             <div className="labs-grid">
