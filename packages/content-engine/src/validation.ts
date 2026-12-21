@@ -222,7 +222,7 @@ export function validateCurriculumManifest(input: unknown): ValidationIssue[] {
       if (domain.courseId !== courseId) addIssue(issues, "course_mismatch", `domains[${index}].courseId`, "Domain belongs to a different course.");
       if (!declared.has(domain.id)) addIssue(issues, "undeclared_domain", `domains[${index}].id`, "Domain is not declared by its course.");
     });
-    declared.forEach((id, index) => {
+    declaredDomainIds.forEach((id, index) => {
       if (!actual.has(id)) addIssue(issues, "unknown_domain", `course.domainIds[${index}]`, `Unknown domain "${id}".`);
     });
   }
