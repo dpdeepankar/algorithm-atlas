@@ -492,3 +492,89 @@ describe("Floyd-Warshall all-pairs shortest-path trace engine", () => {
     expect(() => createFloydWarshallTrace({ directed: true, nodes: Array.from({ length: 9 }, (_, index) => ({ id: String(index), label: String(index) })), edges: [] })).toThrow(/8 nodes/);
   });
 });
+
+
+describe("Minimum spanning tree trace engine", () => {
+  it.each(["prim", "kruskal"] as const)("computes the canonical minimum spanning tree using %s", async (algorithm) => {
+    const { createMinimumSpanningTreeTrace, DEFAULT_MST_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    const trace = createMinimumSpanningTreeTrace(algorithm, DEFAULT_MST_GRAPH, "A");
+    expect(trace.finalModel.totalWeight).toBe(11);
+    expect(trace.finalModel.selectedEdgeIds).toHaveLength(5);
+    expect(trace.finalModel.componentCount).toBe(1);
+    expect(trace.finalModel.nodes.every((node) => node.status === "visited")).toBe(true);
+    expect(trace.events.at(-1)?.type).toBe("complete");
+  });
+
+  it("produces the same MST weight from a different Prim start vertex", async () => {
+    const { createMinimumSpanningTreeTrace, DEFAULT_MST_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    const trace = createMinimumSpanningTreeTrace("prim", DEFAULT_MST_GRAPH, "F");
+    expect(trace.finalModel.totalWeight).toBe(11);
+    expect(trace.finalModel.selectedEdgeIds).toHaveLength(5);
+  });
+
+  it("returns a minimum spanning forest for disconnected graphs", async () => {
+    const { createMinimumSpanningTreeTrace } = await import("../../../packages/algorithm-engine/src");
+    const graph = {
+      directed: false,
+      nodes: ["A", "B", "C", "D"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "AB", source: "A", target: "B", weight: 1 },
+        { id: "CD", source: "C", target: "D", weight: 2 },
+      ],
+    };
+    for (const algorithm of ["prim", "kruskal"] as const) {
+      const trace = createMinimumSpanningTreeTrace(algorithm, graph, "A");
+      expect(trace.finalModel.totalWeight).toBe(3);
+      expect(trace.finalModel.selectedEdgeIds).toHaveLength(2);
+      expect(trace.finalModel.componentCount).toBe(2);
+    }
+  });
+
+  it("handles negative weights and rejects cycle-forming edges deterministically", async () => {
+    const { createMinimumSpanningTreeTrace } = await import("../../../packages/algorithm-engine/src");
+    const graph = {
+      directed: false,
+      nodes: ["A", "B", "C"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "AB", source: "A", target: "B", weight: -5 },
+        { id: "BC", source: "B", target: "C", weight: 0 },
+        { id: "AC", source: "A", target: "C", weight: 2 },
+      ],
+    };
+    const trace = createMinimumSpanningTreeTrace("kruskal", graph);
+    expect(trace.finalModel.totalWeight).toBe(-5);
+    expect(trace.finalModel.selectedEdgeIds).toEqual(["AB", "BC"]);
+    expect(trace.finalModel.rejectedEdgeIds).toContain("AC");
+  });
+
+  it("does not mutate the graph and stores independent snapshots", async () => {
+    const { createMinimumSpanningTreeTrace, DEFAULT_MST_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    const before = JSON.stringify(DEFAULT_MST_GRAPH);
+    const trace = createMinimumSpanningTreeTrace("prim", DEFAULT_MST_GRAPH, "A");
+    expect(JSON.stringify(DEFAULT_MST_GRAPH)).toBe(before);
+    expect(trace.events[0].model).not.toBe(trace.events[1].model);
+    expect(trace.events[0].model.edges).not.toBe(trace.events[1].model.edges);
+    expect(trace.events[0].model.selectedEdgeIds).not.toBe(trace.events[1].model.selectedEdgeIds);
+  });
+
+  it("rejects directed graphs, invalid starts, duplicate IDs, missing weights and broken references", async () => {
+    const { createMinimumSpanningTreeTrace, DEFAULT_MST_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    expect(() => createMinimumSpanningTreeTrace("prim", DEFAULT_MST_GRAPH, "missing")).toThrow(/Start node/);
+    expect(() => createMinimumSpanningTreeTrace("prim", { ...DEFAULT_MST_GRAPH, directed: true }, "A")).toThrow(/undirected/);
+    expect(() => createMinimumSpanningTreeTrace("kruskal", {
+      directed: false,
+      nodes: [{ id: "A", label: "A" }, { id: "A", label: "duplicate" }],
+      edges: [],
+    })).toThrow(/unique/);
+    expect(() => createMinimumSpanningTreeTrace("kruskal", {
+      directed: false,
+      nodes: [{ id: "A", label: "A" }],
+      edges: [{ id: "x", source: "A", target: "B", weight: 1 }],
+    })).toThrow(/existing nodes/);
+    expect(() => createMinimumSpanningTreeTrace("kruskal", {
+      directed: false,
+      nodes: [{ id: "A", label: "A" }],
+      edges: [{ id: "x", source: "A", target: "A" }],
+    })).toThrow(/finite number/);
+  });
+});
