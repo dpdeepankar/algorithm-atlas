@@ -96,7 +96,7 @@ test.describe("M5.1 reproducible seeded input", () => {
     await page.getByLabel("Minimum value").fill("100");
     await page.getByLabel("Maximum value").fill("10");
     await page.getByRole("button", { name: "Generate from seed" }).click();
-    await expect(page.getByRole("alert")).toHaveText("Minimum cannot be greater than maximum.");
+    await expect(page.locator(".lab-generation-error")).toHaveText("Minimum cannot be greater than maximum.");
     await expect.poll(() => readValues(page)).toEqual(before);
   });
 
