@@ -1701,3 +1701,19 @@ button {
   color: var(--color-foreground);
   font-size: 12px;
 }
+
+
+/* M13 binary heap */
+.heap-mode-control { display: grid; gap: 6px; max-width: 340px; margin: 18px 0; color: var(--color-muted); font-size: 12px; }
+.heap-mode-control select { min-height: 38px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-surface); color: var(--color-foreground); }
+.heap-tree { display: grid; gap: 14px; min-height: 150px; align-content: center; padding: 22px 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface-muted); overflow-x: auto; }
+.heap-level { display: flex; justify-content: center; gap: clamp(10px, 5vw, 54px); }
+.heap-node { display: grid; width: 54px; height: 54px; flex: 0 0 54px; place-content: center; gap: 2px; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); color: var(--color-foreground); text-align: center; font: 700 15px var(--font-mono); }
+.heap-node small { color: var(--color-muted); font: 9px var(--font-mono); }
+.heap-node.is-active, .heap-array span.is-active { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent); }
+.heap-array-panel { margin-top: 16px; padding: 14px; border: 1px solid var(--color-border); border-radius: 8px; }
+.heap-array-panel h3 { margin: 0 0 10px; font-size: 13px; }
+.heap-array { display: flex; flex-wrap: wrap; gap: 6px; }
+.heap-array span { padding: 7px 9px; border: 1px solid var(--color-border); border-radius: 6px; font: 11px var(--font-mono); }
+.heap-array-panel p { margin: 10px 0 0; color: var(--color-muted); font-size: 11px; }
+.heap-result { margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--color-surface-muted); font-size: 12px; }

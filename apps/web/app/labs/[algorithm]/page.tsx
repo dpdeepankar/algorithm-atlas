@@ -9,6 +9,7 @@ import { BellmanFordLab } from "@/components/bellman-ford-lab";
 import { FloydWarshallLab } from "@/components/floyd-warshall-lab";
 import { MinimumSpanningTreeLab } from "@/components/minimum-spanning-tree-lab";
 import { TopologicalSortLab } from "@/components/topological-sort-lab";
+import { HeapLab } from "@/components/heap-lab";
 import { algorithmDefinitions, getAlgorithmDefinition } from "@/lib/lab-catalog";
 import { ARRAY_GENERATOR_VERSION, generateArrayInput } from "../../../../../packages/algorithm-engine/src";
 import type { ArrayGenerationConfig, AlgorithmId } from "../../../../../packages/algorithm-engine/src";
@@ -53,6 +54,7 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
           : definition.id === "floyd-warshall" ? <FloydWarshallLab />
           : definition.id === "minimum-spanning-tree" ? <MinimumSpanningTreeLab />
           : definition.id === "topological-sort" ? <TopologicalSortLab />
+          : definition.id === "binary-heap" ? <HeapLab />
           : definition.id === "breadth-first-search" || definition.id === "depth-first-search" ? <GraphTraversalLab algorithm={definition.id} />
           : <AlgorithmLab
               key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}

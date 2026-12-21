@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort";
+export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -28,7 +28,7 @@ export type AlgorithmTrace = {
 export type AlgorithmDefinition = {
   id: LabId;
   name: string;
-  category: "Sorting" | "Searching" | "Trees" | "Graphs";
+  category: "Sorting" | "Searching" | "Trees" | "Graphs" | "Data Structures";
   description: string;
   timeComplexity: string;
   spaceComplexity: string;
@@ -94,7 +94,8 @@ export type DPTableVisualizationModel = {
   negativeCyclePairs: boolean[][];
   currentIntermediate: number | null;
 };
-export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationModel | GraphVisualizationModel | DPTableVisualizationModel;
+export type HeapVisualizationModel = { kind: "heap"; mode: "min" | "max"; values: number[]; activeIndices: number[]; sortedIndices: number[]; lastOperation: "none" | "insert" | "extract" | "peek" | "build"; extractedValue: number | null };
+export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationModel | GraphVisualizationModel | DPTableVisualizationModel | HeapVisualizationModel;
 
 export type VisualizationEventType =
   | TraceEventType
@@ -128,7 +129,14 @@ export type VisualizationEventType =
   | "dfs-enter"
   | "dfs-exit"
   | "decrement-indegree"
-  | "detect-cycle";
+  | "detect-cycle"
+  | "initialize-heap"
+  | "heapify-up"
+  | "heapify-down"
+  | "insert-node"
+  | "extract-node"
+  | "peek"
+  | "build-heap";
 
 export type VisualizationFocus = {
   indices?: number[];
