@@ -4,13 +4,13 @@ on:
   pull_request:
     branches: [main, "feat/**"]
   push:
-    branches: [main, "feat/**"]
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
