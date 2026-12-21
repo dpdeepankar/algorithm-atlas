@@ -1717,3 +1717,19 @@ button {
 .heap-array span { padding: 7px 9px; border: 1px solid var(--color-border); border-radius: 6px; font: 11px var(--font-mono); }
 .heap-array-panel p { margin: 10px 0 0; color: var(--color-muted); font-size: 11px; }
 .heap-result { margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--color-surface-muted); font-size: 12px; }
+
+
+/* M14 hash table and collision-resolution lab */
+.hash-strategy-control { display: grid; gap: 6px; max-width: 360px; margin: 18px 0; color: var(--color-muted); font-size: 12px; }
+.hash-strategy-control select { min-height: 38px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-surface); color: var(--color-foreground); }
+.hash-table-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 16px 0; }
+.hash-bucket { min-width: 0; min-height: 92px; padding: 8px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-muted); }
+.hash-bucket > strong { display: inline-grid; width: 22px; height: 22px; place-items: center; border-radius: 5px; background: var(--color-surface); color: var(--color-muted); font: 700 10px var(--font-mono); }
+.hash-bucket.is-active { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.hash-chain { display: grid; gap: 5px; margin-top: 8px; }
+.hash-chain > span { display: flex; min-width: 0; flex-direction: column; gap: 2px; padding: 6px; border: 1px solid var(--color-border); border-radius: 5px; background: var(--color-surface); overflow-wrap: anywhere; }
+.hash-chain b { color: var(--color-foreground); font: 700 11px var(--font-mono); }
+.hash-chain small { color: var(--color-muted); font-size: 10px; overflow-wrap: anywhere; }
+.hash-table-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.hash-table-stats span { display: flex; flex-direction: column; gap: 3px; min-width: 90px; padding: 9px 11px; border: 1px solid var(--color-border); border-radius: 7px; color: var(--color-muted); font-size: 10px; }
+.hash-table-stats strong { color: var(--color-foreground); font: 750 17px var(--font-mono); }

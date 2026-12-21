@@ -732,3 +732,77 @@ describe("binary heap trace engine", () => {
     expect(() => createHeapTrace("min", [])).toThrow(/operations/);
   });
 });
+
+
+describe("hash table trace engine", () => {
+  it("hashes strings deterministically into valid indices", async () => {
+    const { hashString } = await import("../../../packages/algorithm-engine/src");
+    expect(hashString("algorithm", 7)).toBe(hashString("algorithm", 7));
+    expect(hashString("algorithm", 7)).toBeGreaterThanOrEqual(0);
+    expect(hashString("algorithm", 7)).toBeLessThan(7);
+    expect(() => hashString("x", 1)).toThrow(/at least 2/);
+  });
+
+  it.each(["chaining", "linear-probing"] as const)("%s inserts, updates, reads, and deletes keys", async (strategy) => {
+    const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createHashTableTrace(strategy, [
+      { type: "set", key: "alpha", value: "one" },
+      { type: "set", key: "alpha", value: "updated" },
+      { type: "get", key: "alpha" },
+      { type: "delete", key: "alpha" },
+      { type: "get", key: "alpha" },
+    ], 5);
+    expect(trace.finalModel.size).toBe(0);
+    expect(trace.events.some((event) => event.type === "update-entry")).toBe(true);
+    expect(trace.events.some((event) => event.type === "read-entry" && event.model.lastResult === "updated")).toBe(true);
+    expect(trace.events.some((event) => event.type === "miss-key")).toBe(true);
+  });
+
+  it("handles collisions with separate chaining and linear probing", async () => {
+    const { createHashTableTrace, hashString } = await import("../../../packages/algorithm-engine/src");
+    const keys = ["a", "b", "c", "d", "e", "f"].filter((key, index, all) => all.findIndex((candidate) => hashString(candidate, 5) === hashString(key, 5)) !== index);
+    const pair = keys.length ? keys.slice(0, 2) : ["alpha", "beta"];
+    for (const strategy of ["chaining", "linear-probing"] as const) {
+      const trace = createHashTableTrace(strategy, pair.map((key, index) => ({ type: "set" as const, key, value: String(index) })), 5);
+      expect(trace.finalModel.size).toBe(2);
+      expect(trace.events.some((event) => event.type === (strategy === "chaining" ? "insert-entry" : "probe-slot"))).toBe(true);
+    }
+  });
+
+  it("preserves probe chains after deletion using tombstones", async () => {
+    const { createHashTableTrace, hashString } = await import("../../../packages/algorithm-engine/src");
+    const capacity = 5;
+    const first = "key-a";
+    let second = "key-b";
+    for (let index = 0; hashString(first, capacity) !== hashString(second, capacity) && index < 100; index += 1) second = "key-b" + index;
+    const trace = createHashTableTrace("linear-probing", [
+      { type: "set", key: first, value: "first" },
+      { type: "set", key: second, value: "second" },
+      { type: "delete", key: first },
+      { type: "get", key: second },
+    ], capacity);
+    expect(trace.events.some((event) => event.type === "read-entry" && event.model.lastResult === "second")).toBe(true);
+    expect(trace.finalModel.slots).toContain("deleted");
+  });
+
+  it("resizes above the load threshold and keeps all entries reachable", async () => {
+    const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createHashTableTrace("chaining", [
+      { type: "set", key: "a", value: "1" },
+      { type: "set", key: "b", value: "2" },
+      { type: "set", key: "c", value: "3" },
+      { type: "set", key: "d", value: "4" },
+    ], 5);
+    expect(trace.finalModel.capacity).toBeGreaterThan(5);
+    expect(trace.finalModel.size).toBe(4);
+    expect(trace.events.some((event) => event.type === "resize-table")).toBe(true);
+  });
+
+  it("rejects invalid strategies, capacities, operations, keys, and values", async () => {
+    const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
+    expect(() => createHashTableTrace("chaining", [], 5)).toThrow(/operations/);
+    expect(() => createHashTableTrace("chaining", [{ type: "set", key: "", value: "x" }], 5)).toThrow(/Keys/);
+    expect(() => createHashTableTrace("chaining", [{ type: "set", key: "x", value: 1 as unknown as string }], 5)).toThrow(/Values/);
+    expect(() => createHashTableTrace("chaining", [{ type: "set", key: "x", value: "x" }], 2)).toThrow(/capacity/);
+  });
+});

@@ -94,8 +94,8 @@ export type DPTableVisualizationModel = {
   negativeCyclePairs: boolean[][];
   currentIntermediate: number | null;
 };
-export type HeapVisualizationModel = { kind: "heap"; mode: "min" | "max"; values: number[]; activeIndices: number[]; sortedIndices: number[]; lastOperation: "none" | "insert" | "extract" | "peek" | "build"; extractedValue: number | null };
-export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationModel | GraphVisualizationModel | DPTableVisualizationModel | HeapVisualizationModel;
+export type HeapVisualizationModel = { kind: "heap"; mode: "min" | "max"; values: number[]; activeIndices: number[]; sortedIndices: number[]; lastOperation: "none" | "insert" | "extract" | "peek" | "build"; extractedValue: number | null };\nexport type HashEntry = { key: string; value: string };\nexport type HashTableSlot = HashEntry | null | "deleted";\nexport type HashTableVisualizationModel = { kind: "hash-table"; strategy: "chaining" | "linear-probing"; capacity: number; buckets: HashEntry[][]; slots: HashTableSlot[]; size: number; loadFactor: number; activeIndices: number[]; lastResult: string | null };
+export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationModel | GraphVisualizationModel | DPTableVisualizationModel | HeapVisualizationModel | HashTableVisualizationModel;
 
 export type VisualizationEventType =
   | TraceEventType
@@ -136,7 +136,7 @@ export type VisualizationEventType =
   | "insert-node"
   | "extract-node"
   | "peek"
-  | "build-heap";
+  | "build-heap"\n  | "initialize-table"\n  | "compare-key"\n  | "probe-slot"\n  | "insert-entry"\n  | "update-entry"\n  | "read-entry"\n  | "delete-entry"\n  | "miss-key"\n  | "resize-table";
 
 export type VisualizationFocus = {
   indices?: number[];
