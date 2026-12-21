@@ -1,11 +1,7 @@
 import { createEventRecorder, validateInput } from "./trace";
 import type { AlgorithmTrace, SearchingAlgorithm } from "./types";
 
-export function createSearchingTrace(
-  algorithm: SearchingAlgorithm,
-  input: number[],
-  target: number,
-): AlgorithmTrace {
+export function createSearchingTrace(algorithm: SearchingAlgorithm, input: number[], target: number): AlgorithmTrace {
   const values = validateInput(input);
   if (!Number.isFinite(target)) throw new Error("Target must be a finite number.");
   if (algorithm === "binary-search" && values.some((value, index) => index > 0 && values[index - 1] > value)) {
@@ -13,7 +9,7 @@ export function createSearchingTrace(
   }
 
   const initialValues = [...values];
-  const recorder = createEventRecorder(initialValues);
+  const recorder = createEventRecorder();
   let found = false;
 
   if (algorithm === "linear-search") {
@@ -42,11 +38,5 @@ export function createSearchingTrace(
   }
 
   if (!found) recorder.record("not-found", values, [], `Target ${target} was not found.`);
-  const completed = recorder.finish(values);
-  return {
-    algorithm,
-    initialValues,
-    target,
-    ...completed,
-  };
+  return { algorithm, initialValues, target, ...recorder.finish(values) };
 }

@@ -1,13 +1,10 @@
 import { createEventRecorder, validateInput } from "./trace";
 import type { AlgorithmTrace, SortingAlgorithm } from "./types";
 
-export function createSortingTrace(
-  algorithm: SortingAlgorithm,
-  input: number[],
-): AlgorithmTrace {
+export function createSortingTrace(algorithm: SortingAlgorithm, input: number[]): AlgorithmTrace {
   const values = validateInput(input);
   const initialValues = [...values];
-  const recorder = createEventRecorder(initialValues);
+  const recorder = createEventRecorder();
 
   if (algorithm === "bubble-sort") {
     for (let end = values.length - 1; end > 0; end -= 1) {
@@ -50,10 +47,5 @@ export function createSortingTrace(
     }
   }
 
-  const completed = recorder.finish(values);
-  return {
-    algorithm,
-    initialValues,
-    ...completed,
-  };
+  return { algorithm, initialValues, ...recorder.finish(values) };
 }

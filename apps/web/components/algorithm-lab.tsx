@@ -30,7 +30,8 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
   const activeIndices = event?.indices ?? [];
   const isSearching = algorithm === "linear-search" || algorithm === "binary-search";
   const complete = step >= trace.events.length;
-  const targetFound = trace.events.some((item) => item.type === "found");
+  const targetFound = trace.events.some((item, index) => item.type === "found" && index < step);
+  const maxMagnitude = Math.max(1, ...visibleValues.map((value) => Math.abs(value)));
 
   useEffect(() => {
     setPlaying(false);
@@ -40,16 +41,14 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
   useEffect(() => {
     if (!playing) return;
     const timer = window.setInterval(() => {
-      setStep((current) => {
-        if (current >= trace.events.length) {
-          setPlaying(false);
-          return current;
-        }
-        return current + 1;
-      });
+      setStep((current) => Math.min(current + 1, trace.events.length));
     }, speed);
     return () => window.clearInterval(timer);
   }, [playing, speed, trace.events.length]);
+
+  useEffect(() => {
+    if (playing && step >= trace.events.length) setPlaying(false);
+  }, [playing, step, trace.events.length]);
 
   function randomize() {
     const next = Array.from({ length: 8 }, () => Math.floor(Math.random() * 90) + 10);
@@ -79,18 +78,18 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
 
       <section className="lab-workspace surface-card" aria-label="Algorithm visualizer">
         <div className="lab-workspace-heading">
-          <div>
-            <p className="eyebrow">Execution state</p>
-            <h2>{event?.type ? event.type[0].toUpperCase() + event.type.slice(1) : "Ready to run"}</h2>
-          </div>
+          <div><p className="eyebrow">Execution state</p><h2>{event?.type ? event.type[0].toUpperCase() + event.type.slice(1) : "Ready to run"}</h2></div>
           <span className="lab-step-count">Step {step} / {trace.events.length}</span>
         </div>
 
         <div className="lab-array" role="group" aria-label="Array values">
           {visibleValues.map((value, index) => (
-            <div className={`lab-array-item ${activeIndices.includes(index) ? `is-${event?.type ?? "active"}` : ""}`} key={index}>
-              <strong>{value}</strong>
-              <span>{index}</span>
+            <div
+              className={`lab-array-item ${activeIndices.includes(index) ? `is-${event?.type ?? "active"}` : ""}`}
+              key={index}
+              style={{ height: `${Math.max(52, (Math.abs(value) / maxMagnitude) * 145)}px` }}
+            >
+              <strong>{value}</strong><span>{index}</span>
             </div>
           ))}
         </div>
@@ -98,16 +97,14 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
         <p className="lab-event-message" aria-live="polite">{event?.message ?? "Choose Play or Step to inspect the algorithm one operation at a time."}</p>
 
         {isSearching ? (
-          <label className="lab-target-control">
-            Target value
+          <label className="lab-target-control">Target value
             <input aria-label="Target value" type="number" value={target} onChange={(e) => setTarget(e.target.value)} />
           </label>
         ) : null}
 
         <div className="lab-controls">
           <button className="button-primary" type="button" onClick={() => complete ? reset() : setPlaying((value) => !value)} disabled={trace.events.length === 0}>
-            {playing ? <Pause size={15} /> : <Play size={15} />}
-            {playing ? "Pause" : complete ? "Replay" : "Play"}
+            {playing ? <Pause size={15} /> : <Play size={15} />}{playing ? "Pause" : complete ? "Replay" : "Play"}
           </button>
           <button className="button-secondary" type="button" onClick={() => { setPlaying(false); setStep((current) => Math.max(0, current - 1)); }} disabled={step === 0}>
             <ChevronLeft size={15} /> Previous
@@ -133,7 +130,7 @@ export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
           <span><strong>{event?.writes ?? 0}</strong> writes / swaps</span>
           {targetFound ? <span className="lab-result-found">Target found</span> : null}
           {complete && algorithm.endsWith("sort") ? <span className="lab-result-found">Sorted correctly</span> : null}
-          {complete && isSearching && !targetFound ? <span>Target not found</span> : null}
+          {complete && isSearching && !trace.events.some((item) => item.type === "found") ? <span>Target not found</span> : null}
         </div>
       </section>
 

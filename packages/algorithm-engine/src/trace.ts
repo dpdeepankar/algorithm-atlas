@@ -1,16 +1,11 @@
 import type { TraceEvent, TraceEventType } from "./types";
 
-export function createEventRecorder(initialValues: number[]) {
+export function createEventRecorder() {
   let comparisons = 0;
   let writes = 0;
   const events: TraceEvent[] = [];
 
-  function record(
-    type: TraceEventType,
-    values: number[],
-    indices: number[],
-    message: string,
-  ) {
+  function record(type: TraceEventType, values: number[], indices: number[], message: string) {
     if (type === "compare") comparisons += 1;
     if (type === "swap") writes += 2;
     if (type === "write") writes += 1;
@@ -29,25 +24,14 @@ export function createEventRecorder(initialValues: number[]) {
     record,
     finish(values: number[]) {
       record("complete", values, [], "Execution complete.");
-      return {
-        events,
-        result: [...values],
-        comparisons,
-        writes,
-      };
+      return { events, result: [...values], comparisons, writes };
     },
   };
 }
 
 export function validateInput(values: number[]): number[] {
-  if (!Array.isArray(values) || values.length === 0) {
-    throw new Error("Provide at least one value.");
-  }
-  if (values.length > 40) {
-    throw new Error("A trace can contain at most 40 values.");
-  }
-  if (values.some((value) => !Number.isFinite(value))) {
-    throw new Error("All values must be finite numbers.");
-  }
+  if (!Array.isArray(values) || values.length === 0) throw new Error("Provide at least one value.");
+  if (values.length > 40) throw new Error("A trace can contain at most 40 values.");
+  if (values.some((value) => !Number.isFinite(value))) throw new Error("All values must be finite numbers.");
   return [...values];
 }
