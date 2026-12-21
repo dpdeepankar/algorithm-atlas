@@ -1,0 +1,53 @@
+import type { AlgorithmDefinition } from "../../../packages/algorithm-engine/src";
+
+export const algorithmDefinitions: AlgorithmDefinition[] = [
+  {
+    id: "bubble-sort",
+    name: "Bubble sort",
+    category: "Sorting",
+    description: "Repeatedly compare adjacent values and move larger values toward the end.",
+    timeComplexity: "O(n²) worst / O(n) best",
+    spaceComplexity: "O(1)",
+    requiresSortedInput: false,
+  },
+  {
+    id: "selection-sort",
+    name: "Selection sort",
+    category: "Sorting",
+    description: "Select the smallest remaining value and place it at the next sorted position.",
+    timeComplexity: "O(n²) all cases",
+    spaceComplexity: "O(1)",
+    requiresSortedInput: false,
+  },
+  {
+    id: "insertion-sort",
+    name: "Insertion sort",
+    category: "Sorting",
+    description: "Grow a sorted prefix by inserting each next value into its correct position.",
+    timeComplexity: "O(n²) worst / O(n) best",
+    spaceComplexity: "O(1)",
+    requiresSortedInput: false,
+  },
+  {
+    id: "linear-search",
+    name: "Linear search",
+    category: "Searching",
+    description: "Inspect values sequentially until the target is found or the input is exhausted.",
+    timeComplexity: "O(n)",
+    spaceComplexity: "O(1)",
+    requiresSortedInput: false,
+  },
+  {
+    id: "binary-search",
+    name: "Binary search",
+    category: "Searching",
+    description: "Discard half of a sorted search interval after each comparison.",
+    timeComplexity: "O(log n)",
+    spaceComplexity: "O(1)",
+    requiresSortedInput: true,
+  },
+];
+
+export function getAlgorithmDefinition(id: string) {
+  return algorithmDefinitions.find((algorithm) => algorithm.id === id);
+}
