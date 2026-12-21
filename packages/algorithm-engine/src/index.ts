@@ -7,3 +7,4 @@ export * from "./tree";
 export * from "./graph-traversal";
 export * from "./dijkstra";
 export * from "./bellman-ford";
+export * from "./floyd-warshall";

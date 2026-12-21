@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford";
+export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -70,7 +70,16 @@ export type GraphVisualizationModel = {
 };
 
 export type DPCell = { value: number | string | null; status: "unvisited" | "active" | "computed" };
-export type DPTableVisualizationModel = { kind: "dp-table"; rows: number; columns: number; cells: DPCell[][] };
+export type DPTableVisualizationModel = {
+  kind: "dp-table";
+  rows: number;
+  columns: number;
+  labels: string[];
+  cells: DPCell[][];
+  nextHops: Array<Array<string | null>>;
+  negativeCyclePairs: boolean[][];
+  currentIntermediate: number | null;
+};
 export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationModel | GraphVisualizationModel | DPTableVisualizationModel;
 
 export type VisualizationEventType =
