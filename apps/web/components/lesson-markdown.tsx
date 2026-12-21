@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 
+function headingId(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 function renderInline(text: string): ReactNode[] {
   const token = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\\\([^\n]+?\\\))/g;
   const parts = text.split(token).filter(Boolean);
@@ -58,8 +62,8 @@ export function LessonMarkdown({ source }: { source: string }) {
       const content = renderInline(heading[2]!);
       const key = blocks.length;
       if (heading[1] === "#") blocks.push(<h1 key={key}>{content}</h1>);
-      else if (heading[1] === "##") blocks.push(<h2 key={key}>{content}</h2>);
-      else blocks.push(<h3 key={key}>{content}</h3>);
+      else if (heading[1] === "##") blocks.push(<h2 id={headingId(heading[2]!)} key={key}>{content}</h2>);
+      else blocks.push(<h3 id={headingId(heading[2]!)} key={key}>{content}</h3>);
       return;
     }
     const bullet = /^[-*]\s+(.+)$/.exec(line);
