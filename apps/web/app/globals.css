@@ -1455,3 +1455,52 @@ button {
   .graph-state-panels { grid-template-columns: 1fr; }
   .graph-canvas { padding: 2px; }
 }
+
+
+/* M8 weighted shortest-path lab */
+.graph-edge-weight {
+  fill: var(--color-foreground);
+  stroke: var(--color-surface);
+  stroke-width: 5px;
+  paint-order: stroke;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 750;
+  text-anchor: middle;
+}
+.dijkstra-distance-panel { margin-top: 12px; }
+.dijkstra-distance-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.dijkstra-distance-grid > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+}
+.dijkstra-distance-grid strong {
+  color: var(--color-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.dijkstra-distance-grid span {
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 750;
+}
+.dijkstra-distance-grid small {
+  color: var(--color-subtle);
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .dijkstra-distance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .graph-start-control { flex-wrap: wrap; }
+}
