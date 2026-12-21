@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, Braces, ChartNoAxesCombined, Network } from "lucide-react";
+import { dsaModules } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
   title: "Data Structures & Algorithms",
   description: "A rigorous, structured learning path for data structures and algorithms.",
 };
-
-const modules = [
-  { id: "01", title: "Algorithmic foundations", topics: "Problem modelling · Complexity analysis · Correctness · Recursion", level: "Foundation" },
-  { id: "02", title: "Linear data structures", topics: "Arrays · Strings · Linked lists · Stacks · Queues · Hash tables", level: "Core" },
-  { id: "03", title: "Trees and hierarchical structures", topics: "Binary trees · BST · Balanced trees · Heaps · Tries", level: "Core" },
-  { id: "04", title: "Graphs and graph algorithms", topics: "Representations · BFS · DFS · Shortest paths · MST · Topological sort", level: "Advanced" },
-  { id: "05", title: "Algorithmic paradigms", topics: "Divide and conquer · Greedy · Backtracking · Dynamic programming", level: "Advanced" },
-  { id: "06", title: "Advanced problem solving", topics: "String algorithms · Range queries · Disjoint sets · Amortized analysis", level: "Advanced" },
-];
 
 export default function DsaCoursePage() {
   return (
@@ -35,10 +27,10 @@ export default function DsaCoursePage() {
         <div className="eyebrow">Curriculum</div>
         <h2 style={{ fontSize: 27, letterSpacing: "-.04em", margin: "12px 0 24px" }}>A deliberate progression</h2>
         <div style={{ display: "grid", gap: 12 }}>
-          {modules.map((module) => (
+          {dsaModules.map((module) => (
             <article className="surface" key={module.id} style={{ display: "grid", gridTemplateColumns: "46px 1fr auto", gap: 18, alignItems: "start", padding: 22 }}>
               <span className="muted" style={{ fontSize: 12, fontWeight: 700, paddingTop: 3 }}>{module.id}</span>
-              <div><h3 style={{ margin: "0 0 8px", fontSize: 16 }}>{module.title}</h3><p className="muted" style={{ margin: 0, fontSize: 13, lineHeight: 1.7 }}>{module.topics}</p></div>
+              <div><h3 style={{ margin: "0 0 8px", fontSize: 16 }}>{module.title}</h3><p className="muted" style={{ margin: 0, fontSize: 13, lineHeight: 1.7 }}>{module.topics.join(" · ")}</p></div>
               <span style={{ fontSize: 11, color: "var(--accent)", background: "var(--accent-soft)", padding: "6px 9px", borderRadius: 20, whiteSpace: "nowrap" }}>{module.level}</span>
             </article>
           ))}
