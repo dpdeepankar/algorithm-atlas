@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import { dsaModules } from "./curriculum";
+
+describe("DSA curriculum", () => {
+  it("has unique, ordered module identifiers", () => {
+    const ids = dsaModules.map((module) => module.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toEqual(["01", "02", "03", "04", "05", "06"]);
+  });
+
+  it("starts with foundations before core and advanced topics", () => {
+    expect(dsaModules[0]?.level).toBe("Foundation");
+    expect(dsaModules[1]?.level).toBe("Core");
+    expect(dsaModules.at(-1)?.level).toBe("Advanced");
+  });
+
+  it("does not contain empty modules", () => {
+    expect(dsaModules.every((module) => module.title.length > 0 && module.topics.length > 0)).toBe(true);
+  });
+});
