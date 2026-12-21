@@ -1196,3 +1196,62 @@ button {
     display: grid;
   }
 }
+
+
+/* M5.1 reproducible input controls */
+.lab-generation-controls {
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface-muted);
+}
+.lab-generation-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.lab-generation-fields label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+.lab-generation-fields input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font: 12px var(--font-mono);
+}
+.lab-generation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+.lab-generation-actions button {
+  min-height: 36px;
+  padding-inline: 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.lab-generation-note {
+  margin: 10px 0 0;
+  color: var(--color-subtle);
+  font-size: 10px;
+}
+.lab-generation-error {
+  margin: 8px 0 0;
+  color: var(--color-danger, #b42318);
+  font-size: 11px;
+}
+@media (max-width: 620px) {
+  .lab-generation-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

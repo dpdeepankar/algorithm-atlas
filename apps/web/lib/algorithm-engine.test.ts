@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -79,5 +79,42 @@ describe("search trace engine", () => {
   it("rejects unsorted binary-search input and non-finite targets", () => {
     expect(() => createSearchingTrace("binary-search", input, 7)).toThrow(/sorted in ascending order/);
     expect(() => createSearchingTrace("linear-search", input, Number.NaN)).toThrow(/finite number/);
+  });
+});
+
+describe("seeded array input generation", () => {
+  it("generates the same values for the same seed and configuration", () => {
+    const config = { seed: 12345, size: 12, min: -20, max: 80 };
+    expect(generateArrayInput(config)).toEqual(generateArrayInput(config));
+  });
+
+  it("changes the generated sequence when the seed changes", () => {
+    const config = { seed: 12345, size: 12, min: 1, max: 99 };
+    expect(generateArrayInput(config).values).not.toEqual(
+      generateArrayInput({ ...config, seed: 12346 }).values,
+    );
+  });
+
+  it("supports zero and the maximum unsigned 32-bit seed", () => {
+    expect(generateArrayInput({ seed: 0, size: 3, min: 1, max: 9 }).values).toHaveLength(3);
+    expect(generateArrayInput({ seed: 0xffff_ffff, size: 3, min: 1, max: 9 }).values).toHaveLength(3);
+  });
+
+  it("respects size and inclusive integer bounds", () => {
+    const generated = generateArrayInput({ seed: 7, size: 40, min: -3, max: 4 });
+    expect(generated.values).toHaveLength(40);
+    expect(generated.values.every((value) => Number.isInteger(value) && value >= -3 && value <= 4)).toBe(true);
+    expect(generated.generator).toBe("mulberry32-v1");
+  });
+
+  it.each([
+    [{ seed: -1, size: 8, min: 1, max: 9 }, /Seed/],
+    [{ seed: 1.5, size: 8, min: 1, max: 9 }, /Seed/],
+    [{ seed: 1, size: 0, min: 1, max: 9 }, /Array size/],
+    [{ seed: 1, size: 41, min: 1, max: 9 }, /Array size/],
+    [{ seed: 1, size: 8, min: 10, max: 9 }, /Minimum/],
+    [{ seed: 1, size: 8, min: 0, max: Number.MAX_SAFE_INTEGER }, /range/],
+  ])("rejects invalid configuration %#", (config, error) => {
+    expect(() => generateArrayInput(config)).toThrow(error);
   });
 });
