@@ -47,7 +47,7 @@ export function MinimumSpanningTreeLab() {
       <header className="lab-detail-header">
         <p className="eyebrow">Interactive lab / Graph optimization</p>
         <h1>Minimum Spanning Tree</h1>
-        <p>Connect every vertex in an undirected weighted graph using the minimum possible total edge weight, without creating cycles. Compare Prim's growing-tree strategy with Kruskal's edge-first strategy.</p>
+        <p>Connect every vertex in an undirected weighted graph using the minimum possible total edge weight, without creating cycles. Compare Prim&apos;s growing-tree strategy with Kruskal&apos;s edge-first strategy.</p>
         <div className="lab-complexity">
           <span><strong>Prim</strong>O(E log V)</span>
           <span><strong>Kruskal</strong>O(E log E)</span>
@@ -64,8 +64,8 @@ export function MinimumSpanningTreeLab() {
         <div className="mst-algorithm-control">
           <label htmlFor="mst-algorithm">Algorithm
             <select id="mst-algorithm" value={algorithm} onChange={(e) => { setPlaying(false); setStep(0); setAlgorithm(e.target.value as "prim" | "kruskal"); }}>
-              <option value="prim">Prim's algorithm</option>
-              <option value="kruskal">Kruskal's algorithm</option>
+              <option value="prim">Prim&apos;s algorithm</option>
+              <option value="kruskal">Kruskal&apos;s algorithm</option>
             </select>
           </label>
           {algorithm === "prim" ? <label htmlFor="mst-start">Start node
