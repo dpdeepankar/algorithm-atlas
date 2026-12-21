@@ -164,3 +164,55 @@ test.describe("M6 generic visualization and tree lab", () => {
     await expect(page.getByRole("button", { name: "Next" })).toBeVisible();
   });
 });
+
+
+test.describe("M7 graph traversal labs", () => {
+  test("catalogue exposes BFS and DFS under Graphs", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("heading", { name: "Graphs" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Breadth-First Search/ })).toHaveAttribute("href", "/labs/breadth-first-search");
+    await expect(page.getByRole("link", { name: /Depth-First Search/ })).toHaveAttribute("href", "/labs/depth-first-search");
+  });
+
+  test("BFS exposes queue state and visits level by level", async ({ page }) => {
+    await page.goto("/labs/breadth-first-search");
+    await expect(page.getByRole("heading", { level: 1, name: "Breadth-First Search" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Queue (FIFO)" })).toBeVisible();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText(/Enqueue A into the queue/)).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Visited A → B → C → D → E → F → G")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText("Visited 7 of 7 nodes")).toBeVisible();
+  });
+
+  test("DFS exposes stack state and has a different deterministic order", async ({ page }) => {
+    await page.goto("/labs/depth-first-search");
+    await expect(page.getByRole("heading", { level: 1, name: "Depth-First Search" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Stack (LIFO)" })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Visited A → B → D → E → F → C → G")).toBeVisible({ timeout: 15000 });
+  });
+
+  test("start node can be changed and resets the trace", async ({ page }) => {
+    await page.goto("/labs/breadth-first-search");
+    await page.getByRole("button", { name: "Next" }).click();
+    await page.getByLabel("Start node").selectOption("C");
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Visited C → A → F → B → E → G → D")).toBeVisible({ timeout: 15000 });
+  });
+
+  test("graph lab fits narrow viewports", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/breadth-first-search");
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+    await expect(page.getByRole("button", { name: "Next" })).toBeVisible();
+  });
+});

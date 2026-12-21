@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, toArrayVisualizationTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, toArrayVisualizationTrace, createGraphTraversalTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -168,5 +168,76 @@ describe("Binary Search Tree trace engine", () => {
     expect(() => createBinarySearchTreeTrace([])).toThrow(/at least one/);
     expect(() => createBinarySearchTreeTrace(Array.from({ length: 16 }, (_, index) => index))).toThrow(/15/);
     expect(() => createBinarySearchTreeTrace([1, Number.POSITIVE_INFINITY])).toThrow(/finite/);
+  });
+});
+
+
+describe("graph traversal trace engine", () => {
+  const graph = {
+    directed: false,
+    nodes: ["A", "B", "C", "D", "E", "F", "G"].map((id) => ({ id, label: id })),
+    edges: [
+      { id: "AB", source: "A", target: "B" },
+      { id: "AC", source: "A", target: "C" },
+      { id: "BD", source: "B", target: "D" },
+      { id: "BE", source: "B", target: "E" },
+      { id: "CF", source: "C", target: "F" },
+      { id: "EF", source: "E", target: "F" },
+      { id: "FG", source: "F", target: "G" },
+    ],
+  };
+
+  it("BFS visits nodes level by level using a queue", () => {
+    const trace = createGraphTraversalTrace("breadth-first-search", graph, "A");
+    const visited = trace.events
+      .filter((event) => event.type === "visit-node")
+      .map((event) => event.focus.nodeIds?.[0]);
+    expect(visited).toEqual(["A", "B", "C", "D", "E", "F", "G"]);
+    expect(trace.initialModel.frontierMode).toBe("queue");
+    expect(trace.finalModel.frontier).toEqual([]);
+  });
+
+  it("DFS follows a deterministic depth-first order using a stack", () => {
+    const trace = createGraphTraversalTrace("depth-first-search", graph, "A");
+    const visited = trace.events
+      .filter((event) => event.type === "visit-node")
+      .map((event) => event.focus.nodeIds?.[0]);
+    expect(visited).toEqual(["A", "B", "D", "E", "F", "C", "G"]);
+    expect(trace.initialModel.frontierMode).toBe("stack");
+  });
+
+  it("handles disconnected components and directed edges", () => {
+    const disconnected = {
+      directed: true,
+      nodes: [{ id: "A", label: "A" }, { id: "B", label: "B" }, { id: "Z", label: "Z" }],
+      edges: [{ id: "AB", source: "A", target: "B" }],
+    };
+    const trace = createGraphTraversalTrace("breadth-first-search", disconnected, "A");
+    expect(trace.finalModel.nodes.filter((node) => node.status === "visited").map((node) => node.id)).toEqual(["A", "B"]);
+    expect(trace.finalModel.nodes.find((node) => node.id === "Z")?.status).toBe("unvisited");
+    const fromB = createGraphTraversalTrace("depth-first-search", disconnected, "B");
+    expect(fromB.finalModel.nodes.filter((node) => node.status === "visited").map((node) => node.id)).toEqual(["B"]);
+  });
+
+  it("does not mutate the input and creates independent snapshots", () => {
+    const before = JSON.stringify(graph);
+    const trace = createGraphTraversalTrace("breadth-first-search", graph, "A");
+    expect(JSON.stringify(graph)).toBe(before);
+    expect(trace.events[0].model).not.toBe(trace.events[1].model);
+    expect(trace.events[0].model.nodes).not.toBe(trace.events[1].model.nodes);
+  });
+
+  it("rejects invalid start nodes, duplicate IDs, and broken edge references", () => {
+    expect(() => createGraphTraversalTrace("breadth-first-search", graph, "X")).toThrow(/Start node/);
+    expect(() => createGraphTraversalTrace("breadth-first-search", {
+      directed: false,
+      nodes: [{ id: "A", label: "A" }, { id: "A", label: "Duplicate" }],
+      edges: [],
+    }, "A")).toThrow(/unique/);
+    expect(() => createGraphTraversalTrace("depth-first-search", {
+      directed: true,
+      nodes: [{ id: "A", label: "A" }],
+      edges: [{ id: "bad", source: "A", target: "X" }],
+    }, "A")).toThrow(/existing nodes/);
   });
 });

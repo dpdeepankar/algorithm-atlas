@@ -1344,3 +1344,114 @@ button {
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
+
+
+
+/* M7 graph traversal visualizer */
+.graph-canvas {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  margin-block: 18px 22px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface-muted);
+}
+.graph-svg {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+}
+.graph-edge {
+  stroke: var(--color-border-strong);
+  stroke-width: 2.5;
+  transition: stroke 120ms ease, stroke-width 120ms ease;
+}
+.graph-edge.is-explored {
+  stroke: var(--color-success);
+}
+.graph-edge.is-focused {
+  stroke: var(--color-accent);
+  stroke-width: 4;
+}
+.graph-arrowhead {
+  fill: var(--color-border-strong);
+}
+.graph-node circle {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  transition: fill 120ms ease, stroke 120ms ease;
+}
+.graph-node text {
+  fill: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+.graph-node.is-frontier circle {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+}
+.graph-node.is-visited circle {
+  fill: var(--color-success);
+  stroke: var(--color-success);
+}
+.graph-node.is-visited text {
+  fill: #ffffff;
+}
+.graph-node.is-focused circle {
+  stroke-width: 4;
+}
+.graph-start-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.graph-start-control select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font: 12px var(--font-mono);
+}
+.graph-state-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.graph-state-panel {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+}
+.graph-state-panel h3 {
+  margin: 0 0 8px;
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.graph-state-panel p {
+  min-height: 18px;
+  margin: 0;
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .graph-state-panels { grid-template-columns: 1fr; }
+  .graph-canvas { padding: 2px; }
+}

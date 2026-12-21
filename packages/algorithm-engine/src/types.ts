@@ -1,7 +1,8 @@
 export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sort";
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
-export type LabId = AlgorithmId | "binary-search-tree";
+export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
+export type LabId = AlgorithmId | "binary-search-tree" | GraphTraversalAlgorithm;
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -27,7 +28,7 @@ export type AlgorithmTrace = {
 export type AlgorithmDefinition = {
   id: LabId;
   name: string;
-  category: "Sorting" | "Searching" | "Trees";
+  category: "Sorting" | "Searching" | "Trees" | "Graphs";
   description: string;
   timeComplexity: string;
   spaceComplexity: string;
@@ -56,6 +57,7 @@ export type TreeVisualizationModel = {
 export type GraphVisualizationNode = {
   id: string;
   label: string;
+  status?: "unvisited" | "frontier" | "visited";
 };
 
 export type GraphVisualizationEdge = {
@@ -63,6 +65,7 @@ export type GraphVisualizationEdge = {
   source: string;
   target: string;
   weight?: number;
+  status?: "unexplored" | "explored";
 };
 
 export type GraphVisualizationModel = {
@@ -70,6 +73,8 @@ export type GraphVisualizationModel = {
   directed: boolean;
   nodes: GraphVisualizationNode[];
   edges: GraphVisualizationEdge[];
+  frontier: string[];
+  frontierMode: "queue" | "stack";
 };
 
 export type DPCell = {
@@ -95,6 +100,10 @@ export type VisualizationEventType =
   | "compare-node"
   | "insert-node"
   | "duplicate-value"
+  | "discover-node"
+  | "push-stack"
+  | "pop-stack"
+  | "skip-visited"
   | "visit-node"
   | "explore-edge"
   | "enqueue"
