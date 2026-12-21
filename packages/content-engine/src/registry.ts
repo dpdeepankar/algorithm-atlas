@@ -14,8 +14,12 @@ function bySequence<T extends { sequence: number }>(items: T[]): T[] {
 export function buildCurriculumRegistry(input: unknown): CurriculumRegistry {
   const manifest: CurriculumManifest = parseCurriculumManifest(input);
   const domains = bySequence(manifest.domains);
-  const modules = bySequence(manifest.modules);
-  const lessons = bySequence(manifest.lessons);
+  const modules = domains.flatMap((domain) =>
+    bySequence(manifest.modules.filter((module) => module.domainId === domain.id)),
+  );
+  const lessons = modules.flatMap((module) =>
+    bySequence(manifest.lessons.filter((lesson) => lesson.moduleId === module.id)),
+  );
   const domainById = new Map<string, Domain>(domains.map((item) => [item.id, item]));
   const moduleById = new Map<string, CurriculumModule>(modules.map((item) => [item.id, item]));
   const lessonById = new Map<string, Lesson>(lessons.map((item) => [item.id, item]));
