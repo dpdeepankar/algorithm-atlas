@@ -134,13 +134,11 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
     if (operation.type === "set") {
       const found = find(operation.key);
       if (found.found) {
-        if (strategy === "chaining") buckets[hashString(operation.key, capacity)][found.index].value = operation.value;
-        else {
-          const index = (hashString(operation.key, capacity) + Array.from({ length: capacity }, (_, offset) => offset).find((offset) => slots[(hashString(operation.key, capacity) + offset) % capacity] !== null && slots[(hashString(operation.key, capacity) + offset) % capacity] !== "deleted" && (slots[(hashString(operation.key, capacity) + offset) % capacity] as {key:string}).key === operation.key)!) % capacity;
-          (slots[index] as { key: string; value: string }).value = operation.value;
-        }
+        const index = strategy === "chaining" ? hashString(operation.key, capacity) : found.index;
+        if (strategy === "chaining") buckets[index][found.index].value = operation.value;
+        else (slots[index] as { key: string; value: string }).value = operation.value;
         writes += 1;
-        record("update-entry", [hashString(operation.key, capacity)], "Key already exists. Update its value without increasing the size.");
+        record("update-entry", [index], "Key already exists. Update its value without increasing the size.");
       } else {
         if (size + 1 > capacity * LOAD_FACTOR_LIMIT) rehash();
         place(operation.key, operation.value);
@@ -150,7 +148,7 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
     } else {
       const found = find(operation.key);
       if (found.found) {
-        const index = hashString(operation.key, capacity);
+        const index = strategy === "chaining" ? hashString(operation.key, capacity) : found.index;
         if (operation.type === "get") {
           const entry = strategy === "chaining" ? buckets[index][found.index] : slots[found.index];
           model.lastResult = entry && entry !== "deleted" ? entry.value : null;
@@ -178,6 +176,7 @@ export const DEFAULT_HASH_OPERATIONS: HashTableOperation[] = [
   { type: "set", key: "cat", value: "mammal" },
   { type: "set", key: "tac", value: "anagram" },
   { type: "set", key: "act", value: "verb" },
+  { type: "set", key: "tac", value: "updated" },
   { type: "set", key: "dog", value: "mammal" },
   { type: "get", key: "tac" },
   { type: "delete", key: "cat" },
