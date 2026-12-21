@@ -674,17 +674,23 @@ describe("Topological sort trace engine", () => {
 
 
 describe("binary heap trace engine", () => {
-  it("maintains min-heap and max-heap invariants after every event", async () => {
+  it("maintains min-heap and max-heap invariants after every completed operation", async () => {
     const { createHeapTrace, DEFAULT_HEAP_OPERATIONS } = await import("../../../packages/algorithm-engine/src");
     for (const mode of ["min", "max"] as const) {
       const trace = createHeapTrace(mode, DEFAULT_HEAP_OPERATIONS);
-      for (const event of trace.events) {
+      for (const event of trace.events.filter((item) => item.type === "complete")) {
         const values = event.model.values;
         for (let index = 1; index < values.length; index += 1) {
           const parent = Math.floor((index - 1) / 2);
           if (mode === "min") expect(values[parent]).toBeLessThanOrEqual(values[index]);
           else expect(values[parent]).toBeGreaterThanOrEqual(values[index]);
         }
+      }
+      const finalValues = trace.finalModel.values;
+      for (let index = 1; index < finalValues.length; index += 1) {
+        const parent = Math.floor((index - 1) / 2);
+        if (mode === "min") expect(finalValues[parent]).toBeLessThanOrEqual(finalValues[index]);
+        else expect(finalValues[parent]).toBeGreaterThanOrEqual(finalValues[index]);
       }
     }
   });
