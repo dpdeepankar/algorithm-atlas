@@ -1,0 +1,25 @@
+# Correctness, invariants, and proof
+
+Passing examples is evidence, not proof. A correct algorithm must produce a valid result for every input covered by its contract.
+
+## Preconditions and postconditions
+
+A precondition states what must be true before execution. A postcondition states what the algorithm guarantees when it finishes. Correctness reasoning connects the two.
+
+For a search routine, a precondition might say that the input is a finite array and the target is an integer. The postcondition must guarantee either a valid matching index or a not-found result, according to the chosen contract.
+
+## Loop invariants
+
+A loop invariant is a statement that remains true at a carefully chosen point in every loop iteration. A standard proof has three parts:
+
+1. **Initialization:** show the invariant is true before the first iteration.
+2. **Maintenance:** assume it is true at the start of an iteration and show the iteration preserves it.
+3. **Termination:** combine the invariant with the loop's stopping condition to establish the postcondition.
+
+## Example: linear search
+
+After examining the first \(i\) positions without finding the target, the invariant is: none of those examined positions contains the target. Each iteration checks the next position and preserves the claim. If the loop reaches the end, every position has been checked, so returning not-found is justified.
+
+## Exercise
+
+Write a loop invariant for finding the maximum value in a non-empty array. Prove initialization, maintenance, and termination. Then identify which part of the proof fails if the algorithm initializes the maximum to zero and the array contains only negative numbers.

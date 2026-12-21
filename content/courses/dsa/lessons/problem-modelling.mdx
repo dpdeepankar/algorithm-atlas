@@ -1,0 +1,30 @@
+# Modelling a computational problem
+
+An algorithm is a precise procedure for transforming inputs into outputs. Before choosing a data structure or writing code, define that transformation.
+
+## Start with the contract
+
+A useful problem model states:
+
+- **Input:** what information is supplied, including its shape and valid range.
+- **Output:** exactly what must be returned or changed.
+- **Constraints:** limits on input size, value ranges, ordering, duplicates, and invalid cases.
+- **Objective:** what makes an answer correct, and whether more than one answer is acceptable.
+
+Consider the task: given a sequence of integers, return the index of a target value, or report that it is absent. The input is a finite sequence and a target integer. The output is either a valid index whose value equals the target, or a clearly defined not-found result.
+
+## Why constraints matter
+
+The same input/output contract can admit several algorithms. If the sequence is tiny, a simple scan may be sufficient. If it is sorted and large, binary search may be a better fit. The constraint "sorted" changes the set of valid strategies.
+
+## A modelling checklist
+
+1. Write the input and output types.
+2. State all preconditions explicitly.
+3. Identify edge cases: empty input, one element, duplicates, and absent targets.
+4. Separate what the problem guarantees from what the solution must establish.
+5. Only then select an algorithm.
+
+## Exercise
+
+Specify the contract for a function that returns the first repeated value in an integer sequence. Decide what it should return when no value repeats. State whether "first" means the earliest second occurrence or the earliest value by original position. These are different problems.

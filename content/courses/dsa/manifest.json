@@ -1,0 +1,245 @@
+{
+  "course": {
+    "id": "dsa",
+    "slug": "dsa",
+    "title": "Data Structures & Algorithms",
+    "description": "Build the ability to model computational problems, choose data structures, derive algorithms, and reason rigorously about correctness and performance.",
+    "version": 1,
+    "domainIds": [
+      "dsa-domain-foundations",
+      "dsa-domain-data-structures",
+      "dsa-domain-graph-theory",
+      "dsa-domain-algorithm-design"
+    ]
+  },
+  "domains": [
+    {
+      "id": "dsa-domain-foundations",
+      "courseId": "dsa",
+      "slug": "foundations",
+      "title": "Algorithmic foundations",
+      "description": "Problem modelling, analysis, correctness, and recursive reasoning.",
+      "sequence": 1,
+      "level": "Foundation"
+    },
+    {
+      "id": "dsa-domain-data-structures",
+      "courseId": "dsa",
+      "slug": "data-structures",
+      "title": "Data structures",
+      "description": "Represent information and understand the operations and invariants each structure supports.",
+      "sequence": 2,
+      "level": "Core"
+    },
+    {
+      "id": "dsa-domain-graph-theory",
+      "courseId": "dsa",
+      "slug": "graph-theory",
+      "title": "Graph theory",
+      "description": "Model relationships, networks, reachability, and graph optimisation problems.",
+      "sequence": 3,
+      "level": "Advanced"
+    },
+    {
+      "id": "dsa-domain-algorithm-design",
+      "courseId": "dsa",
+      "slug": "algorithm-design",
+      "title": "Algorithm design and advanced problem solving",
+      "description": "Select and combine paradigms to solve increasingly complex computational problems.",
+      "sequence": 4,
+      "level": "Advanced"
+    }
+  ],
+  "modules": [
+    {
+      "id": "dsa-module-01",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "slug": "algorithmic-foundations",
+      "title": "Algorithmic foundations",
+      "description": "Learn to model problems and reason about algorithm quality and correctness.",
+      "sequence": 1,
+      "level": "Foundation",
+      "topicLabels": [
+        "Problem modelling",
+        "Complexity analysis",
+        "Correctness",
+        "Recursion"
+      ]
+    },
+    {
+      "id": "dsa-module-02",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "slug": "linear-data-structures",
+      "title": "Linear data structures",
+      "description": "Understand sequential collections and the trade-offs behind their operations.",
+      "sequence": 1,
+      "level": "Core",
+      "topicLabels": [
+        "Arrays",
+        "Strings",
+        "Linked lists",
+        "Stacks",
+        "Queues",
+        "Hash tables"
+      ]
+    },
+    {
+      "id": "dsa-module-03",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "slug": "trees-and-hierarchical-structures",
+      "title": "Trees and hierarchical structures",
+      "description": "Represent hierarchy and support efficient ordered access and priority operations.",
+      "sequence": 2,
+      "level": "Core",
+      "topicLabels": [
+        "Binary trees",
+        "BST",
+        "Balanced trees",
+        "Heaps",
+        "Tries"
+      ]
+    },
+    {
+      "id": "dsa-module-04",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "slug": "graphs-and-graph-algorithms",
+      "title": "Graphs and graph algorithms",
+      "description": "Represent and solve connectivity, traversal, path, and optimisation problems.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "Representations",
+        "BFS",
+        "DFS",
+        "Shortest paths",
+        "MST",
+        "Topological sort"
+      ]
+    },
+    {
+      "id": "dsa-module-05",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "slug": "algorithmic-paradigms",
+      "title": "Algorithmic paradigms",
+      "description": "Recognise and apply reusable strategies for constructing algorithms.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "Divide and conquer",
+        "Greedy",
+        "Backtracking",
+        "Dynamic programming"
+      ]
+    },
+    {
+      "id": "dsa-module-06",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "slug": "advanced-problem-solving",
+      "title": "Advanced problem solving",
+      "description": "Develop stronger techniques for strings, range queries, and amortised reasoning.",
+      "sequence": 2,
+      "level": "Advanced",
+      "topicLabels": [
+        "String algorithms",
+        "Range queries",
+        "Disjoint sets",
+        "Amortized analysis"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "dsa-lesson-problem-modelling",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "problem-modelling",
+      "title": "Modelling a computational problem",
+      "summary": "Translate a real-world requirement into inputs, outputs, constraints, and a precise computational task.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 25,
+      "conceptIds": [
+        "problem-model",
+        "input-output-contract",
+        "constraints"
+      ],
+      "prerequisiteLessonIds": [],
+      "contentPath": "courses/dsa/lessons/problem-modelling.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-asymptotic-analysis",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "asymptotic-analysis",
+      "title": "Asymptotic analysis and growth",
+      "summary": "Compare algorithms by how resource requirements grow as input size increases.",
+      "sequence": 2,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "time-complexity",
+        "space-complexity",
+        "asymptotic-notation"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-problem-modelling"
+      ],
+      "contentPath": "courses/dsa/lessons/asymptotic-analysis.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-correctness-invariants",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-foundations",
+      "moduleId": "dsa-module-01",
+      "slug": "correctness-and-invariants",
+      "title": "Correctness, invariants, and proof",
+      "summary": "Move beyond examples and build arguments that an algorithm is correct for every valid input.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "loop-invariant",
+        "precondition",
+        "postcondition"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-problem-modelling"
+      ],
+      "contentPath": "courses/dsa/lessons/correctness-and-invariants.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-arrays",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-02",
+      "slug": "arrays",
+      "title": "Arrays: contiguous storage and indexed access",
+      "summary": "Understand array memory layout, indexed access, insertion costs, and the assumptions behind constant-time access.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 30,
+      "conceptIds": [
+        "array",
+        "contiguous-memory",
+        "random-access"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-problem-modelling",
+        "dsa-lesson-asymptotic-analysis"
+      ],
+      "contentPath": "courses/dsa/lessons/arrays.mdx",
+      "status": "published"
+    }
+  ]
+}

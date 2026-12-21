@@ -1,0 +1,70 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import manifest from "../../../content/courses/dsa/manifest.json";
+import { buildCurriculumRegistry } from "../../../packages/content-engine/src/registry";
+import { validateCurriculumManifest } from "../../../packages/content-engine/src/validation";
+
+describe("curriculum content pipeline", () => {
+  it("accepts the DSA curriculum manifest", () => {
+    expect(validateCurriculumManifest(manifest)).toEqual([]);
+  });
+
+  it("rejects duplicate identifiers and unknown hierarchy references", () => {
+    const invalid = structuredClone(manifest);
+    invalid.modules[0]!.id = invalid.modules[1]!.id;
+    invalid.lessons[0]!.moduleId = "missing-module";
+
+    const issues = validateCurriculumManifest(invalid);
+    expect(issues.some((issue) => issue.code === "duplicate_id")).toBe(true);
+    expect(issues.some((issue) => issue.code === "unknown_module")).toBe(true);
+  });
+
+  it("rejects cyclic lesson prerequisites", () => {
+    const invalid = structuredClone(manifest);
+    invalid.lessons[0]!.prerequisiteLessonIds = [invalid.lessons[1]!.id];
+    invalid.lessons[1]!.prerequisiteLessonIds = [invalid.lessons[0]!.id];
+
+    expect(validateCurriculumManifest(invalid).some((issue) => issue.code === "prerequisite_cycle")).toBe(true);
+  });
+
+  it("rejects malformed relationships without crashing", () => {
+    const invalid = structuredClone(manifest);
+    (invalid.lessons[0] as { prerequisiteLessonIds: unknown }).prerequisiteLessonIds = null;
+
+    expect(validateCurriculumManifest(invalid).some((issue) => issue.code === "invalid_relationships")).toBe(true);
+  });
+
+  it("rejects unsafe content paths", () => {
+    const invalid = structuredClone(manifest);
+    invalid.lessons[0]!.contentPath = "courses/dsa/../../secrets.mdx";
+
+    expect(validateCurriculumManifest(invalid).some((issue) => issue.code === "unsafe_content_path")).toBe(true);
+  });
+
+  it("builds an ordered registry with stable lookups", () => {
+    const registry = buildCurriculumRegistry(manifest);
+    expect(registry.course.slug).toBe("dsa");
+    expect(registry.domains).toHaveLength(4);
+    expect(registry.modules.map((module) => module.title)).toEqual([
+      "Algorithmic foundations",
+      "Linear data structures",
+      "Trees and hierarchical structures",
+      "Graphs and graph algorithms",
+      "Algorithmic paradigms",
+      "Advanced problem solving",
+    ]);
+    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 1, 2, 1, 1, 2]);
+    expect(registry.getLesson("dsa-lesson-problem-modelling")?.title).toBe("Modelling a computational problem");
+    expect(registry.getLessonsForModule("dsa-module-01")).toHaveLength(3);
+  });
+
+  it("ensures every published lesson resolves to an authored MDX source file", () => {
+    const registry = buildCurriculumRegistry(manifest);
+    registry.lessons.filter((lesson) => lesson.status === "published").forEach((lesson) => {
+      const filePath = resolve(process.cwd(), "../../content", lesson.contentPath);
+      expect(existsSync(filePath), lesson.contentPath).toBe(true);
+      expect(readFileSync(filePath, "utf8").trim().length).toBeGreaterThan(0);
+    });
+  });
+});
