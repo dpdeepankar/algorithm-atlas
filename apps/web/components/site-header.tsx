@@ -23,9 +23,21 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>
           <Link className="muted" href="/courses/dsa" onClick={() => setMenuOpen(false)}>Courses</Link>
-          <a className="muted" href="/#method" onClick={() => setMenuOpen(false)}>Method</a>
-          <a className="muted" href="/#curriculum" onClick={() => setMenuOpen(false)}>Curriculum</a>
-          <Link href="/courses/dsa" className="nav-cta" onClick={() => setMenuOpen(false)}>Explore DSA <ArrowRight size={14} /></Link>
+          <Link
+            className="muted"
+            href="/#method"
+            onClick={() => setMenuOpen(false)}
+          >
+            Method
+          </Link>
+
+          <Link
+            className="muted"
+            href="/#curriculum"
+            onClick={() => setMenuOpen(false)}
+          >
+            Curriculum
+          </Link>          <Link href="/courses/dsa" className="nav-cta" onClick={() => setMenuOpen(false)}>Explore DSA <ArrowRight size={14} /></Link>
         </nav>
         <div className="header-actions">
           <button type="button" className="icon-button" onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
