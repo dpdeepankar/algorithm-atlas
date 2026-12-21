@@ -7,6 +7,7 @@ import { ArrowLeft, BookOpen, Clock3 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow } from "@/components/ui/primitives";
 import { LessonMarkdown } from "@/components/lesson-markdown";
+import { LessonLearningActions } from "@/components/lesson-learning-actions";
 import { dsaRegistry } from "@/lib/curriculum";
 
 type RouteParams = { course: string; module: string; lesson: string };
@@ -92,6 +93,7 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
               <span><Clock3 size={13} /> {lesson.estimatedMinutes} min read</span>
               <span><BookOpen size={13} /> Lesson {moduleLessons.findIndex((item) => item.id === lesson.id) + 1} of {moduleLessons.length} in module</span>
             </div>
+            <LessonLearningActions lessonId={lesson.id} />
           </header>
           <LessonMarkdown source={lessonBody} />
           <nav className="lesson-pagination" aria-label="Lesson navigation">
