@@ -12,6 +12,23 @@ import { dsaRegistry } from "@/lib/curriculum";
 
 type RouteParams = { course: string; module: string; lesson: string };
 
+const relatedLabs: Record<string, { label: string; href: string }[]> = {
+  "dsa-lesson-f08": [
+    { label: "Linear Search", href: "/labs/linear-search" },
+    { label: "Binary Search", href: "/labs/binary-search" },
+  ],
+  "dsa-lesson-f09": [
+    { label: "Bubble Sort", href: "/labs/bubble-sort" },
+    { label: "Selection Sort", href: "/labs/selection-sort" },
+    { label: "Insertion Sort", href: "/labs/insertion-sort" },
+  ],
+  "dsa-lesson-f10": [
+    { label: "Bubble Sort", href: "/labs/bubble-sort" },
+    { label: "Selection Sort", href: "/labs/selection-sort" },
+    { label: "Insertion Sort", href: "/labs/insertion-sort" },
+  ],
+};
+
 function findLesson(params: RouteParams) {
   if (params.course !== "dsa") return undefined;
   return dsaRegistry.lessons.find((item) => {
@@ -96,6 +113,17 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
             <LessonLearningActions lessonId={lesson.id} />
           </header>
           <LessonMarkdown source={lessonBody} />
+          {relatedLabs[lesson.id] ? (
+            <section className="lesson-related-labs" aria-labelledby="related-labs-title">
+              <h2 id="related-labs-title">Explore in the interactive lab</h2>
+              <p>Use the visual trace to test the algorithm&apos;s behaviour after studying its contract and correctness argument.</p>
+              <div>
+                {relatedLabs[lesson.id]!.map((lab) => (
+                  <Link className="button-secondary" href={lab.href} key={lab.href}>{lab.label} lab</Link>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <nav className="lesson-pagination" aria-label="Lesson navigation">
             {previous && previousModule ? <Link href={dsaRegistry.getLessonRoute(previous.id) ?? "#"}><span>← Previous lesson</span><br />{previous.title}</Link> : <span />}
             {next && nextModule ? <Link href={dsaRegistry.getLessonRoute(next.id) ?? "#"}><span>Next lesson →</span><br />{next.title}</Link> : <Link href="/courses/dsa">Back to curriculum →</Link>}

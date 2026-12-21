@@ -270,7 +270,7 @@
         "dsa-lesson-problem-modelling"
       ],
       "contentPath": "courses/dsa/lessons/f02-mathematical-foundations-for-dsa.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-f04",
@@ -290,7 +290,7 @@
         "dsa-lesson-asymptotic-analysis"
       ],
       "contentPath": "courses/dsa/lessons/f04-time-and-space-complexity.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-f06",
@@ -353,7 +353,7 @@
         "dsa-lesson-correctness-invariants"
       ],
       "contentPath": "courses/dsa/lessons/f08-searching-algorithms.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-f09",
@@ -374,7 +374,7 @@
         "dsa-lesson-correctness-invariants"
       ],
       "contentPath": "courses/dsa/lessons/f09-sorting-fundamentals.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-f10",
@@ -396,7 +396,7 @@
         "dsa-lesson-f09"
       ],
       "contentPath": "courses/dsa/lessons/f10-elementary-sorting-algorithms.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-f11",
