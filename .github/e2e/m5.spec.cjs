@@ -101,3 +101,12 @@ test.describe("M5.1 reproducible seeded input", () => {
     await expect.poll(() => readValues(page)).toEqual(before);
   });
 });
+
+
+  test("displayed default seed matches the initial generated input", async ({ page }) => {
+    await page.goto("/labs/bubble-sort");
+    const initial = await readValues(page);
+    await expect(page.getByLabel("Seed")).toHaveValue("20261221");
+    await page.getByRole("button", { name: "Generate from seed" }).click();
+    await expect.poll(() => readValues(page)).toEqual(initial);
+  });

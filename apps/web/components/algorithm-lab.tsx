@@ -8,8 +8,6 @@ import type { AlgorithmId, AlgorithmTrace, ArrayGenerationConfig, SearchingAlgor
 import { getAlgorithmDefinition } from "@/lib/lab-catalog";
 
 const DEFAULT_CONFIG: ArrayGenerationConfig = { seed: 20261221, size: 8, min: 10, max: 99 };
-const DEFAULT_VALUES = [68, 34, 82, 19, 53, 91, 27, 46];
-const SORTED_VALUES = [12, 19, 27, 34, 46, 53, 68, 82, 91];
 
 function valuesForAlgorithm(algorithm: AlgorithmId, values: number[]): number[] {
   return algorithm === "binary-search" ? [...values].sort((a, b) => a - b) : values;
@@ -56,8 +54,7 @@ function writeConfigToUrl(config: ArrayGenerationConfig): void {
 
 export function AlgorithmLab({ algorithm }: { algorithm: AlgorithmId }) {
   const definition = getAlgorithmDefinition(algorithm);
-  const initialValues = algorithm === "binary-search" ? SORTED_VALUES : DEFAULT_VALUES;
-  const [values, setValues] = useState(initialValues);
+  const [values, setValues] = useState(() => valuesForAlgorithm(algorithm, generateArrayInput(DEFAULT_CONFIG).values));
   const [config, setConfig] = useState(DEFAULT_CONFIG);
   const [seedDraft, setSeedDraft] = useState(String(DEFAULT_CONFIG.seed));
   const [sizeDraft, setSizeDraft] = useState(String(DEFAULT_CONFIG.size));
