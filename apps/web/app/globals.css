@@ -963,3 +963,114 @@ button {
 .course-lesson-links a:hover { text-decoration:underline; }
 @media (max-width: 1050px) { .lesson-layout { grid-template-columns:190px minmax(0,1fr); } .lesson-toc { display:none; } }
 @media (max-width: 700px) { .lesson-layout { display:block; padding-top:20px; } .lesson-sidebar { position:static; max-height:none; margin-bottom:25px; padding:14px; border:1px solid var(--color-border); border-radius:9px; } .lesson-sidebar .lesson-nav-group:not(:first-of-type) { display:none; } .lesson-title { font-size:36px; } }
+
+
+/* Learner progress and saved lessons */
+.course-progress-panel {
+  margin-top: 34px;
+  padding: 22px;
+}
+.course-progress-heading, .course-progress-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.course-progress-heading h2 {
+  margin: 7px 0 0;
+  font-size: 19px;
+  font-weight: 730;
+  letter-spacing: -.035em;
+}
+.course-progress-percent {
+  color: var(--color-accent);
+  font-size: 26px;
+  font-weight: 780;
+  letter-spacing: -.05em;
+}
+.progress-track {
+  height: 8px;
+  overflow: hidden;
+  margin-top: 20px;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+}
+.progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width 180ms ease;
+}
+.course-progress-footer {
+  flex-wrap: wrap;
+  margin-top: 14px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+.course-progress-footer span, .course-progress-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.course-progress-footer a { color: var(--color-accent); }
+.course-progress-note {
+  margin: 13px 0 0;
+  color: var(--color-subtle);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.lesson-learning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+.learning-action {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.learning-action:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.learning-action.is-active {
+  border-color: color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.learning-action:disabled { cursor: wait; opacity: .65; }
+.bookmarks-page { min-height: calc(100vh - 140px); padding-block: 34px 90px; }
+.bookmarks-header { max-width: 650px; padding-block: 64px 30px; }
+.bookmarks-header h1 { margin: 12px 0; font-size: clamp(38px, 5vw, 54px); letter-spacing: -.065em; }
+.bookmarks-header p:last-child { color: var(--color-muted); font-size: 14px; line-height: 1.7; }
+.bookmarks-list { display: grid; gap: 12px; }
+.bookmark-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+}
+.bookmark-card h2 { margin: 0 0 7px; font-size: 15px; }
+.bookmark-card h2 a { color: var(--color-accent); }
+.bookmark-card p { margin: 0; color: var(--color-muted); font-size: 12px; line-height: 1.6; }
+.bookmarks-empty { display: grid; justify-items: start; gap: 12px; padding: 28px; color: var(--color-muted); }
+.bookmarks-empty h2 { margin: 0; color: var(--color-foreground); font-size: 18px; }
+.bookmarks-empty p { margin: 0; font-size: 12px; line-height: 1.7; }
+.bookmarks-empty a { color: var(--color-accent); font-size: 12px; font-weight: 700; }
+@media (max-width: 520px) {
+  .course-progress-panel { padding: 17px; }
+  .bookmark-card { align-items: flex-start; flex-direction: column; }
+}
