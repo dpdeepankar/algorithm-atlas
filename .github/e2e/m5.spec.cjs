@@ -216,3 +216,36 @@ test.describe("M7 graph traversal labs", () => {
     await expect(page.getByRole("button", { name: "Next" })).toBeVisible();
   });
 });
+
+
+test.describe("M9 Bellman-Ford shortest-path lab", () => {
+  test("catalogue exposes Bellman-Ford alongside weighted graph algorithms", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("link", { name: /Bellman-Ford shortest path/ })).toHaveAttribute("href", "/labs/bellman-ford");
+  });
+
+  test("shows negative edge relaxation and final shortest route", async ({ page }) => {
+    await page.goto("/labs/bellman-ford");
+    await expect(page.getByRole("heading", { level: 1, name: "Bellman-Ford shortest paths" })).toBeVisible();
+    await expect(page.getByText("Supports", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText(/Set the source distance to 0/)).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Shortest path: A → C → D → B → E · total cost -2", { exact: true })).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText("No reachable negative cycle", { exact: true })).toBeVisible();
+  });
+
+  test("source changes reset the trace and the lab fits narrow viewports", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/bellman-ford");
+    await page.getByRole("button", { name: "Next" }).click();
+    await page.getByLabel("Source").selectOption("B");
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+});

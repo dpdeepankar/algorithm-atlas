@@ -324,7 +324,6 @@ describe("Dijkstra shortest-path trace engine", () => {
   });
 });
 
-
 describe("Bellman-Ford shortest-path trace engine", () => {
   const graph = {
     directed: true,
@@ -374,16 +373,16 @@ describe("Bellman-Ford shortest-path trace engine", () => {
     const { createBellmanFordTrace } = await import("../../../packages/algorithm-engine/src");
     const disconnectedCycle = {
       directed: true,
-      nodes: ["S", "A", "B"].map((id) => ({ id, label: id })),
+      nodes: ["S", "A", "X", "Y"].map((id) => ({ id, label: id })),
       edges: [
         { id: "SA", source: "S", target: "A", weight: 3 },
-        { id: "AB", source: "A", target: "B", weight: -2 },
-        { id: "BA", source: "B", target: "A", weight: -2 },
+        { id: "XY", source: "X", target: "Y", weight: -2 },
+        { id: "YX", source: "Y", target: "X", weight: -2 },
       ],
     };
     const trace = createBellmanFordTrace(disconnectedCycle, "S");
     expect(trace.finalModel.negativeCycleDetected).toBe(false);
-    expect(trace.finalModel.distances).toEqual({ S: 0, A: 3, B: 1 });
+    expect(trace.finalModel.distances).toEqual({ S: 0, A: 3, X: null, Y: null });
   });
 
   it("handles unreachable nodes and undirected negative edges", async () => {

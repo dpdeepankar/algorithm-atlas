@@ -103,6 +103,7 @@ export function createBellmanFordTrace(graph: GraphInput, startNodeId: string): 
       const toNode = nodeById.get(arc.to);
       if (!edge || !fromNode || !toNode) throw new Error("Graph invariant violated: edge endpoint is missing.");
       edge.status = "explored";
+      model.frontier = [arc.from, arc.to];
       const fromDistance = distances[arc.from];
       if (fromDistance === null) {
         record("relax-edge", [arc.from, arc.to], [arc.edgeId], "Skip " + fromNode.label + " → " + toNode.label + ": the source node is still unreachable.");

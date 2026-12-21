@@ -78,7 +78,7 @@ export function BellmanFordLab() {
         </div>
 
         <div className="graph-canvas" role="group" aria-label="Directed weighted graph visualization">
-          <svg className="graph-svg" viewBox="0 0 380 350" role="img" aria-label="Directed weighted graph with five nodes">
+          <svg className="graph-svg" viewBox="0 0 380 350" role="img" aria-label="Directed weighted graph with five nodes">\n            <defs><marker id="bellman-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" className="graph-arrowhead" /></marker></defs>
             {model.edges.map((edge) => {
               const points = new Map(DEFAULT_BELLMAN_FORD_GRAPH.nodes.map((node, index) => {
                 const angle = -Math.PI / 2 + (2 * Math.PI * index) / DEFAULT_BELLMAN_FORD_GRAPH.nodes.length;
@@ -93,7 +93,7 @@ export function BellmanFordLab() {
               const x2 = b.x - ux * 27; const y2 = b.y - uy * 27;
               const midpointX = (x1 + x2) / 2; const midpointY = (y1 + y2) / 2;
               return <g key={edge.id}>
-                <line className={"graph-edge " + (edge.status === "explored" ? "is-explored" : "") + ((event?.focus.edgeIds ?? []).includes(edge.id) ? " is-focused" : "")} x1={x1} y1={y1} x2={x2} y2={y2} />
+                <line className={"graph-edge " + (edge.status === "explored" ? "is-explored" : "") + ((event?.focus.edgeIds ?? []).includes(edge.id) ? " is-focused" : "")} x1={x1} y1={y1} x2={x2} y2={y2} markerEnd="url(#bellman-arrow)" />
                 <text className="graph-edge-weight" x={midpointX} y={midpointY - 7}>{edge.weight}</text>
               </g>;
             })}
