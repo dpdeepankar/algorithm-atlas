@@ -163,12 +163,15 @@ export function createGraphTraversalTrace(
       edge.status = "explored";
       record("explore-edge", [currentId, neighbor.nodeId], [edge.id], "Explore edge " + currentNode.label + " → " + neighborNode.label + ".");
 
-      if (discovered.has(neighbor.nodeId)) {
-        record("skip-visited", [neighbor.nodeId], [edge.id], neighborNode.label + " is already discovered. Do not add it again.");
+      const shouldSkip = algorithm === "breadth-first-search"
+        ? discovered.has(neighbor.nodeId)
+        : visited.has(neighbor.nodeId);
+      if (shouldSkip) {
+        record("skip-visited", [neighbor.nodeId], [edge.id], neighborNode.label + " is already discovered or visited. Do not add it again.");
         continue;
       }
 
-      discovered.add(neighbor.nodeId);
+      if (algorithm === "breadth-first-search") discovered.add(neighbor.nodeId);
       neighborNode.status = "frontier";
       frontier.push(neighbor.nodeId);
       model.frontier = [...frontier];
