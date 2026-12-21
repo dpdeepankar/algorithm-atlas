@@ -75,6 +75,7 @@ export type DPTableVisualizationModel = {
   rows: number;
   columns: number;
   labels: string[];
+  nodeIds: string[];
   cells: DPCell[][];
   nextHops: Array<Array<string | null>>;
   negativeCyclePairs: boolean[][];

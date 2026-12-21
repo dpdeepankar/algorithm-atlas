@@ -24,6 +24,7 @@ function clone(model: DPTableVisualizationModel): DPTableVisualizationModel {
   return {
     ...model,
     labels: [...model.labels],
+    nodeIds: [...model.nodeIds],
     cells: model.cells.map((row) => row.map((cell) => ({ ...cell }))),
     nextHops: model.nextHops.map((row) => [...row]),
     negativeCyclePairs: model.negativeCyclePairs.map((row) => [...row]),
@@ -72,6 +73,7 @@ export function createFloydWarshallTrace(graph: GraphInput): VisualizationTrace<
     rows: n,
     columns: n,
     labels,
+    nodeIds: [...ids],
     cells: makeCells(),
     nextHops: nextHops.map((row) => [...row]),
     negativeCyclePairs: Array.from({ length: n }, () => Array(n).fill(false)),
