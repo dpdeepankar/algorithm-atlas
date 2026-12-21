@@ -2,21 +2,21 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
-  push:
     branches: [main, "feat/**"]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
     name: Validate web application
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,8 +41,20 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Test
+      - name: Unit tests
         run: pnpm test
 
       - name: Production build
         run: pnpm build
+
+      - name: Install Playwright test runner
+        run: npm install --prefix /tmp/algorithm-atlas-e2e --no-save --no-package-lock @playwright/test@1.57.0
+
+      - name: Install Chromium
+        run: /tmp/algorithm-atlas-e2e/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Run browser end-to-end tests
+        env:
+          CI: true
+          NODE_PATH: /tmp/algorithm-atlas-e2e/node_modules
+        run: /tmp/algorithm-atlas-e2e/node_modules/.bin/playwright test --config=.github/e2e/playwright.config.cjs

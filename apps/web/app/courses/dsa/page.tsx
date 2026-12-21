@@ -1,47 +1,111 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpen, Braces, ChartNoAxesCombined, Network } from "lucide-react";
+import {
+  ArrowLeft,
+  BookOpen,
+  Braces,
+  ChartNoAxesCombined,
+  Network,
+} from "lucide-react";
 import { dsaModules } from "@/lib/curriculum";
+import { SiteHeader } from "@/components/site-header";
+import {
+  ButtonLink,
+  Eyebrow,
+  SurfaceCard,
+} from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Data Structures & Algorithms",
-  description: "A rigorous, structured learning path for data structures and algorithms.",
+  description:
+    "A rigorous, structured learning path for data structures and algorithms.",
 };
 
 export default function DsaCoursePage() {
   return (
-    <main className="container" style={{ paddingTop: 34, paddingBottom: 90 }}>
-      <Link href="/" className="muted" style={{ fontSize: 13 }}><ArrowLeft size={14} style={{ verticalAlign: "middle" }} /> Back to home</Link>
-      <div style={{ maxWidth: 760, paddingTop: 66 }}>
-        <div className="eyebrow">Course / Engineering fundamentals</div>
-        <h1 style={{ fontSize: "clamp(42px, 6vw, 66px)", letterSpacing: "-.07em", lineHeight: 1.02, margin: "18px 0" }}>Data Structures<br />& Algorithms</h1>
-        <p className="muted" style={{ fontSize: 17, lineHeight: 1.8, maxWidth: 650 }}>Develop the ability to reason about computational problems, select the right abstractions, design correct algorithms, and defend their performance characteristics.</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28, fontSize: 12, color: "var(--muted)" }}>
-          <span><BookOpen size={14} style={{ verticalAlign: "middle" }} /> 6 learning domains</span>
-          <span><Braces size={14} style={{ verticalAlign: "middle" }} /> Implementation-led</span>
-          <span><ChartNoAxesCombined size={14} style={{ verticalAlign: "middle" }} /> Analysis-focused</span>
+    <>
+      <SiteHeader />
+      <main id="main-content">
+      <div className="container course-page">
+        <Link href="/" className="course-back-link">
+          <ArrowLeft aria-hidden="true" size={14} />
+          Back to home
+        </Link>
+
+        <section className="course-hero">
+          <Eyebrow>Course / Engineering fundamentals</Eyebrow>
+          <h1 className="course-title">
+            Data Structures
+            <br />&amp; Algorithms
+          </h1>
+          <p className="course-description">
+            Develop the ability to reason about computational problems, select
+            the right abstractions, design correct algorithms, and defend
+            their performance characteristics.
+          </p>
+          <div className="course-meta">
+            <span>
+              <BookOpen aria-hidden="true" size={14} /> 6 learning domains
+            </span>
+            <span>
+              <Braces aria-hidden="true" size={14} /> Implementation-led
+            </span>
+            <span>
+              <ChartNoAxesCombined aria-hidden="true" size={14} /> Analysis-focused
+            </span>
+          </div>
+        </section>
+
+        <section className="course-curriculum" aria-labelledby="curriculum-title">
+          <Eyebrow>Curriculum</Eyebrow>
+          <h2 id="curriculum-title" className="course-section-title">
+            A deliberate progression
+          </h2>
+          <div className="module-list">
+            {dsaModules.map((module) => (
+              <SurfaceCard className="module-card" key={module.id}>
+                <span className="module-number">{module.id}</span>
+                <div>
+                  <h3 className="module-title">{module.title}</h3>
+                  <p className="module-topics">{module.topics.join(" · ")}</p>
+                </div>
+                <span className="module-level">{module.level}</span>
+              </SurfaceCard>
+            ))}
+          </div>
+        </section>
+
+        <SurfaceCard className="principle-card">
+          <div>
+            <Eyebrow>Learning principle</Eyebrow>
+            <h2 className="principle-title">
+              Understand why before learning how.
+            </h2>
+            <p className="principle-description">
+              Lessons, visual labs, implementations, and analytical exercises
+              will connect each concept.
+            </p>
+          </div>
+          <Network
+            aria-hidden="true"
+            size={30}
+            color="var(--color-accent)"
+          />
+        </SurfaceCard>
+
+        <div style={{ marginTop: 26 }}>
+          <ButtonLink href="/" variant="secondary">
+            <ArrowLeft aria-hidden="true" size={14} /> Back to platform
+          </ButtonLink>
         </div>
       </div>
-
-      <section style={{ marginTop: 64 }}>
-        <div className="eyebrow">Curriculum</div>
-        <h2 style={{ fontSize: 27, letterSpacing: "-.04em", margin: "12px 0 24px" }}>A deliberate progression</h2>
-        <div style={{ display: "grid", gap: 12 }}>
-          {dsaModules.map((module) => (
-            <article className="surface" key={module.id} style={{ display: "grid", gridTemplateColumns: "46px 1fr auto", gap: 18, alignItems: "start", padding: 22 }}>
-              <span className="muted" style={{ fontSize: 12, fontWeight: 700, paddingTop: 3 }}>{module.id}</span>
-              <div><h3 style={{ margin: "0 0 8px", fontSize: 16 }}>{module.title}</h3><p className="muted" style={{ margin: 0, fontSize: 13, lineHeight: 1.7 }}>{module.topics.join(" · ")}</p></div>
-              <span style={{ fontSize: 11, color: "var(--accent)", background: "var(--accent-soft)", padding: "6px 9px", borderRadius: 20, whiteSpace: "nowrap" }}>{module.level}</span>
-            </article>
-          ))}
+      </main>
+      <footer className="site-footer">
+        <div className="container site-footer-inner">
+          <span>© {new Date().getFullYear()} Algorithm Atlas</span>
+          <span>Built for understanding, not memorisation.</span>
         </div>
-      </section>
-
-      <section className="surface" style={{ padding: 26, marginTop: 32, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
-        <div><div className="eyebrow">Learning principle</div><h2 style={{ margin: "10px 0 6px", fontSize: 20 }}>Understand why before learning how.</h2><p className="muted" style={{ margin: 0, fontSize: 13 }}>Lessons, visual labs, implementations, and analytical exercises will connect each concept.</p></div>
-        <Network size={30} color="var(--accent)" />
-      </section>
-      <div style={{ marginTop: 28 }}><Link href="/" className="muted" style={{ fontSize: 13 }}>Explore the platform <ArrowRight size={14} style={{ verticalAlign: "middle" }} /></Link></div>
-    </main>
+      </footer>
+    </>
   );
 }

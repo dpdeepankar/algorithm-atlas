@@ -1,0 +1,95 @@
+const { test, expect } = require("@playwright/test");
+
+test.describe("M1 homepage and course navigation", () => {
+  test("homepage renders the primary content and course CTA navigates to DSA", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("algorithm");
+    await expect(page.getByRole("link", { name: /Explore the DSA track/i })).toHaveAttribute("href", "/courses/dsa");
+
+    await page.getByRole("link", { name: /Explore the DSA track/i }).click();
+    await expect(page).toHaveURL(/\/courses\/dsa$/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Data Structures");
+    await expect(page.getByRole("heading", { name: "A deliberate progression" })).toBeVisible();
+    await expect(page.locator(".module-card")).toHaveCount(6);
+  });
+
+  test("primary navigation links work and the brand returns home", async ({ page }) => {
+    await page.goto("/");
+    const navigation = page.getByRole("navigation", { name: "Primary navigation" });
+
+    await navigation.getByRole("link", { name: "Courses" }).click();
+    await expect(page).toHaveURL(/\/courses\/dsa$/);
+
+    await page.getByRole("link", { name: "Algorithm Atlas home" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test("mobile menu opens, exposes navigation links, and closes after navigation", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+
+    const menuButton = page.getByRole("button", { name: "Open navigation menu" });
+    const navigation = page.getByRole("navigation", { name: "Primary navigation" });
+
+    await expect(menuButton).toBeVisible();
+    await menuButton.click();
+    await expect(page.getByRole("button", { name: "Close navigation menu" })).toHaveAttribute("aria-expanded", "true");
+    await expect(navigation.getByRole("link", { name: "Courses" })).toBeVisible();
+
+    await navigation.getByRole("link", { name: "Courses" }).click();
+    await expect(page).toHaveURL(/\/courses\/dsa$/);
+    await expect(page.getByRole("button", { name: "Open navigation menu" })).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("theme toggle applies dark mode and persists it after reload", async ({ page }) => {
+    await page.goto("/");
+    const themeButton = page.getByRole("button", { name: "Switch to dark theme" });
+
+    await themeButton.click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  });
+
+  test("layout has no horizontal overflow at supported viewport widths", async ({ page }) => {
+    for (const width of [375, 390, 680, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth,
+      }));
+
+      expect(
+        dimensions.content,
+        `Unexpected horizontal overflow at viewport width ${width}px`,
+      ).toBeLessThanOrEqual(dimensions.viewport + 1);
+    }
+  });
+
+  test("keyboard can reach the skip link and primary navigation", async ({ page }) => {
+    await page.goto("/");
+    await page.keyboard.press("Tab");
+    await expect(page.locator("a.skip-link")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Algorithm Atlas home" })).toBeFocused();
+  });
+
+  test("homepage and course page do not emit uncaught page errors", async ({ page }) => {
+    const pageErrors = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    await page.goto("/");
+    await page.goto("/courses/dsa");
+
+    expect(pageErrors).toEqual([]);
+  });
+});
