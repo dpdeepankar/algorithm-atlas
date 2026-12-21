@@ -73,7 +73,7 @@ export function createBinarySearchTreeTrace(values: number[]): VisualizationTrac
       continue;
     }
 
-    let current = model.nodes.find((node) => node.id === model.rootId);
+    let current: TreeVisualizationNode | undefined = model.nodes.find((node) => node.id === model.rootId);
     if (!current) throw new Error("Tree invariant violated: root node is missing.");
 
     while (current) {
@@ -85,8 +85,8 @@ export function createBinarySearchTreeTrace(values: number[]): VisualizationTrac
         break;
       }
 
-      const direction = value < current.value ? "left" : "right";
-      const childId = direction === "left" ? current.leftId : current.rightId;
+      const direction: "left" | "right" = value < current.value ? "left" : "right";
+      const childId: string | null = direction === "left" ? current.leftId : current.rightId;
 
       if (childId === null) {
         const inserted: TreeVisualizationNode = {
