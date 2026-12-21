@@ -40,7 +40,7 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
   const domain = dsaRegistry.getDomain(lesson.domainId);
   if (!lessonModule || !domain) notFound();
 
-  const contentRoot = resolve(process.cwd(), "content");
+  const contentRoot = resolve(process.cwd(), "../../content");
   const absolutePath = resolve(contentRoot, lesson.contentPath);
   if (!absolutePath.startsWith(contentRoot + "/")) notFound();
 
