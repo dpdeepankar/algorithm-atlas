@@ -422,3 +422,73 @@ describe("Bellman-Ford shortest-path trace engine", () => {
     expect(() => createBellmanFordTrace({ ...graph, edges: [{ id: "x", source: "A", target: "Z", weight: 1 }] }, "A")).toThrow(/existing nodes/);
   });
 });
+
+
+describe("Floyd-Warshall all-pairs shortest-path trace engine", () => {
+  it("computes all-pairs shortest distances and next hops", async () => {
+    const { createFloydWarshallTrace, DEFAULT_FLOYD_WARSHALL_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    const trace = createFloydWarshallTrace(DEFAULT_FLOYD_WARSHALL_GRAPH);
+    const labels = trace.finalModel.labels;
+    const row = (label: string) => labels.indexOf(label);
+    expect(trace.finalModel.cells[row("A")].map((cell) => cell.value)).toEqual([0, 3, 1, 3]);
+    expect(trace.finalModel.cells[row("B")].map((cell) => cell.value)).toEqual([null, 0, -2, 0]);
+    expect(trace.finalModel.cells[row("C")].map((cell) => cell.value)).toEqual([null, null, 0, 2]);
+    expect(trace.finalModel.nextHops[row("A")][row("D")]).toBe("B");
+    expect(trace.events.at(-1)?.type).toBe("complete");
+    expect(trace.finalModel.negativeCyclePairs.flat().every((value) => !value)).toBe(true);
+  });
+
+  it("detects negative cycles and marks only source-destination pairs that can pass through them", async () => {
+    const { createFloydWarshallTrace } = await import("../../../packages/algorithm-engine/src");
+    const graph = {
+      directed: true,
+      nodes: ["S", "A", "B", "T", "Z"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "SA", source: "S", target: "A", weight: 1 },
+        { id: "AB", source: "A", target: "B", weight: -3 },
+        { id: "BA", source: "B", target: "A", weight: 1 },
+        { id: "BT", source: "B", target: "T", weight: 4 },
+      ],
+    };
+    const trace = createFloydWarshallTrace(graph);
+    const labels = trace.finalModel.labels;
+    const index = (label: string) => labels.indexOf(label);
+    expect(trace.finalModel.negativeCyclePairs[index("S")][index("T")]).toBe(true);
+    expect(trace.finalModel.cells[index("S")][index("T")].value).toBe("−∞");
+    expect(trace.finalModel.negativeCyclePairs[index("Z")][index("T")]).toBe(false);
+    expect(trace.finalModel.negativeCyclePairs[index("T")][index("S")]).toBe(false);
+  });
+
+  it("handles disconnected pairs and treats an undirected negative edge as a negative cycle", async () => {
+    const { createFloydWarshallTrace } = await import("../../../packages/algorithm-engine/src");
+    const graph = {
+      directed: false,
+      nodes: ["A", "B", "C"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "AB", source: "A", target: "B", weight: -2 },
+      ],
+    };
+    const trace = createFloydWarshallTrace(graph);
+    expect(trace.finalModel.cells[0][1].value).toBe("−∞");
+    expect(trace.finalModel.negativeCyclePairs[0][1]).toBe(true);
+    expect(trace.finalModel.cells[0][2].value).toBe(null);
+  });
+
+  it("does not mutate input and records independent matrix snapshots", async () => {
+    const { createFloydWarshallTrace, DEFAULT_FLOYD_WARSHALL_GRAPH } = await import("../../../packages/algorithm-engine/src");
+    const before = JSON.stringify(DEFAULT_FLOYD_WARSHALL_GRAPH);
+    const trace = createFloydWarshallTrace(DEFAULT_FLOYD_WARSHALL_GRAPH);
+    expect(JSON.stringify(DEFAULT_FLOYD_WARSHALL_GRAPH)).toBe(before);
+    expect(trace.events[0].model).not.toBe(trace.events[1].model);
+    expect(trace.events[0].model.cells).not.toBe(trace.events[1].model.cells);
+    expect(trace.events[0].model.cells[0]).not.toBe(trace.events[1].model.cells[0]);
+  });
+
+  it("rejects duplicate nodes, broken edge references, missing weights, and oversized graphs", async () => {
+    const { createFloydWarshallTrace } = await import("../../../packages/algorithm-engine/src");
+    expect(() => createFloydWarshallTrace({ directed: true, nodes: [{ id: "A", label: "A" }, { id: "A", label: "again" }], edges: [] })).toThrow(/unique/);
+    expect(() => createFloydWarshallTrace({ directed: true, nodes: [{ id: "A", label: "A" }], edges: [{ id: "x", source: "A", target: "B", weight: 1 }] })).toThrow(/existing nodes/);
+    expect(() => createFloydWarshallTrace({ directed: true, nodes: [{ id: "A", label: "A" }], edges: [{ id: "x", source: "A", target: "A" }] })).toThrow(/finite number/);
+    expect(() => createFloydWarshallTrace({ directed: true, nodes: Array.from({ length: 9 }, (_, index) => ({ id: String(index), label: String(index) })), edges: [] })).toThrow(/8 nodes/);
+  });
+});

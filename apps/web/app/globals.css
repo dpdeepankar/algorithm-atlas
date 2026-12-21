@@ -1539,3 +1539,78 @@ button {
 @media (max-width: 520px) {
   .bellman-distance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+
+/* M10 Floyd-Warshall dynamic-programming matrix */
+.floyd-matrix-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-block: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface-muted);
+}
+.floyd-matrix {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: separate;
+  border-spacing: 4px;
+  padding: 8px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.floyd-matrix th {
+  min-width: 48px;
+  padding: 9px 6px;
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 750;
+}
+.floyd-matrix td {
+  min-width: 48px;
+  padding: 11px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font-weight: 700;
+  transition: background 100ms ease, border-color 100ms ease;
+}
+.floyd-matrix td.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.floyd-matrix td.is-dependency {
+  border-color: var(--color-success);
+}
+.floyd-matrix td.is-negative-infinity {
+  border-color: var(--color-danger, #b42318);
+  color: var(--color-danger, #b42318);
+}
+.floyd-pair-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 16px; }
+.floyd-pair-controls label { display: flex; flex-direction: column; gap: 6px; color: var(--color-muted); font-size: 11px; }
+.floyd-pair-controls select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font: 12px var(--font-mono);
+}
+.floyd-stage-panel { margin-top: 12px; }
+.floyd-stage-panel p { margin: 4px 0 0; color: var(--color-foreground); font-size: 12px; line-height: 1.6; }
+.floyd-negative-warning {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-danger, #b42318);
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+  color: var(--color-foreground);
+  font-size: 12px;
+}
+@media (max-width: 520px) {
+  .floyd-matrix { min-width: 380px; }
+}
