@@ -139,7 +139,7 @@ test.describe("M2 published lesson reading", () => {
     await page.goto("/learn/dsa/algorithmic-foundations/problem-modelling");
     await page.getByRole("link", { name: /Next lesson/ }).click();
 
-    await expect(page).toHaveURL(/\/learn\/dsa\/algorithmic-foundations\/asymptotic-analysis$/);
+    await expect(page).toHaveURL(/\/learn\/dsa\/algorithmic-foundations\/mathematical-foundations-for-dsa$/);
     await expect(page.getByRole("heading", { level: 1, name: "Mathematical foundations for DSA" })).toBeVisible();
   });
 });
