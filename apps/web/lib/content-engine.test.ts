@@ -54,7 +54,7 @@ describe("curriculum content pipeline", () => {
       "Graph Optimisation",
       "Algorithm Design and Advanced Problem Solving",
     ]);
-    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 1, 2, 1, 1, 2]);
+    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 1, 2, 1, 2, 1]);
     expect(registry.getLesson("dsa-lesson-problem-modelling")?.title).toBe("Modelling a computational problem");
     expect(registry.getLessonsForModule("dsa-module-01")).toHaveLength(12);
     expect(registry.getLessonsForModule("dsa-module-02")).toHaveLength(10);

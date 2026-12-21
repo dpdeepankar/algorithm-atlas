@@ -260,7 +260,7 @@
       "slug": "mathematical-foundations-for-dsa",
       "title": "Mathematical Foundations for DSA",
       "summary": "Use sets, functions, relations, logarithms, summations, and basic proof language.",
-      "sequence": 3,
+      "sequence": 2,
       "difficulty": "Introductory",
       "estimatedMinutes": 40,
       "conceptIds": [
@@ -300,7 +300,7 @@
       "slug": "recursion-and-the-call-stack",
       "title": "Recursion and the Call Stack",
       "summary": "Design recursive solutions with valid base and progress cases.",
-      "sequence": 5,
+      "sequence": 6,
       "difficulty": "Intermediate",
       "estimatedMinutes": 45,
       "conceptIds": [
@@ -321,7 +321,7 @@
       "slug": "recurrence-relations",
       "title": "Recurrence Relations",
       "summary": "Derive and solve recurrences using expansion, substitution, and the Master Theorem where applicable.",
-      "sequence": 6,
+      "sequence": 7,
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
       "conceptIds": [
@@ -342,7 +342,7 @@
       "slug": "searching-algorithms",
       "title": "Searching Algorithms",
       "summary": "Derive linear and binary search and state their preconditions.",
-      "sequence": 7,
+      "sequence": 8,
       "difficulty": "Introductory",
       "estimatedMinutes": 40,
       "conceptIds": [
@@ -363,7 +363,7 @@
       "slug": "sorting-fundamentals",
       "title": "Sorting Fundamentals",
       "summary": "Explain comparison sorting, stability, in-place behaviour, and lower bounds.",
-      "sequence": 8,
+      "sequence": 9,
       "difficulty": "Intermediate",
       "estimatedMinutes": 40,
       "conceptIds": [
@@ -384,7 +384,7 @@
       "slug": "elementary-sorting-algorithms",
       "title": "Elementary Sorting Algorithms",
       "summary": "Derive Bubble, Selection, and Insertion Sort.",
-      "sequence": 9,
+      "sequence": 10,
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
       "conceptIds": [
@@ -406,7 +406,7 @@
       "slug": "divide-and-conquer",
       "title": "Divide and Conquer",
       "summary": "Decompose problems and analyse recursive subproblems.",
-      "sequence": 10,
+      "sequence": 11,
       "difficulty": "Intermediate",
       "estimatedMinutes": 45,
       "conceptIds": [
@@ -427,7 +427,7 @@
       "slug": "efficient-comparison-sorting",
       "title": "Efficient Comparison Sorting",
       "summary": "Derive Merge Sort and Quick Sort, including partitioning and worst-case behaviour.",
-      "sequence": 11,
+      "sequence": 12,
       "difficulty": "Advanced",
       "estimatedMinutes": 60,
       "conceptIds": [
@@ -449,7 +449,7 @@
       "slug": "memory-representation-and-references",
       "title": "Memory Representation and References",
       "summary": "Explain addresses, contiguous storage, references, and pointer-based links.",
-      "sequence": 2,
+      "sequence": 1,
       "difficulty": "Introductory",
       "estimatedMinutes": 40,
       "conceptIds": [
