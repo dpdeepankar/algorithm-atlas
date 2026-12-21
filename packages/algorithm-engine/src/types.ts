@@ -63,7 +63,10 @@ export type GraphVisualizationModel = {
   visitedOrder: string[];
   distances?: Record<string, number | null>;
   predecessors?: Record<string, string | null>;
-  settledNodeIds?: string[];\n  currentPass?: number;\n  negativeCycleDetected?: boolean;\n  negativeCycleNodeIds?: string[];
+  settledNodeIds?: string[];
+  currentPass?: number;
+  negativeCycleDetected?: boolean;
+  negativeCycleNodeIds?: string[];
 };
 
 export type DPCell = { value: number | string | null; status: "unvisited" | "active" | "computed" };
@@ -91,7 +94,10 @@ export type VisualizationEventType =
   | "read-dependency"
   | "memo-hit"
   | "memo-miss"
-  | "choose-transition"\n  | "start-pass"\n  | "finish-pass"\n  | "detect-negative-cycle";
+  | "choose-transition"
+  | "start-pass"
+  | "finish-pass"
+  | "detect-negative-cycle";
 
 export type VisualizationFocus = {
   indices?: number[];

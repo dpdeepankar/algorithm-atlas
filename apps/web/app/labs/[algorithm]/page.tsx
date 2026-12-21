@@ -45,7 +45,8 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
       <SiteHeader />
       <main id="main-content">
         {definition.id === "binary-search-tree" ? <BinarySearchTreeLab />
-          : definition.id === "dijkstra" ? <DijkstraLab />\n          : definition.id === "bellman-ford" ? <BellmanFordLab />
+          : definition.id === "dijkstra" ? <DijkstraLab />
+          : definition.id === "bellman-ford" ? <BellmanFordLab />
           : definition.id === "breadth-first-search" || definition.id === "depth-first-search" ? <GraphTraversalLab algorithm={definition.id} />
           : <AlgorithmLab
               key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}
