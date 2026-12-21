@@ -37,7 +37,7 @@ export function TopologicalSortLab() {
       <header className="lab-detail-header">
         <p className="eyebrow">Interactive lab / Directed acyclic graphs</p>
         <h1>Topological Sort</h1>
-        <p>Order vertices so every directed edge points from an earlier vertex to a later one. Compare Kahn's indegree-and-queue method with DFS reverse finishing order, and detect when a cycle makes ordering impossible.</p>
+        <p>Order vertices so every directed edge points from an earlier vertex to a later one. Compare Kahn&apos;s indegree-and-queue method with DFS reverse finishing order, and detect when a cycle makes ordering impossible.</p>
         <div className="lab-complexity">
           <span><strong>Kahn</strong>O(V + E)</span>
           <span><strong>DFS</strong>O(V + E)</span>
@@ -54,7 +54,7 @@ export function TopologicalSortLab() {
         <div className="mst-algorithm-control">
           <label htmlFor="topology-algorithm">Algorithm
             <select id="topology-algorithm" value={algorithm} onChange={(e) => { setPlaying(false); setStep(0); setAlgorithm(e.target.value as "kahn" | "dfs"); }}>
-              <option value="kahn">Kahn's algorithm (queue)</option>
+              <option value="kahn">Kahn&apos;s algorithm (queue)</option>
               <option value="dfs">DFS reverse finishing order</option>
             </select>
           </label>
