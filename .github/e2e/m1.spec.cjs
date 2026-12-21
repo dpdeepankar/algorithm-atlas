@@ -153,7 +153,7 @@ test.describe("M4 curriculum search", () => {
     await expect(page.getByText("Depth-first search", { exact: true })).toBeVisible();
     await expect(page.getByText("Matched an alias")).toBeVisible();
     await page.getByRole("link", { name: /Depth-first search/ }).click();
-    await expect(page).toHaveURL(/\\/courses\\/dsa$/);
+    await expect(page).toHaveURL((url) => url.pathname === "/courses/dsa");
   });
 
   test("search provides a useful empty state and clear action", async ({ page }) => {
@@ -168,7 +168,7 @@ test.describe("M4 curriculum search", () => {
   test("search is reachable from primary navigation", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: /Search/ }).click();
-    await expect(page).toHaveURL(/\\/search$/);
+    await expect(page).toHaveURL((url) => url.pathname === "/search");
     await expect(page.getByRole("heading", { name: "Find what you need to understand." })).toBeVisible();
   });
 });
