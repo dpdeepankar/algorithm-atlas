@@ -32,11 +32,9 @@ export function StringSearchLab() {
   useEffect(() => {
     if (!playing || !trace.value) return;
     const timer = window.setTimeout(() => {
-      setStep((current) => {
-        const next = Math.min(current + 1, trace.value!.events.length);
-        if (next >= trace.value!.events.length) setPlaying(false);
-        return next;
-      });
+      const nextStep = Math.min(step + 1, trace.value!.events.length);
+      setStep(nextStep);
+      if (nextStep >= trace.value!.events.length) setPlaying(false);
     }, speed);
     return () => window.clearTimeout(timer);
   }, [playing, step, speed, trace.value]);
