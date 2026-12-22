@@ -95,7 +95,7 @@ export function StringSearchLab() {
             {textUnits.map((unit, index) => {
               const active = event?.textIndex === index;
               const alreadyMatched = event && index >= activeAlignment && index < activeAlignment + matchedPrefix;
-              return <span className={"string-cell" + (alreadyMatched ? " is-match" : "") + (active ? (event.matched ? " is-active-match" : " is-active-mismatch") : "")} key={index}><strong>{unit === " " ? "␠" : unit}</strong><small>{index}</small></span>;
+              return <span className={"string-cell" + (alreadyMatched ? " is-match" : "") + (active ? (event?.matched ? " is-active-match" : " is-active-mismatch") : "")} key={index}><strong>{unit === " " ? "␠" : unit}</strong><small>{index}</small></span>;
             })}
           </div>
           <p className="string-row-label">Pattern</p>
