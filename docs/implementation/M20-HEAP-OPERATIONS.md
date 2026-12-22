@@ -18,7 +18,7 @@ Expected min-heap output: `[7, 18, 12, 42, 26, 35]`
 
 Max-heap input: `[7, 18, 12, 42, 26, 35]`
 
-Expected max-heap output: `[42, 18, 35, 7, 26, 12]`
+Expected max-heap output: `[42, 26, 35, 18, 7, 12]`
 
 The existing operations trace remains available. The structure preset from M19 remains separate. Changing min/max mode while the build scenario is active reloads the corresponding input array.
 
