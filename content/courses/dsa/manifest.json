@@ -741,10 +741,10 @@
       "moduleId": "dsa-module-03",
       "slug": "balanced-search-tree-fundamentals",
       "title": "Balanced Search Tree Fundamentals",
-      "summary": "Explain why height control is necessary and compare balancing strategies.",
+      "summary": "Derive the relationship between BST height and operation cost, then compare balancing invariants and strategies.",
       "sequence": 6,
       "difficulty": "Advanced",
-      "estimatedMinutes": 40,
+      "estimatedMinutes": 50,
       "conceptIds": [
         "tr06"
       ],
@@ -752,7 +752,7 @@
         "dsa-lesson-tr05"
       ],
       "contentPath": "courses/dsa/lessons/tr06-balanced-search-tree-fundamentals.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-tr07",
