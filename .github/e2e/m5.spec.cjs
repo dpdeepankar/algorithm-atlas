@@ -222,6 +222,27 @@ test.describe("M6 generic visualization and tree lab", () => {
 });
 
 
+test.describe("M16 balanced search tree fundamentals", () => {
+  test("TR06 teaches height bounds and links to the BST height explorer", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/balanced-search-tree-fundamentals");
+    await expect(page.getByRole("heading", { level: 1, name: "Balanced Search Tree Fundamentals" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Derive the height bounds" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Major balancing strategies" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Binary Search Tree lab" })).toHaveAttribute("href", "/labs/binary-search-tree");
+  });
+
+  test("BST explorer contrasts balanced and sorted insertion heights", async ({ page }) => {
+    await page.goto("/labs/binary-search-tree");
+    await expect(page.getByText("2", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("actual height (edges)")).toBeVisible();
+    await page.getByRole("button", { name: "Load sorted order" }).click();
+    await expect(page.getByText("6", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("minimum possible height")).toBeVisible();
+    await page.getByRole("button", { name: "Load balanced order" }).click();
+    await expect(page.getByText("Insertion order: 50 → 30 → 70 → 20 → 40 → 60 → 80")).toBeVisible();
+  });
+});
+
 test.describe("M7 graph traversal labs", () => {
   test("catalogue exposes BFS and DFS under Graphs", async ({ page }) => {
     await page.goto("/labs");
