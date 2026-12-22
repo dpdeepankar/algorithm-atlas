@@ -251,6 +251,47 @@ test.describe("M16 balanced search tree fundamentals", () => {
   });
 });
 
+
+test.describe("M18 red-black trees and insertion repair", () => {
+  test("TR08 teaches red-black invariants and links to the interactive lab", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/red-black-trees");
+    await expect(page.getByRole("heading", { level: 1, name: "Red-Black Trees", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "The five invariants" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Why these rules bound the height" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Red-Black Tree lab" })).toHaveAttribute("href", "/labs/red-black-tree");
+  });
+  test("catalogue exposes Red-Black Tree under Trees", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("link", { name: "Red-Black Tree" })).toHaveAttribute("href", "/labs/red-black-tree");
+  });
+  test("insertion explorer shows recolouring, rotations, and red/black nodes", async ({ page }) => {
+    await page.goto("/labs/red-black-tree");
+    await expect(page.getByRole("heading", { level: 1, name: "Red-Black Tree" })).toBeVisible();
+    for (let step = 0; step < 100 && await page.locator(".lab-result-found").count() === 0; step += 1) await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.locator(".lab-result-found")).toHaveText("Red-black insertion complete · 6 nodes");
+    await expect(page.getByRole("img", { name: "Red-black tree with 6 nodes" })).toBeVisible();
+    const colors = await page.locator(".rb-node-color").allTextContents();
+    expect(colors).toContain("RED");
+    expect(colors).toContain("BLACK");
+  });
+  test("rejects invalid values and accepts custom insertions", async ({ page }) => {
+    await page.goto("/labs/red-black-tree");
+    await page.getByLabel("Red-black value to insert").fill("");
+    await page.getByRole("button", { name: "Insert value" }).click();
+    await expect(page.locator(".lab-generation-error")).toHaveText("Enter a finite numeric value.");
+    await page.getByLabel("Red-black value to insert").fill("25");
+    await page.getByRole("button", { name: "Insert value" }).click();
+    await expect(page.getByText("Insertion order: 41 → 38 → 31 → 12 → 19 → 8 → 25")).toBeVisible();
+  });
+  test("lab remains usable on a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/red-black-tree");
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+    await expect(page.getByRole("button", { name: "Next" })).toBeVisible();
+  });
+});
+
 test.describe("M17 AVL trees and rotations", () => {
   test("TR07 teaches the AVL invariant and links to the AVL lab", async ({ page }) => {
     await page.goto("/learn/dsa/trees-and-hierarchical-structures/avl-trees");
