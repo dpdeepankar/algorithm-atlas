@@ -1,4 +1,4 @@
-import type { VisualizationEvent, VisualizationTrace } from "./types";
+import type { LinkedListVisualizationModel, VisualizationEvent, VisualizationTrace } from "./types";
 
 export type LinkedListOperation =
   | { type: "append"; value: number }
