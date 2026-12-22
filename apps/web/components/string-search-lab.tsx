@@ -97,7 +97,7 @@ export function StringSearchLab() {
             })}
           </div>
           <p className="string-row-label">Pattern</p>
-          <div className="string-cells string-pattern-cells" role="group" aria-label="Pattern code points">
+          <div className="string-cells string-pattern-cells" role="group" aria-label="Pattern code points" style={{ marginLeft: activeAlignment * 41 + "px" }}>
             {patternUnits.map((unit, index) => {
               const active = event?.patternIndex === index;
               return <span className={"string-cell" + (active ? (event?.matched ? " is-active-match" : " is-active-mismatch") : "")} key={index}><strong>{unit === " " ? "␠" : unit}</strong><small>{index}</small></span>;
