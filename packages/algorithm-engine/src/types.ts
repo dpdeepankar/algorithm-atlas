@@ -99,7 +99,7 @@ export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationMode
 
 export type VisualizationEventType =
   | TraceEventType
-  | "compare-node"
+  | "compare-node" | "delete-node"
   | "insert-node"
   | "duplicate-value"
   | "discover-node"
