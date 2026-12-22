@@ -27,6 +27,14 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
     { label: "Selection Sort", href: "/labs/selection-sort" },
     { label: "Insertion Sort", href: "/labs/insertion-sort" },
   ],
+  "dsa-lesson-f11": [
+    { label: "Merge Sort", href: "/labs/merge-sort" },
+    { label: "Quicksort", href: "/labs/quick-sort" },
+  ],
+  "dsa-lesson-f12": [
+    { label: "Merge Sort", href: "/labs/merge-sort" },
+    { label: "Quicksort", href: "/labs/quick-sort" },
+  ],
   "dsa-lesson-tr04": [
     { label: "Binary Search Tree", href: "/labs/binary-search-tree" },
   ],
