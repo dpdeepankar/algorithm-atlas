@@ -1,12 +1,12 @@
 # DSA Curriculum Alignment Plan
 
-**Status:** Proposed curriculum baseline for review  
+**Status:** Active delivery baseline; 33 of 64 DSA lessons published as of M19  
 **Scope:** DSA course lessons, prerequisites, assessments, and alignment with existing interactive labs  
 **Decision rule:** A lab is not considered educationally complete until its prerequisite lessons are published and the lab is linked from those lessons.
 
 ## 1. Purpose
 
-The repository now has published foundations through F12, including recurrence relations, divide and conquer, and efficient comparison sorting. The remaining planned linear-data-structure lessons are collision resolution and hash-table engineering (DS09–DS10); DS04, DS05, and DS08 are published. The curriculum manifest describes six modules, while implementation milestones M5–M13 provide interactive algorithm experiences across sorting/searching, trees, graphs, shortest paths, spanning trees, topological sorting, and heaps.
+The repository now has published foundations through F12, including recurrence relations, divide and conquer, and efficient comparison sorting. The linear-data-structure sequence DS01–DS10 is published. Tree coverage currently extends through TR08; M19 publishes TR09–TR11 and aligns the existing M13 heap lab. The curriculum manifest describes six modules, while implementation milestones M5–M13 provide interactive algorithm experiences across sorting/searching, trees, graphs, shortest paths, spanning trees, topological sorting, and heaps.
 
 This creates a content-to-interaction imbalance. This plan closes that gap by defining the teaching sequence and prerequisites before additional lab development.
 
@@ -143,6 +143,7 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | M6 + M15 + M16 | Binary Search Tree construction, insertion, deletion, and height/balance exploration | TR01–TR06 |
 | M17 | AVL insertion, balance factors, and LL/RR/LR/RL rotations | TR01–TR07 |
 | M18 | Red-black insertion, recolouring, and rotation repair | TR01–TR08 |
+| M19 | Binary heap structure, heap operations, build-heap, and priority queue semantics; align the existing M13 lab | TR01–TR11 |
 | M7 | BFS and DFS | GR01–GR06 |
 | M8 | Dijkstra | GO01–GO03, TR09–TR11 |
 | M9 | Bellman-Ford | GO01–GO02, GO04 |
@@ -204,7 +205,7 @@ Recommended paired delivery sequence:
 
 1. Foundations F02–F12 are now published and mapped to the M5 sorting/searching labs; keep them maintained as the baseline.
 2. DS04 Strings and DS05 Linked Lists are published with paired interactive labs. DS08 Hashing Fundamentals, DS09 Collision Resolution, and DS10 Hash Table Engineering are published; integrate the M14 hash-table lab only after its PR passes CI; its trace engine exposes live/used load, tombstone cleanup, geometric growth and shrink hysteresis. DS02 is represented by the published Arrays lesson.
-3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. Complete TR09–TR11 before marking M13 instructionally complete. TR05 BST Deletion and Complexity is published with the M15 deletion extension. TR06 Balanced Search Tree Fundamentals is published with M16 height-bound exploration. TR07 AVL Trees is published with M17 insertion and rotation exploration. TR08 Red-Black Trees is published with M18 recolouring and rotation exploration. TR12 remains subsequent tree-curriculum work.
+3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. Complete TR09–TR11 before marking M13 instructionally complete. TR05 BST Deletion and Complexity is published with the M15 deletion extension. TR06 Balanced Search Tree Fundamentals is published with M16 height-bound exploration. TR07 AVL Trees is published with M17 insertion and rotation exploration. TR08 Red-Black Trees is published with M18 recolouring and rotation exploration. M19 publishes TR09 Binary Heaps, TR10 Heap Operations and Build-Heap, and TR11 Priority Queues, then aligns the existing M13 lab. TR12 remains subsequent tree-curriculum work.
 4. Complete graph fundamentals and traversal lessons GR01–GR09, then review M7 and M12.
 5. Complete graph optimisation lessons GO01–GO09, then review M8–M11.
 6. Complete Module 6 and plan additional labs only where interaction adds real learning value.
@@ -247,3 +248,4 @@ The curriculum alignment work is complete when:
 - [x] Audit and align the paused M14 hash-table lab against DS08–DS10; merged after CI passed.\n- [x] Publish TR06 Balanced Search Tree Fundamentals with M16 BST height and insertion-order exploration.
 - [x] Publish TR07 AVL Trees with M17 balance-factor and four-rotation insertion exploration.
 - [x] Publish TR08 Red-Black Trees with M18 colour-invariant and insertion-fix-up exploration.
+- [x] Publish TR09 Binary Heaps, TR10 Heap Operations and Build-Heap, and TR11 Priority Queues; align M13 with the prerequisite lessons.
