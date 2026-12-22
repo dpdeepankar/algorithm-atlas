@@ -140,7 +140,7 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | M5 | Bubble, Selection, Insertion Sort; Linear and Binary Search | F03–F05, F08–F10 |
 | M5.3 | Naive substring search | DS04 (with DS02 Arrays) |
 | DS05 | Singly linked-list pointer operations | DS01, F03, DS05 |
-| M6 | Binary Search Tree construction and insertion visualisation | TR01–TR04 |
+| M6 + M15 | Binary Search Tree construction, insertion, and deletion visualisation | TR01–TR05 |
 | M7 | BFS and DFS | GR01–GR06 |
 | M8 | Dijkstra | GO01–GO03, TR09–TR11 |
 | M9 | Bellman-Ford | GO01–GO02, GO04 |
