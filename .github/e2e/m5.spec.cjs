@@ -581,6 +581,33 @@ test.describe("M13 binary heap lab", () => {
 });
 
 
+test.describe("M19 heap curriculum and existing heap lab alignment", () => {
+  const lessons = [
+    { slug: "binary-heaps", title: "Binary Heaps", section: "The two constraints" },
+    { slug: "heap-operations-and-build-heap", title: "Heap Operations and Build-Heap", section: "Bottom-up build-heap" },
+    { slug: "priority-queues", title: "Priority Queues", section: "The ADT contract" },
+  ];
+
+  for (const lesson of lessons) {
+    test(`${lesson.title} lesson is published and linked to the heap lab`, async ({ page }) => {
+      await page.goto(`/learn/dsa/trees-and-hierarchical-structures/${lesson.slug}`);
+      await expect(page.getByRole("heading", { level: 1, name: lesson.title, exact: true })).toBeVisible();
+      await expect(page.getByRole("heading", { name: lesson.section })).toBeVisible();
+      await expect(page.getByRole("link", { name: "Binary Heap & Priority Queue lab" })).toHaveAttribute("href", "/labs/binary-heap");
+    });
+  }
+
+  test("heap lab retains deterministic manual stepping and both heap modes", async ({ page }) => {
+    await page.goto("/labs/binary-heap");
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText("Step 1 /", { exact: false })).toBeVisible();
+    await page.getByRole("button", { name: "Previous" }).click();
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+    await page.locator("#heap-mode").selectOption("max");
+    await expect(page.getByRole("heading", { name: "Parent ≥ children" })).toBeVisible();
+  });
+});
+
 test.describe("M6 tree lessons and BST lab", () => {
   test("BST lesson links to its interactive lab", async ({page}) => {
     await page.goto("/learn/dsa/trees-and-hierarchical-structures/binary-search-trees");
