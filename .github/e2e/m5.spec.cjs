@@ -423,7 +423,7 @@ test.describe("M20 heap operations and bottom-up build", () => {
     }
     await expect(page.getByText("Operation complete. The heap property is restored.", { exact: true })).toBeVisible();
     const maxValues = (await page.locator(".heap-array span").allTextContents()).map((value) => Number(value.split(": ")[1]));
-    expect(maxValues).toEqual([42, 18, 35, 7, 26, 12]);
+    expect(maxValues).toEqual([42, 26, 35, 18, 7, 12]);
   });
 });
 
