@@ -924,4 +924,30 @@ describe("hash table lifecycle trace engine", () => {
     expect(() => createHashTableTrace("chaining", operations, 8)).toThrow(/prime/);
     expect(() => createHashTableTrace("linear-probing", Array(41).fill(operations[0]), 7)).toThrow(/1 and 40/);
   });
+  it("preserves slot and occupancy invariants in every emitted snapshot", async () => {
+    const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
+    const operations = [
+      { type: "set" as const, key: "a", value: "1" },
+      { type: "set" as const, key: "b", value: "2" },
+      { type: "set" as const, key: "c", value: "3" },
+      { type: "delete" as const, key: "a" },
+      { type: "delete" as const, key: "b" },
+      { type: "set" as const, key: "d", value: "4" },
+    ];
+    for (const strategy of ["chaining", "linear-probing"] as const) {
+      const trace = createHashTableTrace(strategy, operations, 7);
+      for (const event of trace.events) {
+        const model = event.model;
+        const live = strategy === "chaining"
+          ? model.buckets.reduce((total, bucket) => total + bucket.length, 0)
+          : model.slots.filter(slot => slot !== null && slot !== "deleted").length;
+        const deleted = strategy === "chaining" ? 0 : model.slots.filter(slot => slot === "deleted").length;
+        expect(live).toBe(model.size);
+        expect(deleted).toBe(model.tombstones);
+        expect(model.loadFactor).toBeCloseTo(model.size / model.capacity);
+        expect(model.usedLoadFactor).toBeCloseTo((model.size + model.tombstones) / model.capacity);
+      }
+    }
+  });
+
 });
