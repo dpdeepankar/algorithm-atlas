@@ -497,7 +497,7 @@ test.describe("DS05 linked-list lesson and interactive lab", () => {
     await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
     await expect(page.getByText("Trace complete. Head, tail, size, and reachability invariants were checked.")).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText("15", { exact: true })).toBeVisible();
+    await expect(page.getByText("25", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Replay" }).click();
     await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
   });
