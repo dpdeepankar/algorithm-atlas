@@ -47,7 +47,6 @@ function getTreeLayout(model: TreeVisualizationModel) {
 
 function AVLTreeView({ model, focusedNodeIds }: { model: TreeVisualizationModel; focusedNodeIds: string[] }) {
   const layout = getTreeLayout(model);
-  const byId = new Map(model.nodes.map((node) => [node.id, node]));
   if (!model.nodes.length) return <div className="tree-empty-state">The AVL tree is empty. Step forward to insert the root.</div>;
 
   return (
