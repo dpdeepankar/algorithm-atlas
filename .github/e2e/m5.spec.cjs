@@ -6,6 +6,8 @@ test.describe("M5 interactive algorithm labs", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Interactive algorithm labs" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Sorting" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Searching" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Strings" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Naive substring search/ })).toHaveAttribute("href", "/labs/string-search");
     await expect(page.getByRole("link", { name: /Bubble sort/ })).toHaveAttribute("href", "/labs/bubble-sort");
     await expect(page.getByRole("link", { name: /Binary search/ })).toHaveAttribute("href", "/labs/binary-search");
   });
@@ -462,6 +464,7 @@ test.describe("DS04 strings and naive substring search", () => {
     await page.getByLabel("Search text").fill("AAAAAB");
     await page.getByLabel("Search pattern").fill("AAAB");
     await page.getByRole("button", { name: "Apply input" }).click();
+    await page.getByLabel("Playback speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
     await expect(page.getByText("Pattern found at code-point index 2")).toBeVisible({ timeout: 10000 });
     await page.getByRole("button", { name: "Replay" }).click();
