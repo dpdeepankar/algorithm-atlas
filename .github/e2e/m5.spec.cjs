@@ -305,6 +305,64 @@ test.describe("M17 AVL trees and rotations", () => {
   });
 });
 
+test.describe("M18 red-black trees and insertion repair", () => {
+  test("TR08 teaches colour invariants and links to the red-black lab", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/red-black-trees");
+    await expect(page.getByRole("heading", { level: 1, name: "Red-Black Trees", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "The five red-black properties" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Insertion repair: the uncle determines the case" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Red-Black Tree lab" })).toHaveAttribute("href", "/labs/red-black-tree");
+  });
+
+  test("catalogue exposes Red-Black Tree under Trees", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("link", { name: "Red-Black Tree" })).toHaveAttribute("href", "/labs/red-black-tree");
+  });
+
+  test("recolouring, line, and triangle cases restore the red-black invariants", async ({ page }) => {
+    await page.goto("/labs/red-black-tree");
+    const cases = [
+      { button: "Load red-uncle case", expected: ["red uncle"], nodes: 4 },
+      { button: "Load left-line case", expected: ["Right rotation at"], nodes: 3 },
+      { button: "Load right-line case", expected: ["Left rotation at"], nodes: 3 },
+      { button: "Load left-triangle case", expected: ["Left rotation at", "Right rotation at"], nodes: 3 },
+      { button: "Load right-triangle case", expected: ["Right rotation at", "Left rotation at"], nodes: 3 },
+    ];
+
+    for (const item of cases) {
+      await page.getByRole("button", { name: item.button }).click();
+      const messages = [];
+      for (let step = 0; step < 60; step += 1) {
+        messages.push(await page.locator(".lab-event-message").innerText());
+        if (await page.locator(".lab-result-found").count()) break;
+        await page.getByRole("button", { name: "Next" }).click();
+      }
+      await expect(page.locator(".lab-result-found")).toHaveText(`Red-black insertion complete · ${item.nodes} nodes`);
+      for (const expected of item.expected) {
+        expect(messages.some((message) => message.includes(expected))).toBe(true);
+      }
+      await expect(page.locator(".lab-metrics span").filter({ hasText: "root colour" })).toHaveText("BLACK root colour");
+      const colours = await page.locator(".tree-node-meta").allTextContents();
+      expect(colours).toHaveLength(item.nodes);
+      expect(colours.every((colour) => colour === "RED" || colour === "BLACK")).toBe(true);
+      await expect(page.getByRole("img", { name: `Red-black tree with ${item.nodes} nodes` })).toBeVisible();
+    }
+  });
+
+  test("red-black lab validates custom insertion and fits a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/red-black-tree");
+    await page.getByLabel("Red-black value to insert").fill("");
+    await page.getByRole("button", { name: "Insert value" }).click();
+    await expect(page.locator(".lab-generation-error")).toHaveText("Enter a finite numeric value.");
+    await page.getByLabel("Red-black value to insert").fill("7");
+    await page.getByRole("button", { name: "Insert value" }).click();
+    await expect(page.getByText("Insertion order: 10 → 5 → 15 → 1 → 7")).toBeVisible();
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+});
+
 test.describe("M7 graph traversal labs", () => {
   test("catalogue exposes BFS and DFS under Graphs", async ({ page }) => {
     await page.goto("/labs");

@@ -1299,6 +1299,10 @@ button {
   font-size: 9px;
   font-weight: 500;
 }
+.red-black-node.is-red circle { fill: #b74747; stroke: #8f2525; }
+.red-black-node.is-black circle { fill: #292b30; stroke: #111214; }
+.red-black-node text { fill: #ffffff; }
+.red-black-node .tree-node-meta { font-size: 9px; font-weight: 600; }
 .tree-empty-state {
   display: grid;
   min-height: 190px;

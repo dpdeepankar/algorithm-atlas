@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | "avl-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap" | "hash-table";
+export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | "avl-tree" | "red-black-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap" | "hash-table";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -36,7 +36,7 @@ export type AlgorithmDefinition = {
 };
 
 export type ArrayVisualizationModel = { kind: "array"; values: number[] };
-export type TreeVisualizationNode = { id: string; value: number; parentId: string | null; leftId: string | null; rightId: string | null };
+export type TreeVisualizationNode = { id: string; value: number; parentId: string | null; leftId: string | null; rightId: string | null; color?: "red" | "black" };
 export type TreeVisualizationModel = { kind: "tree"; rootId: string | null; nodes: TreeVisualizationNode[] };
 
 export type GraphVisualizationNode = {
@@ -104,7 +104,7 @@ export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationMode
 
 export type VisualizationEventType =
   | TraceEventType
-  | "compare-node" | "delete-node" | "replace-node-value" | "check-balance" | "identify-case" | "rotate-left" | "rotate-right" | "rebalance"
+  | "compare-node" | "delete-node" | "replace-node-value" | "check-balance" | "identify-case" | "recolor-node" | "rotate-left" | "rotate-right" | "rebalance"
   | "insert-node"
   | "duplicate-value"
   | "discover-node"

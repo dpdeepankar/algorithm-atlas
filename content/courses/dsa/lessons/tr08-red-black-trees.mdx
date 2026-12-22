@@ -1,0 +1,184 @@
+# Red-Black Trees
+
+A red-black tree is a binary search tree that trades a slightly looser height bound for an update strategy built from recolouring and a small number of rotations. It is not “a BST with coloured nodes” as a cosmetic trick. The colour rules form a proof system: together they prevent long paths and guarantee logarithmic height.
+
+This lesson derives the red-black invariants, proves the height bound, and explains insertion repair. The paired M18 lab models insertion only. Deletion repair is a separate algorithm with its own cases and is not included here.
+
+## 1. The five red-black properties
+
+A red-black tree is a binary search tree whose nodes are red or black. For the formal model, every missing child is treated as a shared conceptual NIL leaf, and every NIL leaf is black.
+
+The invariants are:
+
+1. Every node is either red or black.
+2. Every NIL leaf is black.
+3. The root is black.
+4. A red node has black children. Equivalently, no root-to-leaf path contains two consecutive red nodes.
+5. For every node, every path from that node down to a descendant NIL leaf contains the same number of black nodes.
+
+The number of black nodes on any path from a node to a descendant NIL leaf is its **black-height**. Conventionally, black-height counts black nodes below the starting node, including the NIL leaf. The exact counting convention does not change the asymptotic proof as long as it is used consistently.
+
+The BST ordering invariant remains independent of the colour invariants. Colours constrain shape; they do not define key order.
+
+## 2. Derive the logarithmic height bound
+
+Let bh(x) be the black-height of node x. A subtree rooted at x contains at least:
+
+\[
+2^{bh(x)} - 1
+\]
+
+internal nodes. The intuition is inductive: each black level contributes at least two child subtrees, and red nodes cannot reduce the required black-height of both branches.
+
+Now consider a root-to-NIL path with h edges. Because red nodes cannot be adjacent, at least half of the internal nodes on that path are black. Therefore:
+
+\[
+h \leq 2\,bh(root)
+\]
+
+Using the minimum-node bound at the root:
+
+\[
+n \geq 2^{bh(root)} - 1
+\]
+
+Rearrange:
+
+\[
+bh(root) \leq \log_2(n+1)
+\]
+
+and combine the inequalities:
+
+\[
+h \leq 2\log_2(n+1) = O(\log n)
+\]
+
+This is a worst-case guarantee. The tree does not rely on random insertion order or average-case assumptions.
+
+## 3. Why insertion starts with a red node
+
+Insert the new key exactly as in a normal BST. Give the new node the colour red.
+
+Why red? Adding a red node does not increase the black count on any path through its parent. Therefore, it cannot violate the equal-black-height property directly. It can, however, violate the no-red-parent/red-child property if its parent is red.
+
+If the parent is black, insertion is already valid. If the parent is red, the grandparent must exist and be black, because the old tree satisfied the red-parent invariant. The repair algorithm examines the new node, its parent, grandparent, and uncle.
+
+## 4. Insertion repair: the uncle determines the case
+
+The algorithm has three structural cases and their mirror images. The parent is assumed to be the left child of the grandparent below; the right-child side is symmetric.
+
+### Case 1: red uncle, recolour and move upward
+
+If the uncle is red:
+- Recolour the parent black.
+- Recolour the uncle black.
+- Recolour the grandparent red.
+- Continue repair from the grandparent.
+
+This fixes the local red-red conflict without rotating. It may create a red-red conflict one level higher, which is why repair moves upward.
+
+### Case 2: black uncle and inner triangle
+
+If the uncle is black and the new node forms an inner triangle (right child of a left parent, or left child of a right parent), rotate around the parent.
+
+This converts the shape into Case 3. The first rotation is a preparation step, not the final repair.
+
+### Case 3: black uncle and outer line
+
+After Case 2, or immediately for an outer-line shape:
+- Recolour the parent black.
+- Recolour the grandparent red.
+- Rotate around the grandparent, in the direction that promotes the parent.
+
+The rotation removes the red-red edge and the recolouring preserves black-height.
+
+The mirror cases exchange left and right. A correct implementation must handle both directions rather than assuming the inserted key always arrives on the same side.
+
+## 5. Why the repair preserves the invariants
+
+The repair algorithm is designed around the violated property:
+
+- **BST ordering:** rotations preserve the inorder key sequence.
+- **Red-parent rule:** recolouring or rotation removes the consecutive-red relationship.
+- **Equal black-height:** Case 1 changes colours in pairs around the same black-height boundary; Case 3 exchanges a red grandparent with a black parent while rotating, preserving the number of black nodes on each affected path.
+- **Black root:** after the loop, recolour the root black if it became red.
+
+The loop moves upward only in Case 1. Cases 2 and 3 finish the local repair. Therefore, insertion fix-up performs O(log n) recolouring work in the worst case and at most two rotations.
+
+## 6. Complexity and comparison with AVL trees
+
+| Operation | Red-black worst-case time | Explanation |
+|---|---:|---|
+| Search | O(log n) | The height bound limits the search path |
+| Insert | O(log n) | BST descent plus upward fix-up |
+| Rotations per insertion | At most 2 | Case 2 may prepare for Case 3 |
+| Ordered traversal | Θ(n) | Every key must be visited |
+
+AVL trees maintain a tighter height condition based on subtree-height differences. Red-black trees permit more variation in subtree shape but control the number of black nodes on paths. This often makes red-black updates attractive when writes are frequent, while AVL trees can offer shorter search paths in read-heavy workloads.
+
+These are tendencies, not universal laws. Actual performance depends on key distribution, operation mix, memory layout, allocator behaviour, and implementation quality. Benchmark representative workloads rather than choosing from a slogan.
+
+## 7. Engineering trade-offs and failure modes
+
+A red-black tree is useful when an application needs ordered keys, predecessor/successor operations, range scans, and worst-case logarithmic updates.
+
+It is not automatically the right structure:
+- A hash table may be simpler for exact-key lookup without ordering.
+- A B-tree family is usually better when storage is page-oriented and I/O dominates.
+- An AVL tree may be preferable when a tighter search-height bound matters more than update simplicity.
+
+Common implementation failures include forgetting that NIL leaves are black, omitting the symmetric repair cases, failing to restore a black root, updating child links without parent links, and treating the insertion repair rules as if they also described deletion.
+
+## 8. Correctness obligations
+
+After every completed insertion, verify:
+
+1. Every key is reachable exactly once.
+2. The inorder traversal is strictly increasing under the unique-key policy.
+3. Parent and child references agree.
+4. The root is black.
+5. No red node has a red child.
+6. Every node has equal black-height on its left and right paths.
+7. Every absent child is treated as a black NIL leaf.
+
+A test that checks only the root colour is almost useless. Validate all paths and all nodes after every operation. Exercise red-uncle recolouring, inner-triangle conversion, outer-line rotation, mirrored cases, monotone insertion, and repeated recolouring that propagates toward the root.
+
+## 9. Interactive red-black insertion lab
+
+Open the Red-Black Tree lab from the related-lab panel below. Choose insertion sequences that trigger recolouring, triangle conversion, and line rotations. Step through comparisons, red-node insertion, case identification, recolouring, and rotations. The visualizer shows each node's current colour.
+
+The lab models insertion fix-up and conceptual black NIL leaves. It does not implement red-black deletion, which requires a separate set of repair cases.
+
+## 10. Practice and mastery
+
+**Recall**
+
+1. State all five red-black properties.
+2. Why are missing children treated as black NIL leaves?
+3. Which case recolours the parent, uncle, and grandparent?
+
+**Trace**
+
+Insert 10, 5, 15, 1. Record the colours after each insertion and explain why the red uncle causes recolouring rather than rotation.
+
+Then insert 10, 5, 7 into an empty tree. Identify the triangle and line transformations and draw the final tree.
+
+**Derive**
+
+Use the black-height argument to prove that no red-black root-to-leaf path is more than twice as long as its black-node count. Combine that with the minimum-node bound to derive h = O(log n).
+
+**Implement**
+
+Write the left-side insertion fix-up and derive its right-side mirror. Identify the parent, grandparent, and uncle references that must be refreshed after a rotation.
+
+**Defend**
+
+A storage engine needs ordered range scans and predictable update latency. Compare AVL and red-black trees, then explain what workload evidence would justify choosing either.
+
+## Further reading
+
+- Cormen, Leiserson, Rivest, and Stein, *Introduction to Algorithms*, chapter on red-black trees.
+- Open Data Structures, *Red-Black Trees*: https://opendatastructures.org/
+- MIT OpenCourseWare, 6.006 Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- Guibas and Sedgewick, “A Dichromatic Framework for Balanced Trees”, 1978.

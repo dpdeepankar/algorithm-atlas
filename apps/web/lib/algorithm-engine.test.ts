@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -248,6 +248,77 @@ describe("AVL insertion trace engine", () => {
     expect(() => createAVLTreeTrace([])).toThrow(/at least one/);
     expect(() => createAVLTreeTrace(Array.from({ length: 16 }, (_, index) => index))).toThrow(/15/);
     expect(() => createAVLTreeTrace([1, Number.NaN])).toThrow(/finite/);
+  });
+});
+
+
+describe("Red-black tree insertion trace engine", () => {
+  function assertRedBlackInvariants(model: ReturnType<typeof createRedBlackTreeTrace>["finalModel"]) {
+    const byId = new Map(model.nodes.map((node) => [node.id, node]));
+    const seen = new Set<string>();
+    const root = model.rootId ? byId.get(model.rootId) : undefined;
+    expect(root?.color).toBe("black");
+
+    function visit(id: string | null, lower: number, upper: number, parentId: string | null): number {
+      if (id === null) return 1; // Every absent child is a conceptual black NIL leaf.
+      const node = byId.get(id);
+      expect(node).toBeDefined();
+      if (!node) return 1;
+      expect(seen.has(id)).toBe(false);
+      seen.add(id);
+      expect(node.parentId).toBe(parentId);
+      expect(node.value).toBeGreaterThan(lower);
+      expect(node.value).toBeLessThan(upper);
+      if (node.color === "red") {
+        expect(byId.get(node.leftId ?? "")?.color ?? "black").toBe("black");
+        expect(byId.get(node.rightId ?? "")?.color ?? "black").toBe("black");
+      }
+      const leftBlackHeight = visit(node.leftId, lower, node.value, node.id);
+      const rightBlackHeight = visit(node.rightId, node.value, upper, node.id);
+      expect(leftBlackHeight).toBe(rightBlackHeight);
+      return leftBlackHeight + (node.color === "black" ? 1 : 0);
+    }
+
+    if (model.rootId) visit(model.rootId, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY, null);
+    expect(seen.size).toBe(model.nodes.length);
+  }
+
+  it("repairs red-uncle, triangle, and line insertion configurations", () => {
+    const redUncle = createRedBlackTreeTrace([10, 5, 15, 1]);
+    expect(redUncle.events.some((event) => event.message.includes("red uncle"))).toBe(true);
+    expect(redUncle.events.some((event) => event.type === "recolor-node")).toBe(true);
+
+    const triangle = createRedBlackTreeTrace([10, 5, 7]);
+    expect(triangle.events.some((event) => event.type === "rotate-left")).toBe(true);
+    expect(triangle.events.some((event) => event.type === "rotate-right")).toBe(true);
+
+    const line = createRedBlackTreeTrace([10, 20, 30]);
+    expect(line.events.some((event) => event.type === "rotate-left")).toBe(true);
+    for (const trace of [redUncle, triangle, line]) assertRedBlackInvariants(trace.finalModel);
+  });
+
+  it("maintains red-black invariants for every permutation of five distinct keys", () => {
+    for (const permutation of permutations([1, 2, 3, 4, 5])) {
+      const trace = createRedBlackTreeTrace(permutation);
+      expect(trace.finalModel.nodes.map((node) => node.value).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5]);
+      assertRedBlackInvariants(trace.finalModel);
+      expect(trace.events.at(-1)?.type).toBe("complete");
+    }
+  });
+
+  it("ignores duplicate keys and does not mutate caller input", () => {
+    const values = [10, 5, 15, 10];
+    const trace = createRedBlackTreeTrace(values);
+    expect(values).toEqual([10, 5, 15, 10]);
+    expect(trace.finalModel.nodes.map((node) => node.value).sort((a, b) => a - b)).toEqual([5, 10, 15]);
+    expect(trace.events.some((event) => event.type === "duplicate-value")).toBe(true);
+    assertRedBlackInvariants(trace.finalModel);
+  });
+
+  it("rejects empty, oversized, and non-finite input", () => {
+    expect(() => createRedBlackTreeTrace([])).toThrow(/at least one/);
+    expect(() => createRedBlackTreeTrace(Array.from({ length: 16 }, (_, index) => index))).toThrow(/15/);
+    expect(() => createRedBlackTreeTrace([1, Number.POSITIVE_INFINITY])).toThrow(/finite/);
   });
 });
 
