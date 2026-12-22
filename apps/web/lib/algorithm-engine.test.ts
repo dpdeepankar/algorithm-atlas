@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1183,4 +1183,75 @@ describe("hash table lifecycle trace engine", () => {
     }
   });
 
+});
+
+
+describe("Trie operation trace engine", () => {
+  it("shares prefixes and distinguishes terminal words from prefix nodes", () => {
+    const trace = createTrieTrace([
+      { type: "insert", word: "car" },
+      { type: "insert", word: "care" },
+      { type: "insert", word: "cat" },
+    ]);
+    const nodes = trace.finalModel.nodes;
+    const byId = new Map(nodes.map((node) => [node.id, node]));
+    const root = byId.get(trace.finalModel.rootId)!;
+    const c = byId.get(root.children.find((id) => byId.get(id)?.character === "c")!)!;
+    const a = byId.get(c.children.find((id) => byId.get(id)?.character === "a")!)!;
+    const r = byId.get(a.children.find((id) => byId.get(id)?.character === "r")!)!;
+    expect(root.children).toHaveLength(1);
+    expect(c.character).toBe("c");
+    expect(a.character).toBe("a");
+    expect(r.terminal).toBe(true);
+    expect(r.children.map((id) => byId.get(id)?.character).sort()).toEqual(["e"]);
+    expect(trace.finalModel.nodes.filter((node) => node.terminal)).toHaveLength(3);
+  });
+
+  it("separates exact search from prefix search", () => {
+    const trace = createTrieTrace([
+      { type: "insert", word: "car" },
+      { type: "insert", word: "care" },
+      { type: "insert", word: "cat" },
+      { type: "search", word: "ca" },
+      { type: "prefix", word: "ca" },
+      { type: "search", word: "car" },
+      { type: "search", word: "can" },
+    ]);
+    const results = trace.events.filter((event) => event.type === "trie-match" || event.type === "trie-miss");
+    expect(results.some((event) => event.message.includes("only a prefix"))).toBe(true);
+    expect(results.some((event) => event.message.includes("matches 3 stored word(s)"))).toBe(true);
+    expect(trace.finalModel.result).toBe(false);
+  });
+
+  it("deletes a key without pruning nodes shared by another key", () => {
+    const trace = createTrieTrace([
+      { type: "insert", word: "car" },
+      { type: "insert", word: "care" },
+      { type: "delete", word: "car" },
+      { type: "search", word: "care" },
+      { type: "search", word: "car" },
+    ]);
+    expect(trace.events.some((event) => event.type === "trie-delete")).toBe(true);
+    expect(trace.finalModel.result).toBe(false);
+    expect(trace.finalModel.nodes.some((node) => node.terminal && node.character === "e")).toBe(true);
+  });
+
+  it("prunes an unused suffix and preserves deterministic snapshots", () => {
+    const trace = createTrieTrace([
+      { type: "insert", word: "dog" },
+      { type: "delete", word: "dog" },
+    ]);
+    expect(trace.events.some((event) => event.type === "trie-prune")).toBe(true);
+    expect(trace.finalModel.nodes).toHaveLength(1);
+    expect(trace.events[0].model.nodes).toHaveLength(1);
+    expect(trace.events[0].model.nodes).not.toBe(trace.events[1].model.nodes);
+    expect(createTrieTrace([{ type: "insert", word: "dog" }])).toEqual(createTrieTrace([{ type: "insert", word: "dog" }]));
+  });
+
+  it("rejects empty words, unsupported symbols, oversized words, and invalid operation counts", () => {
+    expect(() => createTrieTrace([{ type: "insert", word: "" }])).toThrow(/must not be empty/);
+    expect(() => createTrieTrace([{ type: "insert", word: "hello-1" }])).toThrow(/a-z only/);
+    expect(() => createTrieTrace([{ type: "search", word: "a".repeat(25) }])).toThrow(/24 characters/);
+    expect(() => createTrieTrace([])).toThrow(/between 1 and 40/);
+  });
 });
