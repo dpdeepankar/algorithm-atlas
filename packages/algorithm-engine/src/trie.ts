@@ -47,13 +47,15 @@ export function createTrieTrace(operations: TrieOperation[]): VisualizationTrace
     matchedWordCount: 0,
   };
   const model = cloneModel(initialModel);
+  const nodeById = new Map(model.nodes.map((node) => [node.id, node]));
+  const childIndex = new Map<string, Map<string, string>>([[model.rootId, new Map()]]);
   const events: VisualizationEvent<TrieVisualizationModel>[] = [];
   let comparisons = 0;
   let writes = 0;
   let nextId = 0;
 
   function findNode(id: string): TrieVisualizationNode | undefined {
-    return model.nodes.find((node) => node.id === id);
+    return nodeById.get(id);
   }
 
   function record(type: VisualizationEvent<TrieVisualizationModel>["type"], nodeIds: string[], message: string) {
@@ -80,7 +82,7 @@ export function createTrieTrace(operations: TrieOperation[]): VisualizationTrace
     for (const character of word) {
       if (!current) return { node: undefined, path, missingCharacter: character };
       comparisons += 1;
-      const childId = current.children.find((id) => findNode(id)?.character === character);
+      const childId = childIndex.get(current.id)?.get(character);
       if (!childId) {
         record("trie-miss", [current.id], "No edge labelled '" + character + "' exists after prefix '" + word.slice(0, path.length - 1) + "'.");
         return { node: undefined, path, missingCharacter: character };
@@ -121,6 +123,9 @@ export function createTrieTrace(operations: TrieOperation[]): VisualizationTrace
           childId = "trie-" + nextId++;
           const child: TrieVisualizationNode = { id: childId, character, parentId: current.id, children: [], terminal: false };
           model.nodes.push(child);
+          nodeById.set(childId, child);
+          childIndex.set(childId, new Map());
+          childIndex.get(current.id)?.set(character, childId);
           current.children.push(childId);
           current.children.sort((a, b) => (findNode(a)?.character ?? "").localeCompare(findNode(b)?.character ?? ""));
           writes += 2;
@@ -168,6 +173,9 @@ export function createTrieTrace(operations: TrieOperation[]): VisualizationTrace
             const parent = findNode(candidate.parentId ?? "");
             if (!parent) break;
             parent.children = parent.children.filter((id) => id !== candidate.id);
+            childIndex.get(parent.id)?.delete(candidate.character);
+            childIndex.delete(candidate.id);
+            nodeById.delete(candidate.id);
             model.nodes = model.nodes.filter((item) => item.id !== candidate.id);
             writes += 2;
             record("trie-prune", [parent.id], "Prune '" + candidate.character + "' because it is neither terminal nor needed by another word.");
