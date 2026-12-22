@@ -1294,6 +1294,11 @@ button {
   fill: var(--color-accent-soft);
   stroke-width: 3;
 }
+.tree-node .tree-node-meta {
+  fill: var(--color-muted);
+  font-size: 9px;
+  font-weight: 500;
+}
 .tree-empty-state {
   display: grid;
   min-height: 190px;

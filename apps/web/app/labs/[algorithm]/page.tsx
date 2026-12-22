@@ -5,6 +5,7 @@ import { AlgorithmLab } from "@/components/algorithm-lab";
 import { StringSearchLab } from "@/components/string-search-lab";
 import { LinkedListLab } from "@/components/linked-list-lab";
 import { BinarySearchTreeLab } from "@/components/binary-search-tree-lab";
+import { AVLTreeLab } from "@/components/avl-tree-lab";
 import { GraphTraversalLab } from "@/components/graph-traversal-lab";
 import { DijkstraLab } from "@/components/dijkstra-lab";
 import { BellmanFordLab } from "@/components/bellman-ford-lab";
@@ -54,6 +55,7 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
         {definition.id === "linked-list" ? <LinkedListLab />
           : definition.id === "string-search" ? <StringSearchLab />
           : definition.id === "binary-search-tree" ? <BinarySearchTreeLab />
+          : definition.id === "avl-tree" ? <AVLTreeLab />
           : definition.id === "dijkstra" ? <DijkstraLab />
           : definition.id === "bellman-ford" ? <BellmanFordLab />
           : definition.id === "floyd-warshall" ? <FloydWarshallLab />

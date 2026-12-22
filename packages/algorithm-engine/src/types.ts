@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap" | "hash-table";
+export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | "avl-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap" | "hash-table";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -104,7 +104,7 @@ export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationMode
 
 export type VisualizationEventType =
   | TraceEventType
-  | "compare-node" | "delete-node" | "replace-node-value"
+  | "compare-node" | "delete-node" | "replace-node-value" | "check-balance" | "identify-case" | "rotate-left" | "rotate-right" | "rebalance"
   | "insert-node"
   | "duplicate-value"
   | "discover-node"

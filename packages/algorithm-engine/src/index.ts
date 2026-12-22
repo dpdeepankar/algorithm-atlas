@@ -15,3 +15,4 @@ export * from "./string-search";
 export * from "./linked-list";
 
 export * from "./hash-table";
+export * from "./avl-tree";

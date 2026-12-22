@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -187,6 +187,69 @@ describe("Binary Search Tree trace engine", () => {
   });
 });
 
+
+
+describe("AVL insertion trace engine", () => {
+  function assertBSTAndParents(model: ReturnType<typeof createAVLTreeTrace>["finalModel"]) {
+    const byId = new Map(model.nodes.map((node) => [node.id, node]));
+    const seen = new Set<string>();
+    function visit(id: string | null, lower: number, upper: number, parentId: string | null): number {
+      if (id === null) return -1;
+      const node = byId.get(id);
+      expect(node).toBeDefined();
+      if (!node) return -1;
+      expect(seen.has(id)).toBe(false);
+      seen.add(id);
+      expect(node.parentId).toBe(parentId);
+      expect(node.value).toBeGreaterThan(lower);
+      expect(node.value).toBeLessThan(upper);
+      const leftHeight = visit(node.leftId, lower, node.value, node.id);
+      const rightHeight = visit(node.rightId, node.value, upper, node.id);
+      expect(Math.abs(leftHeight - rightHeight)).toBeLessThanOrEqual(1);
+      return 1 + Math.max(leftHeight, rightHeight);
+    }
+    visit(model.rootId, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY, null);
+    expect(seen.size).toBe(model.nodes.length);
+  }
+
+  it.each([
+    ["LL", [30, 20, 10], "rotate-right"],
+    ["RR", [10, 20, 30], "rotate-left"],
+    ["LR", [30, 10, 20], "rotate-left"],
+    ["RL", [10, 30, 20], "rotate-right"],
+  ] as const)("repairs the %s insertion case with the expected primitive rotation", (_name, values, rotation) => {
+    const trace = createAVLTreeTrace([...values]);
+    expect(trace.events.some((event) => event.type === rotation)).toBe(true);
+    expect(trace.events.some((event) => event.type === "identify-case")).toBe(true);
+    expect(trace.finalModel.nodes.find((node) => node.id === trace.finalModel.rootId)?.value).toBe(20);
+    assertBSTAndParents(trace.finalModel);
+  });
+
+  it("maintains ordering and AVL balance for every permutation of five distinct keys", () => {
+    for (const permutation of permutations([1, 2, 3, 4, 5])) {
+      const trace = createAVLTreeTrace(permutation);
+      expect(trace.finalModel.nodes.map((node) => node.value).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5]);
+      assertBSTAndParents(trace.finalModel);
+      expect(trace.events.at(-1)?.type).toBe("complete");
+    }
+  });
+
+  it("ignores duplicate keys and records balance checks without mutating input", () => {
+    const values = [10, 5, 10, 15];
+    const trace = createAVLTreeTrace(values);
+    expect(values).toEqual([10, 5, 10, 15]);
+    expect(trace.finalModel.nodes.map((node) => node.value).sort((a, b) => a - b)).toEqual([5, 10, 15]);
+    expect(trace.events.some((event) => event.type === "duplicate-value")).toBe(true);
+    expect(trace.events.some((event) => event.type === "check-balance")).toBe(true);
+    assertBSTAndParents(trace.finalModel);
+  });
+
+  it("rejects empty, oversized, and non-finite input", () => {
+    expect(() => createAVLTreeTrace([])).toThrow(/at least one/);
+    expect(() => createAVLTreeTrace(Array.from({ length: 16 }, (_, index) => index))).toThrow(/15/);
+    expect(() => createAVLTreeTrace([1, Number.NaN])).toThrow(/finite/);
+  });
+});
 
 describe("graph traversal trace engine", () => {
   const graph = {
