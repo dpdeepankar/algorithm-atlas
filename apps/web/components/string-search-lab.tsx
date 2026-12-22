@@ -100,7 +100,7 @@ export function StringSearchLab() {
           <div className="string-cells string-pattern-cells" role="group" aria-label="Pattern code points">
             {patternUnits.map((unit, index) => {
               const active = event?.patternIndex === index;
-              return <span className={"string-cell" + (active ? (event.matched ? " is-active-match" : " is-active-mismatch") : "")} key={index}><strong>{unit === " " ? "␠" : unit}</strong><small>{index}</small></span>;
+              return <span className={"string-cell" + (active ? (event?.matched ? " is-active-match" : " is-active-mismatch") : "")} key={index}><strong>{unit === " " ? "␠" : unit}</strong><small>{index}</small></span>;
             })}
           </div>
           <p className="string-alignment-note">Current alignment: text index {activeAlignment}</p>
