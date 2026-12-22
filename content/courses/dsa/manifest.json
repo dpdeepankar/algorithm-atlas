@@ -1513,6 +1513,29 @@
       ],
       "contentPath": "courses/dsa/lessons/ad12-integrated-problem-solving-strategy.mdx",
       "status": "draft"
+    },
+    {
+      "id": "dsa-lesson-tr05",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-03",
+      "slug": "bst-deletion-and-complexity",
+      "title": "BST Deletion and Complexity",
+      "summary": "Derive leaf, one-child, and two-child deletion while preserving the global BST ordering invariant; analyse height-dependent cost.",
+      "sequence": 5,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "tr05",
+        "bst-deletion",
+        "inorder-successor",
+        "bst-height-complexity"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr04"
+      ],
+      "contentPath": "courses/dsa/lessons/tr05-bst-deletion-and-complexity.mdx",
+      "status": "published"
     }
   ]
 }
