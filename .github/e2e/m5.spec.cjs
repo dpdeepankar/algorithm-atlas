@@ -51,6 +51,45 @@ test.describe("M5 interactive algorithm labs", () => {
   });
 });
 
+test.describe("M5.2 efficient comparison sorting", () => {
+  test("catalogue exposes Merge Sort and Quicksort", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("link", { name: /Merge Sort/ })).toHaveAttribute("href", "/labs/merge-sort");
+    await expect(page.getByRole("link", { name: /Quicksort/ })).toHaveAttribute("href", "/labs/quick-sort");
+  });
+
+  test("Merge Sort replays a deterministic trace and produces sorted output", async ({ page }) => {
+    await page.goto("/labs/merge-sort?seed=987&size=12&min=-20&max=20&generator=mulberry32-v1");
+    await expect(page.getByRole("heading", { level: 1, name: "Merge Sort" })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Sorted correctly", { exact: true })).toBeVisible({ timeout: 20000 });
+    await page.getByRole("button", { name: "Replay" }).click();
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+  });
+
+  test("Quicksort handles duplicate-heavy input and fits narrow viewports", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/quick-sort?seed=12&size=16&min=5&max=5&generator=mulberry32-v1");
+    await expect(page.getByRole("heading", { level: 1, name: "Quicksort" })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Sorted correctly", { exact: true })).toBeVisible({ timeout: 20000 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+
+  test("published comparison-sorting lesson links to both labs", async ({ page }) => {
+    await page.goto("/learn/dsa/algorithmic-foundations/efficient-comparison-sorting");
+    await expect(page.getByRole("heading", { level: 1, name: "Efficient Comparison Sorting" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Merge Sort lab" })).toHaveAttribute("href", "/labs/merge-sort");
+    await expect(page.getByRole("link", { name: "Quicksort lab" })).toHaveAttribute("href", "/labs/quick-sort");
+  });
+});
+
 test.describe("M5.1 reproducible seeded input", () => {
   async function readValues(page) {
     return page.locator(".lab-array-item strong").allTextContents();
