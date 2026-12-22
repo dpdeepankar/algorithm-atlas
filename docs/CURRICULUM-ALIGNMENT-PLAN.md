@@ -258,4 +258,4 @@ The curriculum alignment work is complete when:
 
 - [x] Publish GR01–GR09 with graph model, representation, traversal-state, BFS/DFS, connectivity, cycle, DAG, and topological-order theory; align existing M7 and M12 labs.
 
-- [x] Publish GO01–GO09 with weighted graph models, shortest-path relaxation, Dijkstra, Bellman-Ford, Floyd-Warshall, MST properties, DSU, Prim and Kruskal; align existing M8–M11 labs after theory publication.
+- [ ] M24 GO01–GO09 authored on `feat/m24-graph-optimisation`; publication and M8–M11 lab alignment are pending required CI and merge.
