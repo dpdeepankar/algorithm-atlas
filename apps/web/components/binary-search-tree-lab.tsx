@@ -154,7 +154,7 @@ export function BinarySearchTreeLab() {
       <header className="lab-detail-header">
         <p className="eyebrow">Interactive lab / Trees</p>
         <h1>Binary Search Tree</h1>
-        <p>Watch insertion, search, and deletion preserve the BST ordering invariant. Step through leaf, one-child, and inorder-successor deletion cases.</p>
+        <p>Compare how balanced-looking and sorted insertion orders produce different BST heights. Inspect the height lower bound and see why a plain BST can degrade to linear-time operations. Insertion, search, and deletion still preserve the BST ordering invariant.</p>
         <div className="lab-complexity">
           <span><strong>Balanced BST operations</strong>O(log n)</span>
           <span><strong>Plain BST worst case</strong>O(n)</span>
