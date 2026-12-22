@@ -1798,3 +1798,30 @@ button {
   .string-input-controls { grid-template-columns: 1fr; }
   .string-input-controls button { justify-self: start; }
 }
+
+
+/* DS05 linked-list pointer visualizer */
+.linked-list-canvas {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 150px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--surface-muted);
+}
+.linked-list-endpoint { display: grid; gap: 0.35rem; justify-items: center; flex: 0 0 auto; color: var(--text-muted); font-size: 0.72rem; }
+.linked-list-endpoint span { font-size: 1.25rem; color: var(--text); }
+.linked-list-item { display: flex; align-items: center; gap: 0.55rem; flex: 0 0 auto; }
+.linked-list-node { display: grid; gap: 0.35rem; min-width: 76px; padding: 0.75rem 0.65rem; border: 1px solid var(--border); border-radius: 0.65rem; background: var(--surface); text-align: center; }
+.linked-list-node strong { font-size: 1.15rem; }
+.linked-list-node small { color: var(--text-muted); font-size: 0.68rem; }
+.linked-list-node.is-focused { outline: 2px solid var(--accent); outline-offset: 2px; }
+.linked-list-arrow, .linked-list-null { color: var(--text-muted); font-weight: 700; }
+.linked-list-null { font-size: 0.75rem; white-space: nowrap; }
+@media (max-width: 600px) {
+  .linked-list-canvas { align-items: flex-start; }
+  .string-input-controls { flex-wrap: wrap; }
+}
