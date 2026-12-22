@@ -6,7 +6,7 @@
 
 ## 1. Purpose
 
-The repository currently contains four authored, published DSA lessons: problem modelling, asymptotic analysis, correctness and invariants, and arrays. The curriculum manifest describes six modules, while implementation milestones M5–M13 provide interactive algorithm experiences across sorting/searching, trees, graphs, shortest paths, spanning trees, topological sorting, and heaps.
+The repository now has published foundations through F12, including recurrence relations, divide and conquer, and efficient comparison sorting. The remaining planned linear-data-structure lessons are strings, linked lists, and hashing fundamentals/collision/engineering (DS04–DS05 and DS08–DS10). The curriculum manifest describes six modules, while implementation milestones M5–M13 provide interactive algorithm experiences across sorting/searching, trees, graphs, shortest paths, spanning trees, topological sorting, and heaps.
 
 This creates a content-to-interaction imbalance. This plan closes that gap by defining the teaching sequence and prerequisites before additional lab development.
 
@@ -198,8 +198,8 @@ A lab completion event is not evidence of mastery. A future assessment system ma
 
 Recommended paired delivery sequence:
 
-1. Complete and review the foundations lessons F02–F12, preserving the existing F01 and correctness lesson where suitable.
-2. Complete linear data structure lessons DS01–DS10, then align and validate the M14 branch.
+1. Foundations F02–F12 are now published and mapped to the M5 sorting/searching labs; keep them maintained as the baseline.
+2. Complete the remaining linear data structure lessons DS04–DS05 and DS08–DS10, then align and validate the paused M14 hash-table branch. DS02 is represented by the published Arrays lesson.
 3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. Complete TR09–TR11 before marking M13 instructionally complete. TR05–TR08 and TR12 remain subsequent tree-curriculum work.
 4. Complete graph fundamentals and traversal lessons GR01–GR09, then review M7 and M12.
 5. Complete graph optimisation lessons GO01–GO09, then review M8–M11.
@@ -234,4 +234,5 @@ The curriculum alignment work is complete when:
 - [ ] Confirm the intended mathematical depth.
 - [ ] Confirm assessment expectations.
 - [ ] Reconcile current manifest records with the approved plan.
-- [ ] Start paired lesson + lab delivery only after the plan is accepted.
+- [x] Curriculum sequence and lesson standard approved; foundations F02–F12 published and mapped to the M5/M5.2 sorting/searching labs.
+- [ ] Complete the remaining linear-data-structure lesson sources before integrating M14.
