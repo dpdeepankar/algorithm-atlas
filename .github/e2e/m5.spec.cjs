@@ -475,7 +475,7 @@ test.describe("DS04 strings and naive substring search", () => {
     await page.goto("/labs/string-search");
     await page.getByLabel("Search pattern").fill("");
     await page.getByRole("button", { name: "Apply input" }).click();
-    await expect(page.getByRole("alert")).toContainText("Pattern must contain");
+    await expect(page.locator(".lab-generation-error")).toContainText("Pattern must contain");
     await expect(page.getByRole("heading", { level: 1, name: "Naive substring search" })).toBeVisible();
   });
 });
