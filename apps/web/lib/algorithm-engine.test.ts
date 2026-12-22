@@ -762,6 +762,54 @@ describe("M6 BST trace invariants", () => {
     }
     verify(trace.finalModel.rootId,Number.NEGATIVE_INFINITY,Number.POSITIVE_INFINITY);
   });
+  it("deletes leaf, one-child, and two-child nodes while preserving ordering", () => {
+    const trace = createBinarySearchTreeTrace([50, 30, 70, 20, 40, 60, 80], [20, 30, 50]);
+    const values = trace.finalModel.nodes.map(node => node.value).sort((a, b) => a - b);
+    expect(values).toEqual([40, 60, 70, 80]);
+    expect(trace.events.filter(event => event.type === "delete-node")).toHaveLength(3);
+    expect(trace.events.some(event => event.type === "replace-node-value")).toBe(true);
+    expect(trace.finalModel.rootId).not.toBeNull();
+  });
+
+  it("handles direct and deep inorder successors, including a successor right child", () => {
+    const direct = createBinarySearchTreeTrace([50, 30, 70, 60, 80], [50]);
+    expect(direct.finalModel.nodes.map(node => node.value).sort((a, b) => a - b)).toEqual([30, 60, 70, 80]);
+    const deep = createBinarySearchTreeTrace([50, 30, 80, 60, 90, 55, 57], [50]);
+    expect(deep.finalModel.nodes.map(node => node.value).sort((a, b) => a - b)).toEqual([30, 55, 57, 60, 80, 90]);
+  });
+
+  it("reports missing and repeated deletion without changing the tree", () => {
+    const trace = createBinarySearchTreeTrace([8, 4, 12], [99, 4, 4]);
+    expect(trace.finalModel.nodes.map(node => node.value).sort((a, b) => a - b)).toEqual([8, 12]);
+    expect(trace.events.filter(event => event.type === "not-found")).toHaveLength(2);
+  });
+
+  it("preserves parent links and the global ordering invariant in every deletion snapshot", () => {
+    const trace = createBinarySearchTreeTrace([50, 30, 70, 20, 40, 60, 80, 65], [20, 70, 50]);
+    for (const event of trace.events) {
+      const model = event.model;
+      const byId = new Map(model.nodes.map(node => [node.id, node]));
+      if (model.rootId !== null) expect(byId.get(model.rootId)?.parentId).toBeNull();
+      function verify(id: string | null, parentId: string | null, lower: number, upper: number): void {
+        if (id === null) return;
+        const node = byId.get(id);
+        if (!node) throw new Error("missing node reference");
+        expect(node.parentId).toBe(parentId);
+        expect(node.value).toBeGreaterThan(lower);
+        expect(node.value).toBeLessThan(upper);
+        verify(node.leftId, node.id, lower, node.value);
+        verify(node.rightId, node.id, node.value, upper);
+      }
+      verify(model.rootId, null, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY);
+      expect(byId.size).toBe(model.nodes.length);
+    }
+  });
+
+  it("rejects invalid deletion operations", () => {
+    expect(() => createBinarySearchTreeTrace([1], [Number.NaN])).toThrow(/finite/);
+    expect(() => createBinarySearchTreeTrace([1], Array.from({ length: 16 }, (_, index) => index))).toThrow(/15 deletion/);
+  });
+
   it("shows the linear worst case for sorted insertion", () => {
     const trace=createBinarySearchTreeTrace([10,20,30,40,50]);
     expect(trace.comparisons).toBe(10); expect(trace.finalModel.nodes).toHaveLength(5);

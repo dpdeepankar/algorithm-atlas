@@ -22,7 +22,7 @@ The BST renderer derives an inorder horizontal layout and depth-based vertical l
 
 The prerequisite closure is published: F06 (recursion), DS01 (memory/references), DS03 (dynamic arrays), DS06 (stacks), and DS07 (queues/circular queues). TR01–TR04 cover tree fundamentals, binary trees, traversals, and BST ordering/search/insertion. TR03 uses recursion and explicit stack/queue reasoning; TR04 links directly to this lab.
 
-M6 visualises construction and insertion only. It does not implement interactive BST search, deletion, balancing rotations, or persistence. TR05 (BST deletion and complexity) is not claimed as covered and remains a later extension.
+M6 originally visualised construction and insertion. M15 extends the same lab with deletion playback aligned to TR05. Interactive standalone search, balancing rotations, and persistence remain out of scope.
 
 ## Engineering limits
 

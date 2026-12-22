@@ -78,11 +78,13 @@ function TreeRenderer({ model, focusedNodeIds }: { model: TreeVisualizationModel
 export function BinarySearchTreeLab() {
   const [insertions, setInsertions] = useState(EXAMPLE_VALUES);
   const [newValue, setNewValue] = useState("55");
+  const [deleteValue, setDeleteValue] = useState("30");
+  const [deletions, setDeletions] = useState<number[]>([]);
   const [inputError, setInputError] = useState("");
   const [step, setStep] = useState(0);
   const [speed, setSpeed] = useState(650);
   const [playing, setPlaying] = useState(false);
-  const trace = useMemo(() => createBinarySearchTreeTrace(insertions), [insertions]);
+  const trace = useMemo(() => createBinarySearchTreeTrace(insertions, deletions), [insertions, deletions]);
   const event = trace.events[step - 1];
   const model = event?.model ?? trace.initialModel;
   const focusedNodeIds = event?.focus.nodeIds ?? [];
@@ -119,9 +121,27 @@ export function BinarySearchTreeLab() {
     setNewValue("");
   }
 
+  function deleteExistingValue() {
+    if (deleteValue.trim() === "" || !Number.isFinite(Number(deleteValue))) {
+      setInputError("Enter a finite numeric value to delete.");
+      return;
+    }
+    if (deletions.length >= 15) {
+      setInputError("The current tree lab is limited to 15 deletion attempts.");
+      return;
+    }
+    setDeletions((current) => [...current, Number(deleteValue)]);
+    setStep(0);
+    setPlaying(false);
+    setInputError("");
+    setDeleteValue("");
+  }
+
   function resetExample() {
     setInsertions(EXAMPLE_VALUES);
+    setDeletions([]);
     setNewValue("55");
+    setDeleteValue("30");
     setInputError("");
     resetPlayback();
   }
@@ -132,7 +152,7 @@ export function BinarySearchTreeLab() {
       <header className="lab-detail-header">
         <p className="eyebrow">Interactive lab / Trees</p>
         <h1>Binary Search Tree</h1>
-        <p>Watch each insertion compare against existing nodes, then follow the left or right pointer until an empty child position is found.</p>
+        <p>Watch insertion, search, and deletion preserve the BST ordering invariant. Step through leaf, one-child, and inorder-successor deletion cases.</p>
         <div className="lab-complexity">
           <span><strong>Average insertion</strong>O(log n)</span>
           <span><strong>Worst insertion</strong>O(n)</span>
@@ -154,10 +174,15 @@ export function BinarySearchTreeLab() {
             <input aria-label="Value to insert" type="number" step="any" value={newValue} onChange={(event) => setNewValue(event.target.value)} />
           </label>
           <button className="button-secondary" type="button" onClick={insertValue}>Insert value</button>
+          <label>Delete a value
+            <input aria-label="Value to delete" type="number" step="any" value={deleteValue} onChange={(event) => setDeleteValue(event.target.value)} />
+          </label>
+          <button className="button-secondary" type="button" onClick={deleteExistingValue}>Delete value</button>
           <button className="button-secondary" type="button" onClick={resetExample}>Reset example</button>
         </div>
         {inputError ? <p className="lab-generation-error" role="alert">{inputError}</p> : null}
         <p className="tree-insertion-order">Insertion order: {insertions.join(" → ")}</p>
+        <p className="tree-insertion-order">Deletion order: {deletions.length ? deletions.join(" → ") : "None"}</p>
 
         <div className="lab-controls">
           <button className="button-primary" type="button" onClick={() => complete ? resetPlayback() : setPlaying((current) => !current)}>
@@ -191,7 +216,7 @@ export function BinarySearchTreeLab() {
 
       <section className="lab-explanation">
         <div><p className="eyebrow">What to observe</p><h2>Ordering invariant</h2></div>
-        <p>For every node, values in its left subtree are smaller and values in its right subtree are larger. This implementation ignores duplicates. An unbalanced insertion order can turn the tree into a chain, making insertion O(n) instead of O(log n).</p>
+        <p>For every node, values in its left subtree are smaller and values in its right subtree are larger. Deletion has three structural cases: leaf, one child, and two children. The two-child case copies the inorder successor value, then removes that successor from its old position. An unbalanced tree can still make search, insertion, and deletion O(n).</p>
       </section>
     </div>
   );

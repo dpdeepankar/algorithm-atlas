@@ -63,7 +63,7 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | DS09 | Collision Resolution | Implement chaining and open addressing; compare probing strategies | DS08 |
 | DS10 | Hash Table Engineering | Explain resizing, tombstones, expected versus worst-case costs, and amortized behaviour | DS03, DS09 |
 
-**Lab alignment:** M5.3 — naive substring-search visualisation reinforces DS04; M14 (hash tables) is implemented on an aligned branch and is mapped to DS08–DS10; it remains subject to CI and PR review before publication.
+**Lab alignment:** M5.3 — naive substring-search visualisation reinforces DS04; M14 (hash tables) is merged and mapped to DS08–DS10.
 
 ### Module 3 — Trees and Hierarchical Structures
 
@@ -140,7 +140,7 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | M5 | Bubble, Selection, Insertion Sort; Linear and Binary Search | F03–F05, F08–F10 |
 | M5.3 | Naive substring search | DS04 (with DS02 Arrays) |
 | DS05 | Singly linked-list pointer operations | DS01, F03, DS05 |
-| M6 | Binary Search Tree construction and insertion visualisation | TR01–TR04 |
+| M6 + M15 | Binary Search Tree construction, insertion, and deletion visualisation | TR01–TR05 |
 | M7 | BFS and DFS | GR01–GR06 |
 | M8 | Dijkstra | GO01–GO03, TR09–TR11 |
 | M9 | Bellman-Ford | GO01–GO02, GO04 |
@@ -202,7 +202,7 @@ Recommended paired delivery sequence:
 
 1. Foundations F02–F12 are now published and mapped to the M5 sorting/searching labs; keep them maintained as the baseline.
 2. DS04 Strings and DS05 Linked Lists are published with paired interactive labs. DS08 Hashing Fundamentals, DS09 Collision Resolution, and DS10 Hash Table Engineering are published; integrate the M14 hash-table lab only after its PR passes CI; its trace engine exposes live/used load, tombstone cleanup, geometric growth and shrink hysteresis. DS02 is represented by the published Arrays lesson.
-3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. Complete TR09–TR11 before marking M13 instructionally complete. TR05–TR08 and TR12 remain subsequent tree-curriculum work.
+3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. Complete TR09–TR11 before marking M13 instructionally complete. TR05 BST Deletion and Complexity is now published with the M15 deletion extension. TR06–TR08 and TR12 remain subsequent tree-curriculum work.
 4. Complete graph fundamentals and traversal lessons GR01–GR09, then review M7 and M12.
 5. Complete graph optimisation lessons GO01–GO09, then review M8–M11.
 6. Complete Module 6 and plan additional labs only where interaction adds real learning value.
@@ -241,5 +241,5 @@ The curriculum alignment work is complete when:
 - [x] DS05 is published with its pointer-level lab.
 - [x] DS08 Hashing Fundamentals is published.
 - [x] Publish DS09 Collision Resolution, covering chaining, open addressing, probe strategies, clustering, deletion markers, and correctness invariants.
-- [x] Publish DS10 Hash Table Engineering, covering growth/shrink policies, rehashing, tombstone cleanup, amortized analysis, and adversarial-performance considerations.
-- [ ] Audit and align the paused M14 hash-table lab against DS08–DS10 before integrating it.
+- [x] Publish DS10 Hash Table Engineering, covering growth/shrink policies, rehashing, tombstone cleanup, amortized analysis, and adversarial-performance considerations.\n- [x] Integrate M14 hash-table lab with DS08–DS10 after CI passed.\n- [x] Publish TR05 BST Deletion and Complexity with the M15 paired deletion visualisation.
+- [x] Audit and align the paused M14 hash-table lab against DS08–DS10; merged after CI passed.
