@@ -233,10 +233,14 @@ test.describe("M16 balanced search tree fundamentals", () => {
 
   test("BST explorer contrasts balanced and sorted insertion heights", async ({ page }) => {
     await page.goto("/labs/binary-search-tree");
-    await expect(page.getByText("2", { exact: true }).first()).toBeVisible();
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Tree contains 7 nodes")).toBeVisible({ timeout: 15000 });
+    await expect(page.locator(".lab-metrics").getByText("2", { exact: true })).toHaveCount(2);
     await expect(page.getByText("actual height (edges)")).toBeVisible();
     await page.getByRole("button", { name: "Load sorted order" }).click();
-    await expect(page.getByText("6", { exact: true }).first()).toBeVisible();
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Tree contains 7 nodes")).toBeVisible({ timeout: 15000 });
+    await expect(page.locator(".lab-metrics").getByText("6", { exact: true })).toBeVisible();
     await expect(page.getByText("minimum possible height")).toBeVisible();
     await page.getByRole("button", { name: "Load balanced order" }).click();
     await expect(page.getByText("Insertion order: 50 → 30 → 70 → 20 → 40 → 60 → 80")).toBeVisible();
