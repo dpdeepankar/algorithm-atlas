@@ -12,6 +12,7 @@ const EXAMPLE: TrieOperation[] = [
   { type: "insert", word: "care" },
   { type: "insert", word: "dog" },
   { type: "search", word: "car" },
+  { type: "search", word: "ca" },
   { type: "search", word: "can" },
   { type: "prefix", word: "ca" },
   { type: "delete", word: "car" },
