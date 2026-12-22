@@ -398,7 +398,7 @@ test.describe("M6 tree lessons and BST lab", () => {
     await expect(page.getByText("Step 1 /",{exact:false})).toBeVisible();
     await page.getByLabel("Value to insert").fill("50");
     await page.getByRole("button",{name:"Insert value"}).click();
-    await page.getByLabel("Speed").selectOption("100");
+    await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button",{name:"Play",exact:true}).click();
     await expect(page.getByText(/already exists\. Duplicate insertion is ignored\./)).toBeVisible({timeout:10000});
     const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));
