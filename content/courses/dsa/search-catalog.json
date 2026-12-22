@@ -188,5 +188,27 @@
     ],
     "targetModuleId": "dsa-module-02",
     "targetLessonId": "dsa-lesson-ds04"
+  },
+  {
+    "id": "dsa-concept-linked-lists",
+    "kind": "concept",
+    "title": "Linked lists",
+    "summary": "A node-based sequence whose logical order is defined by next and previous references rather than contiguous memory.",
+    "aliases": [
+      "linked list",
+      "singly linked list",
+      "doubly linked list",
+      "pointer list"
+    ],
+    "tags": [
+      "data structures",
+      "references",
+      "nodes",
+      "pointers",
+      "insertion",
+      "deletion"
+    ],
+    "targetModuleId": "dsa-module-02",
+    "targetLessonId": "dsa-lesson-ds05"
   }
 ]
