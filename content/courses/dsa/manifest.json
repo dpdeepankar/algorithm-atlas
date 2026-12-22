@@ -897,7 +897,7 @@
         "dsa-lesson-f02"
       ],
       "contentPath": "courses/dsa/lessons/gr01-graph-fundamentals.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-gr02",
@@ -918,7 +918,7 @@
         "dsa-lesson-arrays"
       ],
       "contentPath": "courses/dsa/lessons/gr02-graph-representations.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-gr03",
@@ -941,7 +941,7 @@
         "dsa-lesson-correctness-invariants"
       ],
       "contentPath": "courses/dsa/lessons/gr03-traversal-state-and-invariants.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-gr04",
@@ -961,7 +961,7 @@
         "dsa-lesson-gr03"
       ],
       "contentPath": "courses/dsa/lessons/gr04-breadth-first-search.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-gr05",
@@ -982,7 +982,7 @@
         "dsa-lesson-f06"
       ],
       "contentPath": "courses/dsa/lessons/gr05-depth-first-search.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-gr06",
@@ -1003,7 +1003,7 @@
         "dsa-lesson-gr05"
       ],
       "contentPath": "courses/dsa/lessons/gr06-connectivity-and-components.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-gr07",
@@ -1023,7 +1023,7 @@
         "dsa-lesson-gr05"
       ],
       "contentPath": "courses/dsa/lessons/gr07-cycle-detection.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-gr08",
@@ -1044,7 +1044,7 @@
         "dsa-lesson-gr07"
       ],
       "contentPath": "courses/dsa/lessons/gr08-directed-acyclic-graphs.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-gr09",
@@ -1065,7 +1065,7 @@
         "dsa-lesson-gr08"
       ],
       "contentPath": "courses/dsa/lessons/gr09-topological-sorting.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-go01",

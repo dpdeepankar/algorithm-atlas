@@ -98,7 +98,7 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | GR08 | Directed Acyclic Graphs | Explain DAG properties and dependency ordering | GR01, GR07 |
 | GR09 | Topological Sorting | Derive Kahn's algorithm and DFS finishing-order method | GR05, GR08 |
 
-**Lab alignment:** M7 — BFS/DFS; M12 — topological sorting.
+**Lab alignment:** M7 — BFS/DFS; M12 — topological sorting. M23 publishes GR01–GR09 and aligns the existing M7 traversal labs to GR03–GR06; the existing M12 topological-sort lab is aligned to GR08–GR09. M23 adds lesson-to-lab links and regression coverage without duplicating existing graph labs.
 
 ### Module 5 — Graph Optimisation
 
@@ -254,3 +254,6 @@ The curriculum alignment work is complete when:
 - [x] Publish TR09 Binary Heaps with M19 complete-shape and array-representation exploration.
 - [x] Publish TR10 Heap Operations and Build-Heap with M20 sift and bottom-up construction exploration.
 - [x] Publish TR11 Priority Queues with M21 ADT and workload-selection exploration.
+
+
+- [x] Publish GR01–GR09 with graph model, representation, traversal-state, BFS/DFS, connectivity, cycle, DAG, and topological-order theory; align existing M7 and M12 labs.

@@ -65,6 +65,15 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "dsa-lesson-tr12": [
     { label: "Trie & Prefix Search", href: "/labs/trie" },
   ],
+  "dsa-lesson-gr04": [
+    { label: "Breadth-First Search", href: "/labs/breadth-first-search" },
+  ],
+  "dsa-lesson-gr05": [
+    { label: "Depth-First Search", href: "/labs/depth-first-search" },
+  ],
+  "dsa-lesson-gr09": [
+    { label: "Topological Sort", href: "/labs/topological-sort" },
+  ],
 };
 
 function findLesson(params: RouteParams) {

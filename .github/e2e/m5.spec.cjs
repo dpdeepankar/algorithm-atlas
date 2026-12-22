@@ -883,3 +883,32 @@ test.describe("M22 tries and prefix structures", () => {
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
   });
 });
+
+
+test.describe("M23 graph theory and traversal lessons", () => {
+  test("graph fundamentals and representations publish with formal graph models", async ({ page }) => {
+    await page.goto("/learn/dsa/graph-theory-and-traversal/graph-fundamentals");
+    await expect(page.getByRole("heading", { level: 1, name: "Graph Fundamentals" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Formal model" })).toBeVisible();
+    await page.goto("/learn/dsa/graph-theory-and-traversal/graph-representations");
+    await expect(page.getByRole("heading", { level: 1, name: "Graph Representations" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Adjacency matrix" })).toBeVisible();
+  });
+
+  test("BFS and DFS lessons link to their existing interactive traversal labs", async ({ page }) => {
+    await page.goto("/learn/dsa/graph-theory-and-traversal/breadth-first-search");
+    await expect(page.getByRole("link", { name: "Breadth-First Search lab" })).toHaveAttribute("href", "/labs/breadth-first-search");
+    await page.goto("/learn/dsa/graph-theory-and-traversal/depth-first-search");
+    await expect(page.getByRole("link", { name: "Depth-First Search lab" })).toHaveAttribute("href", "/labs/depth-first-search");
+  });
+
+  test("cycle, DAG, and topological sorting lessons are published and linked", async ({ page }) => {
+    await page.goto("/learn/dsa/graph-theory-and-traversal/cycle-detection");
+    await expect(page.getByRole("heading", { level: 1, name: "Cycle Detection" })).toBeVisible();
+    await page.goto("/learn/dsa/graph-theory-and-traversal/directed-acyclic-graphs");
+    await expect(page.getByRole("heading", { level: 1, name: "Directed Acyclic Graphs" })).toBeVisible();
+    await page.goto("/learn/dsa/graph-theory-and-traversal/topological-sorting");
+    await expect(page.getByRole("heading", { level: 1, name: "Topological Sorting" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Topological Sort lab" })).toHaveAttribute("href", "/labs/topological-sort");
+  });
+});

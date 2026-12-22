@@ -1,0 +1,106 @@
+# Breadth-First Search
+
+Breadth-first search (BFS) explores vertices in layers of increasing edge distance from a source. Its defining mechanism is a first-in, first-out queue. On an unweighted graph, that order gives shortest paths measured by number of edges.
+
+## 1. Problem and precondition
+
+Given a graph G=(V,E) and source s, BFS computes vertices reachable from s. It can also compute the minimum number of edges from s to every reachable vertex and retain predecessor links to reconstruct paths.
+
+“Unweighted” means every edge contributes the same unit cost. BFS does not solve general weighted shortest paths merely because a graph happens to have numeric weights.
+
+## 2. Deriving the queue algorithm
+
+1. Mark s discovered, set distance[s]=0, and enqueue it.
+2. While the queue is non-empty, dequeue the oldest vertex u.
+3. For each outgoing neighbour v, if v is undiscovered, mark it immediately, set distance[v]=distance[u]+1, set parent[v]=u, and enqueue it.
+4. When the queue is empty, all vertices reachable from s have been discovered.
+
+Marking at discovery time matters. If marking is delayed until dequeue, several parents may enqueue the same vertex.
+
+Pseudocode:
+
+    BFS(G, s):
+        for each vertex v:
+            discovered[v] = false
+            distance[v] = infinity
+            parent[v] = NIL
+        discovered[s] = true
+        distance[s] = 0
+        queue.enqueue(s)
+        while queue is not empty:
+            u = queue.dequeue()
+            for each v in Adj[u]:
+                if not discovered[v]:
+                    discovered[v] = true
+                    distance[v] = distance[u] + 1
+                    parent[v] = u
+                    queue.enqueue(v)
+
+## 3. Why BFS finds shortest unweighted paths
+
+The queue processes vertices in nondecreasing distance from s. Initially only distance zero is queued. When a vertex at distance d is processed, every newly discovered neighbour receives distance d+1 and is appended after vertices already waiting at distance at most d.
+
+Suppose BFS first discovers v with distance d, but a shorter path of length less than d exists. The predecessor of v on that shorter path has distance at most d-2, so it would have been processed before the current distance-(d-1) layer finished and would have discovered v earlier. Contradiction. Thus the first assigned distance is optimal.
+
+This proof depends on unit edge costs and FIFO ordering.
+
+## 4. Worked trace
+
+Use undirected edges A-B, A-C, B-D, C-D, D-E, with source A. The queue evolves:
+
+| Action | Queue after action | New distance |
+|---|---|---|
+| enqueue A | A | A=0 |
+| dequeue A; discover B,C | B,C | B=1, C=1 |
+| dequeue B; discover D | C,D | D=2 |
+| dequeue C; D already discovered | D | unchanged |
+| dequeue D; discover E | E | E=3 |
+| dequeue E | empty | unchanged |
+
+The predecessor of D is B under this adjacency order. If C were examined first, the equally short predecessor could be C. Shortest distance is stable; one particular shortest path may depend on neighbour order.
+
+## 5. Reconstructing a path
+
+Store parent[v] when v is first discovered. To reconstruct a path to target t, follow parents backward until s, then reverse the sequence. If t was never discovered, no path exists from s.
+
+A parent tree is a BFS tree rooted at s. Each tree edge increases distance by exactly one.
+
+## 6. Complexity and representation
+
+With adjacency lists, each reachable vertex is enqueued once and each outgoing adjacency entry is examined once: O(V+E) time and O(V) auxiliary space. With an adjacency matrix, scanning a full row for each processed vertex costs O(V²).
+
+The queue and discovered/distance/parent arrays are auxiliary state. Input graph storage is excluded from the O(V) auxiliary-space bound.
+
+## 7. When BFS is not the right tool
+
+- Unequal non-negative edge weights: use Dijkstra or another suitable shortest-path algorithm.
+- Negative edge weights: standard BFS is invalid; algorithm choice depends on graph and negative-cycle conditions.
+- Need only one arbitrary path: DFS may use less frontier memory in some shapes, though both are O(V) worst case.
+- Need all-pairs shortest paths: repeated BFS may be viable for unweighted sparse graphs, but compare total workload with specialised methods.
+
+## 8. Failure modes
+
+- Marking discovered only when dequeued, creating duplicate queue entries.
+- Using a stack or LIFO removal, losing the layer-order guarantee.
+- Forgetting to initialise source distance.
+- Returning a path for an unreachable target.
+- Claiming the chosen parent is the unique shortest predecessor.
+- Applying BFS to non-unit edge costs.
+
+## 9. Practice and mastery
+
+**Recall:** State the queue and edge-weight conditions for BFS shortest paths.
+
+**Trace:** Run BFS on a graph with cycles and two equal-length routes. Record queue, distances, and parents after every dequeue.
+
+**Derive:** Prove first discovery gives minimum edge distance.
+
+**Implement:** Return distances and predecessor links, including an explicit unreachable representation.
+
+**Defend:** Explain why BFS is optimal for unit weights but not arbitrary non-negative weights.
+
+## Further reading
+
+- MIT OpenCourseWare 6.006, breadth-first search: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- Cormen et al., *Introduction to Algorithms*, BFS.
+- Princeton Algorithms, Breadth-first search: https://algs4.cs.princeton.edu/41graph/
