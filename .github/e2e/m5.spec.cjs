@@ -538,7 +538,22 @@ test.describe("DS09 collision resolution lesson", () => {
     await expect(page.getByRole("heading", { name: "Deletion: why an empty slot is not always empty" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Assessment" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Previous lesson/ })).toContainText("Hashing Fundamentals");
-    // DS10 remains a draft, so navigation must not jump over it to another module.
-    await expect(page.getByRole("link", { name: /Next lesson/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Next lesson/ })).toContainText("Hash Table Engineering");
+  });
+});
+
+
+test.describe("DS10 hash table engineering lesson", () => {
+  test("teaches resizing, amortized cost, tombstone cleanup, and engineering policy", async ({ page }) => {
+    await page.goto("/learn/dsa/linear-data-structures/hash-table-engineering");
+    await expect(page.getByRole("heading", { level: 1, name: "Hash Table Engineering" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Two different meanings of occupancy" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Deriving amortized insertion cost" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Shrinking without resize thrashing" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Tombstone cleanup and rebuilding" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Hash quality, adversarial inputs, and security" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Assessment" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Previous lesson/ })).toContainText("Collision Resolution");
+    await expect(page.getByRole("link", { name: /Next lesson/ })).toContainText("Tree Fundamentals");
   });
 });

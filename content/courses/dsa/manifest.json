@@ -614,10 +614,10 @@
       "moduleId": "dsa-module-02",
       "slug": "hash-table-engineering",
       "title": "Hash Table Engineering",
-      "summary": "Explain resizing, tombstones, expected versus worst-case costs, and amortized behaviour.",
+      "summary": "Engineer hash tables with growth and shrink policies, rehashing, tombstone cleanup, and amortized cost guarantees.",
       "sequence": 10,
       "difficulty": "Advanced",
-      "estimatedMinutes": 55,
+      "estimatedMinutes": 65,
       "conceptIds": [
         "ds10"
       ],
@@ -626,7 +626,7 @@
         "dsa-lesson-ds09"
       ],
       "contentPath": "courses/dsa/lessons/ds10-hash-table-engineering.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-tr01",
