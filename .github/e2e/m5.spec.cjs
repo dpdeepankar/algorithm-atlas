@@ -383,7 +383,7 @@ test.describe("M19 binary heap structure fundamentals", () => {
     await expect(page.getByText(/parent = ⌊\(i − 1\) \/ 2⌋, left = 2i \+ 1, right = 2i \+ 2/)).toBeVisible();
 
     await page.locator("#heap-mode").selectOption("max");
-    await expect(page.getByRole("heading", { name: "Parent ≥ children" })).toBeVisible();
+    await expect(page.locator(".lab-explanation h2")).toHaveText("Parent ≥ children");
     await page.getByRole("button", { name: "Next" }).click();
     await page.getByRole("button", { name: "Next" }).click();
     await expect(page.locator(".heap-node").first().getByText("42", { exact: true })).toBeVisible();
@@ -596,7 +596,7 @@ test.describe("M13 binary heap lab", () => {
   test("switching to max-heap resets the trace and changes the invariant", async ({ page }) => {
     await page.goto("/labs/binary-heap");
     await page.locator("#heap-mode").selectOption("max");
-    await expect(page.getByRole("heading", { name: "Parent ≥ children" })).toBeVisible();
+    await expect(page.locator(".lab-explanation h2")).toHaveText("Parent ≥ children");
     await expect(page.getByText("Step 0 /")).toBeVisible();
   });
 
