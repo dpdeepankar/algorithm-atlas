@@ -1846,3 +1846,10 @@ button {
 .hash-table-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .hash-table-stats span { display: flex; flex-direction: column; gap: 3px; min-width: 90px; padding: 9px 11px; border: 1px solid var(--color-border); border-radius: 7px; color: var(--color-muted); font-size: 10px; }
 .hash-table-stats strong { color: var(--color-foreground); font: 750 17px var(--font-mono); }
+
+.rb-tree-node circle { stroke-width: 2; }
+.rb-tree-node.is-red circle { fill: #b42318; stroke: #7a271a; }
+.rb-tree-node.is-black circle { fill: #252525; stroke: #111111; }
+.rb-tree-node text { fill: #ffffff; font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+.rb-tree-node.is-focused circle { stroke: var(--color-accent); stroke-width: 4; }
+.rb-tree-node .rb-node-color { fill: var(--color-muted); font-size: 9px; font-weight: 600; }
