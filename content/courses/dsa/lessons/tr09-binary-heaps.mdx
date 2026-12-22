@@ -1,0 +1,143 @@
+# Binary Heaps
+
+A binary heap is a compact way to maintain access to one extreme element while still supporting efficient insertion and removal. A min-heap exposes the minimum; a max-heap exposes the maximum. It does **not** keep the entire array sorted. Its power comes from combining a complete binary tree with one local ordering invariant.
+
+This lesson derives the shape constraint, array representation, parent/child index arithmetic, and the distinction between heap order and global sorting. TR10 derives the operations and linear-time construction; TR11 treats the priority queue as an abstract data type.
+
+## 1. The two constraints
+
+A binary heap obeys two independent properties.
+
+**Shape property:** the tree is complete. Every level except possibly the last is full, and the last level is filled from left to right without gaps.
+
+**Order property:** for a min-heap, every parent key is less than or equal to each child key. For a max-heap, every parent key is greater than or equal to each child key.
+
+For a min-heap:
+
+\[
+key(parent(v)) \leq key(v)
+\]
+
+The order relation is local. It does not imply that a node is smaller than every node in the opposite subtree. For example, a min-heap may have root 2, children 5 and 3, and grandchildren 9, 7, 8, 6. The root is the minimum, but the array is not sorted.
+
+## 2. Why completeness matters
+
+A complete binary tree with n nodes has height Θ(log n). Its last level may be partially filled, but all earlier levels are full. This prevents the long one-sided chain that can occur in an ordinary binary search tree.
+
+At depth d, a binary tree can have at most 2^d nodes. A complete tree packs nodes as densely as possible from the root downward. Therefore, the height is:
+
+\[
+h = \lfloor \log_2 n \rfloor
+\]
+
+using edge height for n ≥ 1. The root is at depth zero. A one-node heap has height zero.
+
+This is why walking from a leaf to the root, or from the root toward a leaf, takes logarithmic time.
+
+## 3. Derive the array representation
+
+Completeness means there are no holes in level-order traversal. Store nodes in exactly that order in a zero-based array.
+
+For an element at index i:
+
+\[
+parent(i)=\left\lfloor\frac{i-1}{2}\right\rfloor,\quad i>0
+\]
+
+\[
+left(i)=2i+1,\qquad right(i)=2i+2
+\]
+
+A child exists only if its index is less than n. The root is at index 0. The last non-leaf node is at index:
+
+\[
+\left\lfloor\frac{n}{2}\right\rfloor-1
+\]
+
+Every index from floor(n/2) through n−1 is a leaf. This follows because its left-child index 2i+1 is at least n.
+
+The array representation avoids per-node pointers. Parent and child relationships are computed arithmetically, improving locality and reducing allocation overhead.
+
+## 4. Min-heap example
+
+Consider the array:
+
+\[
+[2, 5, 3, 9, 7, 8, 6]
+\]
+
+Its complete-tree layout is:
+
+- Index 0: 2, the root.
+- Indices 1 and 2: 5 and 3.
+- Indices 3 through 6: 9, 7, 8, and 6.
+
+Check each parent-child edge:
+- 2 ≤ 5 and 2 ≤ 3.
+- 5 ≤ 9 and 5 ≤ 7.
+- 3 ≤ 8 and 3 ≤ 6.
+
+The heap property holds. Notice that index 1 contains 5 and index 2 contains 3. The array is not sorted, and it does not need to be.
+
+## 5. What the heap guarantees
+
+For a min-heap, the root is the global minimum. To see why, follow the unique path from the root to any node. Every child is at least its parent, so no descendant can be smaller than the root.
+
+The heap does **not** provide:
+- O(1) access to an arbitrary key.
+- Sorted iteration.
+- Efficient search for an arbitrary value.
+- A guarantee that siblings or separate subtrees are ordered relative to each other.
+
+Searching for an arbitrary key may require inspecting Θ(n) elements. A heap is optimised for repeated access to the highest-priority element, not general ordered lookup.
+
+## 6. Height and operation preview
+
+Because the tree height is Θ(log n), a repair that follows one root-to-leaf path costs O(log n).
+
+| Operation | Cost | Reason |
+|---|---:|---|
+| Read root | O(1) | Root is at index 0 |
+| Read parent/child index | O(1) | Arithmetic |
+| Search arbitrary value | O(n) | No global sorted order |
+| Insert with repair | O(log n) | May move up one root path |
+| Remove root with repair | O(log n) | May move down one root path |
+| Storage | O(n) | One array slot per element |
+
+The table previews operations; their correctness and repair mechanics are derived in TR10.
+
+## 7. Heap versus other structures
+
+Use a heap when the workload repeatedly asks for the smallest or largest item and updates the collection between queries. Examples include schedulers, event simulation, shortest-path algorithms, and job dispatch.
+
+Use a balanced search tree when you need ordered iteration, predecessor/successor queries, or range scans. Use a hash table when exact-key lookup dominates and ordering is unnecessary. A sorted array gives O(log n) search but O(n) insertion because elements must shift.
+
+The right structure follows from the operation mix, not from which structure has the most impressive name.
+
+## 8. Correctness obligations
+
+A heap implementation must preserve:
+1. **Completeness:** array indices represent a gap-free level-order tree.
+2. **Heap order:** each parent respects the chosen min/max relation with its existing children.
+3. **Size consistency:** only indices from 0 through n−1 are active.
+4. **Root semantics:** the root is the global minimum or maximum.
+
+A common bug is confusing the last parent index with the last element index. Another is applying min-heap comparisons in a max-heap implementation. Always test empty, singleton, two-element, duplicate-key, and boundary-index cases.
+
+## 9. Practice and mastery
+
+**Recall:** State the shape and order properties. Derive the zero-based parent, left-child, and right-child formulas.
+
+**Trace:** Given [4, 9, 6, 14, 12, 8], draw the complete tree and verify whether it is a min-heap.
+
+**Derive:** Prove that every node at index floor(n/2) or later is a leaf.
+
+**Implement:** Write helpers that return a parent or child index only when that position exists. Avoid reading beyond the active array length.
+
+**Defend:** A service needs the next scheduled task by earliest deadline. Explain why a min-heap is appropriate, and why a heap is not a substitute for a task-ID lookup index.
+
+## Further reading
+
+- Cormen, Leiserson, Rivest, and Stein, *Introduction to Algorithms*, priority queues and heaps.
+- Open Data Structures, *Heaps*: https://opendatastructures.org/
+- MIT OpenCourseWare 6.006, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
