@@ -522,6 +522,8 @@ test.describe("DS08 hashing fundamentals lesson", () => {
     await expect(page.getByRole("heading", { name: "Collisions are mathematically unavoidable" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Load factor as a state variable" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Assessment" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Next lesson/ })).toContainText("Collision Resolution");
+    // DS09 is the immediate next lesson but remains a draft. Do not skip it and
+    // send learners into an unrelated module while its prerequisite lesson is unpublished.
+    await expect(page.getByRole("link", { name: /Next lesson/ })).toHaveCount(0);
   });
 });
