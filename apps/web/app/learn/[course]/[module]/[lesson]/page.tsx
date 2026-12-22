@@ -56,6 +56,9 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "dsa-lesson-tr09": [
     { label: "Binary Heap & Priority Queue", href: "/labs/binary-heap" },
   ],
+  "dsa-lesson-tr10": [
+    { label: "Binary Heap & Priority Queue", href: "/labs/binary-heap" },
+  ],
 };
 
 function findLesson(params: RouteParams) {
