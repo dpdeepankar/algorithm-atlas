@@ -298,7 +298,7 @@ test.describe("M17 AVL trees and rotations", () => {
     await page.goto("/labs/avl-tree");
     await page.getByLabel("AVL value to insert").fill("");
     await page.getByRole("button", { name: "Insert value" }).click();
-    await expect(page.getByRole("alert")).toHaveText("Enter a finite numeric value.");
+    await expect(page.locator(".lab-generation-error")).toHaveText("Enter a finite numeric value.");
     await page.getByLabel("AVL value to insert").fill("25");
     await page.getByRole("button", { name: "Insert value" }).click();
     await expect(page.getByText("Insertion order: 30 → 20 → 10 → 25")).toBeVisible();
