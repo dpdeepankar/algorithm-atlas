@@ -391,6 +391,23 @@ test.describe("M19 binary heap structure fundamentals", () => {
   });
 });
 
+test.describe("M19.1 heap operations and priority queue lessons", () => {
+  test("TR10 derives heap repair operations and links to the existing lab", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/heap-operations-and-build-heap");
+    await expect(page.getByRole("heading", { level: 1, name: "Heap Operations and Build-Heap", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Bottom-up build-heap" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Binary Heap & Priority Queue lab" })).toHaveAttribute("href", "/labs/binary-heap");
+  });
+
+  test("TR11 defines priority queue semantics and links to the existing lab", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/priority-queues");
+    await expect(page.getByRole("heading", { level: 1, name: "Priority Queues", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "The ADT contract" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Stable ordering and tie-breaking" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Binary Heap & Priority Queue lab" })).toHaveAttribute("href", "/labs/binary-heap");
+  });
+});
+
 test.describe("M7 graph traversal labs", () => {
   test("catalogue exposes BFS and DFS under Graphs", async ({ page }) => {
     await page.goto("/labs");
