@@ -10,7 +10,7 @@ export function HeapLab() {
   const [step, setStep] = useState(0);
   const [speed, setSpeed] = useState(650);
   const [playing, setPlaying] = useState(false);
-  const [scenario, setScenario] = useState<"structure" | "operations" | "build">("operations");
+  const [scenario, setScenario] = useState<"structure" | "operations" | "build" | "priority-queue">("operations");
   const [operations, setOperations] = useState<HeapOperation[]>(DEFAULT_HEAP_OPERATIONS);
   const trace = useMemo(() => createHeapTrace(mode, operations), [mode, operations]);
   const event = trace.events[step - 1];
@@ -45,6 +45,16 @@ export function HeapLab() {
     setScenario("build");
     setOperations([{ type: "build", values: nextMode === "min" ? [42, 18, 35, 7, 26, 12] : [7, 18, 12, 42, 26, 35] }]);
   }
+  function loadPriorityQueueExample() {
+    setPlaying(false);
+    setStep(0);
+    setScenario("priority-queue");
+    setOperations([
+      { type: "insert", value: 40 }, { type: "insert", value: 10 }, { type: "insert", value: 30 },
+      { type: "peek" }, { type: "extract" }, { type: "insert", value: 5 },
+      { type: "peek" }, { type: "extract" },
+    ]);
+  }
   return <div className="container lab-detail-page">
     <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
     <header className="lab-detail-header">
@@ -55,9 +65,9 @@ export function HeapLab() {
     <section className="lab-workspace surface-card" aria-label="Binary heap visualizer">
       <div className="lab-workspace-heading"><div><p className="eyebrow">Execution state</p><h2>{event?.type ? event.type.replaceAll("-", " ") : "Ready to run"}</h2></div><span className="lab-step-count">Step {step} / {trace.events.length}</span></div>
       <label className="heap-mode-control" htmlFor="heap-mode">Heap invariant
-        <select id="heap-mode" value={mode} onChange={(e) => { const nextMode = e.target.value as "min" | "max"; setPlaying(false); setStep(0); setMode(nextMode); if (scenario === "structure") loadStructureExample(nextMode); else if (scenario === "build") loadBuildHeapExample(nextMode); }}><option value="min">Min-heap (smallest at root)</option><option value="max">Max-heap (largest at root)</option></select>
+        <select id="heap-mode" value={mode} onChange={(e) => { const nextMode = e.target.value as "min" | "max"; setPlaying(false); setStep(0); setMode(nextMode); if (scenario === "structure") loadStructureExample(nextMode); else if (scenario === "build") loadBuildHeapExample(nextMode); else if (scenario === "priority-queue") loadPriorityQueueExample(); }}><option value="min">Min-heap (smallest at root)</option><option value="max">Max-heap (largest at root)</option></select>
       </label>
-      <div className="heap-scenario-controls" aria-label="Heap learning scenarios"><button className={scenario === "structure" ? "button-primary" : "button-secondary"} type="button" onClick={() => loadStructureExample()}>Load valid heap structure</button><button className={scenario === "operations" ? "button-primary" : "button-secondary"} type="button" onClick={loadOperationsTrace}>Load operations trace</button><button className={scenario === "build" ? "button-primary" : "button-secondary"} type="button" onClick={() => loadBuildHeapExample()}>Load bottom-up build example</button></div>
+      <div className="heap-scenario-controls" aria-label="Heap learning scenarios"><button className={scenario === "structure" ? "button-primary" : "button-secondary"} type="button" onClick={() => loadStructureExample()}>Load valid heap structure</button><button className={scenario === "operations" ? "button-primary" : "button-secondary"} type="button" onClick={loadOperationsTrace}>Load operations trace</button><button className={scenario === "build" ? "button-primary" : "button-secondary"} type="button" onClick={() => loadBuildHeapExample()}>Load bottom-up build example</button><button className={scenario === "priority-queue" ? "button-primary" : "button-secondary"} type="button" onClick={loadPriorityQueueExample}>Load priority queue workload</button></div>
       <div className="heap-tree" role="group" aria-label={mode + " heap tree"}>
         {levels.map((level) => { const start = 2 ** level - 1; const entries = model.values.slice(start, start + 2 ** level); if (!entries.length) return null; return <div className="heap-level" key={level}>{entries.map((value, offset) => { const index = start + offset; return <div className={"heap-node " + (model.activeIndices.includes(index) ? "is-active" : "")} key={index}><span>{value}</span><small>i={index}</small></div>; })}</div>; })}
         {!model.values.length ? <p>Heap is empty.</p> : null}
@@ -76,5 +86,6 @@ export function HeapLab() {
       <div className="heap-result"><strong>Last result:</strong> {model.lastOperation === "peek" || model.lastOperation === "extract" ? model.extractedValue ?? "empty heap" : "No query result"}</div>
     </section>
     <section className="lab-explanation"><div><p className="eyebrow">Two independent invariants</p><h2>{mode === "min" ? "Parent ≤ children" : "Parent ≥ children"}</h2></div><p>A binary heap must be a complete binary tree and satisfy the heap-order property. In a min-heap, each parent is no greater than its children; in a max-heap, each parent is no smaller. This does not make the array globally sorted: only the root is guaranteed to be the minimum or maximum. Insert uses sift-up; extract-root uses sift-down. Bottom-up build-heap starts at the last non-leaf and processes internal nodes in reverse level order. Although an individual sift-down can cost O(log n), the total build cost is O(n) because most nodes are close to the leaves.</p></section>
+    <section className="lab-explanation"><div><p className="eyebrow">Priority queue contract</p><h2>Insert, peek, extract</h2></div><p>A priority queue is an abstract data type, not a specific tree. Insert adds an item with a priority, peek observes the highest-priority item, and extract removes it. This heap-backed implementation uses O(log n) insertion, O(1) peek, and O(log n) extraction. Equal-priority tie-breaking and stable ordering require an explicit policy in the item comparator.</p></section>
   </div>;
 }
