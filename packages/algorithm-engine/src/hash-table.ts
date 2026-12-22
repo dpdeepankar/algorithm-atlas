@@ -108,14 +108,16 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
     if (found.found) throw new Error("Internal invariant: duplicate key reached insertNew.");
     if (strategy === "chaining") {
       const index = hashString(key, capacity); buckets[index].push({ key, value });
+      size += 1;
       record("insert-entry", [index], "Insert " + key + " into bucket " + index + ".");
     } else {
       if (found.index < 0) throw new Error("No available slot after capacity maintenance.");
       if (slots[found.index] === "deleted") tombstones -= 1;
       slots[found.index] = { key, value };
+      size += 1;
       record("insert-entry", [found.index], "Insert " + key + " into slot " + found.index + ".");
     }
-    size += 1; writes += 1;
+    writes += 1;
   };
 
   record("initialize-table", [], "Create a " + capacity + "-slot table using " + (strategy === "chaining" ? "separate chaining" : "linear probing") + ".");
