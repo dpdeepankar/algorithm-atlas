@@ -174,10 +174,15 @@ export function BinarySearchTreeLab() {
             <input aria-label="Value to insert" type="number" step="any" value={newValue} onChange={(event) => setNewValue(event.target.value)} />
           </label>
           <button className="button-secondary" type="button" onClick={insertValue}>Insert value</button>
-          <label>Delete a value\n            <input aria-label="Value to delete" type="number" step="any" value={deleteValue} onChange={(event) => setDeleteValue(event.target.value)} />\n          </label>\n          <button className="button-secondary" type="button" onClick={deleteExistingValue}>Delete value</button>\n          <button className="button-secondary" type="button" onClick={resetExample}>Reset example</button>
+          <label>Delete a value
+            <input aria-label="Value to delete" type="number" step="any" value={deleteValue} onChange={(event) => setDeleteValue(event.target.value)} />
+          </label>
+          <button className="button-secondary" type="button" onClick={deleteExistingValue}>Delete value</button>
+          <button className="button-secondary" type="button" onClick={resetExample}>Reset example</button>
         </div>
         {inputError ? <p className="lab-generation-error" role="alert">{inputError}</p> : null}
-        <p className="tree-insertion-order">Insertion order: {insertions.join(" → ")}</p>\n        <p className="tree-insertion-order">Deletion order: {deletions.length ? deletions.join(" → ") : "None"}</p>
+        <p className="tree-insertion-order">Insertion order: {insertions.join(" → ")}</p>
+        <p className="tree-insertion-order">Deletion order: {deletions.length ? deletions.join(" → ") : "None"}</p>
 
         <div className="lab-controls">
           <button className="button-primary" type="button" onClick={() => complete ? resetPlayback() : setPlaying((current) => !current)}>
