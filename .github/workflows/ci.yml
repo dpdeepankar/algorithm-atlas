@@ -51,7 +51,7 @@ jobs:
         run: npm install --prefix /tmp/algorithm-atlas-e2e --no-save --no-package-lock @playwright/test@1.57.0
 
       - name: Install Chromium
-        run: /tmp/algorithm-atlas-e2e/node_modules/.bin/playwright install --with-deps chromium
+        run: /tmp/algorithm-atlas-e2e/node_modules/.bin/playwright install chromium
 
       - name: Run browser end-to-end tests
         env:
