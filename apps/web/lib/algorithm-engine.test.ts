@@ -773,3 +773,43 @@ describe("M6 BST trace invariants", () => {
     expect(trace.events.filter(event=>event.type==="duplicate-value")).toHaveLength(2);
   });
 });
+
+
+describe("naive string-search trace engine", () => {
+  it("finds the first occurrence and records every comparison", async () => {
+    const { createNaiveStringSearchTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createNaiveStringSearchTrace("ABABAB", "ABAB");
+    expect(trace.matchIndex).toBe(0);
+    expect(trace.comparisons).toBe(4);
+    expect(trace.events.at(-1)?.matched).toBe(true);
+  });
+
+  it("shifts by one after a mismatch and still finds overlapping candidates", async () => {
+    const { createNaiveStringSearchTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createNaiveStringSearchTrace("AAAAAB", "AAAB");
+    expect(trace.matchIndex).toBe(2);
+    expect(trace.events.some((event) => !event.matched && event.alignment === 0)).toBe(true);
+    expect(trace.events.at(-1)?.alignment).toBe(2);
+  });
+
+  it("reports no match and handles a pattern longer than the text", async () => {
+    const { createNaiveStringSearchTrace } = await import("../../../packages/algorithm-engine/src");
+    expect(createNaiveStringSearchTrace("ABCDE", "XYZ").matchIndex).toBe(null);
+    expect(createNaiveStringSearchTrace("AB", "ABC").events).toEqual([]);
+  });
+
+  it("indexes Unicode code points rather than UTF-16 code units", async () => {
+    const { createNaiveStringSearchTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createNaiveStringSearchTrace("A😀BC", "BC");
+    expect(trace.matchIndex).toBe(2);
+    expect(trace.text).toEqual(["A", "😀", "B", "C"]);
+  });
+
+  it("rejects empty and oversized inputs", async () => {
+    const { createNaiveStringSearchTrace } = await import("../../../packages/algorithm-engine/src");
+    expect(() => createNaiveStringSearchTrace("", "A")).toThrow(/Text must contain/);
+    expect(() => createNaiveStringSearchTrace("ABC", "")).toThrow(/Pattern must contain/);
+    expect(() => createNaiveStringSearchTrace("A".repeat(61), "A")).toThrow(/60/);
+    expect(() => createNaiveStringSearchTrace("ABC", "A".repeat(21))).toThrow(/20/);
+  });
+});
