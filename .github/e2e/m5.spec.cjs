@@ -444,3 +444,35 @@ test.describe("M6 tree lessons and BST lab", () => {
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport+1);
   });
 });
+
+
+test.describe("DS04 strings and naive substring search", () => {
+  test("published Strings lesson links to its interactive search lab", async ({ page }) => {
+    await page.goto("/learn/dsa/linear-data-structures/strings");
+    await expect(page.getByRole("heading", { level: 1, name: "Strings" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Naive substring search lab" })).toHaveAttribute("href", "/labs/string-search");
+  });
+
+  test("string lab steps through comparisons and reports the first match", async ({ page }) => {
+    await page.goto("/labs/string-search");
+    await expect(page.getByRole("heading", { level: 1, name: "Naive substring search" })).toBeVisible();
+    await expect(page.getByRole("group", { name: "Text code points" })).toBeVisible();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText("Step 1 /", { exact: false })).toBeVisible();
+    await page.getByLabel("Search text").fill("AAAAAB");
+    await page.getByLabel("Search pattern").fill("AAAB");
+    await page.getByRole("button", { name: "Apply input" }).click();
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Pattern found at code-point index 2")).toBeVisible({ timeout: 10000 });
+    await page.getByRole("button", { name: "Replay" }).click();
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+  });
+
+  test("string lab validates empty pattern input without replacing the active trace", async ({ page }) => {
+    await page.goto("/labs/string-search");
+    await page.getByLabel("Search pattern").fill("");
+    await page.getByRole("button", { name: "Apply input" }).click();
+    await expect(page.getByRole("alert")).toContainText("Pattern must contain");
+    await expect(page.getByRole("heading", { level: 1, name: "Naive substring search" })).toBeVisible();
+  });
+});
