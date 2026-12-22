@@ -391,6 +391,42 @@ test.describe("M19 binary heap structure fundamentals", () => {
   });
 });
 
+test.describe("M20 heap operations and bottom-up build", () => {
+  test("TR10 derives sift-up, sift-down, and linear-time build-heap", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/heap-operations-and-build-heap");
+    await expect(page.getByRole("heading", { level: 1, name: "Heap Operations and Build-Heap", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Insert: append, then sift-up" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Extract-root: replace, then sift-down" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Build-heap: why bottom-up is O(n)" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Binary Heap & Priority Queue lab" })).toHaveAttribute("href", "/labs/binary-heap");
+  });
+
+  test("bottom-up build preset heapifies min and max arrays deterministically", async ({ page }) => {
+    await page.goto("/labs/binary-heap");
+    await page.getByRole("button", { name: "Load bottom-up build example" }).click();
+    await page.getByRole("button", { name: "Next" }).click();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText(/Bottom-up heap construction begins at the last non-leaf node/)).toBeVisible();
+
+    for (let step = 0; step < 50 && await page.getByText("Operation complete. The heap property is restored.", { exact: true }).count() === 0; step += 1) {
+      await page.getByRole("button", { name: "Next" }).click();
+    }
+    await expect(page.getByText("Operation complete. The heap property is restored.", { exact: true })).toBeVisible();
+    const minValues = (await page.locator(".heap-array span").allTextContents()).map((value) => Number(value.split(": ")[1]));
+    expect(minValues).toEqual([7, 18, 12, 42, 26, 35]);
+
+    await page.locator("#heap-mode").selectOption("max");
+    await page.getByRole("button", { name: "Next" }).click();
+    await page.getByRole("button", { name: "Next" }).click();
+    for (let step = 0; step < 50 && await page.getByText("Operation complete. The heap property is restored.", { exact: true }).count() === 0; step += 1) {
+      await page.getByRole("button", { name: "Next" }).click();
+    }
+    await expect(page.getByText("Operation complete. The heap property is restored.", { exact: true })).toBeVisible();
+    const maxValues = (await page.locator(".heap-array span").allTextContents()).map((value) => Number(value.split(": ")[1]));
+    expect(maxValues).toEqual([42, 18, 35, 7, 26, 12]);
+  });
+});
+
 test.describe("M7 graph traversal labs", () => {
   test("catalogue exposes BFS and DFS under Graphs", async ({ page }) => {
     await page.goto("/labs");
