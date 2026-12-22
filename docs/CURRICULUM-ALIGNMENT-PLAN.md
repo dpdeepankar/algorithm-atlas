@@ -138,7 +138,8 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | Existing milestone | Lab capability | Required lesson coverage before lab is marked instructionally complete |
 |---|---|---|
 | M5 | Bubble, Selection, Insertion Sort; Linear and Binary Search | F03–F05, F08–F10 |
-| M5.3 | Naive substring search | DS04 (with DS02 Arrays) |\n| DS05 | Singly linked-list pointer operations | DS01, F03, DS05 |\n| M14 branch | Hash table operations | DS02, F03, DS08–DS10 |
+| M5.3 | Naive substring search | DS04 (with DS02 Arrays) |
+| DS05 | Singly linked-list pointer operations | DS01, F03, DS05 |
 | M6 | Binary Search Tree construction and insertion visualisation | TR01–TR04 |
 | M7 | BFS and DFS | GR01–GR06 |
 | M8 | Dijkstra | GO01–GO03, TR09–TR11 |
@@ -237,4 +238,6 @@ The curriculum alignment work is complete when:
 - [ ] Reconcile current manifest records with the approved plan.
 - [x] Curriculum sequence and lesson standard approved; foundations F02–F12 published and mapped to the M5/M5.2 sorting/searching labs.
 - [x] Publish DS04 Strings with its naive substring-search lab.
-- [x] DS05 is published with its pointer-level lab.\n- [x] DS08 Hashing Fundamentals is published.\n- [ ] Complete DS09–DS10 lesson sources before integrating M14.
+- [x] DS05 is published with its pointer-level lab.
+- [x] DS08 Hashing Fundamentals is published.
+- [ ] Complete DS09–DS10 lesson sources before integrating M14.
