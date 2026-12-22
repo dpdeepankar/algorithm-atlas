@@ -1,0 +1,58 @@
+# Directed Acyclic Graphs
+
+A directed acyclic graph (DAG) is a directed graph with no directed cycle. DAGs model precedence and dependency constraints: build steps, data pipelines, package dependencies, and task workflows.
+
+## 1. Formal properties
+
+A directed graph is acyclic when no directed path of positive length returns to its starting vertex. A DAG has at least one source (a vertex with in-degree zero) and at least one sink (out-degree zero), unless it is empty.
+
+A DAG cannot contain a self-loop or a directed cycle of any length. It may contain multiple paths between two vertices and may be disconnected.
+
+## 2. Why dependencies form a DAG
+
+If edge u→v means “u must happen before v,” a directed cycle would imply u must precede itself through a chain of constraints. No valid execution order can satisfy that cycle. A DAG is therefore a prerequisite for a complete topological ordering.
+
+Be explicit about edge meaning. If an edge instead means “u depends on v,” the natural execution order may be the reverse of the edge direction.
+
+## 3. Structural theorem: every DAG has a source
+
+Assume a finite non-empty DAG has no source. Then every vertex has an incoming edge. Start at any vertex and repeatedly follow an incoming edge backwards. Because the graph is finite, some vertex must repeat. The repeated segment forms a directed cycle, contradicting acyclicity. Therefore at least one source exists.
+
+Removing a source and its outgoing edges leaves a smaller DAG. Repeating this process is the foundation of Kahn's topological sorting algorithm.
+
+## 4. Worked example
+
+Let edges be A→C, B→C, C→D, and C→E. A and B are sources; D and E are sinks. Either A or B can be first, and after both precede C, C can precede D and E. Multiple valid orders exist.
+
+Add D→A. Then A→C→D→A is a directed cycle. The dependency set is inconsistent and no topological order exists.
+
+## 5. DAGs versus trees
+
+A rooted tree has one parent for every non-root node and exactly one simple path between any two nodes. A DAG can have multiple parents and multiple distinct paths. A tree is a special acyclic connected graph when directions are ignored, but a general DAG is not a tree.
+
+## 6. Failure modes and operational concerns
+
+- Assuming every directed graph is acyclic.
+- Assuming a DAG has a unique topological order.
+- Confusing source and sink due to reversed dependency semantics.
+- Treating a graph with no cycle in one component as globally acyclic without checking other components.
+- Ignoring dependency changes that introduce a cycle.
+- Assuming acyclicity alone gives an execution schedule when additional resource or runtime constraints exist.
+
+## 7. Practice and mastery
+
+**Recall:** Define source, sink, and DAG.
+
+**Trace:** Identify sources and sinks in a disconnected DAG.
+
+**Derive:** Prove that every finite non-empty DAG contains a source.
+
+**Model:** Draw a CI pipeline as a DAG and specify edge direction. Introduce a circular dependency and explain why scheduling fails.
+
+**Defend:** Explain why a DAG can have multiple valid topological orders.
+
+## Further reading
+
+- Cormen et al., *Introduction to Algorithms*, topological sorting.
+- Princeton Algorithms, Directed acyclic graphs: https://algs4.cs.princeton.edu/42digraph/
+- MIT OpenCourseWare 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
