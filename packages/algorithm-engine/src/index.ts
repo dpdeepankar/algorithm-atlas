@@ -17,3 +17,5 @@ export * from "./linked-list";
 export * from "./hash-table";
 export * from "./avl-tree";
 export * from "./red-black-tree";
+
+export * from "./trie";
