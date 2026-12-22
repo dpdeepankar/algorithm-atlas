@@ -363,6 +363,32 @@ test.describe("M18 red-black trees and insertion repair", () => {
   });
 });
 
+test.describe("M19 binary heap structure fundamentals", () => {
+  test("TR09 teaches complete shape, heap order, and links to the heap lab", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/binary-heaps");
+    await expect(page.getByRole("heading", { level: 1, name: "Binary Heaps", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "The complete binary-tree shape invariant" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "The heap-order invariant" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Binary Heap & Priority Queue lab" })).toHaveAttribute("href", "/labs/binary-heap");
+  });
+
+  test("structure preset exposes complete-tree array indices for min and max heaps", async ({ page }) => {
+    await page.goto("/labs/binary-heap");
+    await page.getByRole("button", { name: "Load valid heap structure" }).click();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByRole("group", { name: "min heap tree" })).toBeVisible();
+    await expect(page.locator(".heap-node").first().getByText("7", { exact: true })).toBeVisible();
+    await expect(page.locator(".heap-array").getByText("0: 7")).toBeVisible();
+    await expect(page.getByText(/parent = ⌊\(i − 1\) \/ 2⌋, left = 2i \+ 1, right = 2i \+ 2/)).toBeVisible();
+
+    await page.locator("#heap-mode").selectOption("max");
+    await expect(page.getByRole("heading", { name: "Parent ≥ children" })).toBeVisible();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.locator(".heap-node").first().getByText("42", { exact: true })).toBeVisible();
+    await expect(page.locator(".heap-array").getByText("0: 42")).toBeVisible();
+  });
+});
+
 test.describe("M7 graph traversal labs", () => {
   test("catalogue exposes BFS and DFS under Graphs", async ({ page }) => {
     await page.goto("/labs");
