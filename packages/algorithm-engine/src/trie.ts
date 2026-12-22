@@ -112,7 +112,7 @@ export function createTrieTrace(operations: TrieOperation[]): VisualizationTrace
       for (const character of word) {
         if (!current) throw new Error("Trie invariant violated: current node is missing.");
         comparisons += 1;
-        let childId = current.children.find((id) => findNode(id)?.character === character);
+        let childId = childIndex.get(current.id)?.get(character);
         if (childId) {
           const child = findNode(childId);
           if (!child) throw new Error("Trie invariant violated: child reference is missing.");
