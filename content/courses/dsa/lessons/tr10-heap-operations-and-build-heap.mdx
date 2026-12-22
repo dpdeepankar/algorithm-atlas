@@ -1,0 +1,136 @@
+# Heap Operations and Build-Heap
+
+TR09 established the complete-tree shape and heap-order invariant. This lesson derives the operations that maintain them: insert, peek, extract-root, sift-up, sift-down, and bottom-up build-heap.
+
+The key engineering insight is that a heap update changes one element and repairs one ancestor/descendant path. The surprising result is that building a heap from an arbitrary array takes O(n), not O(n log n).
+
+## 1. Repair one violated edge at a time
+
+For a min-heap, every parent must be no greater than its children. Suppose one value is inserted at the next free array index. Completeness is preserved automatically because the new position is the next level-order slot. Only the edge between the new node and its parent may violate heap order.
+
+This suggests a local repair: compare the new node with its parent and swap while the child has higher priority. The procedure is called **sift-up** or **bubble-up**.
+
+For a max-heap, reverse the comparison. Keep the shape logic identical and parameterise only the priority relation.
+
+## 2. Insert and sift-up
+
+To insert x:
+1. Append x to the array. This is the next complete-tree leaf position.
+2. Set i to the appended index.
+3. While i is not the root, compute p = floor((i−1)/2).
+4. If the parent already has priority, stop.
+5. Otherwise swap parent and child, then continue from p.
+
+The invariant during repair is that every subtree not on the moving node's path is already a valid heap. A swap can only move the possible violation one level upward. When the loop stops, either the node is the root or its parent has at least as much priority. All child subtrees remain heaps, so the whole structure is valid.
+
+The path length is at most the heap height, O(log n). Appending is amortized O(1) for a dynamic array, so insertion is O(log n) worst-case.
+
+## 3. Peek
+
+Peek returns the root without changing the array. For a min-heap it returns the minimum; for a max-heap it returns the maximum.
+
+\[
+peek(H)=H[0]
+\]
+
+The operation is O(1). An empty heap has no root, so the API must define whether it returns an optional value, a sentinel, or an error. Do not let an arbitrary numeric sentinel collide with valid keys.
+
+## 4. Extract-root and sift-down
+
+To remove the minimum from a min-heap:
+1. Save the root value as the result.
+2. Remove the last array element.
+3. If the heap is not empty, move that last value to index zero.
+4. Compare it with its existing children.
+5. Swap it with the higher-priority child if heap order is violated.
+6. Continue until it outranks both children or reaches a leaf.
+
+Why choose the higher-priority child? In a min-heap, suppose the parent is 8 and its children are 4 and 3. Swapping with 4 would leave 3 above 4's parent, so the parent-child invariant would still fail. Swapping with the smaller child, 3, is the only local choice that can restore the edge at the current level while preserving the possibility of repairing the next level.
+
+At each iteration, the only possible violation moves downward along one path. Sift-down is O(log n). Extract-root is therefore O(log n), excluding the result handling.
+
+## 5. Why local repair is sufficient
+
+Sift-up starts from a leaf whose child subtrees are already heaps. Sift-down starts at the root after replacing it with the last leaf value; the subtrees below the root remain heaps. Both algorithms exploit this precondition.
+
+A frequent implementation error is to swap with the left child unconditionally. The selected child must be the one with higher priority among the children that actually exist. Another error is to read a missing right child as if it were a real value. Check bounds before comparing.
+
+## 6. Bottom-up build-heap
+
+A naïve approach inserts n values one by one. Each insertion may cost O(log n), giving O(n log n).
+
+A better approach starts with the array already in complete-tree order and repairs internal nodes from the last parent back to the root:
+
+\[
+for\ i=\left\lfloor\frac{n}{2}\right\rfloor-1\ down\ to\ 0:\ siftDown(i)
+\]
+
+Leaves need no work because a one-node subtree is already a heap. When a node is processed, its child subtrees have already been made into heaps, so sift-down's precondition holds.
+
+## 7. Derive O(n), not O(n log n)
+
+The loose argument “there are O(n) nodes and each sift-down is O(log n)” gives O(n log n), but it ignores how many nodes can actually move far.
+
+A node at height h above the leaves can move down at most h levels. In a complete binary tree, the number of nodes at height h is at most approximately n / 2^(h+1). Therefore, the total work is bounded by:
+
+\[
+T(n) \leq n\sum_{h=0}^{\lfloor\log n\rfloor}\frac{h}{2^{h+1}}
+\]
+
+The infinite series converges:
+
+\[
+\sum_{h=0}^{\infty}\frac{h}{2^{h+1}}=1
+\]
+
+Hence T(n) = O(n). Since every input element must be considered, the lower bound is Ω(n), so bottom-up build-heap is Θ(n).
+
+This is a useful example of why multiplying the worst-case cost of one operation by the number of elements can be too pessimistic. Most nodes are close to the leaves and can move only a small distance.
+
+## 8. Complexity summary
+
+| Operation | Worst-case time | Key reason |
+|---|---:|---|
+| Peek | O(1) | Read root |
+| Insert | O(log n) | Sift-up along height |
+| Extract-root | O(log n) | Sift-down along height |
+| Build-heap | Θ(n) | Sum of bounded downward movement by node height |
+| Search arbitrary key | O(n) | Heap order is not global sorting |
+
+The array uses O(n) storage. Sift-up and sift-down use O(1) auxiliary space when implemented iteratively; recursive versions use O(log n) call-stack space.
+
+## 9. Edge cases and implementation discipline
+
+Test:
+- Empty and singleton heaps.
+- Two elements, where only the left child exists.
+- Duplicate values.
+- Negative values and numeric extremes allowed by the API.
+- Already valid heaps and reverse-ordered arrays.
+- Min and max modes.
+- Extracting until empty.
+- Building arrays of sizes around powers of two.
+
+Keep the comparison policy in one helper such as higherPriority(a, b). This avoids scattering min/max branches throughout the algorithm and makes the repair logic easier to audit.
+
+## 10. Interactive heap lab
+
+Use the Binary Heap & Priority Queue lab linked from this lesson. Step through insertion, sift-up, peek, extract-root, and build-heap. Compare min-heap and max-heap modes. Watch how the array indices encode the tree without explicit node pointers.
+
+## 11. Practice and mastery
+
+**Recall:** What precondition makes sift-up correct? What precondition makes sift-down correct?
+
+**Trace:** Starting from [2, 6, 4, 10, 8, 7], insert 1 into a min-heap. Show every swap.
+
+**Derive:** Explain why build-heap begins at floor(n/2)−1 and why the total work is Θ(n).
+
+**Implement:** Implement iterative sift-down with a bounds check for each child and a shared min/max priority predicate.
+
+**Defend:** A workload inserts millions of jobs and extracts the earliest deadline frequently. Compare repeated insertion with batch build-heap when the initial workload arrives as a batch.
+
+## Further reading
+
+- Cormen, Leiserson, Rivest, and Stein, *Introduction to Algorithms*, BUILD-MAX-HEAP and heap operations.
+- Open Data Structures, *Heaps*: https://opendatastructures.org/
+- MIT OpenCourseWare 6.006, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
