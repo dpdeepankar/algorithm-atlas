@@ -855,6 +855,18 @@ describe("binary heap trace engine", () => {
     expect(trace.events.filter((event) => event.type === "extract-node").map((event) => event.model.extractedValue)).toEqual([1, 2, 4]);
   });
 
+  it("builds a 31-element heap within a linear comparison budget", async () => {
+    const { createHeapTrace } = await import("../../../packages/algorithm-engine/src");
+    const values = Array.from({ length: 31 }, (_, index) => 31 - index);
+    const trace = createHeapTrace("min", [{ type: "build", values }]);
+    expect(trace.comparisons).toBeLessThan(3 * values.length);
+    for (let index = 1; index < trace.finalModel.values.length; index += 1) {
+      const parent = Math.floor((index - 1) / 2);
+      expect(trace.finalModel.values[parent]).toBeLessThanOrEqual(trace.finalModel.values[index]);
+    }
+    expect(values).toEqual(Array.from({ length: 31 }, (_, index) => 31 - index));
+  });
+
   it("supports duplicate and negative values deterministically", async () => {
     const { createHeapTrace } = await import("../../../packages/algorithm-engine/src");
     const trace = createHeapTrace("max", [
