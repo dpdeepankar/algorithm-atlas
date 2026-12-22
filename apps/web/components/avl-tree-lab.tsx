@@ -65,7 +65,7 @@ function AVLTreeView({ model, focusedNodeIds }: { model: TreeVisualizationModel;
           if (!point) return null;
           const focused = focusedNodeIds.includes(node.id);
           return (
-            <g key={node.id} className={focused ? "tree-node tree-node-focused" : "tree-node"}>
+            <g key={node.id} className={focused ? "tree-node is-focused" : "tree-node"}>
               <circle cx={point.x} cy={point.y} r="23" />
               <text x={point.x} y={point.y + 5} textAnchor="middle">{node.value}</text>
               <text className="tree-node-meta" x={point.x} y={point.y + 42} textAnchor="middle">BF {layout.balanceFactors.get(node.id)}</text>
