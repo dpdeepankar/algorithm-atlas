@@ -1,0 +1,197 @@
+# Red-Black Trees
+
+## Why another balanced search tree?
+
+A binary search tree (BST) gives logarithmic search only when its height stays logarithmic. Sorted insertion can turn it into a chain, making search, insertion, and deletion linear. AVL trees solve this with a strict local height constraint. Red-black trees use a different strategy: they constrain the distribution of black nodes along every root-to-leaf path.
+
+A red-black tree is a binary search tree whose nodes carry one extra bit of metadata: a colour, red or black. That single bit is enough to guarantee logarithmic height while allowing a less rigid balance than AVL.
+
+This lesson derives the invariants and insertion repair. Deletion repair is deliberately outside this lesson because its cases are a separate, substantial algorithm.
+
+## The five invariants
+
+Use the conventional model in which every absent child is represented by a shared conceptual NIL leaf. NIL leaves are black. Implementations may use explicit sentinel objects or null references with helper functions that treat null as black.
+
+A red-black tree satisfies:
+
+1. Every internal node is either red or black.
+2. The root is black.
+3. Every NIL leaf is black.
+4. A red node has only black children. Equivalently, no root-to-leaf path contains two consecutive red nodes.
+5. For every node, every path from that node to a descendant NIL leaf contains the same number of black nodes.
+
+Invariant 5 is the **black-height property**. Define the black-height of a node as the number of black nodes on any path from (but not including) that node down to a NIL leaf. Because of invariant 5, this number is well-defined.
+
+The BST ordering invariant remains in force: every key in a node's left subtree is smaller, and every key in its right subtree is larger. Colour rules do not replace ordering rules.
+
+## Why these rules bound the height
+
+Let the root have black-height b and let a longest root-to-NIL path contain h internal nodes.
+
+Because a red node cannot have a red child, red nodes cannot be adjacent on this path. Therefore at least half of the internal nodes on the path are black, so:
+
+[
+h leq 2b
+]
+
+A subtree with black-height b contains at least (2^b - 1) internal nodes. The minimum occurs when every black node has two children and the red nodes needed between black levels do not increase the minimum black-node count. Thus, for a tree with n internal nodes:
+
+[
+n geq 2^b - 1
+]
+
+Rearrange:
+
+[
+b leq log_2(n+1)
+]
+
+Combining the inequalities gives:
+
+[
+h leq 2log_2(n+1) = O(log n)
+]
+
+This is the key guarantee. The tree need not be perfectly balanced. The invariants merely prevent it from becoming too tall.
+
+## Insertion: ordinary BST placement, then repair
+
+A new key is first inserted exactly as in a BST. The new node is coloured red.
+
+Why red? Adding a red node does not increase the black count on any root-to-leaf path, so it cannot violate the black-height property. It may create a red-parent/red-child violation, which is repaired locally.
+
+If the new node is the root, recolour it black. Otherwise inspect its parent:
+
+- If the parent is black, no red-parent violation exists. Insertion repair is finished.
+- If the parent is red, the grandparent must exist and be black. Inspect the uncle, the grandparent's other child.
+
+There are three cases, plus their mirror image.
+
+## Case 1: red uncle, recolour
+
+The parent and uncle are both red.
+
+- Recolour the parent black.
+- Recolour the uncle black.
+- Recolour the grandparent red.
+- Continue repair from the grandparent.
+
+This removes the local red-red violation. It may move the violation one level upward, which is why the loop continues.
+
+The black-height property is preserved: paths that previously passed through the black grandparent now pass through a red grandparent and one newly black child.
+
+## Case 2: black uncle and inner shape
+
+The uncle is black and the inserted node forms an inner bend:
+
+- Left-right: the parent is the grandparent's left child and the inserted node is the parent's right child.
+- Right-left: the parent is the grandparent's right child and the inserted node is the parent's left child.
+
+Rotate at the parent to convert the inner shape into an outer shape. Case 2 is a preparation step; it does not finish the repair by itself.
+
+## Case 3: black uncle and outer shape
+
+The uncle is black and the shape is outer:
+
+- Left-left: recolour the parent black and grandparent red, then rotate right at the grandparent.
+- Right-right: recolour the parent black and grandparent red, then rotate left at the grandparent.
+
+The rotation restores the red-parent rule without changing the inorder key sequence or black-height property.
+
+Finally, force the root to black. This may increase the black-height of every root-to-leaf path by one, which is safe because it increases all paths equally.
+
+## A complete insertion trace
+
+Use the interactive explorer to insert a short sequence. Watch each comparison, the initial red insertion, the uncle inspection, recolouring, and rotations. Pause after every event and answer:
+
+- Which invariant was broken by the insertion?
+- Which case applies, and why?
+- Does the operation change the black-height of every path equally?
+- Which pointers change during a rotation?
+- Why does inorder traversal still produce sorted keys?
+
+The visualizer omits explicit NIL objects to keep the picture readable. Every missing child is still treated as a black NIL leaf by the algorithm.
+
+## Complexity
+
+The height bound is logarithmic, so ordinary BST search and insertion traversal take (O(log n)).
+
+Insertion repair moves upward through at most the tree height. Each iteration performs constant work. The standard insertion algorithm performs at most two rotations; recolouring may propagate upward across (O(log n)) ancestors.
+
+| Operation | Time | Reason |
+|---|---:|---|
+| Search | (O(log n)) | Tree height is logarithmic |
+| Insert | (O(log n)) | BST descent plus upward repair |
+| Rotations during insert | (O(1)) count | At most two rotations |
+| Recolouring during insert | (O(log n)) | May propagate to the root |
+| Storage | (O(n)) | One node and colour bit per key |
+
+The rotation count is not the same as total repair work. A common mistake is to claim insertion repair is constant time because it performs at most two rotations. Recolouring can still travel to the root.
+
+## Red-black versus AVL
+
+Both structures guarantee (O(log n)) search, insertion, and deletion when fully implemented. Their balance policies differ.
+
+| Property | AVL | Red-black |
+|---|---|---|
+| Balance rule | Subtree heights differ by at most one | Colour and black-height invariants |
+| Search height | Tighter | Can be taller, but logarithmic |
+| Insert repair | One local rebalance at the first unbalanced ancestor | Recolouring can propagate; at most two rotations |
+| Update trade-off | More rigid balance | More flexible balance |
+| Typical appeal | Search-heavy workloads | General-purpose ordered maps and sets |
+
+Do not turn this into a universal performance ranking. Actual performance depends on workload, implementation, memory layout, and hardware. The useful design distinction is stricter height balance versus a looser colour-based guarantee.
+
+## Correctness obligations
+
+A correct insertion implementation must preserve all of the following after every completed insertion:
+
+1. BST ordering and parent/child pointer consistency.
+2. Every node has a valid red or black colour.
+3. The root is black.
+4. No red node has a red child.
+5. Every path from a node to a descendant NIL leaf has equal black-height.
+
+A rotation must preserve the inorder sequence. Recolouring must preserve equal black-height. Case 1 moves a possible red-red violation upward; Cases 2 and 3 transform and eliminate it. The final root recolouring restores invariant 2.
+
+## Failure modes and implementation details
+
+- Treating null as red breaks the proof. Missing children must behave as black NIL leaves.
+- Forgetting the mirrored cases causes failures for right-side insertions.
+- Recolouring without checking the uncle's colour applies the wrong repair.
+- A rotation must update the old parent's child link, the promoted node's parent, the pivot's parent, and the transferred middle subtree's parent.
+- Root recolouring is mandatory, including after recolouring propagates to the root.
+- Duplicate-key policy must be explicit. This implementation ignores duplicate insertions.
+- Red-black deletion is not just insertion in reverse. Its repair cases account for a black-height deficit and are intentionally deferred.
+
+## Assessment
+
+### Recall
+
+1. State the five red-black invariants.
+2. Define black-height precisely.
+3. Why are NIL leaves black?
+
+### Derivation
+
+1. Derive (h leq 2log_2(n+1)) from the red-node adjacency restriction and the minimum-node bound.
+2. Explain why a newly inserted node is red rather than black.
+3. Explain why Case 1 may propagate a violation but Cases 2 and 3 resolve the local configuration.
+
+### Trace
+
+Insert the sequence (41, 38, 31, 12, 19, 8). Record the parent, uncle, grandparent, case, recolourings, and rotations after each insertion. Verify all five invariants at the end.
+
+### Implementation
+
+Implement insertion with null children treated as black sentinels. Test ascending, descending, duplicate-heavy, and alternating insertion orders. Verify BST ordering, parent pointers, root colour, red-parent constraints, and equal black-height after every insertion, not only at the end.
+
+### Defence
+
+A workload performs many ordered lookups and frequent inserts. Compare AVL and red-black trees. State what can be guaranteed from the invariants, what depends on implementation and workload, and why asymptotic complexity alone does not settle the choice.
+
+## Further reading
+
+- Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein, *Introduction to Algorithms*, chapter on red-black trees.
+- Robert Sedgewick and Kevin Wayne, *Algorithms*, balanced search trees material.
+- MIT OpenCourseWare, 6.006 Introduction to Algorithms, search trees and balancing lectures.
