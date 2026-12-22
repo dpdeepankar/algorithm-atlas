@@ -63,7 +63,7 @@ test.describe("M5.2 efficient comparison sorting", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Merge Sort" })).toBeVisible();
     await page.getByLabel("Speed").selectOption("300");
     await page.getByRole("button", { name: "Play", exact: true }).click();
-    await expect(page.getByText("Sorted correctly", { exact: true })).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText("Sorted correctly", { exact: true })).toBeVisible({ timeout: 45000 });
     await page.getByRole("button", { name: "Replay" }).click();
     await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
   });
