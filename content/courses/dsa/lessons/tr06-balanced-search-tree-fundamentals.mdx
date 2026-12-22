@@ -153,7 +153,13 @@ A balancing implementation has more to prove than "the tree looks shorter." Afte
 
 A few successful examples cannot establish these properties. Tests should include monotone insertion, alternating extremes, repeated deletion, root replacement, and sequences that trigger every balancing repair case. Property-based checks can validate ordering and structural invariants after every operation; mathematical reasoning is still needed to establish the height theorem.
 
-## 10. Practice and mastery
+## 10. Interactive height explorer
+
+Open the [Binary Search Tree lab](/labs/binary-search-tree) and use **Load balanced order** and **Load sorted order**. Compare the actual edge-height with the minimum possible height for the current node count. Step through the insertion trace and observe that the BST ordering invariant remains valid in both shapes, even though the operation cost differs.
+
+The explorer demonstrates the height problem; it does not implement AVL or red-black balancing. Those repair algorithms belong to TR07 and TR08.
+
+## 11. Practice and mastery
 
 **Recall**
 
