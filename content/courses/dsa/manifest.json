@@ -332,7 +332,7 @@
         "dsa-lesson-f06"
       ],
       "contentPath": "courses/dsa/lessons/f07-recurrence-relations.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-f08",
@@ -417,7 +417,7 @@
         "dsa-lesson-f07"
       ],
       "contentPath": "courses/dsa/lessons/f11-divide-and-conquer.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-f12",
@@ -439,7 +439,7 @@
         "dsa-lesson-f11"
       ],
       "contentPath": "courses/dsa/lessons/f12-efficient-comparison-sorting.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ds01",

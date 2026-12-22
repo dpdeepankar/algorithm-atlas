@@ -1,0 +1,101 @@
+# Recurrence Relations
+
+A recurrence describes a cost or value in terms of smaller instances. It connects recursive code to a complexity bound. Counting only work in the current function misses work performed by recursive calls.
+
+## 1. From code to a recurrence
+
+Suppose an algorithm splits an input into two equal halves, solves both, then spends linear time combining the results:
+
+\[
+T(n)=2T(n/2)+cn,\quad T(1)=d.
+\]
+
+The first term is the cost of two recursive subproblems; the second is work outside those calls. Derive both terms from the code before solving the recurrence.
+
+## 2. Expansion and recursion trees
+
+Expand:
+
+\[
+\begin{aligned}
+T(n)&=2T(n/2)+cn\\
+&=4T(n/4)+2cn\\
+&=8T(n/8)+3cn\\
+&=2^iT(n/2^i)+icn.
+\end{aligned}
+\]
+
+The leaves occur at depth \(\log_2 n\). There are n leaves, and each level contributes cn work. Therefore total work is \(\Theta(n\log n)\).
+
+A recursion tree asks two questions at each level: how many subproblems exist, and how much work does each level perform?
+
+## 3. Substitution method
+
+Substitution proves a proposed bound by induction. For the recurrence above, assume for smaller inputs that \(T(n/2)\leq k(n/2)\log_2(n/2)\). Then
+
+\[
+T(n)\leq kn(\log_2 n-1)+cn
+=kn\log_2 n +(c-k)n.
+\]
+
+Choose k at least c and increase it if needed to cover base cases. This establishes the upper bound. A matching lower-bound argument establishes \(\Theta(n\log n)\).
+
+If the algebra does not close, strengthen the inductive hypothesis rather than pretending the proof worked.
+
+## 4. Master Theorem
+
+For recurrences of the form
+
+\[
+T(n)=aT(n/b)+f(n),\quad a\geq1,\ b>1,
+\]
+
+compare f(n) with \(n^{\log_b a}\).
+
+1. If \(f(n)=O(n^{\log_b a-\epsilon})\) for some positive epsilon, then \(T(n)=\Theta(n^{\log_b a})\).
+2. If \(f(n)=\Theta(n^{\log_b a}\log^k n)\) for k at least zero, then \(T(n)=\Theta(n^{\log_b a}\log^{k+1}n)\).
+3. If \(f(n)=\Omega(n^{\log_b a+\epsilon})\) and the regularity condition \(a f(n/b)\leq c f(n)\) holds for some constant c below one and sufficiently large n, then \(T(n)=\Theta(f(n))\).
+
+The theorem applies only when its assumptions hold. Unequal subproblem sizes, irregular partitions, and multiple different subproblem sizes may require another method.
+
+## 5. Common patterns
+
+- Binary search: \(T(n)=T(n/2)+\Theta(1)=\Theta(\log n)\).
+- Merge sort: \(T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)\).
+- Balanced divide-and-conquer with constant combine work: \(T(n)=2T(n/2)+\Theta(1)=\Theta(n)\).
+- Degenerate quicksort: \(T(n)=T(n-1)+\Theta(n)=\Theta(n^2)\).
+
+The same algorithm family can have different recurrences depending on partition quality. Never quote one complexity without stating assumptions.
+
+## 6. Time is not stack space
+
+Total work and maximum active call depth are different quantities. A recursive algorithm may perform \(\Theta(n\log n)\) work but use \(\Theta(\log n)\) stack space if recursion is balanced. A linear chain of calls can use \(\Theta(n)\) stack space.
+
+Account separately for total work, maximum active calls, and temporary arrays.
+
+## 7. Failure modes
+
+- Omitting combine or partition work.
+- Counting calls but ignoring their input sizes.
+- Applying the Master Theorem when its form or regularity condition does not hold.
+- Confusing total recursion-tree nodes with maximum depth.
+- Quoting average-case bounds without an input or pivot model.
+- Ignoring base cases and floor/ceiling details in a proof.
+
+## 8. Practice and assessment
+
+**Recall:** What does each term in aT(n/b)+f(n) represent? Distinguish total work from maximum recursion depth.
+
+**Trace:** Expand T(n)=2T(n/2)+n for three levels. Draw the recursion tree for T(n)=T(n/2)+1.
+
+**Derive:** Solve T(n)=2T(n/2)+n using a recursion tree; solve T(n)=T(n/2)+1 using expansion; explain why T(n)=T(n-1)+n is quadratic.
+
+**Implement:** Write recursive binary search and merge sort. Annotate the recurrence and separately state auxiliary and stack space.
+
+**Defend:** An algorithm makes three calls on inputs of size n/3 and does linear extra work. Derive its recurrence and identify the Master Theorem case.
+
+## Further reading
+
+- MIT OpenCourseWare, 6.006 Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein: recurrence analysis and divide-and-conquer.
+- Algorithm Design, Kleinberg and Tardos: recursive algorithm analysis.

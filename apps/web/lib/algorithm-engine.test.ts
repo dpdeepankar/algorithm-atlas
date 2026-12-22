@@ -11,7 +11,7 @@ function permutations(values: number[]): number[][] {
 }
 
 describe("sorting trace engine", () => {
-  it.each(["bubble-sort", "selection-sort", "insertion-sort"] as const)(
+  it.each(["bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quick-sort"] as const)(
     "%s sorts values without mutating the caller input",
     (algorithm) => {
       const original = [...input];
@@ -25,7 +25,7 @@ describe("sorting trace engine", () => {
     },
   );
 
-  it.each(["bubble-sort", "selection-sort", "insertion-sort"] as const)(
+  it.each(["bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quick-sort"] as const)(
     "%s sorts every permutation of five distinct values",
     (algorithm) => {
       for (const permutation of permutations([1, 2, 3, 4, 5])) {
@@ -33,6 +33,22 @@ describe("sorting trace engine", () => {
       }
     },
   );
+
+  it.each(["merge-sort", "quick-sort"] as const)("%s handles duplicate, sorted, reverse-sorted, and negative values", (algorithm) => {
+    const cases = [
+      [4, 1, 4, -2, 0, 1],
+      [1, 2, 3, 4, 5, 6],
+      [6, 5, 4, 3, 2, 1],
+      [7, 7, 7, 7, 7],
+    ];
+    for (const values of cases) {
+      const original = [...values];
+      const trace = createSortingTrace(algorithm, values);
+      expect(trace.result).toEqual([...values].sort((a, b) => a - b));
+      expect(values).toEqual(original);
+      expect(trace.events.at(-1)?.type).toBe("complete");
+    }
+  });
 
   it("produces deterministic event sequences", () => {
     expect(createSortingTrace("insertion-sort", input)).toEqual(

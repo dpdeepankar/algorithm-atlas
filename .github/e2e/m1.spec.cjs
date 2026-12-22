@@ -106,8 +106,8 @@ test.describe("M3 learner progress and bookmarks", () => {
     await expect(page.getByRole("button", { name: "Completed" })).toHaveAttribute("aria-pressed", "true");
 
     await page.goto("/courses/dsa");
-    await expect(page.getByText("1 of 18 lessons completed")).toBeVisible();
-    await expect(page.getByRole("progressbar", { name: "Published lessons completed" })).toHaveAttribute("aria-valuenow", "6");
+    await expect(page.getByText("1 of 21 lessons completed")).toBeVisible();
+    await expect(page.getByRole("progressbar", { name: "Published lessons completed" })).toHaveAttribute("aria-valuenow", "5");
   });
 
   test("bookmarks persist, appear in the saved lessons page, and can be removed", async ({ page }) => {
