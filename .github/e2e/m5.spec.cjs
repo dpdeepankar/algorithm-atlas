@@ -427,6 +427,34 @@ test.describe("M20 heap operations and bottom-up build", () => {
   });
 });
 
+test.describe("M21 priority queue ADT and workload", () => {
+  test("TR11 distinguishes the priority queue ADT from its heap implementation", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/priority-queues");
+    await expect(page.getByRole("heading", { level: 1, name: "Priority Queues", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "The priority queue contract" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Priority queue is an ADT, heap is an implementation" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Binary Heap & Priority Queue lab" })).toHaveAttribute("href", "/labs/binary-heap");
+  });
+
+  test("priority queue workload exposes peek and extract semantics", async ({ page }) => {
+    await page.goto("/labs/binary-heap");
+    await page.getByRole("button", { name: "Load priority queue workload" }).click();
+    const messages = [];
+    for (let step = 0; step < 100; step += 1) {
+      const message = await page.locator(".lab-event-message").innerText();
+      messages.push(message);
+      const result = await page.locator(".heap-result").innerText();
+      if (result.includes("Last result: 5") && message === "Operation complete. The heap property is restored.") break;
+      await page.getByRole("button", { name: "Next" }).click();
+    }
+    expect(messages.some((message) => message.includes("Peek returns root 10"))).toBe(true);
+    expect(messages.some((message) => message.includes("Peek returns root 5"))).toBe(true);
+    await expect(page.locator(".heap-result")).toContainText("Last result: 5");
+    const values = (await page.locator(".heap-array span").allTextContents()).map((value) => Number(value.split(": ")[1]));
+    expect(values).toEqual([30, 40]);
+  });
+});
+
 test.describe("M7 graph traversal labs", () => {
   test("catalogue exposes BFS and DFS under Graphs", async ({ page }) => {
     await page.goto("/labs");
