@@ -1,0 +1,64 @@
+# Recursion and the call stack
+
+Recursion solves a problem by reducing it to smaller instances of the same problem. It is a control-flow technique with a termination obligation and a memory cost.
+
+## 1. The recursive contract
+
+A recursive procedure needs a base case, a progress measure that moves toward it, and a recursive step that preserves the contract.
+
+For the sum of the first n non-negative integers:
+\[
+S(n)=\begin{cases}0 & n=0\\n+S(n-1)&n>0.\end{cases}
+\]
+Each call is on a strictly smaller input.
+
+## 2. Derive before coding
+
+For factorial, the domain is non-negative integers. The empty product gives 0! = 1.
+
+```text
+FACTORIAL(n):
+    require n is an integer and n >= 0
+    if n == 0: return 1
+    return n * FACTORIAL(n - 1)
+```
+
+Without the precondition, negative inputs recurse forever.
+
+## 3. The call stack
+
+Each active call has parameters, locals, a return location, and runtime bookkeeping. FACTORIAL(4) descends 4 → 3 → 2 → 1 → 0, then unwinds to 24. Maximum active depth is Θ(n), so stack space is Θ(n), even though the arithmetic work is Θ(n).
+
+## 4. Correctness and termination
+
+Use induction. At n=0, the result is 1=0!. Assume the call returns (n−1)!; multiplying by n returns n!. Termination follows because a non-negative integer decreases by one per call.
+
+## 5. Recursion versus iteration
+
+Loops can express repeated reduction without one language-level frame per iteration. Recursion naturally expresses tree-shaped subproblems, but deep recursion can exhaust a runtime stack. Tail-call optimisation is runtime-dependent; never assume it.
+
+## 6. Failure modes
+
+- Missing or unreachable base case.
+- Recursive calls that do not reduce a well-founded measure.
+- Incorrect reduction that skips inputs.
+- Recomputing subproblems unnecessarily.
+- Stack overflow on deep input.
+- Confusing recurrence time with recursion-stack space.
+
+## 7. Practice and assessment
+
+**Recall:** Define base case, recursive step, and progress measure.
+
+**Trace:** Draw the active stack for FACTORIAL(5), then the return sequence.
+
+**Derive:** Prove the sum recurrence by induction and state a decreasing termination measure.
+
+**Implement:** Write recursive and iterative factorial and tree-size functions. Validate negative inputs.
+
+**Defend:** Explain when an explicit stack is safer than recursion and why tail recursion does not guarantee constant stack space.
+
+## Further reading
+
+- MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- *Introduction to Algorithms*, Cormen et al., recursion and recurrences.

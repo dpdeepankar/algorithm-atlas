@@ -138,7 +138,7 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | Existing milestone | Lab capability | Required lesson coverage before lab is marked instructionally complete |
 |---|---|---|
 | M5 | Bubble, Selection, Insertion Sort; Linear and Binary Search | F03–F05, F08–F10 |
-| M6 | Binary Search Tree | TR01–TR05 |
+| M6 | Binary Search Tree construction and insertion visualisation | TR01–TR04 |
 | M7 | BFS and DFS | GR01–GR06 |
 | M8 | Dijkstra | GO01–GO03, TR09–TR11 |
 | M9 | Bellman-Ford | GO01–GO02, GO04 |
@@ -200,7 +200,7 @@ Recommended paired delivery sequence:
 
 1. Complete and review the foundations lessons F02–F12, preserving the existing F01 and correctness lesson where suitable.
 2. Complete linear data structure lessons DS01–DS10, then align and validate the M14 branch.
-3. Complete tree lessons TR01–TR11, then review M6 and M13 against the final teaching material.
+3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. Complete TR09–TR11 before marking M13 instructionally complete. TR05–TR08 and TR12 remain subsequent tree-curriculum work.
 4. Complete graph fundamentals and traversal lessons GR01–GR09, then review M7 and M12.
 5. Complete graph optimisation lessons GO01–GO09, then review M8–M11.
 6. Complete Module 6 and plan additional labs only where interaction adds real learning value.

@@ -382,3 +382,26 @@ test.describe("M13 binary heap lab", () => {
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
   });
 });
+
+
+test.describe("M6 tree lessons and BST lab", () => {
+  test("BST lesson links to its interactive lab", async ({page}) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/binary-search-trees");
+    await expect(page.getByRole("heading",{level:1,name:"Binary Search Trees",exact:true})).toBeVisible();
+    await expect(page.getByRole("link",{name:"Binary Search Tree lab"})).toHaveAttribute("href","/labs/binary-search-tree");
+  });
+  test("BST lab steps, handles duplicates, and fits narrow viewports", async ({page}) => {
+    await page.setViewportSize({width:375,height:812});
+    await page.goto("/labs/binary-search-tree");
+    await expect(page.getByRole("heading",{level:1,name:"Binary Search Tree"})).toBeVisible();
+    await page.getByRole("button",{name:"Next"}).click();
+    await expect(page.getByText("Step 1 /",{exact:false})).toBeVisible();
+    await page.getByLabel("Value to insert").fill("50");
+    await page.getByRole("button",{name:"Insert value"}).click();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button",{name:"Play",exact:true}).click();
+    await expect(page.getByText(/already exists\. Duplicate insertion is ignored\./)).toBeVisible({timeout:10000});
+    const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport+1);
+  });
+});
