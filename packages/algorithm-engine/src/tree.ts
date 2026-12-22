@@ -6,6 +6,7 @@ import type {
 } from "./types";
 
 const MAX_TREE_NODES = 15;
+const MAX_DELETE_OPERATIONS = 15;
 
 function cloneModel(model: TreeVisualizationModel): TreeVisualizationModel {
   return {
@@ -15,12 +16,12 @@ function cloneModel(model: TreeVisualizationModel): TreeVisualizationModel {
   };
 }
 
-function validateValues(values: number[]): number[] {
+function validateValues(values: number[], label: string, maximum: number): number[] {
   if (!Array.isArray(values) || values.length === 0) {
     throw new Error("Provide at least one value to build a tree.");
   }
-  if (values.length > MAX_TREE_NODES) {
-    throw new Error("A tree trace can contain at most 15 inserted values.");
+  if (values.length > maximum) {
+    throw new Error("A tree trace can contain at most " + maximum + " " + label + ".");
   }
   if (values.some((value) => !Number.isFinite(value))) {
     throw new Error("All tree values must be finite numbers.");
@@ -29,12 +30,23 @@ function validateValues(values: number[]): number[] {
 }
 
 /**
- * Builds a Binary Search Tree by inserting values in the supplied order.
- * Duplicate values are ignored and represented by an explicit trace event.
- * Node IDs are stable within a trace and assigned in insertion order.
+ * Builds a BST from insertion values, then optionally applies deletion operations.
+ * Duplicate insertions are ignored. Deletion handles leaf, one-child, and
+ * two-child nodes using the inorder successor. Node IDs remain stable except
+ * for nodes that are physically removed.
  */
-export function createBinarySearchTreeTrace(values: number[]): VisualizationTrace<TreeVisualizationModel> {
-  const insertions = validateValues(values);
+export function createBinarySearchTreeTrace(
+  values: number[],
+  deleteValues: number[] = [],
+): VisualizationTrace<TreeVisualizationModel> {
+  const insertions = validateValues(values, "inserted values", MAX_TREE_NODES);
+  if (!Array.isArray(deleteValues) || deleteValues.length > MAX_DELETE_OPERATIONS) {
+    throw new Error("A tree trace can contain at most 15 deletion operations.");
+  }
+  if (deleteValues.some((value) => !Number.isFinite(value))) {
+    throw new Error("All deletion values must be finite numbers.");
+  }
+
   const initialModel: TreeVisualizationModel = { kind: "tree", rootId: null, nodes: [] };
   const model = cloneModel(initialModel);
   const events: VisualizationEvent<TreeVisualizationModel>[] = [];
@@ -57,15 +69,19 @@ export function createBinarySearchTreeTrace(values: number[]): VisualizationTrac
     });
   }
 
+  function findNode(id: string | null): TreeVisualizationNode | undefined {
+    return id === null ? undefined : model.nodes.find((node) => node.id === id);
+  }
+
+  function setChild(parent: TreeVisualizationNode | undefined, side: "left" | "right", childId: string | null) {
+    if (parent) parent[side === "left" ? "leftId" : "rightId"] = childId;
+    else model.rootId = childId;
+    writes += 1;
+  }
+
   for (const value of insertions) {
     if (model.rootId === null) {
-      const root: TreeVisualizationNode = {
-        id: "node-0",
-        value,
-        parentId: null,
-        leftId: null,
-        rightId: null,
-      };
+      const root: TreeVisualizationNode = { id: "node-0", value, parentId: null, leftId: null, rightId: null };
       model.nodes.push(root);
       model.rootId = root.id;
       writes += 1;
@@ -73,7 +89,7 @@ export function createBinarySearchTreeTrace(values: number[]): VisualizationTrac
       continue;
     }
 
-    let current: TreeVisualizationNode | undefined = model.nodes.find((node) => node.id === model.rootId);
+    let current: TreeVisualizationNode | undefined = findNode(model.rootId);
     if (!current) throw new Error("Tree invariant violated: root node is missing.");
 
     while (current) {
@@ -86,8 +102,7 @@ export function createBinarySearchTreeTrace(values: number[]): VisualizationTrac
       }
 
       const direction: "left" | "right" = value < current.value ? "left" : "right";
-      const childId: string | null = direction === "left" ? current.leftId : current.rightId;
-
+      const childId = direction === "left" ? current.leftId : current.rightId;
       if (childId === null) {
         const inserted: TreeVisualizationNode = {
           id: "node-" + model.nodes.length,
@@ -100,22 +115,88 @@ export function createBinarySearchTreeTrace(values: number[]): VisualizationTrac
         if (direction === "left") current.leftId = inserted.id;
         else current.rightId = inserted.id;
         writes += 1;
-        record(
-          "insert-node",
-          [current.id, inserted.id],
-          "Insert " + value + " as the " + direction + " child of " + current.value + ".",
-        );
+        record("insert-node", [current.id, inserted.id], "Insert " + value + " as the " + direction + " child of " + current.value + ".");
         break;
       }
-
-      current = model.nodes.find((node) => node.id === childId);
+      current = findNode(childId);
       if (!current) throw new Error("Tree invariant violated: child node is missing.");
     }
   }
 
-  record("complete", [], "Tree construction complete.");
+  for (const value of deleteValues) {
+    let target = findNode(model.rootId);
+    while (target) {
+      comparisons += 1;
+      record("compare-node", [target.id], "Find " + value + " for deletion: compare with " + target.value + ".");
+      if (value === target.value) break;
+      target = findNode(value < target.value ? target.leftId : target.rightId);
+    }
+
+    if (!target) {
+      record("not-found", [], "Value " + value + " is not in the tree; no node is deleted.");
+      continue;
+    }
+
+    if (target.leftId === null || target.rightId === null) {
+      const childId = target.leftId ?? target.rightId;
+      const parent = findNode(target.parentId);
+      if (childId !== null) {
+        const child = findNode(childId);
+        if (!child) throw new Error("Tree invariant violated: replacement child is missing.");
+        child.parentId = target.parentId;
+        writes += 1;
+      }
+      if (parent) {
+        if (parent.leftId === target.id) setChild(parent, "left", childId);
+        else if (parent.rightId === target.id) setChild(parent, "right", childId);
+        else throw new Error("Tree invariant violated: parent does not reference target.");
+      } else {
+        setChild(undefined, "left", childId);
+      }
+      model.nodes = model.nodes.filter((node) => node.id !== target?.id);
+      writes += 1;
+      record("delete-node", [target.id, ...(childId ? [childId] : [])], "Delete " + value + " (leaf or one-child case); reconnect its parent to the replacement child.");
+      continue;
+    }
+
+    let successor = findNode(target.rightId);
+    if (!successor) throw new Error("Tree invariant violated: right subtree is missing.");
+    while (successor.leftId !== null) {
+      successor = findNode(successor.leftId);
+      if (!successor) throw new Error("Tree invariant violated: successor path is broken.");
+      comparisons += 1;
+      record("compare-node", [successor.id], "Continue left to find the inorder successor.");
+    }
+
+    const successorId = successor.id;
+    const successorValue = successor.value;
+    target.value = successorValue;
+    writes += 1;
+    record("replace-node-value", [target.id, successorId], "Replace " + value + " with inorder successor " + successorValue + ".");
+
+    const successorParent = findNode(successor.parentId);
+    const successorChildId = successor.rightId;
+    if (successorChildId !== null) {
+      const successorChild = findNode(successorChildId);
+      if (!successorChild) throw new Error("Tree invariant violated: successor child is missing.");
+      successorChild.parentId = successor.parentId;
+      writes += 1;
+    }
+    if (successorParent) {
+      if (successorParent.leftId === successorId) setChild(successorParent, "left", successorChildId);
+      else if (successorParent.rightId === successorId) setChild(successorParent, "right", successorChildId);
+      else throw new Error("Tree invariant violated: successor parent does not reference successor.");
+    } else {
+      setChild(undefined, "left", successorChildId);
+    }
+    model.nodes = model.nodes.filter((node) => node.id !== successorId);
+    writes += 1;
+    record("delete-node", [target.id, successorId, ...(successorChildId ? [successorChildId] : [])], "Remove the successor node from its old position; its right child, if any, takes its place.");
+  }
+
+  record("complete", [], deleteValues.length ? "BST construction and deletion operations complete." : "Tree construction complete.");
   return {
-    algorithm: "binary-search-tree-insert",
+    algorithm: deleteValues.length ? "binary-search-tree-insert-delete" : "binary-search-tree-insert",
     initialModel,
     events,
     finalModel: cloneModel(model),
