@@ -12,3 +12,4 @@ export * from "./minimum-spanning-tree";
 export * from "./topological-sort";
 export * from "./heap";
 export * from "./string-search";
+export * from "./linked-list";

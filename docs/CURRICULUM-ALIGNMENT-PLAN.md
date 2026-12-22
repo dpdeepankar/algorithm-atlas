@@ -138,7 +138,7 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | Existing milestone | Lab capability | Required lesson coverage before lab is marked instructionally complete |
 |---|---|---|
 | M5 | Bubble, Selection, Insertion Sort; Linear and Binary Search | F03–F05, F08–F10 |
-| M5.3 | Naive substring search | DS04 (with DS02 Arrays) |
+| M5.3 | Naive substring search | DS04 (with DS02 Arrays) |\n| DS05 | Singly linked-list pointer operations | DS01, F03, DS05 |
 | M6 | Binary Search Tree construction and insertion visualisation | TR01–TR04 |
 | M7 | BFS and DFS | GR01–GR06 |
 | M8 | Dijkstra | GO01–GO03, TR09–TR11 |
@@ -200,7 +200,7 @@ A lab completion event is not evidence of mastery. A future assessment system ma
 Recommended paired delivery sequence:
 
 1. Foundations F02–F12 are now published and mapped to the M5 sorting/searching labs; keep them maintained as the baseline.
-2. DS04 Strings is now published with a naive substring-search lab. Complete the remaining linear data structure lessons DS05 and DS08–DS10, then align and validate the paused M14 hash-table branch. DS02 is represented by the published Arrays lesson.
+2. DS04 Strings and DS05 Linked Lists are now published with their paired interactive labs. Complete DS08–DS10, then align and validate the paused M14 hash-table branch. DS02 is represented by the published Arrays lesson.
 3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. Complete TR09–TR11 before marking M13 instructionally complete. TR05–TR08 and TR12 remain subsequent tree-curriculum work.
 4. Complete graph fundamentals and traversal lessons GR01–GR09, then review M7 and M12.
 5. Complete graph optimisation lessons GO01–GO09, then review M8–M11.
@@ -237,4 +237,4 @@ The curriculum alignment work is complete when:
 - [ ] Reconcile current manifest records with the approved plan.
 - [x] Curriculum sequence and lesson standard approved; foundations F02–F12 published and mapped to the M5/M5.2 sorting/searching labs.
 - [x] Publish DS04 Strings with its naive substring-search lab.
-- [ ] Complete DS05 and DS08–DS10 lesson sources before integrating M14.
+- [ ] DS05 is published with its pointer-level lab. Complete DS08–DS10 lesson sources before integrating M14.

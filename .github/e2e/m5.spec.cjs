@@ -479,3 +479,36 @@ test.describe("DS04 strings and naive substring search", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Naive substring search" })).toBeVisible();
   });
 });
+
+
+test.describe("DS05 linked-list lesson and interactive lab", () => {
+  test("published lesson links to the pointer visualizer", async ({ page }) => {
+    await page.goto("/learn/dsa/linear-data-structures/linked-lists");
+    await expect(page.getByRole("heading", { level: 1, name: "Linked Lists" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /interactive Singly Linked List lab/i })).toHaveAttribute("href", "/labs/linked-list");
+  });
+
+  test("lab steps through pointer operations and reverses the final chain", async ({ page }) => {
+    await page.goto("/labs/linked-list");
+    await expect(page.getByRole("heading", { level: 1, name: "Singly linked list" })).toBeVisible();
+    await expect(page.getByRole("group", { name: "Linked list nodes and references" })).toBeVisible();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText("Step 1 /", { exact: false })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("Trace complete. Head, tail, size, and reachability invariants were checked.")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText("25", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Replay" }).click();
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+  });
+
+  test("supports user operations and fits a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/linked-list");
+    await page.getByLabel("Linked list value").fill("42");
+    await page.getByRole("button", { name: "Append" }).click();
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+});

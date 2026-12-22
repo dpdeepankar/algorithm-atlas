@@ -813,3 +813,46 @@ describe("naive string-search trace engine", () => {
     expect(() => createNaiveStringSearchTrace("ABC", "A".repeat(21))).toThrow(/20/);
   });
 });
+
+
+describe("singly linked-list trace engine", () => {
+  it("maintains head, tail, size, and reachability across mixed operations", async () => {
+    const { createLinkedListTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createLinkedListTrace([
+      { type: "append", value: 10 }, { type: "append", value: 20 },
+      { type: "prepend", value: 5 }, { type: "insert-after", after: 10, value: 15 },
+      { type: "delete", value: 20 }, { type: "reverse" },
+    ]);
+    const values: number[] = [];
+    const byId = new Map(trace.finalModel.nodes.map((node) => [node.id, node]));
+    let cursor = trace.finalModel.headId;
+    while (cursor) { const current = byId.get(cursor); if (!current) throw new Error("missing node"); values.push(current.value); cursor = current.nextId; }
+    expect(values).toEqual([15, 10, 5]);
+    expect(trace.finalModel.size).toBe(3);
+    expect(trace.finalModel.tailId).toBe(trace.finalModel.nodes.find((node) => node.value === 5)?.id);
+  });
+
+  it("handles empty transitions, missing values, and singleton deletion", async () => {
+    const { createLinkedListTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createLinkedListTrace([{ type: "append", value: 7 }, { type: "delete", value: 7 }, { type: "search", value: 7 }]);
+    expect(trace.finalModel).toEqual({ kind: "linked-list", headId: null, tailId: null, size: 0, nodes: [] });
+    expect(trace.events.some((event) => event.type === "not-found")).toBe(true);
+  });
+
+  it("does not mutate operation input and preserves deterministic snapshots", async () => {
+    const { createLinkedListTrace } = await import("../../../packages/algorithm-engine/src");
+    const operations = [{ type: "append" as const, value: 3 }, { type: "append" as const, value: 1 }];
+    const before = JSON.stringify(operations);
+    const trace = createLinkedListTrace(operations);
+    expect(JSON.stringify(operations)).toBe(before);
+    expect(trace).toEqual(createLinkedListTrace(operations));
+    expect(trace.events[0].model).not.toBe(trace.events[1].model);
+  });
+
+  it("rejects invalid and oversized operation sequences", async () => {
+    const { createLinkedListTrace } = await import("../../../packages/algorithm-engine/src");
+    expect(() => createLinkedListTrace([])).toThrow(/at least one/);
+    expect(() => createLinkedListTrace(Array.from({ length: 13 }, () => ({ type: "append" as const, value: 1 })))).toThrow(/12 operations/);
+    expect(() => createLinkedListTrace([{ type: "append", value: Number.NaN }])).toThrow(/finite/);
+  });
+});
