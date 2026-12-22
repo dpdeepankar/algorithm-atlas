@@ -204,3 +204,30 @@ export function createBinarySearchTreeTrace(
     writes,
   };
 }
+
+
+/**
+ * Returns the height of a tree in edges. The empty tree has height -1,
+ * and a leaf has height 0. The input is expected to be a valid tree model.
+ */
+export function getTreeHeight(model: TreeVisualizationModel): number {
+  const byId = new Map(model.nodes.map((node) => [node.id, node]));
+  function height(id: string | null): number {
+    if (id === null) return -1;
+    const node = byId.get(id);
+    if (!node) throw new Error("Tree invariant violated: referenced node is missing.");
+    return 1 + Math.max(height(node.leftId), height(node.rightId));
+  }
+  return height(model.rootId);
+}
+
+/**
+ * Minimum possible edge-height for any binary tree containing nodeCount nodes.
+ * Uses the maximum-node bound 2^(h+1)-1. Empty tree height is -1.
+ */
+export function getMinimumPossibleTreeHeight(nodeCount: number): number {
+  if (!Number.isInteger(nodeCount) || nodeCount < 0) {
+    throw new Error("Node count must be a non-negative integer.");
+  }
+  return nodeCount === 0 ? -1 : Math.ceil(Math.log2(nodeCount + 1)) - 1;
+}

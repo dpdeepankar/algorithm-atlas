@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
-import { createBinarySearchTreeTrace } from "../../../packages/algorithm-engine/src";
+import { createBinarySearchTreeTrace, getMinimumPossibleTreeHeight, getTreeHeight } from "../../../packages/algorithm-engine/src";
 import type { TreeVisualizationModel, TreeVisualizationNode } from "../../../packages/algorithm-engine/src";
 
 const EXAMPLE_VALUES = [50, 30, 70, 20, 40, 60, 80];
@@ -89,6 +89,8 @@ export function BinarySearchTreeLab() {
   const model = event?.model ?? trace.initialModel;
   const focusedNodeIds = event?.focus.nodeIds ?? [];
   const complete = step >= trace.events.length;
+  const treeHeight = getTreeHeight(model);
+  const minimumHeight = getMinimumPossibleTreeHeight(model.nodes.length);
 
   useEffect(() => {
     if (!playing) return;
@@ -152,10 +154,10 @@ export function BinarySearchTreeLab() {
       <header className="lab-detail-header">
         <p className="eyebrow">Interactive lab / Trees</p>
         <h1>Binary Search Tree</h1>
-        <p>Watch insertion, search, and deletion preserve the BST ordering invariant. Step through leaf, one-child, and inorder-successor deletion cases.</p>
+        <p>Compare how balanced-looking and sorted insertion orders produce different BST heights. Inspect the height lower bound and see why a plain BST can degrade to linear-time operations. Insertion, search, and deletion still preserve the BST ordering invariant.</p>
         <div className="lab-complexity">
-          <span><strong>Average insertion</strong>O(log n)</span>
-          <span><strong>Worst insertion</strong>O(n)</span>
+          <span><strong>Balanced BST operations</strong>O(log n)</span>
+          <span><strong>Plain BST worst case</strong>O(n)</span>
           <span><strong>Space</strong>O(n)</span>
         </div>
       </header>
@@ -179,6 +181,8 @@ export function BinarySearchTreeLab() {
           </label>
           <button className="button-secondary" type="button" onClick={deleteExistingValue}>Delete value</button>
           <button className="button-secondary" type="button" onClick={resetExample}>Reset example</button>
+          <button className="button-secondary" type="button" onClick={() => { setInsertions(EXAMPLE_VALUES); setDeletions([]); setInputError(""); resetPlayback(); }}>Load balanced order</button>
+          <button className="button-secondary" type="button" onClick={() => { setInsertions([10, 20, 30, 40, 50, 60, 70]); setDeletions([]); setInputError(""); resetPlayback(); }}>Load sorted order</button>
         </div>
         {inputError ? <p className="lab-generation-error" role="alert">{inputError}</p> : null}
         <p className="tree-insertion-order">Insertion order: {insertions.join(" → ")}</p>
@@ -208,6 +212,8 @@ export function BinarySearchTreeLab() {
 
         <div className="lab-metrics">
           <span><strong>{model.nodes.length}</strong> nodes in tree</span>
+          <span><strong>{treeHeight < 0 ? "—" : treeHeight}</strong> actual height (edges)</span>
+          <span><strong>{minimumHeight < 0 ? "—" : minimumHeight}</strong> minimum possible height</span>
           <span><strong>{event?.comparisons ?? 0}</strong> comparisons</span>
           <span><strong>{event?.writes ?? 0}</strong> node insertions</span>
           {complete ? <span className="lab-result-found">Tree contains {model.nodes.length} nodes</span> : null}
@@ -216,7 +222,7 @@ export function BinarySearchTreeLab() {
 
       <section className="lab-explanation">
         <div><p className="eyebrow">What to observe</p><h2>Ordering invariant</h2></div>
-        <p>For every node, values in its left subtree are smaller and values in its right subtree are larger. Deletion has three structural cases: leaf, one child, and two children. The two-child case copies the inorder successor value, then removes that successor from its old position. An unbalanced tree can still make search, insertion, and deletion O(n).</p>
+        <p>Height is measured in edges: an empty tree is −1 and a leaf is 0. A binary tree with height h can contain at most 2^(h+1) − 1 nodes, so a tree with n nodes cannot be shorter than ceil(log₂(n + 1)) − 1. Compare the actual height with this lower bound. Sorted insertion creates a chain; a plain BST does not rebalance itself.</p>
       </section>
     </div>
   );

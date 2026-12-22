@@ -44,6 +44,9 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "dsa-lesson-tr04": [
     { label: "Binary Search Tree", href: "/labs/binary-search-tree" },
   ],
+  "dsa-lesson-tr06": [
+    { label: "Binary Search Tree", href: "/labs/binary-search-tree" },
+  ],
 };
 
 function findLesson(params: RouteParams) {
