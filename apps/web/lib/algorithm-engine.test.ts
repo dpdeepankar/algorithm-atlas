@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, toArrayVisualizationTrace, createGraphTraversalTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -749,6 +749,25 @@ describe("binary heap trace engine", () => {
   });
 });
 
+
+describe("balanced search tree height analysis", () => {
+  it("measures edge height for empty, singleton, balanced, and degenerate BSTs", () => {
+    expect(getTreeHeight(createBinarySearchTreeTrace([1]).finalModel)).toBe(0);
+    expect(getTreeHeight(createBinarySearchTreeTrace([4, 2, 6, 1, 3, 5, 7]).finalModel)).toBe(2);
+    expect(getTreeHeight(createBinarySearchTreeTrace([1, 2, 3, 4, 5, 6, 7]).finalModel)).toBe(6);
+    expect(getTreeHeight(createBinarySearchTreeTrace([1]).initialModel)).toBe(-1);
+  });
+
+  it("derives the minimum possible binary-tree height from the node-count bound", () => {
+    expect(getMinimumPossibleTreeHeight(0)).toBe(-1);
+    expect(getMinimumPossibleTreeHeight(1)).toBe(0);
+    expect(getMinimumPossibleTreeHeight(3)).toBe(1);
+    expect(getMinimumPossibleTreeHeight(7)).toBe(2);
+    expect(getMinimumPossibleTreeHeight(8)).toBe(3);
+    expect(() => getMinimumPossibleTreeHeight(-1)).toThrow(/non-negative integer/);
+    expect(() => getMinimumPossibleTreeHeight(1.5)).toThrow(/non-negative integer/);
+  });
+});
 
 describe("M6 BST trace invariants", () => {
   it("preserves global lower and upper bounds", () => {
