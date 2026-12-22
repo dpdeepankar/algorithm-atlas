@@ -837,3 +837,49 @@ test.describe("M14 hash table lab", () => {
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
   });
 });
+
+
+test.describe("M22 tries and prefix structures", () => {
+  test("TR12 teaches terminal markers, exact search, prefix search, and links to the trie lab", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/tries-and-prefix-structures");
+    await expect(page.getByRole("heading", { level: 1, name: "Tries and Prefix Structures", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Formal model and invariant" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Exact search versus prefix search" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Delete without breaking shared prefixes" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Trie & Prefix Search lab" })).toHaveAttribute("href", "/labs/trie");
+  });
+
+  test("catalogue exposes the trie under Trees", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("heading", { name: "Trees" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Trie & Prefix Search/ })).toHaveAttribute("href", "/labs/trie");
+  });
+
+  test("trie trace distinguishes exact words, prefixes, and safe deletion", async ({ page }) => {
+    await page.goto("/labs/trie");
+    await expect(page.getByRole("heading", { level: 1, name: "Trie & Prefix Search" })).toBeVisible();
+    const messages = [];
+    const next = page.getByRole("button", { name: "Next" });
+    for (let step = 0; step < 100 && await next.isEnabled(); step += 1) {
+      messages.push(await page.locator(".lab-event-message").innerText());
+      await next.click();
+    }
+    messages.push(await page.locator(".lab-event-message").innerText());
+    expect(messages.some((message) => message.includes("matches 3 stored word(s)"))).toBe(true);
+    expect(messages.some((message) => message.includes("only a prefix"))).toBe(true);
+    expect(messages.some((message) => message.includes("shared prefixes remain"))).toBe(true);
+    await expect(page.locator(".lab-metrics")).toContainText("3 stored words");
+    await expect(page.getByRole("progressbar", { name: "Trie operation progress" })).toHaveAttribute("aria-valuenow", /.+/);
+  });
+
+  test("accepts a custom word operation and remains usable on a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/trie");
+    await page.getByLabel("Trie word").fill("cab");
+    await page.getByLabel("Trie operation", { exact: true }).selectOption("insert");
+    await page.getByRole("button", { name: "Add operation" }).click();
+    await expect(page.getByText(/insert\(cab\)/)).toBeVisible();
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+});

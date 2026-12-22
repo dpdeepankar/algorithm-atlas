@@ -154,6 +154,7 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | M12 | Topological Sort | GR01–GR03, GR05, GR08–GR09 |
 | M13 | Binary Heap and Priority Queue | TR09–TR11 |
 | M14 branch | Hash Table | DS01–DS03, DS08–DS10 |
+| M22 | Trie and Prefix Search | DS04, TR01, TR12 |
 
 A lab may be used as an early visual preview, but it must be labelled as such and must not be treated as a substitute for prerequisite teaching.
 
@@ -207,7 +208,7 @@ Recommended paired delivery sequence:
 
 1. Foundations F02–F12 are now published and mapped to the M5 sorting/searching labs; keep them maintained as the baseline.
 2. DS04 Strings and DS05 Linked Lists are published with paired interactive labs. DS08 Hashing Fundamentals, DS09 Collision Resolution, and DS10 Hash Table Engineering are published; integrate the M14 hash-table lab only after its PR passes CI; its trace engine exposes live/used load, tombstone cleanup, geometric growth and shrink hysteresis. DS02 is represented by the published Arrays lesson.
-3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. M19 publishes TR09 with a structure-focused preset, M20 publishes TR10 with a bottom-up build-heap preset, and M21 publishes TR11 with a priority-queue workload preset. The M13 binary-heap and priority-queue lab is now aligned to TR09–TR11. TR05 BST Deletion and Complexity is published with the M15 deletion extension. TR06 Balanced Search Tree Fundamentals is published with M16 height-bound exploration. TR07 AVL Trees is published with M17 insertion and rotation exploration. TR08 Red-Black Trees is published with M18 recolouring and rotation exploration. TR12 remains subsequent tree-curriculum work.
+3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. M19 publishes TR09 with a structure-focused preset, M20 publishes TR10 with a bottom-up build-heap preset, and M21 publishes TR11 with a priority-queue workload preset. The M13 binary-heap and priority-queue lab is now aligned to TR09–TR11. TR05 BST Deletion and Complexity is published with the M15 deletion extension. TR06 Balanced Search Tree Fundamentals is published with M16 height-bound exploration. TR07 AVL Trees is published with M17 insertion and rotation exploration. TR08 Red-Black Trees is published with M18 recolouring and rotation exploration. TR12 is published with M22 trie insertion, exact-search, prefix-search, and deletion exploration.
 4. Complete graph fundamentals and traversal lessons GR01–GR09, then review M7 and M12.
 5. Complete graph optimisation lessons GO01–GO09, then review M8–M11.
 6. Complete Module 6 and plan additional labs only where interaction adds real learning value.
