@@ -13,3 +13,5 @@ export * from "./topological-sort";
 export * from "./heap";
 export * from "./string-search";
 export * from "./linked-list";
+
+export * from "./hash-table";

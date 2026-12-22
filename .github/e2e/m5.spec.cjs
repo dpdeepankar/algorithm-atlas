@@ -557,3 +557,34 @@ test.describe("DS10 hash table engineering lesson", () => {
     await expect(page.getByRole("link", { name: /Next lesson/ })).toContainText("Tree Fundamentals");
   });
 });
+
+
+test.describe("M14 hash table lab", () => {
+  test("catalogue exposes hash tables under data structures", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("heading", { name: "Data Structures" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Hash Tables/ })).toHaveAttribute("href", "/labs/hash-table");
+  });
+
+  test("separate chaining playback shows collisions and values", async ({ page }) => {
+    await page.goto("/labs/hash-table");
+    await expect(page.getByRole("heading", { level: 1, name: /Hash Tables/ })).toBeVisible();
+    await page.getByLabel("Speed").selectOption("100");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText("updated", { exact: true })).toBeVisible({ timeout: 20000 });
+  });
+
+  test("switching to linear probing resets the trace and shows open addressing", async ({ page }) => {
+    await page.goto("/labs/hash-table");
+    await page.locator("#hash-strategy").selectOption("linear-probing");
+    await expect(page.getByText("Step 0 /", { exact: false })).toBeVisible();
+    await expect(page.getByRole("group", { name: "Hash slots" })).toBeVisible();
+  });
+
+  test("hash table lab fits a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/labs/hash-table");
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+});

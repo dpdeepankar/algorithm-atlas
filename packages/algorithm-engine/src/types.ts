@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap";
+export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap" | "hash-table";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -95,9 +95,12 @@ export type DPTableVisualizationModel = {
   currentIntermediate: number | null;
 };
 export type HeapVisualizationModel = { kind: "heap"; mode: "min" | "max"; values: number[]; activeIndices: number[]; sortedIndices: number[]; lastOperation: "none" | "insert" | "extract" | "peek" | "build"; extractedValue: number | null };
+export type HashEntry = { key: string; value: string };
+export type HashTableSlot = HashEntry | null | "deleted";
+export type HashTableVisualizationModel = { kind: "hash-table"; strategy: "chaining" | "linear-probing"; capacity: number; buckets: HashEntry[][]; slots: HashTableSlot[]; size: number; tombstones: number; loadFactor: number; usedLoadFactor: number; activeIndices: number[]; lastResult: string | null };
 export type LinkedListVisualizationNode = { id: string; value: number; nextId: string | null };
 export type LinkedListVisualizationModel = { kind: "linked-list"; headId: string | null; tailId: string | null; size: number; nodes: LinkedListVisualizationNode[] };
-export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationModel | GraphVisualizationModel | DPTableVisualizationModel | HeapVisualizationModel | LinkedListVisualizationModel;
+export type VisualizationModel = ArrayVisualizationModel | TreeVisualizationModel | GraphVisualizationModel | DPTableVisualizationModel | HeapVisualizationModel | LinkedListVisualizationModel | HashTableVisualizationModel;
 
 export type VisualizationEventType =
   | TraceEventType
@@ -138,7 +141,8 @@ export type VisualizationEventType =
   | "insert-node"
   | "extract-node"
   | "peek"
-  | "build-heap";
+  | "build-heap"
+  | "initialize-table" | "compare-key" | "probe-slot" | "insert-entry" | "update-entry" | "read-entry" | "delete-entry" | "miss-key" | "resize-table" | "cleanup-tombstones" | "shrink-table";
 
 export type VisualizationFocus = {
   indices?: number[];
