@@ -440,11 +440,12 @@ test.describe("M21 priority queue ADT and workload", () => {
     await page.goto("/labs/binary-heap");
     await page.getByRole("button", { name: "Load priority queue workload" }).click();
     const messages = [];
+    let extractedFive = false;
     for (let step = 0; step < 100; step += 1) {
       const message = await page.locator(".lab-event-message").innerText();
       messages.push(message);
-      const result = await page.locator(".heap-result").innerText();
-      if (result.includes("Last result: 5") && message === "Operation complete. The heap property is restored." && await page.locator(".heap-array span").count() === 2) break;
+      if (message.includes("Remove root 5")) extractedFive = true;
+      if (extractedFive && message === "Operation complete. The heap property is restored.") break;
       await page.getByRole("button", { name: "Next" }).click();
     }
     expect(messages.some((message) => message.includes("Peek returns root 10"))).toBe(true);
