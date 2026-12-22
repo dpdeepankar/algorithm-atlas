@@ -172,7 +172,6 @@ export function createBinarySearchTreeTrace(
     const successorValue = successor.value;
     target.value = successorValue;
     writes += 1;
-    record("replace-node-value", [target.id, successorId], "Replace " + value + " with inorder successor " + successorValue + ".");
 
     const successorParent = findNode(successor.parentId);
     const successorChildId = successor.rightId;
@@ -191,6 +190,7 @@ export function createBinarySearchTreeTrace(
     }
     model.nodes = model.nodes.filter((node) => node.id !== successorId);
     writes += 1;
+    record("replace-node-value", [target.id, successorId], "Replace " + value + " with inorder successor " + successorValue + ", then remove its original node.");
     record("delete-node", [target.id, successorId, ...(successorChildId ? [successorChildId] : [])], "Remove the successor node from its old position; its right child, if any, takes its place.");
   }
 
