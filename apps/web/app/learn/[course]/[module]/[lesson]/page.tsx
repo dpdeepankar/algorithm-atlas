@@ -90,7 +90,8 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
   const moduleLessons = dsaRegistry.getLessonsForModule(lessonModule.id).filter((item) => item.status === "published");
   const currentIndex = dsaRegistry.lessons.findIndex((item) => item.id === lesson.id);
   const previous = dsaRegistry.lessons.slice(0, currentIndex).reverse().find((item) => item.status === "published");
-  const next = dsaRegistry.lessons.slice(currentIndex + 1).find((item) => item.status === "published");
+  const nextCandidate = dsaRegistry.lessons[currentIndex + 1];
+  const next = nextCandidate?.status === "published" ? nextCandidate : undefined;
   const previousModule = previous ? dsaRegistry.getModule(previous.moduleId) : undefined;
   const nextModule = next ? dsaRegistry.getModule(next.moduleId) : undefined;
   const firstLine = source.split(/\r?\n/, 1)[0];

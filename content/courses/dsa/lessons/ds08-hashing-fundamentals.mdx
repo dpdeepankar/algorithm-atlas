@@ -1,0 +1,209 @@
+# Hashing Fundamentals
+
+A hash table is an implementation strategy for a key-to-value mapping. It aims to make lookup, insertion, and deletion fast by converting a key into an array position. The central idea is simple; the engineering is not. A hash function must map a large key space into a finite table, so collisions are unavoidable. This lesson builds the mathematical model behind that statement. Collision-handling strategies belong to DS09.
+
+## 1. The problem: locate a value without scanning everything
+
+Suppose an application stores a mapping from user ID to account metadata. A sequential scan takes O(n) comparisons in the worst case. A sorted array can use binary search in O(log n), but maintaining order makes arbitrary insertion expensive. We want a structure whose expected lookup cost is close to constant as the number of entries grows.
+
+A direct-address table works when keys are small integers in a compact range: use the key itself as an array index. But if keys are strings, UUIDs, or sparse integers, allocating one slot for every possible key is wasteful or impossible.
+
+Hashing compresses a key into an integer that can be mapped into a finite table.
+
+## 2. The hash-table model
+
+Let:
+- U be the universe of possible keys.
+- m be the number of buckets or slots in the table.
+- n be the number of stored key-value entries.
+- h be a hash function mapping a key to an integer.
+- H be the bucket-index function mapping a key into [0, m - 1].
+
+A common decomposition is:
+
+\[
+H(k) = h(k) \bmod m
+\]
+
+The first function converts a key into an integer. The second compresses that integer into the current table range. Real implementations may use bit masks, mixing, seeded hashes, or other range-reduction techniques; modulo is the clearest mathematical model, not a universal implementation prescription.
+
+The table stores the value associated with a key at the bucket selected by H(k). The key must still be retained or otherwise verifiable: a bucket index alone is not enough to prove that the requested key is present.
+
+## 3. Hashing is not encryption
+
+A hash function is not automatically cryptographic, secret, reversible, or collision-free.
+
+For a hash table, the practical goals are:
+1. Deterministic for a key under the table's chosen hash seed and process/runtime rules.
+2. Fast enough that hashing does not dominate the operation.
+3. Broadly distributed over the bucket range for the expected key population.
+4. Compatible with the key equality semantics used by the table.
+
+A cryptographic digest has different goals, such as preimage and collision resistance. It is usually more expensive than a general-purpose table hash. Conversely, a fast non-cryptographic hash is not a password-storage primitive and must not be treated as a security boundary.
+
+Some runtimes randomise string hash seeds between processes to make collision attacks harder. Therefore, never assume that a language's hash value is stable across process restarts unless its contract explicitly guarantees that property.
+
+## 4. The equality contract
+
+A hash table relies on a fundamental rule:
+
+\[
+a = b \implies H(a) = H(b)
+\]
+
+Equal keys must produce the same bucket index. The reverse implication is false: two unequal keys may map to the same bucket.
+
+This has consequences for composite and mutable keys:
+- If equality compares two fields, hashing must incorporate those same equality-relevant fields.
+- If a key changes after insertion so that its hash changes, lookup may search a different bucket from the one where the entry was placed.
+- Normalisation rules must be consistent. For example, if identifiers are case-insensitive for equality, their hashing must use the same canonical form.
+
+A broken hash/equality contract can make an entry appear to vanish even though its memory is still allocated.
+
+## 5. Collisions are mathematically unavoidable
+
+If U contains more possible keys than the table has buckets, the pigeonhole principle guarantees that at least two distinct keys share a bucket.
+
+Formally, when |U| > m, no function from U to a set of m bucket indices can be injective. A collision is therefore not an exceptional hardware fault or a sign that a hash function is necessarily broken. It is a normal condition that the data structure must handle.
+
+A hash function can reduce harmful clustering, but it cannot eliminate collisions for an unbounded key space mapped into a finite table.
+
+DS09 studies two broad ways to handle collisions:
+- Separate chaining: a bucket refers to a collection of entries.
+- Open addressing: entries occupy slots within the table and a probe sequence searches for a usable slot.
+
+Do not confuse the hash function with the collision-resolution strategy. They are separate design decisions.
+
+## 6. Distribution and why averages can mislead
+
+A useful hash function spreads the keys that actually occur across the available buckets. A function that sends every key to bucket zero is technically deterministic, but operationally it turns a hash table into a linear structure.
+
+The uniform hashing model assumes each key is equally likely to map to any bucket, independently of other keys. This is a simplifying analytical assumption, not a guarantee about real workloads.
+
+Consider m = 10 buckets and n = 7 entries. Under an idealised uniform model, the expected number of entries per bucket is:
+
+\[
+\alpha = \frac{n}{m} = \frac{7}{10} = 0.7
+\]
+
+This ratio is the load factor. It measures occupancy pressure, not hash quality by itself. Two tables can have the same load factor but very different performance if one distributes keys evenly and the other clusters them.
+
+A low load factor does not rescue a pathological hash function. A high load factor does not by itself prove a poor hash function. Both distribution and occupancy matter.
+
+## 7. Load factor as a state variable
+
+Define:
+
+\[
+\alpha = \frac{n}{m}
+\]
+
+For a chained table, alpha is the average number of entries per bucket. Under simple uniform hashing, an unsuccessful lookup examines an expected alpha entries in the selected chain. A successful lookup, assuming the searched key is equally likely among stored keys and a simple insertion model, examines about 1 + alpha/2 entries on average.
+
+These are expected probe/comparison counts under stated assumptions, not worst-case guarantees. If all keys collide, a lookup can still require O(n) comparisons.
+
+For open addressing, alpha has a different operational meaning because slots themselves are occupied. As alpha approaches 1, finding an empty slot becomes increasingly difficult and probe sequences can grow sharply. DS09 and DS10 derive those behaviours in detail.
+
+The table's implementation typically chooses a maximum load-factor threshold. Crossing it may trigger a resize and rehash. That engineering policy is covered in DS10, not assumed here.
+
+## 8. A small worked example
+
+Assume a table has m = 7 buckets and uses the illustrative function H(k) = k mod 7 for integer keys.
+
+| Key | Calculation | Bucket |
+|---:|---:|---:|
+| 10 | 10 mod 7 | 3 |
+| 17 | 17 mod 7 | 3 |
+| 24 | 24 mod 7 | 3 |
+| 11 | 11 mod 7 | 4 |
+
+Three different keys map to bucket 3. This is a collision cluster in the broad sense that multiple keys share a bucket; the table still needs a collision-resolution mechanism to retain all three entries.
+
+If the table stores four entries in seven buckets, alpha = 4/7. Notice that the load factor says nothing about the fact that three of the four entries landed in one bucket. Aggregate occupancy hides distribution shape.
+
+## 9. Complexity: what O(1) actually means
+
+A hash-table operation is often described as O(1) expected time. That statement is conditional.
+
+The expected constant-time model assumes:
+- Hash computation is bounded or treated as constant for the key sizes under discussion.
+- The hash function distributes the workload adequately.
+- The collision strategy maintains bounded expected search work at the current load factor.
+- The table's resize policy does not cause every operation to perform a full rebuild.
+
+Worst-case lookup remains O(n) when many keys collide. Hashing a string of length L itself generally requires O(L) time if its hash is computed from its characters and not cached. Therefore, "constant-time lookup" can hide key-processing cost.
+
+For n entries, storing the table requires O(n + m) space in a direct bucket-array model. The exact overhead depends on chaining, open addressing, metadata, capacity policy, and runtime object representation.
+
+## 10. How to evaluate a hash function
+
+When reviewing a hash function, ask:
+1. Does it obey the equality contract?
+2. Does it spread realistic keys across the target range?
+3. Does it behave well for structured inputs such as sequential IDs, timestamps, common prefixes, or repeated fields?
+4. Is the hash computation cost reasonable for the key size?
+5. Can an attacker deliberately construct many colliding keys?
+6. Does the runtime seed or randomise hashing, and what stability guarantees does the application need?
+
+A hash function that looks uniform on random integers may perform badly on sequential IDs or strings with common structure. Test the actual key distribution, not just a convenient random sample.
+
+## 11. Implementation sketch
+
+The following language-independent pseudocode describes the lookup boundary before collision handling is added:
+
+```text
+lookup(key):
+    bucket = bucketIndex(hash(key), capacity)
+    inspect the entries associated with bucket
+    compare stored keys using the table's equality rule
+    return the matching value, or NOT_FOUND
+```
+
+The phrase "inspect the entries associated with bucket" is intentionally abstract. DS09 supplies the concrete chaining and probing algorithms. A bucket index is only a candidate location; equality comparison confirms identity.
+
+## 12. Failure modes and design boundaries
+
+- **Assuming collisions are impossible:** finite tables and larger key spaces make this mathematically impossible.
+- **Using inconsistent equality and hashing:** equal keys can become unreachable.
+- **Mutating keys after insertion:** the entry may remain in its old bucket while future lookup computes a new one.
+- **Treating load factor as a distribution metric:** alpha measures average occupancy, not skew.
+- **Assuming expected O(1) is a worst-case guarantee:** adversarial collisions can produce O(n).
+- **Using a table hash for security-sensitive digests:** general-purpose hashing is not password hashing or cryptographic authentication.
+- **Ignoring key length:** hashing a long string may itself be linear in its length.
+
+Use a hash table when fast key-based lookup is important and the workload can tolerate its memory overhead and expected-case behaviour. Prefer a sorted structure when ordered traversal, range queries, or predictable logarithmic worst-case lookup is more important. Prefer direct addressing when the key universe is genuinely small and dense.
+
+## 13. Assessment
+
+### Recall
+1. Define U, m, n, h, H, and alpha.
+2. State the equality-to-hash implication required by a hash table.
+3. Explain why collisions cannot be eliminated for arbitrary keys and a finite table.
+
+### Understanding
+4. A table has 120 entries and 200 buckets. Calculate alpha and explain what it does and does not tell you.
+5. Two unequal keys produce the same bucket index. Is the hash function invalid? Explain.
+6. Why is a hash value not proof that a key is present?
+
+### Derivation
+7. Use the pigeonhole principle to prove that collisions must exist when |U| > m.
+8. Under simple uniform hashing with chaining, explain why an unsuccessful search examines alpha entries on average.
+9. Explain why expected O(1) lookup does not imply worst-case O(1).
+
+### Application
+10. Design equality and hashing rules for a case-insensitive username key. State how normalisation affects both.
+11. Analyse a workload containing sequential numeric IDs and identify tests that could expose poor distribution.
+12. Estimate the cost of hashing and looking up a string of length L in a table with n entries. State your assumptions.
+
+### Defence
+13. Defend a hash table versus a sorted array for a service that performs many exact-key reads but occasional range queries.
+14. Explain why a low load factor can coexist with poor lookup performance.
+15. Identify the threat model under which a keyed or randomised hash is valuable.
+
+## 14. Further reading
+
+- Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein, *Introduction to Algorithms*, chapter on hash tables.
+- Robert Sedgewick and Kevin Wayne, *Algorithms*, hashing chapters and accompanying lecture material.
+- MIT OpenCourseWare, 6.006 Introduction to Algorithms, hashing lecture materials.
+- MIT OpenCourseWare, 6.046J Design and Analysis of Algorithms, hashing and randomized algorithms material.
+- The documentation for the target language's map/dictionary type, especially its key equality, hash stability, and collision-attack guarantees.
