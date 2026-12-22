@@ -27,6 +27,9 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
     { label: "Selection Sort", href: "/labs/selection-sort" },
     { label: "Insertion Sort", href: "/labs/insertion-sort" },
   ],
+  "dsa-lesson-tr04": [
+    { label: "Binary Search Tree", href: "/labs/binary-search-tree" },
+  ],
 };
 
 function findLesson(params: RouteParams) {
