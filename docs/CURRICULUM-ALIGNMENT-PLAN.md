@@ -114,7 +114,7 @@ The six modules below are a learning sequence, not a rigid prerequisite chain. I
 | GO08 | Prim's Algorithm | Derive the cut-based greedy expansion using a priority queue | GO06, TR11 |
 | GO09 | Kruskal's Algorithm | Derive edge selection using cycle avoidance and DSU | GO06, GO07 |
 
-**Lab alignment:** M8 — Dijkstra; M9 — Bellman-Ford; M10 — Floyd-Warshall; M11 — Prim/Kruskal.
+**Lab alignment:** M8 — Dijkstra (GO01–GO03); M9 — Bellman-Ford (GO01–GO02, GO04); M10 — Floyd-Warshall (GO01, GO05); M11 — Prim/Kruskal (GO06–GO09). M24 publishes GO01–GO09 and links the existing M8–M11 labs from the relevant theory lessons; it does not introduce duplicate graph visualizers.
 
 ### Module 6 — Algorithm Design and Advanced Problem Solving
 
@@ -257,3 +257,5 @@ The curriculum alignment work is complete when:
 
 
 - [x] Publish GR01–GR09 with graph model, representation, traversal-state, BFS/DFS, connectivity, cycle, DAG, and topological-order theory; align existing M7 and M12 labs.
+
+- [x] Publish GO01–GO09 with weighted graph models, shortest-path relaxation, Dijkstra, Bellman-Ford, Floyd-Warshall, MST properties, DSU, Prim and Kruskal; align existing M8–M11 labs after theory publication.
