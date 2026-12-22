@@ -6,7 +6,7 @@
 
 ## 1. Purpose
 
-The repository now has published foundations through F12, including recurrence relations, divide and conquer, and efficient comparison sorting. The remaining planned linear-data-structure lessons are collision resolution and hash-table engineering (DS09–DS10); DS04, DS05, and DS08 are published. The curriculum manifest describes six modules, while implementation milestones M5–M13 provide interactive algorithm experiences across sorting/searching, trees, graphs, shortest paths, spanning trees, topological sorting, and heaps.
+The repository now has published foundations through F12, including recurrence relations, divide and conquer, and efficient comparison sorting. The remaining planned linear-data-structure lessons are collision resolution and hash-table engineering (DS09–DS10); DS04, DS05, and DS08 are published. The curriculum manifest describes six modules, while implementation milestones M5–M19 provide interactive algorithm experiences across sorting/searching, trees, graphs, shortest paths, spanning trees, topological sorting, and heaps.
 
 This creates a content-to-interaction imbalance. This plan closes that gap by defining the teaching sequence and prerequisites before additional lab development.
 
@@ -248,3 +248,4 @@ The curriculum alignment work is complete when:
 - [x] Audit and align the paused M14 hash-table lab against DS08–DS10; merged after CI passed.\n- [x] Publish TR06 Balanced Search Tree Fundamentals with M16 BST height and insertion-order exploration.
 - [x] Publish TR07 AVL Trees with M17 balance-factor and four-rotation insertion exploration.
 - [x] Publish TR08 Red-Black Trees with M18 colour-invariant and insertion-fix-up exploration.
+- [x] Publish TR09 Binary Heaps with M19 complete-shape and array-representation exploration.
