@@ -20,6 +20,7 @@ export const algorithmDefinitions: AlgorithmDefinition[] = [
   { id: "dijkstra", name: "Dijkstra's shortest path", category: "Graphs", description: "Find minimum-cost paths in a weighted graph using relaxation and a min-priority queue.", timeComplexity: "O((V + E) log V)", spaceComplexity: "O(V + E)", requiresSortedInput: false },
   { id: "binary-search-tree", name: "Binary Search Tree", category: "Trees", description: "Build an ordered tree, trace search paths, and delete nodes using leaf, one-child, and inorder-successor cases.", timeComplexity: "O(log n) average / O(n) worst", spaceComplexity: "O(n)", requiresSortedInput: false },
   { id: "avl-tree", name: "AVL Tree", category: "Trees", description: "Trace self-balancing BST insertion, balance factors, and LL, RR, LR, and RL rotations.", timeComplexity: "O(log n) search/insert", spaceComplexity: "O(n)", requiresSortedInput: false },
+  { id: "red-black-tree", name: "Red-Black Tree", category: "Trees", description: "Trace red-black insertion, recolouring, rotations, and black-height invariants.", timeComplexity: "O(log n) search/insert", spaceComplexity: "O(n)", requiresSortedInput: false },
   { id: "hash-table", name: "Hash Tables & Hashing", category: "Data Structures", description: "Compare chaining and linear probing while observing collisions, tombstones, live and used load factors, rehashing, and resizing.", timeComplexity: "O(1) expected; O(n) worst", spaceComplexity: "O(n)", requiresSortedInput: false },
 ];
 
