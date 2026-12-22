@@ -80,18 +80,18 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
   const liveEntries = () => strategy === "chaining" ? buckets.flat().map(entry => ({ ...entry })) : slots.filter((slot): slot is { key: string; value: string } => slot !== null && slot !== "deleted").map(entry => ({ ...entry }));
   const rebuild = (newCapacity: number, eventType: "resize-table" | "cleanup-tombstones" | "shrink-table") => {
     const live = liveEntries(), oldCapacity = capacity;
-    capacity = newCapacity; buckets = Array.from({ length: capacity }, () => []); slots = Array.from({ length: capacity }, () => null); tombstones = 0;
-    const description = eventType === "cleanup-tombstones" ? "Rebuild at the same capacity, reinsert live entries and discard tombstones."
-      : eventType === "shrink-table" ? "Shrink capacity from " + oldCapacity + " to " + capacity + " and reinsert live entries."
-      : "Grow capacity from " + oldCapacity + " to " + capacity + " and recompute every entry's index.";
+    const description = eventType === "cleanup-tombstones" ? "Begin same-capacity rebuild to remove tombstones."
+      : eventType === "shrink-table" ? "Begin shrink from capacity " + oldCapacity + " to " + newCapacity + "."
+      : "Begin geometric growth from capacity " + oldCapacity + " to " + newCapacity + ".";
     record(eventType, [], description);
+    capacity = newCapacity; buckets = Array.from({ length: capacity }, () => []); slots = Array.from({ length: capacity }, () => null); tombstones = 0;
     for (const entry of live) {
       const home = hashString(entry.key, capacity);
       if (strategy === "chaining") buckets[home].push(entry);
       else { let target = home; while (slots[target] !== null) target = (target + 1) % capacity; slots[target] = entry; }
     }
     writes += live.length;
-    record(eventType, [], "Rehash complete. " + live.length + " live entries preserved; tombstones reset to zero.");
+    record(eventType, [], "Rehash complete at capacity " + capacity + ". " + live.length + " live entries preserved; tombstones reset to zero.");
   };
   const grow = () => rebuild(nextPrime(capacity * 2 + 1), "resize-table");
   const maintainBeforeInsert = () => {
@@ -108,16 +108,15 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
     if (found.found) throw new Error("Internal invariant: duplicate key reached insertNew.");
     if (strategy === "chaining") {
       const index = hashString(key, capacity); buckets[index].push({ key, value });
-      size += 1;
+      size += 1; writes += 1;
       record("insert-entry", [index], "Insert " + key + " into bucket " + index + ".");
     } else {
       if (found.index < 0) throw new Error("No available slot after capacity maintenance.");
       if (slots[found.index] === "deleted") tombstones -= 1;
       slots[found.index] = { key, value };
-      size += 1;
+      size += 1; writes += 1;
       record("insert-entry", [found.index], "Insert " + key + " into slot " + found.index + ".");
     }
-    writes += 1;
   };
 
   record("initialize-table", [], "Create a " + capacity + "-slot table using " + (strategy === "chaining" ? "separate chaining" : "linear probing") + ".");
