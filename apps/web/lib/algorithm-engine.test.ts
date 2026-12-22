@@ -856,3 +856,72 @@ describe("singly linked-list trace engine", () => {
     expect(() => createLinkedListTrace([{ type: "append", value: Number.NaN }])).toThrow(/finite/);
   });
 });
+
+
+describe("hash table lifecycle trace engine", () => {
+  it("tracks live occupancy separately from tombstone-inclusive used occupancy", async () => {
+    const { createHashTableTrace, hashString } = await import("../../../packages/algorithm-engine/src");
+    const first = "collision-a";
+    let second = "collision-b";
+    for (let suffix = 0; hashString(first, 7) !== hashString(second, 7) && suffix < 500; suffix += 1) second = "collision-" + suffix;
+    const trace = createHashTableTrace("linear-probing", [
+      { type: "set", key: first, value: "one" }, { type: "set", key: second, value: "two" },
+      { type: "delete", key: first }, { type: "get", key: second },
+    ], 7);
+    expect(trace.finalModel.size).toBe(1);
+    expect(trace.finalModel.tombstones).toBe(1);
+    expect(trace.finalModel.loadFactor).toBe(1 / 7);
+    expect(trace.finalModel.usedLoadFactor).toBe(2 / 7);
+    expect(trace.finalModel.lastResult).toBe("two");
+  });
+
+  it("cleans tombstones at the same capacity and preserves live entries", async () => {
+    const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createHashTableTrace("linear-probing", [
+      { type: "set", key: "a", value: "1" }, { type: "set", key: "b", value: "2" },
+      { type: "set", key: "c", value: "3" }, { type: "delete", key: "a" },
+      { type: "delete", key: "b" }, { type: "get", key: "c" },
+    ], 7);
+    const cleanup = trace.events.find(event => event.type === "cleanup-tombstones");
+    expect(cleanup).toBeDefined();
+    expect(cleanup?.model.capacity).toBe(7);
+    expect(trace.finalModel.tombstones).toBe(0);
+    expect(trace.finalModel.size).toBe(1);
+    expect(trace.finalModel.lastResult).toBe("3");
+  });
+
+  it("grows geometrically and rehashes every live entry", async () => {
+    const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
+    const operations = Array.from({ length: 6 }, (_, index) => ({ type: "set" as const, key: "key-" + index, value: "value-" + index }));
+    const trace = createHashTableTrace("linear-probing", operations, 7);
+    expect(trace.events.some(event => event.type === "resize-table")).toBe(true);
+    expect(trace.finalModel.capacity).toBeGreaterThan(7);
+    expect(trace.finalModel.size).toBe(6);
+    for (let index = 0; index < 6; index += 1) {
+      const lookup = createHashTableTrace("linear-probing", [...operations, { type: "get" as const, key: "key-" + index }], 7);
+      expect(lookup.finalModel.lastResult).toBe("value-" + index);
+    }
+  });
+
+  it("shrinks below a separate low-water mark rather than at the growth threshold", async () => {
+    const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
+    const inserts = Array.from({ length: 5 }, (_, index) => ({ type: "set" as const, key: "k" + index, value: "v" + index }));
+    const deletes = Array.from({ length: 2 }, (_, index) => ({ type: "delete" as const, key: "k" + index }));
+    const trace = createHashTableTrace("chaining", [...inserts, ...deletes], 7);
+    expect(trace.events.some(event => event.type === "resize-table")).toBe(true);
+    expect(trace.events.some(event => event.type === "shrink-table")).toBe(true);
+    expect(trace.finalModel.capacity).toBe(7);
+    expect(trace.finalModel.size).toBe(3);
+  });
+
+  it("does not mutate operations and rejects invalid capacity and oversized input", async () => {
+    const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
+    const operations = [{ type: "set" as const, key: "immutable", value: "safe" }];
+    const before = JSON.stringify(operations);
+    const trace = createHashTableTrace("chaining", operations, 7);
+    expect(JSON.stringify(operations)).toBe(before);
+    expect(trace.initialModel.buckets).not.toBe(trace.finalModel.buckets);
+    expect(() => createHashTableTrace("chaining", operations, 8)).toThrow(/prime/);
+    expect(() => createHashTableTrace("linear-probing", Array(41).fill(operations[0]), 7)).toThrow(/1 and 40/);
+  });
+});
