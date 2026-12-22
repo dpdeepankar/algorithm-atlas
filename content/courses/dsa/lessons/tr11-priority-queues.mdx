@@ -1,0 +1,123 @@
+# Priority Queues
+
+A priority queue is an abstract data type (ADT) that returns the item with the highest priority, not necessarily the item that arrived first. A heap is one implementation of this ADT. Keeping those ideas separate is important: the interface describes behaviour, while the data structure determines the performance trade-offs.
+
+This lesson defines the priority queue contract, compares common implementations, and explains how priority queues support scheduling and graph algorithms.
+
+## 1. The ADT contract
+
+A priority queue stores entries with a priority and an associated payload. Its core operations are:
+
+- **insert(item, priority):** add an entry.
+- **peek():** inspect the highest-priority entry without removing it.
+- **extract():** remove and return the highest-priority entry.
+- **isEmpty()/size():** inspect collection state.
+
+Some APIs also support decrease-key, increase-key, arbitrary removal, or priority updates. These operations are not free additions: their cost depends on how entries are represented and indexed.
+
+A min-priority queue treats a smaller key as higher priority. A max-priority queue treats a larger key as higher priority. “Priority” is a comparison policy, not a universal meaning of small or large.
+
+## 2. Heap is an implementation, not the definition
+
+A binary heap implements a min-priority queue with:
+- O(1) peek-min.
+- O(log n) insert.
+- O(log n) extract-min.
+- O(n) bottom-up construction.
+
+The same structure supports max-priority queues by reversing the comparator.
+
+The ADT does not require a heap. It can be implemented with an unsorted array, sorted array, linked list, balanced search tree, or specialised heap. Each choice optimises a different operation.
+
+## 3. Compare implementation choices
+
+| Implementation | Peek best | Insert | Extract best | Important trade-off |
+|---|---:|---:|---:|---|
+| Unsorted array | O(n) | O(1) amortized | O(n) | Cheap writes, expensive selection |
+| Sorted array | O(1) | O(n) | O(1) | Expensive insertion and shifting |
+| Binary heap | O(1) | O(log n) | O(log n) | Balanced cost for common operations |
+| Balanced search tree | O(log n) | O(log n) | O(log n) | Also supports ordered traversal and range queries |
+
+These bounds assume ordinary array operations and a balanced tree. A sorted array can make peek and extraction cheap if the chosen end is used consistently, but insertion must preserve order. A balanced tree has greater metadata and pointer overhead, but supports operations beyond the priority queue contract.
+
+Choose based on the actual ratio of inserts, peeks, extracts, priority changes, and range queries.
+
+## 4. Stable ordering and tie-breaking
+
+A priority queue may contain multiple items with equal priority. If the application requires FIFO behaviour among ties, priority alone is insufficient.
+
+A common strategy is to order entries lexicographically by:
+
+\[
+(priority, insertionSequence)
+\]
+
+The sequence counter increases for each insertion. For a min-priority queue, smaller priority wins; among equal priorities, smaller sequence wins. This creates stable tie-breaking without requiring the heap itself to be stable.
+
+For distributed systems, a local sequence number only orders entries within one producer or queue instance. It does not establish a global order across independent producers. A globally ordered system needs an explicit ordering authority or a carefully defined composite key.
+
+## 5. Priority updates and decrease-key
+
+Some algorithms discover a better priority for an item already in the queue. Dijkstra's algorithm is a familiar example: a shorter path may be found after an initial candidate was queued.
+
+There are two common strategies:
+
+**Indexed heap:** maintain a mapping from item ID to heap index. When a priority changes, update the key and sift in the required direction. This can support O(log n) decrease-key, but every swap must also update the index map.
+
+**Lazy duplicate entries:** push a new entry with the improved priority and leave the old one in the heap. When extracting, discard an entry if it no longer matches the best-known distance. This simplifies the heap but may increase queue size and requires stale-entry checks.
+
+Neither strategy is universally superior. The choice depends on graph density, memory limits, implementation complexity, and the quality of the underlying heap library.
+
+## 6. Real engineering applications
+
+**Job scheduling:** priority may encode deadline, urgency, or service class. Tie-breaking and starvation policy must be explicit.
+
+**Event simulation:** the next event is the smallest timestamp. A min-priority queue repeatedly extracts the next event and inserts newly scheduled events.
+
+**Shortest paths:** Dijkstra uses a min-priority queue to select the unsettled vertex with the smallest tentative distance. Its correctness depends on non-negative edge weights.
+
+**Rate limiting and retry systems:** a time-ordered queue can identify the next eligible retry. In a distributed system, persistence, clock semantics, duplicate delivery, and fairness become additional concerns beyond heap complexity.
+
+## 7. Failure modes and production considerations
+
+A priority queue is not automatically a scheduler. It does not define fairness, cancellation, persistence, or concurrency semantics.
+
+Important questions include:
+- What happens when priorities tie?
+- Can a queued item's priority change?
+- Can callers cancel an item?
+- Is starvation possible for low-priority work?
+- Is the queue bounded, and what happens at capacity?
+- Does it need durability across process restarts?
+- Is access concurrent, and what synchronisation protects the heap and any index map?
+- Can priority values be NaN or otherwise violate comparator ordering?
+
+A comparator must define a consistent ordering. If it is not transitive, the heap invariant is not meaningful. For numeric keys, reject non-finite values unless the API explicitly defines their semantics.
+
+## 8. Complexity is not the whole system cost
+
+An O(log n) queue can still be the wrong system component if it is protected by one global lock and becomes a contention hotspot. Conversely, a simple queue with O(n) extraction may be perfectly adequate for a tiny bounded collection.
+
+Measure queue length, insert/extract rates, lock wait time, stale-entry ratio, memory use, and tail latency. Big-O describes growth; it does not replace workload measurement.
+
+## 9. Interactive heap lab
+
+Use the Binary Heap & Priority Queue lab linked from this lesson. The visualizer demonstrates min/max ordering, insertion, peek, and extract-root. The ADT comparison above explains why the heap implementation is selected for those operations and where another implementation may be more suitable.
+
+## 10. Practice and mastery
+
+**Recall:** Explain the difference between a priority queue ADT and a binary heap.
+
+**Trace:** Three jobs have priorities 2, 1, 1 and insertion sequence 0, 1, 2. Show the extraction order under FIFO tie-breaking.
+
+**Derive:** Compare the total cost of n inserts followed by n extracts for an unsorted array, sorted array, and binary heap.
+
+**Implement:** Design an indexed min-heap with an item-ID-to-index map. List every operation that must update the map.
+
+**Defend:** A retry scheduler needs durable delayed jobs, cancellation, fairness between tenants, and millisecond-level wake-up accuracy. Explain why a binary heap may be only one component of the solution.
+
+## Further reading
+
+- Cormen, Leiserson, Rivest, and Stein, *Introduction to Algorithms*, priority queues.
+- Open Data Structures, *Heaps*: https://opendatastructures.org/
+- MIT OpenCourseWare 6.006, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
