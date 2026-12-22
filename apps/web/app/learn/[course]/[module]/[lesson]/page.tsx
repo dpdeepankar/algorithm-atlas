@@ -50,6 +50,9 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "dsa-lesson-tr07": [
     { label: "AVL Tree", href: "/labs/avl-tree" },
   ],
+  "dsa-lesson-tr08": [
+    { label: "Red-Black Tree", href: "/labs/red-black-tree" },
+  ],
 };
 
 function findLesson(params: RouteParams) {
