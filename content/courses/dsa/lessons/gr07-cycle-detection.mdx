@@ -1,0 +1,77 @@
+# Cycle Detection
+
+A cycle is a closed route that returns to a previously reached vertex. Detecting one is not the same as finding a shortest path or enumerating every cycle. The correct test depends on whether the graph is directed or undirected.
+
+## 1. Undirected graphs: parent-aware DFS
+
+In an undirected DFS, every tree edge appears in both adjacency directions. When visiting v from u, the immediate edge back to u is not a cycle. A visited neighbour other than the parent is evidence of a cycle in a simple undirected graph.
+
+    hasCycle(u, parent):
+        visited[u] = true
+        for v in Adj[u]:
+            if not visited[v]:
+                if hasCycle(v, u): return true
+            else if v != parent:
+                return true
+        return false
+
+For a disconnected graph, start this procedure from every undiscovered vertex. With parallel edges, comparing only the parent vertex is insufficient: track the parent edge ID so a second parallel edge can correctly form a length-two cycle under multigraph semantics.
+
+## 2. Directed graphs: recursion-stack state
+
+For directed graphs, an edge to any previously visited vertex is not automatically a cycle. The target may be fully processed and no longer on the current DFS path.
+
+Use three colours:
+- White: undiscovered.
+- Gray: discovered and currently active on the recursion stack.
+- Black: finished.
+
+A directed edge from a gray vertex to a gray ancestor is a back edge and proves a directed cycle. An edge to a black vertex does not by itself prove a cycle.
+
+    visit(u):
+        color[u] = gray
+        for v in Adj[u]:
+            if color[v] == gray: return true
+            if color[v] == white and visit(v): return true
+        color[u] = black
+        return false
+
+## 3. Worked examples
+
+Undirected: edges A-B, B-C, C-A form a cycle. DFS from A may discover B, then C. C sees A already visited and A is not C's parent, so a cycle exists.
+
+Directed acyclic example: A→C, B→C. After DFS finishes C from A, the later edge B→C reaches a black vertex. This is not a directed cycle. By contrast A→B, B→C, C→A reaches gray A from C and detects a cycle.
+
+## 4. Correctness and complexity
+
+In undirected DFS, a visited non-parent neighbour closes a path in the DFS tree with the examined edge, forming a cycle. If a cycle exists, the first cycle edge that connects a vertex to an already discovered vertex other than its parent will be detected.
+
+In directed DFS, gray vertices are exactly active ancestors on the current recursive path. A gray back edge closes a directed path into a cycle. Conversely, a directed cycle has a first edge that reaches an active vertex during DFS.
+
+Adjacency-list implementations run in O(V+E) time and O(V) auxiliary space. Every vertex and adjacency entry is examined a constant number of times.
+
+## 5. Failure modes
+
+- Treating any visited directed neighbour as a cycle.
+- Treating the parent edge in undirected DFS as a cycle.
+- Using parent vertex instead of parent edge in a multigraph.
+- Forgetting to restart DFS for disconnected graphs.
+- Mixing discovery and finish states in directed cycle detection.
+
+## 6. Practice and mastery
+
+**Recall:** Explain why directed DFS needs gray and black states.
+
+**Trace:** Compare a directed diamond DAG with a directed triangle cycle.
+
+**Derive:** Prove that a gray back edge closes a directed cycle.
+
+**Implement:** Detect cycles in directed and undirected graphs, including disconnected inputs and parallel-edge semantics.
+
+**Defend:** Explain why a single boolean visited array is insufficient for the standard directed DFS cycle test.
+
+## Further reading
+
+- Cormen et al., *Introduction to Algorithms*, DFS and graph cycle detection.
+- Princeton Algorithms, Directed graphs: https://algs4.cs.princeton.edu/42digraph/
+- MIT OpenCourseWare 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
