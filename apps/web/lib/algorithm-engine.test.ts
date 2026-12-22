@@ -867,6 +867,26 @@ describe("binary heap trace engine", () => {
     expect(values).toEqual(Array.from({ length: 31 }, (_, index) => 31 - index));
   });
 
+  it("implements the priority-queue insert, peek, and extract contract", async () => {
+    const { createHeapTrace } = await import("../../../packages/algorithm-engine/src");
+    const trace = createHeapTrace("min", [
+      { type: "insert", value: 40 },
+      { type: "insert", value: 10 },
+      { type: "insert", value: 30 },
+      { type: "peek" },
+      { type: "extract" },
+      { type: "insert", value: 5 },
+      { type: "peek" },
+      { type: "extract" },
+    ]);
+    const peeks = trace.events.filter((event) => event.type === "peek");
+    const extracts = trace.events.filter((event) => event.type === "extract-node");
+    expect(peeks.map((event) => event.model.extractedValue)).toEqual([10, 5]);
+    expect(peeks[0].model.values).toEqual([10, 40, 30]);
+    expect(extracts.map((event) => event.model.extractedValue)).toEqual([10, 5]);
+    expect(trace.finalModel.values).toEqual([30, 40]);
+  });
+
   it("supports duplicate and negative values deterministically", async () => {
     const { createHeapTrace } = await import("../../../packages/algorithm-engine/src");
     const trace = createHeapTrace("max", [
