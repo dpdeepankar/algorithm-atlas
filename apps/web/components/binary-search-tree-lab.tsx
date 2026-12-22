@@ -156,8 +156,8 @@ export function BinarySearchTreeLab() {
         <h1>Binary Search Tree</h1>
         <p>Watch insertion, search, and deletion preserve the BST ordering invariant. Step through leaf, one-child, and inorder-successor deletion cases.</p>
         <div className="lab-complexity">
-          <span><strong>Average insertion</strong>O(log n)</span>
-          <span><strong>Worst insertion</strong>O(n)</span>
+          <span><strong>Balanced BST operations</strong>O(log n)</span>
+          <span><strong>Plain BST worst case</strong>O(n)</span>
           <span><strong>Space</strong>O(n)</span>
         </div>
       </header>
