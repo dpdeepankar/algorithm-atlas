@@ -201,7 +201,7 @@ A lab completion event is not evidence of mastery. A future assessment system ma
 Recommended paired delivery sequence:
 
 1. Foundations F02–F12 are now published and mapped to the M5 sorting/searching labs; keep them maintained as the baseline.
-2. DS04 Strings and DS05 Linked Lists are published with paired interactive labs. DS08 Hashing Fundamentals is published as the conceptual foundation; complete DS09–DS10 before integrating the paused M14 hash-table lab. DS02 is represented by the published Arrays lesson.
+2. DS04 Strings and DS05 Linked Lists are published with paired interactive labs. DS08 Hashing Fundamentals and DS09 Collision Resolution are published; complete DS10 before integrating the paused M14 hash-table lab. DS02 is represented by the published Arrays lesson.
 3. Complete prerequisite closure DS01, DS03, DS06, DS07 and F06, then publish TR01–TR04 before marking the insertion-focused M6 lab instructionally complete. Complete TR09–TR11 before marking M13 instructionally complete. TR05–TR08 and TR12 remain subsequent tree-curriculum work.
 4. Complete graph fundamentals and traversal lessons GR01–GR09, then review M7 and M12.
 5. Complete graph optimisation lessons GO01–GO09, then review M8–M11.
@@ -240,4 +240,5 @@ The curriculum alignment work is complete when:
 - [x] Publish DS04 Strings with its naive substring-search lab.
 - [x] DS05 is published with its pointer-level lab.
 - [x] DS08 Hashing Fundamentals is published.
-- [ ] Complete DS09–DS10 lesson sources before integrating M14.
+- [x] Publish DS09 Collision Resolution, covering chaining, open addressing, probe strategies, clustering, deletion markers, and correctness invariants.
+- [ ] Complete DS10 Hash Table Engineering before integrating M14.
