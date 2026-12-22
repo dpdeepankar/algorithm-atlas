@@ -3,14 +3,16 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
-import { createHeapTrace, DEFAULT_HEAP_OPERATIONS } from "../../../packages/algorithm-engine/src";
+import { createHeapTrace, DEFAULT_HEAP_OPERATIONS, type HeapOperation } from "../../../packages/algorithm-engine/src";
 
 export function HeapLab() {
   const [mode, setMode] = useState<"min" | "max">("min");
   const [step, setStep] = useState(0);
   const [speed, setSpeed] = useState(650);
   const [playing, setPlaying] = useState(false);
-  const trace = useMemo(() => createHeapTrace(mode, DEFAULT_HEAP_OPERATIONS), [mode]);
+  const [scenario, setScenario] = useState<"structure" | "operations">("operations");
+  const [operations, setOperations] = useState<HeapOperation[]>(DEFAULT_HEAP_OPERATIONS);
+  const trace = useMemo(() => createHeapTrace(mode, operations), [mode, operations]);
   const event = trace.events[step - 1];
   const model = event?.model ?? trace.initialModel;
   const complete = step >= trace.events.length;
@@ -24,7 +26,19 @@ export function HeapLab() {
     return () => window.clearTimeout(timer);
   }, [playing, step, speed, trace.events.length]);
   const levels = Array.from({ length: Math.ceil(Math.log2(model.values.length + 1)) }, (_, level) => level);
-  function reset() { setPlaying(false); setStep(0); }
+  function reset() { setPlaying(false); setStep(0); setScenario("operations"); setOperations(DEFAULT_HEAP_OPERATIONS); }
+  function loadStructureExample(nextMode: "min" | "max" = mode) {
+    setPlaying(false);
+    setStep(0);
+    setScenario("structure");
+    setOperations([{ type: "build", values: nextMode === "min" ? [7, 18, 12, 42, 26, 35] : [42, 18, 35, 7, 26, 12] }]);
+  }
+  function loadOperationsTrace() {
+    setPlaying(false);
+    setStep(0);
+    setScenario("operations");
+    setOperations(DEFAULT_HEAP_OPERATIONS);
+  }
   return <div className="container lab-detail-page">
     <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
     <header className="lab-detail-header">
@@ -35,8 +49,9 @@ export function HeapLab() {
     <section className="lab-workspace surface-card" aria-label="Binary heap visualizer">
       <div className="lab-workspace-heading"><div><p className="eyebrow">Execution state</p><h2>{event?.type ? event.type.replaceAll("-", " ") : "Ready to run"}</h2></div><span className="lab-step-count">Step {step} / {trace.events.length}</span></div>
       <label className="heap-mode-control" htmlFor="heap-mode">Heap invariant
-        <select id="heap-mode" value={mode} onChange={(e) => { setPlaying(false); setStep(0); setMode(e.target.value as "min" | "max"); }}><option value="min">Min-heap (smallest at root)</option><option value="max">Max-heap (largest at root)</option></select>
+        <select id="heap-mode" value={mode} onChange={(e) => { const nextMode = e.target.value as "min" | "max"; setPlaying(false); setStep(0); setMode(nextMode); if (scenario === "structure") loadStructureExample(nextMode); }}><option value="min">Min-heap (smallest at root)</option><option value="max">Max-heap (largest at root)</option></select>
       </label>
+      <div className="heap-scenario-controls" aria-label="Heap learning scenarios"><button className={scenario === "structure" ? "button-primary" : "button-secondary"} type="button" onClick={() => loadStructureExample()}>Load valid heap structure</button><button className={scenario === "operations" ? "button-primary" : "button-secondary"} type="button" onClick={loadOperationsTrace}>Load operations trace</button></div>
       <div className="heap-tree" role="group" aria-label={mode + " heap tree"}>
         {levels.map((level) => { const start = 2 ** level - 1; const entries = model.values.slice(start, start + 2 ** level); if (!entries.length) return null; return <div className="heap-level" key={level}>{entries.map((value, offset) => { const index = start + offset; return <div className={"heap-node " + (model.activeIndices.includes(index) ? "is-active" : "")} key={index}><span>{value}</span><small>i={index}</small></div>; })}</div>; })}
         {!model.values.length ? <p>Heap is empty.</p> : null}
@@ -54,6 +69,6 @@ export function HeapLab() {
       <div className="lab-metrics"><span><strong>{model.values.length}</strong> elements</span><span><strong>{event?.comparisons ?? 0}</strong> comparisons</span><span><strong>{event?.writes ?? 0}</strong> writes</span></div>
       <div className="heap-result"><strong>Last result:</strong> {model.lastOperation === "peek" || model.lastOperation === "extract" ? model.extractedValue ?? "empty heap" : "No query result"}</div>
     </section>
-    <section className="lab-explanation"><div><p className="eyebrow">Core invariant</p><h2>{mode === "min" ? "Parent ≤ children" : "Parent ≥ children"}</h2></div><p>A binary heap is a complete binary tree, not a sorted array. Only the root is guaranteed to be globally minimal (min-heap) or maximal (max-heap). Insert repairs one path upward; extract-root repairs one path downward. Bottom-up build-heap is O(n), not O(n log n), because most nodes are near the leaves.</p></section>
+    <section className="lab-explanation"><div><p className="eyebrow">Two independent invariants</p><h2>Complete shape + heap order</h2></div><p>A binary heap must be a complete binary tree and satisfy the heap-order property. In a min-heap, each parent is no greater than its children; in a max-heap, each parent is no smaller. This does not make the array globally sorted: only the root is guaranteed to be the minimum or maximum. Insert and extract repair a single path; TR10 derives those algorithms and the linear-time bottom-up build proof.</p></section>
   </div>;
 }
