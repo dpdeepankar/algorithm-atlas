@@ -387,7 +387,7 @@ test.describe("M13 binary heap lab", () => {
 test.describe("M6 tree lessons and BST lab", () => {
   test("BST lesson links to its interactive lab", async ({page}) => {
     await page.goto("/learn/dsa/trees-and-hierarchical-structures/binary-search-trees");
-    await expect(page.getByRole("heading",{level:1,name:"Binary search trees"})).toBeVisible();
+    await expect(page.getByRole("heading",{level:1,name:"Binary Search Trees",exact:true})).toBeVisible();
     await expect(page.getByRole("link",{name:"Binary Search Tree lab"})).toHaveAttribute("href","/labs/binary-search-tree");
   });
   test("BST lab steps, handles duplicates, and fits narrow viewports", async ({page}) => {
