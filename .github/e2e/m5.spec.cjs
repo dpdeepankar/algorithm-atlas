@@ -912,3 +912,31 @@ test.describe("M23 graph theory and traversal lessons", () => {
     await expect(page.getByRole("link", { name: "Topological Sort lab" })).toHaveAttribute("href", "/labs/topological-sort");
   });
 });
+
+
+test.describe("M24 graph optimisation lessons", () => {
+  test("weighted graph and shortest-path lessons publish", async ({ page }) => {
+    await page.goto("/learn/dsa/graph-optimisation/weighted-graphs-and-path-costs");
+    await expect(page.getByRole("heading", { level: 1, name: "Weighted Graphs and Path Costs" })).toBeVisible();
+    await page.goto("/learn/dsa/graph-optimisation/shortest-path-foundations-and-relaxation");
+    await expect(page.getByRole("heading", { level: 1, name: "Shortest-Path Foundations and Relaxation" })).toBeVisible();
+  });
+
+  test("Dijkstra, Bellman-Ford and Floyd-Warshall link to existing labs", async ({ page }) => {
+    await page.goto("/learn/dsa/graph-optimisation/dijkstra-s-algorithm");
+    await expect(page.getByRole("link", { name: "Dijkstra lab" })).toHaveAttribute("href", "/labs/dijkstra");
+    await page.goto("/learn/dsa/graph-optimisation/bellman-ford");
+    await expect(page.getByRole("link", { name: "Bellman-Ford lab" })).toHaveAttribute("href", "/labs/bellman-ford");
+    await page.goto("/learn/dsa/graph-optimisation/floyd-warshall");
+    await expect(page.getByRole("link", { name: "Floyd-Warshall lab" })).toHaveAttribute("href", "/labs/floyd-warshall");
+  });
+
+  test("MST fundamentals, Prim and Kruskal publish and reuse the MST lab", async ({ page }) => {
+    await page.goto("/learn/dsa/graph-optimisation/minimum-spanning-tree-fundamentals");
+    await expect(page.getByRole("heading", { level: 1, name: "Minimum Spanning Tree Fundamentals" })).toBeVisible();
+    await page.goto("/learn/dsa/graph-optimisation/prim-s-algorithm");
+    await expect(page.getByRole("link", { name: "Prim and Kruskal lab" })).toHaveAttribute("href", "/labs/minimum-spanning-tree");
+    await page.goto("/learn/dsa/graph-optimisation/kruskal-s-algorithm");
+    await expect(page.getByRole("link", { name: "Prim and Kruskal lab" })).toHaveAttribute("href", "/labs/minimum-spanning-tree");
+  });
+});
