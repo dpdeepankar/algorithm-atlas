@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Explore deterministic, step-by-step algorithm visualizations.",
 };
 
-const categories = ["Sorting", "Searching", "Trees", "Graphs", "Data Structures"] as const;
+const categories = ["Sorting", "Searching", "Strings", "Trees", "Graphs", "Data Structures"] as const;
 
 export default function LabsPage() {
   return (

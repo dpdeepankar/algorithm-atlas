@@ -166,5 +166,27 @@
     ],
     "targetModuleId": "dsa-module-02",
     "targetLessonId": "dsa-lesson-arrays"
+  },
+  {
+    "id": "dsa-concept-strings",
+    "kind": "concept",
+    "title": "Strings",
+    "summary": "An ordered text sequence whose indexing and equality semantics depend on encoding, Unicode units, and representation.",
+    "aliases": [
+      "string data structure",
+      "text sequence",
+      "character sequence",
+      "substring search"
+    ],
+    "tags": [
+      "data structures",
+      "Unicode",
+      "code points",
+      "grapheme clusters",
+      "immutability",
+      "text processing"
+    ],
+    "targetModuleId": "dsa-module-02",
+    "targetLessonId": "dsa-lesson-ds04"
   }
 ]

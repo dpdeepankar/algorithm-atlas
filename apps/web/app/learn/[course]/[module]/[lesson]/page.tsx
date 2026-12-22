@@ -13,6 +13,9 @@ import { dsaRegistry } from "@/lib/curriculum";
 type RouteParams = { course: string; module: string; lesson: string };
 
 const relatedLabs: Record<string, { label: string; href: string }[]> = {
+  "dsa-lesson-ds04": [
+    { label: "Naive substring search", href: "/labs/string-search" },
+  ],
   "dsa-lesson-f08": [
     { label: "Linear Search", href: "/labs/linear-search" },
     { label: "Binary Search", href: "/labs/binary-search" },
