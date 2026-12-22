@@ -151,13 +151,13 @@ A hash function that looks uniform on random integers may perform badly on seque
 
 The following language-independent pseudocode describes the lookup boundary before collision handling is added:
 
-\`\`\`text
+```text
 lookup(key):
     bucket = bucketIndex(hash(key), capacity)
     inspect the entries associated with bucket
     compare stored keys using the table's equality rule
     return the matching value, or NOT_FOUND
-\`\`\`
+```
 
 The phrase "inspect the entries associated with bucket" is intentionally abstract. DS09 supplies the concrete chaining and probing algorithms. A bucket index is only a candidate location; equality comparison confirms identity.
 
