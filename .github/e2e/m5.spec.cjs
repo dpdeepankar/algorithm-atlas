@@ -554,6 +554,6 @@ test.describe("DS10 hash table engineering lesson", () => {
     await expect(page.getByRole("heading", { name: "Hash quality, adversarial inputs, and security" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Assessment" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Previous lesson/ })).toContainText("Collision Resolution");
-    await expect(page.getByRole("link", { name: /Next lesson/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Next lesson/ })).toContainText("Hash Table Engineering");
   });
 });
