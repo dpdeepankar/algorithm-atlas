@@ -64,7 +64,7 @@ describe("curriculum content pipeline", () => {
     expect(registry.getLessonsForModule("dsa-module-06")).toHaveLength(12);
     expect(registry.lessons).toHaveLength(64);
     expect(registry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(29);
-    expect(registry.lessons.filter((lesson) => lesson.status === "draft")).toHaveLength(36);
+    expect(registry.lessons.filter((lesson) => lesson.status === "draft")).toHaveLength(35);
   });
 
   it("ensures every published lesson resolves to an authored MDX source file", () => {
