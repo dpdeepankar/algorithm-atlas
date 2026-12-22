@@ -522,8 +522,23 @@ test.describe("DS08 hashing fundamentals lesson", () => {
     await expect(page.getByRole("heading", { name: "Collisions are mathematically unavoidable" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Load factor as a state variable" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Assessment" })).toBeVisible();
-    // DS09 is the immediate next lesson but remains a draft. Do not skip it and
-    // send learners into an unrelated module while its prerequisite lesson is unpublished.
+    await expect(page.getByRole("link", { name: /Next lesson/ })).toContainText("Collision Resolution");
+  });
+});
+
+
+test.describe("DS09 collision resolution lesson", () => {
+  test("teaches chaining, probing strategies, deletion markers, and bounded search", async ({ page }) => {
+    await page.goto("/learn/dsa/linear-data-structures/collision-resolution");
+    await expect(page.getByRole("heading", { level: 1, name: "Collision Resolution" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Separate chaining: let a bucket contain multiple entries" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Linear probing" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Quadratic probing" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Double hashing" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Deletion: why an empty slot is not always empty" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Assessment" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Previous lesson/ })).toContainText("Hashing Fundamentals");
+    // DS10 remains a draft, so navigation must not jump over it to another module.
     await expect(page.getByRole("link", { name: /Next lesson/ })).toHaveCount(0);
   });
 });
