@@ -58,13 +58,13 @@ describe("curriculum content pipeline", () => {
     expect(registry.getLesson("dsa-lesson-problem-modelling")?.title).toBe("Modelling a computational problem");
     expect(registry.getLessonsForModule("dsa-module-01")).toHaveLength(12);
     expect(registry.getLessonsForModule("dsa-module-02")).toHaveLength(10);
-    expect(registry.getLessonsForModule("dsa-module-03")).toHaveLength(13);
+    expect(registry.getLessonsForModule("dsa-module-03")).toHaveLength(12);
     expect(registry.getLessonsForModule("dsa-module-04")).toHaveLength(9);
     expect(registry.getLessonsForModule("dsa-module-05")).toHaveLength(9);
     expect(registry.getLessonsForModule("dsa-module-06")).toHaveLength(12);
-    expect(registry.lessons).toHaveLength(65);
+    expect(registry.lessons).toHaveLength(64);
     expect(registry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(27);
-    expect(registry.lessons.filter((lesson) => lesson.status === "draft")).toHaveLength(38);
+    expect(registry.lessons.filter((lesson) => lesson.status === "draft")).toHaveLength(37);
   });
 
   it("ensures every published lesson resolves to an authored MDX source file", () => {
