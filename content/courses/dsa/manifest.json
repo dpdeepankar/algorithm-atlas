@@ -311,7 +311,7 @@
         "dsa-lesson-correctness-invariants"
       ],
       "contentPath": "courses/dsa/lessons/f06-recursion-and-the-call-stack.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-f07",
@@ -460,7 +460,7 @@
         "dsa-lesson-asymptotic-analysis"
       ],
       "contentPath": "courses/dsa/lessons/ds01-memory-representation-and-references.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ds03",
@@ -481,7 +481,7 @@
         "dsa-lesson-f04"
       ],
       "contentPath": "courses/dsa/lessons/ds03-dynamic-arrays.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ds04",
@@ -543,7 +543,7 @@
         "dsa-lesson-correctness-invariants"
       ],
       "contentPath": "courses/dsa/lessons/ds06-stacks.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ds07",
@@ -564,7 +564,7 @@
         "dsa-lesson-ds03"
       ],
       "contentPath": "courses/dsa/lessons/ds07-queues-circular-queues-and-deques.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ds08",
@@ -647,7 +647,7 @@
         "dsa-lesson-asymptotic-analysis"
       ],
       "contentPath": "courses/dsa/lessons/tr01-tree-fundamentals.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-tr02",
@@ -667,7 +667,7 @@
         "dsa-lesson-tr01"
       ],
       "contentPath": "courses/dsa/lessons/tr02-binary-trees.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-tr03",
@@ -690,7 +690,7 @@
         "dsa-lesson-ds07"
       ],
       "contentPath": "courses/dsa/lessons/tr03-tree-traversals.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-tr04",
@@ -712,7 +712,7 @@
         "dsa-lesson-correctness-invariants"
       ],
       "contentPath": "courses/dsa/lessons/tr04-binary-search-trees.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-tr05",

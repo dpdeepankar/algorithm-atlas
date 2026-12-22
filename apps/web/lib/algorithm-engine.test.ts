@@ -732,3 +732,28 @@ describe("binary heap trace engine", () => {
     expect(() => createHeapTrace("min", [])).toThrow(/operations/);
   });
 });
+
+
+describe("M6 BST trace invariants", () => {
+  it("preserves global lower and upper bounds", () => {
+    const trace=createBinarySearchTreeTrace([50,30,70,20,40,60,80,65,75,-5]);
+    const byId=new Map(trace.finalModel.nodes.map(node=>[node.id,node]));
+    function verify(id: string|null, lower: number, upper: number): void {
+      if(id===null)return;
+      const node=byId.get(id); if(!node)throw new Error("missing node");
+      expect(node.value).toBeGreaterThan(lower); expect(node.value).toBeLessThan(upper);
+      verify(node.leftId,lower,node.value); verify(node.rightId,node.value,upper);
+    }
+    verify(trace.finalModel.rootId,Number.NEGATIVE_INFINITY,Number.POSITIVE_INFINITY);
+  });
+  it("shows the linear worst case for sorted insertion", () => {
+    const trace=createBinarySearchTreeTrace([10,20,30,40,50]);
+    expect(trace.comparisons).toBe(10); expect(trace.finalModel.nodes).toHaveLength(5);
+  });
+  it("does not count duplicate attempts as writes", () => {
+    const trace=createBinarySearchTreeTrace([8,4,12,8,4]);
+    expect(trace.finalModel.nodes.map(node=>node.value)).toEqual([8,4,12]);
+    expect(trace.writes).toBe(3);
+    expect(trace.events.filter(event=>event.type==="duplicate-value")).toHaveLength(2);
+  });
+});

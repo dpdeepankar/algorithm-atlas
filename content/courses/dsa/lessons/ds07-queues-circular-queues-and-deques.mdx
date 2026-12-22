@@ -1,0 +1,51 @@
+# Queues, circular queues, and deques
+
+A queue is a first-in, first-out (FIFO) container. The oldest item is removed first, which is why queues support level-by-level exploration.
+
+## 1. Queue contract
+
+- `enqueue(x)`: add x at rear.
+- `dequeue()`: remove and return front.
+- `front()`: inspect oldest item.
+- `isEmpty()`: test whether the queue contains an item.
+
+A bounded queue must distinguish empty from full.
+
+## 2. Circular buffers
+
+Removing index zero from a naive array by shifting all remaining values costs Θ(n) per dequeue. Instead track a front index and size. Treat the array as a ring:
+\[
+next(i)=(i+1)\bmod C
+\]
+For capacity C, explicit size makes empty (size=0) and full (size=C) unambiguous.
+
+A fixed-capacity circular queue supports enqueue/dequeue in O(1) when operations are valid. A growing circular buffer can provide amortized O(1) enqueue with occasional Θ(n) resize.
+
+## 3. Deques and BFS
+
+A deque supports insertion/removal at both ends. BFS enqueues discovered vertices at the rear and processes the front. FIFO guarantees vertices at distance d are processed before distance d+1. A stack produces depth-first behaviour instead.
+
+## 4. Failure modes
+
+- Shifting on each dequeue.
+- Confusing full and empty states.
+- Forgetting modulo wraparound.
+- Overwriting an occupied slot.
+- Assuming fixed-capacity enqueue always succeeds.
+
+## 5. Practice
+
+**Recall:** Define FIFO, circular buffer, and deque.
+
+**Trace:** For capacity 5, enqueue A,B,C; dequeue twice; enqueue D,E,F. Track front, rear, size.
+
+**Derive:** Show why circular dequeue is O(1) and repeated shifting is Θ(n²) total.
+
+**Implement:** Build a bounded circular queue with explicit full/empty handling.
+
+**Defend:** Explain why BFS needs a queue and what breaks if its frontier is processed as a stack.
+
+## Further reading
+
+- *Introduction to Algorithms*, Cormen et al., queues and graph traversal.
+- MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/

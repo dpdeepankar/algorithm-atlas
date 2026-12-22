@@ -1,0 +1,55 @@
+# Dynamic arrays
+
+A dynamic array combines indexed access with growth. The key distinction is between **logical length** and **allocated capacity**.
+
+## 1. Length and capacity
+
+Length is the number of stored elements. Capacity is the number of allocated slots. If length is below capacity, append writes into the next slot in Θ(1) time. When full, the implementation allocates a larger block and copies existing elements.
+
+## 2. Geometric growth
+
+If capacity doubles, copied element counts across n appends form a geometric series:
+\[
+1+2+4+\dots+2^k < 2^{k+1}=O(n)
+\]
+The n direct writes plus O(n) copies give O(n) total work, hence O(1) amortized append. An individual resizing append still costs Θ(n).
+
+## 3. Capacity policies
+
+Doubling is simple but leaves slack. A smaller growth factor reduces slack while increasing resize frequency and copying. Implementations choose based on allocator behaviour and memory pressure.
+
+## 4. Operation costs
+
+| Operation | Typical cost |
+|---|---:|
+| Indexed read/write | Θ(1) |
+| Append without resize | Θ(1) |
+| Append with resize | Θ(n) |
+| Append amortized over a sequence | O(1) |
+| Insert/delete near front | Θ(n) shifts |
+
+Amortized cost is a sequence guarantee, not a worst-case guarantee for one operation.
+
+## 5. Failure modes
+
+- Treating length and capacity as identical.
+- Claiming every append is worst-case O(1).
+- Forgetting resize may temporarily need old and new storage.
+- Confusing amortized analysis with average-case analysis over random inputs.
+
+## 6. Practice
+
+**Recall:** Distinguish length, capacity, and resize.
+
+**Derive:** Bound total copied elements under doubling and a fixed growth factor greater than one.
+
+**Trace:** Starting at capacity 1, list length and capacity after nine appends.
+
+**Implement:** Build append, indexed read, and resize instrumentation.
+
+**Defend:** Explain the memory-versus-copying trade-off between growth factors 1.5 and 2.
+
+## Further reading
+
+- *Introduction to Algorithms*, Cormen et al., amortized analysis.
+- MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/

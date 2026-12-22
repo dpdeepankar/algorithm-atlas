@@ -1,0 +1,66 @@
+# Memory representation and references
+
+Data structures arrange information in memory. Performance depends partly on how the machine reaches an element. Before linked structures and trees, distinguish values, addresses, and references.
+
+## 1. RAM model and its limits
+
+The random-access machine (RAM) model treats access to a known memory word as Θ(1). This is an abstraction, not a promise of equal real-world latency. Caches, prefetching, virtual memory, and dependent pointer loads affect actual performance.
+
+## 2. Contiguous storage
+
+An array stores elements in adjacent slots. If base address is B, each element occupies w bytes, and indexing starts at zero:
+\[
+address(A[i])=B+i\cdot w
+\]
+The address is computed directly. Indexed access is Θ(1) under the RAM model; insertion near the beginning may require Θ(n) shifts.
+
+## 3. References and links
+
+A reference identifies another object or location. A linked node stores a value and references to other nodes. A binary-tree node commonly stores left and right child references.
+
+```text
+Node:
+    value
+    next_reference
+```
+
+A reference is not the object itself. Languages differ in pointer syntax, ownership, garbage collection, and safety, but the conceptual distinction remains.
+
+## 4. Cost model
+
+| Representation | Access | Insert at known location | Locality |
+|---|---:|---:|---|
+| Contiguous array | Θ(1) by index | May require Θ(n) shifts | Usually strong |
+| Singly linked list | Θ(n) to locate kth | Θ(1) after location found | Often weaker |
+| Tree links | Depends on height and ordering | Depends on height | Pointer dependent |
+
+"Linked-list insertion is O(1)" is incomplete if finding the insertion point costs O(n).
+
+## 5. Invariants and ownership
+
+Links must preserve structural invariants. A tree's child references must form a connected, acyclic hierarchy with one root. Mutation must preserve these invariants. Manual-memory languages add dangling references and leaks; garbage-collected languages can still retain unreachable-from-application objects accidentally.
+
+## 6. Failure modes
+
+- Confusing a reference with a copied object.
+- Assuming pointer-based access is constant time.
+- Ignoring the cost of locating an insertion point.
+- Creating cycles in a structure expected to be a tree.
+- Assuming RAM costs capture cache and allocation behaviour.
+
+## 7. Practice
+
+**Recall:** Explain base address, element width, reference, and spatial locality.
+
+**Derive:** Derive the address formula for an array with lower bound L.
+
+**Compare:** Explain why arrays often outperform linked lists in traversal despite pointer rewiring being cheap.
+
+**Implement:** Model linked-list and binary-tree nodes with references.
+
+**Defend:** Choose representations for read-heavy sequences, frequently spliced sequences, and hierarchical indexes.
+
+## Further reading
+
+- *Computer Systems: A Programmer's Perspective*, Bryant and O'Hallaron.
+- MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
