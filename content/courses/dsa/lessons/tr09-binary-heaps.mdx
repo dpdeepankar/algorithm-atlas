@@ -1,0 +1,191 @@
+# Binary Heaps
+
+A binary heap is a compact way to maintain one globally important element, usually the minimum or maximum, while allowing the rest of the elements to remain only partially ordered. Its efficiency comes from two independent invariants: a complete binary-tree shape and a local heap-order rule.
+
+This lesson establishes the structure and representation. TR10 derives insertion, extract-root, and bottom-up build-heap. TR11 treats the priority queue as an abstract data type and compares heap-backed and alternative implementations.
+
+## 1. The complete binary-tree shape invariant
+
+A binary heap is always a **complete binary tree**:
+
+- Every level except possibly the last is completely full.
+- Nodes on the last level occupy positions from left to right, with no gaps.
+
+Completeness is a shape property. It says nothing about the values stored at those positions.
+
+For n nodes, all levels above the last are full. If the height is measured in edges, the number of nodes is bounded by:
+
+\[
+2^h \leq n \leq 2^{h+1}-1
+\]
+
+Therefore:
+
+\[
+h = \lfloor \log_2 n \rfloor = O(\log n)
+\]
+
+The logarithmic height is guaranteed by the shape, not by the key values or insertion distribution. A complete binary tree with a million nodes still has only about twenty levels.
+
+## 2. Array representation follows from completeness
+
+A complete tree has no arbitrary holes in its level-order layout. Store its nodes in an array using breadth-first order, from left to right at each level.
+
+For a zero-based array index i:
+
+\[
+parent(i) = \left\lfloor \frac{i-1}{2} \right\rfloor \quad (i > 0)
+\]
+
+\[
+left(i) = 2i+1, \qquad right(i) = 2i+2
+\]
+
+The root is at index 0. A node at index i has a left child only when 2i+1 is less than n, and a right child only when 2i+2 is less than n.
+
+For one-based indexing, the formulas are different:
+
+\[
+parent(i)=\lfloor i/2 \rfloor,\quad left(i)=2i,\quad right(i)=2i+1
+\]
+
+Do not mix the two conventions. An off-by-one error in these formulas silently connects the wrong nodes.
+
+Example array:
+
+\[
+[7, 18, 12, 42, 26, 35]
+\]
+
+Its shape is:
+
+```text
+        7
+      /   \\
+    18     12
+   /  \\   /
+ 42   26  35
+```
+
+The final level is filled from left to right. The array stores the shape implicitly, so no explicit child pointers are needed. This gives compact storage and good memory locality.
+
+## 3. The heap-order invariant
+
+The second invariant constrains values along parent-child edges.
+
+**Min-heap:**
+
+\[
+A[parent(i)] \leq A[i]
+\]
+
+for every non-root index i.
+
+**Max-heap:**
+
+\[
+A[parent(i)] \geq A[i]
+\]
+
+for every non-root index i.
+
+The inequality is local, but by transitivity it gives a global fact about the root:
+- A min-heap's root contains a minimum element.
+- A max-heap's root contains a maximum element.
+
+The heap-order rule does not sort the whole array. Siblings need not be ordered relative to each other, and nodes on different branches need not be ordered. In the example min-heap, 18 and 12 are siblings; the heap does not require 18 to be less than 12.
+
+The two invariants are independent:
+- Completeness guarantees logarithmic height and compact array representation.
+- Heap order guarantees that the root is the minimum or maximum.
+
+A tree can be complete but violate heap order. A tree can satisfy parent-child ordering but fail to be complete. A valid binary heap must satisfy both.
+
+## 4. A heap is not a binary search tree
+
+A binary search tree orders entire subtrees: every key in the left subtree is smaller than the node, and every key in the right subtree is larger.
+
+A heap orders only parent-child relationships. It does not provide a sorted left subtree or right subtree.
+
+Consequences:
+- Finding the minimum in a min-heap is O(1): inspect the root.
+- Finding an arbitrary value is O(n) in the worst case: there is no BST-style direction to prune a subtree.
+- Producing all values in sorted order requires additional work; reading the array from left to right is not sorted traversal.
+
+Use a heap when repeatedly retrieving the current minimum or maximum matters more than arbitrary-key lookup or sorted iteration.
+
+## 5. What the structure makes efficient
+
+Completeness bounds every root-to-leaf path by O(log n). Heap operations can therefore repair the invariant by moving along one path:
+- Insertion may move a newly added element toward the root.
+- Extract-root moves a replacement element down toward a leaf.
+- A root peek needs no repair.
+
+The exact sift-up, sift-down, and build-heap algorithms are developed in TR10. The key idea here is that the complete-tree shape bounds the length of the repair path.
+
+| Question | Heap guarantee |
+|---|---|
+| Where is the minimum in a min-heap? | Root, O(1) |
+| Where is the maximum in a max-heap? | Root, O(1) |
+| How tall is the tree? | O(log n) |
+| Is the array sorted? | No |
+| Is arbitrary-key search logarithmic? | No, worst case O(n) |
+| Are child pointers required? | No, array indices encode the shape |
+
+## 6. Choosing min-heap or max-heap
+
+The heap mode is determined by the priority relation:
+- A min-heap places the smallest key at the root.
+- A max-heap places the largest key at the root.
+
+The stored values need not be unique. If multiple entries have equal priority, the heap invariant permits either one to appear first unless the implementation adds a tie-breaking field such as insertion order.
+
+A heap is a data structure. A **priority queue** is an abstract data type describing operations such as insert, peek-highest-priority, and remove-highest-priority. A heap is a common implementation of that interface, not the definition of the interface itself. TR11 examines this distinction and alternative implementations.
+
+## 7. Correctness obligations
+
+A valid binary heap must preserve:
+
+1. **Completeness:** the last level is left-filled with no gaps.
+2. **Array-shape consistency:** index formulas identify the correct parent and children.
+3. **Heap order:** every parent has priority over each existing child.
+4. **Root extremum:** the root is a global minimum or maximum according to the selected mode.
+5. **No accidental total-order assumption:** no code may assume that the array is sorted.
+
+Tests should check both invariants after every completed update, including arrays with one node, two nodes, an incomplete final level, duplicate values, and values already in heap order.
+
+## 8. Interactive binary heap lab
+
+Open the Binary Heap & Priority Queue lab from the related-lab panel below. Choose **Load valid heap structure** to inspect a complete tree and its array indices. Switch between min-heap and max-heap and observe how the root guarantee changes while the shape formulas remain identical.
+
+The lab also contains an operation trace. Use that sequence after studying TR10; this lesson focuses on the two structural invariants, not the derivation of sift-up, sift-down, or bottom-up construction.
+
+## 9. Practice and mastery
+
+**Recall**
+
+1. State the complete-tree shape invariant.
+2. Write the zero-based parent, left-child, and right-child index formulas.
+3. What does the heap-order invariant guarantee about the root?
+
+**Trace**
+
+For the array [7, 18, 12, 42, 26, 35], draw the complete tree. For each non-root index, calculate its parent index and verify the min-heap condition.
+
+**Derive**
+
+Starting from a complete binary tree with h full levels above the final level, derive the bounds 2^h ≤ n ≤ 2^(h+1) − 1 and conclude that h = Θ(log n).
+
+**Distinguish**
+
+Give an example of a complete binary tree that violates min-heap order. Give an example of a parent-child ordered tree that is not complete. Explain why neither is a valid binary heap.
+
+**Defend**
+
+A team proposes a heap for a service that needs frequent arbitrary-key searches and sorted range scans. Explain why the root guarantee does not solve those requirements, and compare a heap with a balanced search tree.
+
+## Further reading
+
+- Cormen, Leiserson, Rivest, and Stein, *Introduction to Algorithms*, chapter on heapsort and priority queues.
+- Open Data Structures, *Heaps*: https://opendatastructures.org/
+- MIT OpenCourseWare, 6.006 Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
