@@ -813,7 +813,7 @@
         "dsa-lesson-arrays"
       ],
       "contentPath": "courses/dsa/lessons/tr09-binary-heaps.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-tr10",
@@ -834,7 +834,7 @@
         "dsa-lesson-f04"
       ],
       "contentPath": "courses/dsa/lessons/tr10-heap-operations-and-build-heap.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-tr11",
@@ -855,7 +855,7 @@
         "dsa-lesson-tr10"
       ],
       "contentPath": "courses/dsa/lessons/tr11-priority-queues.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-tr12",
