@@ -60,7 +60,7 @@ export function LinkedListLab() {
       <header className="lab-detail-header">
         <p className="eyebrow">Interactive lab / Linear data structures</p>
         <h1>Singly linked list</h1>
-        <p>Follow node references as operations change the chain. The boxes show stored values; arrows show next pointers. A node's physical position is not its logical successor.</p>
+        <p>Follow node references as operations change the chain. The boxes show stored values; arrows show next pointers. A node&apos;s physical position is not its logical successor.</p>
         <div className="lab-complexity">
           <span><strong>Access by index</strong>O(n)</span><span><strong>Insert at head</strong>O(1)</span><span><strong>Search / delete by value</strong>O(n)</span>
         </div>
