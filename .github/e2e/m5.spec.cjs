@@ -251,6 +251,60 @@ test.describe("M16 balanced search tree fundamentals", () => {
   });
 });
 
+test.describe("M17 AVL trees and rotations", () => {
+  test("TR07 teaches the AVL invariant and links to the AVL lab", async ({ page }) => {
+    await page.goto("/learn/dsa/trees-and-hierarchical-structures/avl-trees");
+    await expect(page.getByRole("heading", { level: 1, name: "AVL Trees", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Why the invariant guarantees logarithmic height" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "The four rotation cases" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "AVL Tree lab" })).toHaveAttribute("href", "/labs/avl-tree");
+  });
+
+  test("catalogue exposes AVL Tree under Trees", async ({ page }) => {
+    await page.goto("/labs");
+    await expect(page.getByRole("link", { name: "AVL Tree" })).toHaveAttribute("href", "/labs/avl-tree");
+  });
+
+  test("all four insertion cases restore BST ordering and AVL balance", async ({ page }) => {
+    await page.goto("/labs/avl-tree");
+    const cases = [
+      { button: "Load LL case", rotations: ["Right rotation at"] },
+      { button: "Load RR case", rotations: ["Left rotation at"] },
+      { button: "Load LR case", rotations: ["Left rotation at", "Right rotation at"] },
+      { button: "Load RL case", rotations: ["Right rotation at", "Left rotation at"] },
+    ];
+
+    for (const item of cases) {
+      await page.getByRole("button", { name: item.button }).click();
+      const messages = [];
+      for (let step = 0; step < 40; step += 1) {
+        const message = await page.locator(".lab-event-message").innerText();
+        messages.push(message);
+        if (await page.locator(".lab-result-found").count()) break;
+        await page.getByRole("button", { name: "Next" }).click();
+      }
+      await expect(page.locator(".lab-result-found")).toHaveText("AVL insertion complete · 3 nodes");
+      for (const rotation of item.rotations) {
+        expect(messages.some((message) => message.includes(rotation))).toBe(true);
+      }
+      const factors = (await page.locator(".tree-node-meta").allTextContents()).map((text) => Number(text.replace("BF ", "")));
+      expect(factors).toHaveLength(3);
+      expect(factors.every((factor) => Math.abs(factor) <= 1)).toBe(true);
+      await expect(page.getByRole("img", { name: "AVL tree with 3 nodes" })).toBeVisible();
+    }
+  });
+
+  test("AVL lab rejects invalid values and supports custom insertions", async ({ page }) => {
+    await page.goto("/labs/avl-tree");
+    await page.getByLabel("AVL value to insert").fill("not-a-number");
+    await page.getByRole("button", { name: "Insert value" }).click();
+    await expect(page.getByRole("alert")).toHaveText("Enter a finite numeric value.");
+    await page.getByLabel("AVL value to insert").fill("25");
+    await page.getByRole("button", { name: "Insert value" }).click();
+    await expect(page.getByText("Insertion order: 30 → 20 → 10 → 25")).toBeVisible();
+  });
+});
+
 test.describe("M7 graph traversal labs", () => {
   test("catalogue exposes BFS and DFS under Graphs", async ({ page }) => {
     await page.goto("/labs");
