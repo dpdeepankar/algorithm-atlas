@@ -166,7 +166,7 @@ export function createRedBlackTreeTrace(values: number[]): VisualizationTrace<Tr
       } else {
         const uncle = findNode(grandparent.leftId);
         if (color(uncle) === "red") {
-          record("identify-case", [parentNode.id, uncle?.id ?? "", grandparent.id], "Mirror Case 1: red uncle. Recolour the parent and uncle black, and the grandparent red; continue upward.");
+          record("identify-case", [parentNode.id, ...(uncle ? [uncle.id] : []), grandparent.id], "Mirror Case 1: red uncle. Recolour the parent and uncle black, and the grandparent red; continue upward.");
           recolor(parentNode, "black");
           recolor(uncle, "black");
           recolor(grandparent, "red");
