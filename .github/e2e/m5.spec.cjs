@@ -376,6 +376,7 @@ test.describe("M19 binary heap structure fundamentals", () => {
     await page.goto("/labs/binary-heap");
     await page.getByRole("button", { name: "Load valid heap structure" }).click();
     await page.getByRole("button", { name: "Next" }).click();
+    await page.getByRole("button", { name: "Next" }).click();
     await expect(page.getByRole("group", { name: "min heap tree" })).toBeVisible();
     await expect(page.locator(".heap-node").first().getByText("7", { exact: true })).toBeVisible();
     await expect(page.locator(".heap-array").getByText("0: 7")).toBeVisible();
@@ -383,6 +384,7 @@ test.describe("M19 binary heap structure fundamentals", () => {
 
     await page.locator("#heap-mode").selectOption("max");
     await expect(page.getByRole("heading", { name: "Parent ≥ children" })).toBeVisible();
+    await page.getByRole("button", { name: "Next" }).click();
     await page.getByRole("button", { name: "Next" }).click();
     await expect(page.locator(".heap-node").first().getByText("42", { exact: true })).toBeVisible();
     await expect(page.locator(".heap-array").getByText("0: 42")).toBeVisible();
