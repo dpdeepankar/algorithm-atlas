@@ -876,7 +876,7 @@ test.describe("M22 tries and prefix structures", () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/labs/trie");
     await page.getByLabel("Trie word").fill("cab");
-    await page.getByLabel("Trie operation").selectOption("insert");
+    await page.getByLabel("Trie operation", { exact: true }).selectOption("insert");
     await page.getByRole("button", { name: "Add operation" }).click();
     await expect(page.getByText(/insert\(cab\)/)).toBeVisible();
     const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
