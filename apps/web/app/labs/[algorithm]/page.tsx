@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { AlgorithmLab } from "@/components/algorithm-lab";
-import { StringSearchLab } from "@/components/string-search-lab";
+import { StringSearchLab } from "@/components/string-search-lab";\nimport { LinkedListLab } from "@/components/linked-list-lab";
 import { BinarySearchTreeLab } from "@/components/binary-search-tree-lab";
 import { GraphTraversalLab } from "@/components/graph-traversal-lab";
 import { DijkstraLab } from "@/components/dijkstra-lab";
@@ -49,7 +49,7 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
     <>
       <SiteHeader />
       <main id="main-content">
-        {definition.id === "string-search" ? <StringSearchLab />
+        {definition.id === "linked-list" ? <LinkedListLab />\n          : definition.id === "string-search" ? <StringSearchLab />
           : definition.id === "binary-search-tree" ? <BinarySearchTreeLab />
           : definition.id === "dijkstra" ? <DijkstraLab />
           : definition.id === "bellman-ford" ? <BellmanFordLab />
