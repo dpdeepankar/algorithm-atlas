@@ -79,6 +79,7 @@ export function RedBlackTreeLab() {
   const event = step > 0 ? trace.events[step - 1] : undefined;
   const complete = step >= trace.events.length;
   const focusedNodeIds = event?.focus.nodeIds ?? [];
+  const rootColor = model.nodes.find((node) => node.id === model.rootId)?.color ?? "—";
 
   function loadExample(name: keyof typeof EXAMPLES) {
     setInsertions([...EXAMPLES[name]]);
@@ -162,6 +163,7 @@ export function RedBlackTreeLab() {
           <span><strong>{model.nodes.length}</strong> nodes in tree</span>
           <span><strong>{model.nodes.filter((node) => node.color === "black").length}</strong> black nodes</span>
           <span><strong>{model.nodes.filter((node) => node.color === "red").length}</strong> red nodes</span>
+          <span><strong>{rootColor.toUpperCase()}</strong> root colour</span>
           <span><strong>{event?.comparisons ?? 0}</strong> comparisons</span>
           <span><strong>{event?.writes ?? 0}</strong> pointer/colour writes</span>
           {complete ? <span className="lab-result-found">Red-black insertion complete · {model.nodes.length} nodes</span> : null}
