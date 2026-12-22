@@ -868,7 +868,7 @@ test.describe("M22 tries and prefix structures", () => {
     expect(messages.some((message) => message.includes("matches 3 stored word(s)"))).toBe(true);
     expect(messages.some((message) => message.includes("only a prefix"))).toBe(true);
     expect(messages.some((message) => message.includes("shared prefixes remain"))).toBe(true);
-    await expect(page.locator(".lab-metrics")).toContainText("3");
+    await expect(page.locator(".lab-metrics")).toContainText("3 stored words");
     await expect(page.getByRole("progressbar", { name: "Trie operation progress" })).toHaveAttribute("aria-valuenow", /.+/);
   });
 
