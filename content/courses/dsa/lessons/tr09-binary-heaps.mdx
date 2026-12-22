@@ -59,14 +59,13 @@ Example array:
 
 Its shape is:
 
-\[
-\begin{array}{c}
-7\\
-/ \quad \\ 
-18 \quad 12\\
-/ \quad \backslash \quad /
-\end{array}
-\]
+```text
+        7
+      /   \\
+    18     12
+   /  \\   /
+ 42   26  35
+```
 
 The final level is filled from left to right. The array stores the shape implicitly, so no explicit child pointers are needed. This gives compact storage and good memory locality.
 
