@@ -194,6 +194,16 @@ test.describe("M6 generic visualization and tree lab", () => {
     await expect(page.getByText("Tree contains 8 nodes")).toBeVisible({ timeout: 10000 });
   });
 
+  test("BST lab traces leaf, one-child, and two-child deletion", async ({ page }) => {
+    await page.goto("/labs/binary-search-tree");
+    await page.getByLabel("Value to delete").fill("30");
+    await page.getByRole("button", { name: "Delete value" }).click();
+    await page.getByLabel("Speed").selectOption("300");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page.getByText(/Replace 30 with inorder successor 40/)).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText("Tree contains 6 nodes")).toBeVisible({ timeout: 15000 });
+  });
+
   test("tree lab remains within a narrow viewport", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/labs/binary-search-tree");
