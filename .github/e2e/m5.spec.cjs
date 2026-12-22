@@ -512,3 +512,16 @@ test.describe("DS05 linked-list lesson and interactive lab", () => {
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
   });
 });
+
+
+test.describe("DS08 hashing fundamentals lesson", () => {
+  test("published lesson renders the hash-table model, load factor, and assessment", async ({ page }) => {
+    await page.goto("/learn/dsa/linear-data-structures/hashing-fundamentals");
+    await expect(page.getByRole("heading", { level: 1, name: "Hashing Fundamentals" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "The hash-table model" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Collisions are mathematically unavoidable" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Load factor as a state variable" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Assessment" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Next lesson/ })).toContainText("Collision Resolution");
+  });
+});
