@@ -285,8 +285,12 @@
         "Indexed sequential file organisation"
       ],
       "milestone": "M36",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u12-file-concepts",
+        "ignou-mcs208-u12-sequential-direct",
+        "ignou-mcs208-u12-indexed-sequential"
+      ]
     }
   ]
 }
