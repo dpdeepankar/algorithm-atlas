@@ -1,0 +1,76 @@
+# Population, Samples and Sampling Distributions
+
+A sample statistic changes from sample to sample. Statistical inference works because we can describe that variation rather than pretending a sample is the population.
+
+## 1. Population, sample, parameter and statistic
+
+A **population** is the complete set of units covered by a question. A **sample** is the subset actually observed. A **parameter** is a numerical population characteristic, such as the population mean \(\mu\) or variance \(\sigma^2\). A **statistic** is calculated from sample data, such as \(\bar{x}\) or \(s^2\).
+
+The distinction is about what the number describes, not whether it is known. A parameter is usually unknown; a statistic is computable from the observed sample.
+
+| Population quantity | Sample quantity |
+|---|---|
+| Mean \(\mu\) | Mean \(\bar{x}=\sum x_i/n\) |
+| Variance \(\sigma^2\) | Variance \(s^2=\sum(x_i-\bar{x})^2/(n-1)\) |
+| Proportion \(p\) | Proportion \(\hat p=x/n\) |
+
+## 2. Why a sampling distribution exists
+
+Imagine repeatedly selecting random samples of size \(n\), using the same sampling design, and calculating the sample mean each time. The resulting collection of means has its own distribution: the **sampling distribution of the mean**.
+
+This is not the distribution of individual observations. It is the distribution of a statistic across repeated samples.
+
+For independent observations with common mean \(\mu\) and finite variance \(\sigma^2\):
+
+\[
+E(\bar X)=\mu,\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}.
+\]
+
+The first result says the sample mean is centred on the population mean. The second says its variability shrinks as sample size grows.
+
+## 3. Numerical example
+
+A population has mean 40 and standard deviation 12. Random samples of size 36 are taken.
+
+The expected sample mean is:
+
+\[
+E(\bar X)=\mu=40.
+\]
+
+The variance of the sample mean is:
+
+\[
+\operatorname{Var}(\bar X)=\frac{12^2}{36}=4.
+\]
+
+Its standard deviation is therefore \(\sqrt 4=2\). This standard deviation of a statistic is called its **standard error**.
+
+Interpretation: across repeated samples of 36, sample means vary around 40 with standard deviation 2 under the stated assumptions. It does not mean every sample mean lies between 38 and 42.
+
+## 4. Sampling design matters
+
+The formula above assumes independent observations with the stated variance. Sampling without replacement from a finite population introduces dependence. Under simple random sampling without replacement, a finite-population correction may be needed:
+
+\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}},
+\]
+
+where \(N\) is population size. This correction is appropriate when the sampling fraction is not negligible. Do not apply it automatically to an effectively infinite population or independent sampling with replacement.
+
+## 5. Common mistakes and edge cases
+
+- Calling the raw-data distribution a sampling distribution.
+- Confusing a parameter with the statistic used to estimate it.
+- Assuming a larger sample removes selection bias. It reduces random error, not systematic bias.
+- Using an independent-observation standard error for clustered or strongly dependent observations.
+- Treating repeated samples as necessary in practice. The repeated-sampling idea defines the distribution; one sample is normally observed.
+
+## 6. Independent practice
+
+1. A factory's complete daily output is the population of interest. Identify a possible sample, parameter and statistic.
+2. A population has \(\mu=75\), \(\sigma=15\), and \(n=25\). Find \(E(\bar X)\), \(\operatorname{Var}(\bar X)\) and its standard error.
+3. Explain why increasing sample size does not fix a biased sampling frame.
+4. State why a cluster sample may have a different standard error from an independent simple random sample.
+
+**Check your reasoning:** a correct numerical answer should name the statistic, show the formula and state the assumptions that make it valid.
