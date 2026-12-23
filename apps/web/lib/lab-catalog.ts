@@ -29,6 +29,7 @@ export const algorithmDefinitions: AlgorithmDefinition[] = [
   { id: "ignou-skip-list", name: "Skip Lists", category: "Data Structures", description: "Trace seeded multi-level promotion, search paths, insertion and deletion with expected and worst-case analysis.", timeComplexity: "O(log n) expected / O(n) worst", spaceComplexity: "O(n) expected", requiresSortedInput: false },
   { id: "ignou-stacks", name: "IGNOU Stacks & Multiple Stacks", category: "Data Structures", description: "Compare array and linked stacks, trace LIFO operations and share one array between two stacks.", timeComplexity: "O(1) push / pop / peek", spaceComplexity: "O(n) or O(capacity)", requiresSortedInput: false },
   { id: "ignou-queues", name: "IGNOU Queues, Deques & Priority Queues", category: "Data Structures", description: "Explore linear and circular queues, linked circular queues, multiple queues, deques and priority ordering.", timeComplexity: "O(1) FIFO operations; O(n) sorted priority insert", spaceComplexity: "O(capacity) or O(n)", requiresSortedInput: false },
+  { id: "ignou-tree-traversals", name: "IGNOU Binary Tree Traversals", category: "Trees", description: "Trace recursive and iterative preorder, inorder, postorder and level-order traversal on the same binary tree.", timeComplexity: "Θ(n) per traversal", spaceComplexity: "O(h) DFS / O(w) BFS", requiresSortedInput: false },
 ];
 
 export function getAlgorithmDefinition(id: string) {
