@@ -75,7 +75,8 @@
       ],
       "progressivePractice": [
         "Derive 2D inclusion-exclusion",
-        "compare prefix arrays with Fenwick trees under point updates."
+        "compare prefix arrays with Fenwick trees under point updates.",
+        "Implement a difference-array reconstruction by hand and prove the half-open endpoint updates."
       ],
       "theoryLessonIds": [
         "dsa-lesson-ad09",
@@ -151,7 +152,8 @@
         "Implement lower_bound with duplicates; prove loop termination; design a monotone feasibility oracle for an optimisation problem."
       ],
       "progressivePractice": [
-        "dsa-lesson-f08"
+        "dsa-lesson-f08",
+        "Prove lower_bound and upper_bound loop invariants, then binary-search a monotone feasibility predicate."
       ],
       "theoryLessonIds": [
         "dsa-lesson-correctness-invariants",
@@ -201,7 +203,8 @@
         "Trace each push/pop; prove permanent domination; compare deque with heap for sliding maxima."
       ],
       "progressivePractice": [
-        "dsa-lesson-ds06"
+        "dsa-lesson-ds06",
+        "Trace a decreasing deque for sliding-window maximum and justify each front/back removal."
       ],
       "theoryLessonIds": [
         "dsa-lesson-ds07",
@@ -434,7 +437,8 @@
         "Implement subset iteration; derive bit-count/parity; design a bitmask DP and state its exponential bound."
       ],
       "progressivePractice": [
-        "dsa-lesson-ad07"
+        "dsa-lesson-ad07",
+        "Solve a subset-state problem with bitmask DP and analyse the 2^n state-space limit."
       ],
       "theoryLessonIds": [
         "dsa-lesson-f02",
