@@ -33,7 +33,7 @@ test.describe("M27 IGNOU BCA_NEW paired theory and lab", () => {
     await expect(page.getByText("P(2) = -15", { exact: false })).toBeVisible();
     await page.getByLabel("Row index").fill("0");
     await page.getByLabel("Column index").fill("0");
-    await expect(page.getByText("1000", { exact: true })).toBeVisible();
+    await expect(page.getByText("1000", { exact: true })).toHaveCount(2);
   });
 
   test("lab validates malformed matrices and handles all-zero sparse input", async ({ page }) => {
@@ -41,6 +41,7 @@ test.describe("M27 IGNOU BCA_NEW paired theory and lab", () => {
     await page.getByLabel("Matrix values").fill("1 2\n3");
     await expect(page.getByRole("alert")).toContainText("rectangular");
     await page.getByLabel("Matrix values").fill("0 0\n0 0");
+    await page.getByLabel("Column index").fill("1");
     await expect(page.getByRole("heading", { name: "Sparse triplet representation" })).toBeVisible();
     await expect(page.getByText(/0 non-zero values/)).toBeVisible();
   });
@@ -48,7 +49,7 @@ test.describe("M27 IGNOU BCA_NEW paired theory and lab", () => {
   test("IGNOU content is searchable and search opens the correct course route", async ({ page }) => {
     await page.goto("/search");
     await page.getByRole("searchbox", { name: "Search courses, lessons, concepts, and algorithms" }).fill("sparse matrices");
-    await page.getByRole("link", { name: /Arrays, Pointers and Structures/ }).click();
+    await page.locator("a[href=\"/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures\"]").click();
     await expect(page).toHaveURL(/\/learn\/ignou-mcs-208\/unit-2-arrays-pointers-and-structures\/arrays-pointers-and-structures$/);
   });
 
