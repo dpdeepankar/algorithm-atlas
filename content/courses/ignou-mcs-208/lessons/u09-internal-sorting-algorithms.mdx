@@ -1,0 +1,71 @@
+# Internal Sorting Algorithms
+
+Internal sorting assumes the records being sorted fit in main memory. The algorithm rearranges an array or in-memory collection according to a comparator. Correctness requires both ordered output and preservation of every input record.
+
+## 1. Properties that matter
+
+- **Stable:** equal-key records preserve their original relative order.
+- **In-place:** uses only a small, bounded amount of auxiliary memory; state the exact model.
+- **Adaptive:** exploits existing order to reduce work.
+- **Comparison-based:** learns order through comparisons; general comparison sorting has a worst-case lower bound of \(\Omega(n\log n)\).
+
+Stability matters when records have several keys. In-place behaviour matters when memory is constrained. Neither property alone tells you which algorithm is fastest on real data.
+
+## 2. Required algorithms
+
+| Algorithm | Best time | Average time | Worst time | Auxiliary space | Stable |
+|---|---:|---:|---:|---:|---|
+| Bubble sort (with early exit) | \(O(n)\) | \(O(n^2)\) | \(O(n^2)\) | \(O(1)\) | Yes |
+| Insertion sort | \(O(n)\) | \(O(n^2)\) | \(O(n^2)\) | \(O(1)\) | Yes |
+| Quicksort | \(O(n\log n)\) | \(O(n\log n)\) expected | \(O(n^2)\) | \(O(\log n)\) expected stack | Usually no |
+| Two-way merge sort | \(O(n\log n)\) | \(O(n\log n)\) | \(O(n\log n)\) | \(O(n)\) | Yes |
+| Heap sort | \(O(n\log n)\) | \(O(n\log n)\) | \(O(n\log n)\) | \(O(1)\) auxiliary | No |
+
+The table describes typical implementations. Quicksort's worst case depends on pivot choices; a randomised or well-engineered pivot strategy reduces the chance of pathological partitions but does not remove the theoretical worst case.
+
+## 3. Bubble sort
+
+Bubble sort compares adjacent elements and swaps an inverted pair. After each complete pass, the largest remaining value reaches the end of the unsorted prefix. An early-exit flag detects an already sorted array.
+
+It is stable when it swaps only strictly out-of-order pairs. Its quadratic worst-case work makes it unsuitable for large inputs.
+
+## 4. Insertion sort
+
+Insertion sort maintains a sorted prefix. It takes the next key and shifts larger prefix elements right until the key's insertion position is found.
+
+It is stable when equal elements are not shifted past one another. It is adaptive and performs well on small or nearly sorted arrays. It is also useful as a small-partition fallback inside hybrid sorting algorithms.
+
+## 5. Quicksort
+
+Quicksort partitions the array around a pivot so that smaller values lie on one side and larger values on the other. It then recursively sorts the partitions.
+
+Expected time is \(O(n\log n)\); poor partitions can produce \(O(n^2)\). In-place partitioning keeps auxiliary storage low, but recursion depth and pivot policy matter. A two-way or three-way partition must define where values equal to the pivot go.
+
+## 6. Two-way merge sort
+
+Merge sort divides the array into two halves, sorts each half recursively, then merges two sorted sequences. The merge takes linear time in the combined length, producing \(O(n\log n)\) total time.
+
+It is stable when equal keys are taken from the left run first. Standard array merge sort uses \(O(n)\) auxiliary storage. This is an internal sorting algorithm; external merge sort uses the same merge idea but changes the memory and I/O model.
+
+## 7. Heap sort
+
+Heap sort first builds a max heap. It repeatedly swaps the root (the current maximum) with the last element in the active heap, shrinks the heap boundary and restores heap order with sift-down.
+
+Bottom-up heap construction is \(O(n)\), not \(O(n\log n)\). The repeated extraction phase is \(O(n\log n)\), so the complete sort is \(O(n\log n)\) in every case. The array representation makes heap sort in-place, but it is not stable.
+
+## 8. Algorithm selection
+
+- Use insertion sort for small or nearly sorted data.
+- Use merge sort when stable ordering and predictable \(O(n\log n)\) time matter and extra memory is acceptable.
+- Use quicksort when fast in-memory partitioning is useful and worst-case safeguards are understood.
+- Use heap sort when worst-case \(O(n\log n)\) time and \(O(1)\) auxiliary space are important, and stability is not required.
+- Bubble sort is mainly useful for teaching adjacent exchanges and simple invariants, not as a production default.
+
+## 9. Reused core DSA theory and labs
+
+The DSA core lessons dsa-lesson-f09, dsa-lesson-f10, dsa-lesson-f11, dsa-lesson-f12, dsa-lesson-tr09 and dsa-lesson-tr10 provide sorting properties, elementary sorts, divide-and-conquer, efficient comparison sorting and heap operations. Existing bubble, insertion, quick, merge and heap-operation labs are reused. A dedicated heap-sort trace is added because heap operations are not the same as sorting.
+
+## References
+
+- IGNOU BCA_NEW Programme Guide, Version 2.0 (July 2026), MCS-208 Unit 9: Searching and Sorting.
+- Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, sorting chapters.
