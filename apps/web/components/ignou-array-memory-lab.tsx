@@ -8,6 +8,7 @@ import { calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomi
 const DEFAULT_MATRIX = "0 0 7\n0 5 0\n9 0 0";
 
 function parseMatrix(source: string): number[][] {
+  if (!source.trim()) throw new Error("Enter at least one matrix row.");
   const rows = source.trim().split(/\n+/).map((line) => line.trim().split(/[\s,]+/).filter(Boolean).map(Number));
   if (rows.length === 0 || rows.some((row) => row.length === 0 || row.some((value) => !Number.isFinite(value)))) {
     throw new Error("Enter a rectangular matrix using finite numbers.");
@@ -65,9 +66,9 @@ export function IgnouArrayMemoryLab() {
         {result.error ? <p className="lab-generation-error" role="alert">{result.error}</p> : null}
         {result.matrix ? (
           <>
-            <div className="ignou-matrix-grid" role="table" aria-label="Matrix cells">
+            <div className="ignou-matrix-grid" role="group" aria-label="Matrix cells" style={{ gridTemplateColumns: "repeat(" + result.matrix[0]!.length + ", minmax(72px, 1fr))" }}>
               {result.matrix.map((matrixRow, rowIndex) => matrixRow.map((value, columnIndex) => (
-                <div role="cell" className={rowIndex === Number(row) && columnIndex === Number(column) ? "is-selected" : ""} key={rowIndex + ":" + columnIndex}>
+                <div className={rowIndex === Number(row) && columnIndex === Number(column) ? "is-selected" : ""} key={rowIndex + ":" + columnIndex}>
                   <strong>{value}</strong><small>[{rowIndex},{columnIndex}]</small>
                 </div>
               )))}
