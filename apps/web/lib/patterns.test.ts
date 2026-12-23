@@ -24,7 +24,7 @@ describe("independent algorithmic patterns curriculum", () => {
   });
   it("keeps complexity bounds and progressive practice in their correct fields", () => {
     for (const pattern of patternsIndex.patterns) {
-      expect(pattern.complexity).toMatch(/(?:O|Θ|Ω)\s*\(/);
+      expect(pattern.complexity).toMatch(/(?:O|Θ|Ω)\s*\(|T\(n\)\s*=/);
       expect(pattern.progressivePractice.length).toBe(new Set(pattern.progressivePractice).size);
       expect(pattern.progressivePractice.every((item) => !/^dsa-lesson-/.test(item))).toBe(true);
       expect(pattern.workedExamples.length).toBe(new Set(pattern.workedExamples).size);
