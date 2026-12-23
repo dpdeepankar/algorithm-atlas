@@ -49,7 +49,7 @@ export function IgnouTreeTraversalsLab() {
     <div className="container lab-detail-page">
       <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
       <header className="lab-detail-header">
-        <p className="eyebrow">IGNOU MCSL-209 / Data Structures Programming</p>
+        <p className="eyebrow">Data structures practical</p>
         <h1>Binary tree recursive and iterative traversals</h1>
         <p>Build a binary search tree, then traverse the same node structure using recursive DFS, explicit-stack DFS or a FIFO queue for level order. Watch the visit order emerge rather than memorising four strings.</p>
         <div className="lab-complexity"><span><strong>Traversal time</strong>Θ(n)</span><span><strong>Recursive DFS space</strong>O(h)</span><span><strong>Level-order space</strong>O(w), O(n) worst</span></div>
