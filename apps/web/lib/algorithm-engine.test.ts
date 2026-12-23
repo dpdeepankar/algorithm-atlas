@@ -25,7 +25,7 @@ describe("sorting trace engine", () => {
     },
   );
 
-  it.each(["bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quick-sort"] as const)(
+  it.each(["bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quick-sort", "heap-sort"] as const)(
     "%s sorts every permutation of five distinct values",
     (algorithm) => {
       for (const permutation of permutations([1, 2, 3, 4, 5])) {
