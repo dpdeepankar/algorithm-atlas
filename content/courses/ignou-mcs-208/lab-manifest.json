@@ -346,5 +346,43 @@
       ],
       "note": "Repository session index is a proposed learning sequence, not official manual numbering. Official current Section-2 session-wise manual descriptions remain unverified."
     }
+  ],
+  "supplementalPractice": [
+    {
+      "id": "m35-scapegoat-tree",
+      "milestone": "M35",
+      "title": "Scapegoat tree insertion, deletion and rebuilding",
+      "labPath": "/labs/scapegoat-tree",
+      "lessonIds": [
+        "ignou-mcs208-u11-scapegoat"
+      ],
+      "status": "in-progress",
+      "note": "Supplemental Unit 11 practice; not claimed as one of the 20 official MCSL-209 sessions."
+    },
+    {
+      "id": "m35-binary-trie",
+      "milestone": "M35",
+      "title": "Fixed-width binary trie operations",
+      "labPath": "/labs/binary-trie",
+      "lessonIds": [
+        "ignou-mcs208-u11-binary-trie"
+      ],
+      "status": "in-progress",
+      "note": "Supplemental Unit 11 practice; X-fast and Y-fast are taught through theory and implementation exercises, not represented as implemented visualizers."
+    },
+    {
+      "id": "m35-character-trie-reuse",
+      "milestone": "M35",
+      "title": "Character trie and prefix operations",
+      "labPath": "/labs/trie",
+      "lessonIds": [
+        "ignou-mcs208-u11-binary-trie"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-tr12"
+      ],
+      "status": "reused",
+      "note": "Existing M22 character-trie lab is reused for ordinary tries. It is not a binary trie, X-fast trie or Y-fast trie."
+    }
   ]
 }
