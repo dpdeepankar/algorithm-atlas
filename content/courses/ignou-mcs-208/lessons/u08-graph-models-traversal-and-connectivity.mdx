@@ -4,7 +4,7 @@ Graphs model relationships that are not necessarily hierarchical or sequential. 
 
 ## 1. Graph model and vocabulary
 
-A graph is (G=(V,E)), where (V) is a finite set of vertices and (E) is a set of edges. In a directed graph, an edge is an ordered pair (u\to v). In an undirected graph, it is an unordered pair ({u,v}).
+A graph is \(G=(V,E)\), where \(V\) is a finite set of vertices and \(E\) is a set of edges. In a directed graph, an edge is an ordered pair \(u\to v\). In an undirected graph, it is an unordered pair \(\{u,v\}\).
 
 Distinguish these properties before choosing an algorithm:
 
@@ -20,17 +20,17 @@ Do not use “connected” and “strongly connected” interchangeably. In a di
 
 ## 2. Graph representations
 
-Let (V=|V|) and (E=|E|).
+Let \(V=|V|\) and \(E=|E|\).
 
 | Representation | Space | Test whether an edge exists | Enumerate neighbours |
 |---|---:|---:|---:|
-| Adjacency matrix | (O(V^2)) | (O(1)) | (O(V)) |
-| Adjacency list | (O(V+E)) | (O(deg(u))) with a list | (O(deg(u))) |
-| Edge list | (O(E)) | (O(E)) | (O(E)) |
+| Adjacency matrix | \(O(V^2)\) | \(O(1)\) | \(O(V)\) |
+| Adjacency list | \(O(V+E)\) | \(O(deg(u))\) with a list | \(O(deg(u))\) |
+| Edge list | \(O(E)\) | \(O(E)\) | \(O(E)\) |
 
 An adjacency matrix is useful for dense graphs and constant-time edge lookup. An adjacency list is usually preferable for sparse graphs and traversal. An edge list is convenient when an algorithm processes all edges, as in Kruskal or Bellman-Ford.
 
-For an undirected graph, store each edge in both endpoint lists. For a directed graph, store (u\to v) only in the outgoing list of (u). Weighted adjacency entries must preserve both the neighbour and the weight.
+For an undirected graph, store each edge in both endpoint lists. For a directed graph, store \(u\to v\) only in the outgoing list of \(u\). Weighted adjacency entries must preserve both the neighbour and the weight.
 
 ### C representation sketch
 
@@ -60,7 +60,7 @@ BFS explores vertices in nondecreasing distance measured in number of edges from
 
 The crucial rule is to mark a vertex discovered when it is enqueued, not when it is later dequeued. Otherwise multiple parents can enqueue it repeatedly.
 
-With adjacency lists, BFS takes (O(V+E)) time and (O(V)) auxiliary space. It finds shortest paths only when every edge has equal cost (normally unit cost). It is not a general weighted shortest-path algorithm.
+With adjacency lists, BFS takes \(O(V+E)\) time and \(O(V)\) auxiliary space. It finds shortest paths only when every edge has equal cost (normally unit cost). It is not a general weighted shortest-path algorithm.
 
 ## 4. Depth-first search
 
@@ -75,7 +75,7 @@ DFS(u):
             DFS(v)
 ```
 
-DFS also takes (O(V+E)) time and (O(V)) auxiliary space with adjacency lists. A recursive implementation can overflow the process stack on a very deep graph; an explicit stack avoids relying on the language call stack.
+DFS also takes \(O(V+E)\) time and \(O(V)\) auxiliary space with adjacency lists. A recursive implementation can overflow the process stack on a very deep graph; an explicit stack avoids relying on the language call stack.
 
 A traversal started at one source visits only vertices reachable from that source. To cover a disconnected graph, iterate through every still-undiscovered vertex and start another traversal.
 
@@ -83,9 +83,9 @@ A traversal started at one source visits only vertices reachable from that sourc
 
 For an undirected graph, repeated BFS or DFS partitions vertices into connected components.
 
-For a directed graph, an SCC is a maximal set (C\subseteq V) such that for every (u,v\in C), both (u\leadsto v) and (v\leadsto u). A one-way edge between two SCCs does not merge them. Contracting every SCC into one vertex produces a DAG called the condensation graph.
+For a directed graph, an SCC is a maximal set \(C\subseteq V\) such that for every \(u,v\in C\), both \(u\leadsto v\) and \(v\leadsto u\). A one-way edge between two SCCs does not merge them. Contracting every SCC into one vertex produces a DAG called the condensation graph.
 
-Kosaraju's algorithm finds SCCs in (O(V+E)):
+Kosaraju's algorithm finds SCCs in \(O(V+E)\):
 
 1. Run DFS on the original graph and record vertices when each DFS call finishes.
 2. Reverse every edge to construct the transpose graph.
