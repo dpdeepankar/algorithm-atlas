@@ -25,8 +25,8 @@ export type BitwiseOperationResult = {
 function assertUnsigned(value: number, width: BitWidth, label: string): bigint {
   if (!Number.isSafeInteger(value)) throw new Error(label + " must be a safe integer.");
   const converted = BigInt(value);
-  const maximum = (1n << BigInt(width)) - 1n;
-  if (converted < 0n || converted > maximum) {
+  const maximum = (BigInt(1) << BigInt(width)) - BigInt(1);
+  if (converted < BigInt(0) || converted > maximum) {
     throw new Error(label + " must be between 0 and " + maximum.toString() + " for " + width + " bits.");
   }
   return converted;
@@ -46,8 +46,8 @@ export function formatUnsignedBits(value: number, width: BitWidth): string {
 export function countSetBits(value: number, width: BitWidth): number {
   let remaining = assertUnsigned(value, width, "Value");
   let count = 0;
-  while (remaining !== 0n) {
-    remaining &= remaining - 1n;
+  while (remaining !== BigInt(0)) {
+    remaining &= remaining - BigInt(1);
     count += 1;
   }
   return count;
@@ -56,7 +56,7 @@ export function countSetBits(value: number, width: BitWidth): number {
 export function applyBitwiseOperation(input: BitwiseOperationInput): BitwiseOperationResult {
   const { width, operation } = input;
   const value = assertUnsigned(input.value, width, "Value");
-  const mask = (1n << BigInt(width)) - 1n;
+  const mask = (BigInt(1) << BigInt(width)) - BigInt(1);
   let result = value;
   let testResult: boolean | null = null;
   let explanation = "";
@@ -87,7 +87,7 @@ export function applyBitwiseOperation(input: BitwiseOperationInput): BitwiseOper
       : "Logical right shift moves bits toward lower positions and inserts zeroes on the left.";
   } else {
     const bitIndex = assertBitIndex(input.bitIndex, width);
-    const bitMask = 1n << BigInt(bitIndex);
+    const bitMask = BigInt(1) << BigInt(bitIndex);
     if (operation === "set-bit") {
       result = value | bitMask;
       explanation = "OR with a one-bit mask forces the selected bit to 1.";
@@ -98,7 +98,7 @@ export function applyBitwiseOperation(input: BitwiseOperationInput): BitwiseOper
       result = value ^ bitMask;
       explanation = "XOR with a one-bit mask flips the selected bit.";
     } else {
-      testResult = (value & bitMask) !== 0n;
+      testResult = (value & bitMask) !== BigInt(0);
       explanation = "AND isolates the selected bit; a non-zero result means that bit is set.";
     }
   }
@@ -118,10 +118,10 @@ export function enumerateSubsets<T>(items: readonly T[], maximumItems = 10): Arr
   if (items.length > maximumItems) {
     throw new Error("Subset enumeration is limited to " + maximumItems + " items to keep the exponential output bounded.");
   }
-  const total = 1n << BigInt(items.length);
+  const total = BigInt(1) << BigInt(items.length);
   return Array.from({ length: Number(total) }, (_, index) => {
     const mask = BigInt(index);
-    const subset = items.filter((_, bit) => (mask & (1n << BigInt(bit))) !== 0n);
+    const subset = items.filter((_, bit) => (mask & (BigInt(1) << BigInt(bit))) !== BigInt(0));
     return { mask: index, binary: mask.toString(2).padStart(items.length, "0"), subset };
   });
 }
