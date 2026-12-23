@@ -1910,3 +1910,5 @@ button {
 .ignou-polynomial-expression { padding: 12px; border-radius: 7px; background: var(--color-surface-muted); overflow-wrap: anywhere; }
 .ignou-practical-tasks { padding-left: 22px; color: var(--color-muted); font-size: 13px; line-height: 1.8; }
 @media (max-width: 680px) { .ignou-lab-controls, .ignou-address-results { grid-template-columns: 1fr; } .ignou-lab-control-grid { grid-template-columns: 1fr 1fr; } }
+
+.ignou-course-lab-links { display: flex; flex-wrap: wrap; gap: 10px; }
