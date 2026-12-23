@@ -82,3 +82,10 @@ The M41 inventory is retained as a historical 19-practical baseline. M42 added `
 M49 adds a Playwright smoke test that visits each of the 20 routes in the canonical practical manifest and asserts that the route renders a visible, non-empty primary heading. The test also captures uncaught browser page errors across the route sweep. This closes a specific gap in the prior registry test: catalog resolution and static parameter generation do not prove that the rendered route can mount its selected practical component.
 
 This is deliberately a route/render smoke gate, not a claim that every interaction mode, algorithm trace, accessibility path, or responsive state has been fully audited. All practical statuses remain `in-progress`. A successful route sweep is necessary but insufficient evidence for changing any practical status to complete.
+
+
+## M50 stack and queue interaction coverage
+
+M50 adds browser-level interaction checks for the stack and queue practicals. The stack checks exercise array-backed, linked-node and two-stacks-in-one-array representations, including visible model changes after stepping through operations. The queue checks exercise circular FIFO enqueue, deque front insertion, and priority-queue ordering/removal through the interactive controls.
+
+These tests cover representative learner journeys, not every capacity boundary, underflow/overflow path, playback timing, keyboard path, or mobile viewport. The stack and queue practicals remain `in-progress` until their full per-mode acceptance matrices are reviewed and evidenced.

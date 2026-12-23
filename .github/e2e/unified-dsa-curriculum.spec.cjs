@@ -166,4 +166,55 @@ test.describe("Unified DSA curriculum", () => {
     expect(runtimeErrors, "Registered practical routes must not throw browser runtime errors").toEqual([]);
   });
 
+
+  test("stack practical covers array, linked and shared-array modes", async ({ page }) => {
+    await page.goto("/labs/stack-implementations");
+    await expect(page.getByRole("heading", { level: 1, name: "Stack ADT and multiple stacks" })).toBeVisible();
+
+    const representation = page.getByLabel("Stack representation");
+    await representation.selectOption("array-stack");
+    await expect(page.getByRole("group", { name: "Array stack slots" })).toBeVisible();
+    await page.getByRole("button", { name: /^Next/ }).click();
+    await expect(page.getByText(/Push 10 onto the top/)).toBeVisible();
+
+    await representation.selectOption("linked-stack");
+    await expect(page.getByRole("group", { name: "Linked stack nodes" })).toBeVisible();
+    await expect(page.getByLabel("Stack capacity")).toHaveCount(0);
+
+    await representation.selectOption("two-stacks-one-array");
+    await expect(page.getByRole("group", { name: "Shared stack storage" })).toBeVisible();
+    await page.getByRole("button", { name: /^Next/ }).click();
+    await expect(page.getByText(/Push 10 onto the left stack/)).toBeVisible();
+    await page.getByRole("button", { name: /^Next/ }).click();
+    await expect(page.getByText(/Push 90 onto the right stack/)).toBeVisible();
+    await expect(page.getByRole("group", { name: "Shared stack storage" })).toContainText("10");
+    await expect(page.getByRole("group", { name: "Shared stack storage" })).toContainText("90");
+  });
+
+  test("queue practical covers circular FIFO, deque and priority ordering", async ({ page }) => {
+    await page.goto("/labs/queue-implementations");
+    await expect(page.getByRole("heading", { level: 1, name: /Queues, circular queues/ })).toBeVisible();
+
+    const representation = page.getByLabel("Queue representation");
+    await representation.selectOption("circular-array-queue");
+    await expect(page.getByRole("group", { name: "Queue array slots" })).toBeVisible();
+    await page.getByRole("button", { name: /^Next/ }).click();
+    await expect(page.getByText(/Enqueue 10 at the rear/)).toBeVisible();
+
+    await representation.selectOption("deque");
+    await page.getByRole("button", { name: "Push front" }).click();
+    const dequeNext = page.getByRole("button", { name: /^Next/ });
+    for (let i = 0; i < 5; i += 1) await dequeNext.click();
+    await expect(page.getByText(/Insert 40 at the front of the deque/)).toBeVisible();
+
+    await representation.selectOption("priority-queue");
+    await expect(page.getByRole("group", { name: "Priority queue contents" })).toBeVisible();
+    const next = page.getByRole("button", { name: /^Next/ });
+    for (let i = 0; i < 5; i += 1) await next.click();
+    const contents = page.getByRole("group", { name: "Priority queue contents" });
+    await expect(contents).toContainText("30");
+    await expect(contents).toContainText("10");
+    await expect(contents).not.toContainText("20");
+  });
+
 });
