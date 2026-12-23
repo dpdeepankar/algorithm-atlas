@@ -20,7 +20,7 @@ Algorithm Atlas has one Data Structures and Algorithms course, one recommended l
 4. Graph theory and traversal
 5. Graph optimisation
 6. Algorithm design and advanced problem solving
-7. Advanced search-tree families
+7. Advanced ordered structures
 8. Integer and prefix tries
 9. Sorting at scale
 10. File organisation and indexing
