@@ -21,6 +21,7 @@ import { HashTableLab } from "@/components/hash-table-lab";
 import { TrieLab } from "@/components/trie-lab";
 import { ScapegoatTreeLab } from "@/components/scapegoat-tree-lab";
 import { BinaryTrieLab } from "@/components/binary-trie-lab";
+import { FileOrganizationLab } from "@/components/file-organization-lab";
 import { IgnouArrayMemoryLab } from "@/components/ignou-array-memory-lab";
 import { IgnouComplexityAnalysisLab } from "@/components/ignou-complexity-analysis-lab";
 import { IgnouLinkedListsLab } from "@/components/ignou-linked-lists-lab";
@@ -84,6 +85,7 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
           : definition.id === "trie" ? <TrieLab />
           : definition.id === "scapegoat-tree" ? <ScapegoatTreeLab />
           : definition.id === "binary-trie" ? <BinaryTrieLab />
+          : definition.id === "file-organization" ? <FileOrganizationLab />
           : definition.id === "ignou-array-memory" ? <IgnouArrayMemoryLab />
           : definition.id === "ignou-complexity-analysis" ? <IgnouComplexityAnalysisLab />
           : definition.id === "ignou-linked-lists" ? <IgnouLinkedListsLab />

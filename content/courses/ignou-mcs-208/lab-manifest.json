@@ -383,6 +383,19 @@
       ],
       "status": "reused",
       "note": "Existing M22 character-trie lab is reused for ordinary tries. It is not a binary trie, X-fast trie or Y-fast trie."
+    },
+    {
+      "id": "m36-file-organization",
+      "milestone": "M36",
+      "title": "Sequential, direct and indexed-sequential file organization simulator",
+      "labPath": "/labs/file-organization",
+      "lessonIds": [
+        "ignou-mcs208-u12-file-concepts",
+        "ignou-mcs208-u12-sequential-direct",
+        "ignou-mcs208-u12-indexed-sequential"
+      ],
+      "status": "in-progress",
+      "note": "Supplemental Unit 12 practice; not claimed as one of the 20 official MCSL-209 sessions. Block-I/O counts are instructional estimates, not real filesystem measurements."
     }
   ]
 }

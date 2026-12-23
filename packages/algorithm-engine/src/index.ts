@@ -35,3 +35,5 @@ export * from "./external-sorting";
 
 export * from "./scapegoat-tree";
 export * from "./binary-trie";
+
+export * from "./file-organization";
