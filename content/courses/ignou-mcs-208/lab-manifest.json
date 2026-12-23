@@ -53,27 +53,33 @@
       "track": "Data Structures Programming",
       "title": "Stack ADT and multiple stacks",
       "milestone": "M29",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/ignou-stacks",
+      "lessonIds": [
+        "ignou-mcs208-u04-stacks"
+      ]
     },
     {
       "session": 6,
       "track": "Data Structures Programming",
       "title": "Queue ADT and circular queues",
       "milestone": "M29",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/ignou-queues",
+      "lessonIds": [
+        "ignou-mcs208-u05-queues"
+      ]
     },
     {
       "session": 7,
       "track": "Data Structures Programming",
       "title": "Multiple queues and deque operations",
       "milestone": "M29",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/ignou-queues",
+      "lessonIds": [
+        "ignou-mcs208-u05-queues"
+      ]
     },
     {
       "session": 8,
