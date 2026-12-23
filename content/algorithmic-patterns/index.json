@@ -146,15 +146,15 @@
       "applicability": "First true, lower/upper bound, minimum feasible capacity, maximum feasible rate.",
       "counterexamples": "Unimodal/non-monotone predicate without transformation; approximate monotonicity is insufficient.",
       "invariant": "The boundary remains bracketed: all positions before lo are false and all positions at/after hi are true, for first-true form.",
-      "complexity": "[1,2,2,2,5], first index with value≥2 is 1 using lower_bound.",
+      "complexity": "O(log n) predicate evaluations and O(1) auxiliary space for a constant-cost predicate; include the feasibility-check cost in the total bound.",
       "workedExamples": [
         "Minimum ship capacity for weights [1,2,3,4,5] in 3 days: binary-search capacity and greedily test feasibility.",
         "Implement lower_bound with duplicates; prove loop termination; design a monotone feasibility oracle for an optimisation problem."
       ],
       "progressivePractice": [
-        "dsa-lesson-f08",
-        "Prove lower_bound and upper_bound loop invariants, then binary-search a monotone feasibility predicate.",
-        "Prove lower_bound and upper_bound loop invariants."
+        "Implement lower_bound and upper_bound with duplicate values.",
+        "Prove the half-open interval invariant and loop termination.",
+        "Design a monotone feasibility oracle and binary-search the first feasible answer."
       ],
       "theoryLessonIds": [
         "dsa-lesson-f08",
@@ -198,15 +198,15 @@
       "applicability": "Next greater element; histogram maximum rectangle; sliding-window maximum.",
       "counterexamples": "If candidate dominance cannot be proved; arbitrary range queries needing all values rather than extrema.",
       "invariant": "Stack indices are monotone in value and unresolved positions; each index is pushed and popped at most once.",
-      "complexity": "[2,1,3]: next-greater indices yield [2,2,-1].",
+      "complexity": "O(n) total time and O(n) worst-case auxiliary space; every index enters and leaves the monotonic deque at most once.",
       "workedExamples": [
         "Window size 3 over [1,3,-1,-3,5,3,6,7] yields maxima [3,3,5,5,6,7].",
         "Trace each push/pop; prove permanent domination; compare deque with heap for sliding maxima."
       ],
       "progressivePractice": [
-        "dsa-lesson-ds06",
-        "Trace a decreasing deque for sliding-window maximum and justify each front/back removal.",
-        "Trace a decreasing deque for sliding-window maximum."
+        "Implement next-greater-element with a monotonic stack.",
+        "Trace a decreasing deque for sliding-window maximum and justify every front and back removal.",
+        "Compare deque and heap approaches, including their time and space bounds."
       ],
       "theoryLessonIds": [
         "dsa-lesson-ds06",
@@ -435,15 +435,15 @@
       "applicability": "Subset enumeration; flags; parity; subset DP for small n.",
       "counterexamples": "n exceeds mask width; language shifts overflow or sign-extend; bit tricks obscure a simpler structure.",
       "invariant": "Mask bit i is 1 iff element i is present; transitions change only the intended bits.",
-      "complexity": "Add/remove/test bit i with mask|1<<i, mask&~(1<<i), and mask&(1<<i).",
+      "complexity": "O(1) per fixed-width bit operation; enumerating all subsets takes O(2^n) time and O(1) auxiliary space per mask, excluding stored output.",
       "workedExamples": [
         "Enumerate all subsets of {a,b,c} with masks 000 through 111; each mask maps uniquely to a subset.",
         "Implement subset iteration; derive bit-count/parity; design a bitmask DP and state its exponential bound."
       ],
       "progressivePractice": [
-        "dsa-lesson-ad07",
-        "Solve a subset-state problem with bitmask DP and analyse the 2^n state-space limit.",
-        "Solve a subset-state problem with bitmask DP."
+        "Implement set, clear, toggle and test operations with explicit bit-width assumptions.",
+        "Enumerate all subsets and prove the one-to-one mapping between masks and subsets.",
+        "Solve a subset-state problem with bitmask DP and analyse its 2^n state-space limit."
       ],
       "theoryLessonIds": [
         "dsa-lesson-f02",
