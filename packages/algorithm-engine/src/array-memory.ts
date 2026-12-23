@@ -13,10 +13,12 @@ function assertCoordinate(row: number, column: number, rows: number, columns: nu
 export function calculateRowMajorAddress(baseAddress: number, elementWidth: number, rows: number, columns: number, row: number, column: number): number {
   assertDimension(rows, "Row count");
   assertDimension(columns, "Column count");
-  if (!Number.isSafeInteger(baseAddress)) throw new Error("Base address must be a safe integer.");
+  if (!Number.isSafeInteger(baseAddress) || baseAddress < 0) throw new Error("Base address must be a non-negative safe integer.");
   if (!Number.isSafeInteger(elementWidth) || elementWidth < 1) throw new Error("Element width must be a positive safe integer.");
   assertCoordinate(row, column, rows, columns);
-  return baseAddress + (row * columns + column) * elementWidth;
+  const address = baseAddress + (row * columns + column) * elementWidth;
+  if (!Number.isSafeInteger(address)) throw new Error("Calculated address exceeds the safe integer range.");
+  return address;
 }
 
 export function calculateColumnMajorAddress(baseAddress: number, elementWidth: number, rows: number, columns: number, row: number, column: number): number {
@@ -25,7 +27,9 @@ export function calculateColumnMajorAddress(baseAddress: number, elementWidth: n
   if (!Number.isSafeInteger(baseAddress)) throw new Error("Base address must be a safe integer.");
   if (!Number.isSafeInteger(elementWidth) || elementWidth < 1) throw new Error("Element width must be a positive safe integer.");
   assertCoordinate(row, column, rows, columns);
-  return baseAddress + (column * rows + row) * elementWidth;
+  const address = baseAddress + (column * rows + row) * elementWidth;
+  if (!Number.isSafeInteger(address)) throw new Error("Calculated address exceeds the safe integer range.");
+  return address;
 }
 
 export function toSparseTriplets(matrix: number[][]): SparseMatrix {
