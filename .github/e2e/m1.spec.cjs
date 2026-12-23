@@ -197,7 +197,7 @@ test.describe("Independent algorithmic patterns curriculum", () => {
     const search = page.getByRole("searchbox", { name: "Search patterns" });
     await search.fill("sliding window");
     await expect(page.getByRole("heading", { name: "Sliding windows" })).toBeVisible();
-    await page.getByLabel("Mastered").check();
+    await page.getByRole("checkbox", { name: "Mastered" }).check();
     await expect(page.getByText("1 of 20 patterns mastered")).toBeVisible();
     await page.reload();
     await expect(page.getByText("1 of 20 patterns mastered")).toBeVisible();
