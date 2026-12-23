@@ -54,3 +54,9 @@ DFS auxiliary space is proportional to height; BFS queue space is proportional t
 
 - MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
 - *Introduction to Algorithms*, Cormen et al.
+
+## Tree ADT and implementation choices
+
+A tree ADT defines a root and parent-child relationships independently of how nodes are stored. A general tree may have any number of children; a binary tree restricts each node to at most a left and right child. Operations such as finding a parent, enumerating children, and traversing descendants belong to the abstract contract, not to one memory layout.
+
+A linked representation stores child references in each node and handles sparse or irregular shapes naturally. An array representation is compact for complete or nearly complete binary trees, using index relationships to locate parents and children. The representation should follow the shape and operation workload. Storing a sparse, skewed tree in a large implicit array can waste substantial space.
