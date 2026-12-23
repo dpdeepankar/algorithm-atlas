@@ -18,6 +18,15 @@ describe("learning progress model", () => {
     expect(parseLearningProgress({ schemaVersion: 99, completedLessonIds: [], bookmarkedLessonIds: [] })).toEqual(EMPTY_LEARNING_PROGRESS);
     expect(parseLearningProgress({ schemaVersion: 1, completedLessonIds: "a", bookmarkedLessonIds: [] })).toEqual(EMPTY_LEARNING_PROGRESS);
   });
+  it("migrates legacy lesson completion and bookmarks to canonical DSA IDs", () => {
+    const migrated = parseLearningProgress({
+      schemaVersion: 1,
+      completedLessonIds: ["ignou-mcs208-u03-skip-lists", "dsa-lesson-arrays"],
+      bookmarkedLessonIds: ["ignou-mcs208-u12-file-concepts"],
+    });
+    expect(migrated.completedLessonIds).toEqual(["dsa-lesson-skip-lists", "dsa-lesson-arrays"]);
+    expect(migrated.bookmarkedLessonIds).toEqual(["dsa-lesson-file-concepts"]);
+  });
   it("safely handles invalid persisted JSON", () => {
     expect(parseStoredLearningProgress("{broken")).toEqual(EMPTY_LEARNING_PROGRESS);
     expect(parseStoredLearningProgress(null)).toEqual(EMPTY_LEARNING_PROGRESS);
