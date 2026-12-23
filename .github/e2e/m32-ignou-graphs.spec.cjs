@@ -30,7 +30,7 @@ test.describe("M32 IGNOU graph algorithms", () => {
     await expect(page.getByText(/First pass: enter/)).toBeVisible();
     await page.getByRole("combobox", { name: "Playback speed" }).selectOption("300");
     await page.getByRole("button", { name: "Play" }).click();
-    await expect(page.getByText("Found 3 strongly connected components")).toBeVisible({ timeout: 30000 });
+    await expect(page.getByText("Found 3 strongly connected components", { exact: true })).toBeVisible({ timeout: 30000 });
     await expect(page.getByText("SCC-1")).toBeVisible();
     await expect(page.getByText("SCC-2")).toBeVisible();
     await expect(page.getByText("SCC-3")).toBeVisible();
