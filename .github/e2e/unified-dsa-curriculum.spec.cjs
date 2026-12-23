@@ -72,7 +72,7 @@ test.describe("Unified DSA curriculum", () => {
     for (const route of routes) {
       await page.goto(route);
       await expect(page.locator("h1.lesson-title"), `Lesson route did not render: ${route}`).toBeVisible();
-      await expect(page.getByRole("link", { name: "Data Structures and Algorithms curriculum" })).toHaveAttribute("href", "/courses/dsa");
+      await expect(page.getByRole("link", { name: "Data Structures & Algorithms curriculum" })).toHaveAttribute("href", "/courses/dsa");
     }
   });
 
