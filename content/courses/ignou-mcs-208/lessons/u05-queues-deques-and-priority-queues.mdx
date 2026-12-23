@@ -112,7 +112,7 @@ A fixed split wastes capacity when one queue is full and the other is empty. A m
 - Enqueue removes one index from the free list and appends it to the selected queue.
 - Dequeue removes the front index and returns it to the free list.
 
-This representation supports multiple independent FIFO queues while allowing them to share unused slots. The implementation must reject invalid queue identifiers and handle a free list with no available index.
+This representation supports multiple independent FIFO queues while allowing them to share unused slots. The implementation must reject invalid queue identifiers and handle a free list with no available index.\n\n```text\nENQUEUE(q, x):\n    if free == -1: report overflow\n    i = free\n    free = next[i]\n    value[i] = x\n    next[i] = -1\n    if front[q] == -1: front[q] = i\n    else: next[rear[q]] = i\n    rear[q] = i\n\nDEQUEUE(q):\n    if front[q] == -1: report underflow\n    i = front[q]\n    front[q] = next[i]\n    if front[q] == -1: rear[q] = -1\n    next[i] = free\n    free = i\n    return value[i]\n@@FENCE@@
 
 ## 6. Deque
 
