@@ -9,6 +9,8 @@ import { AVLTreeLab } from "@/components/avl-tree-lab";
 import { RedBlackTreeLab } from "@/components/red-black-tree-lab";
 import { GraphTraversalLab } from "@/components/graph-traversal-lab";
 import { StronglyConnectedComponentsLab } from "@/components/strongly-connected-components-lab";
+import { MultiKeySortingLab } from "@/components/multi-key-sorting-lab";
+import { ExternalSortingLab } from "@/components/external-sorting-lab";
 import { DijkstraLab } from "@/components/dijkstra-lab";
 import { BellmanFordLab } from "@/components/bellman-ford-lab";
 import { FloydWarshallLab } from "@/components/floyd-warshall-lab";
@@ -68,6 +70,8 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
           : definition.id === "avl-tree" ? <AVLTreeLab />
           : definition.id === "red-black-tree" ? <RedBlackTreeLab />
           : definition.id === "strongly-connected-components" ? <StronglyConnectedComponentsLab />
+          : definition.id === "multi-key-sorting" ? <MultiKeySortingLab />
+          : definition.id === "external-sorting" ? <ExternalSortingLab />
           : definition.id === "dijkstra" ? <DijkstraLab />
           : definition.id === "bellman-ford" ? <BellmanFordLab />
           : definition.id === "floyd-warshall" ? <FloydWarshallLab />
