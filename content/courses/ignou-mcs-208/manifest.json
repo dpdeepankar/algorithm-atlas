@@ -11,7 +11,8 @@
       "mcs208-domain-lists",
       "mcs208-domain-stacks-queues",
       "mcs208-domain-trees",
-      "mcs208-domain-advanced-trees"
+      "mcs208-domain-advanced-trees",
+      "mcs208-domain-graphs"
     ]
   },
   "domains": [
@@ -67,6 +68,15 @@
       "title": "Advanced trees",
       "description": "Height-balanced, colour-balanced, multiway and self-adjusting search trees.",
       "sequence": 6,
+      "level": "Advanced"
+    },
+    {
+      "id": "mcs208-domain-graphs",
+      "courseId": "ignou-mcs-208",
+      "slug": "graphs",
+      "title": "Graphs",
+      "description": "Graph models, traversal, connectivity, shortest paths, minimum spanning trees and strongly connected components.",
+      "sequence": 7,
       "level": "Advanced"
     }
   ],
@@ -195,6 +205,30 @@
         "Splay trees",
         "Red-Black tree properties",
         "AA trees"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-08",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-graphs",
+      "slug": "unit-8-graphs",
+      "title": "Unit 8 — Graphs",
+      "description": "Represent graphs, traverse directed and undirected relationships, select shortest-path methods, construct minimum-cost spanning trees and find strongly connected components.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "Graph definitions and representations",
+        "Breadth-first search",
+        "Depth-first search",
+        "Strongly connected components",
+        "Dijkstra's algorithm",
+        "Graphs with negative edge costs",
+        "Acyclic graphs and shortest paths",
+        "All-pairs shortest paths",
+        "Minimum-cost spanning trees",
+        "Kruskal's algorithm",
+        "Prim's algorithm",
+        "Applications"
       ]
     }
   ],
@@ -464,6 +498,98 @@
         "ignou-mcs208-u07-btree-splay"
       ],
       "contentPath": "courses/ignou-mcs-208/lessons/u07-red-black-and-aa-trees.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u08-graph-models",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-graphs",
+      "moduleId": "mcs208-module-unit-08",
+      "slug": "graph-models-traversal-and-connectivity",
+      "title": "Graph Models, Traversal and Connectivity",
+      "summary": "Model directed and undirected graphs, compare representations, derive BFS/DFS and distinguish connected components from strongly connected components.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 80,
+      "conceptIds": [
+        "mcs208-graph-models",
+        "mcs208-graph-representations",
+        "mcs208-bfs",
+        "mcs208-dfs",
+        "mcs208-connectivity"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u07-rb-aa"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u08-graph-models-traversal-and-connectivity.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u08-shortest-paths",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-graphs",
+      "moduleId": "mcs208-module-unit-08",
+      "slug": "shortest-path-algorithms",
+      "title": "Shortest-Path Algorithms",
+      "summary": "Choose BFS, Dijkstra, Bellman-Ford, DAG relaxation or Floyd-Warshall from graph weight and structure constraints.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 85,
+      "conceptIds": [
+        "mcs208-shortest-paths",
+        "mcs208-dijkstra",
+        "mcs208-bellman-ford",
+        "mcs208-floyd-warshall"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u08-graph-models"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u08-shortest-path-algorithms.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u08-mst",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-graphs",
+      "moduleId": "mcs208-module-unit-08",
+      "slug": "minimum-cost-spanning-trees",
+      "title": "Minimum-Cost Spanning Trees",
+      "summary": "Derive the cut property and compare Prim and Kruskal with disjoint-set union, including disconnected minimum spanning forests.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "mcs208-mst",
+        "mcs208-prim",
+        "mcs208-kruskal",
+        "mcs208-disjoint-set-union"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u08-graph-models"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u08-minimum-cost-spanning-trees.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u08-scc",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-graphs",
+      "moduleId": "mcs208-module-unit-08",
+      "slug": "strongly-connected-components",
+      "title": "Strongly Connected Components",
+      "summary": "Define mutual reachability, derive Kosaraju's two-pass algorithm and explain the DAG condensation of a directed graph.",
+      "sequence": 4,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-scc",
+        "kosaraju-algorithm",
+        "condensation-dag"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u08-graph-models"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u08-strongly-connected-components.mdx",
       "status": "published"
     }
   ]

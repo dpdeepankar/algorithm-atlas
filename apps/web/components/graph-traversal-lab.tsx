@@ -24,7 +24,7 @@ function graphLayout(model: GraphVisualizationModel): Map<string, Point> {
   return positions;
 }
 
-function GraphRenderer({
+export function GraphRenderer({
   model,
   focusedNodeIds,
   focusedEdgeIds,

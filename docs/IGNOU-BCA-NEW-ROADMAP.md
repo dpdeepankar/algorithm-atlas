@@ -1,7 +1,7 @@
 # IGNOU BCA_NEW DSA Track Roadmap
 
 **Tracks:** MCS-208 Data Structures and Algorithms (4 credits) and MCSL-209 Data Structures and Algorithms Lab (2 credits).
-**Source baseline:** IGNOU BCA_NEW Programme Guide, May 2026, Third Semester, section 4.3.
+**Source baseline:** IGNOU BCA_NEW Programme Guide, Version 2.0 (July 2026), Third Semester, section 4.4.
 **Delivery rule:** Every implementation milestone ships theory lessons and paired practical lab work in the same pull request. No lesson-only or lab-only PRs.
 **Separation rule:** The existing 64-lesson DSA curriculum remains the shared engineering/interview track. Reuse existing lessons and labs only where their learning outcomes match the IGNOU unit; add material where the syllabus goes further.
 
@@ -20,7 +20,7 @@
 | M29 — Stacks and queues | Unit 4 stack ADT, array/list implementations, multiple stacks; Unit 5 queues, circular queues, multiple queues, priority queues, deque | **Implemented in branch:** MCSL-209 sessions 5–7 with array/linked stacks, two stacks in one array, linear/circular/linked queues, shared queues, deque and priority queue traces | Correct overflow/underflow and index/pointer invariants; see docs/implementation/M29-IGNOU-STACKS-AND-QUEUES.md |
 | M30 — Tree fundamentals | Unit 6 tree ADT, representations, binary trees, recursive/non-recursive traversals | Build binary trees; recursive and iterative traversals; level-order traversal | Trace stack/queue state and compare recursive vs iterative space |
 | M31 — Advanced search trees | Unit 7 BST operations, AVL insertion/deletion/rotations, B-tree, Splay, Red-Black properties, AA trees | Existing AVL and Red-Black insertion labs reused; BST baseline retained; B-tree/splay/AA and deletion implemented as C exercises | Explain and validate height, colour, level and occupancy invariants; distinguish implemented visualisers from exercises |
-| M32 — Graph algorithms | Unit 8 graph model, Dijkstra, negative edges, DAGs, all-pairs shortest paths, MST, Kruskal, Prim, BFS, DFS, SCC | Graph representation/mutation, BFS/DFS, SCC, shortest paths and MST | Select algorithm by graph assumptions and justify complexity |
+| M32 — Graph algorithms | Unit 8 graph definitions, BFS/DFS, SCC, Dijkstra, negative edges, DAG shortest paths, all-pairs shortest paths, MST, Kruskal and Prim | Reuse BFS/DFS, topological sort, Dijkstra, Bellman-Ford, Floyd-Warshall and Prim/Kruskal labs; add Kosaraju SCC visualizer | Select algorithms from graph assumptions; distinguish reachability, shortest paths, SCCs and MSTs |
 | M33 — Searching and sorting | Unit 9 linear/binary search; insertion, bubble, quick, two-way merge, heap sort; multi-key and external sorting | Search/sort traces, stable multi-key sorting, external merge simulation | Explain preconditions, stability, passes and I/O cost |
 | M34 — Hashing | Unit 10 hash functions/index mapping, collisions, double hashing, load factor, rehashing | Chaining/open-addressing/double-hashing lab with load-factor and resize controls | Derive probe sequences and explain clustering and rehashing |
 | M35 — Advanced data structures | Unit 11 Scapegoat trees, tries, binary tries, X-Fast and Y-Fast tries | Balanced-tree and bitwise trie operation labs | Explain structural invariants and expected/worst-case trade-offs |
@@ -28,7 +28,7 @@
 
 ## Proposed 20-session practical progression
 
-**Official manual cross-reference (verified for Section 1):** sessions 13–14 cover BST/AVL under Section 1.9 Advanced Trees; sessions 19–20 cover Splay, Red-Black and AA trees under Section 1.12 Advanced Data Structures. The sequence below remains a proposed teaching order and is not the official session numbering. Section 2 Algorithms manual content still requires separate verification.
+**Official manual cross-reference (verified for Section 1):** sessions 13–14 cover BST/AVL under Section 1.9 Advanced Trees; sessions 19–20 cover Splay, Red-Black and AA trees under Section 1.12 Advanced Data Structures. The July 2026 Programme Guide confirms MCSL-209 Section 1 is Data Structures Lab and Section 2 is Algorithms Lab, with 10 sessions in each track. The current official Section-2 session-wise manual was not located in eGyanKosh during this audit. The sequence below remains a proposed teaching order and is not official manual numbering.
 This is a proposed sequence matching the guide's 10+10 split. Reconcile it against the exact current official lab manual before marking a session syllabus-complete.
 
 ### Data Structures Programming — 10 sessions
@@ -63,6 +63,6 @@ Every lab includes learning objectives, setup/state model, editable inputs, dete
 Every syllabus bullet maps to one or more lesson IDs. Every practical session maps to theory and an implemented lab or a clearly marked future lab. A topic is not covered merely because its name appears in prose. Existing DSA content is reused by reference where outcomes match; do not create duplicate copies.
 
 ## References
-- IGNOU BCA_NEW Programme Guide (May 2026), section 4.3: https://www.ignou.ac.in/viewFile/SOCIS/programmeguide/BCA_NEW-May-2026.pdf
+- IGNOU BCA_NEW Programme Guide, Version 2.0 (July 2026), section 4.4: https://egyankosh.ac.in/bitstream/123456789/124490/1/Programme%20Guide%20%281%29.pdf
 - IGNOU MCS-208 course page: https://www.ignou.ac.in/schools/programme/BCA_NEW
 - eGyanKosh official learning-material repository: https://egyankosh.ac.in/

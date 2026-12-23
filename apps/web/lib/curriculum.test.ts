@@ -32,8 +32,9 @@ describe("DSA curriculum", () => {
       "Unit 5 — Queues",
       "Unit 6 — Trees",
       "Unit 7 — Advanced Trees",
+      "Unit 8 — Graphs",
     ]);
-    expect(ignouRegistry.lessons).toHaveLength(12);
+    expect(ignouRegistry.lessons).toHaveLength(16);
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u03-skip-lists")).toBe("/learn/ignou-mcs-208/unit-3-lists/skip-lists");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u04-stacks")).toBe("/learn/ignou-mcs-208/unit-4-stacks/stacks-and-multiple-stacks");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u05-queues")).toBe("/learn/ignou-mcs-208/unit-5-queues/queues-deques-and-priority-queues");
@@ -42,6 +43,10 @@ describe("DSA curriculum", () => {
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u07-avl")).toBe("/learn/ignou-mcs-208/unit-7-advanced-trees/avl-trees-and-rotations");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u07-btree-splay")).toBe("/learn/ignou-mcs-208/unit-7-advanced-trees/b-trees-and-splay-trees");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u07-rb-aa")).toBe("/learn/ignou-mcs-208/unit-7-advanced-trees/red-black-and-aa-trees");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u08-graph-models")).toBe("/learn/ignou-mcs-208/unit-8-graphs/graph-models-traversal-and-connectivity");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u08-shortest-paths")).toBe("/learn/ignou-mcs-208/unit-8-graphs/shortest-path-algorithms");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u08-mst")).toBe("/learn/ignou-mcs-208/unit-8-graphs/minimum-cost-spanning-trees");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u08-scc")).toBe("/learn/ignou-mcs-208/unit-8-graphs/strongly-connected-components");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u02-arrays-pointers-structures")).toBe(
       "/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures",
     );
@@ -72,7 +77,15 @@ describe("DSA curriculum", () => {
     expect(labManifest.sessions[8].officialManualSections).toEqual(["1.9 Advanced Trees", "1.12 Advanced Data Structures"]);
     expect(labManifest.sessions[8].officialManualExercises).toHaveLength(5);
     expect(syllabusMap.units[6].lessonIds).toHaveLength(3);
-    expect(labManifest.sessions.filter((session, index) => index !== 0 && index !== 1 && index !== 2 && index !== 3 && index !== 4 && index !== 5 && index !== 6 && index !== 7 && index !== 8 && index !== 10).every((session) => session.status === "planned")).toBe(true);
+    expect(syllabusMap.units[7].lessonIds).toHaveLength(4);
+    expect(syllabusMap.units[7].reusedLessonIds).toContain("dsa-lesson-gr04");
+    expect(syllabusMap.units[7].reusedLessonIds).toContain("dsa-lesson-go09");
+    expect(syllabusMap.units[7].reusedLessonIds?.every((id) => dsaRegistry.lessons.some((lesson) => lesson.id === id)) ?? false).toBe(true);
+    expect(labManifest.sessions[15]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/breadth-first-search" });
+    expect(labManifest.sessions[16]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/strongly-connected-components" });
+    expect(labManifest.sessions[17]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/dijkstra" });
+    expect(labManifest.sessions[18]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/minimum-spanning-tree" });
+    expect(labManifest.sessions.filter((session) => session.status === "planned").map((session) => session.session)).toEqual([10, 12, 13, 14, 15, 20]);
   });
 
   it("keeps the original DSA route namespace unchanged", () => {

@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | "avl-tree" | "red-black-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap" | "hash-table" | "trie" | "ignou-array-memory" | "ignou-complexity-analysis" | "ignou-linked-lists" | "ignou-skip-list" | "ignou-stacks" | "ignou-queues" | "ignou-tree-traversals";
+export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | "avl-tree" | "red-black-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap" | "hash-table" | "trie" | "ignou-array-memory" | "ignou-complexity-analysis" | "ignou-linked-lists" | "ignou-skip-list" | "ignou-stacks" | "ignou-queues" | "ignou-tree-traversals" | "strongly-connected-components";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -73,6 +73,9 @@ export type GraphVisualizationModel = {
   componentIds?: Record<string, string>;
   totalWeight?: number;
   componentCount?: number;
+  finishingOrder?: string[];
+  phase?: "finishing-order" | "component-assignment";
+  currentComponentId?: string | null;
   currentEdgeId?: string | null;
   currentNodeId?: string | null;
   indegree?: Record<string, number>;

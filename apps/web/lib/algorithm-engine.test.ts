@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace, createStackTrace, createQueueTrace, createTreeTraversalTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace, createStackTrace, createQueueTrace, createTreeTraversalTrace, createStronglyConnectedComponentsTrace, DEFAULT_SCC_GRAPH } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1533,5 +1533,78 @@ describe("IGNOU binary tree traversal engine", () => {
     expect(empty.events.filter((event) => event.type === "visit-node")).toHaveLength(0);
     expect(empty.events.at(-1)?.type).toBe("complete");
     expect(() => createTreeTraversalTrace({ kind: "tree", rootId: "root", nodes: [{ id: "root", value: 1, parentId: null, leftId: "missing", rightId: null }] }, "inorder")).toThrow(/missing left child/);
+  });
+});
+
+
+
+describe("Strongly connected components trace engine", () => {
+  it("finds maximal SCCs with Kosaraju's two passes", () => {
+    const trace = createStronglyConnectedComponentsTrace(DEFAULT_SCC_GRAPH);
+    const groups = new Map<string, string[]>();
+    for (const [nodeId, componentId] of Object.entries(trace.finalModel.componentIds ?? {})) {
+      const members = groups.get(componentId) ?? [];
+      members.push(nodeId);
+      groups.set(componentId, members);
+    }
+    expect([...groups.values()]).toEqual([["A", "C", "B"], ["D", "E"], ["F", "G"]]);
+    expect(trace.finalModel.componentCount).toBe(3);
+    expect(trace.finalModel.nodes.every((node) => node.status === "visited")).toBe(true);
+    expect(trace.events.some((event) => event.type === "dfs-exit")).toBe(true);
+    expect(trace.events.some((event) => event.type === "start-component")).toBe(true);
+    const secondPass = trace.events.find((event) => event.type === "start-pass");
+    expect(secondPass?.model.edges.find((edge) => edge.id === "AB")).toMatchObject({ source: "B", target: "A" });
+    expect(trace.events.at(-1)?.type).toBe("complete");
+  });
+
+  it("handles isolated vertices, self-loops and disconnected directed regions", () => {
+    const graph = {
+      directed: true,
+      nodes: ["A", "B", "C", "Z"].map((id) => ({ id, label: id })),
+      edges: [
+        { id: "AB", source: "A", target: "B" },
+        { id: "BA", source: "B", target: "A" },
+        { id: "CC", source: "C", target: "C" },
+      ],
+    };
+    const trace = createStronglyConnectedComponentsTrace(graph);
+    const groups = new Map<string, string[]>();
+    for (const [nodeId, componentId] of Object.entries(trace.finalModel.componentIds ?? {})) {
+      const members = groups.get(componentId) ?? [];
+      members.push(nodeId);
+      groups.set(componentId, members);
+    }
+    const normalized = [...groups.values()].map((members) => [...members].sort()).sort((a, b) => a.join(",").localeCompare(b.join(",")));
+    expect(normalized).toEqual([["A", "B"], ["C"], ["Z"]]);
+    expect(trace.finalModel.componentCount).toBe(3);
+  });
+
+  it("does not mutate inputs and stores independent event snapshots", () => {
+    const graph = JSON.parse(JSON.stringify(DEFAULT_SCC_GRAPH)) as typeof DEFAULT_SCC_GRAPH;
+    const before = JSON.stringify(graph);
+    const trace = createStronglyConnectedComponentsTrace(graph);
+    expect(JSON.stringify(graph)).toBe(before);
+    expect(trace.events[0].model).not.toBe(trace.events[1].model);
+    expect(trace.events[0].model.nodes).not.toBe(trace.events[1].model.nodes);
+    expect(trace.finalModel.finishingOrder).toHaveLength(graph.nodes.length);
+  });
+
+  it("rejects undirected graphs, duplicate IDs, invalid references and oversized inputs", () => {
+    expect(() => createStronglyConnectedComponentsTrace({ ...DEFAULT_SCC_GRAPH, directed: false })).toThrow(/directed graph/);
+    expect(() => createStronglyConnectedComponentsTrace({
+      directed: true,
+      nodes: [{ id: "A", label: "A" }, { id: "A", label: "duplicate" }],
+      edges: [],
+    })).toThrow(/unique/);
+    expect(() => createStronglyConnectedComponentsTrace({
+      directed: true,
+      nodes: [{ id: "A", label: "A" }],
+      edges: [{ id: "AX", source: "A", target: "X" }],
+    })).toThrow(/existing nodes/);
+    expect(() => createStronglyConnectedComponentsTrace({
+      directed: true,
+      nodes: Array.from({ length: 21 }, (_, index) => ({ id: String(index), label: String(index) })),
+      edges: [],
+    })).toThrow(/20 nodes/);
   });
 });

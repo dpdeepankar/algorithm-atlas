@@ -194,36 +194,84 @@
       "track": "Algorithms",
       "title": "Graph representations, BFS and DFS",
       "milestone": "M32",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/breadth-first-search",
+      "lessonIds": [
+        "ignou-mcs208-u08-graph-models"
+      ],
+      "relatedLabPaths": [
+        "/labs/depth-first-search"
+      ],
+      "note": "Uses the existing deterministic BFS and DFS labs; the repository session number is a proposed learning-sequence index, not an official manual session number.",
+      "reusedLessonIds": [
+        "dsa-lesson-gr01",
+        "dsa-lesson-gr02",
+        "dsa-lesson-gr03",
+        "dsa-lesson-gr04",
+        "dsa-lesson-gr05",
+        "dsa-lesson-gr06"
+      ]
     },
     {
       "session": 17,
       "track": "Algorithms",
       "title": "DAG ordering and strongly connected components",
       "milestone": "M32",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/strongly-connected-components",
+      "lessonIds": [
+        "ignou-mcs208-u08-graph-models",
+        "ignou-mcs208-u08-scc"
+      ],
+      "relatedLabPaths": [
+        "/labs/topological-sort"
+      ],
+      "note": "Uses the existing topological-sort lab and the new Kosaraju SCC lab. The current official Section-2 manual session description was not independently verified.",
+      "reusedLessonIds": [
+        "dsa-lesson-gr08",
+        "dsa-lesson-gr09"
+      ]
     },
     {
       "session": 18,
       "track": "Algorithms",
       "title": "Shortest-path algorithms",
       "milestone": "M32",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/dijkstra",
+      "lessonIds": [
+        "ignou-mcs208-u08-shortest-paths"
+      ],
+      "relatedLabPaths": [
+        "/labs/bellman-ford",
+        "/labs/floyd-warshall"
+      ],
+      "note": "Reuses existing Dijkstra, Bellman-Ford and Floyd-Warshall visualizers. Choose the algorithm from the weight and graph-structure assumptions.",
+      "reusedLessonIds": [
+        "dsa-lesson-go01",
+        "dsa-lesson-go02",
+        "dsa-lesson-go03",
+        "dsa-lesson-go04",
+        "dsa-lesson-go05"
+      ]
     },
     {
       "session": 19,
       "track": "Algorithms",
       "title": "Prim and Kruskal minimum spanning trees",
       "milestone": "M32",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/minimum-spanning-tree",
+      "lessonIds": [
+        "ignou-mcs208-u08-mst"
+      ],
+      "relatedLabPaths": [],
+      "note": "Reuses the existing Prim/Kruskal visualizer. The session index is proposed, not official manual numbering.",
+      "reusedLessonIds": [
+        "dsa-lesson-go06",
+        "dsa-lesson-go08",
+        "dsa-lesson-go09"
+      ]
     },
     {
       "session": 20,

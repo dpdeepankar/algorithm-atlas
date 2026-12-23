@@ -8,6 +8,7 @@ import { BinarySearchTreeLab } from "@/components/binary-search-tree-lab";
 import { AVLTreeLab } from "@/components/avl-tree-lab";
 import { RedBlackTreeLab } from "@/components/red-black-tree-lab";
 import { GraphTraversalLab } from "@/components/graph-traversal-lab";
+import { StronglyConnectedComponentsLab } from "@/components/strongly-connected-components-lab";
 import { DijkstraLab } from "@/components/dijkstra-lab";
 import { BellmanFordLab } from "@/components/bellman-ford-lab";
 import { FloydWarshallLab } from "@/components/floyd-warshall-lab";
@@ -66,6 +67,7 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
           : definition.id === "binary-search-tree" ? <BinarySearchTreeLab />
           : definition.id === "avl-tree" ? <AVLTreeLab />
           : definition.id === "red-black-tree" ? <RedBlackTreeLab />
+          : definition.id === "strongly-connected-components" ? <StronglyConnectedComponentsLab />
           : definition.id === "dijkstra" ? <DijkstraLab />
           : definition.id === "bellman-ford" ? <BellmanFordLab />
           : definition.id === "floyd-warshall" ? <FloydWarshallLab />

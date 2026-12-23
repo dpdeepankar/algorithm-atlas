@@ -1,6 +1,6 @@
 {
   "courseId": "ignou-mcs-208",
-  "source": "IGNOU BCA_NEW Programme Guide, May 2026, Semester III, MCS-208",
+  "source": "IGNOU BCA_NEW Programme Guide, Version 2.0, July 2026, Semester III, MCS-208",
   "units": [
     {
       "unit": 1,
@@ -166,8 +166,31 @@
         "Strongly connected components"
       ],
       "milestone": "M32",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u08-graph-models",
+        "ignou-mcs208-u08-shortest-paths",
+        "ignou-mcs208-u08-mst",
+        "ignou-mcs208-u08-scc"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-gr01",
+        "dsa-lesson-gr02",
+        "dsa-lesson-gr03",
+        "dsa-lesson-gr04",
+        "dsa-lesson-gr05",
+        "dsa-lesson-gr06",
+        "dsa-lesson-gr08",
+        "dsa-lesson-gr09",
+        "dsa-lesson-go01",
+        "dsa-lesson-go02",
+        "dsa-lesson-go03",
+        "dsa-lesson-go04",
+        "dsa-lesson-go05",
+        "dsa-lesson-go06",
+        "dsa-lesson-go08",
+        "dsa-lesson-go09"
+      ]
     },
     {
       "unit": 9,

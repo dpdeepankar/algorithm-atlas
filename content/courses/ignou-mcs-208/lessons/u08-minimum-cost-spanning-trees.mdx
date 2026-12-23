@@ -1,0 +1,73 @@
+# Minimum-Cost Spanning Trees
+
+A minimum spanning tree connects every vertex of a connected, undirected, weighted graph while minimising the total selected edge weight. It is a network-design problem, not a shortest-route problem.
+
+## 1. Spanning tree and forest
+
+A spanning tree of a connected undirected graph:
+
+- includes every vertex;
+- is connected;
+- contains no cycle;
+- has exactly \(V-1\) edges.
+
+If the graph is disconnected, no spanning tree exists. The natural result is a minimum spanning forest, containing one minimum spanning tree per connected component.
+
+An MST minimises the sum of all selected network edges. A shortest-path tree minimises route cost from one chosen source. They may contain different edges even on the same graph.
+
+## 2. Cut property
+
+A cut partitions the vertices into \(S\) and \(V-S\). An edge crosses the cut when its endpoints lie on opposite sides.
+
+A minimum-weight edge crossing a cut is safe for some MST consistent with the edges already selected. This exchange argument is the basis of Prim's and Kruskal's algorithms. Negative edge weights are valid; the graph must be undirected.
+
+## 3. Prim's algorithm: grow one tree
+
+Prim starts from a vertex and maintains a growing set (S). At each step, it chooses the cheapest edge connecting a vertex in (S) to a vertex outside (S), then adds that vertex.
+
+With an adjacency list and binary heap, a typical implementation takes \(O(E\log V)\) time and \(O(V+E)\) space. A dense adjacency-matrix implementation can take \(O(V^2)\).
+
+For a disconnected graph, restart from an unvisited vertex to produce a minimum spanning forest. Do not silently claim a single spanning tree when the graph is disconnected.
+
+## 4. Kruskal's algorithm: choose edges globally
+
+Kruskal sorts edges in nondecreasing weight order. It accepts an edge only when its endpoints currently belong to different components. Disjoint Set Union (Union-Find) performs the component test.
+
+1. Sort edges by weight.
+2. Initialise one DSU set per vertex.
+3. Scan edges from lowest weight to highest.
+4. Accept an edge if its endpoints have different representatives; union those sets.
+5. Stop after \(V-1\) accepted edges for a connected graph, or after all edges for a forest.
+
+Sorting dominates the complexity: \(O(E\log E)\). DSU operations are amortised near-constant time with union by rank/size and path compression.
+
+## 5. Prim versus Kruskal
+
+| Property | Prim | Kruskal |
+|---|---|---|
+| Growth strategy | Expands a connected tree | Merges separate components |
+| Main choice | Cheapest frontier edge | Cheapest remaining global edge |
+| Main data structure | Priority queue | Sorted edges and DSU |
+| Typical complexity | (O(E\log V)) | (O(E\log E)) |
+| Natural fit | Adjacency-list graph | Edge list |
+
+Both are greedy algorithms justified by the cut property. Neither is a shortest-path algorithm.
+
+## 6. Applications and failure modes
+
+MSTs are useful when the objective is to connect sites, routers, sensors or facilities with minimum total construction cost. The model assumes an undirected edge represents a feasible connection with an additive cost.
+
+Do not apply an MST when:
+- direction matters;
+- each user needs a minimum-cost route from one source;
+- edge costs are not additive or comparable;
+- the goal is maximum flow, reliability under failures or latency minimisation.
+
+## 7. Reused core DSA theory and practicals
+
+The core DSA curriculum already covers spanning-tree fundamentals, the cut and cycle properties, DSU, Prim and Kruskal. The IGNOU track reuses those lessons and the existing Prim/Kruskal trace lab.
+
+## References
+
+- IGNOU BCA_NEW Programme Guide, Version 2.0 (July 2026), MCS-208 Unit 8: Graphs.
+- Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, minimum spanning tree chapter.
