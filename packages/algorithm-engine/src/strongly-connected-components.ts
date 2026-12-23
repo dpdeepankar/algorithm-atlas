@@ -167,7 +167,7 @@ export function createStronglyConnectedComponentsTrace(input: GraphInput): Visua
 
   model.phase = "component-assignment";
   model.nodes.forEach((node) => { node.status = "unvisited"; });
-  model.edges.forEach((edge) => { edge.status = "unexplored"; });
+  model.edges.forEach((edge) => { const source = edge.source; edge.source = edge.target; edge.target = source; edge.status = "unexplored"; });
   model.frontier = [];
   model.visitedOrder = [];
   model.currentComponentId = null;
