@@ -1,16 +1,16 @@
 # Unified DSA Curriculum Migration Record
 
-**Status:** Migration completed. The repository now exposes one DSA course, one ordered curriculum, one progress model and one search catalog. This record documents the architecture and compatibility decisions without reproducing retired course branding.
+**Status:** Migration completed. The repository exposes one DSA course, one ordered curriculum, one progress model and one search catalog. This record documents the architecture and compatibility decisions without reproducing retired course branding.
 
 ## Canonical architecture
 
 - `content/courses/dsa/manifest.json` is the sole published curriculum manifest.
-- The manifest contains 75 published lessons across 10 modules and five domains.
-- All 64 original DSA lesson identifiers remain published; 11 additional lessons cover distinct outcomes not sufficiently taught by the original sequence.
+- Current verified baseline: **76 published lessons across 11 modules and five domains**.
+- All 64 original DSA lesson identifiers remain published; 12 additional lessons cover distinct outcomes not sufficiently taught by the original sequence, including bit manipulation.
 - Overlapping concepts are consolidated into canonical lessons and are not duplicated as parallel tracks.
-- `content/courses/dsa/academic-coverage-map.json` maps the 12 coverage groups to canonical lessons.
+- `content/courses/dsa/academic-coverage-map.json` maps **13 coverage groups** to canonical lessons.
 - The independent 20-pattern index remains a companion reference discoverable from DSA.
-- `content/courses/dsa/lab-manifest.json` registers 18 practicals against canonical theory lesson identifiers.
+- `content/courses/dsa/lab-manifest.json` registers **19 practicals** against canonical theory lesson identifiers.
 
 ## Compatibility and persistence
 
@@ -24,12 +24,14 @@
 ## Practical and academic boundaries
 
 - Practicals are part of the same DSA experience and must follow their prerequisite theory.
-- The 18 registered practicals are repository learning experiences, not a claim of exact official manual session numbering.
+- The 19 registered practicals are repository learning experiences, not a claim of exact official manual session numbering.
 - The complete official practical manual mapping has not been verified. No session-number equivalence is asserted.
 
 ## Verification record
 
-The M37 structural audit verified all 75 content paths, prerequisite closure and acyclicity, unique lesson identifiers, all 29 aliases, all 12 coverage groups, all 18 practical lesson references and lab paths, preservation of the 64 original identifiers, and retention of both legacy MDX files. PR-head CI had a Playwright failure caused by a stale expected URL. Main CI after merge subsequently passed all configured stages, including Playwright. Follow-up identity cleanup and deeper curriculum quality checks are tracked separately.
+The M37 structural audit verified all 75 content paths, prerequisite closure and acyclicity, unique lesson identifiers, all 29 aliases, all 12 coverage groups, all 18 practical lesson references and lab paths, preservation of the 64 original identifiers, and retention of both legacy MDX files. M39 subsequently added the bit-manipulation lesson and practical, bringing the current baseline to 76 lessons, 11 modules, 13 coverage groups and 19 practicals. The M39 exact-head CI and subsequent main CI passed, including Playwright.
+
+M40 is conducting a lesson-depth and prerequisite audit across all 76 published lessons. The structural screen checks content paths, word counts, heading structure and the presence of teaching signals; it is not treated as a substitute for semantic review of proofs, examples or technical correctness. Candidate gaps and follow-up evidence are recorded in `docs/DSA-LESSON-DEPTH-AUDIT.md`.
 
 ## Ongoing quality gates
 
