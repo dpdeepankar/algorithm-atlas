@@ -1,0 +1,29 @@
+# Computational Complexity and NP-Completeness
+
+## Decision problems and classes
+
+Complexity is measured against input length in a specified encoding. P contains decision problems solvable deterministically in polynomial time. NP contains problems whose yes instances have polynomial-size certificates verifiable in polynomial time. P is contained in NP; whether P=NP is unknown.
+
+## Polynomial reductions
+
+A many-one reduction A ≤p B maps x to f(x) in polynomial time and preserves yes/no answers. To show B NP-hard, reduce a known NP-hard A to B. The direction matters: a solver for B then solves A.
+
+## Worked example 1: Hamiltonian-cycle certificate
+
+A certificate lists vertices in cycle order. Verify every vertex appears exactly once and every consecutive pair, including last-to-first, is an edge. Verification is polynomial even though no polynomial-time general solver is known.
+
+## Worked example 2: reduction direction
+
+If A ≤p B and B has a polynomial solver, then A has one: transform the instance and solve B. Reducing B to A does not establish B's hardness.
+
+## NP-completeness and limits
+
+NP-complete means in NP and NP-hard. It does not mean impossible or proven exponential. A polynomial solver for any NP-complete problem would imply P=NP. Approximation, parameterisation, heuristics, and restricted instances remain useful.
+
+## Failure modes and assessment
+
+Do not equate NP with non-polynomial; prove membership in NP; specify encoding; prove both directions of reduction equivalence. Define a certificate and verifier for a new problem.
+
+## References
+
+Garey and Johnson, Computers and Intractability; Arora and Barak, Computational Complexity; MIT 6.045J.
