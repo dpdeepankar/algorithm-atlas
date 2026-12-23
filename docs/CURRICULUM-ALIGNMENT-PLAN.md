@@ -1,10 +1,12 @@
 # DSA Curriculum Alignment Plan
 
-**Status:** All 64 DSA lessons are merged on main; M26 independent algorithmic-pattern curriculum is implemented, with a Playwright locator correction awaiting CI  
+**Status:** All 64 DSA lessons and M26 independent algorithmic-pattern curriculum are merged on main. IGNOU BCA_NEW Semester 3 is tracked as a separate course in docs/IGNOU-BCA-NEW-ROADMAP.md; M27 is the first paired theory-and-lab implementation.  
 **Scope:** DSA course lessons, prerequisites, assessments, and alignment with existing interactive labs  
 **Decision rule:** A lab is not considered educationally complete until its prerequisite lessons are published and the lab is linked from those lessons.
 
 ## 1. Purpose
+
+The IGNOU BCA_NEW MCS-208/MCSL-209 syllabus is a separate, parallel course track. Its 12 theory units and 20 practical sessions are tracked in content/courses/ignou-mcs-208/syllabus-map.json and lab-manifest.json, with delivery milestones M27–M36 in docs/IGNOU-BCA-NEW-ROADMAP.md. The existing DSA manifest remains the 64-lesson core curriculum; IGNOU-specific lessons are not mixed into its published lesson count. M27 ships Unit 1 and Unit 2 lessons with the first MCSL-209 array-memory practical in one PR.
 
 The repository's DSA manifest contains 64 stable lesson records across six modules. M23 published GR01–GR09 and M24 published GO01–GO09. M25 authors AD01–AD12 and changes their manifest status to published after all twelve MDX files were created. M25 is merged on main; all 64 authored MDX records are published.
 
