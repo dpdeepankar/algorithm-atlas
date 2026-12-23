@@ -99,15 +99,6 @@ describe("DSA curriculum", () => {
     expect(labManifest.sessions[13]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/quick-sort" });
     expect(labManifest.sessions[14]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/heap-sort" });
     expect(labManifest.sessions[19]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/external-sorting" });
-    expect(syllabusMap.units[9].lessonIds).toHaveLength(4);
-    expect(syllabusMap.units[9].reusedLessonIds).toContain("dsa-lesson-f08");
-    expect(syllabusMap.units[9].reusedLessonIds).toContain("dsa-lesson-tr10");
-    expect(syllabusMap.units[9].reusedLessonIds?.every((id) => dsaRegistry.lessons.some((lesson) => lesson.id === id)) ?? false).toBe(true);
-    expect(labManifest.sessions[11]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/linear-search" });
-    expect(labManifest.sessions[12]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/bubble-sort" });
-    expect(labManifest.sessions[13]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/quick-sort" });
-    expect(labManifest.sessions[14]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/heap-sort" });
-    expect(labManifest.sessions[19]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/external-sorting" });
     expect(labManifest.sessions.filter((session) => session.status === "planned").map((session) => session.session)).toEqual([10]);
   });
 
