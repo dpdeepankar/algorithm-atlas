@@ -56,21 +56,21 @@ export function TreeTraversalsLab() {
       </header>
       <section className="lab-workspace surface-card" aria-label="Binary tree traversal simulator">
         <div className="lab-workspace-heading"><div><p className="eyebrow">Traversal experiment</p><h2>Choose order and execution strategy</h2></div><span className="lab-step-count">Step {step} / {trace?.events.length ?? 0}</span></div>
-        <div className="ignou-lab-control-grid">
+        <div className="practical-lab-control-grid">
           <label>BST insertion values<input aria-label="Tree insertion values" value={values} onChange={(e) => { setValues(e.target.value); reset(); }} /></label>
           <label>Traversal order<select aria-label="Traversal order" value={order} onChange={(e) => { const next = e.target.value as TreeTraversalOrder; setOrder(next); if (next === "level-order") setStrategy("iterative"); reset(); }}><option value="preorder">Preorder</option><option value="inorder">Inorder</option><option value="postorder">Postorder</option><option value="level-order">Level order</option></select></label>
           <label>Execution strategy<select aria-label="Traversal strategy" value={strategy} onChange={(e) => { setStrategy(e.target.value as TreeTraversalStrategy); reset(); }}><option value="recursive" disabled={order === "level-order"}>Recursive</option><option value="iterative">Iterative (explicit stack/queue)</option></select></label>
         </div>
         {result.error ? <p className="lab-generation-error" role="alert">{result.error}</p> : null}
-        <div className="ignou-tree-node-grid" role="group" aria-label="Binary tree nodes">
-          {model?.nodes.map((node) => <div className={"ignou-tree-node-card" + (event?.focus.nodeIds?.includes(node.id) ? " is-focused" : "")} key={node.id}>
+        <div className="practical-tree-node-grid" role="group" aria-label="Binary tree nodes">
+          {model?.nodes.map((node) => <div className={"practical-tree-node-card" + (event?.focus.nodeIds?.includes(node.id) ? " is-focused" : "")} key={node.id}>
             <strong>{node.value}</strong>
             <small>parent: {node.parentId ? byId.get(node.parentId)?.value : "root"}</small>
             <small>left: {node.leftId ? byId.get(node.leftId)?.value : "null"}</small>
             <small>right: {node.rightId ? byId.get(node.rightId)?.value : "null"}</small>
           </div>)}
         </div>
-        <div className="ignou-tree-visit-order" role="group" aria-label="Visited node order">
+        <div className="practical-tree-visit-order" role="group" aria-label="Visited node order">
           <strong>Visit order</strong>
           <div>{visited.length ? visited.map((value, index) => <span key={index}>{value}</span>) : <em>No node visited yet.</em>}</div>
         </div>
@@ -87,7 +87,7 @@ export function TreeTraversalsLab() {
       </section>
       <section className="lab-workspace surface-card">
         <p className="eyebrow">C implementation practice</p><h2>Implement and compare</h2>
-        <ol className="ignou-practical-tasks">
+        <ol className="practical-practical-tasks">
           <li>Implement recursive preorder, inorder and postorder using a linked binary-tree node.</li>
           <li>Implement iterative preorder and inorder using an explicit stack.</li>
           <li>Implement level-order traversal using a FIFO queue.</li>
