@@ -1604,7 +1604,7 @@
       "prerequisiteLessonIds": [
         "dsa-lesson-ds05"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u03-skip-lists.mdx",
+      "contentPath": "courses/dsa/lessons/skip-lists.mdx",
       "status": "published"
     },
     {
@@ -1626,7 +1626,7 @@
       "prerequisiteLessonIds": [
         "dsa-lesson-tr06"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u07-b-trees-and-splay-trees.mdx",
+      "contentPath": "courses/dsa/lessons/b-trees-and-splay-trees.mdx",
       "status": "published"
     },
     {
@@ -1648,7 +1648,7 @@
       "prerequisiteLessonIds": [
         "dsa-lesson-tr06"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u11-scapegoat-trees.mdx",
+      "contentPath": "courses/dsa/lessons/scapegoat-trees.mdx",
       "status": "published"
     },
     {
@@ -1671,7 +1671,7 @@
         "dsa-lesson-ds01",
         "dsa-lesson-tr12"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u11-binary-tries.mdx",
+      "contentPath": "courses/dsa/lessons/binary-tries.mdx",
       "status": "published"
     },
     {
@@ -1694,7 +1694,7 @@
         "dsa-lesson-binary-tries",
         "dsa-lesson-ds08"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u11-x-fast-and-y-fast-tries.mdx",
+      "contentPath": "courses/dsa/lessons/x-fast-and-y-fast-tries.mdx",
       "status": "published"
     },
     {
@@ -1717,7 +1717,7 @@
         "dsa-lesson-gr05",
         "dsa-lesson-gr06"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u08-strongly-connected-components.mdx",
+      "contentPath": "courses/dsa/lessons/strongly-connected-components.mdx",
       "status": "published"
     },
     {
@@ -1739,7 +1739,7 @@
         "dsa-lesson-f09",
         "dsa-lesson-f12"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u09-sorting-on-several-keys.mdx",
+      "contentPath": "courses/dsa/lessons/sorting-on-several-keys.mdx",
       "status": "published"
     },
     {
@@ -1761,7 +1761,7 @@
       "prerequisiteLessonIds": [
         "dsa-lesson-f12"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u09-external-sorting-algorithms.mdx",
+      "contentPath": "courses/dsa/lessons/external-sorting.mdx",
       "status": "published"
     },
     {
@@ -1784,7 +1784,7 @@
         "dsa-lesson-ds01",
         "dsa-lesson-f04"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u12-file-concepts-and-organization.mdx",
+      "contentPath": "courses/dsa/lessons/file-concepts-and-organization.mdx",
       "status": "published"
     },
     {
@@ -1807,7 +1807,7 @@
       "prerequisiteLessonIds": [
         "dsa-lesson-file-concepts"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u12-sequential-and-direct-files.mdx",
+      "contentPath": "courses/dsa/lessons/sequential-and-direct-files.mdx",
       "status": "published"
     },
     {
@@ -1829,7 +1829,7 @@
       "prerequisiteLessonIds": [
         "dsa-lesson-sequential-direct-files"
       ],
-      "contentPath": "courses/ignou-mcs-208/lessons/u12-indexed-sequential-files.mdx",
+      "contentPath": "courses/dsa/lessons/indexed-sequential-files.mdx",
       "status": "published"
     }
   ]
