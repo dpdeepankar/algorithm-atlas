@@ -13,7 +13,8 @@
       "mcs208-domain-trees",
       "mcs208-domain-advanced-trees",
       "mcs208-domain-graphs",
-      "mcs208-domain-searching-sorting"
+      "mcs208-domain-searching-sorting",
+      "mcs208-domain-hashing"
     ]
   },
   "domains": [
@@ -87,6 +88,15 @@
       "title": "Searching and Sorting",
       "description": "Search algorithms, internal sorting, stable multi-key ordering and external sorting for files larger than memory.",
       "sequence": 8,
+      "level": "Advanced"
+    },
+    {
+      "id": "mcs208-domain-hashing",
+      "courseId": "ignou-mcs-208",
+      "slug": "hashing",
+      "title": "Hashing",
+      "description": "Hash functions, index mapping, collision strategies, load factor and hash table maintenance.",
+      "sequence": 9,
       "level": "Advanced"
     }
   ],
@@ -261,6 +271,26 @@
         "Heap sort",
         "Sorting on several keys",
         "External sorting algorithms"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-10",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-hashing",
+      "slug": "unit-10-hashing",
+      "title": "Unit 10 — Hashing",
+      "description": "Map keys to table indices, resolve collisions with chaining and open addressing, apply double hashing, and maintain load factor through rehashing.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "Hashing introduction",
+        "Hash functions and index mapping",
+        "Collision handling",
+        "Separate chaining",
+        "Open addressing",
+        "Double hashing",
+        "Load factor",
+        "Rehashing"
       ]
     }
   ],
@@ -711,6 +741,73 @@
         "ignou-mcs208-u09-internal-sorting"
       ],
       "contentPath": "courses/ignou-mcs-208/lessons/u09-external-sorting-algorithms.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u10-hash-functions",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-hashing",
+      "moduleId": "mcs208-module-unit-10",
+      "slug": "hash-functions-and-index-mapping",
+      "title": "Hash Functions and Index Mapping",
+      "summary": "Map keys deterministically to table indices and reason about distribution, collisions and hash-function requirements.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "mcs208-hashing",
+        "mcs208-hash-functions",
+        "mcs208-index-mapping"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u09-external"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u10-hash-functions-and-index-mapping.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u10-collisions",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-hashing",
+      "moduleId": "mcs208-module-unit-10",
+      "slug": "collision-resolution-and-double-hashing",
+      "title": "Collision Resolution and Double Hashing",
+      "summary": "Compare separate chaining, linear probing and double hashing, including probe sequences, tombstones and clustering.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "mcs208-collision-resolution",
+        "mcs208-separate-chaining",
+        "mcs208-open-addressing",
+        "mcs208-double-hashing"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u10-hash-functions"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u10-collision-resolution-and-double-hashing.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u10-load-factor",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-hashing",
+      "moduleId": "mcs208-module-unit-10",
+      "slug": "load-factor-and-rehashing",
+      "title": "Load Factor and Rehashing",
+      "summary": "Distinguish live and used occupancy, select growth and cleanup thresholds, and reason about amortized maintenance.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-load-factor",
+        "mcs208-rehashing",
+        "tombstone-cleanup"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u10-collisions"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u10-load-factor-and-rehashing.mdx",
       "status": "published"
     }
   ]
