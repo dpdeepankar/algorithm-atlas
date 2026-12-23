@@ -1,0 +1,692 @@
+{
+  "course": {
+    "id": "statistical-techniques",
+    "slug": "statistical-techniques",
+    "title": "Statistical Techniques",
+    "description": "Build the ability to describe data, reason about uncertainty, draw defensible conclusions from samples, model relationships, forecast outcomes and design sound sampling methods.",
+    "version": 1,
+    "domainIds": [
+      "stat-domain-foundations",
+      "stat-domain-inference",
+      "stat-domain-applied",
+      "stat-domain-sampling"
+    ]
+  },
+  "domains": [
+    {
+      "id": "stat-domain-foundations",
+      "slug": "statistics-and-probability",
+      "title": "Statistics and Probability",
+      "description": "Describe data, quantify uncertainty and model random outcomes.",
+      "sequence": 1,
+      "level": "Foundation",
+      "courseId": "statistical-techniques"
+    },
+    {
+      "id": "stat-domain-inference",
+      "slug": "statistical-inference",
+      "title": "Statistical Inference",
+      "description": "Use samples to estimate population parameters and evaluate hypotheses.",
+      "sequence": 2,
+      "level": "Core",
+      "courseId": "statistical-techniques"
+    },
+    {
+      "id": "stat-domain-applied",
+      "slug": "applied-statistical-methods",
+      "title": "Applied Statistical Methods",
+      "description": "Compare groups, model relationships, forecast and monitor quality.",
+      "sequence": 3,
+      "level": "Advanced",
+      "courseId": "statistical-techniques"
+    },
+    {
+      "id": "stat-domain-sampling",
+      "slug": "sampling-design",
+      "title": "Sampling Design",
+      "description": "Design probability samples and estimate population characteristics.",
+      "sequence": 4,
+      "level": "Core",
+      "courseId": "statistical-techniques"
+    }
+  ],
+  "modules": [
+    {
+      "id": "stat-module-01",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "slug": "unit-01-descriptive-statistics",
+      "title": "Unit 1: Descriptive Statistics",
+      "description": "Raw observations are difficult to interpret. Descriptive statistics turns them into a compact account of what is typical and how values vary.\n\n## Data and variables\nA population is the complete group of interest; a sample is the subset observed. Primary data are collected first-hand; secondary data were collected for another purpose. Qualitative variables describe categories. Quantitative variables are numerical; discrete variables count distinct values and continuous variables can take any value in an interval. Measurement scales are nominal, ordinal, interval and ratio.\n\n## Frequency distributions and graphs\nA frequency table records counts. For grouped data, identify class limits, boundaries, width, midpoint and frequency. Relative frequency is frequency divided by total; cumulative frequency is the running total. Use bar charts for categories/discrete values, histograms for continuous grouped data, frequency polygons to compare distributions and ogives for cumulative positions. With unequal class widths, histogram height is frequency density.\n\n## Measures of centre\nMean x̄=Σx/n; with frequencies x̄=Σfx/Σf. Median is the middle ordered value; mode is the most frequent value. Mean uses every observation but is sensitive to outliers; median is robust for skewed data; mode works for categories. Grouped median estimate: L+[(N/2−c.f.)/f]h. Grouped mode estimate: L+[(f₁−f₀)/(2f₁−f₀−f₂)]h.\n\n## Measures of spread\nRange=max−min. Population variance σ²=Σ(x−μ)²/N. Sample variance s²=Σ(x−x̄)²/(n−1). Standard deviation is the square root of variance. Quartile deviation=(Q₃−Q₁)/2. Coefficient of variation=(SD/mean)×100%; it compares relative variability when the mean is positive.\n\n## Worked example\nFor 2,4,4,6,9: mean=5, median=4, mode=4, range=7. Squared deviations from 5 sum to 28. Population variance=28/5=5.6 and population SD≈2.37. Sample variance=28/4=7 and sample SD≈2.65. Identify population versus sample before choosing denominator.\n\n## Exam technique\nShow formula, substitution, intermediate totals, result with units and one sentence of interpretation. For grouped data, show cumulative frequencies before identifying the median or quartile class.\n\n## Common errors\nUsing class limits instead of boundaries; confusing variance and SD; dividing sample variance by n; drawing histograms with gaps; comparing SDs across different scales without CV.\n\n## Practice\n1. Classify age, number of children, blood group and satisfaction rating.\n2. Construct a grouped frequency table and histogram.\n3. Calculate mean, median and mode when an outlier is present; justify the best centre.\n4. Calculate sample variance, SD and CV from a frequency table.\n5. Distinguish a frequency polygon from an ogive.",
+      "sequence": 1,
+      "level": "Foundation",
+      "topicLabels": [
+        "Collecting data and sources",
+        "Qualitative and quantitative data",
+        "Frequency distributions and graphs",
+        "Mean, median and mode",
+        "Range, quartile deviation, variance and standard deviation",
+        "Coefficient of variation"
+      ]
+    },
+    {
+      "id": "stat-module-02",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "slug": "unit-02-probability-concepts",
+      "title": "Unit 2: Probability Concepts",
+      "description": "Probability quantifies uncertainty under a stated model; it does not guarantee an individual outcome.\n\n## Experiments, sample spaces and events\nA random experiment has an uncertain outcome. A trial is one performance. The sample space S contains all possible outcomes. An event is a subset of S. Complement Aᶜ means not A; A∪B means A or B (or both); A∩B means both. Mutually exclusive events have empty intersection.\n\n## Probability rules\nFor equally likely outcomes P(A)=|A|/|S|. Always 0≤P(A)≤1 and P(S)=1. Complement: P(Aᶜ)=1−P(A). Addition: P(A∪B)=P(A)+P(B)−P(A∩B). For disjoint events the intersection is zero. Conditional probability P(B|A)=P(A∩B)/P(A). Multiplication: P(A∩B)=P(A)P(B|A). Independence means P(A∩B)=P(A)P(B), or P(B|A)=P(B) when defined.\n\nMutually exclusive and independent are different. Two positive-probability mutually exclusive events cannot be independent.\n\n## Worked examples\nFor a fair die, A={even} and B={greater than 3}. P(A)=1/2, P(B)=1/2, P(A∩B)=2/6=1/3. Thus P(A∪B)=1/2+1/2−1/3=2/3.\n\nA bag has 3 red and 2 blue balls. Two draws without replacement: P(two reds)=3/5×2/4=3/10. The draws are dependent because the first draw changes the bag.\n\n## Problem-solving sequence\nDefine S; translate words into events; check equally likely outcomes; identify union/intersection/complement/conditional wording; test disjointness and independence separately; calculate and verify the answer lies between zero and one.\n\n## Common errors\nAdding overlapping events without subtracting intersection; assuming independence because events differ; ignoring without-replacement dependence; reversing P(A|B) and P(B|A); assuming outcomes are equally likely without evidence.\n\n## Practice\n1. Write the sample space for two coin tosses and find exactly one head.\n2. Given P(A)=0.6, P(B)=0.5, P(A∩B)=0.2, calculate union, complement and conditional probability.\n3. Distinguish mutually exclusive from independent events.\n4. Solve a two-draw problem without replacement using a tree diagram.\n5. Explain how conditioning changes the sample space.",
+      "sequence": 2,
+      "level": "Foundation",
+      "topicLabels": [
+        "Random experiments and trials",
+        "Sample spaces and events",
+        "Event operations and algebra",
+        "Axioms and classical probability",
+        "Addition and multiplication rules",
+        "Conditional probability",
+        "Independent events"
+      ]
+    },
+    {
+      "id": "stat-module-03",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "slug": "unit-03-probability-distributions",
+      "title": "Unit 3: Probability Distributions",
+      "description": "A random variable assigns a number to each outcome. Discrete variables have countable values and a probability mass function whose probabilities sum to one. Continuous variables use a density; probability is area over an interval and P(X=a)=0.\n\n## Expectation and variance\nFor discrete X, E(X)=Σxp(x), Var(X)=E(X²)−[E(X)]² and SD=√Var(X).\n\n## Binomial distribution\nUse X~Bin(n,p) for a fixed number n of independent two-outcome trials with constant success probability p. P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ; mean=np; variance=np(1−p). Example: n=5,p=0.1, exactly one failure gives C(5,1)(0.1)(0.9)⁴=0.32805.\n\n## Poisson distribution\nUse X~Poisson(λ) for event counts in a fixed interval under a stable average rate and independence assumptions. P(X=k)=e⁻λ λᵏ/k!, mean=variance=λ. If average arrivals are 2 per minute, P(exactly 3)=e⁻²2³/3!≈0.1804. Scale λ when interval length changes.\n\n## Uniform distribution\nFor X~Uniform(a,b), density=1/(b−a), P(c≤X≤d)=(d−c)/(b−a), mean=(a+b)/2 and variance=(b−a)²/12.\n\n## Normal distribution\nA normal distribution is symmetric and bell-shaped, defined by μ and σ. Standardise X with Z=(X−μ)/σ. Convert raw values to z-scores, then use the supplied standard normal table. The 68–95–99.7 rule is approximate. Check whether the table reports left-tail, right-tail or area from zero.\n\n## Model selection\nFixed independent yes/no trials: binomial. Event count per interval at a stable rate: Poisson. Equally likely values on a bounded interval: uniform. Symmetric continuous measurements: normal when assumptions are defensible.\n\n## Common errors\nForgetting the binomial coefficient; using Poisson without checking assumptions; confusing variance and SD; treating PDF height as probability; complementing the wrong normal tail.\n\n## Practice\n1. Identify a suitable distribution and justify assumptions.\n2. Calculate P(X=2) for Bin(8,0.25), mean and variance.\n3. Calculate P(X≤2) for Poisson(3).\n4. Find a uniform interval probability, mean and variance.\n5. Convert normal values to z-scores and calculate left/right tails.",
+      "sequence": 3,
+      "level": "Foundation",
+      "topicLabels": [
+        "Random variables",
+        "Discrete and continuous variables",
+        "PMF and PDF",
+        "Expectation and variance",
+        "Binomial distribution",
+        "Poisson distribution",
+        "Uniform distribution",
+        "Normal distribution and z-scores"
+      ]
+    },
+    {
+      "id": "stat-module-04",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "slug": "unit-04-sampling-distributions",
+      "title": "Unit 4: Sampling Distributions",
+      "description": "A population parameter (μ, σ²) describes the population. A statistic (x̄, s²) is computed from a sample. Repeated random samples produce a sampling distribution of that statistic.\n\n## Standard error and CLT\nFor independent observations with population variance σ², E(x̄)=μ and Var(x̄)=σ²/n, so SE(x̄)=σ/√n. When σ is unknown, s/√n estimates it. Quadrupling n halves the standard error. The central limit theorem says the sampling distribution of the mean becomes approximately normal under suitable conditions; it does not repair biased sampling or dependence.\n\n## t distribution\nWhen σ is unknown and normal-population assumptions apply, (x̄−μ)/(s/√n) follows Student's t with n−1 degrees of freedom. It has heavier tails than normal because σ is estimated. It approaches normal as degrees of freedom grow.\n\n## Chi-square distribution\nFor a normal population, (n−1)s²/σ² follows chi-square with n−1 degrees of freedom. It is non-negative and right-skewed at low df. It is used for variance inference and categorical-data tests.\n\n## F distribution\nAn F statistic is a ratio of two independent variance estimates scaled by their degrees of freedom. It is non-negative and right-skewed; specify numerator and denominator df. It is central to ANOVA.\n\n## Example\nIf n=25 and s=10, estimated SE(x̄)=10/√25=2. A mean interval with unknown σ uses a t critical value with 24 df under the stated assumptions.\n\n## Selection guide\nKnown σ for a mean: z. Unknown σ for a mean: t. Normal-population variance: chi-square. Ratio of variance estimates and ANOVA: F.\n\n## Common errors\nConfusing population and sampling distributions; calling SE the sample SD; using n instead of n−1 df; treating t, chi-square and F as interchangeable.\n\n## Practice\n1. Distinguish parameter, statistic and sampling distribution.\n2. Find SE for σ=12,n=36 and explain what happens at n=144.\n3. State df for one-sample t and variance inference.\n4. Explain where t, chi-square and F are used.\n5. State the CLT and its limitations.",
+      "sequence": 4,
+      "level": "Core",
+      "topicLabels": [
+        "Population, sample, parameter and statistic",
+        "Sampling variability",
+        "Sampling distribution of the mean",
+        "Standard error",
+        "Central limit theorem",
+        "Student t distribution",
+        "Chi-square distribution",
+        "F distribution"
+      ]
+    },
+    {
+      "id": "stat-module-05",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "slug": "unit-05-estimation",
+      "title": "Unit 5: Estimation",
+      "description": "A point estimator is a rule computed from sample data; the resulting value is an estimate. x̄ estimates μ and p̂ estimates p. Common qualities are unbiasedness (expected value equals the parameter), consistency (converges as n grows) and efficiency (lower variance among comparable estimators).\n\n## Confidence intervals\nA confidence interval is produced by a procedure with stated long-run coverage. A 95% procedure captures the fixed true parameter in 95% of repeated samples under its assumptions. It is not strictly correct to say that a fixed parameter has 95% probability of lying in this already-computed interval.\n\nGeneral form: estimate ± critical value × standard error. Higher confidence widens the interval; larger samples usually narrow it.\n\n## Mean with known population variance\nFor suitable random/independent sampling, x̄ ± z(α/2)σ/√n. At 95%, z≈1.96. Example: x̄=50, σ=10,n=100 gives SE=1 and interval (48.04,51.96).\n\n## Proportion\np̂=x/n and approximate SE=√[p̂(1−p̂)/n]. Interval: p̂ ± z(α/2)SE. Check that the sample contains enough expected successes and failures; small samples may need an exact or adjusted interval.\n\n## Mean with unknown variance\nA standard extension under a normal-population model is x̄ ± t(α/2,n−1)s/√n. Follow the variance assumption stated in the problem.\n\n## Exam method\nDefine parameter; identify estimator; list known values; choose z or t; calculate SE; obtain critical value; calculate endpoints; interpret in context.\n\n## Common errors\nUsing σ when only s is known; using z instead of t; omitting df; confusing interval for a mean with range of individual observations; interpreting confidence as probability about a fixed parameter.\n\n## Practice\n1. Define estimator, estimate, unbiasedness and consistency.\n2. Construct 90% and 95% intervals for a mean with known σ.\n3. Calculate a proportion interval and check approximation conditions.\n4. Explain why higher confidence widens an interval.\n5. Interpret a confidence interval accurately.",
+      "sequence": 5,
+      "level": "Core",
+      "topicLabels": [
+        "Point estimators and estimates",
+        "Unbiasedness, consistency and efficiency",
+        "Interval estimation",
+        "Confidence level and margin of error",
+        "Mean interval with known variance",
+        "Proportion interval",
+        "Interpretation"
+      ]
+    },
+    {
+      "id": "stat-module-06",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "slug": "unit-06-tests-of-significance",
+      "title": "Unit 6: Tests of Significance",
+      "description": "A significance test evaluates whether sample evidence is inconsistent with a null hypothesis H₀. H₁ describes the difference or direction of interest. Choose α before examining the result. The p-value is the probability, assuming H₀ and the model, of a result at least as extreme as observed. Reject H₀ when p≤α; otherwise fail to reject. Failure to reject is not proof that H₀ is true.\n\n## Errors and tails\nType I error rejects a true H₀; its probability is controlled by α. Type II error fails to reject a false H₀; probability β. Power=1−β. Choose left-, right- or two-tailed tests from the research question, not from the observed direction.\n\n## One-sample mean\nKnown σ: z=(x̄−μ₀)/(σ/√n). Unknown σ under normality: t=(x̄−μ₀)/(s/√n), df=n−1.\n\n## Difference between two means\nFor independent samples with known variances, z=(x̄₁−x̄₂−Δ₀)/√(σ₁²/n₁+σ₂²/n₂). With unknown variances, Welch's t is generally suitable for unequal variances; pooled t requires equal-variance assumptions. For paired data, analyse within-pair differences.\n\n## Variance test\nFor a normal population, χ²=(n−1)s²/σ₀² follows chi-square with n−1 df under H₀:σ²=σ₀². This test is sensitive to non-normality.\n\n## Example structure\nFor n=25,x̄=52,s=5, testing H₀:μ=50 against H₁:μ≠50 gives t=(52−50)/(5/√25)=2, df=24. Compare |t| with the two-tailed critical value or calculate p, then state the contextual decision.\n\n## Exam answer template\nState H₀/H₁; α and tail; test and assumptions; statistic and df; critical value or p-value; decision and contextual interpretation.\n\n## Common errors\nChoosing tails after seeing data; confusing α and p; saying accept H₀; ignoring paired design; omitting assumptions and df.\n\n## Practice\n1. Write hypotheses for greater-than and not-equal claims.\n2. Explain Type I and II errors in inspection.\n3. Perform a one-sample t test from summary data.\n4. Choose pooled, Welch or paired procedure for study designs.\n5. Set up a chi-square variance test.",
+      "sequence": 6,
+      "level": "Core",
+      "topicLabels": [
+        "Null and alternative hypotheses",
+        "Significance level and p-value",
+        "One- and two-tailed tests",
+        "Type I and Type II errors",
+        "One-sample mean tests",
+        "Difference between two means",
+        "Variance tests"
+      ]
+    },
+    {
+      "id": "stat-module-07",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "slug": "unit-07-chi-square-categorical-data",
+      "title": "Unit 7: Chi-Square Tests for Categorical Data",
+      "description": "Chi-square tests compare observed counts O with expected counts E. The statistic is χ²=Σ(O−E)²/E. Use counts, not percentages or raw measurements.\n\n## Goodness-of-fit\nCompare one categorical variable with a specified distribution. H₀ states the category probabilities follow the model. Expected count Eᵢ=npᵢ. With k categories and no estimated parameters, df=k−1; estimating parameters reduces df accordingly.\n\nExample: a die is rolled 60 times. Under fairness, expected count per face is 10. If observed counts are 8,9,11,12,10,10, χ²=(4+1+1+4)/10=1. Compare with the critical value at df=5.\n\n## Test of independence\nFor two categorical variables in an r×c contingency table, H₀ says they are independent. Expected cell count Eᵢⱼ=(row total×column total)/grand total. Degrees of freedom=(r−1)(c−1). Sum cell contributions and compare with the critical value or p-value.\n\n## Conditions and interpretation\nObservations should be independent and categories mutually exclusive. Expected counts must be adequate for the chi-square approximation; small expected cells may require an exact method or justified category combination. A significant independence test is evidence of association, not causation. A significant fit test says the proposed distribution does not fit adequately.\n\n## Exam workflow\nState hypotheses; build observed and expected tables; show expected-count formula and df; calculate each contribution; total χ²; compare; interpret in context.\n\n## Common errors\nUsing percentages; wrong df; failing to derive expected counts from margins; claiming causation; ignoring small expected counts.\n\n## Practice\n1. Test whether a die is fair from observed counts.\n2. Construct expected counts for a 3×2 table.\n3. Calculate df for fit and independence tests.\n4. Distinguish the two chi-square tests.\n5. Interpret a significant association without claiming causality.",
+      "sequence": 7,
+      "level": "Core",
+      "topicLabels": [
+        "Observed and expected frequencies",
+        "Goodness-of-fit",
+        "Degrees of freedom",
+        "Contingency tables",
+        "Test of independence",
+        "Expected-cell conditions"
+      ]
+    },
+    {
+      "id": "stat-module-08",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "slug": "unit-08-one-way-anova",
+      "title": "Unit 8: Analysis of Variance: One-Way Classification",
+      "description": "One-way ANOVA tests whether k population means are all equal: H₀:μ₁=…=μₖ; H₁: at least one differs. It avoids the inflated false-positive risk of many unadjusted pairwise t tests.\n\n## Variation decomposition\nSST=SSB+SSW. Between-group variation (SSB) measures group means around the grand mean; within-group variation (SSW) measures observations around their own group means. MSB=SSB/(k−1), MSW=SSW/(N−k), F=MSB/MSW. Numerator df=k−1; denominator df=N−k; total df=N−1.\n\n## ANOVA table\nBetween groups: SS=SSB, df=k−1, MS=SSB/(k−1), F=MSB/MSW.\nWithin groups: SS=SSW, df=N−k, MS=SSW/(N−k).\nTotal: SS=SST, df=N−1. Check that sums of squares and degrees of freedom reconcile.\n\n## Assumptions\nIndependent observations; approximately normal errors within groups; equal population variances for classical one-way ANOVA. A significant omnibus F says at least one mean differs, not which pair. Use a suitable multiple-comparison procedure or planned contrasts with error control.\n\n## Unbalanced and random effects\nFor unequal group sizes, retain each nᵢ and compute the correctly weighted grand mean. A random-effects model treats group levels as sampled from a wider population and changes interpretation of variance components.\n\n## Important exam trap\nGroup means alone are insufficient to calculate F. You also need group sizes and within-group variation. ANOVA compares signal between groups to noise within groups.\n\n## Common errors\nClaiming which pair differs from F alone; using N−k for between df; forgetting mean squares; treating unbalanced groups as equal; ignoring assumptions.\n\n## Practice\n1. State hypotheses for four groups.\n2. Complete an ANOVA table from SS and sample sizes.\n3. Verify SST=SSB+SSW and total df=N−1.\n4. Explain why significant F does not identify the differing pair.\n5. Distinguish fixed- and random-effects interpretations.",
+      "sequence": 8,
+      "level": "Advanced",
+      "topicLabels": [
+        "Purpose and assumptions",
+        "Between- and within-group variation",
+        "Sums of squares",
+        "Degrees of freedom and mean squares",
+        "F statistic and ANOVA table",
+        "Pairwise comparisons",
+        "Unbalanced data and random effects"
+      ]
+    },
+    {
+      "id": "stat-module-09",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "slug": "unit-09-regression-analysis",
+      "title": "Unit 9: Regression Analysis",
+      "description": "Regression models the conditional mean of a response Y using predictors. Simple linear regression: Yᵢ=β₀+β₁Xᵢ+εᵢ. β₀ is the intercept and β₁ is expected change in Y per one-unit increase in X.\n\n## Least squares\nThe fitted line is ŷ=a+bx. Least squares minimises Σ(yᵢ−ŷᵢ)². Slope b=Σ[(xᵢ−x̄)(yᵢ−ȳ)]/Σ(xᵢ−x̄)²; intercept a=ȳ−b x̄. Residual eᵢ=yᵢ−ŷᵢ. Identify predictor and response; reversing them changes the line.\n\n## Goodness of fit\nR² is the proportion of sample variation in Y explained by the fitted model (ordinary least squares with intercept). It does not prove causation or guarantee good extrapolation. Inspect residuals for nonlinearity, unequal variance and unusual observations. Correlation is symmetric association; regression is directional modelling.\n\n## Multiple regression\nWith two predictors, Y=β₀+β₁X₁+β₂X₂+ε. β₁ is expected change in Y for a one-unit increase in X₁ holding X₂ constant. Correlated predictors can cause multicollinearity and unstable coefficients. State linearity, independence and constant-variance assumptions.\n\n## Worked interpretation\nIf ŷ=12+3X, then X=5 predicts 27. The slope means predicted Y rises by 3 per unit X in the model's relevant range. It does not prove that changing X causes Y to change.\n\n## Exam method\nIdentify Y and X; write model; calculate coefficients; form equation; predict; interpret slope/intercept; explain R² and residuals; state limitations.\n\n## Common errors\nReversing variables; interpreting an irrelevant intercept; treating R² as prediction accuracy; claiming causation; ignoring extrapolation and multicollinearity.\n\n## Practice\n1. Calculate a least-squares line from paired data.\n2. Interpret slope and intercept.\n3. Calculate prediction and residual.\n4. Explain R².\n5. Interpret a coefficient in a two-predictor model holding the other fixed.",
+      "sequence": 9,
+      "level": "Advanced",
+      "topicLabels": [
+        "Simple linear regression model",
+        "Least-squares line",
+        "Slope and intercept",
+        "Residuals and goodness of fit",
+        "R-squared",
+        "Correlation versus regression",
+        "Multiple regression with two predictors"
+      ]
+    },
+    {
+      "id": "stat-module-10",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "slug": "unit-10-forecasting-time-series",
+      "title": "Unit 10: Forecasting and Time Series Analysis",
+      "description": "A time series is observations indexed by time. Components are trend (long-term direction), seasonal variation (regular calendar pattern), cyclical variation (longer cycles) and irregular variation (unpredictable remainder).\n\n## Decomposition models\nAdditive: Y=T+S+C+I, suitable when effects have roughly constant absolute size. Multiplicative: Y=T×S×C×I, suitable when effects vary proportionally with level.\n\n## Least-squares trend\nFit Y=a+bt. With centred time values where Σt=0, a=ΣY/n and b=Σ(tY)/Σ(t²). Otherwise use full least-squares formulas. Extrapolation assumes the historical trend remains relevant.\n\n## Moving averages\nAverage a fixed window and move it through time to smooth short-term fluctuations. Even seasonal periods may require centring. Moving averages lag turning points and lose observations at the ends.\n\n## Exponential smoothing\nFₜ₊₁=αYₜ+(1−α)Fₜ, 0<α≤1. Larger α responds more quickly to recent data; smaller α smooths more. Example: α=0.3, actual=120, previous forecast=110 gives new forecast 113. Simple smoothing is for data without strong trend/seasonality; extensions are needed when those patterns are present.\n\n## Forecast evaluation\nErrors e=actual−forecast. MAE=mean absolute error; MSE=mean squared error; RMSE=√MSE. Compare models on the same evaluation periods, ideally held-out data.\n\n## Common errors\nConfusing seasonal and cyclical; choosing additive when effects scale with level; failing to centre time; misaligning moving averages; using simple smoothing despite strong trend.\n\n## Practice\n1. Identify components in monthly sales.\n2. Choose additive or multiplicative model and justify.\n3. Fit a straight-line trend using centred time.\n4. Calculate a three-period moving average.\n5. Update a forecast using exponential smoothing and interpret α.",
+      "sequence": 10,
+      "level": "Advanced",
+      "topicLabels": [
+        "Time series and forecasting",
+        "Trend, seasonal, cyclical and irregular components",
+        "Additive and multiplicative models",
+        "Least-squares trend",
+        "Moving averages",
+        "Exponential smoothing"
+      ]
+    },
+    {
+      "id": "stat-module-11",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "slug": "unit-11-statistical-quality-control",
+      "title": "Unit 11: Statistical Quality Control",
+      "description": "Statistical quality control uses data to monitor processes. Common-cause variation is inherent in a stable process; special-cause variation signals a disturbance. A control chart plots a statistic over time with centre line and upper/lower control limits.\n\nControl limits describe process behaviour. Specification limits are customer or engineering requirements. A process can be stable but incapable of meeting specifications, or temporarily capable but unstable.\n\n## Charts for variables\nX-bar charts monitor subgroup means; R charts monitor subgroup ranges. UCL(X̄)=X̄̄+A₂R̄, CL=X̄̄, LCL(X̄)=X̄̄−A₂R̄. For R: UCL=D₄R̄, CL=R̄, LCL=D₃R̄. Constants depend on subgroup size and come from the supplied table; negative lower range limits become zero.\n\n## Charts for attributes\np: fraction defective, varying subgroup size. np: number defective, usually fixed size. c: defect count for constant inspection opportunity. u: defects per unit when opportunity/sample size varies. Choose based on defective units versus defects and whether sample size is constant.\n\n## Capability\nCp=(USL−LSL)/(6σ) compares process spread with specification width. Cpk=min[(USL−μ)/(3σ),(μ−LSL)/(3σ)] accounts for centring. Assess stability and distribution assumptions before interpreting capability.\n\n## Acceptance sampling\nA single plan specifies sample size n and acceptance number c. Accept the lot if observed defectives≤c; otherwise reject. Producer's and consumer's risks describe incorrect rejection and acceptance at specified quality levels. Sampling is lot disposition, not process improvement.\n\n## Common errors\nConfusing control and specification limits; choosing chart from wrong data type; interpreting Cp without stability/centring; assuming an accepted lot has no defects.\n\n## Practice\n1. Distinguish common and special causes.\n2. Select a chart for four data scenarios.\n3. Calculate X-bar and R limits using supplied constants.\n4. Interpret Cp and Cpk.\n5. Apply a single sampling plan.",
+      "sequence": 11,
+      "level": "Advanced",
+      "topicLabels": [
+        "Quality and sources of variation",
+        "Statistical process control",
+        "Control versus specification limits",
+        "X-bar and R charts",
+        "p, np, c and u charts",
+        "Process capability",
+        "Acceptance sampling and single plans"
+      ]
+    },
+    {
+      "id": "stat-module-12",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-sampling",
+      "slug": "unit-12-simple-random-systematic-sampling",
+      "title": "Unit 12: Simple Random and Systematic Sampling",
+      "description": "A census measures every unit; a sample measures a subset. Sampling error is only one source of error: coverage, nonresponse and measurement errors remain. A sampling frame lists eligible units.\n\n## Simple random sampling\nIn SRS every possible sample of a fixed size has equal selection probability. With replacement permits repeated selection; without replacement does not. Use a genuine random mechanism, not convenience selection. Under SRS without replacement, x̄ estimates μ. Estimated variance of x̄ is (1−n/N)s²/n; the finite population correction in SE is √(1−n/N). Estimated population total is N x̄. Do not use this FPC for sampling with replacement.\n\n## Systematic sampling\nChoose a random start among the first k positions, then select every kth unit, where k≈N/n. Linear systematic sampling stops at the end; circular sampling wraps to the beginning. It spreads selections across an ordered frame but can fail when periodicity aligns with k.\n\nExample: N=1000,n=100 gives k=10. If random start is 7, select 7,17,27,…,997. Choosing 10,20,30 without a random start is not a probability sample.\n\n## Common errors\nConfusing unit and element; forgetting random start; ignoring periodicity; applying FPC to sampling with replacement; assuming a large sample is automatically unbiased.\n\n## Practice\n1. Compare census, SRS with replacement and without replacement.\n2. Draw an SRS from a numbered frame.\n3. Calculate systematic interval and selected units.\n4. Explain linear versus circular sampling.\n5. Estimate population mean and total and state assumptions.",
+      "sequence": 12,
+      "level": "Advanced",
+      "topicLabels": [
+        "Sampling frame and sampling units",
+        "SRS with and without replacement",
+        "Selection methods",
+        "Estimating mean and total",
+        "Finite population correction",
+        "Systematic sampling",
+        "Linear and circular designs",
+        "Advantages and limitations"
+      ]
+    },
+    {
+      "id": "stat-module-13",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-sampling",
+      "slug": "unit-13-stratified-sampling",
+      "title": "Unit 13: Stratified Sampling",
+      "description": "Stratified sampling divides the population into non-overlapping groups and samples from every stratum. Units within a stratum should be relatively similar for the outcome, while strata differ. Every population unit belongs to exactly one stratum.\n\n## Allocation\nLet N_h be stratum size, N=ΣN_h and n_h sample allocation. Proportional: n_h=n(N_h/N), preserving population shares. Equal allocation gives each stratum the same sample, useful for subgroup comparisons but oversampling small strata. Neyman allocation under equal costs is proportional to N_h S_h, giving more sample to large and variable strata.\n\n## Estimation\nW_h=N_h/N. Stratified mean estimate x̄_st=ΣW_h x̄_h; estimated total=N x̄_st. Under SRSWOR within strata, estimated variance is ΣW_h²(1−n_h/N_h)s_h²/n_h. Use the FPC within each stratum.\n\n## Construction and post-stratification\nGood strata are mutually exclusive, exhaustive, observable before sampling and relevant to outcome variability. Post-stratification forms or adjusts groups after collection using known population totals. It may improve alignment but cannot repair all coverage or nonresponse bias.\n\nExample: population has 600 urban and 400 rural units. For n=100, proportional allocation is 60 urban and 40 rural. Equal allocation is 50/50; weighting is then essential.\n\n## Common errors\nUnweighted averaging when sizes differ; confusing proportional and equal allocation; ignoring weights when sampling fractions differ; assuming stratification always improves precision.\n\n## Practice\n1. Design strata for a national survey.\n2. Calculate proportional allocation for three strata.\n3. Compare proportional, equal and Neyman allocation.\n4. Estimate population mean using weights.\n5. Explain post-stratification and its limitations.",
+      "sequence": 13,
+      "level": "Advanced",
+      "topicLabels": [
+        "Strata and construction",
+        "Proportional allocation",
+        "Equal and optimum allocation",
+        "Mean and total estimation",
+        "Variance estimation",
+        "Post-stratification",
+        "Advantages and limitations"
+      ]
+    },
+    {
+      "id": "stat-module-14",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-sampling",
+      "slug": "unit-14-cluster-multistage-sampling",
+      "title": "Unit 14: Cluster and Multistage Sampling",
+      "description": "Cluster sampling divides a population into natural groups such as schools, villages or branches. Select clusters; then observe all units or a subsample within them. It reduces listing and travel costs when units are dispersed.\n\n## Cluster versus stratified sampling\nStratified sampling draws from every stratum. Cluster sampling selects only some clusters. In stratification, within-stratum similarity can improve precision. In cluster sampling, people within a cluster may be similar, reducing independent information per observation.\n\n## Stages\nOne-stage cluster sampling selects clusters and observes every unit in them. Two-stage sampling selects clusters, then samples units inside selected clusters. Multistage sampling extends this hierarchy, e.g. states→districts→schools→students.\n\n## Estimation and assumptions\nFor equal-sized clusters selected with equal probability, an estimator may use the mean of sampled cluster means. Unequal sizes or unequal selection probabilities require design-specific weights and estimators. In two-stage sampling, estimate selected-cluster totals from within-cluster samples, then expand using first-stage probabilities. The exact variance formula depends on the design; state assumptions before using a shortcut.\n\n## Efficiency\nHigh within-cluster similarity can inflate variance relative to SRS. The design effect measures this inflation. More clusters with fewer observations per cluster can provide more independent information than a few large clusters, subject to field costs.\n\n## Example\nIf a national student list is unavailable but a school list exists, select schools at stage one and students within each selected school at stage two. This is two-stage cluster sampling.\n\n## Common errors\nCalling stratified and cluster sampling the same; assuming selected clusters must be fully enumerated; ignoring unequal cluster sizes; assuming 100 people from one cluster equal 100 spread across many clusters.\n\n## Practice\n1. Contrast stratified and cluster sampling with a diagram.\n2. Identify stages in a state-district-school-student design.\n3. Distinguish one-stage and two-stage designs.\n4. Explain why intracluster similarity reduces effective information.\n5. Describe how unequal cluster sizes affect weighting.",
+      "sequence": 14,
+      "level": "Advanced",
+      "topicLabels": [
+        "Clusters and sampling stages",
+        "One- and two-stage cluster designs",
+        "Cluster versus stratified sampling",
+        "Mean estimation",
+        "Intracluster similarity and design effect",
+        "Multistage sampling",
+        "Two-stage estimation",
+        "Advantages and limitations"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "stat-lesson-u01",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-01",
+      "slug": "u01-descriptive-statistics",
+      "title": "Descriptive Statistics",
+      "summary": "Raw observations are difficult to interpret. Descriptive statistics turns them into a compact account of what is typical and how values vary.\n\n## Data and variables\nA population is the complete group of interest; a sample is the subset observed. Primary data are collected first-hand; secondary data were collected for another purpose. Qualitative variables describe categories. Quantitative variables are numerical; discrete variables count distinct values and continuous variables can take any value in an interval. Measurement scales are nominal, ordinal, interval and ratio.\n\n## Frequency distributions and graphs\nA frequency table records counts. For grouped data, identify class limits, boundaries, width, midpoint and frequency. Relative frequency is frequency divided by total; cumulative frequency is the running total. Use bar charts for categories/discrete values, histograms for continuous grouped data, frequency polygons to compare distributions and ogives for cumulative positions. With unequal class widths, histogram height is frequency density.\n\n## Measures of centre\nMean x̄=Σx/n; with frequencies x̄=Σfx/Σf. Median is the middle ordered value; mode is the most frequent value. Mean uses every observation but is sensitive to outliers; median is robust for skewed data; mode works for categories. Grouped median estimate: L+[(N/2−c.f.)/f]h. Grouped mode estimate: L+[(f₁−f₀)/(2f₁−f₀−f₂)]h.\n\n## Measures of spread\nRange=max−min. Population variance σ²=Σ(x−μ)²/N. Sample variance s²=Σ(x−x̄)²/(n−1). Standard deviation is the square root of variance. Quartile deviation=(Q₃−Q₁)/2. Coefficient of variation=(SD/mean)×100%; it compares relative variability when the mean is positive.\n\n## Worked example\nFor 2,4,4,6,9: mean=5, median=4, mode=4, range=7. Squared deviations from 5 sum to 28. Population variance=28/5=5.6 and population SD≈2.37. Sample variance=28/4=7 and sample SD≈2.65. Identify population versus sample before choosing denominator.\n\n## Exam technique\nShow formula, substitution, intermediate totals, result with units and one sentence of interpretation. For grouped data, show cumulative frequencies before identifying the median or quartile class.\n\n## Common errors\nUsing class limits instead of boundaries; confusing variance and SD; dividing sample variance by n; drawing histograms with gaps; comparing SDs across different scales without CV.\n\n## Practice\n1. Classify age, number of children, blood group and satisfaction rating.\n2. Construct a grouped frequency table and histogram.\n3. Calculate mean, median and mode when an outlier is present; justify the best centre.\n4. Calculate sample variance, SD and CV from a frequency table.\n5. Distinguish a frequency polygon from an ogive.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u01-c01",
+        "stat-u01-c02",
+        "stat-u01-c03",
+        "stat-u01-c04",
+        "stat-u01-c05",
+        "stat-u01-c06"
+      ],
+      "prerequisiteLessonIds": [],
+      "contentPath": "courses/statistical-techniques/lessons/u01-descriptive-statistics.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u02",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-02",
+      "slug": "u02-probability-concepts",
+      "title": "Probability Concepts",
+      "summary": "Probability quantifies uncertainty under a stated model; it does not guarantee an individual outcome.\n\n## Experiments, sample spaces and events\nA random experiment has an uncertain outcome. A trial is one performance. The sample space S contains all possible outcomes. An event is a subset of S. Complement Aᶜ means not A; A∪B means A or B (or both); A∩B means both. Mutually exclusive events have empty intersection.\n\n## Probability rules\nFor equally likely outcomes P(A)=|A|/|S|. Always 0≤P(A)≤1 and P(S)=1. Complement: P(Aᶜ)=1−P(A). Addition: P(A∪B)=P(A)+P(B)−P(A∩B). For disjoint events the intersection is zero. Conditional probability P(B|A)=P(A∩B)/P(A). Multiplication: P(A∩B)=P(A)P(B|A). Independence means P(A∩B)=P(A)P(B), or P(B|A)=P(B) when defined.\n\nMutually exclusive and independent are different. Two positive-probability mutually exclusive events cannot be independent.\n\n## Worked examples\nFor a fair die, A={even} and B={greater than 3}. P(A)=1/2, P(B)=1/2, P(A∩B)=2/6=1/3. Thus P(A∪B)=1/2+1/2−1/3=2/3.\n\nA bag has 3 red and 2 blue balls. Two draws without replacement: P(two reds)=3/5×2/4=3/10. The draws are dependent because the first draw changes the bag.\n\n## Problem-solving sequence\nDefine S; translate words into events; check equally likely outcomes; identify union/intersection/complement/conditional wording; test disjointness and independence separately; calculate and verify the answer lies between zero and one.\n\n## Common errors\nAdding overlapping events without subtracting intersection; assuming independence because events differ; ignoring without-replacement dependence; reversing P(A|B) and P(B|A); assuming outcomes are equally likely without evidence.\n\n## Practice\n1. Write the sample space for two coin tosses and find exactly one head.\n2. Given P(A)=0.6, P(B)=0.5, P(A∩B)=0.2, calculate union, complement and conditional probability.\n3. Distinguish mutually exclusive from independent events.\n4. Solve a two-draw problem without replacement using a tree diagram.\n5. Explain how conditioning changes the sample space.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u02-c01",
+        "stat-u02-c02",
+        "stat-u02-c03",
+        "stat-u02-c04",
+        "stat-u02-c05",
+        "stat-u02-c06",
+        "stat-u02-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u01"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u02-probability-concepts.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u03",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-03",
+      "slug": "u03-probability-distributions",
+      "title": "Probability Distributions",
+      "summary": "A random variable assigns a number to each outcome. Discrete variables have countable values and a probability mass function whose probabilities sum to one. Continuous variables use a density; probability is area over an interval and P(X=a)=0.\n\n## Expectation and variance\nFor discrete X, E(X)=Σxp(x), Var(X)=E(X²)−[E(X)]² and SD=√Var(X).\n\n## Binomial distribution\nUse X~Bin(n,p) for a fixed number n of independent two-outcome trials with constant success probability p. P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ; mean=np; variance=np(1−p). Example: n=5,p=0.1, exactly one failure gives C(5,1)(0.1)(0.9)⁴=0.32805.\n\n## Poisson distribution\nUse X~Poisson(λ) for event counts in a fixed interval under a stable average rate and independence assumptions. P(X=k)=e⁻λ λᵏ/k!, mean=variance=λ. If average arrivals are 2 per minute, P(exactly 3)=e⁻²2³/3!≈0.1804. Scale λ when interval length changes.\n\n## Uniform distribution\nFor X~Uniform(a,b), density=1/(b−a), P(c≤X≤d)=(d−c)/(b−a), mean=(a+b)/2 and variance=(b−a)²/12.\n\n## Normal distribution\nA normal distribution is symmetric and bell-shaped, defined by μ and σ. Standardise X with Z=(X−μ)/σ. Convert raw values to z-scores, then use the supplied standard normal table. The 68–95–99.7 rule is approximate. Check whether the table reports left-tail, right-tail or area from zero.\n\n## Model selection\nFixed independent yes/no trials: binomial. Event count per interval at a stable rate: Poisson. Equally likely values on a bounded interval: uniform. Symmetric continuous measurements: normal when assumptions are defensible.\n\n## Common errors\nForgetting the binomial coefficient; using Poisson without checking assumptions; confusing variance and SD; treating PDF height as probability; complementing the wrong normal tail.\n\n## Practice\n1. Identify a suitable distribution and justify assumptions.\n2. Calculate P(X=2) for Bin(8,0.25), mean and variance.\n3. Calculate P(X≤2) for Poisson(3).\n4. Find a uniform interval probability, mean and variance.\n5. Convert normal values to z-scores and calculate left/right tails.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u03-c01",
+        "stat-u03-c02",
+        "stat-u03-c03",
+        "stat-u03-c04",
+        "stat-u03-c05",
+        "stat-u03-c06",
+        "stat-u03-c07",
+        "stat-u03-c08"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u02"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u03-probability-distributions.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u04",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-04",
+      "slug": "u04-sampling-distributions",
+      "title": "Sampling Distributions",
+      "summary": "A population parameter (μ, σ²) describes the population. A statistic (x̄, s²) is computed from a sample. Repeated random samples produce a sampling distribution of that statistic.\n\n## Standard error and CLT\nFor independent observations with population variance σ², E(x̄)=μ and Var(x̄)=σ²/n, so SE(x̄)=σ/√n. When σ is unknown, s/√n estimates it. Quadrupling n halves the standard error. The central limit theorem says the sampling distribution of the mean becomes approximately normal under suitable conditions; it does not repair biased sampling or dependence.\n\n## t distribution\nWhen σ is unknown and normal-population assumptions apply, (x̄−μ)/(s/√n) follows Student's t with n−1 degrees of freedom. It has heavier tails than normal because σ is estimated. It approaches normal as degrees of freedom grow.\n\n## Chi-square distribution\nFor a normal population, (n−1)s²/σ² follows chi-square with n−1 degrees of freedom. It is non-negative and right-skewed at low df. It is used for variance inference and categorical-data tests.\n\n## F distribution\nAn F statistic is a ratio of two independent variance estimates scaled by their degrees of freedom. It is non-negative and right-skewed; specify numerator and denominator df. It is central to ANOVA.\n\n## Example\nIf n=25 and s=10, estimated SE(x̄)=10/√25=2. A mean interval with unknown σ uses a t critical value with 24 df under the stated assumptions.\n\n## Selection guide\nKnown σ for a mean: z. Unknown σ for a mean: t. Normal-population variance: chi-square. Ratio of variance estimates and ANOVA: F.\n\n## Common errors\nConfusing population and sampling distributions; calling SE the sample SD; using n instead of n−1 df; treating t, chi-square and F as interchangeable.\n\n## Practice\n1. Distinguish parameter, statistic and sampling distribution.\n2. Find SE for σ=12,n=36 and explain what happens at n=144.\n3. State df for one-sample t and variance inference.\n4. Explain where t, chi-square and F are used.\n5. State the CLT and its limitations.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u04-c01",
+        "stat-u04-c02",
+        "stat-u04-c03",
+        "stat-u04-c04",
+        "stat-u04-c05",
+        "stat-u04-c06",
+        "stat-u04-c07",
+        "stat-u04-c08"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u03"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u04-sampling-distributions.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u05",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-05",
+      "slug": "u05-estimation",
+      "title": "Estimation",
+      "summary": "A point estimator is a rule computed from sample data; the resulting value is an estimate. x̄ estimates μ and p̂ estimates p. Common qualities are unbiasedness (expected value equals the parameter), consistency (converges as n grows) and efficiency (lower variance among comparable estimators).\n\n## Confidence intervals\nA confidence interval is produced by a procedure with stated long-run coverage. A 95% procedure captures the fixed true parameter in 95% of repeated samples under its assumptions. It is not strictly correct to say that a fixed parameter has 95% probability of lying in this already-computed interval.\n\nGeneral form: estimate ± critical value × standard error. Higher confidence widens the interval; larger samples usually narrow it.\n\n## Mean with known population variance\nFor suitable random/independent sampling, x̄ ± z(α/2)σ/√n. At 95%, z≈1.96. Example: x̄=50, σ=10,n=100 gives SE=1 and interval (48.04,51.96).\n\n## Proportion\np̂=x/n and approximate SE=√[p̂(1−p̂)/n]. Interval: p̂ ± z(α/2)SE. Check that the sample contains enough expected successes and failures; small samples may need an exact or adjusted interval.\n\n## Mean with unknown variance\nA standard extension under a normal-population model is x̄ ± t(α/2,n−1)s/√n. Follow the variance assumption stated in the problem.\n\n## Exam method\nDefine parameter; identify estimator; list known values; choose z or t; calculate SE; obtain critical value; calculate endpoints; interpret in context.\n\n## Common errors\nUsing σ when only s is known; using z instead of t; omitting df; confusing interval for a mean with range of individual observations; interpreting confidence as probability about a fixed parameter.\n\n## Practice\n1. Define estimator, estimate, unbiasedness and consistency.\n2. Construct 90% and 95% intervals for a mean with known σ.\n3. Calculate a proportion interval and check approximation conditions.\n4. Explain why higher confidence widens an interval.\n5. Interpret a confidence interval accurately.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u05-c01",
+        "stat-u05-c02",
+        "stat-u05-c03",
+        "stat-u05-c04",
+        "stat-u05-c05",
+        "stat-u05-c06",
+        "stat-u05-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u04"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u05-estimation.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u06",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-06",
+      "slug": "u06-tests-of-significance",
+      "title": "Tests of Significance",
+      "summary": "A significance test evaluates whether sample evidence is inconsistent with a null hypothesis H₀. H₁ describes the difference or direction of interest. Choose α before examining the result. The p-value is the probability, assuming H₀ and the model, of a result at least as extreme as observed. Reject H₀ when p≤α; otherwise fail to reject. Failure to reject is not proof that H₀ is true.\n\n## Errors and tails\nType I error rejects a true H₀; its probability is controlled by α. Type II error fails to reject a false H₀; probability β. Power=1−β. Choose left-, right- or two-tailed tests from the research question, not from the observed direction.\n\n## One-sample mean\nKnown σ: z=(x̄−μ₀)/(σ/√n). Unknown σ under normality: t=(x̄−μ₀)/(s/√n), df=n−1.\n\n## Difference between two means\nFor independent samples with known variances, z=(x̄₁−x̄₂−Δ₀)/√(σ₁²/n₁+σ₂²/n₂). With unknown variances, Welch's t is generally suitable for unequal variances; pooled t requires equal-variance assumptions. For paired data, analyse within-pair differences.\n\n## Variance test\nFor a normal population, χ²=(n−1)s²/σ₀² follows chi-square with n−1 df under H₀:σ²=σ₀². This test is sensitive to non-normality.\n\n## Example structure\nFor n=25,x̄=52,s=5, testing H₀:μ=50 against H₁:μ≠50 gives t=(52−50)/(5/√25)=2, df=24. Compare |t| with the two-tailed critical value or calculate p, then state the contextual decision.\n\n## Exam answer template\nState H₀/H₁; α and tail; test and assumptions; statistic and df; critical value or p-value; decision and contextual interpretation.\n\n## Common errors\nChoosing tails after seeing data; confusing α and p; saying accept H₀; ignoring paired design; omitting assumptions and df.\n\n## Practice\n1. Write hypotheses for greater-than and not-equal claims.\n2. Explain Type I and II errors in inspection.\n3. Perform a one-sample t test from summary data.\n4. Choose pooled, Welch or paired procedure for study designs.\n5. Set up a chi-square variance test.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u06-c01",
+        "stat-u06-c02",
+        "stat-u06-c03",
+        "stat-u06-c04",
+        "stat-u06-c05",
+        "stat-u06-c06",
+        "stat-u06-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u04",
+        "stat-lesson-u05"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u06-tests-of-significance.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u07",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-07",
+      "slug": "u07-chi-square-categorical-data",
+      "title": "Chi-Square Tests for Categorical Data",
+      "summary": "Chi-square tests compare observed counts O with expected counts E. The statistic is χ²=Σ(O−E)²/E. Use counts, not percentages or raw measurements.\n\n## Goodness-of-fit\nCompare one categorical variable with a specified distribution. H₀ states the category probabilities follow the model. Expected count Eᵢ=npᵢ. With k categories and no estimated parameters, df=k−1; estimating parameters reduces df accordingly.\n\nExample: a die is rolled 60 times. Under fairness, expected count per face is 10. If observed counts are 8,9,11,12,10,10, χ²=(4+1+1+4)/10=1. Compare with the critical value at df=5.\n\n## Test of independence\nFor two categorical variables in an r×c contingency table, H₀ says they are independent. Expected cell count Eᵢⱼ=(row total×column total)/grand total. Degrees of freedom=(r−1)(c−1). Sum cell contributions and compare with the critical value or p-value.\n\n## Conditions and interpretation\nObservations should be independent and categories mutually exclusive. Expected counts must be adequate for the chi-square approximation; small expected cells may require an exact method or justified category combination. A significant independence test is evidence of association, not causation. A significant fit test says the proposed distribution does not fit adequately.\n\n## Exam workflow\nState hypotheses; build observed and expected tables; show expected-count formula and df; calculate each contribution; total χ²; compare; interpret in context.\n\n## Common errors\nUsing percentages; wrong df; failing to derive expected counts from margins; claiming causation; ignoring small expected counts.\n\n## Practice\n1. Test whether a die is fair from observed counts.\n2. Construct expected counts for a 3×2 table.\n3. Calculate df for fit and independence tests.\n4. Distinguish the two chi-square tests.\n5. Interpret a significant association without claiming causality.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u07-c01",
+        "stat-u07-c02",
+        "stat-u07-c03",
+        "stat-u07-c04",
+        "stat-u07-c05",
+        "stat-u07-c06"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u06"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u07-chi-square-categorical-data.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u08",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "moduleId": "stat-module-08",
+      "slug": "u08-one-way-anova",
+      "title": "Analysis of Variance: One-Way Classification",
+      "summary": "One-way ANOVA tests whether k population means are all equal: H₀:μ₁=…=μₖ; H₁: at least one differs. It avoids the inflated false-positive risk of many unadjusted pairwise t tests.\n\n## Variation decomposition\nSST=SSB+SSW. Between-group variation (SSB) measures group means around the grand mean; within-group variation (SSW) measures observations around their own group means. MSB=SSB/(k−1), MSW=SSW/(N−k), F=MSB/MSW. Numerator df=k−1; denominator df=N−k; total df=N−1.\n\n## ANOVA table\nBetween groups: SS=SSB, df=k−1, MS=SSB/(k−1), F=MSB/MSW.\nWithin groups: SS=SSW, df=N−k, MS=SSW/(N−k).\nTotal: SS=SST, df=N−1. Check that sums of squares and degrees of freedom reconcile.\n\n## Assumptions\nIndependent observations; approximately normal errors within groups; equal population variances for classical one-way ANOVA. A significant omnibus F says at least one mean differs, not which pair. Use a suitable multiple-comparison procedure or planned contrasts with error control.\n\n## Unbalanced and random effects\nFor unequal group sizes, retain each nᵢ and compute the correctly weighted grand mean. A random-effects model treats group levels as sampled from a wider population and changes interpretation of variance components.\n\n## Important exam trap\nGroup means alone are insufficient to calculate F. You also need group sizes and within-group variation. ANOVA compares signal between groups to noise within groups.\n\n## Common errors\nClaiming which pair differs from F alone; using N−k for between df; forgetting mean squares; treating unbalanced groups as equal; ignoring assumptions.\n\n## Practice\n1. State hypotheses for four groups.\n2. Complete an ANOVA table from SS and sample sizes.\n3. Verify SST=SSB+SSW and total df=N−1.\n4. Explain why significant F does not identify the differing pair.\n5. Distinguish fixed- and random-effects interpretations.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u08-c01",
+        "stat-u08-c02",
+        "stat-u08-c03",
+        "stat-u08-c04",
+        "stat-u08-c05",
+        "stat-u08-c06",
+        "stat-u08-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u06"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u08-one-way-anova.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u09",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "moduleId": "stat-module-09",
+      "slug": "u09-regression-analysis",
+      "title": "Regression Analysis",
+      "summary": "Regression models the conditional mean of a response Y using predictors. Simple linear regression: Yᵢ=β₀+β₁Xᵢ+εᵢ. β₀ is the intercept and β₁ is expected change in Y per one-unit increase in X.\n\n## Least squares\nThe fitted line is ŷ=a+bx. Least squares minimises Σ(yᵢ−ŷᵢ)². Slope b=Σ[(xᵢ−x̄)(yᵢ−ȳ)]/Σ(xᵢ−x̄)²; intercept a=ȳ−b x̄. Residual eᵢ=yᵢ−ŷᵢ. Identify predictor and response; reversing them changes the line.\n\n## Goodness of fit\nR² is the proportion of sample variation in Y explained by the fitted model (ordinary least squares with intercept). It does not prove causation or guarantee good extrapolation. Inspect residuals for nonlinearity, unequal variance and unusual observations. Correlation is symmetric association; regression is directional modelling.\n\n## Multiple regression\nWith two predictors, Y=β₀+β₁X₁+β₂X₂+ε. β₁ is expected change in Y for a one-unit increase in X₁ holding X₂ constant. Correlated predictors can cause multicollinearity and unstable coefficients. State linearity, independence and constant-variance assumptions.\n\n## Worked interpretation\nIf ŷ=12+3X, then X=5 predicts 27. The slope means predicted Y rises by 3 per unit X in the model's relevant range. It does not prove that changing X causes Y to change.\n\n## Exam method\nIdentify Y and X; write model; calculate coefficients; form equation; predict; interpret slope/intercept; explain R² and residuals; state limitations.\n\n## Common errors\nReversing variables; interpreting an irrelevant intercept; treating R² as prediction accuracy; claiming causation; ignoring extrapolation and multicollinearity.\n\n## Practice\n1. Calculate a least-squares line from paired data.\n2. Interpret slope and intercept.\n3. Calculate prediction and residual.\n4. Explain R².\n5. Interpret a coefficient in a two-predictor model holding the other fixed.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u09-c01",
+        "stat-u09-c02",
+        "stat-u09-c03",
+        "stat-u09-c04",
+        "stat-u09-c05",
+        "stat-u09-c06",
+        "stat-u09-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u01",
+        "stat-lesson-u08"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u09-regression-analysis.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u10",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "moduleId": "stat-module-10",
+      "slug": "u10-forecasting-time-series",
+      "title": "Forecasting and Time Series Analysis",
+      "summary": "A time series is observations indexed by time. Components are trend (long-term direction), seasonal variation (regular calendar pattern), cyclical variation (longer cycles) and irregular variation (unpredictable remainder).\n\n## Decomposition models\nAdditive: Y=T+S+C+I, suitable when effects have roughly constant absolute size. Multiplicative: Y=T×S×C×I, suitable when effects vary proportionally with level.\n\n## Least-squares trend\nFit Y=a+bt. With centred time values where Σt=0, a=ΣY/n and b=Σ(tY)/Σ(t²). Otherwise use full least-squares formulas. Extrapolation assumes the historical trend remains relevant.\n\n## Moving averages\nAverage a fixed window and move it through time to smooth short-term fluctuations. Even seasonal periods may require centring. Moving averages lag turning points and lose observations at the ends.\n\n## Exponential smoothing\nFₜ₊₁=αYₜ+(1−α)Fₜ, 0<α≤1. Larger α responds more quickly to recent data; smaller α smooths more. Example: α=0.3, actual=120, previous forecast=110 gives new forecast 113. Simple smoothing is for data without strong trend/seasonality; extensions are needed when those patterns are present.\n\n## Forecast evaluation\nErrors e=actual−forecast. MAE=mean absolute error; MSE=mean squared error; RMSE=√MSE. Compare models on the same evaluation periods, ideally held-out data.\n\n## Common errors\nConfusing seasonal and cyclical; choosing additive when effects scale with level; failing to centre time; misaligning moving averages; using simple smoothing despite strong trend.\n\n## Practice\n1. Identify components in monthly sales.\n2. Choose additive or multiplicative model and justify.\n3. Fit a straight-line trend using centred time.\n4. Calculate a three-period moving average.\n5. Update a forecast using exponential smoothing and interpret α.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u10-c01",
+        "stat-u10-c02",
+        "stat-u10-c03",
+        "stat-u10-c04",
+        "stat-u10-c05",
+        "stat-u10-c06"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u01",
+        "stat-lesson-u09"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u10-forecasting-time-series.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u11",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "moduleId": "stat-module-11",
+      "slug": "u11-statistical-quality-control",
+      "title": "Statistical Quality Control",
+      "summary": "Statistical quality control uses data to monitor processes. Common-cause variation is inherent in a stable process; special-cause variation signals a disturbance. A control chart plots a statistic over time with centre line and upper/lower control limits.\n\nControl limits describe process behaviour. Specification limits are customer or engineering requirements. A process can be stable but incapable of meeting specifications, or temporarily capable but unstable.\n\n## Charts for variables\nX-bar charts monitor subgroup means; R charts monitor subgroup ranges. UCL(X̄)=X̄̄+A₂R̄, CL=X̄̄, LCL(X̄)=X̄̄−A₂R̄. For R: UCL=D₄R̄, CL=R̄, LCL=D₃R̄. Constants depend on subgroup size and come from the supplied table; negative lower range limits become zero.\n\n## Charts for attributes\np: fraction defective, varying subgroup size. np: number defective, usually fixed size. c: defect count for constant inspection opportunity. u: defects per unit when opportunity/sample size varies. Choose based on defective units versus defects and whether sample size is constant.\n\n## Capability\nCp=(USL−LSL)/(6σ) compares process spread with specification width. Cpk=min[(USL−μ)/(3σ),(μ−LSL)/(3σ)] accounts for centring. Assess stability and distribution assumptions before interpreting capability.\n\n## Acceptance sampling\nA single plan specifies sample size n and acceptance number c. Accept the lot if observed defectives≤c; otherwise reject. Producer's and consumer's risks describe incorrect rejection and acceptance at specified quality levels. Sampling is lot disposition, not process improvement.\n\n## Common errors\nConfusing control and specification limits; choosing chart from wrong data type; interpreting Cp without stability/centring; assuming an accepted lot has no defects.\n\n## Practice\n1. Distinguish common and special causes.\n2. Select a chart for four data scenarios.\n3. Calculate X-bar and R limits using supplied constants.\n4. Interpret Cp and Cpk.\n5. Apply a single sampling plan.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u11-c01",
+        "stat-u11-c02",
+        "stat-u11-c03",
+        "stat-u11-c04",
+        "stat-u11-c05",
+        "stat-u11-c06",
+        "stat-u11-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u01",
+        "stat-lesson-u03"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u11-statistical-quality-control.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u12",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-sampling",
+      "moduleId": "stat-module-12",
+      "slug": "u12-simple-random-systematic-sampling",
+      "title": "Simple Random and Systematic Sampling",
+      "summary": "A census measures every unit; a sample measures a subset. Sampling error is only one source of error: coverage, nonresponse and measurement errors remain. A sampling frame lists eligible units.\n\n## Simple random sampling\nIn SRS every possible sample of a fixed size has equal selection probability. With replacement permits repeated selection; without replacement does not. Use a genuine random mechanism, not convenience selection. Under SRS without replacement, x̄ estimates μ. Estimated variance of x̄ is (1−n/N)s²/n; the finite population correction in SE is √(1−n/N). Estimated population total is N x̄. Do not use this FPC for sampling with replacement.\n\n## Systematic sampling\nChoose a random start among the first k positions, then select every kth unit, where k≈N/n. Linear systematic sampling stops at the end; circular sampling wraps to the beginning. It spreads selections across an ordered frame but can fail when periodicity aligns with k.\n\nExample: N=1000,n=100 gives k=10. If random start is 7, select 7,17,27,…,997. Choosing 10,20,30 without a random start is not a probability sample.\n\n## Common errors\nConfusing unit and element; forgetting random start; ignoring periodicity; applying FPC to sampling with replacement; assuming a large sample is automatically unbiased.\n\n## Practice\n1. Compare census, SRS with replacement and without replacement.\n2. Draw an SRS from a numbered frame.\n3. Calculate systematic interval and selected units.\n4. Explain linear versus circular sampling.\n5. Estimate population mean and total and state assumptions.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u12-c01",
+        "stat-u12-c02",
+        "stat-u12-c03",
+        "stat-u12-c04",
+        "stat-u12-c05",
+        "stat-u12-c06",
+        "stat-u12-c07",
+        "stat-u12-c08"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u01"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u12-simple-random-systematic-sampling.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u13",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-sampling",
+      "moduleId": "stat-module-13",
+      "slug": "u13-stratified-sampling",
+      "title": "Stratified Sampling",
+      "summary": "Stratified sampling divides the population into non-overlapping groups and samples from every stratum. Units within a stratum should be relatively similar for the outcome, while strata differ. Every population unit belongs to exactly one stratum.\n\n## Allocation\nLet N_h be stratum size, N=ΣN_h and n_h sample allocation. Proportional: n_h=n(N_h/N), preserving population shares. Equal allocation gives each stratum the same sample, useful for subgroup comparisons but oversampling small strata. Neyman allocation under equal costs is proportional to N_h S_h, giving more sample to large and variable strata.\n\n## Estimation\nW_h=N_h/N. Stratified mean estimate x̄_st=ΣW_h x̄_h; estimated total=N x̄_st. Under SRSWOR within strata, estimated variance is ΣW_h²(1−n_h/N_h)s_h²/n_h. Use the FPC within each stratum.\n\n## Construction and post-stratification\nGood strata are mutually exclusive, exhaustive, observable before sampling and relevant to outcome variability. Post-stratification forms or adjusts groups after collection using known population totals. It may improve alignment but cannot repair all coverage or nonresponse bias.\n\nExample: population has 600 urban and 400 rural units. For n=100, proportional allocation is 60 urban and 40 rural. Equal allocation is 50/50; weighting is then essential.\n\n## Common errors\nUnweighted averaging when sizes differ; confusing proportional and equal allocation; ignoring weights when sampling fractions differ; assuming stratification always improves precision.\n\n## Practice\n1. Design strata for a national survey.\n2. Calculate proportional allocation for three strata.\n3. Compare proportional, equal and Neyman allocation.\n4. Estimate population mean using weights.\n5. Explain post-stratification and its limitations.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u13-c01",
+        "stat-u13-c02",
+        "stat-u13-c03",
+        "stat-u13-c04",
+        "stat-u13-c05",
+        "stat-u13-c06",
+        "stat-u13-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u12"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u13-stratified-sampling.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u14",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-sampling",
+      "moduleId": "stat-module-14",
+      "slug": "u14-cluster-multistage-sampling",
+      "title": "Cluster and Multistage Sampling",
+      "summary": "Cluster sampling divides a population into natural groups such as schools, villages or branches. Select clusters; then observe all units or a subsample within them. It reduces listing and travel costs when units are dispersed.\n\n## Cluster versus stratified sampling\nStratified sampling draws from every stratum. Cluster sampling selects only some clusters. In stratification, within-stratum similarity can improve precision. In cluster sampling, people within a cluster may be similar, reducing independent information per observation.\n\n## Stages\nOne-stage cluster sampling selects clusters and observes every unit in them. Two-stage sampling selects clusters, then samples units inside selected clusters. Multistage sampling extends this hierarchy, e.g. states→districts→schools→students.\n\n## Estimation and assumptions\nFor equal-sized clusters selected with equal probability, an estimator may use the mean of sampled cluster means. Unequal sizes or unequal selection probabilities require design-specific weights and estimators. In two-stage sampling, estimate selected-cluster totals from within-cluster samples, then expand using first-stage probabilities. The exact variance formula depends on the design; state assumptions before using a shortcut.\n\n## Efficiency\nHigh within-cluster similarity can inflate variance relative to SRS. The design effect measures this inflation. More clusters with fewer observations per cluster can provide more independent information than a few large clusters, subject to field costs.\n\n## Example\nIf a national student list is unavailable but a school list exists, select schools at stage one and students within each selected school at stage two. This is two-stage cluster sampling.\n\n## Common errors\nCalling stratified and cluster sampling the same; assuming selected clusters must be fully enumerated; ignoring unequal cluster sizes; assuming 100 people from one cluster equal 100 spread across many clusters.\n\n## Practice\n1. Contrast stratified and cluster sampling with a diagram.\n2. Identify stages in a state-district-school-student design.\n3. Distinguish one-stage and two-stage designs.\n4. Explain why intracluster similarity reduces effective information.\n5. Describe how unequal cluster sizes affect weighting.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u14-c01",
+        "stat-u14-c02",
+        "stat-u14-c03",
+        "stat-u14-c04",
+        "stat-u14-c05",
+        "stat-u14-c06",
+        "stat-u14-c07",
+        "stat-u14-c08"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u12",
+        "stat-lesson-u13"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u14-cluster-multistage-sampling.mdx",
+      "status": "published"
+    }
+  ]
+}
