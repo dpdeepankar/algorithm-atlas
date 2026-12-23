@@ -1083,7 +1083,7 @@
     {
       "id": "stat-lesson-u07-goodness-independence",
       "courseId": "statistical-techniques",
-      "domainId": "stat-domain-applied",
+      "domainId": "stat-domain-inference",
       "moduleId": "stat-module-07",
       "slug": "u07-goodness-of-fit-and-independence",
       "title": "Goodness-of-Fit and Independence Tests",
