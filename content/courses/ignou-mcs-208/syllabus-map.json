@@ -109,8 +109,11 @@
         "Applications"
       ],
       "milestone": "M30",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u06-tree-adt",
+        "ignou-mcs208-u06-traversals"
+      ]
     },
     {
       "unit": 7,
