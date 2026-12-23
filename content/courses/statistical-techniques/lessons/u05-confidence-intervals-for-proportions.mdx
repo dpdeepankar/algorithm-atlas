@@ -1,0 +1,70 @@
+# Confidence Intervals for Population Proportions
+
+A population proportion is the fraction of all population units with a specified attribute. A sample proportion estimates it, but its precision depends on sample size and the underlying proportion.
+
+## 1. Sample proportion
+
+If \(x\) of \(n\) sampled units have the attribute:
+
+\[
+\hat p=\frac{x}{n},\qquad \widehat{SE}(\hat p)=\sqrt{\frac{\hat p(1-\hat p)}{n}}.
+\]
+
+The common large-sample Wald interval is:
+
+\[
+\hat p\pm z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}.
+\]
+
+This approximation can perform poorly when the sample is small or \(\hat p\) is near 0 or 1. In those cases, use a more reliable method such as Wilson or an exact binomial interval rather than forcing the Wald formula.
+
+## 2. Worked example
+
+In a random sample of 200 customers, 120 report satisfaction.
+
+Step 1: \(\hat p=120/200=0.60\).
+
+Step 2: \(SE=\sqrt{0.60(0.40)/200}=\sqrt{0.0012}\approx0.03464\).
+
+Step 3: At 95% confidence, margin of error \(=1.96(0.03464)\approx0.0679\).
+
+Step 4: Wald interval \(=0.60\pm0.0679=(0.5321,0.6679)\).
+
+Interpretation: under the random-sampling and approximation assumptions, the procedure has 95% long-run coverage for the population proportion.
+
+## 3. Checking the normal approximation
+
+A traditional rule checks whether expected successes and failures are sufficiently large, often at least 5 or 10 depending on the convention and method. State the rule being used. A better interval method may be preferable even when a rough rule is satisfied.
+
+## 4. Planning sample size
+
+For a target margin of error \(E\) at a chosen confidence level:
+
+\[
+n\approx\frac{z_{\alpha/2}^2p^*(1-p^*)}{E^2}.
+\]
+
+If no prior estimate is available, use \(p^*=0.5\), which gives the largest required sample size for a fixed confidence and margin. Always round the calculated sample size up.
+
+**Example.** For 95% confidence, margin 0.05 and conservative \(p^*=0.5\):
+
+\[
+n\approx\frac{1.96^2(0.25)}{0.05^2}=384.16.
+\]
+
+Round up to 385. This is a planning approximation, not a guarantee of precision under nonresponse or complex sampling.
+
+## 5. Common errors
+
+- Entering 60 instead of 0.60.
+- Using \(p\) when only \(\hat p\) is available without explaining the planning assumption.
+- Rounding the required sample size down.
+- Ignoring nonresponse and coverage bias.
+- Treating a confidence interval as a range for individual binary outcomes.
+
+## 6. Independent practice
+
+1. For 84 successes in 150 observations, calculate \(\hat p\) and its estimated standard error.
+2. Construct a 90% Wald interval using \(z=1.645\).
+3. Calculate a conservative sample size for 99% confidence and margin 0.04 using \(z=2.576\).
+4. Explain why the Wald interval may be unreliable near 0 or 1.
