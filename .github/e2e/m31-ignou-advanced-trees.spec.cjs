@@ -19,7 +19,7 @@ test.describe("M31 IGNOU advanced trees", () => {
 
   test("course page exposes balanced-tree labs without changing DSA namespace", async ({ page }) => {
     await page.goto("/courses/ignou-mcs-208");
-    await expect(page.getByRole("link", { name: "Open the AVL insertion lab" })).toHaveAttribute("href", "/labs/avl-tree");
-    await expect(page.getByRole("link", { name: "Open the Red-Black Tree lab" })).toHaveAttribute("href", "/labs/red-black-tree");
+    await expect(page.getByRole("link", { name: "AVL insertion", exact: true })).toHaveAttribute("href", "/labs/avl-tree");
+    await expect(page.getByRole("link", { name: "Red-Black insertion", exact: true })).toHaveAttribute("href", "/labs/red-black-tree");
   });
 });
