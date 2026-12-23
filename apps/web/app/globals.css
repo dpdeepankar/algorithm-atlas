@@ -1886,3 +1886,27 @@ button {
 .pattern-theory-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;margin-top:15px;padding-top:13px;border-top:1px solid var(--color-border);font-size:12px}
 .pattern-theory-links a{color:var(--color-accent);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:680px){.pattern-progress{grid-template-columns:1fr auto}.pattern-progress-meter{grid-column:1/-1;grid-row:2}.pattern-card{padding:15px}.pattern-card-heading{flex-wrap:wrap}.pattern-complete{margin-left:auto}}
+
+
+/* M27 IGNOU BCA_NEW array memory and sparse matrix lab */
+.ignou-lab-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr); gap: 14px; margin-bottom: 18px; }
+.ignou-lab-controls label, .ignou-lab-control-grid label { display: grid; gap: 6px; color: var(--color-muted); font-size: 11px; }
+.ignou-lab-controls textarea, .ignou-lab-control-grid input { width: 100%; min-width: 0; min-height: 38px; padding: 8px 10px; border: 1px solid var(--color-border-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-foreground); font: 12px var(--font-mono); }
+.ignou-lab-control-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 10px; }
+.ignou-matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; margin: 18px 0; }
+.ignou-matrix-grid > div { display: grid; min-height: 58px; place-content: center; gap: 4px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-surface-muted); text-align: center; }
+.ignou-matrix-grid > div.is-selected { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent); }
+.ignou-matrix-grid strong { font: 700 16px var(--font-mono); }
+.ignou-matrix-grid small { color: var(--color-muted); font: 10px var(--font-mono); }
+.ignou-address-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ignou-address-results > div { display: grid; gap: 7px; padding: 13px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-muted); }
+.ignou-address-results span { color: var(--color-muted); font-size: 11px; }
+.ignou-address-results strong { font: 750 21px var(--font-mono); }
+.ignou-address-results code { color: var(--color-muted); font-size: 10px; }
+.ignou-sparse-result { margin-top: 18px; padding: 14px; border: 1px solid var(--color-border); border-radius: 8px; }
+.ignou-sparse-result h3 { margin: 0 0 8px; font-size: 14px; }
+.ignou-sparse-result table { width: 100%; border-collapse: collapse; font: 12px var(--font-mono); }
+.ignou-sparse-result th, .ignou-sparse-result td { padding: 7px 9px; border-bottom: 1px solid var(--color-border); text-align: left; }
+.ignou-polynomial-expression { padding: 12px; border-radius: 7px; background: var(--color-surface-muted); overflow-wrap: anywhere; }
+.ignou-practical-tasks { padding-left: 22px; color: var(--color-muted); font-size: 13px; line-height: 1.8; }
+@media (max-width: 680px) { .ignou-lab-controls, .ignou-address-results { grid-template-columns: 1fr; } .ignou-lab-control-grid { grid-template-columns: 1fr 1fr; } }
