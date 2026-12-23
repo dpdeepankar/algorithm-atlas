@@ -61,7 +61,7 @@ export default function DsaCoursePage() {
             <div>
               <Eyebrow>One coherent curriculum</Eyebrow>
               <h2 className="principle-title">Learn the concept, then prove you can use it.</h2>
-              <p className="principle-description">The sequence combines mathematical foundations, canonical data-structure and algorithm lessons, advanced academic topics, and interactive practicals. Overlapping concepts are taught once and reused wherever they apply.</p>
+              <p className="principle-description">The sequence combines mathematical foundations, canonical data-structure and algorithm lessons, advanced topics, and interactive practicals. Overlapping concepts are taught once and reused wherever they apply.</p>
               <p className="principle-description"><Link href="/patterns">Explore the 20 algorithmic patterns</Link> as a companion reference to the core lessons.</p>
             </div>
             <Network aria-hidden="true" size={30} color="var(--color-accent)" />
