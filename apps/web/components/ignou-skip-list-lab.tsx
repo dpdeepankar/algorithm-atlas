@@ -47,7 +47,7 @@ export function IgnouSkipListLab() {
     <div className="container lab-detail-page">
       <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
       <header className="lab-detail-header">
-        <p className="eyebrow">IGNOU MCSL-209 / Data Structures Programming</p>
+        <p className="eyebrow">Data structures practical</p>
         <h1>Skip-list search, insertion and deletion</h1>
         <p>Start at the highest level, move right while the next key does not exceed the target, then descend. A seeded promotion scheme makes each teaching trace reproducible.</p>
         <div className="lab-complexity"><span><strong>Expected search</strong>O(log n)</span><span><strong>Worst-case search</strong>O(n)</span><span><strong>Expected space</strong>O(n)</span></div>
