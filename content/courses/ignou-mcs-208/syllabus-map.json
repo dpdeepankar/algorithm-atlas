@@ -209,8 +209,22 @@
         "External sorting algorithms"
       ],
       "milestone": "M33",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u09-searching",
+        "ignou-mcs208-u09-internal-sorting",
+        "ignou-mcs208-u09-multi-key",
+        "ignou-mcs208-u09-external"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-f08",
+        "dsa-lesson-f09",
+        "dsa-lesson-f10",
+        "dsa-lesson-f11",
+        "dsa-lesson-f12",
+        "dsa-lesson-tr09",
+        "dsa-lesson-tr10"
+      ]
     },
     {
       "unit": 10,

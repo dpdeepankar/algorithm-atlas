@@ -30,3 +30,5 @@ export * from "./adt-structures";
 
 export * from "./tree-traversal";
 export * from "./strongly-connected-components";
+export * from "./multi-key-sorting";
+export * from "./external-sorting";
