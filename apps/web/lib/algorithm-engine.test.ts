@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace, createStackTrace, createQueueTrace, createTreeTraversalTrace, createStronglyConnectedComponentsTrace, DEFAULT_SCC_GRAPH, createMultiKeySortTrace, DEFAULT_MULTI_KEY_RECORDS, DEFAULT_MULTI_KEY_ORDER, createExternalSortTrace, DEFAULT_EXTERNAL_SORT_INPUT } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace, createStackTrace, createQueueTrace, createTreeTraversalTrace, createStronglyConnectedComponentsTrace, DEFAULT_SCC_GRAPH, createMultiKeySortTrace, DEFAULT_MULTI_KEY_RECORDS, DEFAULT_MULTI_KEY_ORDER, createExternalSortTrace, DEFAULT_EXTERNAL_SORT_INPUT, createScapegoatTreeTrace, createBinaryTrieTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1706,5 +1706,101 @@ describe("External merge sort trace engine", () => {
     expect(() => createExternalSortTrace([3, 1], 2, 1)).toThrow(/fan-in/);
     expect(() => createExternalSortTrace([3, Number.NaN], 2, 2)).toThrow(/finite/);
     expect(() => createExternalSortTrace(Array.from({ length: 65 }, (_, index) => index), 4, 2)).toThrow(/64 values/);
+  });
+});
+
+
+describe("Scapegoat tree trace engine", () => {
+  it("rebuilds a violating subtree after sorted insertion and rebuilds the root after enough deletions", () => {
+    const operations = [
+      ...[1, 2, 3, 4, 5, 6, 7].map((key) => ({ type: "insert" as const, key })),
+      { type: "delete" as const, key: 2 },
+      { type: "delete" as const, key: 3 },
+      { type: "delete" as const, key: 4 },
+    ];
+    const trace = createScapegoatTreeTrace(operations);
+    expect(trace.events.some((event) => event.type === "find-scapegoat")).toBe(true);
+    expect(trace.events.some((event) => event.type === "rebuild-subtree")).toBe(true);
+    expect(trace.events.some((event) => event.type === "rebuild-root")).toBe(true);
+    expect(trace.finalModel.size).toBe(4);
+    expect(trace.finalModel.maxSize).toBe(4);
+    expect(trace.events.at(-1)?.type).toBe("complete");
+  });
+
+  it("preserves BST ordering, parent links and node counts after rebuilding", () => {
+    const trace = createScapegoatTreeTrace([9, 8, 7, 6, 5, 4, 3, 2, 1].map((key) => ({ type: "insert" as const, key })));
+    const byId = new Map(trace.finalModel.nodes.map((node) => [node.id, node]));
+    const visited = new Set<string>();
+    function validate(id: string | null, minimum: number, maximum: number, parentId: string | null): number {
+      if (!id) return 0;
+      const node = byId.get(id);
+      expect(node).toBeDefined();
+      expect(visited.has(id)).toBe(false);
+      visited.add(id);
+      expect(node!.key).toBeGreaterThan(minimum);
+      expect(node!.key).toBeLessThan(maximum);
+      expect(node!.parentId).toBe(parentId);
+      return 1 + validate(node!.leftId, minimum, node!.key, id) + validate(node!.rightId, node!.key, maximum, id);
+    }
+    expect(validate(trace.finalModel.rootId, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY, null)).toBe(trace.finalModel.size);
+    expect(visited.size).toBe(trace.finalModel.nodes.length);
+  });
+
+  it("keeps duplicate and missing-key operations from changing tree size", () => {
+    const trace = createScapegoatTreeTrace([
+      { type: "insert", key: 4 }, { type: "insert", key: 4 },
+      { type: "delete", key: 99 }, { type: "search", key: 4 },
+    ]);
+    expect(trace.finalModel.size).toBe(1);
+    expect(trace.events.some((event) => event.type === "duplicate-key")).toBe(true);
+    expect(trace.events.some((event) => event.type === "not-found")).toBe(true);
+    expect(trace.events.some((event) => event.type === "found")).toBe(true);
+  });
+
+  it("is deterministic, preserves event snapshots and rejects invalid parameters", () => {
+    const operations = [1, 2, 3, 4, 5].map((key) => ({ type: "insert" as const, key }));
+    const first = createScapegoatTreeTrace(operations);
+    expect(createScapegoatTreeTrace(operations)).toEqual(first);
+    expect(first.events[0]!.model.nodes).not.toBe(first.events[1]!.model.nodes);
+    expect(() => createScapegoatTreeTrace(operations, 0.5)).toThrow(/Alpha/);
+    expect(() => createScapegoatTreeTrace(operations, 1)).toThrow(/Alpha/);
+    expect(() => createScapegoatTreeTrace([{ type: "insert", key: 1000 }])).toThrow(/integers/);
+    expect(() => createScapegoatTreeTrace(Array.from({ length: 41 }, (_, key) => ({ type: "insert" as const, key })))).toThrow(/40/);
+  });
+});
+
+describe("Binary trie trace engine", () => {
+  it("stores fixed-width keys, distinguishes terminal leaves and safely prunes deleted branches", () => {
+    const trace = createBinaryTrieTrace([
+      { type: "insert", value: 13 }, { type: "insert", value: 14 },
+      { type: "insert", value: 45 }, { type: "search", value: 13 },
+      { type: "search", value: 12 }, { type: "delete", value: 14 },
+    ]);
+    expect(trace.events.some((event) => event.type === "found" && event.message.includes("13"))).toBe(true);
+    expect(trace.events.some((event) => event.type === "not-found")).toBe(true);
+    expect(trace.events.some((event) => event.type === "prune-node")).toBe(true);
+    expect(trace.finalModel.size).toBe(2);
+    expect(trace.finalModel.currentBits).toBe("00001110");
+    expect(trace.finalModel.nodes.some((node) => node.terminal && node.value === 13)).toBe(true);
+    expect(trace.finalModel.nodes.some((node) => node.terminal && node.value === 14)).toBe(false);
+  });
+
+  it("keeps a shared prefix path when one of its keys is deleted", () => {
+    const trace = createBinaryTrieTrace([
+      { type: "insert", value: 13 }, { type: "insert", value: 14 }, { type: "delete", value: 13 },
+    ]);
+    expect(trace.finalModel.size).toBe(1);
+    expect(trace.finalModel.nodes.some((node) => node.terminal && node.value === 14)).toBe(true);
+    expect(trace.finalModel.nodes.some((node) => node.prefix === "0000111")).toBe(true);
+  });
+
+  it("is deterministic and rejects invalid widths, keys and operation counts", () => {
+    const operations = [{ type: "insert" as const, value: 13 }, { type: "search" as const, value: 13 }];
+    const first = createBinaryTrieTrace(operations);
+    expect(createBinaryTrieTrace(operations)).toEqual(first);
+    expect(first.finalModel.currentBits).toBe("00001101");
+    expect(() => createBinaryTrieTrace(operations, 3)).toThrow(/4 to 12/);
+    expect(() => createBinaryTrieTrace([{ type: "insert", value: 256 }])).toThrow(/0 to 255/);
+    expect(() => createBinaryTrieTrace(Array.from({ length: 41 }, (_, value) => ({ type: "insert" as const, value })))).toThrow(/40/);
   });
 });

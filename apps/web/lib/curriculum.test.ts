@@ -35,8 +35,9 @@ describe("DSA curriculum", () => {
       "Unit 8 — Graphs",
       "Unit 9 — Searching and Sorting",
       "Unit 10 — Hashing",
+      "Unit 11 — Advanced Data Structures",
     ]);
-    expect(ignouRegistry.lessons).toHaveLength(23);
+    expect(ignouRegistry.lessons).toHaveLength(26);
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u03-skip-lists")).toBe("/learn/ignou-mcs-208/unit-3-lists/skip-lists");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u04-stacks")).toBe("/learn/ignou-mcs-208/unit-4-stacks/stacks-and-multiple-stacks");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u05-queues")).toBe("/learn/ignou-mcs-208/unit-5-queues/queues-deques-and-priority-queues");
@@ -108,6 +109,18 @@ describe("DSA curriculum", () => {
     expect(syllabusMap.units[9].reusedLessonIds?.every((id) => dsaRegistry.lessons.some((lesson) => lesson.id === id)) ?? false).toBe(true);
     expect(labManifest.sessions[9]).toMatchObject({ milestone: "M34", status: "in-progress", labPath: "/labs/hash-table" });
     expect(labManifest.sessions.filter((session) => session.status === "planned").map((session) => session.session)).toEqual([]);
+    expect(syllabusMap.units[10].milestone).toBe("M35");
+    expect(syllabusMap.units[10].lessonIds).toEqual(["ignou-mcs208-u11-scapegoat", "ignou-mcs208-u11-binary-trie", "ignou-mcs208-u11-xfast-yfast"]);
+    expect(syllabusMap.units[10].reusedLessonIds).toContain("dsa-lesson-tr12");
+    expect(syllabusMap.units[10].reusedLessonIds?.every((id) => dsaRegistry.lessons.some((lesson) => lesson.id === id)) ?? false).toBe(true);
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u11-scapegoat")).toBe("/learn/ignou-mcs-208/unit-11-advanced-data-structures/scapegoat-trees");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u11-binary-trie")).toBe("/learn/ignou-mcs-208/unit-11-advanced-data-structures/binary-tries");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u11-xfast-yfast")).toBe("/learn/ignou-mcs-208/unit-11-advanced-data-structures/x-fast-and-y-fast-tries");
+    expect(labManifest.supplementalPractice).toHaveLength(3);
+    expect(labManifest.supplementalPractice[0]).toMatchObject({ labPath: "/labs/scapegoat-tree", milestone: "M35" });
+    expect(labManifest.supplementalPractice[1]).toMatchObject({ labPath: "/labs/binary-trie", milestone: "M35" });
+    expect(labManifest.supplementalPractice[2]).toMatchObject({ labPath: "/labs/trie", status: "reused" });
+    expect(labManifest.sessions).toHaveLength(20);
   });
 
   it("keeps the original DSA route namespace unchanged", () => {
