@@ -13,7 +13,7 @@
     {"session":8,"track":"Data Structures Programming","title":"Binary trees and recursive traversals","milestone":"M30","status":"planned","labPath":null,"lessonIds":[]},
     {"session":9,"track":"Data Structures Programming","title":"Iterative traversals and BST operations","milestone":"M30","status":"planned","labPath":null,"lessonIds":[]},
     {"session":10,"track":"Data Structures Programming","title":"Hash tables, collision handling and rehashing","milestone":"M34","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":11,"track":"Algorithms","title":"Algorithm analysis and complexity","milestone":"M27","status":"planned","labPath":null,"lessonIds":["ignou-mcs208-u01-analysis"]},
+    {"session":11,"track":"Algorithms","title":"Algorithm analysis and complexity","milestone":"M27","status":"in-progress","labPath":"/labs/ignou-complexity-analysis","lessonIds":["ignou-mcs208-u01-analysis"]},
     {"session":12,"track":"Algorithms","title":"Linear and binary search","milestone":"M33","status":"planned","labPath":null,"lessonIds":[]},
     {"session":13,"track":"Algorithms","title":"Bubble, selection and insertion sort","milestone":"M33","status":"planned","labPath":null,"lessonIds":[]},
     {"session":14,"track":"Algorithms","title":"Quick sort and two-way merge sort","milestone":"M33","status":"planned","labPath":null,"lessonIds":[]},
