@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1294,5 +1294,22 @@ describe("array memory and sparse representation primitives", () => {
     expect(formatPolynomial(coefficients)).toBe("5 + 3x^2 - 2x^4");
     expect(formatPolynomial([0, 0, 0])).toBe("0");
     expect(() => evaluatePolynomial([], 2)).toThrow(/finite/);
+  });
+});
+
+
+describe("algorithm complexity analysis primitive", () => {
+  it("calculates exact constant, linear, quadratic, triangular and logarithmic counts", () => {
+    expect(analyzeOperationCount("constant", 8).operationCount).toBe(1);
+    expect(analyzeOperationCount("linear", 8).operationCount).toBe(8);
+    expect(analyzeOperationCount("quadratic", 8).operationCount).toBe(64);
+    expect(analyzeOperationCount("triangular", 8)).toMatchObject({ operationCount: 36, doubledOperationCount: 136, growthClass: "Θ(n²)" });
+    expect(analyzeOperationCount("logarithmic", 8)).toMatchObject({ operationCount: 4, doubledOperationCount: 5, growthClass: "Θ(log n)" });
+  });
+
+  it("rejects invalid and excessively large input sizes", () => {
+    expect(() => analyzeOperationCount("linear", 0)).toThrow(/between 1 and 1,000,000/);
+    expect(() => analyzeOperationCount("quadratic", 1_000_001)).toThrow(/between 1 and 1,000,000/);
+    expect(() => analyzeOperationCount("linear", 1.5)).toThrow(/between 1 and 1,000,000/);
   });
 });
