@@ -35,8 +35,9 @@ describe("DSA curriculum", () => {
       "Unit 8 — Graphs",
       "Unit 9 — Searching and Sorting",
       "Unit 10 — Hashing",
+      "Unit 11 — Advanced Data Structures",
     ]);
-    expect(ignouRegistry.lessons).toHaveLength(23);
+    expect(ignouRegistry.lessons).toHaveLength(26);
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u03-skip-lists")).toBe("/learn/ignou-mcs-208/unit-3-lists/skip-lists");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u04-stacks")).toBe("/learn/ignou-mcs-208/unit-4-stacks/stacks-and-multiple-stacks");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u05-queues")).toBe("/learn/ignou-mcs-208/unit-5-queues/queues-deques-and-priority-queues");
