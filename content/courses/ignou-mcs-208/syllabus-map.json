@@ -1,0 +1,18 @@
+{
+  "courseId": "ignou-mcs-208",
+  "source": "IGNOU BCA_NEW Programme Guide, May 2026, Semester III, MCS-208",
+  "units": [
+    {"unit":1,"title":"Analysis of Algorithms","block":1,"topics":["Mathematical background","Process of analysis","Storage complexity","Runtime complexity"],"milestone":"M27","status":"in-progress","lessonIds":["ignou-mcs208-u01-analysis"]},
+    {"unit":2,"title":"Arrays, Pointers and Structures","block":1,"topics":["Arrays and pointers","Sparse matrices","Structures","Polynomials","Row-major representation","Column-major representation","Applications"],"milestone":"M27","status":"in-progress","lessonIds":["ignou-mcs208-u02-arrays-pointers-structures"]},
+    {"unit":3,"title":"Lists","block":1,"topics":["List ADT","Array implementation","Linked-list implementation","Doubly linked lists","Circular linked lists","Skip lists","Applications"],"milestone":"M28","status":"planned","lessonIds":[]},
+    {"unit":4,"title":"Stacks","block":2,"topics":["Stack ADT","Array implementation","Linked-list implementation","Multiple stacks","Applications"],"milestone":"M29","status":"planned","lessonIds":[]},
+    {"unit":5,"title":"Queues","block":2,"topics":["Queue ADT","Array implementation","Linked-list implementation","Multiple queues","Circular queues using arrays","Circular queues using linked lists","Priority queues","Deque using arrays and linked lists"],"milestone":"M29","status":"planned","lessonIds":[]},
+    {"unit":6,"title":"Trees","block":2,"topics":["Tree ADT","Tree implementation","Tree traversals","Binary trees","Recursive traversals","Non-recursive traversals","Applications"],"milestone":"M30","status":"planned","lessonIds":[]},
+    {"unit":7,"title":"Advanced Trees","block":2,"topics":["BST traversal, insertion and deletion","AVL insertion and deletion","AVL rotations","B-tree operations and applications","Splay trees and splaying","Red-Black tree properties","AA trees"],"milestone":"M31","status":"planned","lessonIds":[]},
+    {"unit":8,"title":"Graphs","block":3,"topics":["Graph definitions","Dijkstra algorithm","Negative edge costs","Acyclic graphs","All-pairs shortest paths","Minimum spanning trees","Kruskal algorithm","Prim algorithm","Applications","BFS","DFS","Strongly connected components"],"milestone":"M32","status":"planned","lessonIds":[]},
+    {"unit":9,"title":"Searching and Sorting","block":3,"topics":["Linear search","Binary search","Searching applications","Insertion sort","Bubble sort","Quick sort","Two-way merge sort","Heap sort","Sorting on several keys","External sorting algorithms"],"milestone":"M33","status":"planned","lessonIds":[]},
+    {"unit":10,"title":"Hashing","block":3,"topics":["Hashing introduction","Index mapping","Collision handling","Double hashing","Load factor","Rehashing"],"milestone":"M34","status":"planned","lessonIds":[]},
+    {"unit":11,"title":"Advanced Data Structures","block":4,"topics":["Scapegoat trees","Tries","Binary tries","X-Fast tries","Y-Fast tries"],"milestone":"M35","status":"planned","lessonIds":[]},
+    {"unit":12,"title":"File Structures","block":4,"topics":["File terminology","File organisation","Sequential files: structure, operations, disadvantages and uses","Direct file organisation","Indexed sequential file organisation"],"milestone":"M36","status":"planned","lessonIds":[]}
+  ]
+}
