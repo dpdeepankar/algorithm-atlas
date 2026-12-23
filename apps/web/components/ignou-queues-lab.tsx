@@ -131,7 +131,7 @@ export function IgnouQueuesLab() {
         <div className="lab-metrics"><span><strong>{model?.size ?? 0}</strong> items</span><span><strong>{trace.value?.enqueues ?? 0}</strong> insertions</span><span><strong>{trace.value?.dequeues ?? 0}</strong> removals</span></div>
         {complete ? <p className="lab-result-found">Trace complete. FIFO/deque/priority semantics and capacity invariants were checked.</p> : null}
       </section>
-      <section className="lab-workspace surface-card"><p className="eyebrow">MCSL-209 / C implementation</p><h2>Implement and defend</h2>
+      <section className="lab-workspace surface-card"><p className="eyebrow">C implementation practice</p><h2>Implement and defend</h2>
         <ol className="ignou-practical-tasks">
           <li>Implement a queue using an array and identify the false-overflow condition in a linear queue.</li>
           <li>Implement a circular array queue with modulo index arithmetic and an explicit size or empty/full convention.</li>
