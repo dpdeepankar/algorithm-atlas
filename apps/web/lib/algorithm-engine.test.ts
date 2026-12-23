@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace, createStackTrace, createQueueTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1391,5 +1391,114 @@ describe("IGNOU skip-list trace engine", () => {
   it("rejects duplicate initial keys and invalid seed values", () => {
     expect(() => createSkipListTrace([1, 1], [{ type: "search", value: 1 }])).toThrow(/unique/);
     expect(() => createSkipListTrace([1], [{ type: "search", value: 1 }], -1)).toThrow(/unsigned/);
+  });
+});
+
+
+describe("IGNOU stack ADT trace engine", () => {
+  it("preserves LIFO order and distinguishes peek from pop", () => {
+    const trace = createStackTrace("array-stack", 3, [
+      { type: "push", value: 10 }, { type: "push", value: 20 }, { type: "peek" }, { type: "pop" },
+    ]);
+    expect(trace.finalModel.items).toEqual([10]);
+    expect(trace.events.find((event) => event.type === "peek")?.value).toBe(20);
+    expect(trace.events.find((event) => event.type === "pop")?.value).toBe(20);
+  });
+
+  it("reports array overflow and empty underflow without mutating state", () => {
+    const trace = createStackTrace("array-stack", 1, [
+      { type: "push", value: 1 }, { type: "push", value: 2 }, { type: "pop" }, { type: "pop" },
+    ]);
+    expect(trace.events.some((event) => event.type === "overflow")).toBe(true);
+    expect(trace.events.some((event) => event.type === "underflow")).toBe(true);
+    expect(trace.finalModel.items).toEqual([]);
+  });
+
+  it("allows two stacks to use shared capacity and detects collision", () => {
+    const trace = createStackTrace("two-stacks-one-array", 4, [
+      { type: "push-left", value: 1 }, { type: "push-right", value: 9 },
+      { type: "push-left", value: 2 }, { type: "push-right", value: 8 },
+      { type: "push-left", value: 3 }, { type: "pop-right" },
+    ]);
+    expect(trace.events.some((event) => event.type === "overflow")).toBe(true);
+    expect(trace.finalModel.left).toEqual([1, 2]);
+    expect(trace.finalModel.right).toEqual([9]);
+    expect(trace.finalModel.size).toBe(3);
+  });
+
+  it("rejects operations from a different stack representation", () => {
+    expect(() => createStackTrace("two-stacks-one-array", 4, [{ type: "push", value: 1 }])).toThrow(/selected stack/);
+    expect(() => createStackTrace("array-stack", 4, [{ type: "push-left", value: 1 }])).toThrow(/selected stack/);
+  });
+});
+
+describe("IGNOU queue, deque and priority queue trace engine", () => {
+  it("demonstrates false overflow in a linear array queue", () => {
+    const trace = createQueueTrace("linear-array-queue", 3, [], [
+      { type: "enqueue", value: 1 }, { type: "enqueue", value: 2 }, { type: "enqueue", value: 3 },
+      { type: "dequeue" }, { type: "dequeue" }, { type: "enqueue", value: 4 },
+    ]);
+    expect(trace.events.at(-2)?.type).toBe("overflow");
+    expect(trace.finalModel.items.map((item) => item.value)).toEqual([3]);
+    expect(trace.finalModel.frontIndex).toBe(2);
+    expect(trace.finalModel.rearIndex).toBe(2);
+  });
+
+  it("wraps a circular array queue and reuses freed slots", () => {
+    const trace = createQueueTrace("circular-array-queue", 3, [], [
+      { type: "enqueue", value: 1 }, { type: "enqueue", value: 2 }, { type: "enqueue", value: 3 },
+      { type: "dequeue" }, { type: "dequeue" }, { type: "enqueue", value: 4 }, { type: "enqueue", value: 5 },
+    ]);
+    expect(trace.finalModel.items.map((item) => item.value)).toEqual([3, 4, 5]);
+    expect(trace.finalModel.frontIndex).toBe(2);
+    expect(trace.finalModel.rearIndex).toBe(1);
+    expect(trace.finalModel.size).toBe(3);
+  });
+
+  it("maintains tail-to-head closure for a circular linked queue", () => {
+    const trace = createQueueTrace("circular-linked-queue", 4, [], [
+      { type: "enqueue", value: 7 }, { type: "enqueue", value: 8 }, { type: "dequeue" },
+    ]);
+    expect(trace.finalModel.items.map((item) => item.value)).toEqual([8]);
+    expect(trace.finalModel.nodes[0].nextId).toBe(trace.finalModel.headId);
+    expect(trace.finalModel.tailId).toBe(trace.finalModel.headId);
+  });
+
+  it("supports deque operations at both ends", () => {
+    const trace = createQueueTrace("deque", 5, [], [
+      { type: "push-back", value: 2 }, { type: "push-front", value: 1 },
+      { type: "push-back", value: 3 }, { type: "pop-back" }, { type: "pop-front" },
+    ]);
+    expect(trace.finalModel.items.map((item) => item.value)).toEqual([2]);
+  });
+
+  it("removes highest priority first and preserves FIFO order for ties", () => {
+    const trace = createQueueTrace("priority-queue", 5, [], [
+      { type: "enqueue", value: 10, priority: 2 },
+      { type: "enqueue", value: 11, priority: 2 },
+      { type: "enqueue", value: 20, priority: 5 },
+      { type: "dequeue" },
+    ]);
+    expect(trace.events.filter((event) => event.type === "dequeue").map((event) => event.value)).toEqual([20]);
+    expect(trace.finalModel.items.map((item) => item.value)).toEqual([10, 11]);
+  });
+
+  it("supports two queues sharing one bounded storage pool", () => {
+    const trace = createQueueTrace("multiple-queues", 3, [], [
+      { type: "enqueue", value: 1, queueId: 0 },
+      { type: "enqueue", value: 9, queueId: 1 },
+      { type: "enqueue", value: 2, queueId: 0 },
+      { type: "enqueue", value: 8, queueId: 1 },
+      { type: "dequeue", queueId: 1 },
+    ]);
+    expect(trace.events.some((event) => event.type === "overflow")).toBe(true);
+    expect(trace.finalModel.queues[0].map((item) => item.value)).toEqual([1, 2]);
+    expect(trace.finalModel.queues[1].map((item) => item.value)).toEqual([]);
+    expect(trace.finalModel.size).toBe(2);
+  });
+
+  it("rejects deque operations on a FIFO queue and invalid queue identifiers", () => {
+    expect(() => createQueueTrace("linear-array-queue", 4, [], [{ type: "pop-back" }])).toThrow(/selected queue/);
+    expect(() => createQueueTrace("multiple-queues", 4, [], [{ type: "enqueue", value: 1, queueId: 2 }])).toThrow(/identifier/);
   });
 });

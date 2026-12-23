@@ -1,0 +1,167 @@
+# Queues, Circular Queues, Deques and Priority Queues
+
+## 1. Queue ADT and FIFO
+
+A queue inserts items at the rear and removes them from the front. It follows **First In, First Out (FIFO)**. The earliest item enqueued is the next one dequeued.
+
+Core operations:
+- `enqueue(x)`: insert x at the rear.
+- `dequeue()`: remove and return the front item.
+- `front()`: inspect the front without removing it.
+- `isEmpty()` and `size()`.
+
+Underflow occurs when removing or inspecting an empty queue. Overflow occurs when a bounded representation has no free slot.
+
+## 2. Linear array queue and false overflow
+
+A simple array queue tracks front and rear indices. Dequeue advances front but does not move the remaining elements. Once rear reaches the final array index, a later enqueue can fail even when earlier slots are empty. This is **false overflow**.
+
+Shifting every remaining item after each dequeue avoids false overflow but makes dequeue Θ(n). A circular queue solves the wasted-prefix problem with modular indexing.
+
+## 3. Circular array queue
+
+For capacity C, the next position wraps around:
+\[
+next(i)=(i+1)\bmod C
+\]
+Maintain either an explicit size or a carefully defined empty/full convention. With an explicit size:
+- Empty when size = 0.
+- Full when size = C.
+- Enqueue writes at (front + size) mod C, then increments size.
+- Dequeue reads front, advances front modulo C, then decrements size.
+
+```c
+#include <stdbool.h>
+#include <stddef.h>
+
+#define QUEUE_CAPACITY 100
+
+typedef struct {
+    int data[QUEUE_CAPACITY];
+    size_t front;
+    size_t size;
+} CircularQueue;
+
+void queue_init(CircularQueue *q) {
+    q->front = 0;
+    q->size = 0;
+}
+
+bool enqueue(CircularQueue *q, int value) {
+    if (q == NULL || q->size == QUEUE_CAPACITY) return false;
+    size_t rear = (q->front + q->size) % QUEUE_CAPACITY;
+    q->data[rear] = value;
+    ++q->size;
+    return true;
+}
+
+bool dequeue(CircularQueue *q, int *removed) {
+    if (q == NULL || removed == NULL || q->size == 0) return false;
+    *removed = q->data[q->front];
+    q->front = (q->front + 1) % QUEUE_CAPACITY;
+    --q->size;
+    return true;
+}
+```
+
+Both enqueue and dequeue are Θ(1). The modulo operation wraps indices without shifting values.
+
+## 4. Linked circular queue
+
+A linked queue can maintain a tail pointer, with front equal to tail->next. Enqueue inserts after tail and moves tail to the new node. Dequeue removes tail->next. For a one-node queue, the node points to itself; after removal, tail becomes NULL.
+
+```c
+typedef struct QueueNode {
+    int value;
+    struct QueueNode *next;
+} QueueNode;
+
+bool circular_enqueue(QueueNode **tail, int value) {
+    if (tail == NULL) return false;
+    QueueNode *node = malloc(sizeof *node);
+    if (node == NULL) return false;
+    node->value = value;
+    if (*tail == NULL) node->next = node;
+    else {
+        node->next = (*tail)->next;
+        (*tail)->next = node;
+    }
+    *tail = node;
+    return true;
+}
+
+bool circular_dequeue(QueueNode **tail, int *removed) {
+    if (tail == NULL || *tail == NULL || removed == NULL) return false;
+    QueueNode *front = (*tail)->next;
+    *removed = front->value;
+    if (front == *tail) *tail = NULL;
+    else (*tail)->next = front->next;
+    free(front);
+    return true;
+}
+```
+
+Include stdlib.h for allocation and free. A production implementation must also provide a destroy operation and protect the queue invariant if allocation fails.
+
+## 5. Multiple queues sharing one array
+
+A fixed split wastes capacity when one queue is full and the other is empty. A more flexible representation shares an array of values and a next-index array among K queues:
+- front[q] and rear[q] identify each queue's first and last occupied indices.
+- next[i] links elements within a queue.
+- free stores the first unused index.
+- Enqueue removes one index from the free list and appends it to the selected queue.
+- Dequeue removes the front index and returns it to the free list.
+
+This representation supports multiple independent FIFO queues while allowing them to share unused slots. The implementation must reject invalid queue identifiers and handle a free list with no available index.\n\n```text\nENQUEUE(q, x):\n    if free == -1: report overflow\n    i = free\n    free = next[i]\n    value[i] = x\n    next[i] = -1\n    if front[q] == -1: front[q] = i\n    else: next[rear[q]] = i\n    rear[q] = i\n\nDEQUEUE(q):\n    if front[q] == -1: report underflow\n    i = front[q]\n    front[q] = next[i]\n    if front[q] == -1: rear[q] = -1\n    next[i] = free\n    free = i\n    return value[i]\n@@FENCE@@
+
+## 6. Deque
+
+A double-ended queue (deque) supports insertion and deletion at both ends:
+- insertFront and deleteFront
+- insertRear and deleteRear
+
+A circular array or doubly linked list can implement both ends in Θ(1). A singly linked list does not support deletion at the tail in Θ(1) unless additional structure is maintained.
+
+Deques can model both queue-like and stack-like behaviour. Restricting operations to one end gives a stack; inserting at one end and deleting at the other gives a queue.
+
+## 7. Priority queue
+
+A priority queue removes the item with the highest priority rather than the oldest item. Define the priority convention and tie policy explicitly. In this course's practical, larger numeric priority means higher priority, and equal priorities preserve FIFO order.
+
+A sorted-array implementation inserts in O(n) and removes the highest-priority item in O(1). A binary heap can support insertion and removal in O(log n); the core DSA course already provides a binary heap and priority-queue lab that can be reused for deeper heap-based analysis.
+
+## 8. Complexity comparison
+
+| Operation | Linear array queue | Circular array queue | Linked circular queue | Deque | Sorted-array priority queue |
+|---|---:|---:|---:|---:|---:|
+| Enqueue / insert | Θ(1) until false overflow | Θ(1) | Θ(1) | Θ(1) at either end with suitable representation | O(n) |
+| Dequeue / remove | Θ(1), but may waste prefix | Θ(1) | Θ(1) | Θ(1) at either end | O(1) |
+| Peek | Θ(1) | Θ(1) | Θ(1) | Θ(1) | Θ(1) |
+| Storage | Θ(C) | Θ(C) | Θ(n) plus links | Θ(C) or Θ(n) | Θ(n) |
+
+## 9. Correctness invariants and edge cases
+
+- Queue order is FIFO except where priority semantics explicitly override it.
+- front identifies the oldest item in a normal queue.
+- Circular array occupancy equals size and all occupied slots are reachable by modular traversal.
+- A non-empty circular linked queue satisfies tail->next == front.
+- Empty means front and rear are both absent (or size is zero under the chosen convention).
+- Deque mutations preserve both endpoint references.
+- Multiple queues never allocate an index already owned by another queue.
+- Priority removal respects the documented ordering and tie policy.
+
+Test empty/singleton transitions, wrap-around, false overflow, full buffer, repeated enqueue/dequeue, deque operations at both ends, equal priorities, and one shared queue consuming the entire pool.
+
+## 10. Practice and assessment
+
+1. Trace a linear queue until rear reaches the last slot, dequeue twice, then explain why the next enqueue can still fail.
+2. Derive circular queue indices for capacity 5 after three enqueues, two dequeues and four further enqueues.
+3. Implement a circular linked queue using only a tail pointer and prove the one-node case.
+4. Describe the free-list updates for two queues sharing one array.
+5. Compare deque implementations using a circular array and a doubly linked list.
+6. Explain why a sorted-array priority queue has O(n) insertion and why a binary heap improves it.
+
+## Further reading
+- Weiss, Data Structures and Algorithm Analysis in C, queues and priority queues.
+- Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms, heaps and priority queues.
+- IGNOU BCA_NEW Programme Guide, MCS-208 Unit 5.

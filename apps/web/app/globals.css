@@ -1930,3 +1930,23 @@ button {
 .ignou-skip-level > div span.is-focused { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent); }
 .ignou-skip-level em { color: var(--color-muted); font-size: 11px; }
 @media (max-width: 680px) { .ignou-skip-level { grid-template-columns: 66px minmax(0,1fr); } .ignou-list-operation-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* M29 IGNOU stack and queue ADT practicals */
+.ignou-stack-array, .ignou-queue-slots { display: flex; flex-wrap: wrap; align-items: stretch; gap: 7px; margin: 18px 0; }
+.ignou-stack-array > div, .ignou-queue-slots > div { position: relative; display: grid; min-width: 62px; min-height: 76px; place-content: center; gap: 5px; padding: 10px 6px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-surface-muted); text-align: center; }
+.ignou-stack-array > div.is-filled, .ignou-queue-slots > div.is-filled { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.ignou-stack-array small, .ignou-queue-slots small { color: var(--color-muted); font: 10px var(--font-mono); }
+.ignou-stack-array strong, .ignou-queue-slots strong { font: 700 16px var(--font-mono); }
+.ignou-stack-array em, .ignou-queue-slots em { color: var(--color-accent); font-size: 9px; font-style: normal; font-weight: 700; }
+.ignou-stack-linked, .ignou-queue-linked, .ignou-queue-items { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 100px; margin: 18px 0; padding: 14px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-muted); }
+.ignou-stack-linked-node, .ignou-queue-linked > div, .ignou-queue-items > div { display: grid; min-width: 70px; gap: 6px; padding: 12px; border: 1px solid var(--color-border-strong); border-radius: 7px; background: var(--color-surface); text-align: center; }
+.ignou-stack-linked-node strong, .ignou-queue-linked > div strong, .ignou-queue-items > div strong { font: 700 16px var(--font-mono); }
+.ignou-stack-linked-node small, .ignou-queue-linked > div small, .ignou-queue-items > div small { color: var(--color-muted); font-size: 10px; }
+.ignou-queue-linked > p, .ignou-multiple-queues > p { flex-basis: 100%; color: var(--color-muted); font-size: 11px; }
+.ignou-multiple-queues { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 18px 0; }
+.ignou-multiple-queues > div { min-height: 100px; padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-muted); }
+.ignou-multiple-queues h3 { margin: 0 0 10px; font-size: 13px; }
+.ignou-multiple-queues > div > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.ignou-multiple-queues span { display: grid; min-width: 40px; min-height: 34px; place-items: center; border: 1px solid var(--color-border-strong); border-radius: 6px; background: var(--color-surface); font: 700 12px var(--font-mono); }
+.ignou-multiple-queues em { color: var(--color-muted); font-size: 11px; }
+@media(max-width:680px){.ignou-multiple-queues{grid-template-columns:1fr}}

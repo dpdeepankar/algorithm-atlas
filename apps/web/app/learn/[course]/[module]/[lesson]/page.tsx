@@ -41,6 +41,8 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "ignou-mcs208-u03-list-adt-array": [{ label: "List representations and pointer operations", href: "/labs/ignou-linked-lists" }],
   "ignou-mcs208-u03-linked-list-variants": [{ label: "List representations and pointer operations", href: "/labs/ignou-linked-lists" }],
   "ignou-mcs208-u03-skip-lists": [{ label: "Skip-list search, insertion and deletion", href: "/labs/ignou-skip-list" }],
+  "ignou-mcs208-u04-stacks": [{ label: "Stack ADT and multiple stacks", href: "/labs/ignou-stacks" }],
+  "ignou-mcs208-u05-queues": [{ label: "Queues, circular queues and deques", href: "/labs/ignou-queues" }],
 };
 
 function findLesson(params: RouteParams) {
