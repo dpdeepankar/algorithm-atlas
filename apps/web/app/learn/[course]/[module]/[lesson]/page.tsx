@@ -13,6 +13,7 @@ import { curriculumRegistries, getCurriculumRegistry } from "@/lib/curriculum";
 type RouteParams = { course: string; module: string; lesson: string };
 
 const relatedLabs: Record<string, { label: string; href: string }[]> = {
+  "ignou-mcs208-u01-analysis": [{ label: "Algorithm analysis and operation counts", href: "/labs/ignou-complexity-analysis" }],
   "dsa-lesson-ds05": [{ label: "interactive Singly Linked List", href: "/labs/linked-list" }],
   "dsa-lesson-ds04": [{ label: "Naive substring search", href: "/labs/string-search" }],
   "dsa-lesson-f08": [{ label: "Linear Search", href: "/labs/linear-search" }, { label: "Binary Search", href: "/labs/binary-search" }],
