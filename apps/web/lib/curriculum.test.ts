@@ -78,8 +78,9 @@ describe("DSA curriculum", () => {
     expect(labManifest.sessions[8].officialManualExercises).toHaveLength(5);
     expect(syllabusMap.units[6].lessonIds).toHaveLength(3);
     expect(syllabusMap.units[7].lessonIds).toHaveLength(4);
-    expect(syllabusMap.units[7].reusedLessonIds).toContain("gr04-breadth-first-search");
-    expect(syllabusMap.units[7].reusedLessonIds).toContain("go09-kruskal-s-algorithm");
+    expect(syllabusMap.units[7].reusedLessonIds).toContain("dsa-lesson-gr04");
+    expect(syllabusMap.units[7].reusedLessonIds).toContain("dsa-lesson-go09");
+    expect(syllabusMap.units[7].reusedLessonIds.every((id) => dsaRegistry.lessons.some((lesson) => lesson.id === id))).toBe(true);
     expect(labManifest.sessions[15]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/breadth-first-search" });
     expect(labManifest.sessions[16]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/strongly-connected-components" });
     expect(labManifest.sessions[17]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/dijkstra" });
