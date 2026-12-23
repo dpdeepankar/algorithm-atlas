@@ -43,7 +43,7 @@ describe("DSA curriculum", () => {
     expect(labManifest.sessions.filter((session) => session.track === "Algorithms")).toHaveLength(10);
     expect(labManifest.sessions[0]).toMatchObject({ status: "in-progress", labPath: "/labs/ignou-array-memory" });
     expect(labManifest.sessions[10]).toMatchObject({ status: "in-progress", labPath: "/labs/ignou-complexity-analysis" });
-    expect(labManifest.sessions.slice(1).every((session) => session.status === "planned")).toBe(true);
+    expect(labManifest.sessions.filter((session, index) => index !== 0 && index !== 10).every((session) => session.status === "planned")).toBe(true);
   });
 
   it("keeps the original DSA route namespace unchanged", () => {
