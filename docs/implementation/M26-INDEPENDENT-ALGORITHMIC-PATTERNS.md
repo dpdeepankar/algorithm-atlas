@@ -26,3 +26,9 @@ The index covers two pointers; sliding windows; prefix sums and difference array
 ## Audit boundaries
 
 Browser-local progress is not cross-device or account-synchronised. Pattern recognition is not a correctness proof. Complexity fields state broad bounds and must be interpreted with the model and preconditions in each record.
+
+## Exact PR checkpoint
+
+- PR #46 head before this documentation checkpoint: `ec09081034453cd5127e071d09a3e62ca441aa84`.
+- The PR is open and mergeable; CI workflow run has not yet been returned by the Actions lookup.
+- Do not merge until the exact final head has a successful complete CI run, including Playwright.
