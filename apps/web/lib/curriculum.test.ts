@@ -58,6 +58,8 @@ describe("DSA curriculum", () => {
     expect(syllabusMap.units[4].lessonIds).toEqual(["ignou-mcs208-u05-queues"]);
     expect(labManifest.sessions.slice(4, 9).every((session) => session.status === "in-progress")).toBe(true);
     expect(syllabusMap.units[5].lessonIds).toHaveLength(2);
+    expect(syllabusMap.units[5].reusedLessonIds).toContain("tr03-tree-traversals");
+    expect(labManifest.sessions[8].reusedLessonIds).toContain("tr05-bst-deletion-and-complexity");
     expect(labManifest.sessions[7].labPath).toBe("/labs/ignou-tree-traversals");
     expect(labManifest.sessions[8].labPath).toBe("/labs/binary-search-tree");
     expect(labManifest.sessions.filter((session, index) => index !== 0 && index !== 1 && index !== 2 && index !== 3 && index !== 4 && index !== 5 && index !== 6 && index !== 7 && index !== 8 && index !== 10).every((session) => session.status === "planned")).toBe(true);
