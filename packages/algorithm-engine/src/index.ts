@@ -32,3 +32,6 @@ export * from "./tree-traversal";
 export * from "./strongly-connected-components";
 export * from "./multi-key-sorting";
 export * from "./external-sorting";
+
+export * from "./scapegoat-tree";
+export * from "./binary-trie";
