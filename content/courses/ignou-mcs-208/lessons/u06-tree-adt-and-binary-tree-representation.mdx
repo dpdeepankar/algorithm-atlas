@@ -1,0 +1,110 @@
+# Tree ADT and Binary Tree Representation
+
+## 1. Tree ADT
+
+A tree represents hierarchical relationships. A rooted tree has one root; every other node has exactly one parent. A node may have zero or more children. The Tree ADT specifies operations such as finding the root, enumerating children, testing whether a node is a leaf, and traversing the structure.
+
+Core terminology:
+- **Root:** node with no parent.
+- **Parent / child:** immediate predecessor / successor in the hierarchy.
+- **Leaf:** node with no children.
+- **Sibling:** nodes with the same parent.
+- **Depth:** number of edges from root to node.
+- **Height:** maximum number of edges from a node down to a leaf.
+- **Subtree:** a node together with all descendants.
+
+For a finite tree with n nodes, there are n−1 edges. A tree is connected and acyclic, so exactly one simple path connects any two nodes.
+
+## 2. Binary trees
+
+A binary tree gives each node two ordered child positions: left and right. Each position may be empty. Left and right are not interchangeable: swapping them changes the ordered binary tree.
+
+Common forms:
+- **Full:** every node has zero or two children.
+- **Complete:** all levels except possibly the last are full; the last is filled left to right.
+- **Perfect:** every internal node has two children and all leaves share one depth.
+- **Skewed:** nodes form a chain with one child at each internal node.
+
+A binary search tree is a binary tree with an additional key-ordering invariant. Not every binary tree is a BST.
+
+## 3. Linked-node representation
+
+A linked representation stores each node separately and connects child references. It supports sparse shapes without reserving empty array slots.
+
+```c
+#include <stdlib.h>
+
+typedef struct TreeNode {
+    int data;
+    struct TreeNode *left;
+    struct TreeNode *right;
+} TreeNode;
+
+TreeNode *create_node(int value) {
+    TreeNode *node = malloc(sizeof *node);
+    if (node == NULL) return NULL;
+    node->data = value;
+    node->left = NULL;
+    node->right = NULL;
+    return node;
+}
+```
+
+The root pointer identifies the whole tree. A null child pointer means that child position is absent. The owner of the root must eventually free every reachable node, typically using postorder destruction so children are released before their parent.
+
+## 4. Array representation
+
+For a complete binary tree stored from index zero:
+- left child of i: 2i + 1
+- right child of i: 2i + 2
+- parent of i > 0: floor((i − 1)/2)
+
+This representation is compact for complete trees and is the basis of binary heaps. It wastes space for sparse or skewed trees because absent positions still occupy array indices.
+
+## 5. Height and complexity
+
+Using edge-count height h, a binary tree contains at most:
+\[
+1+2+4+\dots+2^h=2^{h+1}-1
+\]
+A perfect binary tree reaches this bound. An arbitrary binary tree with n nodes can have height n−1.
+
+Operations that follow one child per level cost O(h). This is O(log n) only when the tree height is logarithmic. A skewed tree can make the same operation Θ(n).
+
+A full traversal visits every node and therefore costs Θ(n), regardless of whether the tree is balanced.
+
+## 6. Applications
+
+- Expression trees represent arithmetic expressions; postorder supports evaluation.
+- Parse trees and abstract syntax trees represent programming-language structure.
+- File-system and organisation hierarchies model parent-child relationships.
+- Decision trees represent branching decisions.
+- Heaps use complete binary-tree shape for priority operations.
+- BSTs use an ordering invariant for ordered lookup and updates.
+
+The representation must match the operations. A parse tree needs ordered child positions; a heap needs complete shape; a BST needs a global key-ordering invariant.
+
+## 7. Correctness invariants and failure modes
+
+- Every non-root node has exactly one parent.
+- A child reference must point to a valid node.
+- No node may be its own ancestor.
+- Root has no parent.
+- A binary node has at most one left and one right child.
+- Do not confuse full, complete and perfect.
+- Do not assume a tree is balanced or ordered.
+- Define whether height counts edges or nodes.
+
+## 8. Practice and assessment
+
+1. Draw a full, complete, perfect and skewed binary tree and explain why the terms differ.
+2. Calculate parent and child array indices for positions 0, 3 and 6.
+3. Implement node allocation and recursive tree destruction in C.
+4. Derive the maximum-node formula for height h.
+5. Choose linked-node or array representation for a sparse expression tree and a complete heap.
+6. Explain why a tree-shaped structure does not imply O(log n) lookup.
+
+## Further reading and reuse
+
+- The [Data Structures & Algorithms course](/courses/dsa) already contains deeper lessons on tree fundamentals, binary trees, traversals and BST ordering. MCS-208 reuses those conceptual foundations while this unit adds the C representation and implementation emphasis.
+- IGNOU BCA_NEW Programme Guide, MCS-208 Unit 6.

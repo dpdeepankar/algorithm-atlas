@@ -27,3 +27,5 @@ export * from "./complexity-analysis";
 export * from "./list-structures";
 
 export * from "./adt-structures";
+
+export * from "./tree-traversal";

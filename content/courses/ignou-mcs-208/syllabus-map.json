@@ -109,8 +109,18 @@
         "Applications"
       ],
       "milestone": "M30",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u06-tree-adt",
+        "ignou-mcs208-u06-traversals"
+      ],
+      "reusedLessonIds": [
+        "tr01-tree-fundamentals",
+        "tr02-binary-trees",
+        "tr03-tree-traversals",
+        "tr04-binary-search-trees",
+        "tr05-bst-deletion-and-complexity"
+      ]
     },
     {
       "unit": 7,

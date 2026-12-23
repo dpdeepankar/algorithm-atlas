@@ -9,7 +9,8 @@
       "mcs208-domain-foundations",
       "mcs208-domain-representation",
       "mcs208-domain-lists",
-      "mcs208-domain-stacks-queues"
+      "mcs208-domain-stacks-queues",
+      "mcs208-domain-trees"
     ]
   },
   "domains": [
@@ -47,6 +48,15 @@
       "title": "Stacks and queues",
       "description": "Stack and queue ADTs, array and linked representations, multiple stacks/queues, circular queues, deques and priority queues.",
       "sequence": 4,
+      "level": "Core"
+    },
+    {
+      "id": "mcs208-domain-trees",
+      "courseId": "ignou-mcs-208",
+      "slug": "trees-and-traversals",
+      "title": "Trees and traversals",
+      "description": "Tree ADT, binary-tree representations, recursive and iterative traversals, and BST operations.",
+      "sequence": 5,
       "level": "Core"
     }
   ],
@@ -138,6 +148,24 @@
         "Circular queues",
         "Priority queues",
         "Deque"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-06",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-trees",
+      "slug": "unit-6-trees",
+      "title": "Unit 6 — Trees",
+      "description": "Represent binary trees and derive recursive, iterative and level-order traversals.",
+      "sequence": 1,
+      "level": "Core",
+      "topicLabels": [
+        "Tree ADT",
+        "Tree implementation",
+        "Binary trees",
+        "Recursive traversals",
+        "Non-recursive traversals",
+        "Tree applications"
       ]
     }
   ],
@@ -296,6 +324,51 @@
         "ignou-mcs208-u04-stacks"
       ],
       "contentPath": "courses/ignou-mcs-208/lessons/u05-queues-deques-and-priority-queues.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u06-tree-adt",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-trees",
+      "moduleId": "mcs208-module-unit-06",
+      "slug": "tree-adt-and-binary-tree-representation",
+      "title": "Tree ADT and Binary Tree Representation",
+      "summary": "Define tree terminology and invariants, compare linked and array representations, and implement binary-tree nodes in C.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "mcs208-tree-adt",
+        "mcs208-binary-tree",
+        "mcs208-tree-representation"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u05-queues"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u06-tree-adt-and-binary-tree-representation.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u06-traversals",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-trees",
+      "moduleId": "mcs208-module-unit-06",
+      "slug": "recursive-and-iterative-tree-traversals",
+      "title": "Recursive and Iterative Binary Tree Traversals",
+      "summary": "Derive preorder, inorder, postorder and level-order traversal, then compare recursive calls with explicit stacks and queues.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "mcs208-preorder",
+        "mcs208-inorder",
+        "mcs208-postorder",
+        "mcs208-level-order"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u06-tree-adt"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u06-recursive-and-iterative-tree-traversals.mdx",
       "status": "published"
     }
   ]

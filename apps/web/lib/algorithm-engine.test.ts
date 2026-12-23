@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace, createStackTrace, createQueueTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace, createStackTrace, createQueueTrace, createTreeTraversalTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1500,5 +1500,38 @@ describe("IGNOU queue, deque and priority queue trace engine", () => {
   it("rejects deque operations on a FIFO queue and invalid queue identifiers", () => {
     expect(() => createQueueTrace("linear-array-queue", 4, [], [{ type: "pop-back" }])).toThrow(/selected queue/);
     expect(() => createQueueTrace("multiple-queues", 4, [], [{ type: "enqueue", value: 1, queueId: 2 }])).toThrow(/identifier/);
+  });
+});
+
+
+describe("IGNOU binary tree traversal engine", () => {
+  const tree = createBinarySearchTreeTrace([40, 20, 60, 10, 30, 50, 70]).finalModel;
+  const visited = (order: "preorder" | "inorder" | "postorder" | "level-order", strategy: "recursive" | "iterative") =>
+    createTreeTraversalTrace(tree, order, strategy).events
+      .filter((event) => event.type === "visit-node")
+      .map((event) => tree.nodes.find((node) => node.id === event.focus.nodeIds?.[0])?.value);
+
+  it("produces the correct recursive depth-first traversal orders", () => {
+    expect(visited("preorder", "recursive")).toEqual([40, 20, 10, 30, 60, 50, 70]);
+    expect(visited("inorder", "recursive")).toEqual([10, 20, 30, 40, 50, 60, 70]);
+    expect(visited("postorder", "recursive")).toEqual([10, 30, 20, 50, 70, 60, 40]);
+  });
+
+  it("matches iterative DFS with recursive traversal for all DFS orders", () => {
+    for (const order of ["preorder", "inorder", "postorder"] as const) {
+      expect(visited(order, "iterative")).toEqual(visited(order, "recursive"));
+    }
+  });
+
+  it("uses FIFO level order and rejects recursive level order", () => {
+    expect(visited("level-order", "iterative")).toEqual([40, 20, 60, 10, 30, 50, 70]);
+    expect(() => createTreeTraversalTrace(tree, "level-order", "recursive")).toThrow(/FIFO queue/);
+  });
+
+  it("handles an empty tree and validates broken parent/child references", () => {
+    const empty = createTreeTraversalTrace({ kind: "tree", rootId: null, nodes: [] }, "preorder", "recursive");
+    expect(empty.events.filter((event) => event.type === "visit-node")).toHaveLength(0);
+    expect(empty.events.at(-1)?.type).toBe("complete");
+    expect(() => createTreeTraversalTrace({ kind: "tree", rootId: "root", nodes: [{ id: "root", value: 1, parentId: null, leftId: "missing", rightId: null }] }, "inorder")).toThrow(/missing left child/);
   });
 });
