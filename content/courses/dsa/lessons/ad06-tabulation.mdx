@@ -31,3 +31,19 @@ Wrong loop direction, uninitialised boundaries, overwriting dependencies, and co
 ## References
 
 CLRS, *Introduction to Algorithms*; MIT 6.006 dynamic programming lectures; Kleinberg and Tardos, *Algorithm Design*.
+
+## Small edit-distance table trace
+
+Convert A = "ab" to B = "ac". The table uses prefixes, so row i and column j refer to the first i and j characters.
+
+| i,j | 0 | 1:a | 2:ac |
+|---|---:|---:|---:|
+| 0: empty A | 0 | 1 | 2 |
+| 1:a | 1 | 0 | 1 |
+| 2:ab | 2 | 1 | 1 |
+
+The cell dp[1][1] is zero because the prefixes "a" and "a" match. At dp[2][2], the final characters b and c differ, so the candidates are delete: dp[1][2]+1=2, insert: dp[2][1]+1=2, replace: dp[1][1]+1=1. The minimum is 1. The trace makes the boundary initialisation and all three predecessor directions concrete.
+
+## Deriving the tabulation order
+
+For edit distance, each state (i,j) depends only on (i−1,j), (i,j−1), and (i−1,j−1). Lexicographic row-major order is topological because the first dependency is in an earlier row, the second is an earlier column in the current row, and the diagonal is in an earlier row and column. This is a proof of the loop order. A recurrence that also depends on (i+1,j) would invalidate this order and require a different traversal or a reformulated state.

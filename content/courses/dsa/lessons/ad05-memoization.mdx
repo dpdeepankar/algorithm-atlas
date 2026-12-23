@@ -35,3 +35,13 @@ Common defects include missing dimensions in the key, using a sentinel that coll
 ## References
 
 CLRS, *Introduction to Algorithms*; MIT 6.006 dynamic programming lectures; Sedgewick and Wayne, *Algorithms*.
+
+## Exact work accounting for memoized recursion
+
+For a memoized recurrence, let S be the set of states actually reached from the requested start state and E the dependency edges examined from those states. If each state body does constant non-recursive work, the running time is O(|S|+|E|), plus the cost of cache operations. For grid paths, each state has at most two outgoing edges, so |E|≤2|S| and the bound is O(|S|), at most O(RC). For Fibonacci, S contains n+1 states and E is linear in n, giving O(n) time.
+
+The phrase “each state once” refers to computing the body once after a cache miss. A state can be requested by many parents; those later requests should return the cached result in expected O(1) hash-table time. If the key is expensive to hash or compare, include that cost. Recursive stack depth is governed by the longest dependency path, not by the total number of states.
+
+## A concrete cache-key counterexample
+
+Suppose a path-counting function is changed to accept a boolean diagonalAllowed, but the cache key still contains only (row,column). The same coordinate can now have different answers depending on whether diagonal moves are allowed. A result computed under one setting is invalid under the other. The correct key is (row,column,diagonalAllowed), or the cache must be scoped to one fixed setting. This is the practical test for a complete key: can any omitted input change legal transitions or the objective?
