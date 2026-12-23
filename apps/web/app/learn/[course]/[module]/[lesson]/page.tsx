@@ -38,6 +38,9 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "dsa-lesson-go08": [{ label: "Prim and Kruskal", href: "/labs/minimum-spanning-tree" }],
   "dsa-lesson-go09": [{ label: "Prim and Kruskal", href: "/labs/minimum-spanning-tree" }],
   "ignou-mcs208-u02-arrays-pointers-structures": [{ label: "Array memory and sparse representation", href: "/labs/ignou-array-memory" }],
+  "ignou-mcs208-u03-list-adt-array": [{ label: "List representations and pointer operations", href: "/labs/ignou-linked-lists" }],
+  "ignou-mcs208-u03-linked-list-variants": [{ label: "List representations and pointer operations", href: "/labs/ignou-linked-lists" }],
+  "ignou-mcs208-u03-skip-lists": [{ label: "Skip-list search, insertion and deletion", href: "/labs/ignou-skip-list" }],
 };
 
 function findLesson(params: RouteParams) {
