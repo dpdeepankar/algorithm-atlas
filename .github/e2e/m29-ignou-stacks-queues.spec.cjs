@@ -30,10 +30,10 @@ test.describe("M29 IGNOU BCA_NEW stacks and queues", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Queues, circular queues, deques and priority queues" })).toBeVisible();
     await expect(page.getByRole("group", { name: "Queue array slots" })).toBeVisible();
     await page.locator('select[aria-label="Queue representation"]').selectOption("priority-queue");
-    await expect(page.getByRole("group", { name: "IGNOU Queues, Deques & Priority Queues contents" })).toBeVisible();
+    await expect(page.getByRole("group", { name: "Priority queue contents" })).toBeVisible();
     await page.getByRole("button", { name: "Enqueue by priority" }).click();
     await page.getByRole("button", { name: /Play/ }).click();
-    await expect(page.getByText(/Enqueue 10 at the rear/)).toBeVisible();
+    await expect(page.getByText(/Insert 10 by descending priority/)).toBeVisible();
   });
 
   test("multiple queues expose independent FIFO fronts over shared capacity", async ({ page }) => {
