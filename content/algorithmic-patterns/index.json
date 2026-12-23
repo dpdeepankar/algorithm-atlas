@@ -446,10 +446,11 @@
         "Solve a subset-state problem with bitmask DP and analyse its 2^n state-space limit."
       ],
       "theoryLessonIds": [
+        "dsa-lesson-bit-manipulation",
         "dsa-lesson-f02",
         "dsa-lesson-ad07"
       ],
-      "scopeNote": "The current DSA theory sequence provides mathematical foundations and bitmask-oriented DP optimisation, but does not yet contain a dedicated lesson for bitwise operators, bit tricks, or subset enumeration. Treat these links as prerequisite context, not complete bit-manipulation coverage."
+      "scopeNote": "A dedicated DSA theory lesson now teaches fixed-width representations, bitwise operators, masks, subset enumeration and bitmask DP. The mathematical foundations and DP lessons remain supporting prerequisites."
     },
     {
       "id": "AP-TR-18",
