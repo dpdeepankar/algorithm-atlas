@@ -1950,3 +1950,15 @@ button {
 .ignou-multiple-queues span { display: grid; min-width: 40px; min-height: 34px; place-items: center; border: 1px solid var(--color-border-strong); border-radius: 6px; background: var(--color-surface); font: 700 12px var(--font-mono); }
 .ignou-multiple-queues em { color: var(--color-muted); font-size: 11px; }
 @media(max-width:680px){.ignou-multiple-queues{grid-template-columns:1fr}}
+
+/* M30 IGNOU binary-tree traversal lab */
+.ignou-tree-node-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap: 8px; margin: 18px 0; }
+.ignou-tree-node-card { display: grid; gap: 5px; padding: 10px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-muted); }
+.ignou-tree-node-card strong { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--color-border-strong); border-radius: 50%; background: var(--color-surface); font: 700 14px var(--font-mono); }
+.ignou-tree-node-card small { color: var(--color-muted); font-size: 10px; }
+.ignou-tree-node-card.is-focused { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.ignou-tree-visit-order { display: grid; gap: 9px; margin: 18px 0; padding: 14px; border: 1px solid var(--color-border); border-radius: 8px; }
+.ignou-tree-visit-order > strong { font-size: 12px; }
+.ignou-tree-visit-order > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.ignou-tree-visit-order span { display: grid; min-width: 36px; min-height: 32px; place-items: center; border: 1px solid var(--color-border-strong); border-radius: 6px; background: var(--color-surface-muted); font: 700 12px var(--font-mono); }
+.ignou-tree-visit-order em { color: var(--color-muted); font-size: 11px; }
