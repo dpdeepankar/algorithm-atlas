@@ -1,0 +1,97 @@
+# Shortest-Path Algorithms
+
+Shortest-path algorithms minimise the sum of edge weights along a route. The right algorithm is determined by the graph's weight constraints and structure, not by which implementation looks shortest.
+
+## 1. Formal problem
+
+For a weighted directed graph (G=(V,E,w)), the cost of a path (P=(v_0,\ldots,v_k)) is
+
+[
+w(P)=\sum_{i=0}^{k-1}w(v_i,v_{i+1}).
+]
+
+For a source (s), (\delta(s,v)) is the minimum cost of a path from (s) to (v). An unreachable vertex has distance infinity.
+
+A negative edge is not itself a negative cycle. A negative cycle reachable from the source makes shortest-walk cost unbounded below for vertices reachable after that cycle.
+
+## 2. Relaxation: the shared operation
+
+Each algorithm maintains a distance estimate (d[v]) and usually a predecessor (pred[v]). Initially (d[s]=0) and all other estimates are infinity.
+
+For edge (u\to v) with weight (w(u,v)), relaxation checks:
+
+[
+d[u]+w(u,v)<d[v].
+]
+
+If true, update (d[v]) and (pred[v]). A finite estimate must correspond to an actual discovered route; the algorithm's strategy determines when estimates become final.
+
+## 3. Dijkstra: non-negative edge weights
+
+Dijkstra repeatedly settles the unsettled vertex with the smallest tentative distance, then relaxes its outgoing edges. A min-priority queue supports efficient selection.
+
+Its greedy proof relies on every edge having non-negative weight. Once the smallest tentative label is selected, extending a route through another unsettled vertex cannot produce a cheaper route back to the selected vertex.
+
+- Typical binary-heap implementation: (O((V+E)\log V)).
+- Space: (O(V+E)) including graph storage.
+- Precondition: every edge weight is non-negative.
+
+Using Dijkstra with a negative edge is a correctness error, not merely a slower implementation.
+
+## 4. Negative edges: Bellman-Ford
+
+Bellman-Ford relaxes every edge repeatedly. A shortest simple path has at most (V-1) edges, so (V-1) full passes are sufficient when no reachable negative cycle exists. One additional pass checks whether a reachable edge can still be relaxed.
+
+- Time: (O(VE)).
+- Auxiliary space: (O(V)), excluding the graph.
+- Supports negative edge weights and detects negative cycles reachable from the chosen source.
+
+Do not report every negative cycle in the graph as relevant to a source. Unreachable negative cycles do not affect that source's distances.
+
+## 5. Acyclic graphs: topological relaxation
+
+A DAG permits a useful special case. Process vertices in topological order and relax each outgoing edge once. This works with negative as well as non-negative edge weights because a vertex is processed only after all its predecessors.
+
+- Time: (O(V+E)).
+- It requires a directed acyclic graph.
+- A directed cycle means no topological ordering exists.
+
+This is often simpler and faster than Bellman-Ford when the graph is known to be acyclic.
+
+## 6. All-pairs shortest paths: Floyd-Warshall
+
+Floyd-Warshall computes distances for every ordered vertex pair. Let (D^{(k)}[i][j]) be the best route from (i) to (j) whose intermediate vertices come from the first (k) vertices.
+
+[
+D^{(k)}[i][j]=\min\left(D^{(k-1)}[i][j],D^{(k-1)}[i][k]+D^{(k-1)}[k][j]\right).
+]
+
+For each intermediate vertex (k), compare the existing route with a route that passes through (k).
+
+- Time: (O(V^3)).
+- Space: (O(V^2)).
+- Negative edges are allowed; negative cycles make affected shortest-walk distances undefined as finite minima.
+
+Initialise diagonal entries to zero, direct edges to their minimum weight, and absent edges to infinity. Never add infinity as if it were a finite number.
+
+## 7. Algorithm selection
+
+| Graph/problem condition | Algorithm | Time |
+|---|---|---:|
+| Unweighted, one source | BFS | (O(V+E)) |
+| Non-negative weights, one source | Dijkstra | (O((V+E)\log V)) with a heap |
+| Negative weights, one source | Bellman-Ford | (O(VE)) |
+| DAG, one source | Topological relaxation | (O(V+E)) |
+| All pairs, moderate vertex count | Floyd-Warshall | (O(V^3)) |
+
+A shortest-path tree and a minimum spanning tree solve different problems. The former optimises routes from one source; the latter minimises the total weight of a network connecting all vertices.
+
+## 8. Reused core DSA theory and practicals
+
+The core DSA curriculum already derives weighted path costs, relaxation, Dijkstra, Bellman-Ford, Floyd-Warshall and topological sorting. The IGNOU track links to those lessons and reuses their deterministic labs.
+
+## References
+
+- IGNOU BCA_NEW Programme Guide, Version 2.0 (July 2026), MCS-208 Unit 8: Graphs.
+- Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, shortest-path chapters.
+- Kleinberg and Tardos, *Algorithm Design*, graph algorithms chapters.
