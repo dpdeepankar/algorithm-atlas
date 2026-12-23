@@ -35,3 +35,6 @@ Browser-local progress is not cross-device or account-synchronised. Pattern reco
 - Verified PR head: `6f0955a9bbaa22b100576bf441de01da64a6c824`; base main: `de3e7a17ebd23139d744302b329b5d92454c2827`.
 - CI run `51232727702` completed with lint, typecheck, unit tests, production build and Playwright setup successful; 98 browser tests passed and the new pattern test failed due to an ambiguous locator: `getByLabel("Mastered")` matched both the progressbar and checkbox. Corrected the test to target `getByRole("checkbox", { name: "Mastered" })`.
 - PR #46 remains open and unmerged. Re-run full CI on the corrected head; merge only after successful Playwright using the exact expected head SHA, then verify `merged_at`, squash SHA and main content.
+
+- CI run `51242104427` on head `c16c0efe84dd3b3fe0ef2b8757c7516cbaefe7dd`: lint, typecheck, unit tests, production build and 98 browser tests passed; the pattern E2E failed at theory navigation because the same `Strings` accessible link appeared three times in the rendered theory links. Corrected the test to select the first exact-name theory link; this does not change application behavior.
+- Corrective test commit: `d69821e62985508ad3ba6bcf8028475b3f3cfd04`. A fresh exact-head CI run is required before merge.
