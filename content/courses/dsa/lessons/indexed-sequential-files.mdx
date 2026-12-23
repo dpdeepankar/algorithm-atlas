@@ -37,3 +37,26 @@ A **dynamic index** changes as data changes. Insertions and deletions maintain o
 ## Practical lab
 
 Practise these concepts in the [File Organisation simulator lab](/labs/file-organization).
+
+## Worked sparse-index lookup
+
+Assume data blocks contain sorted key ranges:
+
+| Data block | Keys |
+|---|---|
+| B0 | 10, 14, 18, 22 |
+| B1 | 26, 30, 34, 38 |
+| B2 | 42, 46, 50, 54 |
+| B3 | 58, 62, 66, 70 |
+
+A sparse index stores each block's first key and pointer: (10,B0), (26,B1), (42,B2), (58,B3). To find key 50, find the greatest separator not greater than 50, which is 42, follow B2, and scan that block. To find 41, the same separator selects B1 because 26 is the greatest separator not greater than 41; scanning B1 establishes absence before the next block's first key 42. A query below 10 is rejected before reading a data block.
+
+The index invariant is not merely “keys are sorted.” Every separator must route the entire corresponding key interval to the correct data block, and pointers must remain valid after splits, merges and reorganisation. If a block's first key changes, its separator may need updating.
+
+## Overflow and maintenance
+
+When a target data block is full, an indexed-sequential design may place new records in an overflow area linked to the primary block. Lookup must inspect the primary block and its overflow chain. As the chain grows, lookup cost degrades and periodic reorganisation becomes necessary. Reorganisation rewrites records into key order and rebuilds or repairs index entries. A dynamic index instead performs local split/merge work to keep its structure current, trading more expensive mutations for bounded search paths.
+
+## Cost accounting
+
+With \(D\) data blocks and a fully cached sparse index, binary search over separators costs \(O(\log D)\) CPU comparisons and one primary data-block read, plus any overflow-chain reads. If the index occupies \(I\) disk blocks and is not cached, include the index-level reads (or the multi-level traversal) explicitly. For a range query spanning r consecutive data blocks, expect roughly r data-block reads after the first qualifying block, plus overflow reads. Indexing improves navigation; it does not eliminate the I/O required to return the requested records.
