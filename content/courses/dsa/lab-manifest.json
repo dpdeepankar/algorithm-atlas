@@ -87,15 +87,6 @@
       "status": "in-progress"
     },
     {
-      "id": "complexity-practice",
-      "title": "Loop and operation-count analysis",
-      "lessonIds": [
-        "dsa-lesson-f04"
-      ],
-      "labPath": "/labs/complexity-analysis",
-      "status": "in-progress"
-    },
-    {
       "id": "searching",
       "title": "Linear and binary search",
       "lessonIds": [
