@@ -22,6 +22,7 @@ import { IgnouLinkedListsLab } from "@/components/ignou-linked-lists-lab";
 import { IgnouSkipListLab } from "@/components/ignou-skip-list-lab";
 import { IgnouStacksLab } from "@/components/ignou-stacks-lab";
 import { IgnouQueuesLab } from "@/components/ignou-queues-lab";
+import { IgnouTreeTraversalsLab } from "@/components/ignou-tree-traversals-lab";
 import { algorithmDefinitions, getAlgorithmDefinition } from "@/lib/lab-catalog";
 import { ARRAY_GENERATOR_VERSION, generateArrayInput } from "../../../../../packages/algorithm-engine/src";
 import type { ArrayGenerationConfig, AlgorithmId } from "../../../../../packages/algorithm-engine/src";
@@ -79,6 +80,7 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
           : definition.id === "ignou-skip-list" ? <IgnouSkipListLab />
           : definition.id === "ignou-stacks" ? <IgnouStacksLab />
           : definition.id === "ignou-queues" ? <IgnouQueuesLab />
+          : definition.id === "ignou-tree-traversals" ? <IgnouTreeTraversalsLab />
           : definition.id === "breadth-first-search" || definition.id === "depth-first-search" ? <GraphTraversalLab algorithm={definition.id} />
           : <AlgorithmLab
               key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}
