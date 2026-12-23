@@ -1864,3 +1864,25 @@ button {
 .trie-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .trie-legend-node { width: 12px; height: 12px; border: 2px solid var(--color-border-strong); border-radius: 50%; }
 .trie-legend-node.is-terminal { border-color: var(--color-success); background: color-mix(in srgb, var(--color-success) 15%, var(--color-surface)); }
+
+.pattern-progress{display:grid;grid-template-columns:1fr minmax(120px,260px) auto;align-items:center;gap:18px;padding:18px;margin:24px 0}
+.pattern-progress-count{margin:5px 0;font-size:20px;font-weight:750;letter-spacing:-.03em}
+.pattern-progress-meter{height:9px;overflow:hidden;border-radius:999px;background:var(--color-surface-muted)}
+.pattern-progress-meter>span{display:block;height:100%;border-radius:inherit;background:var(--color-accent);transition:width 160ms ease}
+.pattern-search-label{display:block;margin:24px 0 7px;font-size:13px;font-weight:700}
+.pattern-search{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-surface);color:var(--color-foreground)}
+.pattern-list{display:grid;gap:16px;margin-top:18px}
+.pattern-card{padding:20px}
+.pattern-card-heading{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.pattern-card-heading h2{margin:3px 0 0;font-size:21px;letter-spacing:-.035em}
+.pattern-card p{color:var(--color-muted);font-size:13px;line-height:1.7}
+.pattern-card p strong,.pattern-theory-links strong{color:var(--color-foreground)}
+.pattern-complete{display:inline-flex;align-items:center;gap:7px;margin-left:auto;color:var(--color-muted);font-size:12px;font-weight:650;white-space:nowrap}
+.pattern-complete input{accent-color:var(--color-accent);width:16px;height:16px}
+.pattern-card details{margin-top:14px;padding:13px 15px;border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.pattern-card summary{cursor:pointer;font-size:13px;font-weight:700}
+.pattern-card details h3{margin:14px 0 6px;font-size:13px}
+.pattern-card details li{margin:7px 0;color:var(--color-muted);font-size:13px;line-height:1.6}
+.pattern-theory-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;margin-top:15px;padding-top:13px;border-top:1px solid var(--color-border);font-size:12px}
+.pattern-theory-links a{color:var(--color-accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.pattern-progress{grid-template-columns:1fr auto}.pattern-progress-meter{grid-column:1/-1;grid-row:2}.pattern-card{padding:15px}.pattern-card-heading{flex-wrap:wrap}.pattern-complete{margin-left:auto}}
