@@ -6,10 +6,10 @@ import { useMemo, useState } from "react";
 import rawCatalog from "../../../content/courses/dsa/search-catalog.json";
 import type { SearchCatalogEntry } from "../../../packages/content-engine/src/search";
 import { buildSearchDocuments, searchDocuments } from "../../../packages/content-engine/src/search";
-import { dsaRegistry, ignouRegistry } from "@/lib/curriculum";
+import { dsaRegistry } from "@/lib/curriculum";
 
 const catalog = rawCatalog as SearchCatalogEntry[];
-const documents = [...buildSearchDocuments(dsaRegistry, catalog), ...buildSearchDocuments(ignouRegistry, [])];
+const documents = buildSearchDocuments(dsaRegistry, catalog);
 const kindLabels: Record<string, string> = { course: "Course", domain: "Domain", module: "Module", lesson: "Lesson", concept: "Concept", algorithm: "Algorithm" };
 
 export function SearchExperience({ initialQuery = "" }: { initialQuery?: string }) {
