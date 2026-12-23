@@ -1,0 +1,64 @@
+# Time-Series Analysis: Components and Forecasting
+
+## What makes time-series data special?
+
+A time series is a sequence of observations ordered in time, usually at equally spaced intervals. The order matters: nearby observations may be dependent. Randomly shuffling the data destroys information about trend, seasonality and serial correlation.
+
+Common components are trend (long-run direction), seasonal variation (repeating pattern with a known calendar period), cyclical movement (longer irregular expansions and contractions) and irregular variation (unpredictable remainder).
+
+## Decomposition models
+
+An additive model is
+\[
+Y_t=T_t+S_t+C_t+I_t,
+\]
+appropriate when seasonal amplitude is roughly constant across the level. A multiplicative model is
+\[
+Y_t=T_tS_tC_tI_t,
+\]
+useful when seasonal swings scale with the level and all components are positive. A log transform can turn multiplicative structure into additive structure.
+
+## Moving averages
+
+A q-period moving average smooths short-term noise:
+\[
+MA_t=\frac{1}{q}\sum_{j=0}^{q-1}Y_{t-j}.
+\]
+For an even seasonal period, a centred moving average may be needed to align the trend estimate with a time point.
+
+### Worked example
+
+Monthly demand for four months is 10, 12, 14, 16. The 3-month moving average for month 3 (using months 1–3) is \((10+12+14)/3=12\). For month 4 it is \((12+14+16)/3=14\). These are smoothed historical values; the trailing average for month 4 can be used as a simple next-period forecast of 14, but it lags a rising trend.
+
+## Exponential smoothing
+
+Simple exponential smoothing updates a level estimate:
+\[
+L_t=\alpha Y_t+(1-\alpha)L_{t-1},\quad 0<\alpha\le1.
+\]
+A larger alpha responds faster to recent observations; a smaller alpha smooths more strongly. It is suitable when there is no systematic trend or seasonality. Holt's method adds a trend component; seasonal methods such as Holt-Winters add seasonal state.
+
+If \(\alpha=0.3\), previous level is 20 and latest actual is 24, then new level is \(0.3(24)+0.7(20)=21.2\). The one-step forecast is 21.2 under simple smoothing.
+
+## Trend estimation and forecast evaluation
+
+A linear trend can be fitted as \(\hat Y_t=a+bt\), but inspect residuals for remaining patterns. Split data chronologically into training and test periods; do not randomly split a time series. Compare forecasts using measures such as
+\[
+MAE=\frac{1}{n}\sum|Y_t-\hat Y_t|,\quad
+RMSE=\sqrt{\frac{1}{n}\sum(Y_t-\hat Y_t)^2}.
+\]
+RMSE penalises large errors more strongly. MAPE is undefined when actual values are zero and unstable near zero.
+
+A forecast should be compared with a simple baseline such as last-value or seasonal-naive forecasting. A complex model that cannot beat a baseline on held-out future data has not earned its complexity.
+
+## Assumptions and failure modes
+
+Check regular time spacing, missing periods, structural breaks, changing variance, outliers and residual autocorrelation. A trend extrapolation can fail after a policy, market or process change. Seasonal patterns require enough cycles to estimate reliably. Prediction uncertainty generally grows with forecast horizon.
+
+## Independent practice
+
+1. Classify additive versus multiplicative seasonality from a described plot.
+2. Compute a 4-period moving average.
+3. Update simple exponential smoothing for given alpha, level and observation.
+4. Explain why random train/test splitting leaks temporal information.
+5. Compare MAE and RMSE and explain MAPE's zero-value problem.

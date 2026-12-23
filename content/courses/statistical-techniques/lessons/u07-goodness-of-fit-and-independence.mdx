@@ -1,0 +1,72 @@
+# Chi-Square Goodness-of-Fit and Independence Tests
+
+## Why count-based inference is different
+
+A categorical variable records labels such as defect type, payment method or response category. The observations are counts in categories, not measured distances. A chi-square procedure asks whether the differences between observed counts and counts predicted by a null model are larger than random variation plausibly explains.
+
+The statistic is
+\[
+\chi^2=\sum_{i=1}^{k}\frac{(O_i-E_i)^2}{E_i},
+\]
+where \(O_i\) is the observed count and \(E_i\) is the expected count. Each contribution is non-negative. A large discrepancy relative to its expected count increases the statistic.
+
+## Goodness-of-fit
+
+Use goodness-of-fit when one categorical variable is compared with a fully specified probability distribution. Under \(H_0\), category \(i\) has probability \(p_i\), so \(E_i=np_i\). The expected counts must sum to \(n\).
+
+Degrees of freedom are usually \(k-1-m\), where \(m\) is the number of distribution parameters estimated from the same data. If probabilities are fully specified, \(m=0\), giving \(k-1\).
+
+### Worked example
+
+A fair six-sided die is rolled 120 times. Observed counts are 14, 18, 22, 16, 25, 25. Under fairness, each expected count is \(120/6=20\).
+
+| Face | O | E | (O−E)²/E |
+|---|---:|---:|---:|
+| 1 | 14 | 20 | 1.80 |
+| 2 | 18 | 20 | 0.20 |
+| 3 | 22 | 20 | 0.20 |
+| 4 | 16 | 20 | 0.80 |
+| 5 | 25 | 20 | 1.25 |
+| 6 | 25 | 20 | 1.25 |
+
+Thus \(\chi^2=5.50\), with \(df=5\). At the 5% level the upper-tail critical value is approximately 11.07. Since 5.50 is smaller, fail to reject fairness. This is not proof that the die is fair; the data simply do not provide sufficient evidence against the specified model.
+
+## Independence in a contingency table
+
+Use the independence test for two categorical variables measured on the same observational units. Under independence,
+\[
+E_{ij}=\frac{(\text{row total}_i)(\text{column total}_j)}{n}.
+\]
+Degrees of freedom are \((r-1)(c-1)\). Calculate each expected cell count from the margins, then sum its chi-square contribution.
+
+### Worked example
+
+Suppose a survey produces the table:
+
+| | Prefer A | Prefer B | Total |
+|---|---:|---:|---:|
+| Group 1 | 30 | 20 | 50 |
+| Group 2 | 20 | 30 | 50 |
+| Total | 50 | 50 | 100 |
+
+Every expected cell is \(50\times50/100=25\). Contributions are 1, 1, 1 and 1, so \(\chi^2=4\), \(df=1\). The 5% critical value is 3.841, so reject independence at 5%. The sample shows evidence of association, not causation.
+
+## Assumptions and checks
+
+- Data are counts of independent observational units.
+- Each unit contributes to exactly one cell.
+- Categories are mutually exclusive and collectively exhaustive.
+- Expected counts should generally be at least 5 for the usual approximation. Sparse tables may require combining defensible categories or an exact method.
+- Sampling design matters: clustered observations violate the simple independent-count model.
+
+## Common traps
+
+Do not use percentages in place of counts in the statistic. Do not confuse goodness-of-fit (one variable versus specified proportions) with independence (association between two categorical variables). A significant result does not identify which cells drive the association; inspect residuals carefully and account for multiple comparisons.
+
+## Independent practice
+
+1. A four-category model has probabilities 0.1, 0.2, 0.3 and 0.4 with n=200. Find expected counts and degrees of freedom.
+2. Explain why estimating one probability parameter changes goodness-of-fit degrees of freedom.
+3. For a 3×4 table, calculate degrees of freedom.
+4. Explain why a significant independence test does not establish causation.
+5. Identify two remedies for sparse expected cells and state their trade-offs.

@@ -1079,6 +1079,99 @@
       ],
       "contentPath": "courses/statistical-techniques/lessons/u06-paired-tests-and-variance-tests.mdx",
       "status": "published"
+    },
+    {
+      "id": "stat-lesson-u07-goodness-independence",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-07",
+      "slug": "u07-goodness-of-fit-and-independence",
+      "title": "Goodness-of-Fit and Independence Tests",
+      "summary": "Calculate expected counts, chi-square contributions and degrees of freedom for categorical data.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "stat-u07-c01",
+        "stat-u07-c02",
+        "stat-u07-c03"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u07",
+        "stat-lesson-u06-paired-variance"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u07-goodness-of-fit-and-independence.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u08-anova-worked",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "moduleId": "stat-module-08",
+      "slug": "u08-one-way-anova-worked",
+      "title": "One-Way ANOVA: Model, Assumptions and Complete Calculation",
+      "summary": "Derive and calculate between- and within-group variation, F statistics and follow-up comparisons.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "stat-u08-c01",
+        "stat-u08-c02",
+        "stat-u08-c03"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u08",
+        "stat-lesson-u07-goodness-independence"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u08-one-way-anova-worked.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u09-regression-least-squares",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "moduleId": "stat-module-09",
+      "slug": "u09-linear-regression-least-squares-inference",
+      "title": "Linear Regression: Least Squares, Interpretation and Inference",
+      "summary": "Derive least-squares coefficients, interpret fit, diagnose residuals and distinguish mean from individual prediction.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "stat-u09-c01",
+        "stat-u09-c02",
+        "stat-u09-c03"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u09",
+        "stat-lesson-u01-dispersion",
+        "stat-lesson-u06-mean-tests"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u09-linear-regression-least-squares-inference.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u10-time-series-forecasting",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "moduleId": "stat-module-10",
+      "slug": "u10-time-series-trend-seasonality-forecasting",
+      "title": "Time-Series Analysis: Components and Forecasting",
+      "summary": "Decompose trend and seasonality, calculate moving averages and smoothing forecasts, and evaluate errors chronologically.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "stat-u10-c01",
+        "stat-u10-c02",
+        "stat-u10-c03"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u10",
+        "stat-lesson-u09-regression-least-squares"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u10-time-series-trend-seasonality-forecasting.mdx",
+      "status": "published"
     }
   ]
 }
