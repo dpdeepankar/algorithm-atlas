@@ -29,6 +29,8 @@ Browser-local progress is not cross-device or account-synchronised. Pattern reco
 
 ## Exact PR checkpoint
 
-- PR #46 head before this documentation checkpoint: `ec09081034453cd5127e071d09a3e62ca441aa84`.
-- The PR is open and mergeable; CI workflow run has not yet been returned by the Actions lookup.
-- Do not merge until the exact final head has a successful complete CI run, including Playwright.
+- Initial lint correction commit: `8eb646794bfc57927c6d0f9180e576d64c311519` (replaced synchronous effect-based local progress restoration with `useSyncExternalStore`).
+- CI run `51223591955` failed in unit tests, not lint/typecheck. Exact failure: `lib/patterns.test.ts` found four records with fewer than three progressive-practice steps (`AP-PS-03`, `AP-BS-06`, `AP-MQ-08`, `AP-BM-17`).
+- Added missing progressive practice steps to all four records. First content commit: `1a2fb5285c24605ddef61ff57e330561e23d1fb7`; completion commit: `8360010762f7e73a95238d0998953a698de78bf0`.
+- Latest observed PR head: `8360010762f7e73a95238d0998953a698de78bf0`. CI for this exact head must be checked before merge.
+- PR #46 remains open and unmerged. Merge only after successful complete CI including Playwright, using the exact expected head SHA; then verify `merged_at`, squash SHA and main content.
