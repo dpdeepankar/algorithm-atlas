@@ -1,0 +1,82 @@
+# DSA Lesson-Depth and Prerequisite Audit
+
+**Audit baseline:** main `88f1dc1442824888f7d88e962b362e9424866261`  
+**Scope:** all 76 published lessons in the single DSA manifest  
+**Status:** first-pass structural screen complete; semantic review and fixes in progress
+
+## Method and limits
+
+Every published manifest record was enumerated. For all 76 content paths, the first-pass screen inspected the MDX word count and heading outline and recorded signals for correctness/proof, complexity, worked examples/traces, edge/failure cases, and exercises/assessment. A missing keyword or short word count is a review signal, not proof of a defect. Conversely, a heading containing “proof” does not prove that the argument is valid. Candidate lessons were then opened and read in full where noted below.
+
+The audit does not impose one artificial word-count target. A concise lesson can be rigorous; the acceptance bar is whether a learner can derive the concept, understand its assumptions, apply it, analyse it, and test failure cases.
+
+## Structural coverage register
+
+All IDs below were present as published manifest records and their declared MDX content paths were fetched for the structural screen.
+
+| Module | Published lesson IDs screened | Count |
+|---|---|---:|
+| 01 Algorithmic foundations | `dsa-lesson-problem-modelling`, `dsa-lesson-f02`, `dsa-lesson-asymptotic-analysis`, `dsa-lesson-f04`, `dsa-lesson-correctness-invariants`, `dsa-lesson-f06`, `dsa-lesson-f07`, `dsa-lesson-f08`, `dsa-lesson-f09`, `dsa-lesson-f10`, `dsa-lesson-f11`, `dsa-lesson-f12` | 12 |
+| 02 Linear data structures | `dsa-lesson-ds01`, `dsa-lesson-arrays`, `dsa-lesson-ds03`, `dsa-lesson-ds04`, `dsa-lesson-ds05`, `dsa-lesson-ds06`, `dsa-lesson-ds07`, `dsa-lesson-ds08`, `dsa-lesson-ds09`, `dsa-lesson-ds10` | 10 |
+| 03 Trees and hierarchical structures | `dsa-lesson-tr01`, `dsa-lesson-tr02`, `dsa-lesson-tr03`, `dsa-lesson-tr04`, `dsa-lesson-tr05`, `dsa-lesson-tr06`, `dsa-lesson-tr07`, `dsa-lesson-tr08`, `dsa-lesson-tr09`, `dsa-lesson-tr10`, `dsa-lesson-tr11`, `dsa-lesson-tr12` | 12 |
+| 04 Graph theory and traversal | `dsa-lesson-gr01`, `dsa-lesson-gr02`, `dsa-lesson-gr03`, `dsa-lesson-gr04`, `dsa-lesson-gr05`, `dsa-lesson-gr06`, `dsa-lesson-gr07`, `dsa-lesson-gr08`, `dsa-lesson-gr09`, `dsa-lesson-gr-scc` | 10 |
+| 05 Graph optimisation | `dsa-lesson-go01`, `dsa-lesson-go02`, `dsa-lesson-go03`, `dsa-lesson-go04`, `dsa-lesson-go05`, `dsa-lesson-go06`, `dsa-lesson-go07`, `dsa-lesson-go08`, `dsa-lesson-go09` | 9 |
+| 06 Algorithm design and advanced problem solving | `dsa-lesson-ad01`, `dsa-lesson-ad02`, `dsa-lesson-ad03`, `dsa-lesson-ad04`, `dsa-lesson-ad05`, `dsa-lesson-ad06`, `dsa-lesson-ad07`, `dsa-lesson-ad08`, `dsa-lesson-ad09`, `dsa-lesson-ad10`, `dsa-lesson-ad11`, `dsa-lesson-ad12` | 12 |
+| 07 Advanced ordered structures | `dsa-lesson-skip-lists`, `dsa-lesson-b-trees-and-splay-trees`, `dsa-lesson-scapegoat-trees` | 3 |
+| 08 Integer and prefix tries | `dsa-lesson-binary-tries`, `dsa-lesson-x-fast-y-fast-tries` | 2 |
+| 09 Sorting at scale | `dsa-lesson-multi-key-sorting`, `dsa-lesson-external-sorting` | 2 |
+| 10 File organisation and indexing | `dsa-lesson-file-concepts`, `dsa-lesson-sequential-direct-files`, `dsa-lesson-indexed-sequential-files` | 3 |
+| 11 Bitwise algorithms | `dsa-lesson-bit-manipulation` | 1 |
+| **Total** | **All published IDs enumerated; no lesson ID or content path omitted from this register** | **76** |
+
+## Candidate gap matrix
+
+Priority means review order, not a declaration that the lesson is defective. “Read” means the current source text was opened and assessed in this audit; “screened” means its structure and teaching signals were inspected.
+
+| Priority | Canonical lesson(s) | Evidence from first pass | Audit decision / next action |
+|---|---|---|---|
+| P1 | `dsa-lesson-asymptotic-analysis` | 243 words; currently introduces Big-O as upper bound and growth classes, but the visible content does not establish formal quantifier definitions for O, Ω and Θ or show a proof from inequalities. | **Confirmed depth gap.** Expand formal definitions, constants/thresholds, tight bounds, case-vs-notation distinction, worked proof and counterexamples. Preserve existing ID and route. |
+| P1 | `dsa-lesson-ad04`, `dsa-lesson-ad05`, `dsa-lesson-ad06`, `dsa-lesson-ad07` | 218–292 words each. Full text inspected for AD04–AD07. They state useful recurrences, examples, correctness ideas and failure modes, but several derivations are compressed to summary paragraphs. | **Confirmed depth gap.** Expand state derivation and dependency DAG, full table/trace walkthrough, recurrence-to-complexity derivation, proof structure, reconstruction, impossible states and contrasting counterexamples. Keep the four concepts in their existing canonical lessons. |
+| P1 | `dsa-lesson-ad11` | 249 words; full text inspected. Defines P/NP, certificates and reduction direction, but the examples demonstrate certificate verification and direction logic rather than a complete non-trivial reduction with both correctness directions. | **Confirmed depth gap.** Add a complete worked polynomial reduction, prove iff preservation, account for transformation size/time, and distinguish NP-hard from NP-complete. |
+| P2 | `dsa-lesson-file-concepts`, `dsa-lesson-sequential-direct-files`, `dsa-lesson-indexed-sequential-files` | 373–495 words. Current outlines include vocabulary, operations and invariants, but explicit block-I/O cost derivations and complete record/index walkthroughs are uneven. | Review and deepen block factor, seek/read/write model, successful/unsuccessful lookup, overflow handling, index maintenance and worked cost comparison. No claim of physical I/O benchmark. |
+| P2 | `dsa-lesson-multi-key-sorting` | 450 words; lexicographic order, stability and complexity are present, but no explicit correctness invariant was detected in the heading/content screen. | Verify stability argument and composite comparator transitivity; add a complete duplicate-key trace and proof obligation if absent. |
+| P2 | `dsa-lesson-x-fast-y-fast-tries` | 691 words; asymptotic and assumptions present, but no worked trace heading or explicit numeric example was detected. | Add a small integer-universe prefix-level search trace and Y-fast representative/bucket example if the current text lacks one. |
+| P2 | `dsa-lesson-ds01` | 434 words; memory model, cost, ownership and failure modes present, but no worked example heading was detected. | Verify pointer/address arithmetic, aliasing, lifetime and structure-layout examples; add a worked memory trace if missing. |
+| P2 | `dsa-lesson-gr08` | 532 words; DAG properties and examples present, but complexity and proof signals were not explicit in the structural screen. | Confirm whether this is a conceptual DAG lesson or duplicates algorithmic claims; add a concise source-existence/cycle argument and representation-aware complexity only if useful. |
+| P3 | `dsa-lesson-problem-modelling`, `dsa-lesson-correctness-invariants`, `dsa-lesson-f04`, `dsa-lesson-ds03` | Short-to-medium lessons; core contracts, invariants, loop analysis, amortized resizing and practice are present to varying degrees. | Keep unless semantic review finds a specific missing derivation. Do not inflate for word count. |
+| P3 | Remaining tree, graph, search, sorting, hashing, greedy, backtracking, string, range-query, amortized, file and bitwise lessons | Structural screen generally finds explicit complexity, examples, invariants/failure modes and practice; several have substantial worked sections. | No automatic rewrite. Review correctness and practical alignment in M41. |
+
+## Full-text samples already inspected
+
+Full source text was read for:
+- Problem modelling, asymptotic analysis, correctness and invariants, mathematical foundations, time/space complexity, memory representation, linked lists.
+- Hash collision resolution and hash-table engineering.
+- AVL trees, BST fundamentals/deletion, BFS, Dijkstra, dynamic-programming foundations, memoization, NP-completeness, integrated problem solving.
+- Greedy foundations, backtracking, tabulation, DP optimisation, KMP string matching, range queries and amortized analysis.
+
+The remainder of the 76 lessons received the structural heading/word-count/teaching-signal screen. Their content correctness is not yet certified by this first pass.
+
+## Prerequisite DAG review
+
+The manifest's prerequisite graph is structurally validated by the existing content-engine tests for missing IDs and cycles. This audit also reviewed the foundation chain and representative data-structure/graph/DP dependencies. A separate semantic pass must still check that prerequisites are pedagogically sufficient, not merely that IDs resolve. Particular attention:
+- foundational mathematical reasoning before asymptotic proofs and recurrences;
+- recurrence reasoning before divide-and-conquer and DP;
+- graph representation/traversal before graph optimisation;
+- ordered-tree invariants before advanced ordered structures;
+- fixed-width representation before bit manipulation;
+- file terminology before sequential/direct and indexed-sequential organisation.
+
+## Practical pairing implications
+
+The current manifest has 19 practicals. M41 must verify every practical route, engine registration, associated canonical theory IDs, accessibility, mobile layout and edge cases. A DP-focused interactive practical is a candidate because the current practical catalogue is broad but does not expose a dedicated DP state/transition/table lab. It must be added only after the existing DP theory depth work is merged, and in the same PR as any theory change.
+
+## Acceptance criteria for M40
+
+- Each confirmed gap has a named lesson ID, exact missing outcome, source evidence and regression test.
+- No lesson is duplicated and no stable ID or route is changed.
+- Correctness proofs state assumptions and establish the claimed result.
+- Complexity bounds are derived under explicit cost-model assumptions.
+- Worked examples include state transitions or traces, not just final answers.
+- Edge cases and failure modes are specific to the data structure/algorithm.
+- Mastery exercises test derivation and defence, not only recall.
+- Any new practical is paired with its published theory and integrated into the same DSA sequence.
