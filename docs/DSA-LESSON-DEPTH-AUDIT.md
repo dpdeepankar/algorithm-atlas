@@ -80,4 +80,8 @@ The current manifest has 19 practicals. M41 must verify every practical route, e
 - Edge cases and failure modes are specific to the data structure/algorithm.
 - Mastery exercises test derivation and defence, not only recall.
 - Any new practical is paired with its published theory and integrated into the same DSA sequence.
-\n\n## M44 completion record\n\nM44 expands the canonical `dsa-lesson-asymptotic-analysis` source in place. It does not add a duplicate lesson or change the manifest ID, slug, prerequisite edge, or route. The new material proves `3n² + 5n + 7 = Θ(n²)` using explicit constants, proves an upper bound that is not tight, distinguishes Big-O from worst-case analysis, and introduces strict little-o/omega separation. It also adds a regression test that checks the formal-bound, proof, counterexample, and assessment sections remain present. CI must pass before this change is merged.\n
+
+
+## M44 completion record
+
+M44 expands the canonical `dsa-lesson-asymptotic-analysis` source in place. It does not add a duplicate lesson or change the manifest ID, slug, prerequisite edge, or route. The new material proves `3n² + 5n + 7 = Θ(n²)` using explicit constants, proves an upper bound that is not tight, distinguishes Big-O from worst-case analysis, and introduces strict little-o/omega separation. It also adds a regression test that checks the formal-bound, proof, counterexample, and assessment sections remain present. CI must pass before this change is merged.
