@@ -1,0 +1,74 @@
+{
+  "unit-01-analysis": [
+    "dsa-lesson-problem-modelling",
+    "dsa-lesson-f02",
+    "dsa-lesson-asymptotic-analysis",
+    "dsa-lesson-f04",
+    "dsa-lesson-correctness-invariants"
+  ],
+  "unit-02-arrays-pointers-and-structures": [
+    "dsa-lesson-ds01",
+    "dsa-lesson-arrays",
+    "dsa-lesson-ds03"
+  ],
+  "unit-03-lists": [
+    "dsa-lesson-arrays",
+    "dsa-lesson-ds03",
+    "dsa-lesson-ds05",
+    "dsa-lesson-skip-lists"
+  ],
+  "unit-04-stacks": [
+    "dsa-lesson-ds06"
+  ],
+  "unit-05-queues": [
+    "dsa-lesson-ds07",
+    "dsa-lesson-tr11"
+  ],
+  "unit-06-trees": [
+    "dsa-lesson-tr01",
+    "dsa-lesson-tr02",
+    "dsa-lesson-tr03",
+    "dsa-lesson-tr04"
+  ],
+  "unit-07-advanced-trees": [
+    "dsa-lesson-tr06",
+    "dsa-lesson-tr07",
+    "dsa-lesson-tr08",
+    "dsa-lesson-b-trees-and-splay-trees",
+    "dsa-lesson-scapegoat-trees"
+  ],
+  "unit-08-graphs": [
+    "dsa-lesson-gr01",
+    "dsa-lesson-gr02",
+    "dsa-lesson-gr04",
+    "dsa-lesson-gr05",
+    "dsa-lesson-gr06",
+    "dsa-lesson-gr-scc",
+    "dsa-lesson-go02",
+    "dsa-lesson-go06"
+  ],
+  "unit-09-searching-and-sorting": [
+    "dsa-lesson-f08",
+    "dsa-lesson-f09",
+    "dsa-lesson-f10",
+    "dsa-lesson-f12",
+    "dsa-lesson-multi-key-sorting",
+    "dsa-lesson-external-sorting"
+  ],
+  "unit-10-hashing": [
+    "dsa-lesson-ds08",
+    "dsa-lesson-ds09",
+    "dsa-lesson-ds10"
+  ],
+  "unit-11-advanced-data-structures": [
+    "dsa-lesson-tr12",
+    "dsa-lesson-scapegoat-trees",
+    "dsa-lesson-binary-tries",
+    "dsa-lesson-x-fast-y-fast-tries"
+  ],
+  "unit-12-file-structures": [
+    "dsa-lesson-file-concepts",
+    "dsa-lesson-sequential-direct-files",
+    "dsa-lesson-indexed-sequential-files"
+  ]
+}
