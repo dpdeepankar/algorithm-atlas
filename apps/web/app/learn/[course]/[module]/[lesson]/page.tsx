@@ -8,122 +8,72 @@ import { SiteHeader } from "@/components/site-header";
 import { Eyebrow } from "@/components/ui/primitives";
 import { LessonMarkdown } from "@/components/lesson-markdown";
 import { LessonLearningActions } from "@/components/lesson-learning-actions";
-import { dsaRegistry } from "@/lib/curriculum";
+import { curriculumRegistries, getCurriculumRegistry } from "@/lib/curriculum";
 
 type RouteParams = { course: string; module: string; lesson: string };
 
 const relatedLabs: Record<string, { label: string; href: string }[]> = {
-  "dsa-lesson-ds05": [
-    { label: "interactive Singly Linked List", href: "/labs/linked-list" },
-  ],
-  "dsa-lesson-ds04": [
-    { label: "Naive substring search", href: "/labs/string-search" },
-  ],
-  "dsa-lesson-f08": [
-    { label: "Linear Search", href: "/labs/linear-search" },
-    { label: "Binary Search", href: "/labs/binary-search" },
-  ],
-  "dsa-lesson-f09": [
-    { label: "Bubble Sort", href: "/labs/bubble-sort" },
-    { label: "Selection Sort", href: "/labs/selection-sort" },
-    { label: "Insertion Sort", href: "/labs/insertion-sort" },
-  ],
-  "dsa-lesson-f10": [
-    { label: "Bubble Sort", href: "/labs/bubble-sort" },
-    { label: "Selection Sort", href: "/labs/selection-sort" },
-    { label: "Insertion Sort", href: "/labs/insertion-sort" },
-  ],
-  "dsa-lesson-f11": [
-    { label: "Merge Sort", href: "/labs/merge-sort" },
-    { label: "Quicksort", href: "/labs/quick-sort" },
-  ],
-  "dsa-lesson-f12": [
-    { label: "Merge Sort", href: "/labs/merge-sort" },
-    { label: "Quicksort", href: "/labs/quick-sort" },
-  ],
-  "dsa-lesson-tr04": [
-    { label: "Binary Search Tree", href: "/labs/binary-search-tree" },
-  ],
-  "dsa-lesson-tr06": [
-    { label: "Binary Search Tree", href: "/labs/binary-search-tree" },
-  ],
-  "dsa-lesson-tr07": [
-    { label: "AVL Tree", href: "/labs/avl-tree" },
-  ],
-  "dsa-lesson-tr08": [
-    { label: "Red-Black Tree", href: "/labs/red-black-tree" },
-  ],
-  "dsa-lesson-tr09": [
-    { label: "Binary Heap & Priority Queue", href: "/labs/binary-heap" },
-  ],
-  "dsa-lesson-tr10": [
-    { label: "Binary Heap & Priority Queue", href: "/labs/binary-heap" },
-  ],
-  "dsa-lesson-tr11": [
-    { label: "Binary Heap & Priority Queue", href: "/labs/binary-heap" },
-  ],
-  "dsa-lesson-tr12": [
-    { label: "Trie & Prefix Search", href: "/labs/trie" },
-  ],
-  "dsa-lesson-gr04": [
-    { label: "Breadth-First Search", href: "/labs/breadth-first-search" },
-  ],
-  "dsa-lesson-gr05": [
-    { label: "Depth-First Search", href: "/labs/depth-first-search" },
-  ],
-  "dsa-lesson-gr09": [
-    { label: "Topological Sort", href: "/labs/topological-sort" },
-  ],
-  "dsa-lesson-go03": [
-    { label: "Dijkstra", href: "/labs/dijkstra" },
-  ],
-  "dsa-lesson-go04": [
-    { label: "Bellman-Ford", href: "/labs/bellman-ford" },
-  ],
-  "dsa-lesson-go05": [
-    { label: "Floyd-Warshall", href: "/labs/floyd-warshall" },
-  ],
-  "dsa-lesson-go08": [
-    { label: "Prim and Kruskal", href: "/labs/minimum-spanning-tree" },
-  ],
-  "dsa-lesson-go09": [
-    { label: "Prim and Kruskal", href: "/labs/minimum-spanning-tree" },
-  ],
+  "dsa-lesson-ds05": [{ label: "interactive Singly Linked List", href: "/labs/linked-list" }],
+  "dsa-lesson-ds04": [{ label: "Naive substring search", href: "/labs/string-search" }],
+  "dsa-lesson-f08": [{ label: "Linear Search", href: "/labs/linear-search" }, { label: "Binary Search", href: "/labs/binary-search" }],
+  "dsa-lesson-f09": [{ label: "Bubble Sort", href: "/labs/bubble-sort" }, { label: "Selection Sort", href: "/labs/selection-sort" }, { label: "Insertion Sort", href: "/labs/insertion-sort" }],
+  "dsa-lesson-f10": [{ label: "Bubble Sort", href: "/labs/bubble-sort" }, { label: "Selection Sort", href: "/labs/selection-sort" }, { label: "Insertion Sort", href: "/labs/insertion-sort" }],
+  "dsa-lesson-f11": [{ label: "Merge Sort", href: "/labs/merge-sort" }, { label: "Quicksort", href: "/labs/quick-sort" }],
+  "dsa-lesson-f12": [{ label: "Merge Sort", href: "/labs/merge-sort" }, { label: "Quicksort", href: "/labs/quick-sort" }],
+  "dsa-lesson-tr04": [{ label: "Binary Search Tree", href: "/labs/binary-search-tree" }],
+  "dsa-lesson-tr06": [{ label: "Binary Search Tree", href: "/labs/binary-search-tree" }],
+  "dsa-lesson-tr07": [{ label: "AVL Tree", href: "/labs/avl-tree" }],
+  "dsa-lesson-tr08": [{ label: "Red-Black Tree", href: "/labs/red-black-tree" }],
+  "dsa-lesson-tr09": [{ label: "Binary Heap & Priority Queue", href: "/labs/binary-heap" }],
+  "dsa-lesson-tr10": [{ label: "Binary Heap & Priority Queue", href: "/labs/binary-heap" }],
+  "dsa-lesson-tr11": [{ label: "Binary Heap & Priority Queue", href: "/labs/binary-heap" }],
+  "dsa-lesson-tr12": [{ label: "Trie & Prefix Search", href: "/labs/trie" }],
+  "dsa-lesson-gr04": [{ label: "Breadth-First Search", href: "/labs/breadth-first-search" }],
+  "dsa-lesson-gr05": [{ label: "Depth-First Search", href: "/labs/depth-first-search" }],
+  "dsa-lesson-gr09": [{ label: "Topological Sort", href: "/labs/topological-sort" }],
+  "dsa-lesson-go03": [{ label: "Dijkstra", href: "/labs/dijkstra" }],
+  "dsa-lesson-go04": [{ label: "Bellman-Ford", href: "/labs/bellman-ford" }],
+  "dsa-lesson-go05": [{ label: "Floyd-Warshall", href: "/labs/floyd-warshall" }],
+  "dsa-lesson-go08": [{ label: "Prim and Kruskal", href: "/labs/minimum-spanning-tree" }],
+  "dsa-lesson-go09": [{ label: "Prim and Kruskal", href: "/labs/minimum-spanning-tree" }],
+  "ignou-mcs208-u02-arrays-pointers-structures": [{ label: "Array memory and sparse representation", href: "/labs/ignou-array-memory" }],
 };
 
 function findLesson(params: RouteParams) {
-  if (params.course !== "dsa") return undefined;
-  return dsaRegistry.lessons.find((item) => {
-    const parent = dsaRegistry.getModule(item.moduleId);
+  const registry = getCurriculumRegistry(params.course);
+  if (!registry) return undefined;
+  const lesson = registry.lessons.find((item) => {
+    const parent = registry.getModule(item.moduleId);
     return parent?.slug === params.module && item.slug === params.lesson && item.status === "published";
   });
+  return lesson ? { registry, lesson } : undefined;
 }
 
 export function generateStaticParams() {
-  return dsaRegistry.lessons.filter((lesson) => lesson.status === "published").flatMap((lesson) => {
-    const parent = dsaRegistry.getModule(lesson.moduleId);
-    return parent ? [{ course: "dsa", module: parent.slug, lesson: lesson.slug }] : [];
-  });
+  return curriculumRegistries.flatMap((registry) => registry.lessons.filter((lesson) => lesson.status === "published").flatMap((lesson) => {
+    const parent = registry.getModule(lesson.moduleId);
+    return parent ? [{ course: registry.course.slug, module: parent.slug, lesson: lesson.slug }] : [];
+  }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<RouteParams> }): Promise<Metadata> {
-  const lesson = findLesson(await params);
-  return lesson ? { title: lesson.title, description: lesson.summary } : {};
+  const result = findLesson(await params);
+  return result ? { title: result.lesson.title, description: result.lesson.summary } : {};
 }
 
 export default async function LessonPage({ params }: { params: Promise<RouteParams> }) {
   const routeParams = await params;
-  const lesson = findLesson(routeParams);
-  if (!lesson) notFound();
-
-  const lessonModule = dsaRegistry.getModule(lesson.moduleId);
-  const domain = dsaRegistry.getDomain(lesson.domainId);
+  const result = findLesson(routeParams);
+  if (!result) notFound();
+  const { registry, lesson } = result;
+  const lessonModule = registry.getModule(lesson.moduleId);
+  const domain = registry.getDomain(lesson.domainId);
   if (!lessonModule || !domain) notFound();
 
   const contentRoot = resolve(process.cwd(), "../../content");
   const absolutePath = resolve(contentRoot, lesson.contentPath);
   const relativePath = relative(contentRoot, absolutePath);
-  if (relativePath === ".." || relativePath.startsWith(`..${sep}`) || isAbsolute(relativePath)) notFound();
+  if (relativePath === ".." || relativePath.startsWith(".." + sep) || isAbsolute(relativePath)) notFound();
 
   let source: string;
   try {
@@ -132,30 +82,32 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
     notFound();
   }
 
-  const moduleLessons = dsaRegistry.getLessonsForModule(lessonModule.id).filter((item) => item.status === "published");
-  const currentIndex = dsaRegistry.lessons.findIndex((item) => item.id === lesson.id);
-  const previous = dsaRegistry.lessons.slice(0, currentIndex).reverse().find((item) => item.status === "published");
-  const nextCandidate = dsaRegistry.lessons[currentIndex + 1];
+  const moduleLessons = registry.getLessonsForModule(lessonModule.id).filter((item) => item.status === "published");
+  const currentIndex = registry.lessons.findIndex((item) => item.id === lesson.id);
+  const previous = registry.lessons.slice(0, currentIndex).reverse().find((item) => item.status === "published");
+  const nextCandidate = registry.lessons[currentIndex + 1];
   const next = nextCandidate?.status === "published" ? nextCandidate : undefined;
-  const previousModule = previous ? dsaRegistry.getModule(previous.moduleId) : undefined;
-  const nextModule = next ? dsaRegistry.getModule(next.moduleId) : undefined;
+  const previousModule = previous ? registry.getModule(previous.moduleId) : undefined;
+  const nextModule = next ? registry.getModule(next.moduleId) : undefined;
   const firstLine = source.split(/\r?\n/, 1)[0];
-  const lessonBody = firstLine === `# ${lesson.title}` ? source.slice(firstLine.length).replace(/^\r?\n+/, "") : source;
+  const lessonBody = firstLine === "# " + lesson.title ? source.slice(firstLine.length).replace(/^\r?\n+/, "") : source;
   const headings = lessonBody.split("\n").filter((line) => /^##\s+/.test(line)).map((line) => line.replace(/^##\s+/, ""));
+  const courseHref = "/courses/" + routeParams.course;
+  const courseLabel = routeParams.course === "dsa" ? "DSA" : "IGNOU MCS-208";
 
   return (
     <>
       <SiteHeader />
       <main id="main-content" className="container lesson-layout">
         <aside className="lesson-sidebar" aria-label="Course lessons">
-          <Link href="/courses/dsa" className="course-back-link"><ArrowLeft size={13} /> DSA curriculum</Link>
+          <Link href={courseHref} className="course-back-link"><ArrowLeft size={13} /> {courseLabel} curriculum</Link>
           <h2 className="lesson-sidebar-title" style={{ marginTop: 18 }}>Course contents</h2>
-          {dsaRegistry.modules.map((item) => (
+          {registry.modules.map((item) => (
             <div className="lesson-nav-group" key={item.id}>
               <span className="lesson-nav-group-title">{item.title}</span>
-              {dsaRegistry.getLessonsForModule(item.id).filter((entry) => entry.status === "published").map((entry) => (
+              {registry.getLessonsForModule(item.id).filter((entry) => entry.status === "published").map((entry) => (
                 <Link key={entry.id} className="lesson-nav-link" aria-current={entry.id === lesson.id ? "page" : undefined}
-                  href={dsaRegistry.getLessonRoute(entry.id) ?? "#"}>{entry.title}</Link>
+                  href={registry.getLessonRoute(entry.id) ?? "#"}>{entry.title}</Link>
               ))}
             </div>
           ))}
@@ -163,7 +115,7 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
 
         <article className="lesson-main">
           <nav className="lesson-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/courses/dsa">DSA</Link><span>/</span><span>{domain.title}</span><span>/</span><span>{lessonModule.title}</span>
+            <Link href={courseHref}>{courseLabel}</Link><span>/</span><span>{domain.title}</span><span>/</span><span>{lessonModule.title}</span>
           </nav>
           <header className="lesson-header">
             <Eyebrow>{domain.title} / {lesson.difficulty}</Eyebrow>
@@ -179,24 +131,20 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
           {relatedLabs[lesson.id] ? (
             <section className="lesson-related-labs" aria-labelledby="related-labs-title">
               <h2 id="related-labs-title">Explore in the interactive lab</h2>
-              <p>Use the visual trace to test the algorithm&apos;s behaviour after studying its contract and correctness argument.</p>
-              <div>
-                {relatedLabs[lesson.id]!.map((lab) => (
-                  <Link className="button-secondary" href={lab.href} key={lab.href}>{lab.label} lab</Link>
-                ))}
-              </div>
+              <p>Use the visual trace to test the concept after studying its representation and correctness argument.</p>
+              <div>{relatedLabs[lesson.id]!.map((lab) => <Link className="button-secondary" href={lab.href} key={lab.href}>{lab.label} lab</Link>)}</div>
             </section>
           ) : null}
           <nav className="lesson-pagination" aria-label="Lesson navigation">
-            {previous && previousModule ? <Link href={dsaRegistry.getLessonRoute(previous.id) ?? "#"}><span>← Previous lesson</span><br />{previous.title}</Link> : <span />}
-            {next && nextModule ? <Link href={dsaRegistry.getLessonRoute(next.id) ?? "#"}><span>Next lesson →</span><br />{next.title}</Link> : <Link href="/courses/dsa">Back to curriculum →</Link>}
+            {previous && previousModule ? <Link href={registry.getLessonRoute(previous.id) ?? "#"}><span>← Previous lesson</span><br />{previous.title}</Link> : <span />}
+            {next && nextModule ? <Link href={registry.getLessonRoute(next.id) ?? "#"}><span>Next lesson →</span><br />{next.title}</Link> : <Link href={courseHref}>Back to curriculum →</Link>}
           </nav>
         </article>
 
         <aside className="lesson-toc">
           <nav aria-label="On this page">
             <h2 className="lesson-sidebar-title">On this page</h2>
-            {headings.map((heading) => <a key={heading} href={`#${heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{heading}</a>)}
+            {headings.map((heading) => <a href={"#" + heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")} key={heading}>{heading}</a>)}
           </nav>
         </aside>
       </main>
