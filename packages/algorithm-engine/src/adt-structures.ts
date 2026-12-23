@@ -157,7 +157,7 @@ function refreshQueueModel(model: QueueModel): void {
   validateQueueModel(model);
 }
 
-/** Deterministic bounded queue/deque/priority-queue trace for the MCS-208 Unit 5 representations. */
+/** Deterministic bounded queue/deque/priority-queue trace for common stack and queue representations. */
 export function createQueueTrace(mode: QueueMode, capacity: number, initialValues: number[], operations: QueueOperation[]): QueueTrace {
   if (!["linear-array-queue", "circular-array-queue", "circular-linked-queue", "deque", "priority-queue", "multiple-queues"].includes(mode)) throw new Error("Unknown queue representation.");
   if (!Number.isInteger(capacity) || capacity < 1 || capacity > 12) throw new Error("Capacity must be an integer between 1 and 12.");
