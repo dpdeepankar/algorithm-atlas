@@ -43,6 +43,8 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "ignou-mcs208-u03-skip-lists": [{ label: "Skip-list search, insertion and deletion", href: "/labs/ignou-skip-list" }],
   "ignou-mcs208-u04-stacks": [{ label: "Stack ADT and multiple stacks", href: "/labs/ignou-stacks" }],
   "ignou-mcs208-u05-queues": [{ label: "Queues, circular queues and deques", href: "/labs/ignou-queues" }],
+  "ignou-mcs208-u06-tree-adt": [{ label: "Binary tree recursive and iterative traversals", href: "/labs/ignou-tree-traversals" }],
+  "ignou-mcs208-u06-traversals": [{ label: "Binary tree recursive and iterative traversals", href: "/labs/ignou-tree-traversals" }, { label: "Binary Search Tree operations", href: "/labs/binary-search-tree" }],
 };
 
 function findLesson(params: RouteParams) {
