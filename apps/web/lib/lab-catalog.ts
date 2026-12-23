@@ -37,6 +37,7 @@ export const algorithmDefinitions: AlgorithmDefinition[] = [
   { id: "tree-traversals", name: "Binary Tree Traversals", category: "Trees", description: "Trace recursive and iterative preorder, inorder, postorder and level-order traversal on the same binary tree.", timeComplexity: "Θ(n) per traversal", spaceComplexity: "O(h) DFS / O(w) BFS", requiresSortedInput: false },
   { id: "scapegoat-tree", name: "Scapegoat Tree", category: "Trees", description: "Trace alpha-weight balance, scapegoat selection, subtree rebuilding and deletion-triggered whole-tree rebuilds.", timeComplexity: "O(log n) amortised updates; O(log n) worst-case search", spaceComplexity: "O(n)", requiresSortedInput: false },
   { id: "binary-trie", name: "Binary Trie", category: "Trees", description: "Trace fixed-width integer keys through bit prefixes, terminal leaves and safe branch pruning.", timeComplexity: "O(W) per operation", spaceComplexity: "O(nW)", requiresSortedInput: false },
+  { id: "bit-manipulation", name: "Bit Manipulation", category: "Algorithms", description: "Experiment with fixed-width bitwise operators, masks, shifts, population count and subset enumeration.", timeComplexity: "O(1) per fixed-width operation; O(2ⁿ) subset enumeration", spaceComplexity: "O(1) per operation; O(2ⁿ) if all subsets are retained", requiresSortedInput: false },
 ];
 
 const legacyLabIds: Record<string, string> = {
