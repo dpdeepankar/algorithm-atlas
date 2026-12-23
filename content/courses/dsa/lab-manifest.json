@@ -1,0 +1,193 @@
+{
+  "courseId": "dsa",
+  "description": "Practical exercises and interactive experiments linked to the unified DSA curriculum.",
+  "practicals": [
+    {
+      "id": "array-memory",
+      "title": "Array memory and sparse representation",
+      "lessonIds": [
+        "dsa-lesson-ds01",
+        "dsa-lesson-arrays"
+      ],
+      "labPath": "/labs/array-memory",
+      "status": "in-progress"
+    },
+    {
+      "id": "complexity-analysis",
+      "title": "Algorithm analysis and operation counts",
+      "lessonIds": [
+        "dsa-lesson-f04",
+        "dsa-lesson-asymptotic-analysis"
+      ],
+      "labPath": "/labs/complexity-analysis",
+      "status": "in-progress"
+    },
+    {
+      "id": "list-representations",
+      "title": "List representations and pointer operations",
+      "lessonIds": [
+        "dsa-lesson-ds05"
+      ],
+      "labPath": "/labs/list-representations",
+      "status": "in-progress"
+    },
+    {
+      "id": "skip-list-operations",
+      "title": "Skip-list search, insertion and deletion",
+      "lessonIds": [
+        "dsa-lesson-skip-lists"
+      ],
+      "labPath": "/labs/skip-list",
+      "status": "in-progress"
+    },
+    {
+      "id": "stack-implementations",
+      "title": "Stack ADT and multiple stacks",
+      "lessonIds": [
+        "dsa-lesson-ds06"
+      ],
+      "labPath": "/labs/stack-implementations",
+      "status": "in-progress"
+    },
+    {
+      "id": "queue-implementations",
+      "title": "Queues, circular queues and deques",
+      "lessonIds": [
+        "dsa-lesson-ds07"
+      ],
+      "labPath": "/labs/queue-implementations",
+      "status": "in-progress"
+    },
+    {
+      "id": "tree-traversals",
+      "title": "Binary tree recursive and iterative traversals",
+      "lessonIds": [
+        "dsa-lesson-tr02",
+        "dsa-lesson-tr03"
+      ],
+      "labPath": "/labs/tree-traversals",
+      "status": "in-progress"
+    },
+    {
+      "id": "scapegoat-tree",
+      "title": "Scapegoat tree rebuilding",
+      "lessonIds": [
+        "dsa-lesson-scapegoat-trees"
+      ],
+      "labPath": "/labs/scapegoat-tree",
+      "status": "in-progress"
+    },
+    {
+      "id": "binary-trie",
+      "title": "Binary trie operations",
+      "lessonIds": [
+        "dsa-lesson-binary-tries"
+      ],
+      "labPath": "/labs/binary-trie",
+      "status": "in-progress"
+    },
+    {
+      "id": "complexity-practice",
+      "title": "Loop and operation-count analysis",
+      "lessonIds": [
+        "dsa-lesson-f04"
+      ],
+      "labPath": "/labs/complexity-analysis",
+      "status": "in-progress"
+    },
+    {
+      "id": "searching",
+      "title": "Linear and binary search",
+      "lessonIds": [
+        "dsa-lesson-f08"
+      ],
+      "labPath": "/labs/linear-search",
+      "status": "in-progress"
+    },
+    {
+      "id": "sorting",
+      "title": "Internal sorting algorithms",
+      "lessonIds": [
+        "dsa-lesson-f09",
+        "dsa-lesson-f10",
+        "dsa-lesson-f12"
+      ],
+      "labPath": "/labs/quick-sort",
+      "status": "in-progress"
+    },
+    {
+      "id": "multi-key-sorting",
+      "title": "Stable multi-key sorting",
+      "lessonIds": [
+        "dsa-lesson-multi-key-sorting"
+      ],
+      "labPath": "/labs/multi-key-sorting",
+      "status": "in-progress"
+    },
+    {
+      "id": "external-sorting",
+      "title": "External merge sorting",
+      "lessonIds": [
+        "dsa-lesson-external-sorting"
+      ],
+      "labPath": "/labs/external-sorting",
+      "status": "in-progress"
+    },
+    {
+      "id": "hash-tables",
+      "title": "Hash functions and collision strategies",
+      "lessonIds": [
+        "dsa-lesson-ds08",
+        "dsa-lesson-ds09",
+        "dsa-lesson-ds10"
+      ],
+      "labPath": "/labs/hash-table",
+      "status": "in-progress"
+    },
+    {
+      "id": "graphs",
+      "title": "Graph traversal and connectivity",
+      "lessonIds": [
+        "dsa-lesson-gr04",
+        "dsa-lesson-gr05",
+        "dsa-lesson-gr-scc"
+      ],
+      "labPath": "/labs/breadth-first-search",
+      "status": "in-progress"
+    },
+    {
+      "id": "shortest-paths",
+      "title": "Shortest path algorithms",
+      "lessonIds": [
+        "dsa-lesson-go02",
+        "dsa-lesson-go03",
+        "dsa-lesson-go04",
+        "dsa-lesson-go05"
+      ],
+      "labPath": "/labs/dijkstra",
+      "status": "in-progress"
+    },
+    {
+      "id": "minimum-spanning-trees",
+      "title": "Minimum spanning trees",
+      "lessonIds": [
+        "dsa-lesson-go06",
+        "dsa-lesson-go08",
+        "dsa-lesson-go09"
+      ],
+      "labPath": "/labs/minimum-spanning-tree",
+      "status": "in-progress"
+    },
+    {
+      "id": "file-organization",
+      "title": "File organisation strategies",
+      "lessonIds": [
+        "dsa-lesson-file-concepts",
+        "dsa-lesson-sequential-direct-files",
+        "dsa-lesson-indexed-sequential-files"
+      ],
+      "labPath": "/labs/file-organization",
+      "status": "in-progress"
+    }
+  ]
+}
