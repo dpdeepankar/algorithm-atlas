@@ -17,7 +17,7 @@ describe("unified DSA practical registry", () => {
 
   it("resolves every registered practical route to a published lab definition", () => {
     for (const practical of labManifest.practicals) {
-      const routeId = practical.labPath.replace(/^\\/labs\\//, "");
+      const routeId = practical.labPath.split("/").filter(Boolean).at(-1) ?? "";
       expect(routeId, practical.id).not.toBe("");
       expect(getAlgorithmDefinition(routeId), practical.id).toBeDefined();
       expect(getAlgorithmDefinition(routeId)?.id, practical.id).toBe(routeId);
