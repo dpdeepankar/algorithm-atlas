@@ -64,6 +64,35 @@ function quickSort(values: number[], recorder: ReturnType<typeof createEventReco
   }
 }
 
+function heapSort(values: number[], recorder: ReturnType<typeof createEventRecorder>): void {
+  const siftDown = (start: number, end: number): void => {
+    let root = start;
+    while (root * 2 + 1 <= end) {
+      let child = root * 2 + 1;
+      const right = child + 1;
+      if (right <= end) {
+        recorder.record("compare", values, [child, right], "Compare the left and right children to select the larger heap child.");
+        if (values[right] > values[child]) child = right;
+      }
+      recorder.record("compare", values, [root, child], "Compare the parent with the larger child to restore max-heap order.");
+      if (values[root] >= values[child]) return;
+      [values[root], values[child]] = [values[child], values[root]];
+      recorder.record("swap", values, [root, child], "Move the larger child above its parent.");
+      root = child;
+    }
+  };
+
+  for (let start = Math.floor(values.length / 2) - 1; start >= 0; start -= 1) {
+    siftDown(start, values.length - 1);
+  }
+  recorder.record("write", values, [], "Max heap built. Repeatedly move its root into the sorted suffix.");
+  for (let end = values.length - 1; end > 0; end -= 1) {
+    [values[0], values[end]] = [values[end], values[0]];
+    recorder.record("swap", values, [0, end], "Move the maximum value to its final position at the end of the active heap.");
+    siftDown(0, end - 1);
+  }
+}
+
 export function createSortingTrace(algorithm: SortingAlgorithm, input: number[]): AlgorithmTrace {
   const values = validateInput(input);
   const initialValues = [...values];
@@ -110,6 +139,8 @@ export function createSortingTrace(algorithm: SortingAlgorithm, input: number[])
     }
   } else if (algorithm === "merge-sort") {
     mergeSort(values, recorder, 0, values.length - 1);
+  } else if (algorithm === "heap-sort") {
+    heapSort(values, recorder);
   } else {
     quickSort(values, recorder, 0, values.length - 1);
   }
