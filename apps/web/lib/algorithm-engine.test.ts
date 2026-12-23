@@ -1574,7 +1574,7 @@ describe("Strongly connected components trace engine", () => {
       members.push(nodeId);
       groups.set(componentId, members);
     }
-    const normalized = [...groups.values()].map((members) => [...members].sort()).sort((a, b) => a[0].localeCompare(b[0]));
+    const normalized = [...groups.values()].map((members) => [...members].sort()).sort((a, b) => a.join(",").localeCompare(b.join(",")));
     expect(normalized).toEqual([["A", "B"], ["C"], ["Z"]]);
     expect(trace.finalModel.componentCount).toBe(3);
   });
