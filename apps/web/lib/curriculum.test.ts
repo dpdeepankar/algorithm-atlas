@@ -80,7 +80,7 @@ describe("DSA curriculum", () => {
     expect(syllabusMap.units[7].lessonIds).toHaveLength(4);
     expect(syllabusMap.units[7].reusedLessonIds).toContain("dsa-lesson-gr04");
     expect(syllabusMap.units[7].reusedLessonIds).toContain("dsa-lesson-go09");
-    expect(syllabusMap.units[7].reusedLessonIds.every((id) => dsaRegistry.lessons.some((lesson) => lesson.id === id))).toBe(true);
+    expect(syllabusMap.units[7].reusedLessonIds?.every((id) => dsaRegistry.lessons.some((lesson) => lesson.id === id)) ?? false).toBe(true);
     expect(labManifest.sessions[15]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/breadth-first-search" });
     expect(labManifest.sessions[16]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/strongly-connected-components" });
     expect(labManifest.sessions[17]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/dijkstra" });
