@@ -58,7 +58,7 @@ export function IgnouTreeTraversalsLab() {
         <div className="ignou-lab-control-grid">
           <label>BST insertion values<input aria-label="Tree insertion values" value={values} onChange={(e) => { setValues(e.target.value); reset(); }} /></label>
           <label>Traversal order<select aria-label="Traversal order" value={order} onChange={(e) => { const next = e.target.value as TreeTraversalOrder; setOrder(next); if (next === "level-order") setStrategy("iterative"); reset(); }}><option value="preorder">Preorder</option><option value="inorder">Inorder</option><option value="postorder">Postorder</option><option value="level-order">Level order</option></select></label>
-          <label>Execution strategy<select aria-label="Traversal strategy" value={strategy} onChange={(e) => { setStrategy(e.target.value as TreeTraversalStrategy); reset(); }}><option value="recursive">Recursive</option><option value="iterative">Iterative (explicit stack/queue)</option></select></label>
+          <label>Execution strategy<select aria-label="Traversal strategy" value={strategy} onChange={(e) => { setStrategy(e.target.value as TreeTraversalStrategy); reset(); }}><option value="recursive" disabled={order === "level-order"}>Recursive</option><option value="iterative">Iterative (explicit stack/queue)</option></select></label>
         </div>
         {result.error ? <p className="lab-generation-error" role="alert">{result.error}</p> : null}
         <div className="ignou-tree-node-grid" role="group" aria-label="Binary tree nodes">
@@ -69,7 +69,7 @@ export function IgnouTreeTraversalsLab() {
             <small>right: {node.rightId ? byId.get(node.rightId)?.value : "null"}</small>
           </div>)}
         </div>
-        <div className="ignou-tree-visit-order" aria-label="Visited node order">
+        <div className="ignou-tree-visit-order" role="group" aria-label="Visited node order">
           <strong>Visit order</strong>
           <div>{visited.length ? visited.map((value, index) => <span key={index}>{value}</span>) : <em>No node visited yet.</em>}</div>
         </div>
