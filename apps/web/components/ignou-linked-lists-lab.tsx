@@ -130,7 +130,7 @@ export function IgnouLinkedListsLab() {
       </section>
 
       <section className="lab-workspace surface-card">
-        <p className="eyebrow">MCSL-209 / C implementation exercises</p>
+        <p className="eyebrow">C implementation practice</p>
         <h2>Implement and defend</h2>
         <ol className="ignou-practical-tasks">
           <li>Implement array-list insertion and deletion with explicit capacity and index checks.</li>
