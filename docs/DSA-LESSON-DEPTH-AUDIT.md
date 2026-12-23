@@ -1,8 +1,8 @@
 # DSA Lesson-Depth and Prerequisite Audit
 
-**Audit baseline:** main `88f1dc1442824888f7d88e962b362e9424866261`  
+**Audit baseline:** initial M40 baseline `88f1dc1442824888f7d88e962b362e9424866261`; M44 follow-up on main after M43  
 **Scope:** all 76 published lessons in the single DSA manifest  
-**Status:** first-pass structural screen complete; semantic review and fixes in progress
+**Status:** first-pass structural screen complete; M44 completed the formal asymptotic-analysis gap; remaining semantic review and fixes are in progress
 
 ## Method and limits
 
@@ -35,7 +35,7 @@ Priority means review order, not a declaration that the lesson is defective. “
 
 | Priority | Canonical lesson(s) | Evidence from first pass | Audit decision / next action |
 |---|---|---|---|
-| P1 | `dsa-lesson-asymptotic-analysis` | 243 words; currently introduces Big-O as upper bound and growth classes, but the visible content does not establish formal quantifier definitions for O, Ω and Θ or show a proof from inequalities. | **Confirmed depth gap.** Expand formal definitions, constants/thresholds, tight bounds, case-vs-notation distinction, worked proof and counterexamples. Preserve existing ID and route. |
+| P1 | `dsa-lesson-asymptotic-analysis` | Initial source was 243 words and lacked formal quantifier definitions and inequality proofs. | **Addressed in M44.** Added quantified O/Ω/Θ definitions, explicit constants and thresholds, complete tight-bound proof, a non-tight upper-bound counterexample, little-o/omega distinction, case separation, multi-parameter complexity and derivation exercises. Preserved canonical ID and route; regression test asserts the core teaching outcomes. |
 | P1 | `dsa-lesson-ad04`, `dsa-lesson-ad05`, `dsa-lesson-ad06`, `dsa-lesson-ad07` | 218–292 words each. Full text inspected for AD04–AD07. They state useful recurrences, examples, correctness ideas and failure modes, but several derivations are compressed to summary paragraphs. | **Confirmed depth gap.** Expand state derivation and dependency DAG, full table/trace walkthrough, recurrence-to-complexity derivation, proof structure, reconstruction, impossible states and contrasting counterexamples. Keep the four concepts in their existing canonical lessons. |
 | P1 | `dsa-lesson-ad11` | 249 words; full text inspected. Defines P/NP, certificates and reduction direction, but the examples demonstrate certificate verification and direction logic rather than a complete non-trivial reduction with both correctness directions. | **Confirmed depth gap.** Add a complete worked polynomial reduction, prove iff preservation, account for transformation size/time, and distinguish NP-hard from NP-complete. |
 | P2 | `dsa-lesson-file-concepts`, `dsa-lesson-sequential-direct-files`, `dsa-lesson-indexed-sequential-files` | 373–495 words. Current outlines include vocabulary, operations and invariants, but explicit block-I/O cost derivations and complete record/index walkthroughs are uneven. | Review and deepen block factor, seek/read/write model, successful/unsuccessful lookup, overflow handling, index maintenance and worked cost comparison. No claim of physical I/O benchmark. |
@@ -80,3 +80,8 @@ The current manifest has 19 practicals. M41 must verify every practical route, e
 - Edge cases and failure modes are specific to the data structure/algorithm.
 - Mastery exercises test derivation and defence, not only recall.
 - Any new practical is paired with its published theory and integrated into the same DSA sequence.
+
+
+## M44 completion record
+
+M44 expands the canonical `dsa-lesson-asymptotic-analysis` source in place. It does not add a duplicate lesson or change the manifest ID, slug, prerequisite edge, or route. The new material proves `3n² + 5n + 7 = Θ(n²)` using explicit constants, proves an upper bound that is not tight, distinguishes Big-O from worst-case analysis, and introduces strict little-o/omega separation. It also adds a regression test that checks the formal-bound, proof, counterexample, and assessment sections remain present. CI must pass before this change is merged.

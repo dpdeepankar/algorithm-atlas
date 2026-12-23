@@ -94,3 +94,25 @@ describe("M6 prerequisite publication boundary", () => {
     for(const id of ["dsa-lesson-f06","dsa-lesson-ds01","dsa-lesson-ds03","dsa-lesson-ds06","dsa-lesson-ds07","dsa-lesson-tr01","dsa-lesson-tr02","dsa-lesson-tr03","dsa-lesson-tr04"]) expect(registry.getLesson(id)?.status).toBe("published");
   });
 });
+
+
+describe("M44 asymptotic-analysis depth contract", () => {
+  it("teaches formal upper, lower, and tight bounds with explicit proof obligations", () => {
+    const lessonPath = resolve(process.cwd(), "../../content/courses/dsa/lessons/asymptotic-analysis.mdx");
+    const source = readFileSync(lessonPath, "utf8");
+
+    for (const required of [
+      "Big-O: an eventual upper bound",
+      "Big-Omega: an eventual lower bound",
+      "Big-Theta: a tight asymptotic bound",
+      "constants c > 0 and n₀",
+      "3n² + 5n + 7 is Θ(n²)",
+      "not Θ(n²)",
+      "case and asymptotic notation are separate choices",
+      "Strictly slower and faster growth",
+      "Practice and assessment",
+    ]) {
+      expect(source, `Missing asymptotic-analysis teaching outcome: ${required}`).toContain(required);
+    }
+  });
+});
