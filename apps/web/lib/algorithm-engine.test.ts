@@ -1160,6 +1160,7 @@ describe("hash table lifecycle trace engine", () => {
 
   it("uses a key-specific coprime step and preserves lookup through tombstones", async () => {
     const { createHashTableTrace, hashString, hashStringSecondary } = await import("../../../packages/algorithm-engine/src");
+    expect(() => hashStringSecondary("key", 8)).toThrow(/prime/);
     const first = "collision-a";
     let second = "collision-b";
     for (let suffix = 0; hashString(first, 7) !== hashString(second, 7) && suffix < 500; suffix += 1) second = "collision-" + suffix;
