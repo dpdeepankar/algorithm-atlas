@@ -263,8 +263,15 @@
         "Y-Fast tries"
       ],
       "milestone": "M35",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u11-scapegoat",
+        "ignou-mcs208-u11-binary-trie",
+        "ignou-mcs208-u11-xfast-yfast"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-tr12"
+      ]
     },
     {
       "unit": 12,
