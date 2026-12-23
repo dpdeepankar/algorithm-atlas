@@ -54,7 +54,7 @@ export function SkipListLab() {
       </header>
       <section className="lab-workspace surface-card" aria-label="Skip-list visualizer">
         <div className="lab-workspace-heading"><div><p className="eyebrow">Multi-level forward links</p><h2>Skip-list levels</h2></div><span className="lab-step-count">Step {step} / {trace.value?.events.length ?? 0}</span></div>
-        <div className="ignou-lab-control-grid">
+        <div className="practical-lab-control-grid">
           <label>Search / mutation key<input aria-label="Skip-list key" value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" /></label>
           <label>Promotion seed<input aria-label="Promotion seed" type="number" min="0" max="4294967295" value={seed} onChange={(e) => setSeed(e.target.value)} /></label>
         </div>
@@ -64,10 +64,10 @@ export function SkipListLab() {
           <button className="button-secondary" type="button" onClick={() => add("delete")}>Delete key</button>
         </div>
         {error || trace.error ? <p className="lab-generation-error" role="alert">{error || trace.error}</p> : null}
-        <div className="ignou-skip-levels" role="group" aria-label="Skip-list level links">
+        <div className="practical-skip-levels" role="group" aria-label="Skip-list level links">
           {[...(model?.levels ?? [])].reverse().map((keys, reverseIndex) => {
             const level = (model?.maxLevel ?? 1) - reverseIndex - 1;
-            return <div className="ignou-skip-level" key={level}><strong>Level {level}</strong><div>{keys.length ? keys.map((key) => <span className={event?.value === key && event?.level === level ? "is-focused" : ""} key={key}>{key}</span>) : <em>no promoted keys</em>}</div></div>;
+            return <div className="practical-skip-level" key={level}><strong>Level {level}</strong><div>{keys.length ? keys.map((key) => <span className={event?.value === key && event?.level === level ? "is-focused" : ""} key={key}>{key}</span>) : <em>no promoted keys</em>}</div></div>;
           })}
         </div>
         <p className="lab-event-message" aria-live="polite">{event?.message ?? "Inspect the promotion pattern, then step through a search."}</p>
@@ -83,7 +83,7 @@ export function SkipListLab() {
       </section>
       <section className="lab-workspace surface-card">
         <p className="eyebrow">Independent practical tasks</p><h2>Implement and analyse</h2>
-        <ol className="ignou-practical-tasks">
+        <ol className="practical-practical-tasks">
           <li>Implement a node with a dynamically sized forward-pointer array in C.</li>
           <li>Write search that records the predecessor at every level.</li>
           <li>Implement insertion and deletion using the predecessor array.</li>
