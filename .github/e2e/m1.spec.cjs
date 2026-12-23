@@ -18,8 +18,9 @@ test.describe("M1 homepage and course navigation", () => {
     await page.goto("/");
     const navigation = page.getByRole("navigation", { name: "Primary navigation" });
 
-    await navigation.getByRole("link", { name: "Courses" }).click();
-    await expect(page).toHaveURL(/\/courses\/dsa$/);
+    await navigation.getByText("Courses", { exact: true }).click();
+    await navigation.getByRole("link", { name: /Data Structures & Algorithms/ }).click();
+    await expect(page).toHaveURL(/\\/courses\\/dsa$/);
 
     await page.getByRole("link", { name: "Algorithm Atlas home" }).click();
     await expect(page).toHaveURL(/\/$/);
