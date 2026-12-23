@@ -46,7 +46,7 @@ describe("independent algorithmic patterns curriculum", () => {
       "AP-GT-10": ["dsa-lesson-gr03", "dsa-lesson-gr04", "dsa-lesson-gr05"],
       "AP-TO-11": ["dsa-lesson-gr08", "dsa-lesson-gr09"],
       "AP-TR-18": ["dsa-lesson-ds04", "dsa-lesson-tr12"],
-      "AP-BM-17": ["dsa-lesson-f02", "dsa-lesson-ad07"],
+      "AP-BM-17": ["dsa-lesson-bit-manipulation", "dsa-lesson-f02", "dsa-lesson-ad07"],
     };
     const patterns = new Map(patternsIndex.patterns.map((pattern) => [pattern.id, pattern]));
     for (const [id, theoryIds] of Object.entries(expected)) {
@@ -55,7 +55,7 @@ describe("independent algorithmic patterns curriculum", () => {
     for (const pattern of patternsIndex.patterns) {
       expect(new Set(pattern.theoryLessonIds).size).toBe(pattern.theoryLessonIds.length);
     }
-    expect(patterns.get("AP-BM-17")?.scopeNote).toContain("does not yet contain a dedicated lesson");
+    expect(patterns.get("AP-BM-17")?.scopeNote).toContain("dedicated DSA theory lesson now teaches");
   });
 
   it("covers the requested pattern families", () => {
