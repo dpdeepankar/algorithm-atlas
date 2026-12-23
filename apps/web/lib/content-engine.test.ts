@@ -50,11 +50,11 @@ describe("curriculum content pipeline", () => {
       "Algorithmic foundations",
       "Linear data structures",
       "Trees and hierarchical structures",
+      "Advanced ordered structures",
+      "Integer and prefix tries",
       "Graph Theory and Traversal",
       "Graph Optimisation",
       "Algorithm Design and Advanced Problem Solving",
-      "Advanced ordered structures",
-      "Integer and prefix tries",
       "Sorting at scale",
       "File organisation and indexing",
     ]);
