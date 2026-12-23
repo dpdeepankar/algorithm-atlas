@@ -73,10 +73,6 @@ export function SiteHeader() {
                 <strong>Data Structures & Algorithms</strong>
                 <span>Core DSA curriculum and interview patterns</span>
               </Link>
-              <Link href="/courses/ignou-mcs-208" onClick={closeMenu}>
-                <strong>IGNOU BCA_NEW · MCS-208</strong>
-                <span>Data Structures and Algorithms course</span>
-              </Link>
             </div>
           </details>
           <Link className="nav-link" href="/patterns" onClick={closeMenu}>Patterns</Link>
