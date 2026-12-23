@@ -25,6 +25,8 @@ export const algorithmDefinitions: AlgorithmDefinition[] = [
   { id: "trie", name: "Trie & Prefix Search", category: "Trees", description: "Trace shared prefixes, exact lookup, prefix lookup, terminal markers, and safe deletion.", timeComplexity: "O(L) per word operation", spaceComplexity: "O(total characters)", requiresSortedInput: false },
   { id: "ignou-array-memory", name: "Array Memory & Sparse Matrices", category: "Data Structures", description: "Explore row-major and column-major addresses, sparse triplets, and polynomial coefficient arrays.", timeComplexity: "O(rows × columns) conversion", spaceComplexity: "O(non-zero entries)", requiresSortedInput: false },
   { id: "ignou-complexity-analysis", name: "Algorithm Analysis & Complexity", category: "Algorithms", description: "Derive exact operation counts for constant, linear, quadratic, triangular and logarithmic loop models.", timeComplexity: "O(1) calculator operation", spaceComplexity: "O(1)", requiresSortedInput: false },
+  { id: "ignou-linked-lists", name: "IGNOU List Representations", category: "Data Structures", description: "Compare array, singly, doubly and circular lists while tracing insertions, deletion, search and reverse operations.", timeComplexity: "O(n) indexed access; O(1) known-node relink", spaceComplexity: "O(n)", requiresSortedInput: false },
+  { id: "ignou-skip-list", name: "Skip Lists", category: "Data Structures", description: "Trace seeded multi-level promotion, search paths, insertion and deletion with expected and worst-case analysis.", timeComplexity: "O(log n) expected / O(n) worst", spaceComplexity: "O(n) expected", requiresSortedInput: false },
 ];
 
 export function getAlgorithmDefinition(id: string) {
