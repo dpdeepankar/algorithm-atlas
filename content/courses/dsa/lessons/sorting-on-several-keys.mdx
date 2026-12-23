@@ -55,3 +55,22 @@ The multi-key sorting lab uses stable merge sort and exposes record comparisons,
 
 - Further reading: sorting chapters covering stable ordering and lexicographic comparators.
 - Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, sorting and order relations.
+
+## Comparator correctness and stability proof
+
+A lexicographic comparator is a strict weak ordering when each component comparator is itself consistent and the composition respects the same direction. Informally, if a precedes b and b precedes c, then a must precede c; equality must also be consistent. A comparator that mixes incompatible rules, changes its answer between calls, or treats NaN/null values inconsistently can violate transitivity and make a sorting routine's result undefined or implementation-dependent.
+
+For stable multi-pass sorting, the invariant after each pass is: records are ordered by the keys processed so far, and records equal on those processed keys retain their relative order from the preceding pass. Initially this is the input order. A stable pass on the next less-significant key preserves the order of ties; subsequent stable passes on more-significant keys group by that key without disturbing the already-established order within equal groups. Induction over the passes proves the final lexicographic ordering.
+
+## Duplicate-key trace
+
+Input records (department, score, name) are:
+- (Eng, 91, Asha)
+- (Sales, 88, Ben)
+- (Eng, 91, Chloe)
+- (Eng, 95, Dev)
+- (Sales, 88, Eva)
+
+For department ascending and score descending, stable passes first order by score descending, then stably by department ascending. The Engineering group becomes Dev, Asha, Chloe; the Sales group becomes Ben, Eva. Asha remains before Chloe because their selected keys tie and their original relative order was Asha before Chloe. Ben remains before Eva for the same reason. If name is added as a third ascending key, those ties are no longer ties under the complete comparator and the result is determined by name instead.
+
+A practical comparator test should check irreflexivity (a is not less than itself), asymmetry, transitivity, and equivalence consistency. Include mixed ascending/descending directions, duplicate keys, nulls and boundary values.
