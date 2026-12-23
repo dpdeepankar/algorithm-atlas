@@ -1085,7 +1085,7 @@
         "dsa-lesson-gr02"
       ],
       "contentPath": "courses/dsa/lessons/go01-weighted-graphs-and-path-costs.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-go02",
@@ -1107,7 +1107,7 @@
         "dsa-lesson-correctness-invariants"
       ],
       "contentPath": "courses/dsa/lessons/go02-shortest-path-foundations-and-relaxation.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-go03",
@@ -1128,7 +1128,7 @@
         "dsa-lesson-tr11"
       ],
       "contentPath": "courses/dsa/lessons/go03-dijkstra-s-algorithm.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-go04",
@@ -1148,7 +1148,7 @@
         "dsa-lesson-go02"
       ],
       "contentPath": "courses/dsa/lessons/go04-bellman-ford.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-go05",
@@ -1169,7 +1169,7 @@
         "dsa-lesson-f07"
       ],
       "contentPath": "courses/dsa/lessons/go05-floyd-warshall.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-go06",
@@ -1191,7 +1191,7 @@
         "dsa-lesson-correctness-invariants"
       ],
       "contentPath": "courses/dsa/lessons/go06-minimum-spanning-tree-fundamentals.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-go07",
@@ -1212,7 +1212,7 @@
         "dsa-lesson-f04"
       ],
       "contentPath": "courses/dsa/lessons/go07-disjoint-set-union.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-go08",
@@ -1233,7 +1233,7 @@
         "dsa-lesson-tr11"
       ],
       "contentPath": "courses/dsa/lessons/go08-prim-s-algorithm.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-go09",
@@ -1254,7 +1254,7 @@
         "dsa-lesson-go07"
       ],
       "contentPath": "courses/dsa/lessons/go09-kruskal-s-algorithm.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad01",

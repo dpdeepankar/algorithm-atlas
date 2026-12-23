@@ -1,0 +1,61 @@
+# Dijkstra's Algorithm
+
+## Purpose and precondition
+
+Dijkstra computes single-source shortest paths in a graph whose edge weights are all non-negative. It maintains tentative distances and repeatedly selects the unsettled vertex with the smallest tentative distance. That selected distance is final.
+
+The non-negative condition is essential, not a performance hint. With negative edges, a vertex previously settled may later receive a cheaper route.
+
+## Deriving the greedy step
+
+Suppose u is the unsettled vertex with minimum tentative distance. Any alternative route to u through another unsettled vertex x must first reach x at cost at least d[u], because u has the smallest tentative label. Since every remaining edge costs at least zero, extending through x cannot produce a route cheaper than d[u]. Therefore d[u] is final.
+
+This cut argument is the correctness invariant: every settled vertex has its true shortest distance, and no unsettled vertex has a smaller tentative label.
+
+## Algorithm
+
+    d[s] = 0; all other d[v] = infinity
+    push (0, s) into min-priority queue
+    while queue not empty:
+        (du, u) = pop minimum
+        if du != d[u]: continue  // stale entry
+        for each edge u -> v with weight w >= 0:
+            if du + w < d[v]:
+                d[v] = du + w
+                pred[v] = u
+                push (d[v], v)
+
+The stale-entry check supports heaps without decrease-key. A settled set can also be used. Validate the weight contract before or during input processing.
+
+## Worked example 1
+
+Edges S→A(4), S→B(1), B→A(2), A→T(1), B→T(7). Initially queue contains S(0). Settling S gives A=4 and B=1. Settle B next, improving A to 3 and T to 8. Settle A at 3, improving T to 4. T is settled at 4 with route S-B-A-T.
+
+## Worked example 2
+
+For S→A(2), S→B(5), A→B(1), A→T(8), B→T(2), Dijkstra settles S, A(2), B(3), T(5). The direct tentative route to T at 10 is replaced by 5. A zero-weight edge is valid and does not break the proof.
+
+## Complexity and engineering trade-offs
+
+With adjacency lists and a binary heap, time is O((V+E) log V) and space O(V+E). An array-based implementation is O(V²), sometimes competitive for dense graphs. Fibonacci heaps improve theoretical decrease-key bounds but are often more complex and not automatically faster in practice.
+
+Use Dijkstra for non-negative weighted single-source queries. Do not use it for negative edges, all-pairs workloads where Floyd-Warshall is appropriate, or unweighted graphs where BFS is simpler.
+
+## Failure modes
+
+- Accepting negative weights.
+- Marking a vertex final when first discovered rather than when extracted as minimum.
+- Failing to discard stale heap entries.
+- Integer overflow in du+w.
+- Reconstructing a route from incomplete predecessor state.
+- Assuming a deterministic route when equal-cost alternatives exist.
+
+## Practice and mastery
+
+Trace the heap after each extraction; prove the greedy invariant; compare dense and sparse implementations; test disconnected graphs, zero-weight edges, parallel edges, and equal-cost routes; explain a counterexample with a negative edge.
+
+## Further reading
+
+- Cormen et al., *Introduction to Algorithms*, Dijkstra.
+- Princeton Algorithms: https://algs4.cs.princeton.edu/44sp/
+- MIT OCW 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/

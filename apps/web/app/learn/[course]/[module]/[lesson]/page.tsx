@@ -74,6 +74,21 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "dsa-lesson-gr09": [
     { label: "Topological Sort", href: "/labs/topological-sort" },
   ],
+  "dsa-lesson-go03": [
+    { label: "Dijkstra", href: "/labs/dijkstra" },
+  ],
+  "dsa-lesson-go04": [
+    { label: "Bellman-Ford", href: "/labs/bellman-ford" },
+  ],
+  "dsa-lesson-go05": [
+    { label: "Floyd-Warshall", href: "/labs/floyd-warshall" },
+  ],
+  "dsa-lesson-go08": [
+    { label: "Prim and Kruskal", href: "/labs/minimum-spanning-tree" },
+  ],
+  "dsa-lesson-go09": [
+    { label: "Prim and Kruskal", href: "/labs/minimum-spanning-tree" },
+  ],
 };
 
 function findLesson(params: RouteParams) {
