@@ -28,7 +28,7 @@ export function IgnouComplexityAnalysisLab() {
     <div className="container lab-detail-page">
       <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
       <header className="lab-detail-header">
-        <p className="eyebrow">IGNOU MCSL-209 / Algorithms</p>
+        <p className="eyebrow">Algorithm analysis practical</p>
         <h1>Algorithm analysis and operation counts</h1>
         <p>Choose a loop model, vary the input size, and compare exact operation counts with asymptotic growth. The calculator exposes the model; it does not replace deriving the count.</p>
         <div className="lab-complexity"><span><strong>Runtime model</strong>Counted operations</span><span><strong>Input bound</strong>1 to 1,000,000</span></div>
