@@ -1552,6 +1552,8 @@ describe("Strongly connected components trace engine", () => {
     expect(trace.finalModel.nodes.every((node) => node.status === "visited")).toBe(true);
     expect(trace.events.some((event) => event.type === "dfs-exit")).toBe(true);
     expect(trace.events.some((event) => event.type === "start-component")).toBe(true);
+    const secondPass = trace.events.find((event) => event.type === "start-pass");
+    expect(secondPass?.model.edges.find((edge) => edge.id === "AB")).toMatchObject({ source: "B", target: "A" });
     expect(trace.events.at(-1)?.type).toBe("complete");
   });
 
