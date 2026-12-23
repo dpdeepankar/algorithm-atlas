@@ -1,6 +1,6 @@
 # DSA Curriculum Alignment Plan
 
-**Status:** All 64 DSA lessons are authored, published and merged on main; independent algorithmic-pattern curriculum is in progress  
+**Status:** All 64 DSA lessons are merged on main; M26 independent algorithmic-pattern curriculum is implemented, with a Playwright locator correction awaiting CI  
 **Scope:** DSA course lessons, prerequisites, assessments, and alignment with existing interactive labs  
 **Decision rule:** A lab is not considered educationally complete until its prerequisite lessons are published and the lab is linked from those lessons.
 
@@ -283,5 +283,6 @@ The curriculum alignment work is complete when:
 - PR #46 branch: `feat/pattern-curriculum-index-and-navigation`; latest implementation commit before this documentation update: `8360010762f7e73a95238d0998953a698de78bf0`.
 - CI run `51223591955` failed in the pattern contract unit test because four records had fewer than three progressive-practice steps. Lint and typecheck passed; build and Playwright were skipped after the unit-test failure.
 - Corrected progressive practice in `content/algorithmic-patterns/index.json` for AP-PS-03, AP-BS-06, AP-MQ-08 and AP-BM-17. Updated M26 implementation documentation with exact diagnosis and commits.
-- Documentation checkpoint commit: pending; exact final PR head and its CI run must be rechecked before merge.
-- M26 remains open/unmerged. Post-merge audit of all 64 authored MDX lessons, prerequisite DAG, pattern contract, routes/search/progress, theory links and lab mappings remains pending.
+- Latest verified head before correction: `6f0955a9bbaa22b100576bf441de01da64a6c824`; base main: `de3e7a17ebd23139d744302b329b5d92454c2827`.
+- CI run `51232727702`: lint, typecheck, unit tests, production build and setup passed; 98 browser tests passed. The M26 browser test failed because `getByLabel("Mastered")` matched both the progressbar and checkbox. Corrected the locator to `getByRole("checkbox", { name: "Mastered" })`.
+- M26 remains open/unmerged. Full CI on the corrected head and post-merge audit remain pending.
