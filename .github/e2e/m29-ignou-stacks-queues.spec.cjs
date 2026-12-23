@@ -40,8 +40,8 @@ test.describe("M29 IGNOU BCA_NEW stacks and queues", () => {
     await page.goto("/labs/ignou-queues");
     await page.locator('select[aria-label="Queue representation"]').selectOption("multiple-queues");
     await expect(page.getByRole("group", { name: "Two queues sharing storage" })).toBeVisible();
-    await expect(page.getByText("Queue 0")).toBeVisible();
-    await expect(page.getByText("Queue 1")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Queue 0" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Queue 1" })).toBeVisible();
   });
 
   test("M29 stack and queue labs fit a mobile viewport", async ({ page }) => {
