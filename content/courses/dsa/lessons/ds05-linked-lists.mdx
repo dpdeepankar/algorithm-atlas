@@ -113,3 +113,21 @@ Linked structures appear in intrusive lists, memory allocators, free lists, LRU 
 - Cormen, Leiserson, Rivest, and Stein, *Introduction to Algorithms*, Data Structures chapter.
 - Open Data Structures, Pat Morin, Linked Lists: https://opendatastructures.org/
 - MIT OpenCourseWare 6.006, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+
+## Circular representations and safe mutation
+
+A circular singly linked list has its final node point back to the head. A circular doubly linked list maintains both forward and backward links, including the wraparound relationship. A sentinel node can remove special cases at the head and tail, but it changes the representation invariant and must be treated consistently.
+
+For a circular singly linked list with a tail pointer, the head is `tail->next`. Appending can be (O(1)): link the new node after the tail, point it to the old head, then advance the tail. In a circular doubly linked list, insertion between nodes (a) and (b) must update all four relationships: (a.next), (b.prev), (new.prev), and (new.next). Updating only the forward links leaves a structurally inconsistent list.
+
+In C, mutation order matters. Save the successor before freeing a node; never dereference a pointer after `free`; never free the same allocation twice; and ensure every allocated node is reachable from the owning list or deliberately released. A lost link can leak an entire suffix. A dangling link can turn a later traversal into undefined behaviour.
+
+**Additional invariant checks:** an empty circular list has either a null tail or a self-linked sentinel, depending on the chosen representation; a one-node circular list links to itself; and in a circular doubly linked list, `node->next->prev == node` and `node->prev->next == node` for every node.
+
+## The List ADT and an array-backed implementation
+
+The List ADT describes an ordered sequence independently of storage. Its common operations are create, length, retrieve by index, search by value, insert at an index, remove at an index, and append. Define the index convention explicitly: for a zero-based list of length (n), valid element indices are (0\) through (n-1), while insertion positions may include (n).
+
+An array-backed list stores a logical length separately from allocated capacity. Reading an element by index is (O(1)); inserting or removing near the front requires shifting a suffix and is (O(n)). Appending is amortized (O(1)) when the backing array grows geometrically, but a resize operation itself copies (O(n)) elements. A linked list avoids suffix shifting when the insertion node is already known, but finding the (i)-th element still requires (O(n)) traversal.
+
+The representation invariant is (0 \le length \le capacity). Every valid index must refer to an initialised element, and removal must reduce the logical length without leaving the removed value reachable as part of the sequence.

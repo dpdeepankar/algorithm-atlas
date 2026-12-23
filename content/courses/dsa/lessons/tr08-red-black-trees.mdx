@@ -182,3 +182,11 @@ A storage engine needs ordered range scans and predictable update latency. Compa
 - Open Data Structures, *Red-Black Trees*: https://opendatastructures.org/
 - MIT OpenCourseWare, 6.006 Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
 - Guibas and Sedgewick, “A Dichromatic Framework for Balanced Trees”, 1978.
+
+## Deletion repair and AA-tree comparison
+
+Deletion may remove a black node and create a one-black-height deficit on one side of a subtree. Red-black deletion repair uses the sibling's colour and the colours of the sibling's children to move, absorb, or eliminate that deficit through recolouring and rotations. The implementation is more intricate than insertion; test root deletion, deletion of red leaves, black leaves, and nodes with two children separately.
+
+An AA tree is another balanced binary search tree that encodes balance with a positive integer *level*. Its core rules are: every leaf has level 1; left children have strictly lower level than their parent; right children have either the same level or one less; two consecutive right horizontal links are forbidden; and nodes with level greater than one have two children. A **skew** removes an illegal left horizontal link with a right rotation. A **split** removes consecutive right horizontal links with a left rotation and increments the resulting root's level.
+
+AA trees trade the red-black colour cases for level-based skew/split repairs. They remain ordered binary search trees; the level rules, not visual symmetry, are what constrain height.

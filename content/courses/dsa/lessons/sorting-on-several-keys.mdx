@@ -1,0 +1,57 @@
+# Sorting on Several Keys
+
+Real records are rarely ordered by only one field. A student list may be ordered by department, then descending score, then name. A multi-key sort defines a lexicographic comparator: compare the first key; only when it ties, compare the second; continue until a key differs or all keys tie.
+
+## 1. Lexicographic ordering
+
+Suppose each record has fields \((k_1,k_2,\ldots,k_m)\). The comparator evaluates keys in priority order. For each key, define ascending or descending direction. The first non-equal comparison determines the order.
+
+Example:
+1. Department ascending.
+2. Score descending.
+3. Name ascending.
+
+The key order is part of the contract. Changing the priority changes the output.
+
+## 2. Composite comparator
+
+~~~text
+COMPARE(a, b):
+    for key in priority_order:
+        result = compare(a[key], b[key], key.direction)
+        if result != EQUAL:
+            return result
+    return EQUAL
+~~~
+
+A correct comparator should be consistent and transitive. Inconsistent comparators can produce output that is not a valid ordering, even if the sorting algorithm itself is correct.
+
+## 3. Stability and multi-pass sorting
+
+A stable sort preserves the input order of records whose selected keys compare equal. This gives two common strategies:
+
+- **Composite comparator:** sort once using the complete ordered key list.
+- **Stable passes:** sort by the least significant key first, then stably by each more significant key in reverse priority order.
+
+For department ascending and score descending, stable passes sort by score descending first, then department ascending. The second stable pass groups departments while preserving score order inside each department.
+
+If the sort is unstable, equal-key records can be rearranged. A later key pass may then destroy the intended earlier-key order.
+
+## 4. Worked reasoning
+
+Assume the input contains three Engineering records with score 91 in this order: Asha, Chloe, Gabe. Sorting by department ascending and score descending makes them equal on every selected key. A stable algorithm preserves Asha, Chloe, Gabe. Their order is not determined by alphabetical order unless name is explicitly added as a third key.
+
+## 5. Complexity and implementation
+
+A comparison-based stable merge sort over \(n\) records takes \(O(n\log n)\) comparisons and \(O(n)\) auxiliary storage. Each comparison can inspect up to \(m\) keys, so the worst-case key-comparison work is \(O(mn\log n)\). For a small fixed number of keys, this remains \(O(n\log n)\).
+
+For database workloads, define null ordering, case sensitivity, locale and numeric/string coercion explicitly. These details are part of the comparator contract.
+
+## 6. Interactive practical
+
+The multi-key sorting lab uses stable merge sort and exposes record comparisons, writes, key priority and the preservation of original order for complete ties.
+
+## References
+
+- Further reading: sorting chapters covering stable ordering and lexicographic comparators.
+- Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, sorting and order relations.

@@ -55,3 +55,9 @@ An operation that follows one child per level costs O(h). It is logarithmic only
 
 - *Introduction to Algorithms*, Cormen et al., heaps and tree structure.
 - MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+
+## Array indices and linked-node representation
+
+For a zero-based array representation of a binary tree, the left child of index (i) is (2i+1), the right child is (2i+2), and the parent (when (i>0)) is (lfloor(i-1)/2\rfloor). These formulas are useful for complete trees and heaps. They do not make an arbitrary sparse binary tree efficient: absent children leave unused array positions and can cause index growth.
+
+A linked node stores a value and two child references. It uses extra pointer space but represents arbitrary shapes without reserving slots for missing descendants. In C, the ownership and lifetime of every allocated node must be explicit; recursive destruction should visit children before freeing the parent.

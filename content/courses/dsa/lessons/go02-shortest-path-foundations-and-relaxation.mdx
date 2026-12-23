@@ -56,3 +56,9 @@ Do not relax from infinity, confuse tentative with final distances, forget to up
 - Cormen et al., *Introduction to Algorithms*, shortest-path algorithms.
 - MIT OCW 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
 - Princeton Algorithms, shortest paths: https://algs4.cs.princeton.edu/44sp/
+
+## Shortest paths in directed acyclic graphs
+
+A DAG permits a useful special case: process vertices in topological order and relax each outgoing edge once. This takes (O(V+E)) time after topological ordering and works even with negative edge weights, because a DAG contains no directed cycle through which a path cost can decrease indefinitely. It can outperform Dijkstra for DAG workloads and avoids Bellman-Ford's repeated full-edge passes.
+
+Represent unreachable distances with an explicit infinity sentinel and guard additions before computing (dist[u]+w). Otherwise a large sentinel plus a weight can overflow and appear to be a valid smaller distance. Preserve predecessor information only when path reconstruction is required.

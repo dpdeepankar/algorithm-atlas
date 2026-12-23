@@ -210,3 +210,9 @@ A service performs many ordered range scans and latency-sensitive lookups, with 
 - Open Data Structures, *Balanced Binary Search Trees*: https://opendatastructures.org/
 - MIT OpenCourseWare, 6.006 Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
 - Adelson-Velsky and Landis, “An algorithm for the organization of information”, 1962.
+
+## Deletion and repeated rebalancing
+
+AVL deletion is more subtle than insertion. Removing a node can reduce the height of a subtree, so the balance factor may change at every ancestor on the path back to the root. Unlike insertion, repairing the first unbalanced ancestor does not always finish the work: continue toward the root while subtree height changes.
+
+At an unbalanced node, inspect the balance factor of its heavy child. A zero balance factor can occur after deletion and must be handled correctly; it is not the same case as the strictly positive or negative child balance often seen during insertion. Choose a single or double rotation from the signs and preserve the in-order key sequence. After each repair, recompute the affected heights and continue upward as required.

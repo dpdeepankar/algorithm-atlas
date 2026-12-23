@@ -88,7 +88,7 @@ export default function HomePage() {
           </p>
           <div className="hero-actions">
             <ButtonLink href="/courses/dsa">
-              Explore the DSA track <ArrowRight aria-hidden="true" size={16} />
+              Explore the DSA curriculum <ArrowRight aria-hidden="true" size={16} />
             </ButtonLink>
             <ButtonLink href="#method" variant="secondary">
               How it works

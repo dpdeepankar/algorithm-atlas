@@ -89,3 +89,9 @@ Common mistakes:
 - Princeton Algorithms, Graph representations: https://algs4.cs.princeton.edu/41graph/
 - MIT OpenCourseWare 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
 - Cormen et al., *Introduction to Algorithms*, graph representations.
+
+## Implementing graph representations in C
+
+An adjacency matrix can be represented as a two-dimensional array. It gives (O(1)) edge-existence checks but uses (O(V^2)) storage, even for sparse graphs. An adjacency list can use an array of vertex-head pointers, with each head referencing a linked list of outgoing neighbours; it uses (O(V+E)) storage and is usually preferable for sparse graphs. An edge list stores endpoint pairs (and optional weights), which is convenient for algorithms that process every edge.
+
+For an undirected graph, each edge ((u,v)) normally appears in both adjacency lists. For a directed graph, it appears only in the source vertex's outgoing list. Be explicit about whether a self-loop is stored once or twice and whether parallel edges are allowed. These representation choices affect degree counts and traversal behaviour.

@@ -71,11 +71,7 @@ export function SiteHeader() {
             <div className="courses-dropdown" aria-label="Available courses">
               <Link href="/courses/dsa" onClick={closeMenu}>
                 <strong>Data Structures & Algorithms</strong>
-                <span>Core DSA curriculum and interview patterns</span>
-              </Link>
-              <Link href="/courses/ignou-mcs-208" onClick={closeMenu}>
-                <strong>IGNOU BCA_NEW · MCS-208</strong>
-                <span>Data Structures and Algorithms course</span>
+                <span>Complete theory, practicals, and algorithmic patterns</span>
               </Link>
             </div>
           </details>

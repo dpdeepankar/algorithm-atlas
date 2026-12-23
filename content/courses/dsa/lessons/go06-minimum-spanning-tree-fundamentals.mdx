@@ -41,3 +41,9 @@ Prove the cut property with an exchange argument; identify a cycle's uniquely he
 - Cormen et al., *Introduction to Algorithms*, minimum spanning trees.
 - Princeton Algorithms: https://algs4.cs.princeton.edu/43mst/
 - MIT OCW 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+
+## Disconnected graphs and minimum spanning forests
+
+A spanning tree exists only when the undirected input graph is connected. If the graph is disconnected, Prim or Kruskal can instead produce a minimum spanning forest: one minimum spanning tree per connected component. Do not describe a forest as a spanning tree of the entire disconnected graph.
+
+When edge weights are equal, the minimum spanning tree need not be unique. The cut and cycle properties still establish correctness, but multiple choices may have the same total weight. A correct implementation should compare total weight and spanning/connectivity properties, not require one exact edge set in every tied instance.

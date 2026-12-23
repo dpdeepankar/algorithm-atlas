@@ -4,12 +4,13 @@
     "slug": "dsa",
     "title": "Data Structures & Algorithms",
     "description": "Build the ability to model computational problems, choose data structures, derive algorithms, and reason rigorously about correctness and performance.",
-    "version": 1,
+    "version": 2,
     "domainIds": [
       "dsa-domain-foundations",
       "dsa-domain-data-structures",
       "dsa-domain-graph-theory",
-      "dsa-domain-algorithm-design"
+      "dsa-domain-algorithm-design",
+      "dsa-domain-file-structures"
     ]
   },
   "domains": [
@@ -47,6 +48,15 @@
       "title": "Algorithm design and advanced problem solving",
       "description": "Select and combine paradigms to solve increasingly complex computational problems.",
       "sequence": 4,
+      "level": "Advanced"
+    },
+    {
+      "id": "dsa-domain-file-structures",
+      "courseId": "dsa",
+      "slug": "file-structures",
+      "title": "File structures and external storage",
+      "description": "Organise records for sequential, direct, and indexed access while reasoning about block I/O and update costs.",
+      "sequence": 5,
       "level": "Advanced"
     }
   ],
@@ -160,6 +170,69 @@
         "Range queries",
         "Amortized analysis",
         "Computational complexity"
+      ]
+    },
+    {
+      "id": "dsa-module-07",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "slug": "advanced-ordered-structures",
+      "title": "Advanced ordered structures",
+      "description": "Study multiway, self-adjusting, and rebuild-based search trees beyond AVL and red-black trees.",
+      "sequence": 3,
+      "level": "Advanced",
+      "topicLabels": [
+        "Skip lists",
+        "B-trees",
+        "Splay trees",
+        "Scapegoat trees",
+        "AA trees"
+      ]
+    },
+    {
+      "id": "dsa-module-08",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "slug": "integer-and-prefix-tries",
+      "title": "Integer and prefix tries",
+      "description": "Represent fixed-width keys and derive predecessor search structures over integer universes.",
+      "sequence": 4,
+      "level": "Advanced",
+      "topicLabels": [
+        "Binary tries",
+        "X-fast tries",
+        "Y-fast tries"
+      ]
+    },
+    {
+      "id": "dsa-module-09",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "slug": "sorting-at-scale",
+      "title": "Sorting at scale",
+      "description": "Order structured records across multiple keys and sort data sets larger than available memory.",
+      "sequence": 2,
+      "level": "Advanced",
+      "topicLabels": [
+        "Multi-key sorting",
+        "External sorting",
+        "Block I/O"
+      ]
+    },
+    {
+      "id": "dsa-module-10",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-file-structures",
+      "slug": "file-organization-and-indexing",
+      "title": "File organisation and indexing",
+      "description": "Compare record layouts and access strategies for persistent data.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "File concepts",
+        "Sequential files",
+        "Direct files",
+        "Indexed-sequential files"
       ]
     }
   ],
@@ -1512,6 +1585,252 @@
         "dsa-lesson-ad11"
       ],
       "contentPath": "courses/dsa/lessons/ad12-integrated-problem-solving-strategy.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-skip-lists",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-07",
+      "slug": "skip-lists",
+      "title": "Skip Lists",
+      "summary": "Derive multi-level forward links, seeded promotion, search paths, insertion/deletion and expected versus worst-case costs.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-skip-list",
+        "probabilistic-data-structures"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ds05"
+      ],
+      "contentPath": "courses/dsa/lessons/skip-lists.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-b-trees-and-splay-trees",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-07",
+      "slug": "b-trees-and-splay-trees",
+      "title": "B-Trees and Splay Trees",
+      "summary": "Derive B-tree occupancy, split/borrow/merge operations and splay zig patterns with amortised analysis.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "mcs208-b-tree",
+        "mcs208-splay-tree",
+        "amortised-analysis"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr06"
+      ],
+      "contentPath": "courses/dsa/lessons/b-trees-and-splay-trees.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-scapegoat-trees",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-07",
+      "slug": "scapegoat-trees",
+      "title": "Scapegoat Trees: Height Guarantees Through Rebuilding",
+      "summary": "Maintain a logarithmic height bound using alpha-weighted scapegoat selection and occasional subtree or whole-tree rebuilding.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "mcs208-scapegoat-trees",
+        "alpha-weight-balance",
+        "subtree-rebuilding"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-tr06"
+      ],
+      "contentPath": "courses/dsa/lessons/scapegoat-trees.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-binary-tries",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-08",
+      "slug": "binary-tries",
+      "title": "Binary Tries: Indexing Fixed-Width Keys by Bits",
+      "summary": "Represent fixed-width unsigned keys as bit paths and trace exact lookup, insertion, deletion and prefix sharing.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-binary-trie",
+        "fixed-width-universe",
+        "bit-prefix-index"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ds01",
+        "dsa-lesson-tr12"
+      ],
+      "contentPath": "courses/dsa/lessons/binary-tries.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-x-fast-y-fast-tries",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-data-structures",
+      "moduleId": "dsa-module-08",
+      "slug": "x-fast-and-y-fast-tries",
+      "title": "X-Fast and Y-Fast Tries: Fast Ordered Queries over Integer Universes",
+      "summary": "Derive expected predecessor and successor bounds from prefix hash tables, representative sampling and balanced buckets.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "mcs208-x-fast-trie",
+        "mcs208-y-fast-trie",
+        "integer-universe-predecessor"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-binary-tries",
+        "dsa-lesson-ds08"
+      ],
+      "contentPath": "courses/dsa/lessons/x-fast-and-y-fast-tries.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-gr-scc",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-graph-theory",
+      "moduleId": "dsa-module-04",
+      "slug": "strongly-connected-components",
+      "title": "Strongly Connected Components",
+      "summary": "Define mutual reachability, derive Kosaraju's two-pass algorithm and explain the DAG condensation of a directed graph.",
+      "sequence": 10,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-scc",
+        "kosaraju-algorithm",
+        "condensation-dag"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-gr05",
+        "dsa-lesson-gr06"
+      ],
+      "contentPath": "courses/dsa/lessons/strongly-connected-components.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-multi-key-sorting",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-09",
+      "slug": "sorting-on-several-keys",
+      "title": "Sorting on Several Keys",
+      "summary": "Build lexicographic comparators and use stable sorting to order records across multiple fields.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "mcs208-multi-key-sorting",
+        "stable-lexicographic-order"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f09",
+        "dsa-lesson-f12"
+      ],
+      "contentPath": "courses/dsa/lessons/sorting-on-several-keys.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-external-sorting",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-09",
+      "slug": "external-sorting-algorithms",
+      "title": "External Sorting Algorithms",
+      "summary": "Generate bounded-memory sorted runs and merge them in multiple passes while reasoning about I/O cost and fan-in.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "mcs208-external-sorting",
+        "external-merge-sort",
+        "multiway-merge"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f12"
+      ],
+      "contentPath": "courses/dsa/lessons/external-sorting.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-file-concepts",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-file-structures",
+      "moduleId": "dsa-module-10",
+      "slug": "file-concepts-and-organization",
+      "title": "File Concepts and Organisation",
+      "summary": "Define fields, records, keys, blocks and file operations, then choose an organisation from access and update requirements.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-file-terminology",
+        "mcs208-record-layout",
+        "mcs208-file-organization"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-ds01",
+        "dsa-lesson-f04"
+      ],
+      "contentPath": "courses/dsa/lessons/file-concepts-and-organization.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-sequential-direct-files",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-file-structures",
+      "moduleId": "dsa-module-10",
+      "slug": "sequential-and-direct-files",
+      "title": "Sequential and Direct Files",
+      "summary": "Compare pile and sorted sequential files, model record updates and log merging, and map direct-file keys to addresses with collision handling.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 80,
+      "conceptIds": [
+        "mcs208-sequential-files",
+        "mcs208-pile-files",
+        "mcs208-sorted-files",
+        "mcs208-direct-files"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-file-concepts"
+      ],
+      "contentPath": "courses/dsa/lessons/sequential-and-direct-files.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-indexed-sequential-files",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-file-structures",
+      "moduleId": "dsa-module-10",
+      "slug": "indexed-sequential-files",
+      "title": "Indexed-Sequential Files",
+      "summary": "Build sparse and hierarchical indexes, distinguish static and dynamic maintenance, and analyse lookup and update trade-offs.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "mcs208-indexed-sequential-files",
+        "mcs208-sparse-index",
+        "mcs208-dynamic-index"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-sequential-direct-files"
+      ],
+      "contentPath": "courses/dsa/lessons/indexed-sequential-files.mdx",
       "status": "published"
     }
   ]

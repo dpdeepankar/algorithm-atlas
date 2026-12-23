@@ -1,8 +1,15 @@
+import legacyLessonIdMap from "../../../content/courses/dsa/legacy-lesson-id-map.json";
+
 export const LEARNING_PROGRESS_SCHEMA_VERSION = 1 as const;
 export type LearningProgress = { schemaVersion: typeof LEARNING_PROGRESS_SCHEMA_VERSION; completedLessonIds: string[]; bookmarkedLessonIds: string[] };
 export type PublishedLesson = { id: string };
 export type CourseProgress = { completedCount: number; totalCount: number; percentage: number };
 export const EMPTY_LEARNING_PROGRESS: LearningProgress = { schemaVersion: 1, completedLessonIds: [], bookmarkedLessonIds: [] };
+
+function canonicalizeLessonIds(ids: string[]): string[] {
+  const aliases = legacyLessonIdMap as Record<string, string>;
+  return [...new Set(ids.map((id) => aliases[id] ?? id))];
+}
 
 function uniqueStrings(value: unknown): string[] | null {
   if (!Array.isArray(value) || !value.every((item) => typeof item === "string" && item.length > 0)) return null;
@@ -16,7 +23,7 @@ export function parseLearningProgress(value: unknown): LearningProgress {
   const completedLessonIds = uniqueStrings(candidate.completedLessonIds);
   const bookmarkedLessonIds = uniqueStrings(candidate.bookmarkedLessonIds);
   if (!completedLessonIds || !bookmarkedLessonIds) return EMPTY_LEARNING_PROGRESS;
-  return { schemaVersion: 1, completedLessonIds, bookmarkedLessonIds };
+  return { schemaVersion: 1, completedLessonIds: canonicalizeLessonIds(completedLessonIds), bookmarkedLessonIds: canonicalizeLessonIds(bookmarkedLessonIds) };
 }
 
 export function toggleId(ids: string[], id: string): string[] {

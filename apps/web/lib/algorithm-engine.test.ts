@@ -1356,7 +1356,7 @@ describe("algorithm complexity analysis primitive", () => {
 });
 
 
-describe("IGNOU list representation trace engine", () => {
+describe("List representation trace engine", () => {
   it.each(["array-list", "singly-linked", "doubly-linked", "circular-singly", "circular-doubly"] as const)(
     "%s preserves order, size, endpoints and applicable pointer invariants",
     (kind) => {
@@ -1404,7 +1404,7 @@ describe("IGNOU list representation trace engine", () => {
   });
 });
 
-describe("IGNOU skip-list trace engine", () => {
+describe("Skip-list trace engine", () => {
   it("produces reproducible level promotion and sorted nested levels", () => {
     const first = createSkipListTrace([5, 12, 19, 27, 37, 44, 51], [{ type: "search", value: 37 }], 208);
     const second = createSkipListTrace([5, 12, 19, 27, 37, 44, 51], [{ type: "search", value: 37 }], 208);
@@ -1436,7 +1436,7 @@ describe("IGNOU skip-list trace engine", () => {
 });
 
 
-describe("IGNOU stack ADT trace engine", () => {
+describe("Stack ADT trace engine", () => {
   it("preserves LIFO order and distinguishes peek from pop", () => {
     const trace = createStackTrace("array-stack", 3, [
       { type: "push", value: 10 }, { type: "push", value: 20 }, { type: "peek" }, { type: "pop" },
@@ -1473,7 +1473,7 @@ describe("IGNOU stack ADT trace engine", () => {
   });
 });
 
-describe("IGNOU queue, deque and priority queue trace engine", () => {
+describe("Queue, deque and priority queue trace engine", () => {
   it("demonstrates false overflow in a linear array queue", () => {
     const trace = createQueueTrace("linear-array-queue", 3, [], [
       { type: "enqueue", value: 1 }, { type: "enqueue", value: 2 }, { type: "enqueue", value: 3 },
@@ -1545,7 +1545,7 @@ describe("IGNOU queue, deque and priority queue trace engine", () => {
 });
 
 
-describe("IGNOU binary tree traversal engine", () => {
+describe("Binary tree traversal engine", () => {
   const tree = createBinarySearchTreeTrace([40, 20, 60, 10, 30, 50, 70]).finalModel;
   const visited = (order: "preorder" | "inorder" | "postorder" | "level-order", strategy: "recursive" | "iterative") =>
     createTreeTraversalTrace(tree, order, strategy).events

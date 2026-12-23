@@ -28,17 +28,32 @@ export const algorithmDefinitions: AlgorithmDefinition[] = [
   { id: "hash-table", name: "Hash Tables & Hashing", category: "Data Structures", description: "Compare chaining, linear probing and double hashing while observing home-index mapping, collisions, tombstones, live and used load factors, rehashing, and resizing.", timeComplexity: "O(1) expected; O(n) worst", spaceComplexity: "O(n)", requiresSortedInput: false },
   { id: "file-organization", name: "File Organisation", category: "Data Structures", description: "Compare pile, sorted sequential, direct/hash and indexed-sequential files with record operations and block-I/O counters.", timeComplexity: "Strategy-dependent", spaceComplexity: "O(n)", requiresSortedInput: false },
   { id: "trie", name: "Trie & Prefix Search", category: "Trees", description: "Trace shared prefixes, exact lookup, prefix lookup, terminal markers, and safe deletion.", timeComplexity: "O(L) per word operation", spaceComplexity: "O(total characters)", requiresSortedInput: false },
-  { id: "ignou-array-memory", name: "Array Memory & Sparse Matrices", category: "Data Structures", description: "Explore row-major and column-major addresses, sparse triplets, and polynomial coefficient arrays.", timeComplexity: "O(rows × columns) conversion", spaceComplexity: "O(non-zero entries)", requiresSortedInput: false },
-  { id: "ignou-complexity-analysis", name: "Algorithm Analysis & Complexity", category: "Algorithms", description: "Derive exact operation counts for constant, linear, quadratic, triangular and logarithmic loop models.", timeComplexity: "O(1) calculator operation", spaceComplexity: "O(1)", requiresSortedInput: false },
-  { id: "ignou-linked-lists", name: "IGNOU List Representations", category: "Data Structures", description: "Compare array, singly, doubly and circular lists while tracing insertions, deletion, search and reverse operations.", timeComplexity: "O(n) indexed access; O(1) known-node relink", spaceComplexity: "O(n)", requiresSortedInput: false },
-  { id: "ignou-skip-list", name: "Skip Lists", category: "Data Structures", description: "Trace seeded multi-level promotion, search paths, insertion and deletion with expected and worst-case analysis.", timeComplexity: "O(log n) expected / O(n) worst", spaceComplexity: "O(n) expected", requiresSortedInput: false },
-  { id: "ignou-stacks", name: "IGNOU Stacks & Multiple Stacks", category: "Data Structures", description: "Compare array and linked stacks, trace LIFO operations and share one array between two stacks.", timeComplexity: "O(1) push / pop / peek", spaceComplexity: "O(n) or O(capacity)", requiresSortedInput: false },
-  { id: "ignou-queues", name: "IGNOU Queues, Deques & Priority Queues", category: "Data Structures", description: "Explore linear and circular queues, linked circular queues, multiple queues, deques and priority ordering.", timeComplexity: "O(1) FIFO operations; O(n) sorted priority insert", spaceComplexity: "O(capacity) or O(n)", requiresSortedInput: false },
-  { id: "ignou-tree-traversals", name: "IGNOU Binary Tree Traversals", category: "Trees", description: "Trace recursive and iterative preorder, inorder, postorder and level-order traversal on the same binary tree.", timeComplexity: "Θ(n) per traversal", spaceComplexity: "O(h) DFS / O(w) BFS", requiresSortedInput: false },
+  { id: "array-memory", name: "Array Memory & Sparse Matrices", category: "Data Structures", description: "Explore row-major and column-major addresses, sparse triplets, and polynomial coefficient arrays.", timeComplexity: "O(rows × columns) conversion", spaceComplexity: "O(non-zero entries)", requiresSortedInput: false },
+  { id: "complexity-analysis", name: "Algorithm Analysis & Complexity", category: "Algorithms", description: "Derive exact operation counts for constant, linear, quadratic, triangular and logarithmic loop models.", timeComplexity: "O(1) calculator operation", spaceComplexity: "O(1)", requiresSortedInput: false },
+  { id: "list-representations", name: "List Representations", category: "Data Structures", description: "Compare array, singly, doubly and circular lists while tracing insertions, deletion, search and reverse operations.", timeComplexity: "O(n) indexed access; O(1) known-node relink", spaceComplexity: "O(n)", requiresSortedInput: false },
+  { id: "skip-list", name: "Skip Lists", category: "Data Structures", description: "Trace seeded multi-level promotion, search paths, insertion and deletion with expected and worst-case analysis.", timeComplexity: "O(log n) expected / O(n) worst", spaceComplexity: "O(n) expected", requiresSortedInput: false },
+  { id: "stack-implementations", name: "Stack Implementations", category: "Data Structures", description: "Compare array and linked stacks, trace LIFO operations and share one array between two stacks.", timeComplexity: "O(1) push / pop / peek", spaceComplexity: "O(n) or O(capacity)", requiresSortedInput: false },
+  { id: "queue-implementations", name: "Queue Implementations", category: "Data Structures", description: "Explore linear and circular queues, linked circular queues, multiple queues, deques and priority ordering.", timeComplexity: "O(1) FIFO operations; O(n) sorted priority insert", spaceComplexity: "O(capacity) or O(n)", requiresSortedInput: false },
+  { id: "tree-traversals", name: "Binary Tree Traversals", category: "Trees", description: "Trace recursive and iterative preorder, inorder, postorder and level-order traversal on the same binary tree.", timeComplexity: "Θ(n) per traversal", spaceComplexity: "O(h) DFS / O(w) BFS", requiresSortedInput: false },
   { id: "scapegoat-tree", name: "Scapegoat Tree", category: "Trees", description: "Trace alpha-weight balance, scapegoat selection, subtree rebuilding and deletion-triggered whole-tree rebuilds.", timeComplexity: "O(log n) amortised updates; O(log n) worst-case search", spaceComplexity: "O(n)", requiresSortedInput: false },
   { id: "binary-trie", name: "Binary Trie", category: "Trees", description: "Trace fixed-width integer keys through bit prefixes, terminal leaves and safe branch pruning.", timeComplexity: "O(W) per operation", spaceComplexity: "O(nW)", requiresSortedInput: false },
 ];
 
+const legacyLabIds: Record<string, string> = {
+  "ignou-array-memory": "array-memory",
+  "ignou-complexity-analysis": "complexity-analysis",
+  "ignou-linked-lists": "list-representations",
+  "ignou-skip-list": "skip-list",
+  "ignou-stacks": "stack-implementations",
+  "ignou-queues": "queue-implementations",
+  "ignou-tree-traversals": "tree-traversals",
+};
+
+export function getCanonicalLabId(id: string) {
+  return legacyLabIds[id] ?? id;
+}
+
 export function getAlgorithmDefinition(id: string) {
-  return algorithmDefinitions.find((algorithm) => algorithm.id === id);
+  const canonicalId = getCanonicalLabId(id);
+  return algorithmDefinitions.find((algorithm) => algorithm.id === canonicalId);
 }

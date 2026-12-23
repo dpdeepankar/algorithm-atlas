@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "Data Structures & Algorithms",
   description:
-    "A rigorous, structured learning path for data structures and algorithms.",
+    "A complete progression through data structures, algorithm design, mathematical foundations, and practical implementation.",
 };
 
 export default function DsaCoursePage() {
@@ -40,9 +40,7 @@ export default function DsaCoursePage() {
               <br />&amp; Algorithms
             </h1>
             <p className="course-description">
-              Develop the ability to reason about computational problems, select
-              the right abstractions, design correct algorithms, and defend
-              their performance characteristics.
+              Build deep understanding of data structures and algorithms, from memory representation and correctness proofs to advanced trees, graph algorithms, external storage, and practical implementation.
             </p>
             <div className="course-meta">
               <span>
@@ -52,12 +50,22 @@ export default function DsaCoursePage() {
                 <Braces aria-hidden="true" size={14} /> {dsaModules.length} modules
               </span>
               <span>
-                <ChartNoAxesCombined aria-hidden="true" size={14} /> Analysis-focused
+                <ChartNoAxesCombined aria-hidden="true" size={14} /> Theory and practicals
               </span>
             </div>
           </section>
 
           <CourseProgressPanel lessons={dsaRegistry.lessons.filter((lesson) => lesson.status === "published").map((lesson) => ({ id: lesson.id }))} />
+
+          <SurfaceCard className="principle-card">
+            <div>
+              <Eyebrow>One coherent curriculum</Eyebrow>
+              <h2 className="principle-title">Learn the concept, then prove you can use it.</h2>
+              <p className="principle-description">The sequence combines mathematical foundations, canonical data-structure and algorithm lessons, advanced topics, and interactive practicals. Overlapping concepts are taught once and reused wherever they apply.</p>
+              <p className="principle-description"><Link href="/patterns">Explore the 20 algorithmic patterns</Link> as a companion reference to the core lessons.</p>
+            </div>
+            <Network aria-hidden="true" size={30} color="var(--color-accent)" />
+          </SurfaceCard>
 
           <section className="course-curriculum" aria-labelledby="curriculum-title">
             <Eyebrow>Curriculum</Eyebrow>

@@ -1,0 +1,75 @@
+# External Sorting Algorithms
+
+Internal sorting assumes all records fit in RAM. External sorting is required when the data file is larger than the available memory. In this setting, storage reads and writes dominate the cost, so the algorithm must minimise full-file I/O passes.
+
+## 1. The memory and storage model
+
+Let:
+- \(N\) be the number of records in the file;
+- \(M\) be the number of records that fit in the in-memory buffer;
+- \(F\) be the merge fan-in, the number of sorted runs merged at once.
+
+A practical external merge sort has two phases: run generation and multiway merging.
+
+## 2. Phase 1: run generation
+
+1. Read at most \(M\) records into memory.
+2. Sort that chunk using an internal sorting algorithm.
+3. Write the sorted chunk as a run on external storage.
+4. Repeat until the input file is exhausted.
+
+The initial number of runs is approximately
+
+\[
+R=\left\lceil\frac{N}{M}\right\rceil.
+\]
+
+The final chunk may contain fewer than \(M\) records. Never assume every run has identical length.
+
+## 3. Phase 2: multiway merge
+
+Merge at most \(F\) sorted runs at a time. Maintain one input buffer per run and repeatedly select the smallest available head. Write the selected record to the output buffer; refill an input buffer when it becomes empty.
+
+A min-heap over run heads can select the next record in \(O(\log F)\) CPU time. The important I/O constraint is that the memory budget must hold the \(F\) input buffers plus the output buffer and bookkeeping.
+
+After each pass, the number of runs shrinks by roughly a factor of \(F\). The number of merge passes is approximately
+
+\[
+P=\left\lceil\log_F R\right\rceil.
+\]
+
+## 4. I/O complexity
+
+Each pass reads and writes the records once, ignoring the final-output convention. A simplified record-I/O estimate is \(O(N(1+P))\). In a block-I/O model with block size \(B\), the number of transfers is more informative than CPU comparisons.
+
+The classical external-memory bound for comparison sorting is on the order of
+
+\[
+O\left(\frac{N}{B}\left(1+\log_{M/B}\frac{N}{B}\right)\right)
+\]
+
+block transfers under the standard external-memory assumptions. Real implementations must account for buffer sizes, storage devices, parallelism and whether the final run is streamed or materialised.
+
+## 5. Worked configuration
+
+For \(N=16\), \(M=4\), the first phase writes four sorted runs. With \(F=2\), the first merge pass reduces four runs to two, and the second pass produces one final sorted run.
+
+Increasing \(M\) reduces the initial run count. Increasing \(F\) can reduce merge passes, but it consumes more input buffers and increases the cost of selecting among run heads.
+
+## 6. Failure modes and design trade-offs
+
+- A fan-in larger than the memory budget supports causes buffer pressure or invalidates the assumed I/O model.
+- Uneven final runs must be handled correctly.
+- Duplicate keys require a deterministic tie policy; stability may require preserving run order on equal keys.
+- A merge pass that rewrites every run unnecessarily can increase I/O.
+- Sorting chunks in memory does not make the entire file an internal-sort problem.
+
+## 7. Interactive practical
+
+The external merge-sort lab exposes memory capacity, fan-in, run generation, run pointers, merge passes and final output. It simulates I/O boundaries; it does not claim to read or write actual disk files.
+
+## References
+
+- Further reading: external-memory algorithms and multiway merging in a standard algorithms textbook.
+- Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, external-memory and sorting topics.
+- Aggarwal and Vitter, external-memory algorithms and I/O complexity.

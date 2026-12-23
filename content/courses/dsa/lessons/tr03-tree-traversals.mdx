@@ -95,3 +95,11 @@ The [Binary Search Tree lab](/labs/binary-search-tree) shows the linked-node str
 
 - MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
 - *Introduction to Algorithms*, Cormen et al., tree traversals.
+
+## Iterative depth-first traversals
+
+Recursion uses the program call stack to remember unfinished work. An iterative traversal makes that state explicit.
+
+For iterative preorder, push the root; repeatedly pop and visit a node, then push its right child before its left child so the left subtree is processed first. For iterative inorder, walk left while pushing nodes, pop and visit the next node, then move to its right child. Both visit each node once and use (O(h)) auxiliary stack space for a tree of height (h).
+
+Postorder can be implemented with two stacks or with one stack plus an explicit visited/return state. The two-stack method is straightforward but uses (O(n)) auxiliary space. Level-order traversal uses a queue and visits nodes in nondecreasing depth. The iterative and recursive versions must produce identical orders for the same tree.

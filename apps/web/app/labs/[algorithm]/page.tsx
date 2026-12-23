@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { AlgorithmLab } from "@/components/algorithm-lab";
 import { StringSearchLab } from "@/components/string-search-lab";
@@ -22,14 +22,14 @@ import { TrieLab } from "@/components/trie-lab";
 import { ScapegoatTreeLab } from "@/components/scapegoat-tree-lab";
 import { BinaryTrieLab } from "@/components/binary-trie-lab";
 import { FileOrganizationLab } from "@/components/file-organization-lab";
-import { IgnouArrayMemoryLab } from "@/components/ignou-array-memory-lab";
-import { IgnouComplexityAnalysisLab } from "@/components/ignou-complexity-analysis-lab";
-import { IgnouLinkedListsLab } from "@/components/ignou-linked-lists-lab";
-import { IgnouSkipListLab } from "@/components/ignou-skip-list-lab";
-import { IgnouStacksLab } from "@/components/ignou-stacks-lab";
-import { IgnouQueuesLab } from "@/components/ignou-queues-lab";
-import { IgnouTreeTraversalsLab } from "@/components/ignou-tree-traversals-lab";
-import { algorithmDefinitions, getAlgorithmDefinition } from "@/lib/lab-catalog";
+import { ArrayMemoryLab } from "@/components/array-memory-lab";
+import { ComplexityAnalysisLab } from "@/components/complexity-analysis-lab";
+import { ListRepresentationsLab } from "@/components/list-representations-lab";
+import { SkipListLab } from "@/components/skip-list-lab";
+import { StackImplementationsLab } from "@/components/stack-implementations-lab";
+import { QueueImplementationsLab } from "@/components/queue-implementations-lab";
+import { TreeTraversalsLab } from "@/components/tree-traversals-lab";
+import { algorithmDefinitions, getAlgorithmDefinition, getCanonicalLabId } from "@/lib/lab-catalog";
 import { ARRAY_GENERATOR_VERSION, generateArrayInput } from "../../../../../packages/algorithm-engine/src";
 import type { ArrayGenerationConfig, AlgorithmId } from "../../../../../packages/algorithm-engine/src";
 
@@ -54,13 +54,16 @@ function resolveInitialGeneration(searchParams: SearchParams): { config: ArrayGe
 export function generateStaticParams() { return algorithmDefinitions.map((algorithm) => ({ algorithm: algorithm.id })); }
 export async function generateMetadata({ params }: { params: Promise<{ algorithm: string }> }): Promise<Metadata> {
   const { algorithm } = await params;
-  const definition = getAlgorithmDefinition(algorithm);
+  const canonicalId = getCanonicalLabId(algorithm);
+  const definition = getAlgorithmDefinition(canonicalId);
   return { title: definition ? definition.name + " Lab" : "Algorithm Lab" };
 }
 
 export default async function AlgorithmLabPage({ params, searchParams }: { params: Promise<{ algorithm: string }>; searchParams: Promise<SearchParams> }) {
   const [{ algorithm }, query] = await Promise.all([params, searchParams]);
-  const definition = getAlgorithmDefinition(algorithm);
+  const canonicalId = getCanonicalLabId(algorithm);
+  if (canonicalId !== algorithm) redirect("/labs/" + canonicalId);
+  const definition = getAlgorithmDefinition(canonicalId);
   if (!definition) notFound();
   const initialGeneration = resolveInitialGeneration(query);
   return (
@@ -86,13 +89,13 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
           : definition.id === "scapegoat-tree" ? <ScapegoatTreeLab />
           : definition.id === "binary-trie" ? <BinaryTrieLab />
           : definition.id === "file-organization" ? <FileOrganizationLab />
-          : definition.id === "ignou-array-memory" ? <IgnouArrayMemoryLab />
-          : definition.id === "ignou-complexity-analysis" ? <IgnouComplexityAnalysisLab />
-          : definition.id === "ignou-linked-lists" ? <IgnouLinkedListsLab />
-          : definition.id === "ignou-skip-list" ? <IgnouSkipListLab />
-          : definition.id === "ignou-stacks" ? <IgnouStacksLab />
-          : definition.id === "ignou-queues" ? <IgnouQueuesLab />
-          : definition.id === "ignou-tree-traversals" ? <IgnouTreeTraversalsLab />
+          : definition.id === "array-memory" ? <ArrayMemoryLab />
+          : definition.id === "complexity-analysis" ? <ComplexityAnalysisLab />
+          : definition.id === "list-representations" ? <ListRepresentationsLab />
+          : definition.id === "skip-list" ? <SkipListLab />
+          : definition.id === "stack-implementations" ? <StackImplementationsLab />
+          : definition.id === "queue-implementations" ? <QueueImplementationsLab />
+          : definition.id === "tree-traversals" ? <TreeTraversalsLab />
           : definition.id === "breadth-first-search" || definition.id === "depth-first-search" ? <GraphTraversalLab algorithm={definition.id} />
           : <AlgorithmLab
               key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}
