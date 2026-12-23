@@ -15,7 +15,7 @@
 ## Milestone plan
 | Milestone | MCS-208 syllabus coverage | Paired MCSL-209 practical scope | Exit evidence |
 |---|---|---|---|
-| M27 — Foundations and array representation | Unit 1 analysis; Unit 2 arrays, pointers, structures, sparse matrices, polynomials, row/column-major representation | Array address calculator, dense-to-sparse triplet conversion, polynomial representation; C implementation exercises | Derive storage/runtime costs and array offsets; convert a matrix to triplets |
+| M27 — Foundations and array representation | Unit 1 analysis; Unit 2 arrays, pointers, structures, sparse matrices, polynomials, row/column-major representation | Operation-count calculator; array address calculator, dense-to-sparse triplet conversion, polynomial representation; C implementation exercises | Derive storage/runtime costs and array offsets; convert a matrix to triplets |
 | M28 — Lists and skip lists | Unit 3 list ADT, array/list implementations, singly/doubly/circular lists, skip lists | C linked-list operations; circular/doubly linked variants; skip-list search/update trace | Pointer invariants, edge cases, expected vs worst-case skip-list behaviour |
 | M29 — Stacks and queues | Unit 4 stack ADT, array/list implementations, multiple stacks; Unit 5 queues, circular queues, multiple queues, priority queues, deque | C stack/queue implementations, two stacks in one array, circular linked queue, multiple queues, deque | Correct overflow/underflow and index/pointer invariants |
 | M30 — Tree fundamentals | Unit 6 tree ADT, representations, binary trees, recursive/non-recursive traversals | Build binary trees; recursive and iterative traversals; level-order traversal | Trace stack/queue state and compare recursive vs iterative space |
