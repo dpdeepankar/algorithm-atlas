@@ -22,11 +22,11 @@ export function createFileOrganizationTrace(strategy:FileOrganizationStrategy,op
   metrics.blockReads=0;metrics.blockWrites=0;metrics.comparisons=0;metrics.overflowTraversals=0;
   let foundIndex=-1,foundSlot=-1;
   if(strategy==="direct"){let p=op.key%addressSpace;for(let n=0;n<addressSpace;n++){metrics.blockReads++;metrics.comparisons++;if(!slots[p])break;if(slots[p]!.key===op.key){foundSlot=p;break;}metrics.overflowTraversals++;p=(p+1)%addressSpace;}}
-  else if(strategy==="pile){for(let i=0;i<records.length;i++){if(i%blockCapacity===0)metrics.blockReads++;metrics.comparisons++;if(records[i].key===op.key){foundIndex=i;break;}}}
+  else if(strategy==="pile"){for(let i=0;i<records.length;i++){if(i%blockCapacity===0)metrics.blockReads++;metrics.comparisons++;if(records[i].key===op.key){foundIndex=i;break;}}}
   else{const idx=strategy==="indexed"?makeIndex():blocks().map((b,i)=>({key:b[0]?.key??0,block:i}));let lo=0,hi=idx.length-1,target=-1;while(lo<=hi){const mid=(lo+hi)>>1;metrics.blockReads++;metrics.comparisons++;if(idx[mid].key<=op.key){target=mid;lo=mid+1;}else hi=mid-1;}if(target>=0){metrics.blockReads++;for(let i=idx[target].block*blockCapacity;i<Math.min(records.length,(idx[target].block+1)*blockCapacity);i++){metrics.comparisons++;if(records[i].key===op.key){foundIndex=i;break;}}}}
   const found=strategy==="direct"?foundSlot>=0:foundIndex>=0;
   if(op.type==="lookup"){emit(found?"Record found.":"Record not found.",found);continue;}
-  if(op.type==="insert){if(found){emit("Insert rejected: key already exists.",true);continue;}const record={key:op.key,value:op.value??("Record "+op.key)};records.push(record);if(strategy==="sorted"||strategy==="indexed")records.sort((a,b)=>a.key-b.key);if(strategy==="direct")rebuildSlots();metrics.blockWrites=strategy==="direct"?1:Math.max(1,Math.ceil(records.length/blockCapacity));emit("Record inserted; placement and write cost recorded.",false);continue;}
+  if(op.type==="insert"){if(found){emit("Insert rejected: key already exists.",true);continue;}const record={key:op.key,value:op.value??("Record "+op.key)};records.push(record);if(strategy==="sorted"||strategy==="indexed")records.sort((a,b)=>a.key-b.key);if(strategy==="direct")rebuildSlots();metrics.blockWrites=strategy==="direct"?1:Math.max(1,Math.ceil(records.length/blockCapacity));emit("Record inserted; placement and write cost recorded.",false);continue;}
   if(!found){emit("Operation skipped: key not found.",false);continue;}
   if(strategy==="direct"){records=records.map(r=>r.key===op.key?(op.type==="delete"?r:{...r,value:op.value??r.value}):r);if(op.type==="delete")records=records.filter(r=>r.key!==op.key);rebuildSlots();}
   else if(op.type==="delete")records.splice(foundIndex,1);
