@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight,
+  ChevronDown,
   Menu,
   Moon,
   Network,
@@ -15,11 +15,34 @@ import { useTheme } from "@/components/theme-provider";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   const { theme, toggleTheme } = useTheme();
 
   function closeMenu() {
     setMenuOpen(false);
   }
+
+  function closeSearch() {
+    setSearchOpen(false);
+    searchButtonRef.current?.focus();
+  }
+
+  useEffect(() => {
+    if (searchOpen) searchInputRef.current?.focus();
+  }, [searchOpen]);
+
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSearchOpen(false);
+        setMenuOpen(false);
+      }
+    }
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
 
   return (
     <header className="site-header">
@@ -30,17 +53,39 @@ export function SiteHeader() {
         </Link>
 
         <nav id="primary-navigation" aria-label="Primary navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>
-          <Link className="nav-link" href="/courses/dsa" onClick={closeMenu}>Courses</Link>
-          <Link className="nav-link" href="/courses/ignou-mcs-208" onClick={closeMenu}>IGNOU BCA_NEW</Link>
+          <details className="courses-menu">
+            <summary className="nav-link courses-trigger">Courses <ChevronDown aria-hidden="true" size={14} /></summary>
+            <div className="courses-dropdown" aria-label="Available courses">
+              <Link href="/courses/dsa" onClick={closeMenu}>
+                <strong>Data Structures & Algorithms</strong>
+                <span>Core DSA curriculum and interview patterns</span>
+              </Link>
+              <Link href="/courses/ignou-mcs-208" onClick={closeMenu}>
+                <strong>IGNOU BCA_NEW · MCS-208</strong>
+                <span>Data Structures and Algorithms course</span>
+              </Link>
+            </div>
+          </details>
           <Link className="nav-link" href="/patterns" onClick={closeMenu}>Patterns</Link>
           <Link className="nav-link" href="/labs" onClick={closeMenu}>Labs</Link>
-          <Link className="nav-link" href="/search" onClick={closeMenu}><Search aria-hidden="true" size={14} /> Search</Link>
           <Link className="nav-link" href="/#method" onClick={closeMenu}>Method</Link>
           <Link className="nav-link" href="/#curriculum" onClick={closeMenu}>Curriculum</Link>
-          <Link href="/courses/dsa" className="nav-cta" onClick={closeMenu}>Explore DSA <ArrowRight aria-hidden="true" size={14} /></Link>
         </nav>
 
         <div className="header-actions">
+          <form className={searchOpen ? "header-search is-open" : "header-search"} action="/search" method="get" role="search">
+            {searchOpen ? (
+              <>
+                <Search aria-hidden="true" size={17} />
+                <input ref={searchInputRef} name="q" type="search" placeholder="Search courses and concepts…" aria-label="Search courses and concepts" />
+                <button type="button" className="header-search-close" onClick={closeSearch} aria-label="Close search"><X size={16} /></button>
+              </>
+            ) : (
+              <button ref={searchButtonRef} type="button" className="icon-button header-search-toggle" onClick={() => setSearchOpen(true)} aria-label="Open search">
+                <Search aria-hidden="true" size={17} />
+              </button>
+            )}
+          </form>
           <button type="button" className="icon-button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
             {theme === "dark" ? <Sun aria-hidden="true" size={17} /> : <Moon aria-hidden="true" size={17} />}
           </button>
