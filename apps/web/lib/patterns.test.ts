@@ -22,6 +22,15 @@ describe("independent algorithmic patterns curriculum", () => {
       expect(pattern.progressivePractice.length).toBeGreaterThanOrEqual(3);
     }
   });
+  it("keeps complexity bounds and progressive practice in their correct fields", () => {
+    for (const pattern of patternsIndex.patterns) {
+      expect(pattern.complexity).toMatch(/(?:O|Θ|Ω)\\s*\\(/);
+      expect(pattern.progressivePractice.length).toBe(new Set(pattern.progressivePractice).size);
+      expect(pattern.progressivePractice.every((item) => !/^dsa-lesson-/.test(item))).toBe(true);
+      expect(pattern.workedExamples.length).toBe(new Set(pattern.workedExamples).size);
+    }
+  });
+
   it("maps every pattern to existing published DSA theory lessons", () => {
     const lessons = new Map(dsaManifest.lessons.map((lesson) => [lesson.id, lesson]));
     for (const pattern of patternsIndex.patterns) {
