@@ -118,3 +118,13 @@ You must sort 12 items, preserve the relative order of equal keys, and have no m
 
 - MIT OpenCourseWare, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
 - *Introduction to Algorithms*, Cormen et al., sorting and decision-tree lower bounds.
+
+## Record ordering and multiple keys
+
+Sorting records often requires a lexicographic order: compare the primary key first, compare a secondary key only when the primary keys tie, and continue until a key differs. A comparator must define a consistent ordering, including how missing or equal values are handled. Stable sorting preserves the input order of records that compare equal, which is useful when sorting by secondary keys in multiple stable passes.
+
+For a complete treatment of composite comparators and stable multi-key sorting, continue to [Sorting on Several Keys](/learn/dsa/sorting-at-scale/sorting-on-several-keys).
+
+## Heap sort as an in-place comparison sort
+
+Heap sort builds a max-heap, repeatedly exchanges the root with the final element in the active range, shrinks that range, and restores heap order. It runs in (O(n\log n)) time in the worst case and uses (O(1)) auxiliary array space for the iterative in-place form. Standard heap sort is not stable. Its predictable bound can be useful when worst-case time matters and merge sort's auxiliary array is undesirable; its less-local memory access can make it slower in practice than cache-friendly alternatives.
