@@ -1275,7 +1275,7 @@
         "dsa-lesson-f11"
       ],
       "contentPath": "courses/dsa/lessons/ad01-greedy-algorithm-foundations.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad02",
@@ -1296,7 +1296,7 @@
         "dsa-lesson-go06"
       ],
       "contentPath": "courses/dsa/lessons/ad02-greedy-correctness-proofs.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad03",
@@ -1317,7 +1317,7 @@
         "dsa-lesson-ds06"
       ],
       "contentPath": "courses/dsa/lessons/ad03-backtracking.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad04",
@@ -1338,7 +1338,7 @@
         "dsa-lesson-f07"
       ],
       "contentPath": "courses/dsa/lessons/ad04-dynamic-programming-foundations.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad05",
@@ -1358,7 +1358,7 @@
         "dsa-lesson-ad04"
       ],
       "contentPath": "courses/dsa/lessons/ad05-memoization.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad06",
@@ -1378,7 +1378,7 @@
         "dsa-lesson-ad04"
       ],
       "contentPath": "courses/dsa/lessons/ad06-tabulation.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad07",
@@ -1400,7 +1400,7 @@
         "dsa-lesson-f04"
       ],
       "contentPath": "courses/dsa/lessons/ad07-dp-optimisation.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad08",
@@ -1421,7 +1421,7 @@
         "dsa-lesson-correctness-invariants"
       ],
       "contentPath": "courses/dsa/lessons/ad08-string-matching.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad09",
@@ -1442,7 +1442,7 @@
         "dsa-lesson-f04"
       ],
       "contentPath": "courses/dsa/lessons/ad09-range-queries.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad10",
@@ -1464,7 +1464,7 @@
         "dsa-lesson-ds03"
       ],
       "contentPath": "courses/dsa/lessons/ad10-amortized-analysis.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad11",
@@ -1485,7 +1485,7 @@
         "dsa-lesson-asymptotic-analysis"
       ],
       "contentPath": "courses/dsa/lessons/ad11-computational-complexity-and-np-completeness.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dsa-lesson-ad12",
@@ -1512,7 +1512,7 @@
         "dsa-lesson-ad11"
       ],
       "contentPath": "courses/dsa/lessons/ad12-integrated-problem-solving-strategy.mdx",
-      "status": "draft"
+      "status": "published"
     }
   ]
 }
