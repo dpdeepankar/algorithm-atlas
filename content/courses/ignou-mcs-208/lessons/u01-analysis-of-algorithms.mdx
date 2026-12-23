@@ -10,13 +10,13 @@ Complexity is a model of growth, not a stopwatch reading. Actual elapsed time al
 
 ## 2. Mathematical background
 
-Let (n) denote input size. The input-size measure must match the problem: number of array elements, vertices and edges, characters, records, or bits.
+Let \(n\) denote input size. The input-size measure must match the problem: number of array elements, vertices and edges, characters, records, or bits.
 
-Useful tools include summations for repeated work, arithmetic and geometric series, logarithms for repeated halving/doubling, and functions that express resource counts in terms of (n).
+Useful tools include summations for repeated work, arithmetic and geometric series, logarithms for repeated halving/doubling, and functions that express resource counts in terms of \(n\).
 
-[
-sum_{i=1}^{n}1=n,qquad sum_{i=1}^{n}i=rac{n(n+1)}{2}
-]
+\[
+\sum_{i=1}^{n}1=n,\qquad \sum_{i=1}^{n}i=\frac{n(n+1)}{2}
+\]
 
 Constants and lower-order terms matter for measurements but do not change asymptotic growth classes.
 
@@ -25,7 +25,7 @@ Constants and lower-order terms matter for measurements but do not change asympt
 1. Define the input and its size parameter. State assumptions such as whether an array is sorted.
 2. Identify the basic operation: comparison, assignment, pointer update, arithmetic operation, or I/O transfer.
 3. Count how often that operation executes.
-4. Express the count as a function of (n).
+4. Express the count as a function of \(n\).
 5. Simplify the growth rate and state the case being analysed.
 6. Count auxiliary storage separately from storage occupied by the input.
 7. Validate the model with small traces and boundary cases.
@@ -35,68 +35,68 @@ Do not count source-code lines. A single loop can execute millions of times; nes
 ## 4. Runtime analysis by counting operations
 
 ### Constant work
-~~~text
+```text
 value = A[0]
 return value
-~~~
-Under the RAM model, this performs a constant number of operations: (Theta(1)).
+```
+Under the RAM model, this performs a constant number of operations: \(\Theta(1)\).
 
 ### One loop
-~~~text
+```text
 for i = 0 to n - 1:
     process(A[i])
-~~~
-The body executes (n) times. If each execution has constant cost, runtime is (Theta(n)).
+```
+The body executes \(n\) times. If each execution has constant cost, runtime is \(\Theta(n)\).
 
 ### Nested loops
-~~~text
+```text
 for i = 1 to n:
     for j = 1 to n:
         process(i, j)
-~~~
-The inner body executes (n) times for each of (n) outer iterations: (n^2), so runtime is (Theta(n^2)).
+```
+The inner body executes \(n\) times for each of \(n\) outer iterations: \(n^2\), so runtime is \(\Theta(n^2)\).
 
 ### Triangular loop
-~~~text
+```text
 for i = 1 to n:
     for j = 1 to i:
         process(i, j)
-~~~
+```
 The total number of body executions is:
-[
-1+2+dots+n=rac{n(n+1)}{2}=Theta(n^2)
-]
-The loops are nested, but the exact count is not (n^2). Derive the sum rather than guessing.
+\[
+1+2+\dots+n=\frac{n(n+1)}{2}=\Theta(n^2)
+\]
+The loops are nested, but the exact count is not \(n^2\). Derive the sum rather than guessing.
 
 ## 5. Best, worst and average cases
 
-- **Best case:** least work among inputs of size (n).
-- **Worst case:** greatest work among inputs of size (n).
+- **Best case:** least work among inputs of size \(n\).
+- **Worst case:** greatest work among inputs of size \(n\).
 - **Average case:** expected work under a stated probability distribution.
 
-For linear search, a match at the first position is best case (Theta(1)); a missing target or a match at the final position is worst case (Theta(n)). An average-case claim is incomplete unless its input distribution is stated.
+For linear search, a match at the first position is best case \(\Theta(1)\); a missing target or a match at the final position is worst case \(\Theta(n)\). An average-case claim is incomplete unless its input distribution is stated.
 
 ## 6. Storage complexity
 
 Separate input storage, auxiliary storage and output storage when the output is not part of the input.
 
-An iterative sum over an existing array uses (Theta(1)) auxiliary storage. Creating a second array of (n) elements uses (Theta(n)) auxiliary storage. A recursive algorithm may also use call-stack space proportional to recursion depth.
+An iterative sum over an existing array uses \(\Theta(1)\) auxiliary storage. Creating a second array of \(n\) elements uses \(\Theta(n)\) auxiliary storage. A recursive algorithm may also use call-stack space proportional to recursion depth.
 
 In C, distinguish the size of a pointer from the size of the object it points to. The size of a pointer does not report the size of a dynamically allocated array.
 
 ## 7. Asymptotic notation
 
-- (O(g(n))) is an asymptotic upper bound.
-- (Omega(g(n))) is an asymptotic lower bound.
-- (Theta(g(n))) is a tight asymptotic bound.
+- \(O(g(n))\) is an asymptotic upper bound.
+- \(\Omega(g(n))\) is an asymptotic lower bound.
+- \(\Theta(g(n))\) is a tight asymptotic bound.
 
-For example, (3n^2+5n+7) is (Theta(n^2)). It is also (O(n^2)), but saying only (O(n^3)) is a valid yet weak upper bound.
+For example, \(3n^2+5n+7\) is \(\Theta(n^2)\). It is also \(O(n^2)\), but saying only \(O(n^3)\) is a valid yet weak upper bound.
 
 The existing DSA foundation lessons provide the deeper treatment of asymptotic notation and loop/recursion analysis. This MCS-208 unit consolidates those concepts against IGNOU outcomes rather than creating a competing theory.
 
 ## 8. Common errors
 
-- Treating every nested loop as (O(n^2)) without checking loop bounds.
+- Treating every nested loop as \(O(n^2)\) without checking loop bounds.
 - Confusing elapsed seconds with asymptotic complexity.
 - Calling input memory auxiliary space.
 - Giving average-case complexity without a probability model.
@@ -107,11 +107,11 @@ The existing DSA foundation lessons provide the deeper treatment of asymptotic n
 
 **Recall:** Define input size, runtime complexity and auxiliary storage.
 
-**Trace:** Count body executions for loops with bounds (n), (n/2), and (i).
+**Trace:** Count body executions for loops with bounds \(n\), \(n/2\), and \(i\).
 
-**Derive:** Prove that the triangular loop executes (n(n+1)/2) times.
+**Derive:** Prove that the triangular loop executes \(n(n+1)/2\) times.
 
-**Compare:** Explain why two (Theta(n)) algorithms may have different measured runtimes.
+**Compare:** Explain why two \(\Theta(n)\) algorithms may have different measured runtimes.
 
 **Defend:** Analyse a search routine for best, worst and average cases, stating the input distribution for the average case.
 
