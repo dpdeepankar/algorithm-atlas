@@ -38,3 +38,5 @@ export * from "./binary-trie";
 
 export * from "./file-organization";
 export * from "./bit-manipulation";
+
+export * from "./dynamic-programming";
