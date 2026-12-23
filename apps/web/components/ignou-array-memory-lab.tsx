@@ -107,7 +107,7 @@ export function IgnouArrayMemoryLab() {
         <ol className="ignou-practical-tasks">
           <li>Write a C function that computes a row-major offset. Pass row count and column count explicitly.</li>
           <li>Read a rectangular matrix and output triplets containing only non-zero values.</li>
-          <li>Store polynomial coefficients in ascending exponent order and evaluate using Horner's method.</li>
+          <li>Store polynomial coefficients in ascending exponent order and evaluate using Horner&apos;s method.</li>
           <li>Test invalid indices, an all-zero matrix, a dense matrix, negative coefficients and missing powers.</li>
         </ol>
         <p className="muted">This lab visualises the model and provides implementation tasks. It does not execute learner-supplied C code in the application server.</p>
