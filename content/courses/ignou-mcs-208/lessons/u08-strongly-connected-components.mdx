@@ -4,7 +4,7 @@ A directed graph can contain groups of vertices that can all reach one another, 
 
 ## 1. Definition
 
-A strongly connected component (SCC) is a maximal set of vertices (C) such that for every (u,v\in C), a directed path exists from (u) to (v) and from (v) to (u).
+A strongly connected component \(SCC\) is a maximal set of vertices \(C\) such that for every \(u,v\in C\), a directed path exists from \(u\) to \(v\) and from \(v\) to \(u\).
 
 - **Strongly connected:** every vertex can reach every other vertex.
 - **Weakly connected:** the graph becomes connected only after ignoring edge directions.
@@ -24,7 +24,7 @@ Run DFS from every undiscovered vertex. Append a vertex only after all its outgo
 
 **Transpose the graph**
 
-Reverse every edge. If the original graph contains (u\to v), the transpose contains (v\to u). Vertices remain unchanged.
+Reverse every edge. If the original graph contains \(u\to v\), the transpose contains \(v\to u\). Vertices remain unchanged.
 
 **Pass 2: DFS in decreasing finishing order**
 
@@ -36,32 +36,32 @@ The key invariant is that the next unassigned root belongs to a source component
 
 Both passes inspect every vertex and edge a constant number of times. Constructing the transpose also takes linear time.
 
-- Time: (O(V+E)).
-- Auxiliary space: (O(V+E)) for adjacency, transpose, visited state, finishing order and DFS stack.
+- Time: \(O(V+E)\).
+- Auxiliary space: \(O(V+E)\) for adjacency, transpose, visited state, finishing order and DFS stack.
 
-The algorithm is not (O(VE)). Re-running a full reachability search independently for every pair of vertices would be much more expensive and unnecessary.
+The algorithm is not \(O(VE)\). Re-running a full reachability search independently for every pair of vertices would be much more expensive and unnecessary.
 
 ## 4. Worked example
 
 Consider these directed edges:
 
 [
-A\to B,\quad B\to C,\quad C\to A,\quad C\to D,\quad D\to E,\quad E\to D.
+\[A\to B,\quad B\to C,\quad C\to A,\quad C\to D,\quad D\to E,\quad E\to D.\]
 ]
 
-Vertices (A,B,C) form one SCC because each can reach the other two. Vertices (D,E) form another SCC. The edge (C\to D) is one-way between components, so it does not merge them.
+Vertices \(\{A,B,C\}\) form one SCC because each can reach the other two. Vertices \(\{D,E\}\) form another SCC. The edge \(C\to D\) is one-way between components, so it does not merge them.
 
 The condensation graph has two vertices and one edge:
 
 [
-\{A,B,C\}\to\{D,E\}.
+\[\{A,B,C\}\to\{D,E\}.\]
 ]
 
 It is acyclic, as every condensation graph must be.
 
 ## 5. Kosaraju and Tarjan
 
-Tarjan's algorithm also runs in (O(V+E)), but it uses one DFS pass with discovery indices, low-link values and an active stack. Kosaraju is often easier to visualise because its two passes expose the role of finishing order and edge reversal. Tarjan avoids explicitly building the transpose.
+Tarjan's algorithm also runs in \(O(V+E)\), but it uses one DFS pass with discovery indices, low-link values and an active stack. Kosaraju is often easier to visualise because its two passes expose the role of finishing order and edge reversal. Tarjan avoids explicitly building the transpose.
 
 Both algorithms require careful handling of disconnected directed graphs, self-loops and isolated vertices.
 
