@@ -2486,6 +2486,14 @@ button {
   color: var(--color-foreground);
   font-family: var(--font-mono);
   font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Keep long fixed-width binary results inside narrow lab viewports. */
+.lab-event-panel,
+.lab-complexity-note {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 640px) {

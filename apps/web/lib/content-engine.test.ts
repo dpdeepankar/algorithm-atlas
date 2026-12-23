@@ -56,9 +56,10 @@ describe("curriculum content pipeline", () => {
       "Graph Optimisation",
       "Algorithm Design and Advanced Problem Solving",
       "Sorting at scale",
+      "Bitwise Algorithms and Integer Representations",
       "File organisation and indexing",
     ]);
-    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 1, 2, 3, 4, 1, 2, 1, 2, 1]);
+    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 1, 2, 3, 4, 1, 2, 1, 2, 3, 1]);
     expect(registry.getLesson("dsa-lesson-problem-modelling")?.title).toBe("Modelling a computational problem");
     expect(registry.getLessonsForModule("dsa-module-01")).toHaveLength(12);
     expect(registry.getLessonsForModule("dsa-module-02")).toHaveLength(10);
@@ -70,8 +71,9 @@ describe("curriculum content pipeline", () => {
     expect(registry.getLessonsForModule("dsa-module-08")).toHaveLength(2);
     expect(registry.getLessonsForModule("dsa-module-09")).toHaveLength(2);
     expect(registry.getLessonsForModule("dsa-module-10")).toHaveLength(3);
-    expect(registry.lessons).toHaveLength(75);
-    expect(registry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(75);
+    expect(registry.getLessonsForModule("dsa-module-11")).toHaveLength(1);
+    expect(registry.lessons).toHaveLength(76);
+    expect(registry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(76);
     expect(registry.lessons.filter((lesson) => lesson.status === "draft")).toHaveLength(0);
   });
 

@@ -10,7 +10,7 @@ test.describe("M1 homepage and course navigation", () => {
     await expect(page).toHaveURL((url) => url.pathname === "/courses/dsa");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Data Structures");
     await expect(page.getByRole("heading", { name: "A deliberate progression" })).toBeVisible();
-    await expect(page.locator("#curriculum-title").locator("xpath=..").locator(".module-card")).toHaveCount(10);
+    await expect(page.locator("#curriculum-title").locator("xpath=..").locator(".module-card")).toHaveCount(11);
     await expect(page.locator("#domains-title").locator("xpath=..").locator(".module-card")).toHaveCount(5);
   });
 
@@ -109,7 +109,7 @@ test.describe("M3 learner progress and bookmarks", () => {
     await expect(page.getByRole("button", { name: "Completed" })).toHaveAttribute("aria-pressed", "true");
 
     await page.goto("/courses/dsa");
-    await expect(page.getByText("1 of 75 lessons completed")).toBeVisible();
+    await expect(page.getByText("1 of 76 lessons completed")).toBeVisible();
     await expect(page.getByRole("progressbar", { name: "Published lessons completed" })).toHaveAttribute("aria-valuenow", "1");
   });
 
