@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1255,15 +1255,6 @@ describe("Trie operation trace engine", () => {
     expect(() => createTrieTrace([])).toThrow(/between 1 and 40/);
   });
 });
-
-
-import {
-  calculateColumnMajorAddress,
-  calculateRowMajorAddress,
-  evaluatePolynomial,
-  formatPolynomial,
-  toSparseTriplets,
-} from "../../../packages/algorithm-engine/src";
 
 describe("array memory and sparse representation primitives", () => {
   it("calculates row-major and column-major addresses for the same matrix cell", () => {
