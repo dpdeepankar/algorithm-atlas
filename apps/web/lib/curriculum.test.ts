@@ -35,7 +35,7 @@ describe("unified DSA curriculum", () => {
     expect(dsaRegistry.getLessonsForModule("dsa-module-11")).toHaveLength(1);
   });
 
-  it("maps all twelve academic topic groups to canonical DSA lessons", () => {
+  it("maps all thirteen academic topic groups to canonical DSA lessons", () => {
     expect(Object.keys(coverage)).toHaveLength(13);
     for (const lessonIds of Object.values(coverage)) {
       expect(lessonIds.length).toBeGreaterThan(0);
