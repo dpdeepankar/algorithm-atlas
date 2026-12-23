@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1311,5 +1311,85 @@ describe("algorithm complexity analysis primitive", () => {
     expect(() => analyzeOperationCount("linear", 0)).toThrow(/between 1 and 1,000,000/);
     expect(() => analyzeOperationCount("quadratic", 1_000_001)).toThrow(/between 1 and 1,000,000/);
     expect(() => analyzeOperationCount("linear", 1.5)).toThrow(/between 1 and 1,000,000/);
+  });
+});
+
+
+describe("IGNOU list representation trace engine", () => {
+  it.each(["array-list", "singly-linked", "doubly-linked", "circular-singly", "circular-doubly"] as const)(
+    "%s preserves order, size, endpoints and applicable pointer invariants",
+    (kind) => {
+      const trace = createListStructureTrace(kind, [10, 20, 30], [
+        { type: "insert-at", index: 1, value: 15 },
+        { type: "append", value: 40 },
+        { type: "delete", value: 20 },
+        { type: "reverse" },
+        { type: "search", value: 15 },
+      ]);
+      expect(trace.finalModel.size).toBe(4);
+      if (kind === "array-list") expect(trace.finalModel.nodes.map((node) => node.value)).toEqual([40, 30, 15, 10]);
+      const byId = new Map(trace.finalModel.nodes.map((node) => [node.id, node]));
+      const order: string[] = kind === "array-list" ? trace.finalModel.nodes.map((node) => node.id) : [];
+      let cursor = kind === "array-list" ? null : trace.finalModel.headId;
+      while (cursor && !order.includes(cursor)) { order.push(cursor); cursor = byId.get(cursor)?.nextId ?? null; }
+      expect(order.map((id) => byId.get(id)?.value)).toEqual([40, 30, 15, 10]);
+      expect(order.at(-1)).toBe(trace.finalModel.tailId);
+      if (kind === "circular-singly" || kind === "circular-doubly") expect(byId.get(trace.finalModel.tailId!)?.nextId).toBe(trace.finalModel.headId);
+      if (kind === "doubly-linked" || kind === "circular-doubly") {
+        expect(byId.get(trace.finalModel.headId!)?.prevId).toBe(kind === "circular-doubly" ? trace.finalModel.tailId : null);
+        expect(byId.get(trace.finalModel.tailId!)?.nextId).toBe(kind === "circular-doubly" ? trace.finalModel.headId : null);
+      }
+      expect(trace.events.at(-1)?.type).toBe("complete");
+    },
+  );
+
+  it("handles empty and singleton lists, including circular self-links", () => {
+    for (const kind of ["singly-linked", "doubly-linked", "circular-singly", "circular-doubly"] as const) {
+      const empty = createListStructureTrace(kind, [], [{ type: "append", value: 7 }, { type: "delete", value: 7 }]);
+      expect(empty.finalModel).toMatchObject({ headId: null, tailId: null, size: 0, nodes: [] });
+      const single = createListStructureTrace(kind, [9], [{ type: "reverse" }]).finalModel;
+      if (kind.startsWith("circular")) expect(single.nodes[0].nextId).toBe(single.nodes[0].id);
+      if (kind === "circular-doubly") expect(single.nodes[0].prevId).toBe(single.nodes[0].id);
+    }
+  });
+
+  it("rejects invalid values, indices and oversized traces", () => {
+    const outOfRange = createListStructureTrace("array-list", [1], [{ type: "insert-at", index: 3, value: 2 }]);
+    expect(outOfRange.finalModel.size).toBe(1);
+    expect(outOfRange.events.some((event) => event.message.includes("outside the current list size"))).toBe(true);
+    expect(() => createListStructureTrace("array-list", [1], [{ type: "insert-at", index: -1, value: 2 }])).toThrow(/index/);
+    expect(() => createListStructureTrace("array-list", [1], [{ type: "append", value: Number.NaN }])).toThrow(/finite/);
+    expect(() => createListStructureTrace("array-list", [], [])).toThrow(/between 1 and 12/);
+  });
+});
+
+describe("IGNOU skip-list trace engine", () => {
+  it("produces reproducible level promotion and sorted nested levels", () => {
+    const first = createSkipListTrace([5, 12, 19, 27, 37, 44, 51], [{ type: "search", value: 37 }], 208);
+    const second = createSkipListTrace([5, 12, 19, 27, 37, 44, 51], [{ type: "search", value: 37 }], 208);
+    expect(first.initialModel).toEqual(second.initialModel);
+    for (let level = 0; level < first.finalModel.maxLevel; level += 1) {
+      expect(first.finalModel.levels[level]).toEqual([...first.finalModel.levels[level]].sort((a, b) => a - b));
+      if (level > 0) for (const value of first.finalModel.levels[level]) expect(first.finalModel.levels[level - 1]).toContain(value);
+    }
+    expect(first.events.some((event) => event.type === "found" && event.value === 37)).toBe(true);
+  });
+
+  it("inserts and deletes keys while preserving level membership", () => {
+    const trace = createSkipListTrace([5, 12, 19], [{ type: "insert", value: 17 }, { type: "delete", value: 12 }, { type: "search", value: 17 }], 7);
+    expect(trace.finalModel.nodes.map((node) => node.value)).toEqual([5, 17, 19]);
+    expect(trace.events.some((event) => event.type === "found" && event.value === 17)).toBe(true);
+    expect(trace.finalModel.levels[0]).toEqual([5, 17, 19]);
+  });
+
+  it("ignores duplicates and missing deletes without corrupting the structure", () => {
+    const trace = createSkipListTrace([1, 2], [{ type: "insert", value: 2 }, { type: "delete", value: 9 }]);
+    expect(trace.finalModel.nodes.map((node) => node.value)).toEqual([1, 2]);
+    expect(trace.events.some((event) => event.type === "not-found" && event.value === 9)).toBe(true);
+  });
+
+  it("rejects duplicate initial keys and invalid seed values", () => {
+    expect(() => createSkipListTrace([1, 1], [{ type: "search", value: 1 }])).toThrow(/unique/);
+    expect(() => createSkipListTrace([1], [{ type: "search", value: 1 }], -1)).toThrow(/unsigned/);
   });
 });

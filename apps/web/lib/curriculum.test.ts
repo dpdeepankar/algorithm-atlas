@@ -27,8 +27,10 @@ describe("DSA curriculum", () => {
     expect(ignouModules.map((module) => module.title)).toEqual([
       "Unit 1 — Analysis of Algorithms",
       "Unit 2 — Arrays, Pointers and Structures",
+      "Unit 3 — Lists",
     ]);
-    expect(ignouRegistry.lessons).toHaveLength(2);
+    expect(ignouRegistry.lessons).toHaveLength(5);
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u03-skip-lists")).toBe("/learn/ignou-mcs-208/unit-3-lists/skip-lists");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u02-arrays-pointers-structures")).toBe(
       "/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures",
     );
@@ -43,7 +45,9 @@ describe("DSA curriculum", () => {
     expect(labManifest.sessions.filter((session) => session.track === "Algorithms")).toHaveLength(10);
     expect(labManifest.sessions[0]).toMatchObject({ status: "in-progress", labPath: "/labs/ignou-array-memory" });
     expect(labManifest.sessions[10]).toMatchObject({ status: "in-progress", labPath: "/labs/ignou-complexity-analysis" });
-    expect(labManifest.sessions.filter((session, index) => index !== 0 && index !== 10).every((session) => session.status === "planned")).toBe(true);
+    expect(labManifest.sessions.slice(1, 4).every((session) => session.status === "in-progress")).toBe(true);
+    expect(syllabusMap.units[2].lessonIds).toHaveLength(3);
+    expect(labManifest.sessions.filter((session, index) => index !== 0 && index !== 1 && index !== 2 && index !== 3 && index !== 10).every((session) => session.status === "planned")).toBe(true);
   });
 
   it("keeps the original DSA route namespace unchanged", () => {

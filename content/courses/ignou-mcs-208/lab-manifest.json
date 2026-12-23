@@ -3,25 +3,196 @@
   "labCourseId": "MCSL-209",
   "sessionOrder": "proposed-learning-sequence-not-official-manual-order",
   "sessions": [
-    {"session":1,"track":"Data Structures Programming","title":"Arrays, memory layout, structures, sparse matrices and polynomial representations","milestone":"M27","status":"in-progress","labPath":"/labs/ignou-array-memory","lessonIds":["ignou-mcs208-u02-arrays-pointers-structures"]},
-    {"session":2,"track":"Data Structures Programming","title":"Singly linked lists","milestone":"M28","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":3,"track":"Data Structures Programming","title":"Doubly and circular linked lists","milestone":"M28","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":4,"track":"Data Structures Programming","title":"Skip-list search, insertion and deletion","milestone":"M28","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":5,"track":"Data Structures Programming","title":"Stack ADT and multiple stacks","milestone":"M29","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":6,"track":"Data Structures Programming","title":"Queue ADT and circular queues","milestone":"M29","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":7,"track":"Data Structures Programming","title":"Multiple queues and deque operations","milestone":"M29","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":8,"track":"Data Structures Programming","title":"Binary trees and recursive traversals","milestone":"M30","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":9,"track":"Data Structures Programming","title":"Iterative traversals and BST operations","milestone":"M30","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":10,"track":"Data Structures Programming","title":"Hash tables, collision handling and rehashing","milestone":"M34","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":11,"track":"Algorithms","title":"Algorithm analysis and complexity","milestone":"M27","status":"in-progress","labPath":"/labs/ignou-complexity-analysis","lessonIds":["ignou-mcs208-u01-analysis"]},
-    {"session":12,"track":"Algorithms","title":"Linear and binary search","milestone":"M33","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":13,"track":"Algorithms","title":"Bubble, selection and insertion sort","milestone":"M33","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":14,"track":"Algorithms","title":"Quick sort and two-way merge sort","milestone":"M33","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":15,"track":"Algorithms","title":"Heap sort and priority queues","milestone":"M33","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":16,"track":"Algorithms","title":"Graph representations, BFS and DFS","milestone":"M32","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":17,"track":"Algorithms","title":"DAG ordering and strongly connected components","milestone":"M32","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":18,"track":"Algorithms","title":"Shortest-path algorithms","milestone":"M32","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":19,"track":"Algorithms","title":"Prim and Kruskal minimum spanning trees","milestone":"M32","status":"planned","labPath":null,"lessonIds":[]},
-    {"session":20,"track":"Algorithms","title":"Integrated algorithm selection and analysis","milestone":"M33","status":"planned","labPath":null,"lessonIds":[]}
+    {
+      "session": 1,
+      "track": "Data Structures Programming",
+      "title": "Arrays, memory layout, structures, sparse matrices and polynomial representations",
+      "milestone": "M27",
+      "status": "in-progress",
+      "labPath": "/labs/ignou-array-memory",
+      "lessonIds": [
+        "ignou-mcs208-u02-arrays-pointers-structures"
+      ]
+    },
+    {
+      "session": 2,
+      "track": "Data Structures Programming",
+      "title": "Singly linked lists",
+      "milestone": "M28",
+      "status": "in-progress",
+      "labPath": "/labs/ignou-linked-lists",
+      "lessonIds": [
+        "ignou-mcs208-u03-list-adt-array",
+        "ignou-mcs208-u03-linked-list-variants"
+      ]
+    },
+    {
+      "session": 3,
+      "track": "Data Structures Programming",
+      "title": "Doubly and circular linked lists",
+      "milestone": "M28",
+      "status": "in-progress",
+      "labPath": "/labs/ignou-linked-lists",
+      "lessonIds": [
+        "ignou-mcs208-u03-linked-list-variants"
+      ]
+    },
+    {
+      "session": 4,
+      "track": "Data Structures Programming",
+      "title": "Skip-list search, insertion and deletion",
+      "milestone": "M28",
+      "status": "in-progress",
+      "labPath": "/labs/ignou-skip-list",
+      "lessonIds": [
+        "ignou-mcs208-u03-skip-lists"
+      ]
+    },
+    {
+      "session": 5,
+      "track": "Data Structures Programming",
+      "title": "Stack ADT and multiple stacks",
+      "milestone": "M29",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 6,
+      "track": "Data Structures Programming",
+      "title": "Queue ADT and circular queues",
+      "milestone": "M29",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 7,
+      "track": "Data Structures Programming",
+      "title": "Multiple queues and deque operations",
+      "milestone": "M29",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 8,
+      "track": "Data Structures Programming",
+      "title": "Binary trees and recursive traversals",
+      "milestone": "M30",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 9,
+      "track": "Data Structures Programming",
+      "title": "Iterative traversals and BST operations",
+      "milestone": "M30",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 10,
+      "track": "Data Structures Programming",
+      "title": "Hash tables, collision handling and rehashing",
+      "milestone": "M34",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 11,
+      "track": "Algorithms",
+      "title": "Algorithm analysis and complexity",
+      "milestone": "M27",
+      "status": "in-progress",
+      "labPath": "/labs/ignou-complexity-analysis",
+      "lessonIds": [
+        "ignou-mcs208-u01-analysis"
+      ]
+    },
+    {
+      "session": 12,
+      "track": "Algorithms",
+      "title": "Linear and binary search",
+      "milestone": "M33",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 13,
+      "track": "Algorithms",
+      "title": "Bubble, selection and insertion sort",
+      "milestone": "M33",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 14,
+      "track": "Algorithms",
+      "title": "Quick sort and two-way merge sort",
+      "milestone": "M33",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 15,
+      "track": "Algorithms",
+      "title": "Heap sort and priority queues",
+      "milestone": "M33",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 16,
+      "track": "Algorithms",
+      "title": "Graph representations, BFS and DFS",
+      "milestone": "M32",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 17,
+      "track": "Algorithms",
+      "title": "DAG ordering and strongly connected components",
+      "milestone": "M32",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 18,
+      "track": "Algorithms",
+      "title": "Shortest-path algorithms",
+      "milestone": "M32",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 19,
+      "track": "Algorithms",
+      "title": "Prim and Kruskal minimum spanning trees",
+      "milestone": "M32",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    },
+    {
+      "session": 20,
+      "track": "Algorithms",
+      "title": "Integrated algorithm selection and analysis",
+      "milestone": "M33",
+      "status": "planned",
+      "labPath": null,
+      "lessonIds": []
+    }
   ]
 }

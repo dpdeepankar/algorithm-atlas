@@ -1,0 +1,148 @@
+# Singly, Doubly and Circular Linked Lists
+
+## 1. The node-and-link mental model
+
+A linked list is a sequence of nodes connected by pointers. Each node stores a value and one or more links. Nodes need not be adjacent in memory. The logical order comes from following links, not from physical addresses.
+
+A singly linked node stores `next`. A doubly linked node stores both `prev` and `next`. Circular lists connect the final node back to the first rather than terminating at null.
+
+## 2. Singly linked list
+
+The list maintains `head` and, optionally, `tail`. An empty list has both pointers set to NULL. Each node except the tail has a non-null next pointer; the tail points to NULL.
+
+```c
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
+
+typedef struct {
+    Node *head;
+    Node *tail;
+    size_t size;
+} SinglyList;
+
+bool push_front(SinglyList *list, int value) {
+    if (list == NULL) return false;
+
+    Node *node = malloc(sizeof *node);
+    if (node == NULL) return false;
+
+    node->data = value;
+    node->next = list->head;
+    list->head = node;
+    if (list->tail == NULL) list->tail = node;
+    ++list->size;
+    return true;
+}
+
+bool push_back(SinglyList *list, int value) {
+    if (list == NULL) return false;
+
+    Node *node = malloc(sizeof *node);
+    if (node == NULL) return false;
+
+    node->data = value;
+    node->next = NULL;
+    if (list->tail == NULL) list->head = node;
+    else list->tail->next = node;
+    list->tail = node;
+    ++list->size;
+    return true;
+}
+```
+
+A tail pointer makes append Θ(1). Without it, append must traverse from the head and costs Θ(n). Deleting a value from a singly linked list requires tracking the predecessor because the predecessor's next must bypass the removed node.
+
+## 3. Doubly linked list
+
+Each node stores two links. Given a pointer to a node, insertion or deletion can update its neighbours in Θ(1), assuming the node is already known. The extra previous pointer costs memory and every mutation must keep both directions consistent.
+
+```c
+typedef struct DNode {
+    int data;
+    struct DNode *prev;
+    struct DNode *next;
+} DNode;
+
+void insert_after(DNode *position, DNode *node) {
+    if (position == NULL || node == NULL) return;
+
+    node->prev = position;
+    node->next = position->next;
+    if (position->next != NULL) {
+        position->next->prev = node;
+    }
+    position->next = node;
+}
+```
+
+The caller must separately update the list tail if insertion occurs after the old tail. A complete list API also handles insertion before the head and deletion of the only node.
+
+## 4. Circular singly linked list
+
+In a circular singly linked list, `tail->next == head` when the list is non-empty. There is no NULL terminator in the cycle. A traversal must stop after returning to the starting node, or it will loop forever.
+
+A common implementation stores only `tail`. The head is then `tail->next`, making insertion at the front and back possible with a small number of pointer updates.
+
+Empty and one-node cases need explicit handling. In a one-node circular list, the node points to itself. After deleting that node, tail must become NULL.
+
+## 5. Circular doubly linked list
+
+A circular doubly linked list satisfies:
+- `head->prev == tail`
+- `tail->next == head`
+- For every node x, `x->next->prev == x` and `x->prev->next == x`.
+
+These reciprocal invariants enable traversal in both directions, but they make pointer updates more demanding. A single missed update can break reverse traversal while forward traversal appears correct.
+
+## 6. Mutation patterns and invariants
+
+**Insert at head:** set the new node's next to the old head. For a doubly linked list, set the old head's previous to the new node. Update head; if the list was empty, update tail too. Circular variants must also repair the tail-to-head link.
+
+**Insert at tail:** connect the old tail to the new node, set the new node's previous when doubly linked, then update tail. Circular variants reconnect new tail to head.
+
+**Delete a node:** connect its predecessor and successor to each other. Update head or tail if the removed node is an endpoint. If the list becomes empty, clear both endpoints. Free the removed allocation exactly once in C.
+
+**Traversal:** linear lists stop at NULL. Circular lists stop when the cursor returns to the starting node. Never use while (current != NULL) for a circular list.
+
+## 7. Complexity and trade-offs
+
+| Operation | Singly linked | Doubly linked | Circular linked |
+|---|---:|---:|---:|
+| Access by index | Θ(n) | Θ(n) | Θ(n) |
+| Search by value | Θ(n) | Θ(n) | Θ(n) |
+| Insert at known node | Θ(1) | Θ(1) | Θ(1) |
+| Delete known node | Θ(n) without predecessor | Θ(1) | Depends on predecessor access |
+| Forward traversal | Θ(n) | Θ(n) | Θ(n), with explicit stop |
+| Reverse traversal | Not supported directly | Θ(n) | Doubly circular only |
+
+The table assumes the relevant node references are already available. Finding a node by value remains Θ(n). Pointer manipulation does not make searching disappear.
+
+## 8. C memory safety
+
+- Check malloc before dereferencing the returned pointer.
+- Never access a node after free.
+- Do not free the same node twice.
+- Update all incoming links before freeing a node.
+- Keep size, head and tail consistent.
+- Avoid returning pointers to local stack variables.
+- Define ownership: the list owns allocated nodes and releases them during clear/destroy.
+
+## 9. Practice and assessment
+
+1. Draw pointer states before and after inserting into an empty, one-node and multi-node list.
+2. Implement append, prepend, search, delete-first-match and destroy for a singly linked list in C.
+3. Extend the implementation to a doubly linked list and explain every additional write.
+4. Implement a circular traversal that visits each node exactly once.
+5. Prove the circular doubly linked reciprocal invariants after each mutation.
+6. Explain when the extra memory of a doubly linked list is justified.
+
+## Further reading
+- Weiss, Data Structures and Algorithm Analysis in C, linked lists.
+- Kernighan and Ritchie, The C Programming Language, pointers, structures and dynamic allocation.
+- IGNOU BCA_NEW Programme Guide, MCS-208 Unit 3.

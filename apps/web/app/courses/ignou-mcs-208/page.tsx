@@ -58,7 +58,7 @@ export default function IgnouMcs208CoursePage() {
               <Eyebrow>Paired theory and practicals</Eyebrow>
               <h2 className="principle-title">Every milestone ships a lesson and its lab together.</h2>
               <p className="principle-description">The existing DSA course is reused as a prerequisite/reference where its outcomes match. IGNOU-specific topics remain visible here rather than being hidden inside unrelated lessons.</p>
-              <div className="ignou-course-lab-links"><Link className="button-secondary" href="/labs/ignou-complexity-analysis">Open the MCSL-209 complexity lab</Link><Link className="button-secondary" href="/labs/ignou-array-memory">Open the MCSL-209 array memory lab</Link></div>
+              <div className="ignou-course-lab-links"><Link className="button-secondary" href="/labs/ignou-complexity-analysis">Open the MCSL-209 complexity lab</Link><Link className="button-secondary" href="/labs/ignou-array-memory">Open the MCSL-209 array memory lab</Link><Link className="button-secondary" href="/labs/ignou-linked-lists">Open the MCSL-209 list lab</Link><Link className="button-secondary" href="/labs/ignou-skip-list">Open the MCSL-209 skip-list lab</Link></div>
             </div>
           </SurfaceCard>
           <div style={{ marginTop: 26 }}>

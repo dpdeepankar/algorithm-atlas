@@ -1912,3 +1912,21 @@ button {
 @media (max-width: 680px) { .ignou-lab-controls, .ignou-address-results { grid-template-columns: 1fr; } .ignou-lab-control-grid { grid-template-columns: 1fr 1fr; } }
 
 .ignou-course-lab-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* M28 IGNOU list representations and skip-list labs */
+.ignou-list-kind { display: grid; max-width: 360px; gap: 6px; margin: 12px 0; color: var(--color-muted); font-size: 11px; }
+.ignou-list-kind select, .ignou-list-operation-controls input { min-height: 38px; padding: 8px 10px; border: 1px solid var(--color-border-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-foreground); }
+.ignou-list-canvas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 150px; margin: 18px 0; padding: 16px; overflow-x: auto; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-muted); }
+.ignou-list-array-cell { display: grid; min-width: 74px; gap: 6px; padding: 12px; border: 1px solid var(--color-border-strong); border-radius: 7px; background: var(--color-surface); text-align: center; }
+.ignou-list-array-cell small { color: var(--color-muted); font-size: 10px; }
+.ignou-list-array-cell strong { font: 700 17px var(--font-mono); }
+.ignou-list-operation-controls { flex-wrap: wrap; }
+.ignou-list-operation-controls label { display: grid; gap: 5px; color: var(--color-muted); font-size: 11px; }
+.ignou-skip-levels { display: grid; gap: 8px; margin: 18px 0; }
+.ignou-skip-level { display: grid; grid-template-columns: 86px minmax(0,1fr); align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-surface-muted); }
+.ignou-skip-level > strong { color: var(--color-muted); font: 600 11px var(--font-mono); }
+.ignou-skip-level > div { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.ignou-skip-level > div span { display: grid; min-width: 44px; min-height: 34px; place-items: center; border: 1px solid var(--color-border-strong); border-radius: 6px; background: var(--color-surface); font: 700 12px var(--font-mono); }
+.ignou-skip-level > div span.is-focused { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent); }
+.ignou-skip-level em { color: var(--color-muted); font-size: 11px; }
+@media (max-width: 680px) { .ignou-skip-level { grid-template-columns: 66px minmax(0,1fr); } .ignou-list-operation-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); } }

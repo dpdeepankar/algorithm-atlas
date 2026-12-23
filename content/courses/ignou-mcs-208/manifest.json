@@ -1,15 +1,209 @@
 {
-  "course": {"id":"ignou-mcs-208","slug":"ignou-mcs-208","title":"IGNOU BCA_NEW — Data Structures and Algorithms","description":"A syllabus-mapped learning track for MCS-208 theory and MCSL-209 practical work, reusing the core DSA curriculum where outcomes align.","version":1,"domainIds":["mcs208-domain-foundations","mcs208-domain-representation"]},
+  "course": {
+    "id": "ignou-mcs-208",
+    "slug": "ignou-mcs-208",
+    "title": "IGNOU BCA_NEW — Data Structures and Algorithms",
+    "description": "A syllabus-mapped learning track for MCS-208 theory and MCSL-209 practical work, reusing the core DSA curriculum where outcomes align.",
+    "version": 1,
+    "domainIds": [
+      "mcs208-domain-foundations",
+      "mcs208-domain-representation",
+      "mcs208-domain-lists"
+    ]
+  },
   "domains": [
-    {"id":"mcs208-domain-foundations","courseId":"ignou-mcs-208","slug":"algorithm-analysis","title":"Algorithm analysis","description":"Mathematical foundations, analysis process, runtime and storage complexity.","sequence":1,"level":"Foundation"},
-    {"id":"mcs208-domain-representation","courseId":"ignou-mcs-208","slug":"arrays-pointers-and-structures","title":"Arrays, pointers and structures","description":"Memory layout, array representation, sparse matrices and polynomial representations.","sequence":2,"level":"Core"}
+    {
+      "id": "mcs208-domain-foundations",
+      "courseId": "ignou-mcs-208",
+      "slug": "algorithm-analysis",
+      "title": "Algorithm analysis",
+      "description": "Mathematical foundations, analysis process, runtime and storage complexity.",
+      "sequence": 1,
+      "level": "Foundation"
+    },
+    {
+      "id": "mcs208-domain-representation",
+      "courseId": "ignou-mcs-208",
+      "slug": "arrays-pointers-and-structures",
+      "title": "Arrays, pointers and structures",
+      "description": "Memory layout, array representation, sparse matrices and polynomial representations.",
+      "sequence": 2,
+      "level": "Core"
+    },
+    {
+      "id": "mcs208-domain-lists",
+      "courseId": "ignou-mcs-208",
+      "slug": "lists-and-skip-lists",
+      "title": "Lists and skip lists",
+      "description": "List ADT, array and linked representations, doubly/circular lists and probabilistic skip lists.",
+      "sequence": 3,
+      "level": "Core"
+    }
   ],
   "modules": [
-    {"id":"mcs208-module-unit-01","courseId":"ignou-mcs-208","domainId":"mcs208-domain-foundations","slug":"unit-1-analysis-of-algorithms","title":"Unit 1 — Analysis of Algorithms","description":"Analyse algorithms by input size, operation counts, runtime and storage requirements.","sequence":1,"level":"Foundation","topicLabels":["Mathematical background","Analysis process","Storage complexity","Runtime complexity"]},
-    {"id":"mcs208-module-unit-02","courseId":"ignou-mcs-208","domainId":"mcs208-domain-representation","slug":"unit-2-arrays-pointers-and-structures","title":"Unit 2 — Arrays, Pointers and Structures","description":"Represent arrays and records in memory and model sparse matrices and polynomials.","sequence":1,"level":"Core","topicLabels":["Arrays and pointers","Sparse matrices","Structures","Polynomials","Row-major representation","Column-major representation"]}
+    {
+      "id": "mcs208-module-unit-01",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-foundations",
+      "slug": "unit-1-analysis-of-algorithms",
+      "title": "Unit 1 — Analysis of Algorithms",
+      "description": "Analyse algorithms by input size, operation counts, runtime and storage requirements.",
+      "sequence": 1,
+      "level": "Foundation",
+      "topicLabels": [
+        "Mathematical background",
+        "Analysis process",
+        "Storage complexity",
+        "Runtime complexity"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-02",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-representation",
+      "slug": "unit-2-arrays-pointers-and-structures",
+      "title": "Unit 2 — Arrays, Pointers and Structures",
+      "description": "Represent arrays and records in memory and model sparse matrices and polynomials.",
+      "sequence": 1,
+      "level": "Core",
+      "topicLabels": [
+        "Arrays and pointers",
+        "Sparse matrices",
+        "Structures",
+        "Polynomials",
+        "Row-major representation",
+        "Column-major representation"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-03",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-lists",
+      "slug": "unit-3-lists",
+      "title": "Unit 3 — Lists",
+      "description": "Specify list operations and compare array, linked and skip-list representations.",
+      "sequence": 1,
+      "level": "Core",
+      "topicLabels": [
+        "List ADT",
+        "Array implementation",
+        "Singly linked lists",
+        "Doubly linked lists",
+        "Circular linked lists",
+        "Skip lists",
+        "Applications"
+      ]
+    }
   ],
   "lessons": [
-    {"id":"ignou-mcs208-u01-analysis","courseId":"ignou-mcs-208","domainId":"mcs208-domain-foundations","moduleId":"mcs208-module-unit-01","slug":"analysis-of-algorithms","title":"Analysis of Algorithms","summary":"Build an input-size model, count operations, and derive runtime and storage complexity using explicit assumptions.","sequence":1,"difficulty":"Introductory","estimatedMinutes":55,"conceptIds":["mcs208-analysis","runtime-complexity","storage-complexity"],"prerequisiteLessonIds":[],"contentPath":"courses/ignou-mcs-208/lessons/u01-analysis-of-algorithms.mdx","status":"published"},
-    {"id":"ignou-mcs208-u02-arrays-pointers-structures","courseId":"ignou-mcs-208","domainId":"mcs208-domain-representation","moduleId":"mcs208-module-unit-02","slug":"arrays-pointers-and-structures","title":"Arrays, Pointers and Structures","summary":"Derive row-major and column-major addresses, reason about C pointers and structures, and represent sparse matrices and polynomials.","sequence":1,"difficulty":"Intermediate","estimatedMinutes":70,"conceptIds":["mcs208-arrays","mcs208-pointers","mcs208-structures","mcs208-sparse-matrix","mcs208-polynomials"],"prerequisiteLessonIds":["ignou-mcs208-u01-analysis"],"contentPath":"courses/ignou-mcs-208/lessons/u02-arrays-pointers-and-structures.mdx","status":"published"}
+    {
+      "id": "ignou-mcs208-u01-analysis",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-foundations",
+      "moduleId": "mcs208-module-unit-01",
+      "slug": "analysis-of-algorithms",
+      "title": "Analysis of Algorithms",
+      "summary": "Build an input-size model, count operations, and derive runtime and storage complexity using explicit assumptions.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "mcs208-analysis",
+        "runtime-complexity",
+        "storage-complexity"
+      ],
+      "prerequisiteLessonIds": [],
+      "contentPath": "courses/ignou-mcs-208/lessons/u01-analysis-of-algorithms.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u02-arrays-pointers-structures",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-representation",
+      "moduleId": "mcs208-module-unit-02",
+      "slug": "arrays-pointers-and-structures",
+      "title": "Arrays, Pointers and Structures",
+      "summary": "Derive row-major and column-major addresses, reason about C pointers and structures, and represent sparse matrices and polynomials.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "mcs208-arrays",
+        "mcs208-pointers",
+        "mcs208-structures",
+        "mcs208-sparse-matrix",
+        "mcs208-polynomials"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u01-analysis"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u02-arrays-pointers-and-structures.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u03-list-adt-array",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-lists",
+      "moduleId": "mcs208-module-unit-03",
+      "slug": "list-adt-and-array-implementation",
+      "title": "List ADT and Array Implementation",
+      "summary": "Define list operations and invariants, then derive array-list insertion, deletion, indexing and amortized append costs.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "mcs208-list-adt",
+        "mcs208-array-list",
+        "amortized-analysis"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u02-arrays-pointers-structures"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u03-list-adt-and-array-implementation.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u03-linked-list-variants",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-lists",
+      "moduleId": "mcs208-module-unit-03",
+      "slug": "singly-doubly-and-circular-linked-lists",
+      "title": "Singly, Doubly and Circular Linked Lists",
+      "summary": "Implement pointer-based list mutations and preserve head, tail, size, next/previous and circular invariants.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "mcs208-singly-linked-list",
+        "mcs208-doubly-linked-list",
+        "mcs208-circular-linked-list"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u03-list-adt-array"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u03-linked-list-variants.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u03-skip-lists",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-lists",
+      "moduleId": "mcs208-module-unit-03",
+      "slug": "skip-lists",
+      "title": "Skip Lists",
+      "summary": "Derive multi-level forward links, seeded promotion, search paths, insertion/deletion and expected versus worst-case costs.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-skip-list",
+        "probabilistic-data-structures"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u03-linked-list-variants"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u03-skip-lists.mdx",
+      "status": "published"
+    }
   ]
 }
