@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace, createStackTrace, createQueueTrace, createTreeTraversalTrace, createStronglyConnectedComponentsTrace, DEFAULT_SCC_GRAPH } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount, createListStructureTrace, createSkipListTrace, createStackTrace, createQueueTrace, createTreeTraversalTrace, createStronglyConnectedComponentsTrace, DEFAULT_SCC_GRAPH, createMultiKeySortTrace, DEFAULT_MULTI_KEY_RECORDS, DEFAULT_MULTI_KEY_ORDER, createExternalSortTrace, DEFAULT_EXTERNAL_SORT_INPUT } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1606,5 +1606,64 @@ describe("Strongly connected components trace engine", () => {
       nodes: Array.from({ length: 21 }, (_, index) => ({ id: String(index), label: String(index) })),
       edges: [],
     })).toThrow(/20 nodes/);
+  });
+});
+
+
+
+describe("Multi-key sorting trace engine", () => {
+  it("sorts lexicographically and preserves stability for equal keys", () => {
+    const trace = createMultiKeySortTrace(DEFAULT_MULTI_KEY_RECORDS, DEFAULT_MULTI_KEY_ORDER);
+    expect(trace.finalModel.records.map((record) => record.id)).toEqual(["R1", "R3", "R7", "R4", "R2", "R5", "R6", "R8"]);
+    expect(trace.finalModel.phase).toBe("complete");
+    expect(trace.events.some((event) => event.type === "compare-records")).toBe(true);
+    expect(trace.events.at(-1)?.type).toBe("complete");
+  });
+
+  it("does not mutate the caller's records or key order", () => {
+    const records = DEFAULT_MULTI_KEY_RECORDS.map((record) => ({ ...record }));
+    const keys = DEFAULT_MULTI_KEY_ORDER.map((key) => ({ ...key }));
+    const beforeRecords = JSON.stringify(records);
+    const beforeKeys = JSON.stringify(keys);
+    const trace = createMultiKeySortTrace(records, keys);
+    expect(JSON.stringify(records)).toBe(beforeRecords);
+    expect(JSON.stringify(keys)).toBe(beforeKeys);
+    expect(trace.events[0].model.records).not.toBe(trace.events[1].model.records);
+  });
+
+  it("rejects duplicate record IDs and duplicate sort fields", () => {
+    expect(() => createMultiKeySortTrace([{ ...DEFAULT_MULTI_KEY_RECORDS[0] }, { ...DEFAULT_MULTI_KEY_RECORDS[0] }])).toThrow(/unique/);
+    expect(() => createMultiKeySortTrace(DEFAULT_MULTI_KEY_RECORDS, [
+      { field: "score", direction: "asc" },
+      { field: "score", direction: "desc" },
+    ])).toThrow(/unique/);
+  });
+});
+
+describe("External merge sort trace engine", () => {
+  it("creates bounded sorted runs and merges them in multiple passes", () => {
+    const trace = createExternalSortTrace(DEFAULT_EXTERNAL_SORT_INPUT, 4, 2);
+    expect(trace.finalModel.output).toEqual([...DEFAULT_EXTERNAL_SORT_INPUT].sort((a, b) => a - b));
+    expect(trace.finalModel.runs).toHaveLength(1);
+    expect(trace.finalModel.pass).toBe(2);
+    const generated = trace.events.filter((event) => event.type === "generate-run");
+    expect(generated).toHaveLength(4);
+    expect(generated.every((event) => event.model.runs.at(-1)!.values.length <= 4)).toBe(true);
+    expect(trace.events.some((event) => event.type === "compare-heads")).toBe(true);
+    expect(trace.events.at(-1)?.type).toBe("complete");
+  });
+
+  it("handles an input that fits in one memory run", () => {
+    const trace = createExternalSortTrace([9, 1, 4], 4, 2);
+    expect(trace.finalModel.output).toEqual([1, 4, 9]);
+    expect(trace.finalModel.pass).toBe(0);
+    expect(trace.finalModel.runs).toHaveLength(1);
+  });
+
+  it("rejects invalid memory, fan-in and input bounds", () => {
+    expect(() => createExternalSortTrace([3, 1], 1, 2)).toThrow(/capacity/);
+    expect(() => createExternalSortTrace([3, 1], 2, 1)).toThrow(/fan-in/);
+    expect(() => createExternalSortTrace([3, Number.NaN], 2, 2)).toThrow(/finite/);
+    expect(() => createExternalSortTrace(Array.from({ length: 65 }, (_, index) => index), 4, 2)).toThrow(/64 values/);
   });
 });
