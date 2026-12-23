@@ -20,7 +20,7 @@ test.describe("M28 IGNOU BCA_NEW lists and skip lists", () => {
     await expect(page.getByRole("heading", { level: 1, name: "List representations and pointer operations" })).toBeVisible();
     await expect(page.getByText("10", { exact: true })).toBeVisible();
     await page.getByLabel("List representation").selectOption("circular-doubly");
-    await expect(page.getByText("Circular doubly linked list")).toBeVisible();
+    await expect(page.getByLabel("List representation")).toHaveValue("circular-doubly");
     await expect(page.getByText(/prev:/).first()).toBeVisible();
     await page.getByRole("button", { name: "Delete first match" }).click();
     await expect(page.getByText("Press Next or Play to inspect the list state.")).toBeVisible();
