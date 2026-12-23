@@ -179,6 +179,15 @@
       ],
       "labPath": "/labs/file-organization",
       "status": "in-progress"
+    },
+    {
+      "id": "bit-manipulation",
+      "title": "Bitwise operators, masks and subset enumeration",
+      "lessonIds": [
+        "dsa-lesson-bit-manipulation"
+      ],
+      "labPath": "/labs/bit-manipulation",
+      "status": "in-progress"
     }
   ]
 }
