@@ -27,7 +27,8 @@ export function createStackTrace(mode: StackMode, capacity: number, operations: 
   if (!Number.isInteger(capacity) || capacity < 1 || capacity > 12) throw new Error("Capacity must be an integer between 1 and 12.");
   if (!Array.isArray(operations) || operations.length === 0 || operations.length > 12) throw new Error("Provide between 1 and 12 stack operations.");
   for (const operation of operations) {
-    if (!operation || !["push", "push-left", "push-right", "pop", "pop-left", "pop-right", "peek", "peek-left", "peek-right"].includes(operation.type)) throw new Error("Unknown stack operation.");
+    const allowed = mode === "two-stacks-one-array" ? ["push-left", "push-right", "pop-left", "pop-right", "peek-left", "peek-right"] : ["push", "pop", "peek"];
+    if (!operation || !allowed.includes(operation.type)) throw new Error("Operation does not belong to the selected stack representation.");
     if ("value" in operation && !Number.isFinite(operation.value)) throw new Error("Stack values must be finite numbers.");
   }
   const model: StackModel = { mode, capacity, items: [], left: [], right: [], slots: Array.from({ length: capacity }, () => null), size: 0 };
@@ -163,7 +164,8 @@ export function createQueueTrace(mode: QueueMode, capacity: number, initialValue
   if (!Array.isArray(initialValues) || initialValues.length > capacity || initialValues.some((value) => !Number.isFinite(value))) throw new Error("Initial queue values must be finite and fit within capacity.");
   if (!Array.isArray(operations) || operations.length === 0 || operations.length > 12) throw new Error("Provide between 1 and 12 queue operations.");
   for (const operation of operations) {
-    if (!operation || !["enqueue", "dequeue", "push-front", "push-back", "pop-front", "pop-back", "peek"].includes(operation.type)) throw new Error("Unknown queue operation.");
+    const allowed = mode === "deque" ? ["push-front", "push-back", "pop-front", "pop-back", "peek"] : ["enqueue", "dequeue", "peek"];
+    if (!operation || !allowed.includes(operation.type)) throw new Error("Operation does not belong to the selected queue representation.");
     if ("value" in operation && !Number.isFinite(operation.value)) throw new Error("Queue values must be finite numbers.");
     if (operation.type === "enqueue" && operation.priority !== undefined && !Number.isFinite(operation.priority)) throw new Error("Priority must be a finite number.");
     if (operation.type === "enqueue" && operation.queueId !== undefined && ![0, 1].includes(operation.queueId)) throw new Error("Queue identifier must be 0 or 1.");
