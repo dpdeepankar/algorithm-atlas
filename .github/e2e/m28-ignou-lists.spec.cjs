@@ -6,7 +6,7 @@ test.describe("M28 IGNOU BCA_NEW lists and skip lists", () => {
     await expect(page.getByRole("heading", { name: "Unit 3 — Lists" })).toBeVisible();
     await expect(page.getByRole("link", { name: "List ADT and Array Implementation" })).toHaveAttribute("href", "/learn/ignou-mcs-208/unit-3-lists/list-adt-and-array-implementation");
     await expect(page.getByRole("link", { name: "Singly, Doubly and Circular Linked Lists" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Skip Lists" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Skip Lists", exact: true })).toBeVisible();
   });
 
   test("list ADT lesson links to its paired MCSL-209 lab", async ({ page }) => {
