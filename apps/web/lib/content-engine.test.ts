@@ -116,3 +116,24 @@ describe("M44 asymptotic-analysis depth contract", () => {
     }
   });
 });
+
+
+describe("M45 NP-completeness reduction depth contract", () => {
+  it("contains a complete polynomial reduction with both correctness directions", () => {
+    const lessonPath = resolve(process.cwd(), "../../content/courses/dsa/lessons/ad11-computational-complexity-and-np-completeness.mdx");
+    const source = readFileSync(lessonPath, "utf8");
+
+    for (const required of [
+      "Worked reduction: 3-SAT to CLIQUE",
+      "Construction",
+      "Forward direction: satisfiable formula implies a clique",
+      "Reverse direction: clique implies satisfiable formula",
+      "polynomial in the formula's encoded length",
+      "NP-hard versus NP-complete",
+      "CLIQUE is NP-complete",
+      "Common proof failures",
+    ]) {
+      expect(source, `Missing NP-completeness teaching outcome: ${required}`).toContain(required);
+    }
+  });
+});
