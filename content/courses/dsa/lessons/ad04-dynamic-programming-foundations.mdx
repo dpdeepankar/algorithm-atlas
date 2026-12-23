@@ -1,29 +1,75 @@
 # Dynamic Programming Foundations
 
-## Recognition and state model
+## Why dynamic programming exists
 
-Dynamic programming defines a finite family of subproblems, expresses each answer through smaller states, and reuses each state result. A state is a sufficient summary of history: two histories represented by the same state must have identical future legal choices and future costs.
+A recursive solution can branch into many subproblems and repeatedly solve the same one. Dynamic programming (DP) makes the subproblem family explicit, solves each required state once, and reuses its result. It is not simply recursion plus a cache: the hard part is proving that the state contains enough information and that the recurrence covers every legal solution.
 
-Derive five parts: exact state meaning, transition, base cases, evaluation order, and requested answer. Overlapping subproblems and optimal substructure are useful signals, not a substitute for a correct state.
+DP is a good candidate when subproblems overlap and the problem has optimal substructure. These are recognition clues, not correctness proofs. A greedy choice may still fail, and an incomplete state can merge histories whose future choices differ.
 
-## Worked example 1: climbing stairs
+## Design a state before writing code
 
-Let dp[i] count paths to step i using jumps of one or two. Then dp[i]=dp[i−1]+dp[i−2], with dp[0]=1 and dp[1]=1. Partition paths by their final jump: the cases are disjoint and exhaustive. Time O(n), space O(n), reducible to O(1) because only two previous values are needed.
+A state is a sufficient summary of the past for deciding the remaining problem. If two histories map to the same state, they must have the same future legal choices and the same future objective. Write down:
 
-## Worked example 2: 0/1 knapsack
+1. **State meaning:** define every index and parameter, including whether a bound is exact or “at most”.
+2. **Transition:** enumerate the legal predecessor states and explain what decision each represents.
+3. **Base cases:** define the smallest states and impossible states explicitly.
+4. **Evaluation order:** show why every dependency is available before its consumer.
+5. **Requested answer:** identify which state contains the result, rather than assuming it is always the final cell.
 
-Let dp[i][c] be the maximum value using the first i items within capacity c. For item i with weight w and value v, take the maximum of skipping it and v+dp[i−1][c−w] when w≤c. The previous-item layer prevents reuse. Time and space O(nW); this is pseudo-polynomial in numeric capacity W.
+A state that omits a future-relevant resource is not a harmless simplification. For example, a knapsack state that records only the number of items but not remaining capacity cannot distinguish histories with different feasible future choices.
 
-## Correctness
+## Worked example 1: 0/1 knapsack
 
-Prove the state meaning by induction over evaluation order. Show every feasible solution either takes or skips the current item and that each branch's optimal remainder is represented by a predecessor state.
+There are n items. Item i has positive integer weight wᵢ and non-negative value vᵢ. Each item can be selected at most once, and total weight cannot exceed capacity W.
+
+Define dp[i][c] as the maximum value obtainable using only the first i items with total weight at most c. The word “first” is essential: it bounds which items are available and prevents accidental reuse.
+
+For item i, split every feasible solution into two exhaustive, disjoint cases:
+
+- **Skip i:** the best value is dp[i−1][c].
+- **Take i:** this is legal only when wᵢ ≤ c. The remaining capacity is c−wᵢ, and the best value is vᵢ + dp[i−1][c−wᵢ].
+
+Therefore:
+
+`dp[i][c] = max(dp[i−1][c], vᵢ + dp[i−1][c−wᵢ])` when wᵢ ≤ c, and otherwise dp[i][c] = dp[i−1][c].
+
+Base row: dp[0][c] = 0 for every c. With no available items, the only achievable value is zero. The recurrence uses the previous item row in both branches, which is the formal reason an item cannot be reused.
+
+For items (weight,value) = (2,3), (3,4), (4,5) and W=5, the rows are:
+
+| Items considered | c=0 | c=1 | c=2 | c=3 | c=4 | c=5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| none | 0 | 0 | 0 | 0 | 0 | 0 |
+| A | 0 | 0 | 3 | 3 | 3 | 3 |
+| A, B | 0 | 0 | 3 | 4 | 4 | 7 |
+| A, B, C | 0 | 0 | 3 | 4 | 5 | 7 |
+
+At dp[2][5], skipping B gives 3. Taking B gives 4 + dp[1][2] = 7. The answer is 7, obtained by A and B with total weight 5.
+
+## Worked example 2: grid paths
+
+For a grid with blocked cells, define paths(r,c) as the number of valid paths from cell (r,c) to the destination when only right and down moves are allowed. An out-of-bounds or blocked cell has zero paths; the destination has one path if it is not blocked. Every other state is the sum of its right and down successors. This definition makes the boundary and obstacle behaviour explicit instead of allowing an accidental zero to stand for several different meanings.
+
+## Correctness proof pattern
+
+Prove the state meaning by induction over a dependency order. Establish the base cases first. For an arbitrary state, show that every feasible solution belongs to one transition case, that the cases cover all possibilities, and that the predecessor state represents the best legal remainder. Then show the recurrence chooses the best case. If cases overlap, explain whether multiplicity is intentional; otherwise a counting recurrence can double-count.
+
+For knapsack, the take/skip cases are disjoint because an item is either present or absent. Each branch leaves a smaller problem over the first i−1 items, so induction applies.
+
+## Complexity and representation
+
+The knapsack table has (n+1)(W+1) states and O(1) work per state: O(nW) time and O(nW) space. This is **pseudo-polynomial**, not polynomial in the full binary input length: a capacity W requires only O(log W) bits to encode, while the table grows linearly with W. Large numeric capacities can therefore make this DP impractical.
 
 ## Failure modes and assessment
 
-A state that omits a future-relevant resource is incomplete. Impossible states must not silently become zero. Transition cases must be disjoint or intentionally count multiplicity. Loop direction can turn 0/1 knapsack into unbounded knapsack.
+- A missing state dimension merges histories with different future choices.
+- Treating an impossible state as zero can make an infeasible solution appear valid. Use an explicit sentinel or a separate reachability flag when zero is a valid objective.
+- Reversing take/skip coverage or using the wrong predecessor can omit or double-count solutions.
+- Updating a one-dimensional 0/1 knapsack array upward reads a value already changed by the current item and silently turns the problem into unbounded knapsack.
+- Optimising storage before proving the dependency frontier can discard information needed later.
 
-Derive a grid-path state, explain why a greedy ratio fails for 0/1 knapsack, and prove one recurrence.
+Exercises: derive the state and recurrence for a grid with obstacles; give a counterexample to a value/weight greedy rule for 0/1 knapsack; prove the recurrence by induction; and explain why W makes the running time pseudo-polynomial.
 
 ## References
 
-CLRS, Dynamic Programming; Kleinberg and Tardos, Algorithm Design; MIT 6.006 dynamic programming lectures.
+CLRS, *Introduction to Algorithms*, Dynamic Programming; Kleinberg and Tardos, *Algorithm Design*; MIT 6.006 dynamic programming lectures.

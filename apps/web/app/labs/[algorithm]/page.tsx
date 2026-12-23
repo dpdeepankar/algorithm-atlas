@@ -22,6 +22,7 @@ import { TrieLab } from "@/components/trie-lab";
 import { ScapegoatTreeLab } from "@/components/scapegoat-tree-lab";
 import { BinaryTrieLab } from "@/components/binary-trie-lab";
 import { BitManipulationLab } from "@/components/bit-manipulation-lab";
+import { DynamicProgrammingLab } from "@/components/dynamic-programming-lab";
 import { FileOrganizationLab } from "@/components/file-organization-lab";
 import { ArrayMemoryLab } from "@/components/array-memory-lab";
 import { ComplexityAnalysisLab } from "@/components/complexity-analysis-lab";
@@ -90,6 +91,7 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
           : definition.id === "scapegoat-tree" ? <ScapegoatTreeLab />
           : definition.id === "binary-trie" ? <BinaryTrieLab />
           : definition.id === "bit-manipulation" ? <BitManipulationLab />
+          : definition.id === "dynamic-programming" ? <DynamicProgrammingLab />
           : definition.id === "file-organization" ? <FileOrganizationLab />
           : definition.id === "array-memory" ? <ArrayMemoryLab />
           : definition.id === "complexity-analysis" ? <ComplexityAnalysisLab />

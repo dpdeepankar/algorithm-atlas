@@ -39,6 +39,21 @@ describe("unified DSA practical registry", () => {
     }
   });
 
+  it("registers the dynamic-programming practical against its complete theory sequence", () => {
+    const practical = labManifest.practicals.find((entry) => entry.id === "dynamic-programming");
+    expect(practical?.labPath).toBe("/labs/dynamic-programming");
+    expect(getAlgorithmDefinition("dynamic-programming")?.id).toBe("dynamic-programming");
+    expect(practical?.lessonIds).toEqual([
+      "dsa-lesson-ad04",
+      "dsa-lesson-ad05",
+      "dsa-lesson-ad06",
+      "dsa-lesson-ad07",
+    ]);
+    for (const lessonId of practical?.lessonIds ?? []) {
+      expect(courseManifest.lessons.find((lesson) => lesson.id === lessonId)?.status).toBe("published");
+    }
+  });
+
   it("preserves legacy lab aliases without publishing duplicate definitions", () => {
     const aliases = [
       ["ignou-array-memory", "array-memory"],

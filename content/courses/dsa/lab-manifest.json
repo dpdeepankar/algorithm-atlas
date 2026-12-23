@@ -188,6 +188,18 @@
       ],
       "labPath": "/labs/bit-manipulation",
       "status": "in-progress"
+    },
+    {
+      "id": "dynamic-programming",
+      "title": "Dynamic programming state and transition table",
+      "lessonIds": [
+        "dsa-lesson-ad04",
+        "dsa-lesson-ad05",
+        "dsa-lesson-ad06",
+        "dsa-lesson-ad07"
+      ],
+      "labPath": "/labs/dynamic-programming",
+      "status": "in-progress"
     }
   ]
 }
