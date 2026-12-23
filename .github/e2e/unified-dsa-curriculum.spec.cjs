@@ -33,7 +33,7 @@ test.describe("Unified DSA curriculum", () => {
 
   test("new advanced and external-storage lessons render from the canonical registry", async ({ page }) => {
     const routes = [
-      "/learn/dsa/advanced-search-tree-families/b-trees-and-splay-trees",
+      "/learn/dsa/advanced-ordered-structures/b-trees-and-splay-trees",
       "/learn/dsa/advanced-search-tree-families/scapegoat-trees",
       "/learn/dsa/integer-and-prefix-tries/binary-tries",
       "/learn/dsa/integer-and-prefix-tries/x-fast-and-y-fast-tries",
