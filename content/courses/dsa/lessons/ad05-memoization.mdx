@@ -1,25 +1,37 @@
 # Memoization
 
-## Top-down DP model
+## Top-down dynamic programming
 
-Memoization evaluates a recurrence on demand and stores completed state results. Define F(s) so the state key contains every parameter that affects the result. The recursion must move through a well-founded dependency relation; cyclic dependencies require a different algorithm or explicit fixed-point reasoning.
+Memoization evaluates a recurrence on demand and stores completed state results. It is useful when the reachable state space is sparse or the natural recurrence is easier to express recursively. It does not repair an invalid recurrence or an incomplete state definition.
+
+Define F(s) so the cache key contains every parameter that can affect the answer. If the same key can represent histories with different future choices, the cache will return a result for the wrong subproblem. The dependency relation must be well-founded: each recursive call should move toward a base state under a ranking function. A cycle in the dependency graph is not solved by ordinary memoization; it requires a different algorithm or explicit fixed-point reasoning.
 
 ## Worked example 1: Fibonacci
 
-Naive recursion recomputes F(k) repeatedly. Memoized F(n)=F(n−1)+F(n−2) stores each state once. There are n+1 states and O(n) dependency edges, so time and cache space are O(n); recursion depth is O(n).
+The recurrence is F(0)=0, F(1)=1, and F(n)=F(n−1)+F(n−2) for n≥2. Naive recursion recomputes the same values many times. A memoized implementation checks the cache before expanding a state and stores its result after both dependencies have completed.
 
-## Worked example 2: grid paths
+There are n+1 distinct states and O(n) dependency edges. Each state is computed once, so time is O(n), cache space is O(n), and maximum recursion depth is O(n). The cache must distinguish an absent entry from a computed value of zero; truthiness checks are unsafe for this purpose.
 
-Define paths(r,c) as the number of paths to the destination using only right/down moves. Blocked or out-of-bounds states return zero; destination returns one; otherwise sum the two successors. Memoization evaluates only states reachable from the start, at most rows×columns.
+## Worked example 2: grid paths with obstacles
 
-## Correctness and trade-offs
+Define paths(r,c) as the number of paths from (r,c) to the destination using right/down moves. The key is the pair (r,c), not just one coordinate. Return zero for out-of-bounds or blocked cells, one for an unblocked destination, and otherwise cache paths(r+1,c)+paths(r,c+1).
 
-A cache entry is written only after it is derived from correct smaller states. Induction on a ranking function proves the result. Memoization avoids unreachable states but adds map overhead and call-stack depth; tabulation may have better locality.
+For R rows and C columns there are at most R×C states and at most two outgoing dependency edges per state. The worst-case time and cache space are O(RC), but a memoized implementation can avoid cells unreachable from the starting position. A blocked start returns zero; a blocked destination must not be treated as the successful base case.
+
+## Cache lifecycle and correctness
+
+A cache entry becomes valid only after its result has been derived from valid smaller states. With a well-founded ranking function, induction proves each returned value: base states are correct, and each non-base state combines already-correct dependencies according to the recurrence. If recursion can revisit an in-progress state, a simple “cache after computation” strategy may recurse forever; detect cycles or choose a suitable graph algorithm.
+
+Use an explicit unseen/computing/computed distinction when the dependency structure can be cyclic. For acyclic DP, an absent key and a completed value are usually sufficient.
+
+## Memoization versus tabulation
+
+Memoization follows demand from the requested state and may avoid unreachable states. It adds cache lookup overhead and uses the call stack, so deep recurrences can overflow. Tabulation computes a chosen dependency order, often has better locality, and avoids recursion, but may fill states that are never needed. Both approaches should implement the same state semantics and recurrence; compare the reachable state count and dependency count before choosing.
 
 ## Failure modes and assessment
 
-Missing a dimension in the cache key, caching partial results, sentinel collisions, and failing to store computed values cause incorrectness or recomputation. Count states and transitions before coding; compare reachable states with the full state space.
+Common defects include missing dimensions in the key, using a sentinel that collides with a valid answer, failing to store computed values, caching partial results, and recursion without a progress measure. Count states and transitions before coding. Trace a grid with a blocked cell, state the exact cache key, and explain which cells memoization never evaluates.
 
 ## References
 
-CLRS; MIT 6.006; Sedgewick and Wayne, Algorithms.
+CLRS, *Introduction to Algorithms*; MIT 6.006 dynamic programming lectures; Sedgewick and Wayne, *Algorithms*.
