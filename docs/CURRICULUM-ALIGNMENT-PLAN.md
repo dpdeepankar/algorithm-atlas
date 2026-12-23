@@ -277,3 +277,9 @@ The curriculum alignment work is complete when:
 - [x] Add `/patterns` route, primary navigation, client-side search and browser-local progress tracking.
 - [x] Add pattern registry validation and end-to-end coverage; no duplicate visualizers introduced.
 - [ ] Complete CI, merge and post-merge audit for M26.
+
+### M26 live checkpoint
+
+- PR #46: `feat/pattern-curriculum-index-and-navigation`, previously observed head `ec09081034453cd5127e071d09a3e62ca441aa84`.
+- Pattern index contains 20 unique AP-* IDs and all mapped theory IDs now resolve to published DSA records.
+- CI/Playwright and merge are pending; the exact final head must be rechecked before merge.
