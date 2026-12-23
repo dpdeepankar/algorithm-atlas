@@ -28,7 +28,7 @@
       ],
       "theoryLessonIds": [
         "dsa-lesson-f08",
-        "dsa-lesson-ds02"
+        "dsa-lesson-arrays"
       ]
     },
     {
@@ -53,7 +53,7 @@
         "derive a frequency-map window."
       ],
       "theoryLessonIds": [
-        "dsa-lesson-ds02",
+        "dsa-lesson-arrays",
         "dsa-lesson-ds04"
       ]
     },
@@ -79,7 +79,7 @@
       ],
       "theoryLessonIds": [
         "dsa-lesson-ad09",
-        "dsa-lesson-ds02"
+        "dsa-lesson-arrays"
       ]
     },
     {
@@ -154,8 +154,8 @@
         "dsa-lesson-f08"
       ],
       "theoryLessonIds": [
-        "dsa-lesson-f05",
-        null
+        "dsa-lesson-correctness-invariants",
+        "dsa-lesson-correctness-invariants"
       ]
     },
     {
@@ -205,7 +205,7 @@
       ],
       "theoryLessonIds": [
         "dsa-lesson-ds07",
-        null
+        "dsa-lesson-ds07"
       ]
     },
     {
@@ -438,7 +438,7 @@
       ],
       "theoryLessonIds": [
         "dsa-lesson-f02",
-        null
+        "dsa-lesson-ad07"
       ]
     },
     {
