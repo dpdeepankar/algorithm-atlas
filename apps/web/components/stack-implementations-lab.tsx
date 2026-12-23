@@ -66,7 +66,7 @@ export function StackImplementationsLab() {
       </header>
       <section className="lab-workspace surface-card" aria-label="Stack ADT simulator">
         <div className="lab-workspace-heading"><div><p className="eyebrow">Representation experiment</p><h2>{LABELS[mode]}</h2></div><span className="lab-step-count">Step {step} / {trace.value?.events.length ?? 0}</span></div>
-        <div className="ignou-lab-control-grid">
+        <div className="practical-lab-control-grid">
           <label>Stack representation<select aria-label="Stack representation" value={mode} onChange={(e) => { const next = e.target.value as StackMode; setPlaying(false); setStep(0); setMode(next); setOperations(defaults(next)); }}><option value="array-stack">Array-backed stack</option><option value="linked-stack">Linked-node stack</option><option value="two-stacks-one-array">Two stacks in one array</option></select></label>
           {mode !== "linked-stack" ? <label>Array capacity<input aria-label="Stack capacity" type="number" min="1" max="12" value={capacity} onChange={(e) => setCapacity(e.target.value)} /></label> : <p className="muted">Linked-node visual trace is bounded to 12 nodes.</p>}
           <label>Value<input aria-label="Stack value" value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" /></label>
@@ -87,16 +87,16 @@ export function StackImplementationsLab() {
         </div>
         {error || trace.error ? <p className="lab-generation-error" role="alert">{error || trace.error}</p> : null}
         {mode === "two-stacks-one-array" ? (
-          <div className="ignou-stack-array" role="group" aria-label="Shared stack storage">
+          <div className="practical-stack-array" role="group" aria-label="Shared stack storage">
             {model?.slots.map((slot, index) => <div className={slot === null ? "is-empty" : "is-filled"} key={index}><small>{index}</small><strong>{slot ?? "·"}</strong>{index === (model?.left.length ?? 0) - 1 ? <em>LEFT TOP</em> : null}{index === model!.capacity - (model?.right.length ?? 0) ? <em>RIGHT TOP</em> : null}</div>)}
           </div>
         ) : mode === "array-stack" ? (
-          <div className="ignou-stack-array" role="group" aria-label="Array stack slots">
+          <div className="practical-stack-array" role="group" aria-label="Array stack slots">
             {model?.slots.map((slot, index) => <div className={slot === null ? "is-empty" : "is-filled"} key={index}><small>{index}</small><strong>{slot ?? "·"}</strong>{index === (model?.items.length ?? 0) - 1 ? <em>TOP</em> : null}</div>)}
           </div>
         ) : (
-          <div className="ignou-stack-linked" role="group" aria-label="Linked stack nodes">
-            {model?.items.length ? [...model.items].reverse().map((item, index) => <div className="ignou-stack-linked-node" key={index}><strong>{item}</strong><small>{index === 0 ? "TOP" : "next"}</small></div>) : <p className="lab-empty-state">The stack is empty.</p>}
+          <div className="practical-stack-linked" role="group" aria-label="Linked stack nodes">
+            {model?.items.length ? [...model.items].reverse().map((item, index) => <div className="practical-stack-linked-node" key={index}><strong>{item}</strong><small>{index === 0 ? "TOP" : "next"}</small></div>) : <p className="lab-empty-state">The stack is empty.</p>}
           </div>
         )}
         <p className="lab-event-message" aria-live="polite">{event?.message ?? "Press Next or Play to inspect each stack operation."}</p>
@@ -111,7 +111,7 @@ export function StackImplementationsLab() {
         {complete ? <p className="lab-result-found">Trace complete. LIFO order and capacity invariants were checked.</p> : null}
       </section>
       <section className="lab-workspace surface-card"><p className="eyebrow">C implementation practice</p><h2>Implement and defend</h2>
-        <ol className="ignou-practical-tasks">
+        <ol className="practical-practical-tasks">
           <li>Implement push, pop and peek using an array with explicit overflow and underflow checks.</li>
           <li>Implement a linked stack with dynamic allocation and a top pointer.</li>
           <li>Implement two stacks in one array using leftTop and rightTop, and prove the full condition.</li>
