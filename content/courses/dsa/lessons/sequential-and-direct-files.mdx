@@ -5,7 +5,7 @@ A sequential file stores records in a sequence. A **pile (heap) file** places re
 
 A **sorted sequential file** maintains key order. Full scans produce ordered output, and block boundary keys can narrow searches. Random insertion is expensive: records may need shifting, an overflow area, or later reorganisation.
 
-For (N) records and (b) records per block, a pile scan can require (lceil N/b ceil) block reads. Sorted lookup can binary-search block separators, then inspect a candidate block. These are logical estimates, not hardware guarantees.
+For \\(N\\) records and \\(b\\) records per block, a pile scan can require \\(\\lceil N/b \\rceil\\) block reads. Sorted lookup can binary-search block separators, then inspect a candidate block. These are logical estimates, not hardware guarantees.
 
 ## Operations
 - Retrieve: scan until a match; sorted order can stop once the current key exceeds the target.
