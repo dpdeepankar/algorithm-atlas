@@ -33,8 +33,9 @@ describe("DSA curriculum", () => {
       "Unit 6 — Trees",
       "Unit 7 — Advanced Trees",
       "Unit 8 — Graphs",
+      "Unit 9 — Searching and Sorting",
     ]);
-    expect(ignouRegistry.lessons).toHaveLength(16);
+    expect(ignouRegistry.lessons).toHaveLength(20);
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u03-skip-lists")).toBe("/learn/ignou-mcs-208/unit-3-lists/skip-lists");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u04-stacks")).toBe("/learn/ignou-mcs-208/unit-4-stacks/stacks-and-multiple-stacks");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u05-queues")).toBe("/learn/ignou-mcs-208/unit-5-queues/queues-deques-and-priority-queues");
@@ -47,6 +48,10 @@ describe("DSA curriculum", () => {
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u08-shortest-paths")).toBe("/learn/ignou-mcs-208/unit-8-graphs/shortest-path-algorithms");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u08-mst")).toBe("/learn/ignou-mcs-208/unit-8-graphs/minimum-cost-spanning-trees");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u08-scc")).toBe("/learn/ignou-mcs-208/unit-8-graphs/strongly-connected-components");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-searching")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/searching-algorithms");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-internal-sorting")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/internal-sorting-algorithms");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-multi-key")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/sorting-on-several-keys");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-external")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/external-sorting-algorithms");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u02-arrays-pointers-structures")).toBe(
       "/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures",
     );
@@ -85,7 +90,16 @@ describe("DSA curriculum", () => {
     expect(labManifest.sessions[16]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/strongly-connected-components" });
     expect(labManifest.sessions[17]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/dijkstra" });
     expect(labManifest.sessions[18]).toMatchObject({ milestone: "M32", status: "in-progress", labPath: "/labs/minimum-spanning-tree" });
-    expect(labManifest.sessions.filter((session) => session.status === "planned").map((session) => session.session)).toEqual([10, 12, 13, 14, 15, 20]);
+    expect(syllabusMap.units[8].lessonIds).toHaveLength(4);
+    expect(syllabusMap.units[8].reusedLessonIds).toContain("dsa-lesson-f08");
+    expect(syllabusMap.units[8].reusedLessonIds).toContain("dsa-lesson-tr10");
+    expect(syllabusMap.units[8].reusedLessonIds?.every((id) => dsaRegistry.lessons.some((lesson) => lesson.id === id)) ?? false).toBe(true);
+    expect(labManifest.sessions[11]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/linear-search" });
+    expect(labManifest.sessions[12]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/bubble-sort" });
+    expect(labManifest.sessions[13]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/quick-sort" });
+    expect(labManifest.sessions[14]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/heap-sort" });
+    expect(labManifest.sessions[19]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/external-sorting" });
+    expect(labManifest.sessions.filter((session) => session.status === "planned").map((session) => session.session)).toEqual([10]);
   });
 
   it("keeps the original DSA route namespace unchanged", () => {
