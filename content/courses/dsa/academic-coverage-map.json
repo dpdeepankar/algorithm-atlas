@@ -70,5 +70,8 @@
     "dsa-lesson-file-concepts",
     "dsa-lesson-sequential-direct-files",
     "dsa-lesson-indexed-sequential-files"
+  ],
+  "unit-13-bit-manipulation": [
+    "dsa-lesson-bit-manipulation"
   ]
 }
