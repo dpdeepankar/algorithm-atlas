@@ -110,7 +110,8 @@ export type QueueOperation =
   | { type: "enqueue"; value: number; priority?: number; queueId?: number }
   | { type: "dequeue"; queueId?: number }
   | { type: "push-front" | "push-back"; value: number }
-  | { type: "pop-front" | "pop-back" | "peek" };
+  | { type: "pop-front" | "pop-back" }
+  | { type: "peek"; queueId?: number };
 export type QueueEvent = { sequence: number; type: "enqueue" | "dequeue" | "overflow" | "underflow" | "peek" | "complete"; model: QueueModel; value: number | null; queueId: number | null; message: string };
 export type QueueTrace = { initialModel: QueueModel; events: QueueEvent[]; finalModel: QueueModel; enqueues: number; dequeues: number };
 
@@ -124,7 +125,7 @@ function rebuildCircularNodes(model: QueueModel): void {
   model.tailId = model.items.at(-1)?.id ?? null;
 }
 function queueSize(model: QueueModel): number {
-  return model.mode === "multiple-queues" ? model.queues.reduce((sum, queue) => sum + queue.length, 0) : model.items.length;
+  return model.queues.reduce((sum, queue) => sum + queue.length, 0);
 }
 function validateQueueModel(model: QueueModel): void {
   if (model.mode === "multiple-queues") {
@@ -140,10 +141,18 @@ function validateQueueModel(model: QueueModel): void {
   if (model.mode === "circular-array-queue" && model.slots.filter(Boolean).length !== model.size) throw new Error("Circular buffer occupancy invariant violated.");
 }
 function refreshQueueModel(model: QueueModel): void {
-  model.size = queueSize(model);
-  if (model.mode === "circular-linked-queue") rebuildCircularNodes(model);
-  if (model.mode === "linear-array-queue") model.items = model.frontIndex < 0 ? [] : model.slots.slice(model.frontIndex, model.rearIndex + 1).filter((item): item is QueueItem => item !== null);
-  if (model.mode === "circular-array-queue") model.items = Array.from({ length: model.size }, (_, offset) => model.slots[(model.frontIndex + offset) % model.capacity]!).filter((item): item is QueueItem => item !== null);
+  if (model.mode === "multiple-queues") {
+    model.size = queueSize(model);
+  } else if (model.mode === "linear-array-queue") {
+    model.items = model.frontIndex < 0 ? [] : model.slots.slice(model.frontIndex, model.rearIndex + 1).filter((item): item is QueueItem => item !== null);
+    model.size = model.items.length;
+  } else if (model.mode === "circular-array-queue") {
+    model.size = model.slots.filter((item) => item !== null).length;
+    model.items = Array.from({ length: model.size }, (_, offset) => model.slots[(model.frontIndex + offset) % model.capacity]!).filter((item): item is QueueItem => item !== null);
+  } else {
+    model.size = model.items.length;
+    if (model.mode === "circular-linked-queue") rebuildCircularNodes(model);
+  }
   validateQueueModel(model);
 }
 
@@ -188,6 +197,7 @@ export function createQueueTrace(mode: QueueMode, capacity: number, initialValue
     if (mode === "priority-queue") model.items.sort((a, b) => b.priority - a.priority);
     refreshQueueModel(model);
   }
+  refreshQueueModel(model);
   const initialModel = cloneQueue(model);
   const events: QueueEvent[] = [];
   let enqueues = 0;
