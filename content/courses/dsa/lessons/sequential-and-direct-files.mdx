@@ -46,3 +46,15 @@ Common policies include overflow chains/areas and open addressing. The lab uses 
 ## Practical lab
 
 Practise these concepts in the [File Organisation simulator lab](/labs/file-organization).
+
+## Worked lookup and update traces
+
+Take a heap file with 10 records per block and 95 records. It occupies 10 blocks. An unsuccessful exact lookup for key 812 must inspect every record and therefore touches all 10 blocks in the uncached worst case. If the target is found in record 23, a sequential scan reads the first three blocks, not 23 separate blocks. With buffered sequential I/O, one block transfer can expose ten records to the search routine.
+
+Now consider a sorted file with the same blocking factor. Search the first-key value of each block, choose the block whose key range can contain the target, then scan within that block. A successful lookup requires a logarithmic number of separator comparisons plus one candidate-block read, assuming the separator array is already in memory. If separator pages are not cached, include those reads too. An unsuccessful lookup can stop when the next separator proves the key lies outside the file's key range.
+
+For direct organisation, let \(h(k)=k\bmod 10\). Insert keys 17, 27 and 37. All map to home slot 7. Under linear probing, 17 occupies slot 7, 27 occupies slot 8 and 37 occupies slot 9. Searching for 37 checks 7, then 8, then 9. Deleting 27 must leave a tombstone (or use another deletion strategy that preserves reachability); turning slot 8 into a never-used empty slot would make a later search for 37 stop too early and incorrectly report absence.
+
+## Merge trace for a transaction file
+
+Suppose the sorted master keys are [10, 20, 40] and the sorted transaction keys are [15, 20, 35]. A two-way merge emits 10, then 15, then resolves key 20 according to the transaction operation (update or delete), then emits 35 and 40. The merge advances at least one input pointer each step, so it is linear in the combined number of records: \(O(N+T)\) comparisons and sequential reads. The policy for duplicate transaction keys must be defined before the merge; otherwise the final master is ambiguous.
