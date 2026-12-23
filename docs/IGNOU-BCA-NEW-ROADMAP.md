@@ -27,6 +27,8 @@
 | M36 — File structures and completion audit | Unit 12 terminology, file organisation, sequential, direct and indexed-sequential files | File-record layout, lookup/update, index and overflow-area simulation | Compare access/update costs and select organisation for a workload |
 
 ## Proposed 20-session practical progression
+
+**Official manual cross-reference (verified for Section 1):** sessions 13–14 cover BST/AVL under Section 1.9 Advanced Trees; sessions 19–20 cover Splay, Red-Black and AA trees under Section 1.12 Advanced Data Structures. The sequence below remains a proposed teaching order and is not the official session numbering. Section 2 Algorithms manual content still requires separate verification.
 This is a proposed sequence matching the guide's 10+10 split. Reconcile it against the exact current official lab manual before marking a session syllabus-complete.
 
 ### Data Structures Programming — 10 sessions
