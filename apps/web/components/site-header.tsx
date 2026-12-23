@@ -18,6 +18,7 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const coursesMenuRef = useRef<HTMLDetailsElement>(null);
+  const searchFormRef = useRef<HTMLFormElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const { theme, toggleTheme } = useTheme();
 
@@ -44,6 +45,16 @@ export function SiteHeader() {
     }
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  useEffect(() => {
+    function handlePointerDown(event: PointerEvent) {
+      const target = event.target as Node;
+      if (!searchFormRef.current?.contains(target)) setSearchOpen(false);
+      if (!coursesMenuRef.current?.contains(target)) coursesMenuRef.current?.removeAttribute("open");
+    }
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, []);
 
   return (
@@ -75,7 +86,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <form className={searchOpen ? "header-search is-open" : "header-search"} action="/search" method="get" role="search">
+          <form ref={searchFormRef} className={searchOpen ? "header-search is-open" : "header-search"} action="/search" method="get" role="search">
             {searchOpen ? (
               <>
                 <Search aria-hidden="true" size={17} />
