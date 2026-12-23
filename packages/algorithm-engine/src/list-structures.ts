@@ -100,8 +100,12 @@ export function createListStructureTrace(kind: LinearListKind, initialValues: nu
       record("complete", [], "Capacity is 12 nodes; insertion was not applied.");
       continue;
     }
+    if (operation.type === "insert-at" && operation.index > model.size) {
+      record("complete", [], "Insertion index " + operation.index + " is outside the current list size " + model.size + "; no mutation occurred.");
+      continue;
+    }
     if (operation.type === "append" || operation.type === "prepend" || operation.type === "insert-at") {
-      const index = operation.type === "append" ? model.size : operation.type === "prepend" ? 0 : Math.min(operation.index, model.size);
+      const index = operation.type === "append" ? model.size : operation.type === "prepend" ? 0 : operation.index;
       const inserted = { id: "list-node-" + nextId++, value: operation.value, prevId: null, nextId: null };
       model.nodes.push(inserted);
       ids.splice(index, 0, inserted.id);
