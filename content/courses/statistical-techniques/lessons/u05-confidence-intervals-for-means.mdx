@@ -1,0 +1,79 @@
+# Confidence Intervals for Population Means
+
+A point estimate gives one plausible value. A confidence interval adds a margin of error that reflects sampling uncertainty under a stated procedure.
+
+## 1. General structure
+
+A confidence interval has the form:
+
+\[
+\text{estimate}\ \pm\ \text{critical value}\times\text{standard error}.
+\]
+
+The confidence level describes the long-run success rate of the procedure. A 95% confidence procedure produces intervals that cover the fixed population mean in 95% of repeated samples when its assumptions hold.
+
+It is not correct in the frequentist interpretation to say that the already-computed interval has a 95% probability of containing the fixed mean.
+
+## 2. Known population standard deviation
+
+For independent random sampling with known \(\sigma\), and a normal population or an adequate normal approximation:
+
+\[
+\bar x\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}.
+\]
+
+At 95% confidence, \(z_{\alpha/2}\approx1.96\).
+
+**Worked example.** A sample of 64 has mean 72. The known population standard deviation is 16.
+
+Step 1: \(SE=16/\sqrt{64}=2\).
+
+Step 2: Margin of error \(=1.96\times2=3.92\).
+
+Step 3: Interval \(=72\pm3.92=(68.08,75.92)\).
+
+Interpretation: the method used has 95% long-run coverage under the assumptions. The interval estimates the population mean, not the range containing 95% of individual observations.
+
+## 3. Unknown population standard deviation
+
+When \(\sigma\) is unknown, use the sample standard deviation and Student's t critical value:
+
+\[
+\bar x\pm t_{\alpha/2,n-1}\frac{s}{\sqrt n}.
+\]
+
+For a small sample, the exact classical procedure assumes a normal population and independent observations. With larger samples, robustness depends on the data shape and sampling design.
+
+**Worked example.** Let \(n=16\), \(\bar x=24\), \(s=4\). For 95% confidence, suppose the t table gives \(t_{0.025,15}=2.131\).
+
+\[
+SE=4/4=1,\quad ME=2.131.
+\]
+
+The interval is \((21.869,26.131)\). State the degrees of freedom 15 and show the critical value used.
+
+## 4. What changes interval width?
+
+- Higher confidence uses a larger critical value and widens the interval.
+- Larger sample size reduces standard error, all else equal.
+- Greater population variability widens the interval.
+- Better measurement and sampling design can improve precision without merely increasing sample size.
+
+## 5. Assumption checklist
+
+Before calculating, identify the target mean, sampling design, independence, known versus unknown \(\sigma\), sample size, population shape and any finite-population correction. A formula cannot rescue a biased or unrepresentative sample.
+
+## 6. Common errors
+
+- Using z when \(\sigma\) is unknown without justification.
+- Using the wrong t degrees of freedom.
+- Reporting a confidence interval as a prediction interval for individual values.
+- Saying the parameter changes randomly between samples.
+- Reporting endpoints without units or contextual interpretation.
+
+## 7. Independent practice
+
+1. Construct a 90% interval for \(\bar x=40,\sigma=12,n=36\), using \(z=1.645\).
+2. Explain why an unknown \(\sigma\) leads to a t interval in the classical one-sample setting.
+3. Compare the widths of 90% and 99% intervals from the same sample.
+4. Identify two reasons a narrow interval may still be misleading.
