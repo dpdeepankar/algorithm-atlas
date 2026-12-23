@@ -102,6 +102,10 @@
       "labPath": "/labs/binary-search-tree",
       "lessonIds": [
         "ignou-mcs208-u06-traversals"
+      ],
+      "reusedLessonIds": [
+        "tr04-binary-search-trees",
+        "tr05-bst-deletion-and-complexity"
       ]
     },
     {
