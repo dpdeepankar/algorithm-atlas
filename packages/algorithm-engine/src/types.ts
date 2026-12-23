@@ -1,4 +1,4 @@
-export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sort" | "merge-sort" | "quick-sort";
+export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sort" | "merge-sort" | "quick-sort" | "heap-sort";
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
