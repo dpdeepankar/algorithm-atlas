@@ -8,6 +8,7 @@ describe("unified DSA practical registry", () => {
     const practicalIds = labManifest.practicals.map((practical) => practical.id);
     const routes = labManifest.practicals.map((practical) => practical.labPath);
 
+    expect(labManifest.practicals).toHaveLength(20);
     expect(new Set(practicalIds).size).toBe(practicalIds.length);
     expect(new Set(routes).size).toBe(routes.length);
     expect(algorithmDefinitions.map((definition) => definition.id).length).toBe(

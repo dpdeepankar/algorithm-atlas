@@ -2,17 +2,17 @@
 
 **Baseline:** M40 merge `30745fb6121c697f7e82cb773c2548919288c1d0`  
 **Scope:** the 19 practicals registered by `content/courses/dsa/lab-manifest.json`, their canonical theory references, the lab catalog and the dynamic lab route.  
-**Status:** registry and route-closure audit implemented; detailed interaction, accessibility and algorithm-semantic review remains in progress.
+**Status:** the M41 registry and route-closure audit was implemented against 19 entries. M42 subsequently added the dynamic-programming practical, bringing the current manifest to 20. Detailed interaction, accessibility and algorithm-semantic review remains in progress.
 
 ## Registry and route findings
 
-- The canonical DSA lab manifest registers 19 practicals.
+- The M41 baseline registered 19 practicals. The current canonical DSA lab manifest registers 20 after M42 added `dynamic-programming`.
 - Each registered `labPath` resolves to an identifier in `apps/web/lib/lab-catalog.ts`.
 - The dynamic route `apps/web/app/labs/[algorithm]/page.tsx` generates static parameters from the lab catalog and dispatches specialised components where available, with the generic array algorithm visualizer as the fallback for supported sorting/searching algorithms.
-- All 19 registered practicals have at least one canonical published theory lesson reference.
+- All 20 current registered practicals have at least one canonical published theory lesson reference.
 - The independent lab catalog contains additional algorithm visualizers beyond the 19 manifest practicals. Those are routeable catalog entries, not silently counted as registered practicals.
 - Seven historical lab IDs resolve through compatibility aliases. They are not duplicate learner-facing catalog entries.
-- All 19 manifest entries currently use `status: in-progress`. This audit does not relabel them as complete merely because a route exists.
+- All 20 current manifest entries use `status: in-progress`. This audit does not relabel them as complete merely because a route exists.
 
 A regression test in `apps/web/lib/lab-catalog.test.ts` now checks unique practical IDs and routes, route-to-catalog resolution, published theory-reference closure, and the historical alias contract. This prevents a practical from becoming a dead link or referencing a missing/unpublished lesson during future curriculum edits.
 
@@ -39,6 +39,7 @@ A regression test in `apps/web/lib/lab-catalog.test.ts` now checks unique practi
 | `minimum-spanning-trees` | `/labs/minimum-spanning-tree` | Minimum-spanning-tree algorithms |
 | `file-organization` | `/labs/file-organization` | File concepts; sequential/direct; indexed-sequential files |
 | `bit-manipulation` | `/labs/bit-manipulation` | Bit manipulation |
+| `dynamic-programming` | `/labs/dynamic-programming` | DP foundations; memoization; tabulation; optimisation |
 
 ## Functional and teaching-quality observations
 
@@ -51,17 +52,17 @@ The following remain explicit review items rather than assumed successes:
 3. Verify playback reset, input changes during playback, deterministic replay and state snapshots.
 4. Review small-screen overflow and keyboard/screen-reader interaction for every specialised component.
 5. Verify that each lab teaches the registered lesson outcomes rather than merely sharing a topic label.
-6. Inspect the unregistered catalog entries and decide whether they are intentionally supplemental or should be registered as practicals. Do not inflate the 19-practical count.
+6. Inspect the unregistered catalog entries and decide whether they are intentionally supplemental or should be registered as practicals. Do not inflate the 20-practical count.
 
 ## Curriculum gap candidates
 
-- The registered practical catalogue has no dedicated dynamic-programming state/transition/table laboratory. The lesson-depth audit already identified DP theory expansion as a prerequisite. Any DP lab must be delivered in the same change set as the required theory expansion, after state derivation and recurrence reasoning are complete.
+- M42 closed the previously identified DP practical gap by pairing the dynamic-programming lab with the expanded AD04–AD07 theory sequence. The new route is registered but remains `in-progress` pending the same interaction, correctness, accessibility and responsive review required for every practical.
 - The current registry-to-route test proves existence and theory-reference closure, not that the practical is pedagogically complete or technically correct.
 - A route can be present while its manifest status remains `in-progress`. Status semantics need a deliberate definition and evidence-based completion criteria before changing values.
 
 ## M41 acceptance criteria
 
-- All 19 registered routes resolve and remain statically discoverable.
+- All 20 current registered routes resolve and remain statically discoverable.
 - Every registered practical references published canonical theory.
 - Every interactive mode has tests for normal, boundary and invalid states.
 - Trace snapshots and playback controls remain deterministic and reversible where promised.
@@ -69,3 +70,8 @@ The following remain explicit review items rather than assumed successes:
 - Practical outcomes map to theory outcomes; any missing theory is completed first or in the same paired milestone.
 - No lesson IDs, practical IDs, routes, progress keys or compatibility aliases are broken.
 - No status is marked complete without passing its explicit acceptance criteria.
+
+
+## M48 registry reconciliation
+
+The M41 inventory is retained as a historical 19-practical baseline. M42 added `dynamic-programming` at `/labs/dynamic-programming`, linked to the four published canonical lessons AD04–AD07. The current registry therefore contains 20 practicals. This is a count correction, not a completion claim: every current practical remains `in-progress` until its interaction modes, trace semantics, edge cases, keyboard/screen-reader behaviour and responsive layout are verified. The registry regression test now asserts the current count of 20 in addition to uniqueness, route closure and published-theory linkage.
