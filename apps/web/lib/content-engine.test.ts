@@ -45,7 +45,7 @@ describe("curriculum content pipeline", () => {
   it("builds an ordered registry with stable lookups", () => {
     const registry = buildCurriculumRegistry(manifest);
     expect(registry.course.slug).toBe("dsa");
-    expect(registry.domains).toHaveLength(4);
+    expect(registry.domains).toHaveLength(5);
     expect(registry.modules.map((module) => module.title)).toEqual([
       "Algorithmic foundations",
       "Linear data structures",
@@ -53,17 +53,25 @@ describe("curriculum content pipeline", () => {
       "Graph Theory and Traversal",
       "Graph Optimisation",
       "Algorithm Design and Advanced Problem Solving",
+      "Advanced search-tree families",
+      "Integer and prefix tries",
+      "Sorting at scale",
+      "File organisation and indexing",
     ]);
-    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 1, 2, 1, 2, 1]);
+    expect(registry.modules.map((module) => module.sequence)).toEqual([1, 1, 2, 3, 4, 1, 2, 1, 2, 1]);
     expect(registry.getLesson("dsa-lesson-problem-modelling")?.title).toBe("Modelling a computational problem");
     expect(registry.getLessonsForModule("dsa-module-01")).toHaveLength(12);
-    expect(registry.getLessonsForModule("dsa-module-02")).toHaveLength(10);
+    expect(registry.getLessonsForModule("dsa-module-02")).toHaveLength(11);
     expect(registry.getLessonsForModule("dsa-module-03")).toHaveLength(12);
-    expect(registry.getLessonsForModule("dsa-module-04")).toHaveLength(9);
+    expect(registry.getLessonsForModule("dsa-module-04")).toHaveLength(10);
     expect(registry.getLessonsForModule("dsa-module-05")).toHaveLength(9);
     expect(registry.getLessonsForModule("dsa-module-06")).toHaveLength(12);
-    expect(registry.lessons).toHaveLength(64);
-    expect(registry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(64);
+    expect(registry.getLessonsForModule("dsa-module-07")).toHaveLength(2);
+    expect(registry.getLessonsForModule("dsa-module-08")).toHaveLength(2);
+    expect(registry.getLessonsForModule("dsa-module-09")).toHaveLength(2);
+    expect(registry.getLessonsForModule("dsa-module-10")).toHaveLength(3);
+    expect(registry.lessons).toHaveLength(75);
+    expect(registry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(75);
     expect(registry.lessons.filter((lesson) => lesson.status === "draft")).toHaveLength(0);
   });
 
