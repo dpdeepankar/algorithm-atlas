@@ -17,6 +17,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const coursesMenuRef = useRef<HTMLDetailsElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const { theme, toggleTheme } = useTheme();
 
@@ -38,6 +39,7 @@ export function SiteHeader() {
       if (event.key === "Escape") {
         setSearchOpen(false);
         setMenuOpen(false);
+        coursesMenuRef.current?.removeAttribute("open");
       }
     }
     window.addEventListener("keydown", handleEscape);
@@ -53,7 +55,7 @@ export function SiteHeader() {
         </Link>
 
         <nav id="primary-navigation" aria-label="Primary navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>
-          <details className="courses-menu">
+          <details ref={coursesMenuRef} className="courses-menu">
             <summary className="nav-link courses-trigger">Courses <ChevronDown aria-hidden="true" size={14} /></summary>
             <div className="courses-dropdown" aria-label="Available courses">
               <Link href="/courses/dsa" onClick={closeMenu}>
