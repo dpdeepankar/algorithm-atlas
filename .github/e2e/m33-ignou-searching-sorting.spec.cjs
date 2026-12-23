@@ -37,8 +37,8 @@ test.describe("M33 IGNOU searching and sorting", () => {
     await page.getByRole("combobox", { name: "Playback speed" }).selectOption("300");
     await page.getByRole("button", { name: "Play" }).click();
     await expect(page.getByText("Stable ordering complete", { exact: true })).toBeVisible({ timeout: 30000 });
-    const rows = await page.locator(".multi-key-table tbody tr").allTextContents();
-    expect(rows.map((row) => row.replace(/\s+/g, " ").trim())).toEqual([
+    const rows = await page.locator(".multi-key-table tbody tr").evaluateAll((items) => items.map((row) => Array.from(row.querySelectorAll("td"), (cell) => cell.textContent?.trim() ?? "").join(" ")));
+    expect(rows).toEqual([
       "R1 Asha Engineering 91",
       "R3 Chloe Engineering 91",
       "R7 Gabe Engineering 91",
