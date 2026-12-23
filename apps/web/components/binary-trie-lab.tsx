@@ -25,7 +25,6 @@ function BinaryTrieView({ model, focusedNodeIds }: { model: BinaryTrieModel; foc
     positions.set(node.id, { x: ((prefixValue + 0.5) / slots) * width, y: 38 + node.depth * levelHeight });
   }
   const height = 38 + model.width * levelHeight + 34;
-  const byId = new Map(model.nodes.map((node) => [node.id, node]));
   return (
     <div className="binary-trie-canvas" role="group" aria-label="Fixed-width binary trie visualization">
       <svg className="tree-svg" viewBox={"0 0 " + width + " " + height} role="img" aria-label={"Binary trie with " + model.size + " stored keys"} preserveAspectRatio="xMidYMin meet">
