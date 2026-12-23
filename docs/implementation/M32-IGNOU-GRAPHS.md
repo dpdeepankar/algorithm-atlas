@@ -22,9 +22,9 @@ Source:
 
 | Outcome | IGNOU lesson | Reused DSA theory |
 |---|---|---|
-| Graph definitions, representations, BFS and DFS | Graph Models, Traversal and Connectivity | GR01–GR09 |
+| Graph definitions, representations, BFS and DFS | Graph Models, Traversal and Connectivity | GR01–GR06 and GR08–GR09 |
 | Dijkstra, negative edges, DAG shortest paths and all-pairs shortest paths | Shortest-Path Algorithms | GO01–GO05 and GR08–GR09 |
-| Minimum-cost spanning trees, Prim and Kruskal | Minimum-Cost Spanning Trees | GO06–GO09 |
+| Minimum-cost spanning trees, Prim and Kruskal | Minimum-Cost Spanning Trees | GO06, GO08 and GO09 |
 | Strongly connected components | Strongly Connected Components | New SCC-specific derivation; GR06 provides connectivity vocabulary |
 
 The IGNOU lessons align the outcomes and explain the algorithm-selection contract. They do not duplicate the existing DSA core lessons. The 64-lesson DSA curriculum and its independent 20-pattern index remain unchanged.
