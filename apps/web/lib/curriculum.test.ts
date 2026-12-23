@@ -1,15 +1,17 @@
 import { describe, expect, it } from "vitest";
 import coverage from "../../../content/courses/dsa/academic-coverage-map.json";
+import statisticalCoverage from "../../../content/courses/statistical-techniques/coverage-map.json";
 import legacyIds from "../../../content/courses/dsa/legacy-lesson-id-map.json";
 import labManifest from "../../../content/courses/dsa/lab-manifest.json";
-import { curriculumRegistries, dsaModules, dsaRegistry, getCurriculumRegistry, getLegacyLessonRoute } from "./curriculum";
+import { curriculumRegistries, dsaModules, dsaRegistry, statisticalTechniquesRegistry, getCurriculumRegistry, getLegacyLessonRoute } from "./curriculum";
 
 describe("unified DSA curriculum", () => {
   it("exposes exactly one course registry", () => {
-    expect(curriculumRegistries).toHaveLength(1);
+    expect(curriculumRegistries).toHaveLength(2);
     expect(dsaRegistry.course.slug).toBe("dsa");
     expect(getCurriculumRegistry("dsa")).toBe(dsaRegistry);
     expect(getCurriculumRegistry("ignou-mcs-208")).toBe(dsaRegistry);
+    expect(getCurriculumRegistry("statistical-techniques")).toBe(statisticalTechniquesRegistry);
     expect(getCurriculumRegistry("unknown")).toBeUndefined();
   });
 
@@ -70,5 +72,41 @@ describe("unified DSA curriculum", () => {
   it("keeps canonical DSA lesson URLs stable", () => {
     expect(dsaRegistry.getLessonRoute("dsa-lesson-arrays")).toBe("/learn/dsa/linear-data-structures/arrays");
     expect(dsaRegistry.getLessonRoute("dsa-lesson-bit-manipulation")).toBe("/learn/dsa/bitwise-algorithms/bit-manipulation");
+  });
+});
+
+
+describe("Statistical Techniques curriculum", () => {
+  it("publishes all fourteen units across the four intended learning domains", () => {
+    expect(statisticalTechniquesRegistry.course.slug).toBe("statistical-techniques");
+    expect(statisticalTechniquesRegistry.domains).toHaveLength(4);
+    expect(statisticalTechniquesRegistry.modules).toHaveLength(14);
+    expect(statisticalTechniquesRegistry.lessons).toHaveLength(14);
+    expect(statisticalTechniquesRegistry.lessons.every((lesson) => lesson.status === "published")).toBe(true);
+    expect(statisticalCoverage.units).toHaveLength(14);
+  });
+
+  it("maps every unit topic to a published lesson and preserves prerequisite references", () => {
+    for (const unit of statisticalCoverage.units) {
+      expect(unit.topics.length).toBeGreaterThan(0);
+      expect(unit.lessonIds.length).toBeGreaterThan(0);
+      for (const id of unit.lessonIds) {
+        expect(statisticalTechniquesRegistry.getLesson(id)?.status).toBe("published");
+      }
+    }
+    for (const lesson of statisticalTechniquesRegistry.lessons) {
+      for (const prerequisiteId of lesson.prerequisiteLessonIds) {
+        expect(statisticalTechniquesRegistry.getLesson(prerequisiteId)).toBeDefined();
+      }
+    }
+  });
+
+  it("keeps course routes and lesson order stable", () => {
+    expect(statisticalTechniquesRegistry.getLessonRoute("stat-lesson-u01")).toBe(
+      "/learn/statistical-techniques/unit-01-descriptive-statistics/u01-descriptive-statistics",
+    );
+    expect(statisticalTechniquesRegistry.getLessonRoute("stat-lesson-u14")).toBe(
+      "/learn/statistical-techniques/unit-14-cluster-multistage-sampling/u14-cluster-multistage-sampling",
+    );
   });
 });
