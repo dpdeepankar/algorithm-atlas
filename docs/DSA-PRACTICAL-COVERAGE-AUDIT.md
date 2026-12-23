@@ -75,3 +75,10 @@ The following remain explicit review items rather than assumed successes:
 ## M48 registry reconciliation
 
 The M41 inventory is retained as a historical 19-practical baseline. M42 added `dynamic-programming` at `/labs/dynamic-programming`, linked to the four published canonical lessons AD04–AD07. The current registry therefore contains 20 practicals. This is a count correction, not a completion claim: every current practical remains `in-progress` until its interaction modes, trace semantics, edge cases, keyboard/screen-reader behaviour and responsive layout are verified. The registry regression test now asserts the current count of 20 in addition to uniqueness, route closure and published-theory linkage.
+
+
+## M49 registered-route browser smoke audit
+
+M49 adds a Playwright smoke test that visits each of the 20 routes in the canonical practical manifest and asserts that the route renders a visible, non-empty primary heading. The test also captures uncaught browser page errors across the route sweep. This closes a specific gap in the prior registry test: catalog resolution and static parameter generation do not prove that the rendered route can mount its selected practical component.
+
+This is deliberately a route/render smoke gate, not a claim that every interaction mode, algorithm trace, accessibility path, or responsive state has been fully audited. All practical statuses remain `in-progress`. A successful route sweep is necessary but insufficient evidence for changing any practical status to complete.
