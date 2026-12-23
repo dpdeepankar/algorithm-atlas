@@ -110,7 +110,7 @@ export function IgnouStacksLab() {
         <div className="lab-metrics"><span><strong>{model?.size ?? 0}</strong> items</span><span><strong>{trace.value?.pushes ?? 0}</strong> pushes</span><span><strong>{trace.value?.pops ?? 0}</strong> pops</span></div>
         {complete ? <p className="lab-result-found">Trace complete. LIFO order and capacity invariants were checked.</p> : null}
       </section>
-      <section className="lab-workspace surface-card"><p className="eyebrow">MCSL-209 / C implementation</p><h2>Implement and defend</h2>
+      <section className="lab-workspace surface-card"><p className="eyebrow">C implementation practice</p><h2>Implement and defend</h2>
         <ol className="ignou-practical-tasks">
           <li>Implement push, pop and peek using an array with explicit overflow and underflow checks.</li>
           <li>Implement a linked stack with dynamic allocation and a top pointer.</li>
