@@ -4,14 +4,14 @@ test.describe("M1 homepage and course navigation", () => {
   test("homepage renders the primary content and course CTA navigates to DSA", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("algorithm");
-    await expect(page.getByRole("link", { name: /Explore the DSA track/i })).toHaveAttribute("href", "/courses/dsa");
+    await expect(page.getByRole("link", { name: /Explore the DSA curriculum/i })).toHaveAttribute("href", "/courses/dsa");
 
-    await page.getByRole("link", { name: /Explore the DSA track/i }).click();
+    await page.getByRole("link", { name: /Explore the DSA curriculum/i }).click();
     await expect(page).toHaveURL((url) => url.pathname === "/courses/dsa");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Data Structures");
     await expect(page.getByRole("heading", { name: "A deliberate progression" })).toBeVisible();
-    await expect(page.locator("#curriculum-title").locator("xpath=..").locator(".module-card")).toHaveCount(6);
-    await expect(page.locator("#domains-title").locator("xpath=..").locator(".module-card")).toHaveCount(4);
+    await expect(page.locator("#curriculum-title").locator("xpath=..").locator(".module-card")).toHaveCount(10);
+    await expect(page.locator("#domains-title").locator("xpath=..").locator(".module-card")).toHaveCount(5);
   });
 
   test("primary navigation links work and the brand returns home", async ({ page }) => {
@@ -109,8 +109,8 @@ test.describe("M3 learner progress and bookmarks", () => {
     await expect(page.getByRole("button", { name: "Completed" })).toHaveAttribute("aria-pressed", "true");
 
     await page.goto("/courses/dsa");
-    await expect(page.getByText("1 of 64 lessons completed")).toBeVisible();
-    await expect(page.getByRole("progressbar", { name: "Published lessons completed" })).toHaveAttribute("aria-valuenow", "2");
+    await expect(page.getByText("1 of 75 lessons completed")).toBeVisible();
+    await expect(page.getByRole("progressbar", { name: "Published lessons completed" })).toHaveAttribute("aria-valuenow", "1");
   });
 
   test("bookmarks persist, appear in the saved lessons page, and can be removed", async ({ page }) => {
