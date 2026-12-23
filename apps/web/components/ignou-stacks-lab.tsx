@@ -68,7 +68,7 @@ export function IgnouStacksLab() {
         <div className="lab-workspace-heading"><div><p className="eyebrow">Representation experiment</p><h2>{LABELS[mode]}</h2></div><span className="lab-step-count">Step {step} / {trace.value?.events.length ?? 0}</span></div>
         <div className="ignou-lab-control-grid">
           <label>Stack representation<select aria-label="Stack representation" value={mode} onChange={(e) => { const next = e.target.value as StackMode; setPlaying(false); setStep(0); setMode(next); setOperations(defaults(next)); }}><option value="array-stack">Array-backed stack</option><option value="linked-stack">Linked-node stack</option><option value="two-stacks-one-array">Two stacks in one array</option></select></label>
-          <label>Array capacity<input aria-label="Stack capacity" type="number" min="1" max="12" value={capacity} onChange={(e) => setCapacity(e.target.value)} /></label>
+          {mode !== "linked-stack" ? <label>Array capacity<input aria-label="Stack capacity" type="number" min="1" max="12" value={capacity} onChange={(e) => setCapacity(e.target.value)} /></label> : <p className="muted">Linked-node visual trace is bounded to 12 nodes.</p>}
           <label>Value<input aria-label="Stack value" value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" /></label>
         </div>
         <div className="string-input-controls">
