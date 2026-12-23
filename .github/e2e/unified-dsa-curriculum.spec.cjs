@@ -25,9 +25,9 @@ test.describe("Unified DSA curriculum", () => {
 
   test("former course and lesson URLs redirect to canonical DSA URLs", async ({ page }) => {
     await page.goto("/courses/ignou-mcs-208");
-    await expect(page).toHaveURL(/\/courses\\/dsa$/);
+    await expect(page).toHaveURL(/\/courses\/dsa$/);
     await page.goto("/learn/ignou-mcs-208/unit-3-lists/skip-lists");
-    await expect(page).toHaveURL(/\/learn\\/dsa\/advanced-ordered-structures\/skip-lists$/);
+    await expect(page).toHaveURL(/\/learn\/dsa\/advanced-ordered-structures\/skip-lists$/);
     await expect(page.getByRole("heading", { level: 1, name: "Skip Lists" })).toBeVisible();
   });
 
