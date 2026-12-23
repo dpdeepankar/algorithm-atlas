@@ -1,0 +1,178 @@
+# Stacks and Multiple Stacks
+
+## 1. Stack ADT and LIFO
+
+A stack is an ordered collection that exposes insertion and removal at one end, called the top. It follows **Last In, First Out (LIFO)**: the most recently inserted item is the first one removed.
+
+The core operations are:
+- `push(x)`: insert x at the top.
+- `pop()`: remove and return the top item.
+- `peek()`: inspect the top without removing it.
+- `isEmpty()`: test whether the stack contains no items.
+- `size()`: return the number of stored items.
+
+A pop or peek on an empty stack is underflow. A push into a full fixed-capacity array is overflow. These are contract conditions, not opportunities to read or write outside memory.
+
+## 2. Stack invariants
+
+For an array stack with zero-based storage and top index t:
+- Empty means t = −1.
+- Non-empty means 0 ≤ t < capacity.
+- The number of elements is t + 1.
+- Push writes at t + 1 and then increments t.
+- Pop reads at t and then decrements t.
+
+For a linked stack, top points to the first node. Each node's next pointer points to the item below it. Empty means top is NULL. The size equals the number of nodes reachable from top.
+
+## 3. Array implementation
+
+```c
+#include <stdbool.h>
+#include <stddef.h>
+
+#define STACK_CAPACITY 100
+
+typedef struct {
+    int data[STACK_CAPACITY];
+    int top;
+} ArrayStack;
+
+void stack_init(ArrayStack *stack) {
+    stack->top = -1;
+}
+
+bool stack_push(ArrayStack *stack, int value) {
+    if (stack == NULL || stack->top == STACK_CAPACITY - 1) {
+        return false;
+    }
+    stack->data[++stack->top] = value;
+    return true;
+}
+
+bool stack_pop(ArrayStack *stack, int *removed) {
+    if (stack == NULL || removed == NULL || stack->top == -1) {
+        return false;
+    }
+    *removed = stack->data[stack->top--];
+    return true;
+}
+
+bool stack_peek(const ArrayStack *stack, int *top_value) {
+    if (stack == NULL || top_value == NULL || stack->top == -1) {
+        return false;
+    }
+    *top_value = stack->data[stack->top];
+    return true;
+}
+```
+
+Push, pop and peek are Θ(1). Storage is Θ(capacity), whether all slots are used or not. A dynamic array can grow, but a resize introduces occasional Θ(n) copying.
+
+## 4. Linked implementation
+
+A linked stack allocates one node per pushed item. Push inserts at the head; pop removes the head. Both operations are Θ(1), assuming successful allocation and a valid top pointer.
+
+```c
+#include <stdbool.h>
+#include <stdlib.h>
+
+typedef struct StackNode {
+    int value;
+    struct StackNode *next;
+} StackNode;
+
+bool linked_push(StackNode **top, int value) {
+    if (top == NULL) return false;
+    StackNode *node = malloc(sizeof *node);
+    if (node == NULL) return false;
+    node->value = value;
+    node->next = *top;
+    *top = node;
+    return true;
+}
+
+bool linked_pop(StackNode **top, int *removed) {
+    if (top == NULL || *top == NULL || removed == NULL) return false;
+    StackNode *old = *top;
+    *removed = old->value;
+    *top = old->next;
+    free(old);
+    return true;
+}
+```
+
+The caller must define who owns the remaining nodes and provide a destroy operation that frees every node. Linked stacks avoid a fixed array capacity but incur allocation overhead and per-node pointer storage.
+
+## 5. Two stacks in one array
+
+Two stacks can share one array by growing toward each other:
+- Stack 1 grows from index 0 upward.
+- Stack 2 grows from the final index downward.
+- Initially top1 = −1 and top2 = capacity.
+- The array is full when top1 + 1 = top2.
+
+```c
+#define SHARED_CAPACITY 100
+
+typedef struct {
+    int data[SHARED_CAPACITY];
+    int top1;
+    int top2;
+} TwoStacks;
+
+void two_stacks_init(TwoStacks *s) {
+    s->top1 = -1;
+    s->top2 = SHARED_CAPACITY;
+}
+
+bool push_left(TwoStacks *s, int value) {
+    if (s == NULL || s->top1 + 1 == s->top2) return false;
+    s->data[++s->top1] = value;
+    return true;
+}
+
+bool push_right(TwoStacks *s, int value) {
+    if (s == NULL || s->top1 + 1 == s->top2) return false;
+    s->data[--s->top2] = value;
+    return true;
+}
+```
+
+The design uses the full array capacity dynamically between the two stacks. It is more space-efficient than splitting the array into two permanently reserved halves. Each stack still has its own LIFO order.
+
+## 6. Complexity and representation choice
+
+| Operation | Array stack | Linked stack | Two stacks in one array |
+|---|---:|---:|---:|
+| Push | Θ(1) | Θ(1) | Θ(1) |
+| Pop | Θ(1) | Θ(1) | Θ(1) |
+| Peek | Θ(1) | Θ(1) | Θ(1) |
+| Storage | Θ(capacity) | Θ(n) plus pointers | Θ(capacity) shared |
+| Overflow | Fixed capacity | Allocation failure / configured limit | Shared array full |
+
+Choose an array when capacity is known and locality matters. Choose linked nodes when size varies and allocation overhead is acceptable. Use two stacks in one array when two independent LIFO collections should share a fixed storage pool.
+
+## 7. Failure modes and testing
+
+- Incrementing top before checking overflow.
+- Decrementing top before reading the popped value.
+- Treating an empty stack as top = 0 instead of −1.
+- Losing the old top when allocating a linked node fails.
+- Forgetting to free a popped linked node.
+- Using top1 >= top2 rather than the precise shared full condition.
+- Accidentally popping from the wrong stack.
+
+Test empty pop/peek, one-element transitions, full array, alternating two-stack pushes, and complete drain back to empty.
+
+## 8. Practice and assessment
+
+1. Derive the state after push(4), push(9), pop(), push(2), peek().
+2. Prove that top + 1 equals the number of elements in the array stack.
+3. Implement linked-stack destroy and explain how it avoids memory leaks.
+4. Explain why two stacks growing toward each other use the array more efficiently than a fixed half split.
+5. State the precondition and postcondition of push and pop.
+
+## Further reading
+- Weiss, Data Structures and Algorithm Analysis in C, stacks.
+- Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms, stacks and queues.
+- IGNOU BCA_NEW Programme Guide, MCS-208 Unit 4.
