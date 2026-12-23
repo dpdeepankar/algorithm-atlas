@@ -94,18 +94,18 @@ JavaScript has a particularly sharp edge: bitwise operators on Number coerce ope
 
 Suppose a set contains at most n known elements. Assign element i to bit i. A mask then represents one subset.
 
-For S={A,B,C}, the 3-bit masks enumerate all subsets:
+For S=&#123;A,B,C&#125;, the 3-bit masks enumerate all subsets:
 
 | Mask | Subset |
 |---|---|
 | 000 | empty set |
-| 001 | {A} |
-| 010 | {B} |
-| 011 | {A, B} |
-| 100 | {C} |
-| 101 | {A, C} |
-| 110 | {B, C} |
-| 111 | {A, B, C} |
+| 001 | &#123;A&#125; |
+| 010 | &#123;B&#125; |
+| 011 | &#123;A, B&#125; |
+| 100 | &#123;C&#125; |
+| 101 | &#123;A, C&#125; |
+| 110 | &#123;B, C&#125; |
+| 111 | &#123;A, B, C&#125; |
 
 There are 2^n masks because each of n elements has two independent choices: absent or present. The mapping is one-to-one when bit positions are assigned consistently.
 
