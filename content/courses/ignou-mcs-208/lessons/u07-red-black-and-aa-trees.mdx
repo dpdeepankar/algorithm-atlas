@@ -1,0 +1,59 @@
+# Red-Black Trees and AA Trees
+
+## Red-Black invariants
+A Red-Black tree is a BST whose nodes are red or black. A common convention uses a black NIL sentinel for missing children:
+1. Every node is red or black.
+2. The root is black.
+3. Every NIL leaf is black.
+4. A red node has black children.
+5. Every path from a node to descendant NIL leaves has equal black-height.
+
+Equal black-height prevents one path from becoming more than twice as long as another, giving O(log n) height and O(log n) worst-case search, insertion and deletion.
+
+## Insertion repair
+Insert as a BST and colour the new node red. If the parent is black, no red-black invariant is violated. If the parent is red, inspect the uncle:
+- Red uncle: recolour parent and uncle black, grandparent red, continue at grandparent.
+- Black uncle and inner shape: rotate at parent to create an outer shape.
+- Black uncle and outer shape: rotate at grandparent and exchange parent/grandparent colours.
+Finally colour the root black. Implement symmetric left/right cases.
+
+## Deletion repair
+Deleting a black node can reduce black-height along one path. Implementations represent this deficit as a double-black state on the replacement child. Repair cases inspect sibling, sibling colour, sibling children and parent colour. Rotations and recolouring move or eliminate the deficit. Deletion is not simply reverse insertion.
+
+## AA trees
+AA trees simplify Red-Black balancing using integer levels:
+- Left children have strictly lower level than their parent.
+- Right children have the same level or one lower.
+- A right horizontal link cannot be followed by another right horizontal link.
+- Nodes above level one have two children; leaves have level one.
+
+Two repairs are used:
+- **Skew:** rotate right when a left child has the same level as its parent.
+- **Split:** rotate left when two consecutive right links have the same level, then increment the promoted node's level.
+
+## Compare design choices
+| Structure | Metadata | Repair | Guarantee |
+|---|---|---|---|
+| AVL | Height/balance factor | Four rotations; deletion may repair multiple ancestors | O(log n) worst |
+| Red-Black | Colour bit | Recolouring and rotations | O(log n) worst |
+| AA | Integer level | Skew and split | O(log n) worst |
+| Splay | Parent links | Splay on access | O(log n) amortised |
+| B-tree | Key count and child array | Split, borrow, merge | O(log n) height |
+
+No balanced tree is universally fastest. Compare update/read ratio, cache/page behaviour, metadata, memory overhead and latency needs.
+
+## Verification
+Write validators independently of mutation code. A BST validator uses lower/upper bounds. A Red-Black validator returns black-height and rejects red-red edges or unequal black-height. An AA validator checks level relationships and consecutive right-horizontal links. An AVL validator recomputes heights and balance factors. A B-tree validator checks key order, child count, occupancy and equal leaf depth.
+
+Property-based tests should generate insert/delete sequences, validate after each mutation, and compare in-order output with a sorted reference set. Include ascending, descending, duplicate and alternating-extreme inputs.
+
+## Practice
+1. Trace Red-Black insertion causing recolouring and another causing rotation.
+2. Explain the black-height deficit after deleting a black leaf.
+3. Trace AA skew and split on a small example.
+4. Compare proof obligations of AVL, Red-Black and AA validators.
+5. Choose among AVL, Red-Black, B-tree and splay for an in-memory index, page-oriented database index and locality-heavy cache.
+6. Explain why equal asymptotic bounds do not imply equal runtime.
+
+## Practical links
+Use the existing [Red-Black Tree lab](/labs/red-black-tree) for recolouring and rotations, and the [AVL insertion lab](/labs/avl-tree) for height balance. Both are insertion-focused tools; deletion remains a C implementation and invariant-validation exercise. B-tree and AA mutation visualisers are not claimed as implemented.

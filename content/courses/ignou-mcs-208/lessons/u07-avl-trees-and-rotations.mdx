@@ -1,0 +1,68 @@
+# AVL Trees: Height Balance, Insertion and Rotations
+
+## Why ordinary BSTs are not enough
+A binary search tree preserves ordering but does not constrain shape. Inserting sorted keys 10, 20, 30, 40, 50 creates a chain, degrading search, insertion and deletion to linear time.
+
+An AVL tree adds a local height constraint. For every node v, BF(v) = h(left) − h(right), and BF(v) must be −1, 0 or +1. Here an empty subtree has height −1 and a leaf has height 0. This invariant bounds height by O(log n).
+
+## Four insertion repairs
+After ordinary BST insertion, inspect ancestors from the inserted leaf upward. The first ancestor with balance factor +2 or −2 is repaired:
+- **LL:** insertion in the left subtree of the left child. One right rotation.
+- **RR:** insertion in the right subtree of the right child. One left rotation.
+- **LR:** insertion in the right subtree of the left child. Left rotation at child, then right rotation at unbalanced node.
+- **RL:** insertion in the left subtree of the right child. Right rotation at child, then left rotation at unbalanced node.
+
+For 30, 20, 10, the root 30 becomes left-heavy. A right rotation promotes 20, makes 30 its right child and preserves in-order output 10, 20, 30.
+
+## Insertion algorithm
+```text
+AVL-INSERT(node, key):
+    if node is null: return new leaf(key)
+    if key < node.key: node.left = AVL-INSERT(node.left, key)
+    else if key > node.key: node.right = AVL-INSERT(node.right, key)
+    else: return node
+    update node.height
+    balance = height(node.left) - height(node.right)
+    if balance > 1 and key < node.left.key: return rotateRight(node)       // LL
+    if balance < -1 and key > node.right.key: return rotateLeft(node)      // RR
+    if balance > 1 and key > node.left.key:
+        node.left = rotateLeft(node.left)
+        return rotateRight(node)                                            // LR
+    if balance < -1 and key < node.right.key:
+        node.right = rotateRight(node.right)
+        return rotateLeft(node)                                             // RL
+    return node
+```
+
+The key-relative case selection is valid for insertion. Deletion is more subtle: after removing a node, several ancestors may become unbalanced, so repair may need to continue to the root. Do not copy insertion's early-stop rule into deletion.
+
+## AVL deletion
+First perform ordinary BST deletion: remove a leaf, splice a one-child node, or replace a two-child node with its successor/predecessor. Walk back toward the root, recompute heights and balance factors, and repair every unbalanced ancestor. Deletion cases are selected using the heavy child's balance factor, not the deleted key. A heavy child with balance factor zero is a valid single-rotation case with a distinct height-propagation consequence.
+
+## Complexity and trade-offs
+| Operation | AVL bound |
+|---|---:|
+| Search, insert, delete | O(log n) |
+| One rotation | O(1) |
+| Node metadata | O(1) height/balance |
+
+AVL suits lookup-heavy ordered sets where tighter height is valuable. Its stricter balance can require more update rebalancing than Red-Black trees. Actual performance also depends on allocation and cache locality.
+
+## C representation and invariants
+A node stores key, left/right pointers and height or balance factor. Recomputing height recursively is easy to teach but makes updates unnecessarily expensive. After every mutation verify global BST ordering, stored height, balance factor in −1..+1, reciprocal parent/child links, and unique reachability.
+
+## Practice
+1. Classify LL, RR, LR and RL insertions using three keys each.
+2. Insert 50, 20, 70, 10, 30, 25 and record ancestor heights.
+3. Delete a leaf, one-child node and two-child node in separate examples.
+4. Construct a deletion requiring repair at multiple ancestors.
+5. Explain why rotations preserve the in-order sequence.
+6. Implement a recursive validator returning subtree height or failure.
+
+## Practical
+Use the existing [AVL insertion lab](/labs/avl-tree) to inspect comparisons, balance factors and all four insertion rotations. It visualises insertion; it does **not** demonstrate AVL deletion. Implement deletion and upward rebalancing as the C exercise. The [BST operations lab](/labs/binary-search-tree) supplies the unbalanced baseline.
+
+## References
+- Adelson-Velsky and Landis, “An algorithm for the organization of information” (1962).
+- Mark Allen Weiss, *Data Structures and Algorithm Analysis*.
+- IGNOU BCA_NEW Programme Guide, MCS-208 Unit 7.

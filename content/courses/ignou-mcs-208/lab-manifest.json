@@ -96,17 +96,42 @@
     {
       "session": 9,
       "track": "Data Structures Programming",
-      "title": "Iterative traversals and BST operations",
-      "milestone": "M30",
+      "title": "Iterative traversals, BST operations and balanced search trees",
+      "milestone": "M31",
       "status": "in-progress",
       "labPath": "/labs/binary-search-tree",
       "lessonIds": [
-        "ignou-mcs208-u06-traversals"
+        "ignou-mcs208-u06-traversals",
+        "ignou-mcs208-u07-avl",
+        "ignou-mcs208-u07-btree-splay",
+        "ignou-mcs208-u07-rb-aa"
       ],
       "reusedLessonIds": [
         "tr04-binary-search-trees",
         "tr05-bst-deletion-and-complexity"
-      ]
+      ],
+      "relatedLabPaths": [
+        "/labs/avl-tree",
+        "/labs/red-black-tree"
+      ],
+      "officialManualSessions": [
+        13,
+        14,
+        19,
+        20
+      ],
+      "officialManualSections": [
+        "1.9 Advanced Trees",
+        "1.12 Advanced Data Structures"
+      ],
+      "officialManualExercises": [
+        "Create and search a BST",
+        "Insert 15, 25, 2, 4, 3, 1, 50 into an AVL tree",
+        "Insert 15, 25, 2, 4, 3, 1, 50 into a Splay tree",
+        "Create a Red-Black tree and implement insertion and deletion",
+        "Create an AA tree and implement insertion and deletion"
+      ],
+      "note": "The repository's session number is a proposed learning-sequence index; official manual sessions 13–14 and 19–20 are the advanced-tree/advanced-data-structure references. Official manual mapping is source-verified, but exercises are not all implemented in this app."
     },
     {
       "session": 10,

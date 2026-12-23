@@ -10,7 +10,8 @@
       "mcs208-domain-representation",
       "mcs208-domain-lists",
       "mcs208-domain-stacks-queues",
-      "mcs208-domain-trees"
+      "mcs208-domain-trees",
+      "mcs208-domain-advanced-trees"
     ]
   },
   "domains": [
@@ -58,6 +59,15 @@
       "description": "Tree ADT, binary-tree representations, recursive and iterative traversals, and BST operations.",
       "sequence": 5,
       "level": "Core"
+    },
+    {
+      "id": "mcs208-domain-advanced-trees",
+      "courseId": "ignou-mcs-208",
+      "slug": "advanced-trees",
+      "title": "Advanced trees",
+      "description": "Height-balanced, colour-balanced, multiway and self-adjusting search trees.",
+      "sequence": 6,
+      "level": "Advanced"
     }
   ],
   "modules": [
@@ -166,6 +176,25 @@
         "Recursive traversals",
         "Non-recursive traversals",
         "Tree applications"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-07",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-advanced-trees",
+      "slug": "unit-7-advanced-trees",
+      "title": "Unit 7 — Advanced Trees",
+      "description": "Compare AVL, B-tree, splay, Red-Black and AA tree invariants, operations and complexity guarantees.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "BST operations",
+        "AVL insertion and deletion",
+        "AVL rotations",
+        "B-tree operations",
+        "Splay trees",
+        "Red-Black tree properties",
+        "AA trees"
       ]
     }
   ],
@@ -369,6 +398,72 @@
         "ignou-mcs208-u06-tree-adt"
       ],
       "contentPath": "courses/ignou-mcs-208/lessons/u06-recursive-and-iterative-tree-traversals.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u07-avl",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-advanced-trees",
+      "moduleId": "mcs208-module-unit-07",
+      "slug": "avl-trees-and-rotations",
+      "title": "AVL Trees: Height Balance, Insertion and Rotations",
+      "summary": "Derive AVL height and balance invariants, all four insertion rotations, deletion rebalancing and C validation.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "mcs208-avl-tree",
+        "avl-rotations",
+        "balanced-bst"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u06-traversals"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u07-avl-trees-and-rotations.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u07-btree-splay",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-advanced-trees",
+      "moduleId": "mcs208-module-unit-07",
+      "slug": "b-trees-and-splay-trees",
+      "title": "B-Trees and Splay Trees",
+      "summary": "Derive B-tree occupancy, split/borrow/merge operations and splay zig patterns with amortised analysis.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "mcs208-b-tree",
+        "mcs208-splay-tree",
+        "amortised-analysis"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u07-avl"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u07-b-trees-and-splay-trees.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u07-rb-aa",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-advanced-trees",
+      "moduleId": "mcs208-module-unit-07",
+      "slug": "red-black-and-aa-trees",
+      "title": "Red-Black Trees and AA Trees",
+      "summary": "Prove colour and level invariants, trace insertion repair, distinguish deletion repair and validate balanced trees.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "mcs208-red-black-tree",
+        "mcs208-aa-tree",
+        "tree-invariants"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u07-btree-splay"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u07-red-black-and-aa-trees.mdx",
       "status": "published"
     }
   ]
