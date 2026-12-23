@@ -83,12 +83,12 @@ export function ListRepresentationsLab() {
 
       <section className="lab-workspace surface-card" aria-label="List representation simulator">
         <div className="lab-workspace-heading"><div><p className="eyebrow">Representation experiment</p><h2>{LABELS[kind]}</h2></div><span className="lab-step-count">Step {step} / {trace.value?.events.length ?? 0}</span></div>
-        <label className="ignou-list-kind">Representation
+        <label className="practical-list-kind">Representation
           <select aria-label="List representation" value={kind} onChange={(e) => { setPlaying(false); setStep(0); setKind(e.target.value as LinearListKind); }}>
             {Object.entries(LABELS).map(([id, label]) => <option value={id} key={id}>{label}</option>)}
           </select>
         </label>
-        <div className="string-input-controls ignou-list-operation-controls">
+        <div className="string-input-controls practical-list-operation-controls">
           <label>Value<input aria-label="List operation value" value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" /></label>
           <label>Insert index<input aria-label="List insertion index" type="number" min="0" max="12" value={index} onChange={(e) => setIndex(e.target.value)} /></label>
           <button className="button-secondary" type="button" onClick={() => { const v = numericValue(); if (v !== null) add({ type: "append", value: v }); }}>Append</button>
@@ -99,8 +99,8 @@ export function ListRepresentationsLab() {
           <button className="button-secondary" type="button" onClick={() => add({ type: "reverse" })}>Reverse</button>
         </div>
         {error || trace.error ? <p className="lab-generation-error" role="alert">{error || trace.error}</p> : null}
-        <div className="ignou-list-canvas" role="group" aria-label={LABELS[kind] + " contents"}>
-          {kind === "array-list" ? ordered.map((node, i) => <div className="ignou-list-array-cell" key={node.id}><small>index {i}</small><strong>{node.value}</strong></div>) : (
+        <div className="practical-list-canvas" role="group" aria-label={LABELS[kind] + " contents"}>
+          {kind === "array-list" ? ordered.map((node, i) => <div className="practical-list-array-cell" key={node.id}><small>index {i}</small><strong>{node.value}</strong></div>) : (
             <>
               <div className="linked-list-endpoint"><strong>HEAD</strong><span>{model?.headId ? "↓" : "∅"}</span></div>
               {ordered.length === 0 ? <p className="lab-empty-state">The list is empty.</p> : ordered.map((node, i) => (
@@ -132,7 +132,7 @@ export function ListRepresentationsLab() {
       <section className="lab-workspace surface-card">
         <p className="eyebrow">C implementation practice</p>
         <h2>Implement and defend</h2>
-        <ol className="ignou-practical-tasks">
+        <ol className="practical-practical-tasks">
           <li>Implement array-list insertion and deletion with explicit capacity and index checks.</li>
           <li>Implement singly linked append, prepend, search, delete-first-match and destroy.</li>
           <li>Extend the node to a doubly linked list. State every previous/next pointer update.</li>
