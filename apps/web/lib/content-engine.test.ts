@@ -159,3 +159,23 @@ describe("M46 file, memory, and ordering depth contract", () => {
     }
   });
 });
+
+
+describe("M47 dynamic-programming proof and complexity contract", () => {
+  it("derives state sufficiency, work bounds, cache-key completeness, tabulation order, and optimisation preconditions", () => {
+    const cases = [
+      ["ad04-dynamic-programming-foundations.mdx", ["Deriving the state count and running time", "A sharper state-sufficiency test", "Θ(nW)", "Add the count dimension"]],
+      ["ad05-memoization.mdx", ["Exact work accounting for memoized recursion", "A concrete cache-key counterexample", "longest dependency path"]],
+      ["ad06-tabulation.mdx", ["Small edit-distance table trace", "Deriving the tabulation order", "dp[2][2]"]],
+      ["ad07-dp-optimisation.mdx", ["Proving the rolling-array frontier", "Conditions behind advanced optimisations", "quadrangle inequality", "monotone argmins"]],
+    ] as const;
+
+    for (const [filename, required] of cases) {
+      const lessonPath = resolve(process.cwd(), `../../content/courses/dsa/lessons/${filename}`);
+      const source = readFileSync(lessonPath, "utf8");
+      for (const phrase of required) {
+        expect(source, `${filename} is missing: ${phrase}`).toContain(phrase);
+      }
+    }
+  });
+});
