@@ -49,7 +49,7 @@ export function createStackTrace(mode: StackMode, capacity: number, operations: 
       }
       const side = operation.type.endsWith("left") ? "left" : "right";
       const stack = side === "left" ? model.left : model.right;
-      if (operation.type.startsWith("push")) {
+      if (operation.type === "push-left" || operation.type === "push-right") {
         if (model.left.length + model.right.length >= capacity) record("overflow", null, "Shared array is full: leftTop + 1 equals rightTop. Neither stack can grow.");
         else {
           stack.push(operation.value);
