@@ -36,9 +36,11 @@ test.describe("M1 homepage and course navigation", () => {
     await expect(menuButton).toBeVisible();
     await menuButton.click();
     await expect(page.getByRole("button", { name: "Close navigation menu" })).toHaveAttribute("aria-expanded", "true");
-    await expect(navigation.getByRole("link", { name: "Courses" })).toBeVisible();
+    await expect(navigation.getByText("Courses", { exact: true })).toBeVisible();
+    await navigation.getByText("Courses", { exact: true }).click();
+    await expect(navigation.getByRole("link", { name: /Data Structures & Algorithms/ })).toBeVisible();
 
-    await navigation.getByRole("link", { name: "Courses" }).click();
+    await navigation.getByRole("link", { name: /Data Structures & Algorithms/ }).click();
     await expect(page).toHaveURL(/\/courses\/dsa$/);
     await expect(page.getByRole("button", { name: "Open navigation menu" })).toHaveAttribute("aria-expanded", "false");
   });
@@ -167,7 +169,10 @@ test.describe("M4 curriculum search", () => {
 
   test("search is reachable from primary navigation", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: /Search/ }).click();
+    await page.getByRole("button", { name: "Open search" }).click();
+    const headerSearch = page.getByRole("searchbox", { name: "Search courses and concepts" });
+    await expect(headerSearch).toBeFocused();
+    await headerSearch.press("Enter");
     await expect(page).toHaveURL((url) => url.pathname === "/search");
     await expect(page.getByRole("heading", { name: "Find what you need to understand." })).toBeVisible();
   });
