@@ -113,7 +113,25 @@
       "relatedLabPaths": [
         "/labs/avl-tree",
         "/labs/red-black-tree"
-      ]
+      ],
+      "officialManualSessions": [
+        13,
+        14,
+        19,
+        20
+      ],
+      "officialManualSections": [
+        "1.9 Advanced Trees",
+        "1.12 Advanced Data Structures"
+      ],
+      "officialManualExercises": [
+        "Create and search a BST",
+        "Insert 15, 25, 2, 4, 3, 1, 50 into an AVL tree",
+        "Insert 15, 25, 2, 4, 3, 1, 50 into a Splay tree",
+        "Create a Red-Black tree and implement insertion and deletion",
+        "Create an AA tree and implement insertion and deletion"
+      ],
+      "note": "The repository's session number is a proposed learning-sequence index; official manual sessions 13–14 and 19–20 are the advanced-tree/advanced-data-structure references. Official manual mapping is source-verified, but exercises are not all implemented in this app."
     },
     {
       "session": 10,
