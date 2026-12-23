@@ -185,12 +185,18 @@ export function createSkipListTrace(initialValues: number[], operations: SkipLis
   for (const operation of operations) {
     const sorted = [...nodes].sort((a, b) => a.value - b.value);
     let candidate: SkipListNode | undefined;
-    for (let level = Math.max(0, ...nodes.map((node) => node.level)); level >= 0; level -= 1) {
-      const next = sorted.filter((node) => node.level >= level && (!candidate || node.value > candidate.value)).find((node) => node.value > (candidate?.value ?? Number.NEGATIVE_INFINITY));
-      if (next) {
+    let reachedTarget = false;
+    for (let level = Math.max(0, ...nodes.map((node) => node.level)); level >= 0 && !reachedTarget; level -= 1) {
+      while (true) {
+        const next = sorted.find((node) => node.level >= level && node.value > (candidate?.value ?? Number.NEGATIVE_INFINITY));
+        if (!next) break;
         comparisons += 1;
         record("compare", next.value, level, "At level " + level + ", inspect key " + next.value + " while moving toward " + operation.value + ".");
-        if (next.value <= operation.value) candidate = next;
+        if (next.value < operation.value) candidate = next;
+        else {
+          if (next.value === operation.value) reachedTarget = true;
+          break;
+        }
       }
     }
     const found = nodes.find((node) => node.value === operation.value);
