@@ -1,6 +1,6 @@
 {
   "courseId": "ignou-mcs-208",
-  "source": "IGNOU BCA_NEW Programme Guide, May 2026, Semester III, MCS-208",
+  "source": "IGNOU BCA_NEW Programme Guide, Version 2.0, July 2026, Semester III, MCS-208",
   "units": [
     {
       "unit": 1,
@@ -166,8 +166,33 @@
         "Strongly connected components"
       ],
       "milestone": "M32",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u08-graph-models",
+        "ignou-mcs208-u08-shortest-paths",
+        "ignou-mcs208-u08-mst",
+        "ignou-mcs208-u08-scc"
+      ],
+      "reusedLessonIds": [
+        "gr01-graph-fundamentals",
+        "gr02-graph-representations",
+        "gr03-traversal-state-and-invariants",
+        "gr04-breadth-first-search",
+        "gr05-depth-first-search",
+        "gr06-connectivity-and-components",
+        "gr07-cycle-detection",
+        "gr08-directed-acyclic-graphs",
+        "gr09-topological-sorting",
+        "go01-weighted-graphs-and-path-costs",
+        "go02-shortest-path-foundations-and-relaxation",
+        "go03-dijkstra-s-algorithm",
+        "go04-bellman-ford",
+        "go05-floyd-warshall",
+        "go06-minimum-spanning-tree-fundamentals",
+        "go07-disjoint-set-union",
+        "go08-prim-s-algorithm",
+        "go09-kruskal-s-algorithm"
+      ]
     },
     {
       "unit": 9,
