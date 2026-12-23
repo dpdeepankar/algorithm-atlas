@@ -136,8 +136,16 @@
         "AA trees"
       ],
       "milestone": "M31",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u07-avl",
+        "ignou-mcs208-u07-btree-splay",
+        "ignou-mcs208-u07-rb-aa"
+      ],
+      "reusedLessonIds": [
+        "tr04-binary-search-trees",
+        "tr05-bst-deletion-and-complexity"
+      ]
     },
     {
       "unit": 8,
