@@ -8,15 +8,15 @@
 - Separate IGNOU course manifest and routes; the existing 64-lesson DSA track remains unchanged.
 - Unit 1 lesson: mathematical background, analysis process, runtime and storage complexity.
 - Unit 2 lesson: arrays, pointers, C structures, row/column-major formulas, sparse triplets and polynomial representations.
-- Interactive lab: row/column-major address calculator, editable dense matrix, sparse triplet conversion, polynomial coefficient array and C implementation challenges.
+- Interactive labs: exact operation-count and growth calculator for Unit 1; row/column-major address calculator, editable dense matrix, sparse triplet conversion, polynomial coefficient array and C implementation challenges for Unit 2.
 - Pure tested primitives for address calculation, sparse conversion and polynomial evaluation/formatting.
 - Course-to-lesson-to-lab links and milestone roadmap.
 
 ## Syllabus traceability
 | MCS-208 topic | Lesson | Lab evidence |
 |---|---|---|
-| Mathematical background and analysis process | ignou-mcs208-u01-analysis | Operation-count and complexity derivation prompts |
-| Runtime complexity | ignou-mcs208-u01-analysis | Operation-count derivations |
+| Mathematical background and analysis process | ignou-mcs208-u01-analysis | Operation-count calculator and complexity derivation prompts |
+| Runtime complexity | ignou-mcs208-u01-analysis | Exact count models and doubled-input comparison |
 | Storage complexity | ignou-mcs208-u01-analysis | Dense vs sparse storage comparison |
 | Arrays and pointers | ignou-mcs208-u02-arrays-pointers-structures | Address calculator and C pointer tasks |
 | Structures | ignou-mcs208-u02-arrays-pointers-structures | Structure layout and padding explanation/task |
