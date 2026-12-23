@@ -286,3 +286,6 @@ The curriculum alignment work is complete when:
 - Latest verified head before correction: `6f0955a9bbaa22b100576bf441de01da64a6c824`; base main: `de3e7a17ebd23139d744302b329b5d92454c2827`.
 - CI run `51232727702`: lint, typecheck, unit tests, production build and setup passed; 98 browser tests passed. The M26 browser test failed because `getByLabel("Mastered")` matched both the progressbar and checkbox. Corrected the locator to `getByRole("checkbox", { name: "Mastered" })`.
 - M26 remains open/unmerged. Full CI on the corrected head and post-merge audit remain pending.
+
+- CI run `51242104427` on head `c16c0efe84dd3b3fe0ef2b8757c7516cbaefe7dd`: lint, typecheck, unit tests, production build and 98 browser tests passed; pattern theory-navigation E2E failed because three identical `Strings` links made the locator ambiguous. Updated the E2E assertion to choose the first exact-name theory link; application behavior is unchanged.
+- Corrective commit: `d69821e62985508ad3ba6bcf8028475b3f3cfd04`; fresh CI on this exact head remains pending.
