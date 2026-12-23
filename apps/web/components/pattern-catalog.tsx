@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
 type Pattern = {
   id: string;
@@ -22,28 +22,40 @@ type Pattern = {
 
 type TheoryLesson = { id: string; title: string; slug: string; moduleSlug: string };
 const STORAGE_KEY = "algorithm-atlas.pattern-progress.v1";
+const CHANGE_EVENT = "algorithm-atlas:pattern-progress-change";
+
+function subscribeToProgress(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(CHANGE_EVENT, onChange);
+  };
+}
+
+function getProgressSnapshot() {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) ?? "[]";
+  } catch {
+    return "[]";
+  }
+}
+
+function getServerProgressSnapshot() {
+  return "[]";
+}
 
 export function PatternCatalog({ patterns, theoryLessons }: { patterns: Pattern[]; theoryLessons: TheoryLesson[] }) {
   const [query, setQuery] = useState("");
-  const [completed, setCompleted] = useState<string[]>([]);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
+  const progressSnapshot = useSyncExternalStore(subscribeToProgress, getProgressSnapshot, getServerProgressSnapshot);
+  const completed = useMemo(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed: unknown = JSON.parse(raw);
-        if (Array.isArray(parsed)) setCompleted(parsed.filter((id): id is string => typeof id === "string"));
-      }
+      const parsed: unknown = JSON.parse(progressSnapshot);
+      return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string") : [];
     } catch {
-      setCompleted([]);
+      return [];
     }
-    setReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (ready) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
-  }, [completed, ready]);
+  }, [progressSnapshot]);
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -55,7 +67,13 @@ export function PatternCatalog({ patterns, theoryLessons }: { patterns: Pattern[
   }, [patterns, query]);
 
   function toggle(id: string) {
-    setCompleted((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+    const next = completed.includes(id) ? completed.filter((item) => item !== id) : [...completed, id];
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event(CHANGE_EVENT));
+    } catch {
+      // Keep the current view usable when browser storage is unavailable.
+    }
   }
 
   const count = patterns.filter((pattern) => completed.includes(pattern.id)).length;
