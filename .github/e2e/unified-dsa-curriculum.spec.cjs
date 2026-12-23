@@ -128,4 +128,42 @@ test.describe("Unified DSA curriculum", () => {
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
   });
 
+
+  test("all 20 registered practical routes render without runtime errors", async ({ page }) => {
+    test.setTimeout(120_000);
+    const routes = [
+      "/labs/array-memory",
+      "/labs/complexity-analysis",
+      "/labs/list-representations",
+      "/labs/skip-list",
+      "/labs/stack-implementations",
+      "/labs/queue-implementations",
+      "/labs/tree-traversals",
+      "/labs/scapegoat-tree",
+      "/labs/binary-trie",
+      "/labs/linear-search",
+      "/labs/quick-sort",
+      "/labs/multi-key-sorting",
+      "/labs/external-sorting",
+      "/labs/hash-table",
+      "/labs/breadth-first-search",
+      "/labs/dijkstra",
+      "/labs/minimum-spanning-tree",
+      "/labs/file-organization",
+      "/labs/bit-manipulation",
+      "/labs/dynamic-programming",
+    ];
+    const runtimeErrors = [];
+    page.on("pageerror", (error) => runtimeErrors.push(error.message));
+
+    for (const route of routes) {
+      await page.goto(route);
+      const heading = page.locator("main h1").first();
+      await expect(heading, `Practical route did not render a main heading: ${route}`).toBeVisible();
+      await expect(heading).not.toBeEmpty();
+    }
+
+    expect(runtimeErrors, "Registered practical routes must not throw browser runtime errors").toEqual([]);
+  });
+
 });
