@@ -72,8 +72,6 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<RouteParams> }): Promise<Metadata> {
   const routeParams = await params;
-  const legacyRoute = getLegacyLessonRoute(routeParams.course, routeParams.module, routeParams.lesson);
-  if (legacyRoute) redirect(legacyRoute);
   const result = findLesson(routeParams);
   if (result) return { title: result.lesson.title, description: result.lesson.summary };
   const legacyRoute = getLegacyLessonRoute(routeParams.course, routeParams.module, routeParams.lesson);
@@ -83,6 +81,8 @@ export async function generateMetadata({ params }: { params: Promise<RouteParams
 }
 export default async function LessonPage({ params }: { params: Promise<RouteParams> }) {
   const routeParams = await params;
+  const legacyRoute = getLegacyLessonRoute(routeParams.course, routeParams.module, routeParams.lesson);
+  if (legacyRoute) redirect(legacyRoute);
   const result = findLesson(routeParams);
   if (!result) notFound();
   const { registry, lesson } = result;
