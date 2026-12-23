@@ -65,7 +65,7 @@ export function IgnouQueuesLab() {
     <div className="container lab-detail-page">
       <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
       <header className="lab-detail-header">
-        <p className="eyebrow">IGNOU MCSL-209 / Data Structures Programming</p>
+        <p className="eyebrow">Data structures practical</p>
         <h1>Queues, circular queues, deques and priority queues</h1>
         <p>Compare FIFO queues, circular buffers, linked circular queues, double-ended operations, priority ordering and multiple queues sharing a storage pool.</p>
         <div className="lab-complexity"><span><strong>Queue enqueue/dequeue</strong>O(1)</span><span><strong>Deque ends</strong>O(1) with circular/linked storage</span><span><strong>Priority insertion</strong>O(n) in this sorted-array model</span></div>
