@@ -1170,6 +1170,7 @@ describe("hash table lifecycle trace engine", () => {
     expect(stepA).toBeLessThan(7);
     expect(gcd(stepA, 7)).toBe(1);
     expect(gcd(stepB, 7)).toBe(1);
+    expect(stepA).not.toBe(stepB);
     const trace = createHashTableTrace("double-hashing", [
       { type: "set", key: first, value: "one" },
       { type: "set", key: second, value: "two" },
