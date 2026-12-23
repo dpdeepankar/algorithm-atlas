@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import rawCatalog from "../../../content/courses/dsa/search-catalog.json";
 import type { SearchCatalogEntry } from "../../../packages/content-engine/src/search";
 import { buildSearchDocuments, searchCurriculum, searchDocuments } from "../../../packages/content-engine/src/search";
-import { dsaRegistry, curriculumRegistries } from "./curriculum";
+import { dsaRegistry, statisticalTechniquesRegistry, curriculumRegistries } from "./curriculum";
 
 const catalog = rawCatalog as SearchCatalogEntry[];
 const documents = buildSearchDocuments(dsaRegistry, catalog);
@@ -22,9 +22,14 @@ describe("unified curriculum search", () => {
     expect(searchCurriculum(dsaRegistry, catalog, "indexed sequential files").some((item) => item.title === "Indexed-Sequential Files")).toBe(true);
   });
   it("indexes a single course and excludes unpublished lessons", () => {
-    expect(curriculumRegistries).toHaveLength(1);
+    expect(curriculumRegistries).toHaveLength(2);
     const withDraft = { ...dsaRegistry, lessons: [...dsaRegistry.lessons, { ...dsaRegistry.lessons[0], id: "draft-only", title: "Secret draft lesson", status: "draft" as const }] };
     expect(buildSearchDocuments(withDraft, catalog).some((item) => item.id === "draft-only")).toBe(false);
+  });
+  it("finds statistical course lessons through the shared search index", () => {
+    const statsDocuments = buildSearchDocuments(statisticalTechniquesRegistry, []);
+    expect(searchDocuments(statsDocuments, "probability")[0]).toMatchObject({ title: "Probability Concepts", kind: "lesson" });
+    expect(searchDocuments(statsDocuments, "ANOVA")[0]?.title).toBe("Analysis of Variance: One-Way Classification");
   });
   it("returns no results for empty input and supports result limits", () => {
     expect(searchDocuments(documents, "   ")).toEqual([]);

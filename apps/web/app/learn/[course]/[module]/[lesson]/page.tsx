@@ -117,8 +117,8 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
   const firstLine = source.split(/\r?\n/, 1)[0];
   const lessonBody = firstLine === "# " + lesson.title ? source.slice(firstLine.length).replace(/^\r?\n+/, "") : source;
   const headings = lessonBody.split("\n").filter((line) => /^##\s+/.test(line)).map((line) => line.replace(/^##\s+/, ""));
-  const courseHref = "/courses/dsa";
-  const courseLabel = "DSA";
+  const courseHref = "/courses/" + registry.course.slug;
+  const courseLabel = registry.course.title;
   const markdownLabLinks = [...lessonBody.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map((match) => ({
     label: match[1].trim().toLowerCase(),
     href: match[2],

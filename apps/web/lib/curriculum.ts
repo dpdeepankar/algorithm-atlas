@@ -1,4 +1,5 @@
 import dsaManifest from "../../../content/courses/dsa/manifest.json";
+import statisticalTechniquesManifest from "../../../content/courses/statistical-techniques/manifest.json";
 import legacyLessonIds from "../../../content/courses/dsa/legacy-lesson-id-map.json";
 import legacyRoutes from "../../../content/courses/dsa/legacy-route-map.json";
 import { buildCurriculumRegistry } from "../../../packages/content-engine/src";
@@ -13,10 +14,13 @@ export type CurriculumModule = {
 };
 
 export const dsaRegistry = buildCurriculumRegistry(dsaManifest);
-export const curriculumRegistries = [dsaRegistry];
+export const statisticalTechniquesRegistry = buildCurriculumRegistry(statisticalTechniquesManifest);
+export const curriculumRegistries = [dsaRegistry, statisticalTechniquesRegistry];
 
 export function getCurriculumRegistry(courseSlug: string) {
-  return courseSlug === "dsa" || courseSlug === "ignou-mcs-208" ? dsaRegistry : undefined;
+  if (courseSlug === "dsa" || courseSlug === "ignou-mcs-208") return dsaRegistry;
+  if (courseSlug === "statistical-techniques") return statisticalTechniquesRegistry;
+  return undefined;
 }
 
 export function getLegacyLessonRoute(courseSlug: string, moduleSlug: string, lessonSlug: string) {

@@ -162,6 +162,23 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="container curriculum-section" aria-labelledby="statistics-course-title">
+        <SectionHeading
+          eyebrow="A second learning path"
+          title="Statistical Techniques"
+          description="Build confidence with data, probability, inference, regression, forecasting, quality control and sampling."
+          action={{ href: "/courses/statistical-techniques", label: "Explore the course" }}
+        />
+        <Link href="/courses/statistical-techniques" className="surface-card domain-card">
+          <span className="domain-index">ST</span>
+          <div className="domain-copy">
+            <h3 id="statistics-course-title" className="domain-title">Statistical Techniques</h3>
+            <p className="domain-detail">14 units across four domains, with worked numerical examples and structured practice.</p>
+          </div>
+          <span className="domain-status">Explore course <ArrowRight aria-hidden="true" size={14} /></span>
+        </Link>
+      </section>
+
       </main>
       <footer className="site-footer">
         <div className="container site-footer-inner">

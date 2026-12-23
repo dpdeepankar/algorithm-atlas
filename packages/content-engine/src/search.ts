@@ -12,7 +12,7 @@ function tokens(value: string): string[] { return normalize(value).split(/\s+/).
 
 export function buildSearchDocuments(registry: CurriculumRegistry, catalog: SearchCatalogEntry[]): SearchDocument[] {
   const documents: SearchDocument[] = [
-    { id: registry.course.id, kind: "course", title: registry.course.title, summary: registry.course.description, href: "/courses/" + registry.course.slug, aliases: ["DSA"], keywords: ["data structures algorithms"] },
+    { id: registry.course.id, kind: "course", title: registry.course.title, summary: registry.course.description, href: "/courses/" + registry.course.slug, aliases: registry.course.slug === "dsa" ? ["DSA"] : [], keywords: [registry.course.title, registry.course.slug] },
     ...registry.domains.map((item) => ({ id: item.id, kind: "domain" as const, title: item.title, summary: item.description, href: "/courses/" + registry.course.slug, aliases: [], keywords: [item.level, item.slug] })),
     ...registry.modules.map((item) => ({ id: item.id, kind: "module" as const, title: item.title, summary: item.description, href: "/courses/" + registry.course.slug, aliases: [], keywords: [...item.topicLabels, item.level, item.slug] })),
     ...registry.lessons.filter((item: Lesson) => item.status === "published").map((item) => ({
