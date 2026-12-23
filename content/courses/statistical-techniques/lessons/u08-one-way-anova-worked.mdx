@@ -1,0 +1,73 @@
+# One-Way ANOVA: Model, Assumptions and Complete Calculation
+
+## The question ANOVA answers
+
+A one-way analysis of variance compares the means of three or more independent groups defined by one categorical factor. The null hypothesis is \(H_0:\mu_1=\mu_2=\cdots=\mu_k\). The alternative says at least one population mean differs. ANOVA tests the global question; it does not, by itself, identify the differing pairs.
+
+The key idea is to compare variation between group means with variation among observations inside groups. If group means are far apart relative to within-group noise, the F ratio becomes large.
+
+## Model and decomposition
+
+For observation \(j\) in group \(i\):
+\[
+Y_{ij}=\mu+\tau_i+\epsilon_{ij},
+\]
+where \(\mu\) is the grand mean, \(\tau_i\) is the group effect and errors have mean zero and common variance \(\sigma^2\).
+
+Total variation decomposes as
+\[
+SST=SSB+SSW,
+\]
+where
+\[
+SSB=\sum_i n_i(\bar x_i-\bar x)^2,\quad
+SSW=\sum_i\sum_j(x_{ij}-\bar x_i)^2.
+\]
+Degrees of freedom: between \(k-1\), within \(N-k\), total \(N-1\). Mean squares are sums of squares divided by their df. The test statistic is \(F=MSB/MSW\).
+
+## Worked numerical example
+
+Three independent groups have observations:
+
+- A: 4, 5, 6
+- B: 5, 6, 7
+- C: 8, 9, 10
+
+Group means are 5, 6 and 9. The grand mean is \(60/9=6.667\).
+
+Between-group sum of squares:
+\[
+SSB=3[(5-6.667)^2+(6-6.667)^2+(9-6.667)^2]=26.
+\]
+Within-group sum of squares: each group has squared deviations 2, so \(SSW=6\). Total \(SST=32\), confirming \(26+6=32\).
+
+With \(k=3,N=9\), df between = 2 and within = 6. Thus \(MSB=26/2=13\), \(MSW=6/6=1\), and \(F=13\). Compare with the upper-tail F critical value for (2,6) df at the chosen alpha, or report the p-value. The large ratio indicates evidence that not all group means are equal under the model.
+
+## Assumptions
+
+1. Independent observations, including independence between groups.
+2. Approximately normal errors within each group, especially important for small samples.
+3. Equal population variances across groups for classical one-way ANOVA.
+4. A quantitative response and categorical grouping factor.
+
+Inspect residual plots and group spreads. Strong heteroscedasticity may call for Welch ANOVA; severe non-normality or ordinal outcomes may motivate a rank-based alternative, with a different interpretation.
+
+## After a significant omnibus test
+
+Use a planned contrast or an appropriate multiple-comparison procedure such as Tukey's method. Do not run many unadjusted pairwise t-tests: the family-wise false-positive risk increases. Report group summaries, F statistic, both degrees of freedom, p-value, effect size and the follow-up method.
+
+## Common errors
+
+- Treating a significant F as proof every group differs.
+- Dividing SSB or SSW by the wrong degrees of freedom.
+- Using total N rather than number of groups in between-group df.
+- Ignoring unequal variances or dependence.
+- Confusing statistical significance with practical importance.
+
+## Independent practice
+
+1. State the null and alternative for five groups.
+2. For k=4 and N=28, find all ANOVA degrees of freedom.
+3. Explain why the F statistic is a ratio of mean squares.
+4. Identify which assumptions can be assessed from residuals.
+5. Explain why post-hoc comparisons need multiplicity control.
