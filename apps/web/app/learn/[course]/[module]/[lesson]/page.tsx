@@ -13,6 +13,15 @@ import { curriculumRegistries, dsaRegistry, getCurriculumRegistry, getLegacyLess
 type RouteParams = { course: string; module: string; lesson: string };
 
 const relatedLabs: Record<string, { label: string; href: string }[]> = {
+  "dsa-lesson-skip-lists": [{ label: "Skip-list operations", href: "/labs/skip-list" }],
+  "dsa-lesson-scapegoat-trees": [{ label: "Scapegoat Tree", href: "/labs/scapegoat-tree" }],
+  "dsa-lesson-binary-tries": [{ label: "Binary Trie", href: "/labs/binary-trie" }],
+  "dsa-lesson-gr-scc": [{ label: "Strongly Connected Components", href: "/labs/strongly-connected-components" }],
+  "dsa-lesson-multi-key-sorting": [{ label: "Stable Multi-Key Sorting", href: "/labs/multi-key-sorting" }],
+  "dsa-lesson-external-sorting": [{ label: "External Merge Sort", href: "/labs/external-sorting" }],
+  "dsa-lesson-file-concepts": [{ label: "File Organisation", href: "/labs/file-organization" }],
+  "dsa-lesson-sequential-direct-files": [{ label: "File Organisation", href: "/labs/file-organization" }],
+  "dsa-lesson-indexed-sequential-files": [{ label: "File Organisation", href: "/labs/file-organization" }],
   "ignou-mcs208-u01-analysis": [{ label: "Algorithm analysis and operation counts", href: "/labs/ignou-complexity-analysis" }],
   "dsa-lesson-ds05": [{ label: "interactive Singly Linked List", href: "/labs/linked-list" }],
   "dsa-lesson-ds04": [{ label: "Naive substring search", href: "/labs/string-search" }],
@@ -90,7 +99,6 @@ export async function generateMetadata({ params }: { params: Promise<RouteParams
   const canonicalLesson = dsaRegistry.lessons.find((lesson) => lesson.slug === canonicalSlug);
   return canonicalLesson ? { title: canonicalLesson.title, description: canonicalLesson.summary } : {};
 }
-
 export default async function LessonPage({ params }: { params: Promise<RouteParams> }) {
   const routeParams = await params;
   const result = findLesson(routeParams);
