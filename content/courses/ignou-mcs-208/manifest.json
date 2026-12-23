@@ -14,7 +14,8 @@
       "mcs208-domain-advanced-trees",
       "mcs208-domain-graphs",
       "mcs208-domain-searching-sorting",
-      "mcs208-domain-hashing"
+      "mcs208-domain-hashing",
+      "mcs208-domain-advanced-data-structures"
     ]
   },
   "domains": [
@@ -97,6 +98,15 @@
       "title": "Hashing",
       "description": "Hash functions, index mapping, collision strategies, load factor and hash table maintenance.",
       "sequence": 9,
+      "level": "Advanced"
+    },
+    {
+      "id": "mcs208-domain-advanced-data-structures",
+      "courseId": "ignou-mcs-208",
+      "slug": "advanced-data-structures",
+      "title": "Advanced data structures",
+      "description": "Scapegoat trees, binary tries, X-fast and Y-fast tries, with the ordinary character trie reused from the core DSA curriculum.",
+      "sequence": 10,
       "level": "Advanced"
     }
   ],
@@ -291,6 +301,23 @@
         "Double hashing",
         "Load factor",
         "Rehashing"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-11",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-advanced-data-structures",
+      "slug": "unit-11-advanced-data-structures",
+      "title": "Unit 11 — Advanced Data Structures",
+      "description": "Study scapegoat rebuilding, binary tries and the X-fast/Y-fast family for ordered integer-universe queries.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "Scapegoat trees",
+        "Tries",
+        "Binary tries",
+        "X-Fast tries",
+        "Y-Fast tries"
       ]
     }
   ],
@@ -808,6 +835,73 @@
         "ignou-mcs208-u10-collisions"
       ],
       "contentPath": "courses/ignou-mcs-208/lessons/u10-load-factor-and-rehashing.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u11-scapegoat",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-advanced-data-structures",
+      "moduleId": "mcs208-module-unit-11",
+      "slug": "scapegoat-trees",
+      "title": "Scapegoat Trees",
+      "summary": "Maintain a logarithmic height bound using alpha-weighted scapegoat selection and occasional subtree or whole-tree rebuilding.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "mcs208-scapegoat-trees",
+        "alpha-weight-balance",
+        "subtree-rebuilding"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u07-avl"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u11-scapegoat-trees.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u11-binary-trie",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-advanced-data-structures",
+      "moduleId": "mcs208-module-unit-11",
+      "slug": "binary-tries",
+      "title": "Binary Tries",
+      "summary": "Represent fixed-width unsigned keys as bit paths and trace exact lookup, insertion, deletion and prefix sharing.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-binary-trie",
+        "fixed-width-universe",
+        "bit-prefix-index"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u07-avl"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u11-binary-tries.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u11-xfast-yfast",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-advanced-data-structures",
+      "moduleId": "mcs208-module-unit-11",
+      "slug": "x-fast-and-y-fast-tries",
+      "title": "X-Fast and Y-Fast Tries",
+      "summary": "Derive expected predecessor and successor bounds from prefix hash tables, representative sampling and balanced buckets.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "mcs208-x-fast-trie",
+        "mcs208-y-fast-trie",
+        "integer-universe-predecessor"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u11-binary-trie",
+        "ignou-mcs208-u10-hash-functions"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u11-x-fast-and-y-fast-tries.mdx",
       "status": "published"
     }
   ]
