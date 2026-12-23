@@ -14,27 +14,29 @@ describe("unified DSA curriculum", () => {
   });
 
   it("preserves the original 64 lessons and adds the missing academic concepts", () => {
-    expect(dsaRegistry.lessons).toHaveLength(75);
-    expect(dsaRegistry.lessons.filter((lesson) => lesson.id.startsWith("dsa-lesson-")).length).toBe(75);
+    expect(dsaRegistry.lessons).toHaveLength(76);
+    expect(dsaRegistry.lessons.filter((lesson) => lesson.id.startsWith("dsa-lesson-")).length).toBe(76);
     expect(dsaRegistry.lessons.every((lesson) => lesson.status === "published")).toBe(true);
     expect(dsaRegistry.lessons.some((lesson) => lesson.id === "dsa-lesson-skip-lists")).toBe(true);
     expect(dsaRegistry.lessons.some((lesson) => lesson.id === "dsa-lesson-b-trees-and-splay-trees")).toBe(true);
     expect(dsaRegistry.lessons.some((lesson) => lesson.id === "dsa-lesson-gr-scc")).toBe(true);
     expect(dsaRegistry.lessons.some((lesson) => lesson.id === "dsa-lesson-external-sorting")).toBe(true);
     expect(dsaRegistry.lessons.some((lesson) => lesson.id === "dsa-lesson-indexed-sequential-files")).toBe(true);
+    expect(dsaRegistry.lessons.some((lesson) => lesson.id === "dsa-lesson-bit-manipulation")).toBe(true);
   });
 
   it("keeps the original core module lesson counts while adding coherent advanced modules", () => {
-    expect(dsaModules).toHaveLength(10);
+    expect(dsaModules).toHaveLength(11);
     expect(dsaModules.every((module) => module.lessonCount > 0)).toBe(true);
     expect(dsaRegistry.getLessonsForModule("dsa-module-02")).toHaveLength(10);
     expect(dsaRegistry.getLessonsForModule("dsa-module-04")).toHaveLength(10);
     expect(dsaRegistry.getLessonsForModule("dsa-module-07")).toHaveLength(3);
     expect(dsaRegistry.getLessonsForModule("dsa-module-10")).toHaveLength(3);
+    expect(dsaRegistry.getLessonsForModule("dsa-module-11")).toHaveLength(1);
   });
 
   it("maps all twelve academic topic groups to canonical DSA lessons", () => {
-    expect(Object.keys(coverage)).toHaveLength(12);
+    expect(Object.keys(coverage)).toHaveLength(13);
     for (const lessonIds of Object.values(coverage)) {
       expect(lessonIds.length).toBeGreaterThan(0);
       for (const id of lessonIds) expect(dsaRegistry.getLesson(id)).toBeDefined();
@@ -56,7 +58,8 @@ describe("unified DSA curriculum", () => {
 
   it("links practicals to canonical theory lessons and valid lab routes", () => {
     expect(labManifest.courseId).toBe("dsa");
-    expect(labManifest.practicals.length).toBeGreaterThanOrEqual(18);
+    expect(labManifest.practicals.length).toBeGreaterThanOrEqual(19);
+    expect(labManifest.practicals.some((practical) => practical.id === "bit-manipulation" && practical.lessonIds.includes("dsa-lesson-bit-manipulation"))).toBe(true);
     for (const practical of labManifest.practicals) {
       expect(practical.lessonIds.length).toBeGreaterThan(0);
       for (const id of practical.lessonIds) expect(dsaRegistry.getLesson(id)).toBeDefined();
@@ -66,5 +69,6 @@ describe("unified DSA curriculum", () => {
 
   it("keeps canonical DSA lesson URLs stable", () => {
     expect(dsaRegistry.getLessonRoute("dsa-lesson-arrays")).toBe("/learn/dsa/linear-data-structures/arrays");
+    expect(dsaRegistry.getLessonRoute("dsa-lesson-bit-manipulation")).toBe("/learn/dsa/bitwise-algorithms/bit-manipulation");
   });
 });
