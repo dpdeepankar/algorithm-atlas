@@ -2331,3 +2331,174 @@ button {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+
+/* M35 advanced data structure labs */
+.lab-input {
+  width: 112px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: 12px;
+}
+
+.lab-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.lab-metric {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.lab-metric span {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.lab-metric strong {
+  color: var(--color-foreground);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-playback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.lab-playback span {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-event-panel,
+.lab-complexity-note {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+}
+
+.lab-event-panel p:last-child,
+.lab-complexity-note {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.lab-event-panel p:last-child {
+  margin: 6px 0 0;
+}
+
+.lab-complexity-note strong {
+  color: var(--color-foreground);
+}
+
+.lab-error {
+  margin: 10px 0 0;
+  color: var(--color-danger, #b42318);
+  font-size: 12px;
+}
+
+.binary-trie-canvas {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.binary-trie-canvas .tree-svg {
+  min-width: 760px;
+}
+
+.binary-trie-node circle {
+  fill: var(--color-surface-muted);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+
+.binary-trie-node text {
+  fill: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.binary-trie-node.is-focused circle {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
+.binary-trie-node.is-terminal circle {
+  fill: var(--color-success-soft, var(--color-surface-muted));
+  stroke: var(--color-success);
+  stroke-width: 2;
+}
+
+.binary-trie-levels {
+  display: flex;
+  justify-content: space-between;
+  min-width: 760px;
+  padding: 8px 0 0;
+  color: var(--color-muted);
+  font-size: 9px;
+}
+
+.binary-trie-legend {
+  margin: 12px 0 0;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.binary-trie-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 20px;
+  margin-top: 16px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.binary-trie-summary strong {
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .lab-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-controls .lab-config-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lab-input {
+    width: 130px;
+  }
+}
