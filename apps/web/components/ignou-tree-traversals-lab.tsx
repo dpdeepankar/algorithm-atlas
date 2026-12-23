@@ -86,7 +86,7 @@ export function IgnouTreeTraversalsLab() {
         {complete ? <p className="lab-result-found">Traversal complete. Every node was visited exactly once.</p> : null}
       </section>
       <section className="lab-workspace surface-card">
-        <p className="eyebrow">MCSL-209 / C implementation</p><h2>Implement and compare</h2>
+        <p className="eyebrow">C implementation practice</p><h2>Implement and compare</h2>
         <ol className="ignou-practical-tasks">
           <li>Implement recursive preorder, inorder and postorder using a linked binary-tree node.</li>
           <li>Implement iterative preorder and inorder using an explicit stack.</li>
