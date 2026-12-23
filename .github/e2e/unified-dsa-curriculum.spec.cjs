@@ -203,8 +203,9 @@ test.describe("Unified DSA curriculum", () => {
 
     await representation.selectOption("deque");
     await page.getByRole("button", { name: "Push front" }).click();
-    await page.getByRole("button", { name: /^Next/ }).click();
-    await expect(page.getByText(/Insert 10 at the front of the deque/)).toBeVisible();
+    const dequeNext = page.getByRole("button", { name: /^Next/ });
+    for (let i = 0; i < 5; i += 1) await dequeNext.click();
+    await expect(page.getByText(/Insert 40 at the front of the deque/)).toBeVisible();
 
     await representation.selectOption("priority-queue");
     await expect(page.getByRole("group", { name: "Priority queue contents" })).toBeVisible();
