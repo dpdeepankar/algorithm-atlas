@@ -39,8 +39,8 @@ test.describe("M32 IGNOU graph algorithms", () => {
 
   test("course page exposes all M32 graph practicals", async ({ page }) => {
     await page.goto("/courses/ignou-mcs-208");
-    await expect(page.getByRole("link", { name: "Open the BFS lab" })).toHaveAttribute("href", "/labs/breadth-first-search");
-    await expect(page.getByRole("link", { name: "Open the SCC lab" })).toHaveAttribute("href", "/labs/strongly-connected-components");
-    await expect(page.getByRole("link", { name: "Open the Prim/Kruskal lab" })).toHaveAttribute("href", "/labs/minimum-spanning-tree");
+    await expect(page.getByRole("link", { name: "BFS" })).toHaveAttribute("href", "/labs/breadth-first-search");
+    await expect(page.getByRole("link", { name: "Strongly connected components" })).toHaveAttribute("href", "/labs/strongly-connected-components");
+    await expect(page.getByRole("link", { name: "Prim/Kruskal" })).toHaveAttribute("href", "/labs/minimum-spanning-tree");
   });
 });
