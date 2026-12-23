@@ -37,3 +37,4 @@ export * from "./scapegoat-tree";
 export * from "./binary-trie";
 
 export * from "./file-organization";
+export * from "./bit-manipulation";
