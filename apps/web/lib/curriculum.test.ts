@@ -83,8 +83,8 @@ describe("Statistical Techniques curriculum", () => {
     expect(statisticalTechniquesRegistry.modules).toHaveLength(14);
     expect(statisticalTechniquesRegistry.lessons.length).toBeGreaterThan(14);
     expect(statisticalTechniquesRegistry.lessons.every((lesson) => lesson.status === "published")).toBe(true);
-    for (const module of statisticalTechniquesRegistry.modules) {
-      expect(statisticalTechniquesRegistry.getLessonsForModule(module.id).length).toBeGreaterThan(0);
+    for (const curriculumModule of statisticalTechniquesRegistry.modules) {
+      expect(statisticalTechniquesRegistry.getLessonsForModule(curriculumModule.id).length).toBeGreaterThan(0);
     }
     expect(statisticalCoverage.units).toHaveLength(14);
   });
