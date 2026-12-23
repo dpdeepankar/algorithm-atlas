@@ -8,7 +8,8 @@
     "domainIds": [
       "mcs208-domain-foundations",
       "mcs208-domain-representation",
-      "mcs208-domain-lists"
+      "mcs208-domain-lists",
+      "mcs208-domain-stacks-queues"
     ]
   },
   "domains": [
@@ -37,6 +38,15 @@
       "title": "Lists and skip lists",
       "description": "List ADT, array and linked representations, doubly/circular lists and probabilistic skip lists.",
       "sequence": 3,
+      "level": "Core"
+    },
+    {
+      "id": "mcs208-domain-stacks-queues",
+      "courseId": "ignou-mcs-208",
+      "slug": "stacks-and-queues",
+      "title": "Stacks and queues",
+      "description": "Stack and queue ADTs, array and linked representations, multiple stacks/queues, circular queues, deques and priority queues.",
+      "sequence": 4,
       "level": "Core"
     }
   ],
@@ -92,6 +102,42 @@
         "Circular linked lists",
         "Skip lists",
         "Applications"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-04",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-stacks-queues",
+      "slug": "unit-4-stacks",
+      "title": "Unit 4 — Stacks",
+      "description": "Specify the stack ADT and compare array, linked and shared-array multiple-stack implementations.",
+      "sequence": 1,
+      "level": "Core",
+      "topicLabels": [
+        "Stack ADT",
+        "Array implementation",
+        "Linked-list implementation",
+        "Multiple stacks",
+        "Stack applications"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-05",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-stacks-queues",
+      "slug": "unit-5-queues",
+      "title": "Unit 5 — Queues",
+      "description": "Compare linear/circular array queues, linked queues, multiple queues, deques and priority queues.",
+      "sequence": 2,
+      "level": "Core",
+      "topicLabels": [
+        "Queue ADT",
+        "Array implementation",
+        "Linked-list implementation",
+        "Multiple queues",
+        "Circular queues",
+        "Priority queues",
+        "Deque"
       ]
     }
   ],
@@ -203,6 +249,53 @@
         "ignou-mcs208-u03-linked-list-variants"
       ],
       "contentPath": "courses/ignou-mcs-208/lessons/u03-skip-lists.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u04-stacks",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-stacks-queues",
+      "moduleId": "mcs208-module-unit-04",
+      "slug": "stacks-and-multiple-stacks",
+      "title": "Stacks and Multiple Stacks",
+      "summary": "Derive LIFO operations and invariants, implement array and linked stacks, and share one array between two stacks.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-stack-adt",
+        "mcs208-array-stack",
+        "mcs208-linked-stack",
+        "mcs208-multiple-stacks"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u03-linked-list-variants"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u04-stacks-and-multiple-stacks.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u05-queues",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-stacks-queues",
+      "moduleId": "mcs208-module-unit-05",
+      "slug": "queues-deques-and-priority-queues",
+      "title": "Queues, Circular Queues, Deques and Priority Queues",
+      "summary": "Compare FIFO queues, linear and circular arrays, circular linked queues, multiple queues, deques and priority ordering.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 80,
+      "conceptIds": [
+        "mcs208-queue-adt",
+        "mcs208-circular-queue",
+        "mcs208-deque",
+        "mcs208-priority-queue",
+        "mcs208-multiple-queues"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u04-stacks"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u05-queues-deques-and-priority-queues.mdx",
       "status": "published"
     }
   ]
