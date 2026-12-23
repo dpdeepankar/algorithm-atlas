@@ -2304,3 +2304,30 @@ button {
     padding: 9px;
   }
 }
+
+
+.ignou-course-lab-groups {
+  display: grid;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.ignou-course-lab-groups section {
+  display: grid;
+  gap: 9px;
+}
+
+.ignou-course-lab-groups h3 {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ignou-course-lab-groups .ignou-course-lab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
