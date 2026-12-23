@@ -33,3 +33,17 @@ For a given recurrence, list the exact predecessor cells for one state. Derive a
 ## References
 
 CLRS, *Introduction to Algorithms*; CP-Algorithms, Dynamic Programming Optimisations; AtCoder Educational DP Contest.
+
+## Proving the rolling-array frontier
+
+For edit distance, when computing row i, every transition reads row i−1 and the already-computed cell immediately to the left in row i. No transition reads row i−2 or an older row. Therefore, after row i is complete, rows before i−1 are dead with respect to future value computation and can be discarded. During the current row, however, the previous row must remain intact until all cells that read it have been computed. The two-row schedule is therefore a direct consequence of the dependency frontier.
+
+The edit-distance recurrence is symmetric under swapping the two input strings, so the shorter string can be placed on the column axis to obtain O(min(m,n)) value storage. This swap is valid for the distance value; if the output is an edit script, map operations back to the original source/target orientation during reconstruction.
+
+## Conditions behind advanced optimisations
+
+Divide-and-conquer DP optimisation applies to recurrences of the form dp[i][j]=min over k<j of (dp[i−1][k]+C(k,j)) when the optimal split points are monotone across j. A common sufficient route is to establish a Monge or quadrangle-inequality property for the cost matrix, with suitable boundary and tie conventions. The algorithm then searches a restricted interval of candidate k values per recursive range. Without monotone argmins, pruning can skip the true optimum.
+
+Knuth optimisation applies to a narrower interval DP form, commonly dp[i][j]=C(i,j)+min over i≤k<j of (dp[i][k]+dp[k+1][j]), when the cost function satisfies the required quadrangle inequality and the optimal split points obey opt[i][j−1]≤opt[i][j]≤opt[i+1][j]. Under these conditions the split search intervals shrink and the usual cubic interval DP can be reduced to quadratic time. The recurrence shape alone is not enough: prove the cost condition and monotonicity for the specific problem.
+
+A counterexample to careless use is any interval cost for which the optimal split point moves non-monotonically as the interval endpoint changes. In that case, restricting the search to the neighbouring optima can exclude the actual minimiser. Treat the preconditions as proof obligations, not folklore.
