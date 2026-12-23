@@ -12,17 +12,17 @@ function tokens(value: string): string[] { return normalize(value).split(/\s+/).
 
 export function buildSearchDocuments(registry: CurriculumRegistry, catalog: SearchCatalogEntry[]): SearchDocument[] {
   const documents: SearchDocument[] = [
-    { id: registry.course.id, kind: "course", title: registry.course.title, summary: registry.course.description, href: "/courses/dsa", aliases: ["DSA"], keywords: ["data structures algorithms"] },
-    ...registry.domains.map((item) => ({ id: item.id, kind: "domain" as const, title: item.title, summary: item.description, href: "/courses/dsa", aliases: [], keywords: [item.level, item.slug] })),
-    ...registry.modules.map((item) => ({ id: item.id, kind: "module" as const, title: item.title, summary: item.description, href: "/courses/dsa", aliases: [], keywords: [...item.topicLabels, item.level, item.slug] })),
+    { id: registry.course.id, kind: "course", title: registry.course.title, summary: registry.course.description, href: "/courses/" + registry.course.slug, aliases: ["DSA"], keywords: ["data structures algorithms"] },
+    ...registry.domains.map((item) => ({ id: item.id, kind: "domain" as const, title: item.title, summary: item.description, href: "/courses/" + registry.course.slug, aliases: [], keywords: [item.level, item.slug] })),
+    ...registry.modules.map((item) => ({ id: item.id, kind: "module" as const, title: item.title, summary: item.description, href: "/courses/" + registry.course.slug, aliases: [], keywords: [...item.topicLabels, item.level, item.slug] })),
     ...registry.lessons.filter((item: Lesson) => item.status === "published").map((item) => ({
       id: item.id, kind: "lesson" as const, title: item.title, summary: item.summary,
-      href: registry.getLessonRoute(item.id) ?? "/courses/dsa", aliases: [], keywords: [item.difficulty, ...item.conceptIds],
+      href: registry.getLessonRoute(item.id) ?? ("/courses/" + registry.course.slug), aliases: [], keywords: [item.difficulty, ...item.conceptIds],
     })),
     ...catalog.map((item) => {
       const lesson = item.targetLessonId ? registry.getLesson(item.targetLessonId) : undefined;
       return { id: item.id, kind: item.kind, title: item.title, summary: item.summary,
-        href: lesson && lesson.status === "published" ? registry.getLessonRoute(lesson.id) ?? "/courses/dsa" : "/courses/dsa",
+        href: lesson && lesson.status === "published" ? registry.getLessonRoute(lesson.id) ?? ("/courses/" + registry.course.slug) : ("/courses/" + registry.course.slug),
         aliases: item.aliases, keywords: [...item.tags, item.targetModuleId] };
     }),
   ];

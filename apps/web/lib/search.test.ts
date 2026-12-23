@@ -4,10 +4,12 @@ import type { SearchCatalogEntry } from "../../../packages/content-engine/src/se
 import { buildCurriculumRegistry } from "../../../packages/content-engine/src";
 import { buildSearchDocuments, searchCurriculum, searchDocuments } from "../../../packages/content-engine/src/search";
 import manifest from "../../../content/courses/dsa/manifest.json";
+import ignouManifest from "../../../content/courses/ignou-mcs-208/manifest.json";
 
 const catalog = rawCatalog as SearchCatalogEntry[];
 const registry = buildCurriculumRegistry(manifest);
 const documents = buildSearchDocuments(registry, catalog);
+const ignouRegistry = buildCurriculumRegistry(ignouManifest);
 
 describe("curriculum search", () => {
   it("resolves common algorithm aliases such as DFS and DP", () => {
@@ -30,6 +32,10 @@ describe("curriculum search", () => {
   it("returns no results for empty input and supports result limits", () => {
     expect(searchDocuments(documents, "   ")).toEqual([]);
     expect(searchDocuments(documents, "data", 2)).toHaveLength(2);
+  });
+  it("indexes IGNOU course lessons and resolves their own route namespace", () => {
+    const results = searchCurriculum(ignouRegistry, [], "sparse matrices");
+    expect(results.some((result) => result.kind === "lesson" && result.title === "Arrays, Pointers and Structures" && result.href === "/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures")).toBe(true);
   });
   it("requires every query token to match the same document", () => {
     expect(searchDocuments(documents, "arrays unicorn")).toEqual([]);

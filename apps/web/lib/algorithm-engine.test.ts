@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace } from "../../../packages/algorithm-engine/src";
+import { createSearchingTrace, createSortingTrace, generateArrayInput, createBinarySearchTreeTrace, createAVLTreeTrace, createRedBlackTreeTrace, getTreeHeight, getMinimumPossibleTreeHeight, toArrayVisualizationTrace, createGraphTraversalTrace, createTrieTrace, calculateColumnMajorAddress, calculateRowMajorAddress, evaluatePolynomial, formatPolynomial, toSparseTriplets, analyzeOperationCount } from "../../../packages/algorithm-engine/src";
 
 const input = [7, 3, 9, 1, 5];
 
@@ -1253,5 +1253,63 @@ describe("Trie operation trace engine", () => {
     expect(() => createTrieTrace([{ type: "insert", word: "hello-1" }])).toThrow(/a-z only/);
     expect(() => createTrieTrace([{ type: "search", word: "a".repeat(25) }])).toThrow(/24 characters/);
     expect(() => createTrieTrace([])).toThrow(/between 1 and 40/);
+  });
+});
+
+describe("array memory and sparse representation primitives", () => {
+  it("calculates row-major and column-major addresses for the same matrix cell", () => {
+    expect(calculateRowMajorAddress(1000, 4, 3, 4, 1, 2)).toBe(1024);
+    expect(calculateColumnMajorAddress(1000, 4, 3, 4, 1, 2)).toBe(1028);
+  });
+
+  it("rejects invalid dimensions, widths and coordinates", () => {
+    expect(() => calculateRowMajorAddress(1000, 4, 0, 4, 0, 0)).toThrow(/Row count/);
+    expect(() => calculateRowMajorAddress(1000, 0, 3, 4, 0, 0)).toThrow(/Element width/);
+    expect(() => calculateColumnMajorAddress(1000, 4, 3, 4, 3, 0)).toThrow(/Row index/);
+    expect(() => calculateColumnMajorAddress(1000, 4, 3, 4, 0, 4)).toThrow(/Column index/);
+  });
+
+  it("converts dense matrices to ordered zero-based sparse triplets", () => {
+    expect(toSparseTriplets([[0, 0, 7], [0, 5, 0], [9, 0, 0]])).toEqual({
+      rows: 3,
+      columns: 3,
+      nonZeroCount: 3,
+      entries: [
+        { row: 0, column: 2, value: 7 },
+        { row: 1, column: 1, value: 5 },
+        { row: 2, column: 0, value: 9 },
+      ],
+    });
+  });
+
+  it("handles all-zero matrices and rejects ragged or non-finite matrices", () => {
+    expect(toSparseTriplets([[0, 0], [0, 0]]).entries).toEqual([]);
+    expect(() => toSparseTriplets([[1, 2], [3]])).toThrow(/rectangular/);
+    expect(() => toSparseTriplets([[1, Number.NaN]])).toThrow(/finite/);
+  });
+
+  it("evaluates and formats polynomial coefficient arrays in ascending exponent order", () => {
+    const coefficients = [5, 0, 3, 0, -2];
+    expect(evaluatePolynomial(coefficients, 2)).toBe(-15);
+    expect(formatPolynomial(coefficients)).toBe("5 + 3x^2 - 2x^4");
+    expect(formatPolynomial([0, 0, 0])).toBe("0");
+    expect(() => evaluatePolynomial([], 2)).toThrow(/finite/);
+  });
+});
+
+
+describe("algorithm complexity analysis primitive", () => {
+  it("calculates exact constant, linear, quadratic, triangular and logarithmic counts", () => {
+    expect(analyzeOperationCount("constant", 8).operationCount).toBe(1);
+    expect(analyzeOperationCount("linear", 8).operationCount).toBe(8);
+    expect(analyzeOperationCount("quadratic", 8).operationCount).toBe(64);
+    expect(analyzeOperationCount("triangular", 8)).toMatchObject({ operationCount: 36, doubledOperationCount: 136, growthClass: "Θ(n²)" });
+    expect(analyzeOperationCount("logarithmic", 8)).toMatchObject({ operationCount: 4, doubledOperationCount: 5, growthClass: "Θ(log n)" });
+  });
+
+  it("rejects invalid and excessively large input sizes", () => {
+    expect(() => analyzeOperationCount("linear", 0)).toThrow(/between 1 and 1,000,000/);
+    expect(() => analyzeOperationCount("quadratic", 1_000_001)).toThrow(/between 1 and 1,000,000/);
+    expect(() => analyzeOperationCount("linear", 1.5)).toThrow(/between 1 and 1,000,000/);
   });
 });

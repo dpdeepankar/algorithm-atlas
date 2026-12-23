@@ -2,7 +2,7 @@ export type SortingAlgorithm = "bubble-sort" | "selection-sort" | "insertion-sor
 export type SearchingAlgorithm = "linear-search" | "binary-search";
 export type AlgorithmId = SortingAlgorithm | SearchingAlgorithm;
 export type GraphTraversalAlgorithm = "breadth-first-search" | "depth-first-search";
-export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | "avl-tree" | "red-black-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap" | "hash-table" | "trie";
+export type LabId = AlgorithmId | "linked-list" | "string-search" | "binary-search-tree" | "avl-tree" | "red-black-tree" | GraphTraversalAlgorithm | "dijkstra" | "bellman-ford" | "floyd-warshall" | "minimum-spanning-tree" | "topological-sort" | "binary-heap" | "hash-table" | "trie" | "ignou-array-memory" | "ignou-complexity-analysis";
 export type TraceEventType = "compare" | "swap" | "write" | "found" | "not-found" | "complete";
 
 export type TraceEvent = {
@@ -28,7 +28,7 @@ export type AlgorithmTrace = {
 export type AlgorithmDefinition = {
   id: LabId;
   name: string;
-  category: "Sorting" | "Searching" | "Strings" | "Trees" | "Graphs" | "Data Structures";
+  category: "Sorting" | "Searching" | "Strings" | "Trees" | "Graphs" | "Data Structures" | "Algorithms";
   description: string;
   timeComplexity: string;
   spaceComplexity: string;

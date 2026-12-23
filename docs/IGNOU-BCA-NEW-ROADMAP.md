@@ -1,0 +1,66 @@
+# IGNOU BCA_NEW DSA Track Roadmap
+
+**Tracks:** MCS-208 Data Structures and Algorithms (4 credits) and MCSL-209 Data Structures and Algorithms Lab (2 credits).
+**Source baseline:** IGNOU BCA_NEW Programme Guide, May 2026, Third Semester, section 4.3.
+**Delivery rule:** Every implementation milestone ships theory lessons and paired practical lab work in the same pull request. No lesson-only or lab-only PRs.
+**Separation rule:** The existing 64-lesson DSA curriculum remains the shared engineering/interview track. Reuse existing lessons and labs only where their learning outcomes match the IGNOU unit; add material where the syllabus goes further.
+
+## Academic accounting
+- MCS-208 contains 12 units across four blocks.
+- MCSL-209 specifies 20 practical sessions of three hours each: 10 Data Structures Programming sessions and 10 Algorithms sessions.
+- One credit represents 30 study hours in the programme guide. The combined 6 credits therefore represent 180 notional study hours.
+- The official guide refers learners to the lab manual for session-wise practice problems. The session groupings below are our learning sequence and traceability plan, not a claim that IGNOU prescribes this exact order.
+- C is the primary implementation language for data-structure practicals. The app will not execute untrusted learner code inside the Next.js process; interactive labs model operations safely and provide C implementation tasks/reference snippets.
+
+## Milestone plan
+| Milestone | MCS-208 syllabus coverage | Paired MCSL-209 practical scope | Exit evidence |
+|---|---|---|---|
+| M27 — Foundations and array representation | Unit 1 analysis; Unit 2 arrays, pointers, structures, sparse matrices, polynomials, row/column-major representation | Operation-count calculator; array address calculator, dense-to-sparse triplet conversion, polynomial representation; C implementation exercises | Derive storage/runtime costs and array offsets; convert a matrix to triplets |
+| M28 — Lists and skip lists | Unit 3 list ADT, array/list implementations, singly/doubly/circular lists, skip lists | C linked-list operations; circular/doubly linked variants; skip-list search/update trace | Pointer invariants, edge cases, expected vs worst-case skip-list behaviour |
+| M29 — Stacks and queues | Unit 4 stack ADT, array/list implementations, multiple stacks; Unit 5 queues, circular queues, multiple queues, priority queues, deque | C stack/queue implementations, two stacks in one array, circular linked queue, multiple queues, deque | Correct overflow/underflow and index/pointer invariants |
+| M30 — Tree fundamentals | Unit 6 tree ADT, representations, binary trees, recursive/non-recursive traversals | Build binary trees; recursive and iterative traversals; level-order traversal | Trace stack/queue state and compare recursive vs iterative space |
+| M31 — Advanced search trees | Unit 7 BST operations, AVL insertion/deletion/rotations, B-tree, Splay, Red-Black properties, AA trees | Paired tree mutation visualisers and C exercises for rotations, split/merge and balancing | Correct insertion/deletion cases and height/occupancy invariants |
+| M32 — Graph algorithms | Unit 8 graph model, Dijkstra, negative edges, DAGs, all-pairs shortest paths, MST, Kruskal, Prim, BFS, DFS, SCC | Graph representation/mutation, BFS/DFS, SCC, shortest paths and MST | Select algorithm by graph assumptions and justify complexity |
+| M33 — Searching and sorting | Unit 9 linear/binary search; insertion, bubble, quick, two-way merge, heap sort; multi-key and external sorting | Search/sort traces, stable multi-key sorting, external merge simulation | Explain preconditions, stability, passes and I/O cost |
+| M34 — Hashing | Unit 10 hash functions/index mapping, collisions, double hashing, load factor, rehashing | Chaining/open-addressing/double-hashing lab with load-factor and resize controls | Derive probe sequences and explain clustering and rehashing |
+| M35 — Advanced data structures | Unit 11 Scapegoat trees, tries, binary tries, X-Fast and Y-Fast tries | Balanced-tree and bitwise trie operation labs | Explain structural invariants and expected/worst-case trade-offs |
+| M36 — File structures and completion audit | Unit 12 terminology, file organisation, sequential, direct and indexed-sequential files | File-record layout, lookup/update, index and overflow-area simulation | Compare access/update costs and select organisation for a workload |
+
+## Proposed 20-session practical progression
+This is a proposed sequence matching the guide's 10+10 split. Reconcile it against the exact current official lab manual before marking a session syllabus-complete.
+
+### Data Structures Programming — 10 sessions
+1. Arrays, memory layout, structures, sparse matrices and polynomial representations.
+2. Singly linked lists: create, traverse, search, insert and delete.
+3. Doubly and circular linked lists; boundary cases and pointer updates.
+4. Skip-list search, insertion and deletion.
+5. Stack ADT using arrays and linked nodes; multiple stacks in one array.
+6. Queue ADT using arrays and linked nodes; circular queues.
+7. Multiple queues and deque operations; overflow/underflow cases.
+8. Binary trees and recursive traversals.
+9. Iterative traversals, BST insertion/deletion and tree applications.
+10. Hash tables, collision handling, double hashing and rehashing.
+
+### Algorithms — 10 sessions
+11. Algorithm analysis: input-size models, operation counts, storage and runtime.
+12. Linear and binary search, including preconditions and edge cases.
+13. Bubble, selection and insertion sort with stability/in-place analysis.
+14. Quick sort and two-way merge sort.
+15. Heap sort and priority-queue-based problem solving.
+16. Graph representations, BFS and DFS.
+17. DAG ordering and strongly connected components.
+18. Dijkstra, negative-edge shortest paths and all-pairs shortest paths.
+19. Prim and Kruskal minimum spanning trees.
+20. Integrated algorithm selection, correctness, complexity and adversarial testing.
+
+## Content contract
+Every theory lesson includes motivation, definitions, prerequisites, derivation, worked examples, pseudocode, C implementation considerations, correctness/invariants, time and storage complexity, edge cases, trade-offs, assessment prompts and credible references.
+
+Every lab includes learning objectives, setup/state model, editable inputs, deterministic operations, stepwise trace, reset/replay, edge-case challenges, expected outcomes, C implementation tasks, and explicit links to prerequisite theory. Lab completion is not proof of mastery.
+
+Every syllabus bullet maps to one or more lesson IDs. Every practical session maps to theory and an implemented lab or a clearly marked future lab. A topic is not covered merely because its name appears in prose. Existing DSA content is reused by reference where outcomes match; do not create duplicate copies.
+
+## References
+- IGNOU BCA_NEW Programme Guide (May 2026), section 4.3: https://www.ignou.ac.in/viewFile/SOCIS/programmeguide/BCA_NEW-May-2026.pdf
+- IGNOU MCS-208 course page: https://www.ignou.ac.in/schools/programme/BCA_NEW
+- eGyanKosh official learning-material repository: https://egyankosh.ac.in/

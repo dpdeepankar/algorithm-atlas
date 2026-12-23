@@ -39,7 +39,7 @@ export function buildCurriculumRegistry(input: unknown): CurriculumRegistry {
     getLessonRoute: (lessonId) => {
       const lesson = lessonById.get(lessonId);
       const parent = lesson ? moduleById.get(lesson.moduleId) : undefined;
-      return lesson && parent ? `/learn/dsa/${parent.slug}/${lesson.slug}` : undefined;
+      return lesson && parent ? `/learn/${manifest.course.slug}/${parent.slug}/${lesson.slug}` : undefined;
     },
   };
 }

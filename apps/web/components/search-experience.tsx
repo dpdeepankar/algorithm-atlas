@@ -5,15 +5,16 @@ import { Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import rawCatalog from "../../../content/courses/dsa/search-catalog.json";
 import type { SearchCatalogEntry } from "../../../packages/content-engine/src/search";
-import { searchCurriculum } from "../../../packages/content-engine/src/search";
-import { dsaRegistry } from "@/lib/curriculum";
+import { buildSearchDocuments, searchDocuments } from "../../../packages/content-engine/src/search";
+import { dsaRegistry, ignouRegistry } from "@/lib/curriculum";
 
 const catalog = rawCatalog as SearchCatalogEntry[];
+const documents = [...buildSearchDocuments(dsaRegistry, catalog), ...buildSearchDocuments(ignouRegistry, [])];
 const kindLabels: Record<string, string> = { course: "Course", domain: "Domain", module: "Module", lesson: "Lesson", concept: "Concept", algorithm: "Algorithm" };
 
 export function SearchExperience({ initialQuery = "" }: { initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery);
-  const results = useMemo(() => searchCurriculum(dsaRegistry, catalog, query), [query]);
+  const results = useMemo(() => searchDocuments(documents, query), [query]);
   const normalizedQuery = query.trim();
   return (
     <section className="search-experience" aria-label="Search learning content">

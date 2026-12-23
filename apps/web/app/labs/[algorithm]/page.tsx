@@ -16,6 +16,8 @@ import { TopologicalSortLab } from "@/components/topological-sort-lab";
 import { HeapLab } from "@/components/heap-lab";
 import { HashTableLab } from "@/components/hash-table-lab";
 import { TrieLab } from "@/components/trie-lab";
+import { IgnouArrayMemoryLab } from "@/components/ignou-array-memory-lab";
+import { IgnouComplexityAnalysisLab } from "@/components/ignou-complexity-analysis-lab";
 import { algorithmDefinitions, getAlgorithmDefinition } from "@/lib/lab-catalog";
 import { ARRAY_GENERATOR_VERSION, generateArrayInput } from "../../../../../packages/algorithm-engine/src";
 import type { ArrayGenerationConfig, AlgorithmId } from "../../../../../packages/algorithm-engine/src";
@@ -67,6 +69,8 @@ export default async function AlgorithmLabPage({ params, searchParams }: { param
           : definition.id === "binary-heap" ? <HeapLab />
           : definition.id === "hash-table" ? <HashTableLab />
           : definition.id === "trie" ? <TrieLab />
+          : definition.id === "ignou-array-memory" ? <IgnouArrayMemoryLab />
+          : definition.id === "ignou-complexity-analysis" ? <IgnouComplexityAnalysisLab />
           : definition.id === "breadth-first-search" || definition.id === "depth-first-search" ? <GraphTraversalLab algorithm={definition.id} />
           : <AlgorithmLab
               key={definition.id + ":" + (initialGeneration.config ? [initialGeneration.config.seed, initialGeneration.config.size, initialGeneration.config.min, initialGeneration.config.max].join(":") : "default")}

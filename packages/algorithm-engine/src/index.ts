@@ -19,3 +19,7 @@ export * from "./avl-tree";
 export * from "./red-black-tree";
 
 export * from "./trie";
+
+export * from "./array-memory";
+
+export * from "./complexity-analysis";
