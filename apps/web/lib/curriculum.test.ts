@@ -52,10 +52,6 @@ describe("DSA curriculum", () => {
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-internal-sorting")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/internal-sorting-algorithms");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-multi-key")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/sorting-on-several-keys");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-external")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/external-sorting-algorithms");
-    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-searching")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/searching-algorithms");
-    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-internal-sorting")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/internal-sorting-algorithms");
-    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-multi-key")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/sorting-on-several-keys");
-    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-external")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/external-sorting-algorithms");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u02-arrays-pointers-structures")).toBe(
       "/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures",
     );
