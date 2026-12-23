@@ -1,0 +1,35 @@
+# Integrated Problem-Solving Strategy
+
+## Defensible solution workflow
+
+Translate the statement into inputs, outputs, constraints, and edge cases. Select a representation, choose a paradigm, prove correctness, derive complexity, then test adversarial cases. Pattern recognition generates candidates; it does not replace reasoning.
+
+## Selection signals
+
+- Small bounded search space: enumeration/backtracking; quantify branching.
+- Repeated subproblems with sufficient state: DP.
+- Local safe choices: greedy with proof.
+- Static associative range aggregation: prefix sums; dynamic updates: Fenwick or segment tree.
+- Priority-driven work: heap; ordered lookup: suitable search structure.
+- Reachability/dependencies: BFS, DFS, topological ordering.
+- Weighted paths: select Dijkstra, Bellman-Ford, or Floyd-Warshall from weight and workload constraints.
+
+## Worked example 1: shortest paths
+
+For non-negative edges, heap Dijkstra is typically O((V+E) log V). Negative edges invalidate its finalisation invariant; Bellman-Ford is O(VE) and detects reachable negative cycles. All-pairs Floyd-Warshall is O(V³) time and O(V²) space. The weight contract determines the algorithm.
+
+## Worked example 2: range sums
+
+Immutable array with many queries: prefix sums, O(n) preprocessing and O(1) query. Point additions: Fenwick tree, O(log n) update/query. Richer associative aggregates: segment tree. Workload determines the trade-off.
+
+## Proof and complexity contract
+
+Write preconditions, postconditions, invariants, and proof outline. Derive complexity from states, transitions, and operation costs. Label worst-case, expected, amortized, and pseudo-polynomial bounds accurately.
+
+## Capstone
+
+Submit a formal model, constraints table, two candidate approaches, selected structure and paradigm, pseudocode, correctness proof, time/space derivation, counterexample to a tempting wrong approach, test plan, and trade-off defence. Test empty, singleton, duplicate, tie, disconnected, negative, overflow, and maximum-size cases; compare with brute force on small random inputs.
+
+## References
+
+CLRS; Kleinberg and Tardos, Algorithm Design; Skiena, The Algorithm Design Manual; MIT 6.006 and 6.046J.
