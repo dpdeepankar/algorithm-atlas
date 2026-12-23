@@ -31,6 +31,7 @@ export function SiteHeader() {
 
         <nav id="primary-navigation" aria-label="Primary navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>
           <Link className="nav-link" href="/courses/dsa" onClick={closeMenu}>Courses</Link>
+          <Link className="nav-link" href="/patterns" onClick={closeMenu}>Patterns</Link>
           <Link className="nav-link" href="/labs" onClick={closeMenu}>Labs</Link>
           <Link className="nav-link" href="/search" onClick={closeMenu}><Search aria-hidden="true" size={14} /> Search</Link>
           <Link className="nav-link" href="/#method" onClick={closeMenu}>Method</Link>
