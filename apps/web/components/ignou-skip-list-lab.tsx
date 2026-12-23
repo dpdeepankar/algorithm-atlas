@@ -67,7 +67,7 @@ export function IgnouSkipListLab() {
         <div className="ignou-skip-levels" role="group" aria-label="Skip-list level links">
           {[...(model?.levels ?? [])].reverse().map((keys, reverseIndex) => {
             const level = (model?.maxLevel ?? 1) - reverseIndex - 1;
-            return <div className="ignou-skip-level" key={level}><strong>Level {level}</strong><div>{keys.length ? keys.map((key) => <span className={event?.value === key && event.level === level ? "is-focused" : ""} key={key}>{key}</span>) : <em>no promoted keys</em>}</div></div>;
+            return <div className="ignou-skip-level" key={level}><strong>Level {level}</strong><div>{keys.length ? keys.map((key) => <span className={event?.value === key && event?.level === level ? "is-focused" : ""} key={key}>{key}</span>) : <em>no promoted keys</em>}</div></div>;
           })}
         </div>
         <p className="lab-event-message" aria-live="polite">{event?.message ?? "Inspect the promotion pattern, then step through a search."}</p>
