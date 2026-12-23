@@ -4,7 +4,7 @@
     "slug": "statistical-techniques",
     "title": "Statistical Techniques",
     "description": "Build the ability to describe data, reason about uncertainty, draw defensible conclusions from samples, model relationships, forecast outcomes and design sound sampling methods.",
-    "version": 1,
+    "version": 2,
     "domainIds": [
       "stat-domain-foundations",
       "stat-domain-inference",
@@ -686,6 +686,206 @@
         "stat-lesson-u13"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u14-cluster-multistage-sampling.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u01-data-frequency",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-01",
+      "slug": "u01-data-and-frequency-distributions",
+      "title": "Data, Variables and Frequency Distributions",
+      "summary": "Classify variables and construct frequency distributions with correct class boundaries, widths and cumulative totals.",
+      "sequence": 2,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "stat-u01-data-types",
+        "stat-u01-scales",
+        "stat-u01-frequency"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u01"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u01-data-and-frequency-distributions.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u01-central-tendency",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-01",
+      "slug": "u01-measures-of-central-tendency",
+      "title": "Measures of Central Tendency",
+      "summary": "Calculate and interpret arithmetic mean, median and mode for raw, frequency and grouped observations.",
+      "sequence": 3,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 40,
+      "conceptIds": [
+        "stat-u01-mean",
+        "stat-u01-median",
+        "stat-u01-mode",
+        "stat-u01-grouped-centre"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u01-data-frequency"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u01-measures-of-central-tendency.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u01-dispersion",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-01",
+      "slug": "u01-measures-of-dispersion",
+      "title": "Measures of Dispersion and Relative Variation",
+      "summary": "Quantify spread using range, quartiles, variance, standard deviation and coefficient of variation.",
+      "sequence": 4,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "stat-u01-range",
+        "stat-u01-quartiles",
+        "stat-u01-variance",
+        "stat-u01-standard-deviation",
+        "stat-u01-cv"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u01-central-tendency"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u01-measures-of-dispersion.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u02-event-algebra",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-02",
+      "slug": "u02-sample-spaces-and-event-algebra",
+      "title": "Sample Spaces, Events and Probability Axioms",
+      "summary": "Represent random experiments with sample spaces and apply event algebra and probability axioms.",
+      "sequence": 2,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "stat-u02-sample-space",
+        "stat-u02-event-operations",
+        "stat-u02-axioms"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u02"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u02-sample-spaces-and-event-algebra.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u02-conditional",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-02",
+      "slug": "u02-conditional-probability-and-independence",
+      "title": "Conditional Probability and Independence",
+      "summary": "Calculate conditional probabilities, use multiplication rules and distinguish independence from mutual exclusivity.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "stat-u02-conditional",
+        "stat-u02-multiplication",
+        "stat-u02-independence"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u02-event-algebra"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u02-conditional-probability-and-independence.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u02-counting",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-02",
+      "slug": "u02-counting-techniques",
+      "title": "Counting Techniques for Probability",
+      "summary": "Use the multiplication principle, permutations and combinations to count outcomes without listing them.",
+      "sequence": 4,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "stat-u02-permutations",
+        "stat-u02-combinations"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u02-conditional"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u02-counting-techniques.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u03-random-variables",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-03",
+      "slug": "u03-random-variables-expectation",
+      "title": "Random Variables, Expectation and Variance",
+      "summary": "Define random variables, validate probability distributions and calculate expectation and variance.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "stat-u03-random-variable",
+        "stat-u03-pmf-pdf",
+        "stat-u03-expectation",
+        "stat-u03-variance"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u03"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u03-random-variables-expectation.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u03-binomial-poisson",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-03",
+      "slug": "u03-binomial-and-poisson-distributions",
+      "title": "Binomial and Poisson Distributions",
+      "summary": "Identify and calculate binomial and Poisson probabilities, moments and model conditions.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u03-binomial",
+        "stat-u03-poisson"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u03-random-variables"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u03-binomial-and-poisson-distributions.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u03-uniform-normal",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-03",
+      "slug": "u03-uniform-and-normal-distributions",
+      "title": "Uniform and Normal Distributions",
+      "summary": "Calculate interval probabilities for uniform and normal variables and interpret standard scores and tails.",
+      "sequence": 4,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u03-uniform",
+        "stat-u03-normal",
+        "stat-u03-zscore"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u03-binomial-poisson"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u03-uniform-and-normal-distributions.mdx",
       "status": "published"
     }
   ]
