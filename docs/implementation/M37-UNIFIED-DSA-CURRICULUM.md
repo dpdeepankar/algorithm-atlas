@@ -1,6 +1,6 @@
 # M37 — Unified DSA Curriculum
 
-**Status:** Implementation in progress.
+**Status:** Merged; post-merge validation passed on main.
 
 ## Decision
 
