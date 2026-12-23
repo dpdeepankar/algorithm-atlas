@@ -1,0 +1,48 @@
+# File Concepts and Organisation
+
+## Why file organisation exists
+A file is a persistent collection of records. Unlike an in-memory array, file data is commonly transferred in blocks. Organisation determines how records are placed and how a program finds, inserts, changes and removes them. The right choice depends on the workload, not a universal speed ranking.
+
+## Vocabulary
+- **Field:** one attribute, such as account number.
+- **Record:** related fields describing one entity.
+- **Key:** a field or field combination used to identify or order a record.
+- **Block:** a transfer unit containing one or more records.
+- **Record layout:** field order, encoding, size and interpretation.
+
+Fixed-length records simplify address calculation and block packing. Variable-length records save space for uneven fields but require length metadata, delimiters or slot directories and careful free-space management. If a block has usable capacity (B) bytes and each fixed record occupies (R) bytes, capacity is (lfloor B/R floor) records, before headers and metadata.
+
+## File operations
+Create, retrieve/search, insert, update, delete, scan and reorganise/merge are logical operations. Physical cost depends on organisation and buffering. Delete may physically remove a record or mark it deleted; marking is cheap immediately but compaction may be needed later. A growing variable-length update may require relocation.
+
+## Organisation choices
+| Organisation | Placement | Strong workload | Main cost |
+|---|---|---|---|
+| Pile / heap sequential | Append as records arrive | Fast append and full scans | Exact lookup scans |
+| Sorted sequential | Maintain key order | Ordered scans and range retrieval | Random inserts/deletes can reorganise data |
+| Direct / hashed | Compute home address from key | Exact-key lookup | Collisions and overflow |
+| Indexed sequential | Sorted data plus index | Exact, range and sequential access | Index storage and maintenance |
+
+Relative organisation is another address-oriented scheme; indexed files may use one or more indexes. This unit's paired simulator focuses on the four strategies above.
+
+## Block-I/O mental model
+For (N) records and (b) records per block, a full scan touches roughly (lceil N/b ceil) blocks. A pile lookup may inspect all (N) records. A sorted file can binary-search block boundary keys, then inspect the selected block. Comparison count and block-I/O count are different: a comparison may require a block read unless cached.
+
+## Selection
+- Append-heavy archive with periodic scans: pile organisation.
+- Ordered reports and range queries with few inserts: sorted sequential.
+- Exact-key lookup: direct/hash organisation.
+- Mixed exact and range access: indexed sequential.
+
+## Check your understanding
+1. Why count block reads separately from record comparisons?
+2. Which organisation fits append-only telemetry scanned daily, and what is the trade-off?
+3. Why can a logical delete be cheap now but expensive later?
+
+## References
+- IGNOU MCS-208 Unit 12 — File Structures: https://egyankosh.ac.in/bitstream/123456789/87549/1/Unit-12.pdf
+- Silberschatz, Korth and Sudarshan, *Database System Concepts*, file organisation chapters.
+
+## Practical lab
+
+Practise these concepts in the [File Organisation simulator lab](/labs/file-organization).
