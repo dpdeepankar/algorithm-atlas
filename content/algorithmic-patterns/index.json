@@ -157,7 +157,7 @@
         "Prove lower_bound and upper_bound loop invariants."
       ],
       "theoryLessonIds": [
-        "dsa-lesson-correctness-invariants",
+        "dsa-lesson-f08",
         "dsa-lesson-correctness-invariants"
       ]
     },
@@ -209,7 +209,7 @@
         "Trace a decreasing deque for sliding-window maximum."
       ],
       "theoryLessonIds": [
-        "dsa-lesson-ds07",
+        "dsa-lesson-ds06",
         "dsa-lesson-ds07"
       ]
     },
@@ -235,8 +235,9 @@
         "compare O(n log k) with full O(n log n) sort."
       ],
       "theoryLessonIds": [
-        "dsa-lesson-tr07",
-        "dsa-lesson-ds07"
+        "dsa-lesson-tr09",
+        "dsa-lesson-tr10",
+        "dsa-lesson-tr11"
       ]
     },
     {
@@ -261,8 +262,9 @@
         "design a complete state key for a puzzle."
       ],
       "theoryLessonIds": [
-        "dsa-lesson-go04",
-        "dsa-lesson-go05"
+        "dsa-lesson-gr03",
+        "dsa-lesson-gr04",
+        "dsa-lesson-gr05"
       ]
     },
     {
@@ -287,8 +289,8 @@
         "distinguish any valid order from lexicographically smallest order."
       ],
       "theoryLessonIds": [
-        "dsa-lesson-go09",
-        "dsa-lesson-go08"
+        "dsa-lesson-gr08",
+        "dsa-lesson-gr09"
       ]
     },
     {
@@ -446,7 +448,8 @@
       "theoryLessonIds": [
         "dsa-lesson-f02",
         "dsa-lesson-ad07"
-      ]
+      ],
+      "scopeNote": "The current DSA theory sequence provides mathematical foundations and bitmask-oriented DP optimisation, but does not yet contain a dedicated lesson for bitwise operators, bit tricks, or subset enumeration. Treat these links as prerequisite context, not complete bit-manipulation coverage."
     },
     {
       "id": "AP-TR-18",
@@ -470,8 +473,8 @@
         "compare trie memory with hash set and sorted array."
       ],
       "theoryLessonIds": [
-        "dsa-lesson-tr05",
-        "dsa-lesson-tr04"
+        "dsa-lesson-ds04",
+        "dsa-lesson-tr12"
       ]
     },
     {

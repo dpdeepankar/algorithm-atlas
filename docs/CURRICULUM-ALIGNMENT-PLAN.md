@@ -287,3 +287,10 @@ The curriculum alignment work is complete when:
 - `/patterns`, primary navigation, search, browser-local progress, unit tests and Playwright coverage are merged. Existing labs are reused after theory; no duplicate visualizers.
 - Earlier CI failures and locator defects were corrected on the M26 branch. The final exact-head PR run and main push CI are green.
 - Scope note: browser-local progress is not account-synchronised. The automated audit verifies structural and link integrity; it does not claim a substitute for human review of every lesson's mathematical exposition.
+
+
+## 14. M26 semantic mapping audit follow-up (2026-12-23)
+
+The independent pattern index must validate semantic theory relevance, not only that referenced IDs exist. AP-BS-06, AP-MQ-08, AP-TK-09, AP-GT-10, AP-TO-11 and AP-TR-18 have been remapped to their relevant published searching, stack/queue, heap/priority-queue, BFS/DFS, DAG/topological-sort, and string/trie lessons. A regression test now asserts these exact mappings and rejects duplicate theory IDs.
+
+AP-BM-17 links to F02 and AD07 as context only. The current 64-lesson core does not teach bitwise operators and bit tricks as a dedicated topic; the pattern record displays this limitation rather than implying full coverage. The main tree has 66 MDX files: 64 unique manifest-backed lesson paths and two unreferenced legacy candidates (`f03-asymptotic-analysis.mdx`, `f05-correctness-and-invariants.mdx`). No legacy file was deleted.

@@ -29,6 +29,26 @@ describe("independent algorithmic patterns curriculum", () => {
       for (const id of pattern.theoryLessonIds) expect(lessons.get(id)?.status).toBe("published");
     }
   });
+  it("maps each specialised pattern to the theory that teaches its core structure", () => {
+    const expected: Record<string, string[]> = {
+      "AP-BS-06": ["dsa-lesson-f08", "dsa-lesson-correctness-invariants"],
+      "AP-MQ-08": ["dsa-lesson-ds06", "dsa-lesson-ds07"],
+      "AP-TK-09": ["dsa-lesson-tr09", "dsa-lesson-tr10", "dsa-lesson-tr11"],
+      "AP-GT-10": ["dsa-lesson-gr03", "dsa-lesson-gr04", "dsa-lesson-gr05"],
+      "AP-TO-11": ["dsa-lesson-gr08", "dsa-lesson-gr09"],
+      "AP-TR-18": ["dsa-lesson-ds04", "dsa-lesson-tr12"],
+      "AP-BM-17": ["dsa-lesson-f02", "dsa-lesson-ad07"],
+    };
+    const patterns = new Map(patternsIndex.patterns.map((pattern) => [pattern.id, pattern]));
+    for (const [id, theoryIds] of Object.entries(expected)) {
+      expect(patterns.get(id)?.theoryLessonIds).toEqual(theoryIds);
+    }
+    for (const pattern of patternsIndex.patterns) {
+      expect(new Set(pattern.theoryLessonIds).size).toBe(pattern.theoryLessonIds.length);
+    }
+    expect(patterns.get("AP-BM-17")?.scopeNote).toContain("does not yet contain a dedicated lesson");
+  });
+
   it("covers the requested pattern families", () => {
     const titles = patternsIndex.patterns.map((pattern) => pattern.title.toLowerCase()).join(" ");
     for (const term of ["two pointers","sliding windows","prefix sums","frequency maps","sorting and scanning","binary search","intervals","monotonic","top-k","bfs and dfs","topological","disjoint set","greedy","backtracking","dynamic programming","divide and conquer","bit manipulation","trie","kmp"]) expect(titles).toContain(term);

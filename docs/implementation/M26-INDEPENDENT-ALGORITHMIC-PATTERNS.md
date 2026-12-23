@@ -42,3 +42,12 @@ Browser-local progress is not cross-device or account-synchronised. Pattern reco
 - Progress is local to one browser/device and is not account-synchronised.
 - Pattern recognition is a hypothesis, not a correctness proof; users must establish invariants and preconditions.
 - The final audit validates manifest references and authored-file presence. It does not substitute for a human mathematical review of every lesson's pedagogical depth.
+
+
+## Semantic mapping audit follow-up (2026-12-23)
+
+A deeper semantic audit found that resolving to a published lesson ID was not sufficient evidence that a theory link was relevant. Corrected the AP-BS-06, AP-MQ-08, AP-TK-09, AP-GT-10, AP-TO-11 and AP-TR-18 mappings to the actual searching, stack/queue, heap/priority-queue, BFS/DFS, DAG/topological-sort, and string/trie lessons respectively. Added an exact mapping regression test and a uniqueness assertion so duplicate theory IDs cannot silently pass.
+
+AP-BM-17 now links to mathematical foundations and DP optimisation as prerequisite context, but explicitly states that the 64-lesson core does not yet include a dedicated bitwise-operations/bit-tricks lesson. This is a known coverage gap, not a claim of complete theory coverage.
+
+The main Git tree contains 66 DSA lesson MDX files while the manifest references 64. All 64 manifest content paths exist and are unique. Two additional files, `f03-asymptotic-analysis.mdx` and `f05-correctness-and-invariants.mdx`, are unreferenced legacy candidates; they were not deleted as part of this non-destructive audit. The 64 manifest-backed lessons were structurally reviewed for instructional sections, worked reasoning, practice/assessment and supporting references. This is not a substitute for a full human mathematical proofread.

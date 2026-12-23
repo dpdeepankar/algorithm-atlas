@@ -18,6 +18,7 @@ type Pattern = {
   workedExamples: string[];
   progressivePractice: string[];
   theoryLessonIds: string[];
+  scopeNote?: string;
 };
 
 type TheoryLesson = { id: string; title: string; slug: string; moduleSlug: string };
@@ -118,6 +119,7 @@ export function PatternCatalog({ patterns, theoryLessons }: { patterns: Pattern[
             <p><strong>Counterexamples:</strong> {pattern.counterexamples}</p>
             <p><strong>Invariant / state:</strong> {pattern.invariant}</p>
             <p><strong>Complexity:</strong> {pattern.complexity}</p>
+            {pattern.scopeNote ? <p className="muted"><strong>Coverage note:</strong> {pattern.scopeNote}</p> : null}
             <details>
               <summary>Worked examples and progressive practice</summary>
               <h3>Worked examples</h3>
