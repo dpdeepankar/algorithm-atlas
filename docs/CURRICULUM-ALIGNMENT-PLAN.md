@@ -1,12 +1,12 @@
 # DSA Curriculum Alignment Plan
 
-**Status:** Approved curriculum baseline; all 64 DSA lessons are authored and published on the M25 branch pending CI and merge  
+**Status:** All 64 DSA lessons are merged on main; M26 independent algorithmic-pattern curriculum is implemented, with a Playwright locator correction awaiting CI  
 **Scope:** DSA course lessons, prerequisites, assessments, and alignment with existing interactive labs  
 **Decision rule:** A lab is not considered educationally complete until its prerequisite lessons are published and the lab is linked from those lessons.
 
 ## 1. Purpose
 
-The repository's DSA manifest contains 64 stable lesson records across six modules. M23 published GR01–GR09 and M24 published GO01–GO09. M25 authors AD01–AD12 and changes their manifest status to published after all twelve MDX files were created. The M25 branch is pending CI and merge; publication on this branch is not yet a claim about main.
+The repository's DSA manifest contains 64 stable lesson records across six modules. M23 published GR01–GR09 and M24 published GO01–GO09. M25 authors AD01–AD12 and changes their manifest status to published after all twelve MDX files were created. M25 is merged on main; all 64 authored MDX records are published.
 
 This creates a content-to-interaction imbalance. This plan closes that gap by defining the teaching sequence and prerequisites before additional lab development.
 
@@ -259,13 +259,33 @@ The curriculum alignment work is complete when:
 - [x] Publish GR01–GR09 with graph model, representation, traversal-state, BFS/DFS, connectivity, cycle, DAG, and topological-order theory; align existing M7 and M12 labs.
 
 - [x] M24 GO01–GO09 merged; existing M8–M11 labs aligned without duplicate visualizers.
-- [x] M25 AD01–AD12 authored and marked published on `feat/m25-algorithm-design-and-advanced-problem-solving`; branch CI and merge remain pending.
+- [x] M25 AD01–AD12 authored, published and merged on main; PR #45 CI run `51213794040` succeeded; squash SHA `de3e7a17ebd23139d744302b329b5d92454c2827`.
 
 
 ## 12. Verified M25 checkpoint (2026-12-23)
 
 - M24 squash merge: `82b9893123227dace9c9e6c072cf30814c447bb3`; merged_at `2026-12-23T00:55:28Z`; CI run `51202606947` succeeded including Playwright.
-- M25 branch: `feat/m25-algorithm-design-and-advanced-problem-solving`.
+- M25 PR #45 merged at `2026-12-23T01:55:17Z`; exact head `bd1e324e592dbcaea6677ea1c8221d5d33496fe5`; CI run `51213794040` succeeded; squash merge SHA `de3e7a17ebd23139d744302b329b5d92454c2827`.
 - M25 changes: AD01–AD12 MDX authored; manifest statuses updated to published; curriculum and content-pipeline count assertions updated; browser progress expectation updated to 64.
-- M25 head SHA is recorded in the PR/CI checkpoint after opening the PR; CI result is pending at the time of this documentation edit.
-- Remaining after M25: independent algorithmic-pattern curriculum with its own stable index, navigation, search and progress; pattern-to-theory mappings; full audit.
+- Main manifest verified: 64 lessons, 64 published, 0 draft; module counts `[12,10,12,9,9,12]`; all AD01–AD12 MDX files resolve.
+- Remaining after M25: independent pattern curriculum and full repository audit.
+
+## 13. Independent algorithmic-pattern curriculum (M26)
+
+- [x] Create independent index `content/algorithmic-patterns/index.json` with 20 stable AP-* IDs.
+- [x] Each pattern records recognition signals, formal model, prerequisites, applicability, counterexamples, invariant/state, complexity, two worked examples, progressive practice and DSA theory lesson IDs.
+- [x] Add `/patterns` route, primary navigation, client-side search and browser-local progress tracking.
+- [x] Add pattern registry validation and end-to-end coverage; no duplicate visualizers introduced.
+- [ ] Complete CI, merge and post-merge audit for M26.
+
+### M26 live checkpoint
+
+- PR #46 branch: `feat/pattern-curriculum-index-and-navigation`; latest implementation commit before this documentation update: `8360010762f7e73a95238d0998953a698de78bf0`.
+- CI run `51223591955` failed in the pattern contract unit test because four records had fewer than three progressive-practice steps. Lint and typecheck passed; build and Playwright were skipped after the unit-test failure.
+- Corrected progressive practice in `content/algorithmic-patterns/index.json` for AP-PS-03, AP-BS-06, AP-MQ-08 and AP-BM-17. Updated M26 implementation documentation with exact diagnosis and commits.
+- Latest verified head before correction: `6f0955a9bbaa22b100576bf441de01da64a6c824`; base main: `de3e7a17ebd23139d744302b329b5d92454c2827`.
+- CI run `51232727702`: lint, typecheck, unit tests, production build and setup passed; 98 browser tests passed. The M26 browser test failed because `getByLabel("Mastered")` matched both the progressbar and checkbox. Corrected the locator to `getByRole("checkbox", { name: "Mastered" })`.
+- M26 remains open/unmerged. Full CI on the corrected head and post-merge audit remain pending.
+
+- CI run `51242104427` on head `c16c0efe84dd3b3fe0ef2b8757c7516cbaefe7dd`: lint, typecheck, unit tests, production build and 98 browser tests passed; pattern theory-navigation E2E failed because three identical `Strings` links made the locator ambiguous. Updated the E2E assertion to choose the first exact-name theory link; application behavior is unchanged.
+- Corrective commit: `d69821e62985508ad3ba6bcf8028475b3f3cfd04`; fresh CI on this exact head remains pending.
