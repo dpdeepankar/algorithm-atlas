@@ -201,7 +201,7 @@ test.describe("Independent algorithmic patterns curriculum", () => {
     await expect(page.getByText("1 of 20 patterns mastered")).toBeVisible();
     await page.reload();
     await expect(page.getByText("1 of 20 patterns mastered")).toBeVisible();
-    await page.getByRole("link", { name: "Strings" }).click();
+    await page.getByRole("link", { name: "Strings" }).first().click();
     await expect(page).toHaveURL(/\/learn\/dsa\//);
   });
 });
