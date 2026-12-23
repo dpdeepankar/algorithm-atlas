@@ -1,16 +1,16 @@
 # DSA Curriculum Alignment Plan
 
-**Status:** Proposed curriculum baseline for review  
+**Status:** Approved curriculum baseline; all 64 DSA lessons are authored and published on the M25 branch pending CI and merge  
 **Scope:** DSA course lessons, prerequisites, assessments, and alignment with existing interactive labs  
 **Decision rule:** A lab is not considered educationally complete until its prerequisite lessons are published and the lab is linked from those lessons.
 
 ## 1. Purpose
 
-The repository now has published foundations through F12, including recurrence relations, divide and conquer, and efficient comparison sorting. The remaining planned linear-data-structure lessons are collision resolution and hash-table engineering (DS09–DS10); DS04, DS05, and DS08 are published. The curriculum manifest describes six modules, while implementation milestones M5–M21 provide interactive algorithm experiences across sorting/searching, trees, graphs, shortest paths, spanning trees, topological sorting, and heaps.
+The repository's DSA manifest contains 64 stable lesson records across six modules. M23 published GR01–GR09 and M24 published GO01–GO09. M25 authors AD01–AD12 and changes their manifest status to published after all twelve MDX files were created. The M25 branch is pending CI and merge; publication on this branch is not yet a claim about main.
 
 This creates a content-to-interaction imbalance. This plan closes that gap by defining the teaching sequence and prerequisites before additional lab development.
 
-This document is a planning baseline. It does not claim that the proposed lessons are already authored, published, or implemented.
+This document records the approved curriculum and verified delivery state. Branch-local implementation is distinguished from merged main-branch state.
 
 ## 2. Learning outcomes
 
@@ -258,4 +258,14 @@ The curriculum alignment work is complete when:
 
 - [x] Publish GR01–GR09 with graph model, representation, traversal-state, BFS/DFS, connectivity, cycle, DAG, and topological-order theory; align existing M7 and M12 labs.
 
-- [ ] M24 GO01–GO09 authored on `feat/m24-graph-optimisation`; publication and M8–M11 lab alignment are pending required CI and merge.
+- [x] M24 GO01–GO09 merged; existing M8–M11 labs aligned without duplicate visualizers.
+- [x] M25 AD01–AD12 authored and marked published on `feat/m25-algorithm-design-and-advanced-problem-solving`; branch CI and merge remain pending.
+
+
+## 12. Verified M25 checkpoint (2026-12-23)
+
+- M24 squash merge: `82b9893123227dace9c9e6c072cf30814c447bb3`; merged_at `2026-12-23T00:55:28Z`; CI run `51202606947` succeeded including Playwright.
+- M25 branch: `feat/m25-algorithm-design-and-advanced-problem-solving`.
+- M25 changes: AD01–AD12 MDX authored; manifest statuses updated to published; curriculum and content-pipeline count assertions updated; browser progress expectation updated to 64.
+- M25 head SHA is recorded in the PR/CI checkpoint after opening the PR; CI result is pending at the time of this documentation edit.
+- Remaining after M25: independent algorithmic-pattern curriculum with its own stable index, navigation, search and progress; pattern-to-theory mappings; full audit.

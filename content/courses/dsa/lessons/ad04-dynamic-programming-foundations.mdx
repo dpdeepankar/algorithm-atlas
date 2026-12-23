@@ -1,0 +1,29 @@
+# Dynamic Programming Foundations
+
+## Recognition and state model
+
+Dynamic programming defines a finite family of subproblems, expresses each answer through smaller states, and reuses each state result. A state is a sufficient summary of history: two histories represented by the same state must have identical future legal choices and future costs.
+
+Derive five parts: exact state meaning, transition, base cases, evaluation order, and requested answer. Overlapping subproblems and optimal substructure are useful signals, not a substitute for a correct state.
+
+## Worked example 1: climbing stairs
+
+Let dp[i] count paths to step i using jumps of one or two. Then dp[i]=dp[i−1]+dp[i−2], with dp[0]=1 and dp[1]=1. Partition paths by their final jump: the cases are disjoint and exhaustive. Time O(n), space O(n), reducible to O(1) because only two previous values are needed.
+
+## Worked example 2: 0/1 knapsack
+
+Let dp[i][c] be the maximum value using the first i items within capacity c. For item i with weight w and value v, take the maximum of skipping it and v+dp[i−1][c−w] when w≤c. The previous-item layer prevents reuse. Time and space O(nW); this is pseudo-polynomial in numeric capacity W.
+
+## Correctness
+
+Prove the state meaning by induction over evaluation order. Show every feasible solution either takes or skips the current item and that each branch's optimal remainder is represented by a predecessor state.
+
+## Failure modes and assessment
+
+A state that omits a future-relevant resource is incomplete. Impossible states must not silently become zero. Transition cases must be disjoint or intentionally count multiplicity. Loop direction can turn 0/1 knapsack into unbounded knapsack.
+
+Derive a grid-path state, explain why a greedy ratio fails for 0/1 knapsack, and prove one recurrence.
+
+## References
+
+CLRS, Dynamic Programming; Kleinberg and Tardos, Algorithm Design; MIT 6.006 dynamic programming lectures.

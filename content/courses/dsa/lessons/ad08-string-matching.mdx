@@ -1,0 +1,29 @@
+# String Matching
+
+## Formal problem
+
+Given text T of length n and pattern P of length m, report every start index where P occurs. Specify index convention, empty-pattern behaviour, and character encoding semantics.
+
+## Naive matching and KMP
+
+Naive matching tries each alignment and can take O(nm). KMP preprocesses the prefix function π[i], the longest proper prefix of P[0..i] that is also its suffix. After a mismatch at matched length q, fallback to π[q−1], preserving the longest viable prefix instead of restarting.
+
+## Worked example 1: prefix function
+
+For pattern ababaca, prefix values are 0,0,1,2,3,0,1. After matching ababa then mismatching, fallback to length 3 because aba is both a prefix and suffix.
+
+## Worked example 2: overlapping matches
+
+Search aba in ababa. KMP reports indices 0 and 2. After the first match, fallback to π[m−1]=1 so the overlapping occurrence is not lost.
+
+## Correctness and complexity
+
+The maintained q is the longest pattern prefix matching a suffix of the processed text. Each fallback strictly decreases q and each successful comparison increases it by at most one. Prefix construction and search are O(m+n) time, O(m) extra space.
+
+## Failure modes and assessment
+
+Wrong fallback index, dropping overlaps, mixing bytes with Unicode code points, and undefined empty-pattern behaviour. Compute π by hand, trace overlaps, and prove fallback preserves all candidate alignments.
+
+## References
+
+Knuth, Morris and Pratt (1977), Fast Pattern Matching in Strings; CLRS string matching; CP-Algorithms prefix function.

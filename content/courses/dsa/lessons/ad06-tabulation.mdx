@@ -1,0 +1,25 @@
+# Tabulation
+
+## Bottom-up evaluation
+
+Tabulation chooses an order in which every dependency is final before its consumer is computed. For an acyclic dependency graph, any topological ordering is valid. Boundary initialisation is part of the proof.
+
+## Worked example 1: 0/1 knapsack loop direction
+
+A one-dimensional capacity array can represent the previous item layer. Iterate capacity downward from W to item weight, so dp[c−w] has not yet been updated for the current item. Ascending iteration reuses the item and implements unbounded knapsack instead.
+
+## Worked example 2: edit distance
+
+Let dp[i][j] be the minimum edits converting the first i characters of A to the first j of B. Initialise dp[i][0]=i and dp[0][j]=j. Equal characters use the diagonal; otherwise add one to the minimum of delete, insert, and replace. Row-major order is valid. Time and space O(mn).
+
+## Invariant and trade-offs
+
+Before a cell is computed, all referenced cells must satisfy their semantic definition. Induction over fill order proves the table. Tabulation avoids recursion and improves locality but may compute unreachable states.
+
+## Failure modes and assessment
+
+Wrong loop direction, uninitialised boundaries, and overwriting dependencies are common defects. Draw the dependency DAG, prove a fill order is topological, and show a counterexample for ascending 0/1 knapsack iteration.
+
+## References
+
+CLRS; MIT 6.006 dynamic programming lectures; Kleinberg and Tardos.

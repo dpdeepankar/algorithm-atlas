@@ -1,0 +1,25 @@
+# Memoization
+
+## Top-down DP model
+
+Memoization evaluates a recurrence on demand and stores completed state results. Define F(s) so the state key contains every parameter that affects the result. The recursion must move through a well-founded dependency relation; cyclic dependencies require a different algorithm or explicit fixed-point reasoning.
+
+## Worked example 1: Fibonacci
+
+Naive recursion recomputes F(k) repeatedly. Memoized F(n)=F(n−1)+F(n−2) stores each state once. There are n+1 states and O(n) dependency edges, so time and cache space are O(n); recursion depth is O(n).
+
+## Worked example 2: grid paths
+
+Define paths(r,c) as the number of paths to the destination using only right/down moves. Blocked or out-of-bounds states return zero; destination returns one; otherwise sum the two successors. Memoization evaluates only states reachable from the start, at most rows×columns.
+
+## Correctness and trade-offs
+
+A cache entry is written only after it is derived from correct smaller states. Induction on a ranking function proves the result. Memoization avoids unreachable states but adds map overhead and call-stack depth; tabulation may have better locality.
+
+## Failure modes and assessment
+
+Missing a dimension in the cache key, caching partial results, sentinel collisions, and failing to store computed values cause incorrectness or recomputation. Count states and transitions before coding; compare reachable states with the full state space.
+
+## References
+
+CLRS; MIT 6.006; Sedgewick and Wayne, Algorithms.

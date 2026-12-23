@@ -1,0 +1,25 @@
+# Dynamic Programming Optimisation
+
+## Optimise after proving the state
+
+Space reduction is valid only if discarded states cannot be read later. Rolling arrays apply when dependencies occupy a bounded frontier. Advanced optimisations require additional mathematical preconditions.
+
+## Worked example 1: rolling edit-distance rows
+
+Each edit-distance cell reads the previous row at j and j−1 and the current row at j−1. Keep two rows: time remains O(mn), storage falls from O(mn) to O(n). If an edit script is required, retain reconstruction information or use a divide-and-conquer reconstruction method.
+
+## Worked example 2: 0/1 knapsack
+
+Each item layer reads only the previous layer. A single capacity array updated downward preserves that dependency and reduces storage to O(W), with O(nW) time. Updating upward changes the recurrence and is incorrect for 0/1 items.
+
+## Further techniques
+
+Bitset DP packs Boolean states into machine words. Divide-and-conquer and Knuth optimisations require monotonicity or quadrangle-inequality conditions; they are not generic accelerators. State the exact precondition before applying one.
+
+## Correctness and failure modes
+
+Prove the dependency frontier and update order. Account for reconstruction metadata. Common errors include rolling away needed parents, accidentally reusing an item, and applying specialised optimisations without proving their assumptions.
+
+## Assessment and references
+
+Derive a safe update order, explain reconstruction requirements, and test an optimisation's preconditions. References: CLRS; CP-Algorithms, DP optimisations; AtCoder Educational DP.
