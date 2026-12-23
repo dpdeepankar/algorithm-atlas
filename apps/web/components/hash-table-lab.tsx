@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
-import { createHashTableTrace, DEFAULT_HASH_OPERATIONS } from "../../../packages/algorithm-engine/src";
+import { createHashTableTrace, DEFAULT_HASH_OPERATIONS, type HashStrategy } from "../../../packages/algorithm-engine/src";
 
 export function HashTableLab() {
-  const [strategy, setStrategy] = useState<"chaining" | "linear-probing">("chaining");
+  const [strategy, setStrategy] = useState<HashStrategy>("chaining");
   const [step, setStep] = useState(0);
   const [speed, setSpeed] = useState(650);
   const [playing, setPlaying] = useState(false);
@@ -28,13 +28,13 @@ export function HashTableLab() {
     <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
     <header className="lab-detail-header">
       <p className="eyebrow">Interactive lab / Data structures</p><h1>Hash Tables &amp; Hashing</h1>
-      <p>Follow a key from its hash function to a bucket or slot. Compare separate chaining with linear probing, including collisions, tombstones, live versus used occupancy, and rebuild decisions.</p>
+      <p>Follow a key from its hash function to a bucket or slot. Compare separate chaining, linear probing and double hashing, including home-index mapping, collisions, tombstones, live versus used occupancy, and rebuild decisions.</p>
       <div className="lab-complexity"><span><strong>Lookup</strong>O(1) average</span><span><strong>Insert</strong>O(1) average</span><span><strong>Delete</strong>O(1) average</span><span><strong>Worst case</strong>O(n)</span></div>
     </header>
     <section className="lab-workspace surface-card" aria-label="Hash table visualizer">
       <div className="lab-workspace-heading"><div><p className="eyebrow">Execution state</p><h2>{event?.type ? event.type.replaceAll("-", " ") : "Ready to run"}</h2></div><span className="lab-step-count">Step {step} / {trace.events.length}</span></div>
       <label className="hash-strategy-control" htmlFor="hash-strategy">Collision strategy
-        <select id="hash-strategy" value={strategy} onChange={(e) => { setPlaying(false); setStep(0); setStrategy(e.target.value as "chaining" | "linear-probing"); }}><option value="chaining">Separate chaining</option><option value="linear-probing">Open addressing · linear probing</option></select>
+        <select id="hash-strategy" value={strategy} onChange={(e) => { setPlaying(false); setStep(0); setStrategy(e.target.value as HashStrategy); }}><option value="chaining">Separate chaining</option><option value="linear-probing">Open addressing · linear probing</option><option value="double-hashing">Open addressing · double hashing</option></select>
       </label>
       <div className="hash-table-grid" role="group" aria-label={strategy === "chaining" ? "Hash buckets" : "Hash slots"}>
         {Array.from({ length: model.capacity }, (_, index) => <div className={"hash-bucket " + (model.activeIndices.includes(index) ? "is-active" : "")} key={index}>
@@ -54,6 +54,6 @@ export function HashTableLab() {
       </div>
       <div className="lab-progress-track" role="progressbar" aria-label="Hash operation progress" aria-valuemin={0} aria-valuemax={trace.events.length} aria-valuenow={step}><span style={{ width: (step / trace.events.length) * 100 + "%" }} /></div>
     </section>
-    <section className="lab-explanation"><div><p className="eyebrow">Hashing model</p><h2>Hash function → index → collision policy</h2></div><p>A hash table maps a key to a bucket or slot, then confirms identity with key equality. Chaining stores multiple entries in a bucket; linear probing follows a deterministic slot sequence. A deleted open-addressing slot becomes a tombstone so later keys remain reachable. Live load is n/m; used load is (n+d)/m, where d is tombstones. Used load can stay high after many deletions, so the table may rebuild at the same capacity to remove tombstones. Growth and shrink use separate thresholds (hysteresis) to avoid resize thrashing. Expected O(1) is conditional; worst-case operations remain O(n).</p></section>
+    <section className="lab-explanation"><div><p className="eyebrow">Hashing model</p><h2>Hash function → index → collision policy</h2></div><p>A hash table maps a key to a bucket or slot, then confirms identity with key equality. Chaining stores multiple entries in a bucket; linear probing advances one slot at a time; double hashing uses a key-specific step size coprime to the prime table capacity. A deleted open-addressing slot becomes a tombstone so later keys remain reachable. Live load is n/m; used load is (n+d)/m, where d is tombstones. Used load can stay high after many deletions, so the table may rebuild at the same capacity to remove tombstones. Growth and shrink use separate thresholds (hysteresis) to avoid resize thrashing. Expected O(1) is conditional; worst-case operations remain O(n).</p></section>
   </div>;
 }
