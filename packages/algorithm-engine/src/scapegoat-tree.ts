@@ -194,7 +194,7 @@ export function createScapegoatTreeTrace(
         record("duplicate-key", [result.node.id], "Duplicate keys are not inserted; the set remains unchanged.");
         continue;
       }
-      const inserted = {
+      const inserted: MutableNode = {
         id: "sg-" + nextId++, key: operation.key, parentId: result.parent?.id ?? null,
         leftId: null, rightId: null,
       };
