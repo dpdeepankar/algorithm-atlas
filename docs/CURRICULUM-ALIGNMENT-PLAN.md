@@ -276,16 +276,14 @@ The curriculum alignment work is complete when:
 - [x] Each pattern records recognition signals, formal model, prerequisites, applicability, counterexamples, invariant/state, complexity, two worked examples, progressive practice and DSA theory lesson IDs.
 - [x] Add `/patterns` route, primary navigation, client-side search and browser-local progress tracking.
 - [x] Add pattern registry validation and end-to-end coverage; no duplicate visualizers introduced.
-- [ ] Complete CI, merge and post-merge audit for M26.
+- [x] Complete CI, merge and post-merge audit for M26 (PR #46; final PR and main CI both green).
 
-### M26 live checkpoint
+### M26 verified merge and repository audit (2026-12-23)
 
-- PR #46 branch: `feat/pattern-curriculum-index-and-navigation`; latest implementation commit before this documentation update: `8360010762f7e73a95238d0998953a698de78bf0`.
-- CI run `51223591955` failed in the pattern contract unit test because four records had fewer than three progressive-practice steps. Lint and typecheck passed; build and Playwright were skipped after the unit-test failure.
-- Corrected progressive practice in `content/algorithmic-patterns/index.json` for AP-PS-03, AP-BS-06, AP-MQ-08 and AP-BM-17. Updated M26 implementation documentation with exact diagnosis and commits.
-- Latest verified head before correction: `6f0955a9bbaa22b100576bf441de01da64a6c824`; base main: `de3e7a17ebd23139d744302b329b5d92454c2827`.
-- CI run `51232727702`: lint, typecheck, unit tests, production build and setup passed; 98 browser tests passed. The M26 browser test failed because `getByLabel("Mastered")` matched both the progressbar and checkbox. Corrected the locator to `getByRole("checkbox", { name: "Mastered" })`.
-- M26 remains open/unmerged. Full CI on the corrected head and post-merge audit remain pending.
-
-- CI run `51242104427` on head `c16c0efe84dd3b3fe0ef2b8757c7516cbaefe7dd`: lint, typecheck, unit tests, production build and 98 browser tests passed; pattern theory-navigation E2E failed because three identical `Strings` links made the locator ambiguous. Updated the E2E assertion to choose the first exact-name theory link; application behavior is unchanged.
-- Corrective commit: `d69821e62985508ad3ba6bcf8028475b3f3cfd04`; fresh CI on this exact head remains pending.
+- PR #46 merged at `2026-12-23T05:15:08Z`; exact head `db7d37b30267b772bd5ea1911b65333113fee1e0`; squash SHA `5765ba7abe1e7c7b15b76e6c08380a034a13748e`.
+- Exact PR CI run `51251332051` passed all steps, including browser E2E. Main push CI run `51254413188` also passed all steps, including browser E2E.
+- Main manifest audit: 64 authored/published lesson records, zero drafts; module counts `[12,10,12,9,9,12]`; no missing prerequisite IDs or cycles; all 64 published content paths exist in the main Git tree.
+- Independent pattern index: 20 unique stable AP-* records; complete required teaching contract; two worked examples each; at least three progressive practice steps each; all theory references resolve to published DSA lessons.
+- `/patterns`, primary navigation, search, browser-local progress, unit tests and Playwright coverage are merged. Existing labs are reused after theory; no duplicate visualizers.
+- Earlier CI failures and locator defects were corrected on the M26 branch. The final exact-head PR run and main push CI are green.
+- Scope note: browser-local progress is not account-synchronised. The automated audit verifies structural and link integrity; it does not claim a substitute for human review of every lesson's mathematical exposition.
