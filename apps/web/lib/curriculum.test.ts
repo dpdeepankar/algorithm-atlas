@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dsaModules, dsaRegistry, ignouModules, ignouRegistry } from "./curriculum";
+import syllabusMap from "../../../content/courses/ignou-mcs-208/syllabus-map.json";
+import labManifest from "../../../content/courses/ignou-mcs-208/lab-manifest.json";
 
 describe("DSA curriculum", () => {
   it("has unique, ordered module identifiers", () => {
@@ -30,6 +32,17 @@ describe("DSA curriculum", () => {
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u02-arrays-pointers-structures")).toBe(
       "/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures",
     );
+  });
+
+  it("tracks all 12 MCS-208 units and 20 MCSL-209 practical sessions", () => {
+    expect(syllabusMap.units).toHaveLength(12);
+    expect(syllabusMap.units.map((unit) => unit.unit)).toEqual(Array.from({ length: 12 }, (_, index) => index + 1));
+    expect(syllabusMap.units.every((unit) => unit.milestone && unit.topics.length > 0)).toBe(true);
+    expect(labManifest.sessions).toHaveLength(20);
+    expect(labManifest.sessions.filter((session) => session.track === "Data Structures Programming")).toHaveLength(10);
+    expect(labManifest.sessions.filter((session) => session.track === "Algorithms")).toHaveLength(10);
+    expect(labManifest.sessions[0]).toMatchObject({ status: "in-progress", labPath: "/labs/ignou-array-memory" });
+    expect(labManifest.sessions.slice(1).every((session) => session.status === "planned")).toBe(true);
   });
 
   it("keeps the original DSA route namespace unchanged", () => {
