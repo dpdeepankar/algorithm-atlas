@@ -37,6 +37,12 @@ describe("curriculum search", () => {
     const results = searchCurriculum(ignouRegistry, [], "sparse matrices");
     expect(results.some((result) => result.kind === "lesson" && result.title === "Arrays, Pointers and Structures" && result.href === "/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures")).toBe(true);
   });
+  it("indexes MCS-208 Unit 3 lists and skip-list lessons", () => {
+    const listResults = searchCurriculum(ignouRegistry, [], "circular linked lists");
+    expect(listResults.some((result) => result.kind === "lesson" && result.title === "Singly, Doubly and Circular Linked Lists")).toBe(true);
+    const skipResults = searchCurriculum(ignouRegistry, [], "skip lists");
+    expect(skipResults.some((result) => result.kind === "lesson" && result.title === "Skip Lists")).toBe(true);
+  });
   it("requires every query token to match the same document", () => {
     expect(searchDocuments(documents, "arrays unicorn")).toEqual([]);
   });
