@@ -103,7 +103,7 @@ export function IgnouArrayMemoryLab() {
       </section>
 
       <section className="lab-workspace surface-card" aria-label="C programming practical tasks">
-        <div className="lab-workspace-heading"><div><p className="eyebrow">MCSL-209 / C implementation</p><h2>Independent implementation tasks</h2></div></div>
+        <div className="lab-workspace-heading"><div><p className="eyebrow">C implementation practice</p><h2>Independent implementation tasks</h2></div></div>
         <ol className="ignou-practical-tasks">
           <li>Write a C function that computes a row-major offset. Pass row count and column count explicitly.</li>
           <li>Read a rectangular matrix and output triplets containing only non-zero values.</li>
