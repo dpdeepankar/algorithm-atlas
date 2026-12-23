@@ -7,7 +7,7 @@ test.describe("M1 homepage and course navigation", () => {
     await expect(page.getByRole("link", { name: /Explore the DSA track/i })).toHaveAttribute("href", "/courses/dsa");
 
     await page.getByRole("link", { name: /Explore the DSA track/i }).click();
-    await expect(page).toHaveURL(/\/courses\/dsa$/);
+    await expect(page).toHaveURL((url) => url.pathname === "/courses/dsa");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Data Structures");
     await expect(page.getByRole("heading", { name: "A deliberate progression" })).toBeVisible();
     await expect(page.locator("#curriculum-title").locator("xpath=..").locator(".module-card")).toHaveCount(6);
