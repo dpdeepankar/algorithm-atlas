@@ -1354,7 +1354,9 @@ describe("IGNOU list representation trace engine", () => {
   });
 
   it("rejects invalid values, indices and oversized traces", () => {
-    expect(() => createListStructureTrace("array-list", [1], [{ type: "insert-at", index: 3, value: 2 }])).not.toThrow();
+    const outOfRange = createListStructureTrace("array-list", [1], [{ type: "insert-at", index: 3, value: 2 }]);
+    expect(outOfRange.finalModel.size).toBe(1);
+    expect(outOfRange.events.some((event) => event.message.includes("outside the current list size"))).toBe(true);
     expect(() => createListStructureTrace("array-list", [1], [{ type: "insert-at", index: -1, value: 2 }])).toThrow(/index/);
     expect(() => createListStructureTrace("array-list", [1], [{ type: "append", value: Number.NaN }])).toThrow(/finite/);
     expect(() => createListStructureTrace("array-list", [], [])).toThrow(/between 1 and 12/);
