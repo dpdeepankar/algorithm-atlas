@@ -27,8 +27,9 @@ describe("unified DSA curriculum", () => {
   it("keeps the original core module lesson counts while adding coherent advanced modules", () => {
     expect(dsaModules).toHaveLength(10);
     expect(dsaModules.every((module) => module.lessonCount > 0)).toBe(true);
-    expect(dsaRegistry.getLessonsForModule("dsa-module-02")).toHaveLength(11);
+    expect(dsaRegistry.getLessonsForModule("dsa-module-02")).toHaveLength(10);
     expect(dsaRegistry.getLessonsForModule("dsa-module-04")).toHaveLength(10);
+    expect(dsaRegistry.getLessonsForModule("dsa-module-07")).toHaveLength(3);
     expect(dsaRegistry.getLessonsForModule("dsa-module-10")).toHaveLength(3);
   });
 
@@ -49,7 +50,7 @@ describe("unified DSA curriculum", () => {
     const routes = Object.keys(legacyIds);
     expect(routes).toHaveLength(29);
     expect(getLegacyLessonRoute("ignou-mcs-208", "unit-3-lists", "skip-lists")).toBe(
-      "/learn/dsa/linear-data-structures/skip-lists",
+      "/learn/dsa/advanced-ordered-structures/skip-lists",
     );
   });
 
