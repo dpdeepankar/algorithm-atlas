@@ -138,9 +138,20 @@
       "track": "Data Structures Programming",
       "title": "Hash tables, collision handling and rehashing",
       "milestone": "M34",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/hash-table",
+      "lessonIds": [
+        "ignou-mcs208-u10-hash-functions",
+        "ignou-mcs208-u10-collisions",
+        "ignou-mcs208-u10-load-factor"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-ds08",
+        "dsa-lesson-ds09",
+        "dsa-lesson-ds10"
+      ],
+      "relatedLabPaths": [],
+      "note": "Repository session index is a proposed learning sequence, not official manual numbering. Current official Section-1/Section-2 practical manual mapping remains unverified."
     },
     {
       "session": 11,
