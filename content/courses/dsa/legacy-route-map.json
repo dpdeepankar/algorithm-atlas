@@ -3,7 +3,7 @@
   "unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures": "/learn/dsa/linear-data-structures/arrays",
   "unit-3-lists/list-adt-and-array-implementation": "/learn/dsa/linear-data-structures/linked-lists",
   "unit-3-lists/singly-doubly-and-circular-linked-lists": "/learn/dsa/linear-data-structures/linked-lists",
-  "unit-3-lists/skip-lists": "/learn/dsa/linear-data-structures/skip-lists",
+  "unit-3-lists/skip-lists": "/learn/dsa/advanced-ordered-structures/skip-lists",
   "unit-4-stacks/stacks-and-multiple-stacks": "/learn/dsa/linear-data-structures/stacks",
   "unit-5-queues/queues-deques-and-priority-queues": "/learn/dsa/linear-data-structures/queues-circular-queues-and-deques",
   "unit-6-trees/tree-adt-and-binary-tree-representation": "/learn/dsa/trees-and-hierarchical-structures/binary-trees",
