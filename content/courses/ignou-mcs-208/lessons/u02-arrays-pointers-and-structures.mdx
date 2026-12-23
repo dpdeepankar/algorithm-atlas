@@ -8,32 +8,32 @@ This unit extends the existing DSA arrays and memory-representation lessons with
 
 ## 2. One-dimensional array address
 
-Assume a zero-based array, base address (B), and element width (w) bytes:
-[
-LOC(A[i])=B+i	imes w
-]
-For a lower bound (L):
-[
-LOC(A[i])=B+(i-L)	imes w
-]
-Example: if (B=1000), (w=4), and (i=6), the address is (1000+6	imes4=1024).
+Assume a zero-based array, base address \(B\), and element width \(w\) bytes:
+\[
+LOC(A[i])=B+i\times w
+\]
+For a lower bound \(L\):
+\[
+LOC(A[i])=B+(i-L)\times w
+\]
+Example: if \(B=1000\), \(w=4\), and \(i=6\), the address is \(1000+6\times4=1024\).
 
 The formula assumes contiguous storage and a valid index. It is an address model, not permission to dereference an invalid pointer.
 
 ## 3. Two-dimensional arrays
 
-For an (R	imes C) matrix with zero-based indices ((i,j)), row-major storage places each row contiguously:
-[
-LOC_{row}(A[i][j])=B+(i	imes C+j)	imes w
-]
+For an \(R\times C\) matrix with zero-based indices \((i,j)\), row-major storage places each row contiguously:
+\[
+LOC_{row}(A[i][j])=B+(i\times C+j)\times w
+\]
 Column-major storage places each column contiguously:
-[
-LOC_{column}(A[i][j])=B+(j	imes R+i)	imes w
-]
+\[
+LOC_{column}(A[i][j])=B+(j\times R+i)\times w
+\]
 
-Example: a (3	imes4) matrix, (B=1000), (w=4), element (A[1][2]):
-- Row-major offset: (1	imes4+2=6) elements, address (1024).
-- Column-major offset: (2	imes3+1=7) elements, address (1028).
+Example: a \(3\times4\) matrix, \(B=1000\), \(w=4\), element \(A[1][2]\):
+- Row-major offset: \(1\times4+2=6\) elements, address \(1024\).
+- Column-major offset: \(2\times3+1=7\) elements, address \(1028\).
 
 C stores multidimensional arrays in row-major order. Column-major remains important as a representation model and appears in other languages and numerical libraries.
 
@@ -41,12 +41,12 @@ C stores multidimensional arrays in row-major order. Column-major remains import
 
 In most expressions, an array name is converted to a pointer to its first element. This does not mean an array and a pointer are interchangeable objects.
 
-~~~c
+```c
 int values[5] = {10, 20, 30, 40, 50};
 int *p = values;
 printf("%d\n", values[2]);
 printf("%d\n", *(p + 2));
-~~~
+```
 
 Both expressions access the third element. Pointer arithmetic is scaled by the pointed-to type: adding one to an integer pointer advances by the size of an integer, not necessarily one byte.
 
@@ -59,62 +59,61 @@ Important distinctions:
 ## 5. Structures and padding
 
 A C structure groups fields, potentially with different types:
-~~~c
+```c
 struct Student {
     int roll;
     char grade;
     double score;
 };
-~~~
+```
 The compiler may insert padding between members or at the end to satisfy alignment requirements. Do not assume that the structure size equals the sum of member sizes. Use sizeof and offsetof in C when actual layout matters.
 
 A pointer to a structure can access a member with the arrow operator:
-~~~c
+```c
 struct Student student = {7, 'A', 91.5};
 struct Student *ptr = &student;
 printf("%d\n", ptr->roll);
-~~~
+```
 
 ## 6. Sparse matrices
 
-A dense matrix stores every cell, including zeros. If a matrix has (R	imes C) cells but only (K) non-zero entries, dense storage uses (Theta(RC)) values. A sparse representation stores only non-zero entries and their coordinates.
+A dense matrix stores every cell, including zeros. If a matrix has \(R\times C\) cells but only \(K\) non-zero entries, dense storage uses \(\Theta(RC)\) values. A sparse representation stores only non-zero entries and their coordinates.
 
-A common triplet representation stores a header followed by row, column and value records. The header records row count, column count and non-zero count. With three fields per non-zero value, storage is proportional to (K), plus the header.
+A common triplet representation stores a header followed by row, column and value records. The header records row count, column count and non-zero count. With three fields per non-zero value, storage is proportional to \(K\), plus the header.
 
 Example:
-~~~text
+```text
 0 0 7
 0 5 0
 9 0 0
-~~~
+```
 Triplets using zero-based coordinates:
-~~~text
+```text
 (rows=3, columns=3, nonZero=3)
 (0, 2, 7)
 (1, 1, 5)
 (2, 0, 9)
-~~~
+```
 
 Sparse storage is useful when zeros dominate and operations exploit sparsity. It is not automatically faster: metadata, irregular access and conversion costs can outweigh memory savings for dense matrices.
 
 ## 7. Polynomial representation
 
-For (P(x)=a_0+a_1x+dots+a_dx^d), an array can store coefficients by exponent: index (i) stores (a_i). Missing powers are represented by zero coefficients.
+For \(P(x)=a_0+a_1x+\dots+a_dx^d\), an array can store coefficients by exponent: index \(i\) stores \(a_i\). Missing powers are represented by zero coefficients.
 
-Example: (P(x)=5+0x+3x^2-2x^4) becomes the coefficient array [5, 0, 3, 0, -2].
+Example: \(P(x)=5+0x+3x^2-2x^4\) becomes the coefficient array [5, 0, 3, 0, -2].
 
 An array is compact for dense degrees. A linked representation storing coefficient/exponent pairs can be preferable when only a few powers are present in a very high-degree polynomial. Match the representation to density and operations.
 
 ## 8. Complexity and representation trade-offs
 
-| Representation | Storage | Strength | Limitation |
-|---|---:|---|---|
-| Dense (R	imes C) matrix | (Theta(RC)) | Direct indexed access | Wastes space when most entries are zero |
-| Sparse triplets | (Theta(K)) | Compact when (Kll RC) | Coordinate lookup may require search/indexing |
-| Dense coefficient array | (Theta(d)) | Simple evaluation and addition | Stores zero coefficients |
-| Sparse polynomial terms | (Theta(t)) | Compact when only (t) terms exist | Operations need exponent matching |
+- **Dense matrix:** \(\Theta(RC)\) storage, direct indexed access, but wastes space when most entries are zero.
+- **Sparse triplets:** \(\Theta(K)\) storage, compact when \(K\ll RC\), but coordinate lookup may require search or indexing.
+- **Dense coefficient array:** \(\Theta(d)\) storage, simple evaluation and addition, but stores zero coefficients.
+- **Sparse polynomial terms:** \(\Theta(t)\) storage, compact when only \(t\) terms exist, but operations need exponent matching.
 
 ## 9. Failure modes
+
 - Swapping row and column counts in the address formula.
 - Using row count where column count belongs in row-major indexing.
 - Treating a pointer as if it carried array length.
@@ -125,13 +124,13 @@ An array is compact for dense degrees. A linked representation storing coefficie
 
 ## 10. Practice and assessment
 
-**Derive:** Calculate row-major and column-major addresses of (A[2][1]) in a (4	imes3) matrix with base 2000 and 8-byte elements.
+**Derive:** Calculate row-major and column-major addresses of \(A[2][1]\) in a \(4\times3\) matrix with base 2000 and 8-byte elements.
 
 **Implement in C:** Write a function that receives a matrix, row count and column count, then emits non-zero triplets.
 
 **Implement in C:** Store polynomial coefficients in ascending exponent order and evaluate using Horner's method.
 
-**Compare:** Choose dense or sparse storage for a (1000	imes1000) matrix with 20 non-zero cells, then for one with 900,000 non-zero cells.
+**Compare:** Choose dense or sparse storage for a \(1000\times1000\) matrix with 20 non-zero cells, then for one with 900,000 non-zero cells.
 
 **Defend:** Explain why sizeof inside a function receiving an array parameter does not reveal the caller's array length.
 
