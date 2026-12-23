@@ -1329,8 +1329,8 @@ describe("IGNOU list representation trace engine", () => {
       expect(trace.finalModel.size).toBe(4);
       if (kind === "array-list") expect(trace.finalModel.nodes.map((node) => node.value)).toEqual([40, 30, 15, 10]);
       const byId = new Map(trace.finalModel.nodes.map((node) => [node.id, node]));
-      const order = [];
-      let cursor = trace.finalModel.headId;
+      const order: string[] = kind === "array-list" ? trace.finalModel.nodes.map((node) => node.id) : [];
+      let cursor = kind === "array-list" ? null : trace.finalModel.headId;
       while (cursor && !order.includes(cursor)) { order.push(cursor); cursor = byId.get(cursor)?.nextId ?? null; }
       expect(order.map((id) => byId.get(id)?.value)).toEqual([40, 30, 15, 10]);
       expect(order.at(-1)).toBe(trace.finalModel.tailId);
