@@ -53,6 +53,25 @@ test.describe("M27 IGNOU BCA_NEW paired theory and lab", () => {
     await expect(page).toHaveURL(/\/learn\/ignou-mcs-208\/unit-2-arrays-pointers-and-structures\/arrays-pointers-and-structures$/);
   });
 
+
+  test("Unit 1 analysis lesson links to its paired complexity lab", async ({ page }) => {
+    await page.goto("/learn/ignou-mcs-208/unit-1-analysis-of-algorithms/analysis-of-algorithms");
+    await expect(page.getByRole("heading", { level: 1, name: "Analysis of Algorithms" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Algorithm analysis and operation counts lab" })).toHaveAttribute("href", "/labs/ignou-complexity-analysis");
+  });
+
+  test("complexity lab compares exact counts and doubled-input growth", async ({ page }) => {
+    await page.goto("/labs/ignou-complexity-analysis");
+    await expect(page.getByRole("heading", { level: 1, name: "Algorithm analysis and operation counts" })).toBeVisible();
+    await expect(page.getByText("36", { exact: true })).toBeVisible();
+    await expect(page.getByText("136", { exact: true })).toBeVisible();
+    await page.getByLabel("Growth model").selectOption("linear");
+    await expect(page.getByText("8", { exact: true })).toBeVisible();
+    await expect(page.getByText("16", { exact: true })).toBeVisible();
+    await page.getByLabel("Input size n").fill("0");
+    await expect(page.getByRole("alert")).toContainText("between 1 and 1,000,000");
+  });
+
   test("course and lab remain usable on a narrow viewport", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/courses/ignou-mcs-208");
