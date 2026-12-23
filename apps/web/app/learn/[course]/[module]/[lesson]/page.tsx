@@ -16,7 +16,7 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "dsa-lesson-ds01": [{ label: "Array memory and sparse representation", href: "/labs/array-memory" }],
   "dsa-lesson-arrays": [{ label: "Array memory and sparse representation", href: "/labs/array-memory" }],
   "dsa-lesson-f04": [{ label: "Algorithm analysis and operation counts", href: "/labs/complexity-analysis" }],
-  "dsa-lesson-ds05": [{ label: "Linked-list representations and pointer operations", href: "/labs/list-representations" }, { label: "Singly linked-list operations", href: "/labs/linked-list" }],
+  "dsa-lesson-ds05": [{ label: "Linked-list representations and pointer operations", href: "/labs/list-representations" }, { label: "interactive Singly Linked List", href: "/labs/linked-list" }],
   "dsa-lesson-ds04": [{ label: "Naive substring search", href: "/labs/string-search" }],
   "dsa-lesson-ds06": [{ label: "Stack implementations and multiple stacks", href: "/labs/stack-implementations" }],
   "dsa-lesson-ds07": [{ label: "Queue implementations and deques", href: "/labs/queue-implementations" }],
