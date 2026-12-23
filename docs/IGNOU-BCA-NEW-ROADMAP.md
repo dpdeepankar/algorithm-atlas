@@ -26,6 +26,10 @@
 | M35 — Advanced data structures | Unit 11 Scapegoat trees, tries, binary tries, X-Fast and Y-Fast tries | **Implemented in branch:** Scapegoat Tree rebuild visualizer and fixed-width Binary Trie lab; reuse M22 character-trie lab for ordinary tries. X-Fast/Y-Fast are theory plus C implementation exercises, not falsely claimed as visualizers. Supplemental practice is not counted as a new official MCSL-209 session. | Explain alpha-weight rebuild invariants, bit-prefix operations, and expected query/space trade-offs across binary, X-fast and Y-fast tries |
 | M36 — File structures and completion audit | Unit 12 terminology, file organisation, sequential, direct and indexed-sequential files | File-record layout, lookup/update, index and overflow-area simulation | Compare access/update costs and select organisation for a workload |
 
+## M36 delivery note
+
+Unit 12 is delivered as three theory lessons plus a supplemental file-organisation simulator. The simulator is not counted as an official numbered MCSL-209 session.
+
 ## Proposed 20-session practical progression
 
 **Official manual cross-reference (verified for Section 1):** sessions 13–14 cover BST/AVL under Section 1.9 Advanced Trees; sessions 19–20 cover Splay, Red-Black and AA trees under Section 1.12 Advanced Data Structures. The July 2026 Programme Guide confirms MCSL-209 Section 1 is Data Structures Lab and Section 2 is Algorithms Lab, with 10 sessions in each track. The current official Section-2 session-wise manual was not located in eGyanKosh during this audit. The sequence below remains a proposed teaching order and is not official manual numbering.
