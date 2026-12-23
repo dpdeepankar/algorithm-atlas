@@ -68,7 +68,7 @@ export function IgnouQueuesLab() {
         <p className="eyebrow">IGNOU MCSL-209 / Data Structures Programming</p>
         <h1>Queues, circular queues, deques and priority queues</h1>
         <p>Compare FIFO queues, circular buffers, linked circular queues, double-ended operations, priority ordering and multiple queues sharing a storage pool.</p>
-        <div className="lab-complexity"><span><strong>Queue enqueue/dequeue</strong>O(1)</span><span><strong>Deque ends</strong>O(1)</span><span><strong>Priority insertion</strong>O(n) in this sorted-array model</span></div>
+        <div className="lab-complexity"><span><strong>Queue enqueue/dequeue</strong>O(1)</span><span><strong>Deque ends</strong>O(1) with circular/linked storage</span><span><strong>Priority insertion</strong>O(n) in this sorted-array model</span></div>
       </header>
       <section className="lab-workspace surface-card" aria-label="Queue ADT simulator">
         <div className="lab-workspace-heading"><div><p className="eyebrow">Representation experiment</p><h2>{LABELS[mode]}</h2></div><span className="lab-step-count">Step {step} / {trace.value?.events.length ?? 0}</span></div>
