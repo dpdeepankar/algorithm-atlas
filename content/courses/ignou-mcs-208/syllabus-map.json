@@ -239,8 +239,17 @@
         "Rehashing"
       ],
       "milestone": "M34",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u10-hash-functions",
+        "ignou-mcs208-u10-collisions",
+        "ignou-mcs208-u10-load-factor"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-ds08",
+        "dsa-lesson-ds09",
+        "dsa-lesson-ds10"
+      ]
     },
     {
       "unit": 11,

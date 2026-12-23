@@ -55,6 +55,9 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "ignou-mcs208-u09-internal-sorting": [{ label: "Bubble Sort lab", href: "/labs/bubble-sort" }, { label: "Selection Sort lab (extension)", href: "/labs/selection-sort" }, { label: "Insertion Sort lab", href: "/labs/insertion-sort" }, { label: "Quick Sort lab", href: "/labs/quick-sort" }, { label: "Two-way Merge Sort lab", href: "/labs/merge-sort" }, { label: "Heap Sort lab", href: "/labs/heap-sort" }, { label: "Binary Heap operations lab", href: "/labs/binary-heap" }],
   "ignou-mcs208-u09-multi-key": [{ label: "Stable Multi-Key Sorting lab", href: "/labs/multi-key-sorting" }],
   "ignou-mcs208-u09-external": [{ label: "External Merge Sort lab", href: "/labs/external-sorting" }],
+  "ignou-mcs208-u10-hash-functions": [{ label: "Hash Table and Index Mapping lab", href: "/labs/hash-table" }],
+  "ignou-mcs208-u10-collisions": [{ label: "Hash Table Collision Resolution lab", href: "/labs/hash-table" }],
+  "ignou-mcs208-u10-load-factor": [{ label: "Hash Table Rehashing lab", href: "/labs/hash-table" }],
 };
 
 function findLesson(params: RouteParams) {

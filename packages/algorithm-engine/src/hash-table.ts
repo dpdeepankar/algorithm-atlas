@@ -1,6 +1,6 @@
 import type { HashTableVisualizationModel, VisualizationEvent, VisualizationTrace } from "./types";
 
-export type HashStrategy = "chaining" | "linear-probing";
+export type HashStrategy = "chaining" | "linear-probing" | "double-hashing";
 export type HashTableOperation = { type: "set"; key: string; value: string } | { type: "get"; key: string } | { type: "delete"; key: string };
 
 const MAX_OPERATIONS = 40, MAX_CAPACITY = 127, MAX_KEY_LENGTH = 40, MAX_VALUE_LENGTH = 80;
@@ -17,6 +17,18 @@ function isPrime(value: number): boolean {
   for (let divisor = 2; divisor * divisor <= value; divisor += 1) if (value % divisor === 0) return false;
   return true;
 }
+export function hashStringSecondary(key: string, capacity: number): number {
+  if (!Number.isInteger(capacity) || capacity < 3 || !isPrime(capacity)) {
+    throw new Error("Double hashing requires a prime capacity of at least 3.");
+  }
+  let hash = 5381;
+  for (let index = 0; index < key.length; index += 1) hash = (Math.imul(hash, 33) ^ key.charCodeAt(index)) >>> 0;
+  // For prime capacity, every step in [1, capacity - 1] is coprime to capacity.
+  return 1 + (hash % (capacity - 1));
+}
+function probeStep(key: string, capacity: number, strategy: HashStrategy): number {
+  return strategy === "double-hashing" ? hashStringSecondary(key, capacity) : 1;
+}
 function nextPrime(value: number): number {
   let candidate = Math.max(3, value);
   while (!isPrime(candidate)) candidate += 1;
@@ -32,7 +44,7 @@ function clone(model: HashTableVisualizationModel): HashTableVisualizationModel 
 }
 
 export function createHashTableTrace(strategy: HashStrategy, operations: HashTableOperation[], initialCapacity = 7): VisualizationTrace<HashTableVisualizationModel> {
-  if (strategy !== "chaining" && strategy !== "linear-probing") throw new Error("Hash strategy must be chaining or linear-probing.");
+  if (strategy !== "chaining" && strategy !== "linear-probing" && strategy !== "double-hashing") throw new Error("Hash strategy must be chaining, linear-probing or double-hashing.");
   if (!Number.isInteger(initialCapacity) || initialCapacity < 3 || initialCapacity > 31 || !isPrime(initialCapacity)) throw new Error("Initial capacity must be a prime integer between 3 and 31.");
   if (!Array.isArray(operations) || operations.length === 0 || operations.length > MAX_OPERATIONS) throw new Error("Provide between 1 and 40 hash table operations.");
   for (const operation of operations) {
@@ -56,6 +68,12 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
   };
   const locate = (key: string): { index: number; found: boolean } => {
     const home = hashString(key, capacity);
+    const step = probeStep(key, capacity, strategy);
+    record("hash-index", [home], strategy === "chaining"
+      ? "Hash " + key + " maps to home bucket " + home + "."
+      : strategy === "double-hashing"
+        ? "Hash " + key + " maps to home slot " + home + " with secondary step " + step + "."
+        : "Hash " + key + " maps to home slot " + home + "; linear probing uses step 1.");
     if (strategy === "chaining") {
       for (let offset = 0; offset < buckets[home].length; offset += 1) {
         comparisons += 1; record("compare-key", [home], "Compare " + key + " with chain entry " + buckets[home][offset].key + ".");
@@ -65,7 +83,7 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
     }
     let firstDeleted = -1;
     for (let offset = 0; offset < capacity; offset += 1) {
-      const index = (home + offset) % capacity, slot = slots[index];
+      const index = (home + offset * step) % capacity, slot = slots[index];
       if (slot === "deleted") {
         if (firstDeleted < 0) firstDeleted = index;
         record("probe-slot", [index], "Slot " + index + " is DELETED. Remember it, but continue probing for an existing key.");
@@ -88,7 +106,7 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
     for (const entry of live) {
       const home = hashString(entry.key, capacity);
       if (strategy === "chaining") buckets[home].push(entry);
-      else { let target = home; while (slots[target] !== null) target = (target + 1) % capacity; slots[target] = entry; }
+      else { const step = probeStep(entry.key, capacity, strategy); let offset = 0, target = home; while (slots[target] !== null) { offset += 1; target = (home + offset * step) % capacity; } slots[target] = entry; }
     }
     writes += live.length;
     record(eventType, [], "Rehash complete at capacity " + capacity + ". " + live.length + " live entries preserved; tombstones reset to zero.");
@@ -97,11 +115,11 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
   const maintainBeforeInsert = () => {
     const projectedLive = (size + 1) / capacity, projectedUsed = (size + tombstones + 1) / capacity;
     if (projectedLive > MAX_LOAD) { grow(); return; }
-    if (strategy === "linear-probing" && projectedUsed > MAX_LOAD) rebuild(capacity, "cleanup-tombstones");
+    if (strategy !== "chaining" && projectedUsed > MAX_LOAD) rebuild(capacity, "cleanup-tombstones");
   };
   const maintainAfterDelete = () => {
     if (capacity > minimumCapacity && size / capacity < MIN_LOAD) rebuild(previousPrime(Math.max(minimumCapacity, Math.floor(capacity / 2)), minimumCapacity), "shrink-table");
-    else if (strategy === "linear-probing" && tombstones > 0 && tombstones / capacity >= CLEANUP_TOMBSTONE_RATIO) rebuild(capacity, "cleanup-tombstones");
+    else if (strategy !== "chaining" && tombstones > 0 && tombstones / capacity >= CLEANUP_TOMBSTONE_RATIO) rebuild(capacity, "cleanup-tombstones");
   };
   const insertNew = (key: string, value: string) => {
     const found = locate(key);
@@ -119,7 +137,7 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
     }
   };
 
-  record("initialize-table", [], "Create a " + capacity + "-slot table using " + (strategy === "chaining" ? "separate chaining" : "linear probing") + ".");
+  record("initialize-table", [], "Create a " + capacity + "-slot table using " + (strategy === "chaining" ? "separate chaining" : strategy === "double-hashing" ? "double hashing" : "linear probing") + ".");
   for (const operation of operations) {
     model.lastResult = null;
     const found = locate(operation.key);
@@ -140,7 +158,7 @@ export function createHashTableTrace(strategy: HashStrategy, operations: HashTab
         if (strategy === "chaining") buckets[index].splice(found.index, 1);
         else { slots[found.index] = "deleted"; tombstones += 1; }
         size -= 1; writes += 1;
-        record("delete-entry", [index], strategy === "linear-probing" ? "Delete " + operation.key + " with a tombstone so later probe paths remain searchable." : "Delete " + operation.key + " from its chain.");
+        record("delete-entry", [index], strategy !== "chaining" ? "Delete " + operation.key + " with a tombstone so later probe paths remain searchable." : "Delete " + operation.key + " from its chain.");
         maintainAfterDelete();
       }
     } else record("miss-key", [], operation.type === "get" ? operation.key + " was not found." : "Cannot delete " + operation.key + ": key is absent.");

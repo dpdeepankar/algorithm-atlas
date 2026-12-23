@@ -100,7 +100,7 @@ export type DPTableVisualizationModel = {
 export type HeapVisualizationModel = { kind: "heap"; mode: "min" | "max"; values: number[]; activeIndices: number[]; sortedIndices: number[]; lastOperation: "none" | "insert" | "extract" | "peek" | "build"; extractedValue: number | null };
 export type HashEntry = { key: string; value: string };
 export type HashTableSlot = HashEntry | null | "deleted";
-export type HashTableVisualizationModel = { kind: "hash-table"; strategy: "chaining" | "linear-probing"; capacity: number; buckets: HashEntry[][]; slots: HashTableSlot[]; size: number; tombstones: number; loadFactor: number; usedLoadFactor: number; activeIndices: number[]; lastResult: string | null };
+export type HashTableVisualizationModel = { kind: "hash-table"; strategy: "chaining" | "linear-probing" | "double-hashing"; capacity: number; buckets: HashEntry[][]; slots: HashTableSlot[]; size: number; tombstones: number; loadFactor: number; usedLoadFactor: number; activeIndices: number[]; lastResult: string | null };
 export type TrieVisualizationNode = { id: string; character: string; parentId: string | null; children: string[]; terminal: boolean };
 export type TrieVisualizationModel = { kind: "trie"; rootId: string; nodes: TrieVisualizationNode[]; activeNodeIds: string[]; currentWord: string; operation: "none" | "insert" | "search" | "prefix" | "delete"; result: boolean | null; matchedWordCount: number };
 export type LinkedListVisualizationNode = { id: string; value: number; nextId: string | null };
@@ -147,7 +147,7 @@ export type VisualizationEventType =
   | "extract-node"
   | "peek"
   | "build-heap"
-  | "initialize-table" | "compare-key" | "probe-slot" | "insert-entry" | "update-entry" | "read-entry" | "delete-entry" | "miss-key" | "resize-table" | "cleanup-tombstones" | "shrink-table" | "trie-follow" | "trie-create" | "trie-terminal" | "trie-match" | "trie-miss" | "trie-delete" | "trie-prune";
+  | "initialize-table" | "hash-index" | "compare-key" | "probe-slot" | "insert-entry" | "update-entry" | "read-entry" | "delete-entry" | "miss-key" | "resize-table" | "cleanup-tombstones" | "shrink-table" | "trie-follow" | "trie-create" | "trie-terminal" | "trie-match" | "trie-miss" | "trie-delete" | "trie-prune";
 
 export type VisualizationFocus = {
   indices?: number[];
