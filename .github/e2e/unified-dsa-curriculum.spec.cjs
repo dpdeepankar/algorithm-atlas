@@ -106,12 +106,12 @@ test.describe("Unified DSA curriculum", () => {
 
     const capacity = page.getByRole("spinbutton", { name: "Knapsack capacity" });
     await capacity.fill("13");
-    await expect(page.getByRole("alert")).toContainText("0 to 12");
+    await expect(page.locator("p.lab-error")).toContainText("0 to 12");
     await expect(next).toBeDisabled();
     await capacity.fill("5");
-    await expect(page.getByRole("alert")).toHaveCount(0);
+    await expect(page.locator("p.lab-error")).toHaveCount(0);
 
-    for (let i = 0; i < 17; i += 1) await next.click();
+    for (let i = 0; i < 18; i += 1) await next.click();
     await expect(page.getByText("18 / 18", { exact: false })).toBeVisible();
     await expect(page.getByText(/Optimal value:/)).toContainText("7");
     await expect(page.getByText(/Selected items:/)).toContainText("A, B");
