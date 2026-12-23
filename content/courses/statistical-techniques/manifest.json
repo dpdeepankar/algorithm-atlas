@@ -4,7 +4,7 @@
     "slug": "statistical-techniques",
     "title": "Statistical Techniques",
     "description": "Build the ability to describe data, reason about uncertainty, draw defensible conclusions from samples, model relationships, forecast outcomes and design sound sampling methods.",
-    "version": 2,
+    "version": 3,
     "domainIds": [
       "stat-domain-foundations",
       "stat-domain-inference",
@@ -886,6 +886,198 @@
         "stat-lesson-u03-binomial-poisson"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u03-uniform-and-normal-distributions.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u04-population-sampling",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-04",
+      "slug": "u04-population-samples-and-sampling-distributions",
+      "title": "Population, Samples and Sampling Distributions",
+      "summary": "Distinguish population quantities from sample statistics and derive the sampling distribution of the mean.",
+      "sequence": 2,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "stat-u04-c01",
+        "stat-u04-c02"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u04"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u04-population-samples-and-sampling-distributions.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u04-se-clt",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-04",
+      "slug": "u04-standard-error-and-central-limit-theorem",
+      "title": "Standard Error and the Central Limit Theorem",
+      "summary": "Derive standard error, quantify sampling precision and apply the CLT with its limitations.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u04-c03",
+        "stat-u04-c04"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u04-population-sampling"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u04-standard-error-and-central-limit-theorem.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u04-reference-distributions",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-04",
+      "slug": "u04-t-chi-square-and-f-distributions",
+      "title": "Student t, Chi-Square and F Distributions",
+      "summary": "Select reference distributions and degrees of freedom for mean, variance and ANOVA inference.",
+      "sequence": 4,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "stat-u04-c05",
+        "stat-u04-c06"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u04-se-clt"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u04-t-chi-square-and-f-distributions.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u05-estimators",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-05",
+      "slug": "u05-point-estimators-and-estimator-properties",
+      "title": "Point Estimators and Their Properties",
+      "summary": "Compare estimators using unbiasedness, consistency, efficiency and mean squared error.",
+      "sequence": 2,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "stat-u05-c01",
+        "stat-u05-c02"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u05"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u05-point-estimators-and-estimator-properties.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u05-mean-intervals",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-05",
+      "slug": "u05-confidence-intervals-for-means",
+      "title": "Confidence Intervals for Population Means",
+      "summary": "Construct and interpret z and t confidence intervals for a population mean.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "stat-u05-c03",
+        "stat-u05-c04"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u05-estimators",
+        "stat-lesson-u04-reference-distributions"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u05-confidence-intervals-for-means.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u05-proportion-intervals",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-05",
+      "slug": "u05-confidence-intervals-for-proportions",
+      "title": "Confidence Intervals for Population Proportions",
+      "summary": "Estimate a population proportion, check normal approximations and plan sample size.",
+      "sequence": 4,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "stat-u05-c05"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u05-mean-intervals"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u05-confidence-intervals-for-proportions.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u06-hypothesis-framework",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-06",
+      "slug": "u06-hypotheses-p-values-and-errors",
+      "title": "Hypotheses, P-Values and Decision Errors",
+      "summary": "Form hypotheses, choose tails and interpret significance, p-values, Type I and Type II errors.",
+      "sequence": 2,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u06-c01",
+        "stat-u06-c02",
+        "stat-u06-c03"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u06"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u06-hypotheses-p-values-and-errors.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u06-mean-tests",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-06",
+      "slug": "u06-one-sample-and-two-sample-mean-tests",
+      "title": "One-Sample and Two-Sample Tests for Means",
+      "summary": "Select and calculate one-sample, Welch, pooled and paired mean tests from study design.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "stat-u06-c04",
+        "stat-u06-c05"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u06-hypothesis-framework",
+        "stat-lesson-u05-mean-intervals"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u06-one-sample-and-two-sample-mean-tests.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u06-paired-variance",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-inference",
+      "moduleId": "stat-module-06",
+      "slug": "u06-paired-tests-and-variance-tests",
+      "title": "Paired Tests and Tests for a Population Variance",
+      "summary": "Calculate paired t and classical chi-square/F variance tests while checking assumptions.",
+      "sequence": 4,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "conceptIds": [
+        "stat-u06-c06",
+        "stat-u06-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u06-mean-tests",
+        "stat-lesson-u04-reference-distributions"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u06-paired-tests-and-variance-tests.mdx",
       "status": "published"
     }
   ]

@@ -1,0 +1,101 @@
+# Standard Error and the Central Limit Theorem
+
+The standard error measures the sampling variability of a statistic. The central limit theorem explains why normal-based methods often work for sample means, even when individual observations are not normally distributed.
+
+## 1. Standard deviation versus standard error
+
+The **standard deviation** describes spread among individual observations. The **standard error (SE)** describes spread in a statistic across repeated samples.
+
+For an independent random sample with finite population variance:
+
+\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}.
+\]
+
+When \(\sigma\) is unknown, a common estimate is:
+
+\[
+\widehat{SE}(\bar X)=\frac{s}{\sqrt n}.
+\]
+
+The denominator is the square root of sample size, not sample size itself. If sample size is multiplied by four, SE is divided by two.
+
+## 2. Derivation of the mean's standard error
+
+Let \(X_1,\ldots,X_n\) be independent, each with mean \(\mu\) and variance \(\sigma^2\). The sample mean is:
+
+\[
+\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i.
+\]
+
+Linearity of expectation gives:
+
+\[
+E(\bar X)=\frac{1}{n}\sum E(X_i)=\mu.
+\]
+
+For independent variables, variances add:
+
+\[
+\operatorname{Var}(\bar X)=\frac{1}{n^2}\sum\operatorname{Var}(X_i)
+=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.
+\]
+
+Taking the square root gives \(\sigma/\sqrt n\).
+
+## 3. Central Limit Theorem (CLT)
+
+Under suitable conditions, the distribution of the standardised sample mean approaches the standard normal distribution as sample size grows:
+
+\[
+Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\ \overset{approx}{\sim}\ N(0,1).
+\]
+
+A common sufficient setting is independent, identically distributed observations with finite variance. The required sample size depends on the population shape. Strong skewness, heavy tails, outliers or dependence may require much larger samples or a different method.
+
+The CLT concerns the distribution of the **sample mean**, not a claim that the original data become normal.
+
+## 4. Worked example
+
+A population has mean 120 and standard deviation 30. A random sample of 100 independent observations is taken.
+
+\[
+SE(\bar X)=\frac{30}{\sqrt{100}}=3.
+\]
+
+The standardised value for a sample mean of 126 is:
+
+\[
+z=\frac{126-120}{3}=2.
+\]
+
+Under the normal approximation, this sample mean is two standard errors above the population mean. A z-score of 2 corresponds to an upper-tail probability of about 0.0228 in the standard normal model. This probability statement depends on the sampling assumptions.
+
+## 5. How sample size changes precision
+
+| Sample size | SE when \(\sigma=20\) |
+|---:|---:|
+| 25 | 4 |
+| 100 | 2 |
+| 400 | 1 |
+
+To halve standard error, quadruple the sample size. This is why collecting a few extra observations has diminishing returns.
+
+## 6. When the simple formula is unsafe
+
+Do not blindly use \(s/\sqrt n\) when observations are clustered, repeated on the same subjects, serially correlated, sampled with a large finite-population fraction without correction, or drawn through a complex unequal-probability design. The variance estimator must reflect the design.
+
+## 7. Common errors
+
+- Using \(s\) as the SE instead of \(s/\sqrt n\).
+- Believing the CLT eliminates bias or bad measurement.
+- Assuming \(n=30\) guarantees a good normal approximation for every population.
+- Forgetting that dependence changes the variance of a sum.
+- Interpreting a two-standard-error event without specifying whether the tail is one-sided or two-sided.
+
+## 8. Independent practice
+
+1. For \(\sigma=18\), calculate SE at \(n=36\) and \(n=144\).
+2. A sample of 64 has mean 52 from a population with known \(\sigma=8\). Standardise the sample mean.
+3. Explain why a highly skewed population may need a larger sample for a reliable normal approximation.
+4. Distinguish standard deviation, standard error and standard error estimate.

@@ -1,0 +1,96 @@
+# One-Sample and Two-Sample Tests for Means
+
+Mean tests compare observed sample averages with a reference value or compare two populations. The study design determines the standard error and test.
+
+## 1. One-sample z test
+
+When population standard deviation \(\sigma\) is known:
+
+\[
+z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}.
+\]
+
+Use this with independent random observations and a normal population or adequate large-sample approximation.
+
+**Example.** \(n=100,\bar x=52,\mu_0=50,\sigma=10\).
+
+\[
+z=\frac{52-50}{10/10}=2.
+\]
+
+For a two-sided test, the standard normal p-value is approximately 0.0455. At \(\alpha=0.05\), reject the null. The conclusion is evidence that the population mean differs from 50 under the assumptions.
+
+## 2. One-sample t test
+
+When \(\sigma\) is unknown:
+
+\[
+t=\frac{\bar x-\mu_0}{s/\sqrt n},\qquad df=n-1.
+\]
+
+For a small sample, exact inference relies on a normal population. Inspect the data for outliers and severe skewness; the t procedure is not a magic shield.
+
+**Example.** \(n=25,\bar x=104,s=10,\mu_0=100\).
+
+\[
+t=\frac{4}{10/5}=2,\qquad df=24.
+\]
+
+Use the two-sided t distribution with 24 df to obtain the p-value or critical comparison.
+
+## 3. Independent two-sample means
+
+For independent samples, the observed difference is \(\bar x_1-\bar x_2\). If population variances are known:
+
+\[
+z=\frac{(\bar x_1-\bar x_2)-\Delta_0}
+{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}.
+\]
+
+When variances are unknown, Welch's t test is a robust default for unequal variances:
+
+\[
+t=\frac{(\bar x_1-\bar x_2)-\Delta_0}
+{\sqrt{s_1^2/n_1+s_2^2/n_2}}.
+\]
+
+Welch-Satterthwaite degrees of freedom are generally non-integer and should be calculated by software or an appropriate table method. A pooled-variance t test is justified only when equal population variances are a defensible assumption.
+
+## 4. Worked Welch example
+
+Group A: \(n_1=20,\bar x_1=78,s_1=8\). Group B: \(n_2=25,\bar x_2=72,s_2=10\). Test the difference against zero.
+
+\[
+SE=\sqrt{8^2/20+10^2/25}=\sqrt{3.2+4}=\sqrt{7.2}\approx2.683.
+\]
+
+\[
+t=\frac{78-72}{2.683}\approx2.237.
+\]
+
+The test statistic is about 2.237. Complete the decision using the Welch degrees of freedom and the chosen tail. Do not silently use \(n_1+n_2-2\) degrees of freedom for Welch's test.
+
+## 5. Paired versus independent design
+
+Two measurements on the same person, matched pairs, or before/after readings are dependent. Compute each difference \(d_i\), then use a one-sample t test on those differences:
+
+\[
+t=\frac{\bar d-\Delta_0}{s_d/\sqrt n},\qquad df=n-1.
+\]
+
+Do not treat paired observations as independent samples. Doing so discards the pairing and gives the wrong standard error.
+
+## 6. Common errors
+
+- Using a z test when \(\sigma\) is unknown without a justified approximation.
+- Using a pooled t test despite unequal variances.
+- Treating paired data as independent.
+- Reversing group order and losing the sign of the difference.
+- Reporting only “significant” without effect estimate and uncertainty.
+
+## 7. Independent practice
+
+1. Calculate a one-sample t statistic for \(n=16,\bar x=31,s=4,\mu_0=30\).
+2. Identify whether Welch, pooled or paired t is appropriate for three study descriptions.
+3. Calculate the Welch standard error for \(s_1=6,n_1=18,s_2=9,n_2=27\).
+4. Explain why pairing can increase precision when within-pair measurements are strongly related.

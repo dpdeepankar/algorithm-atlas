@@ -1,0 +1,74 @@
+# Paired Tests and Tests for a Population Variance
+
+Paired designs reduce nuisance variation by comparing related measurements. Variance tests answer a different question and rely strongly on distributional assumptions.
+
+## 1. Paired t test
+
+For each pair, define a difference \(d_i=\text{after}_i-\text{before}_i\). Test the mean difference \(\mu_d\), not the two raw means separately.
+
+\[
+t=\frac{\bar d-\Delta_0}{s_d/\sqrt n},\qquad df=n-1.
+\]
+
+The assumptions concern the differences: pairs are independent of other pairs, and the differences are approximately normal for exact small-sample inference.
+
+**Worked example.** Five paired differences are 2, 1, 3, 0, 4. Then \(\bar d=2\). Squared deviations from 2 are 0,1,1,4,4, summing to 10. Thus:
+
+\[
+s_d^2=10/(5-1)=2.5,\quad s_d=1.581.
+\]
+
+\[
+t=\frac{2}{1.581/\sqrt5}\approx2.828,\quad df=4.
+\]
+
+This is a two-sided test statistic if the alternative is that the mean difference is not zero. With only five pairs, inspect the difference distribution carefully.
+
+## 2. One-population variance test
+
+For a random sample from a normal population, test \(H_0:\sigma^2=\sigma_0^2\) using:
+
+\[
+\chi^2=\frac{(n-1)s^2}{\sigma_0^2},\qquad df=n-1.
+\]
+
+The chi-square distribution is asymmetric, so a two-sided test uses both lower and upper critical values. A one-sided alternative uses the corresponding tail.
+
+**Worked example.** A sample of 20 has variance 30. Test against \(\sigma_0^2=16\):
+
+\[
+\chi^2=\frac{19\times30}{16}=35.625,\quad df=19.
+\]
+
+Compare with the relevant chi-square critical value(s) or calculate the p-value. Do not make a decision without specifying the alternative and significance level.
+
+## 3. Comparing two variances
+
+Under independent normal samples, the classical variance-ratio statistic is:
+
+\[
+F=\frac{s_1^2}{s_2^2}
+\]
+
+under equal population variances, with numerator df \(n_1-1\) and denominator df \(n_2-1\). The result is sensitive to non-normality; Levene-type procedures are often preferred when normality is doubtful.
+
+## 4. Design and interpretation
+
+A paired test asks whether the mean within-pair change differs from a reference. A variance test asks whether population variability matches a specified value or another population's variability. These are different parameters and require different statistics.
+
+Statistical significance does not establish practical importance. Report the estimated difference or variance ratio and its uncertainty where possible.
+
+## 5. Common mistakes
+
+- Calculating paired differences in inconsistent directions.
+- Using the number of observations across both columns as paired sample size.
+- Using \(n\) instead of \(n-1\) in sample variance.
+- Applying the classical chi-square variance test to strongly non-normal data without warning.
+- Swapping numerator and denominator degrees of freedom in an F table.
+
+## 6. Independent practice
+
+1. Form five paired differences and calculate their mean.
+2. For \(n=15,s^2=12,\sigma_0^2=9\), calculate the variance-test statistic and df.
+3. State numerator and denominator df for two independent samples of sizes 12 and 18.
+4. Explain why normality is especially important for classical variance tests.

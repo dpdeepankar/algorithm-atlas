@@ -1,0 +1,65 @@
+# Hypotheses, P-Values and Decision Errors
+
+A significance test is a controlled way to compare sample evidence with a specified null model. It does not measure the probability that a hypothesis is true.
+
+## 1. Null and alternative hypotheses
+
+The **null hypothesis** \(H_0\) is the reference claim used to derive the sampling distribution. The **alternative hypothesis** \(H_1\) describes the departure being investigated.
+
+For a population mean \(\mu\):
+- Two-sided: \(H_0:\mu=\mu_0\), \(H_1:\mu\ne\mu_0\).
+- Right-sided: \(H_0:\mu\le\mu_0\), \(H_1:\mu>\mu_0\).
+- Left-sided: \(H_0:\mu\ge\mu_0\), \(H_1:\mu<\mu_0\).
+
+The test statistic is usually derived at the boundary value \(\mu=\mu_0\). Select direction from the research question before inspecting the sample result.
+
+## 2. Significance level and p-value
+
+The significance level \(\alpha\) is the preselected maximum Type I error probability under the test's assumptions. The **p-value** is the probability, assuming \(H_0\) and the model, of observing a test statistic at least as extreme as the one obtained, in the direction(s) specified by \(H_1\).
+
+Decision rule: reject \(H_0\) if \(p\le\alpha\); otherwise fail to reject \(H_0\).
+
+A p-value is not:
+- the probability that \(H_0\) is true;
+- the probability the result happened “by chance” in a vague sense;
+- the size or practical importance of an effect.
+
+## 3. Type I and Type II errors
+
+| Reality | Decision | Result |
+|---|---|---|
+| \(H_0\) true | Reject \(H_0\) | Type I error |
+| \(H_0\) false | Fail to reject \(H_0\) | Type II error |
+
+The Type I error probability is controlled by \(\alpha\). The Type II error probability is \(\beta\), and power is \(1-\beta\). Power depends on effect size, variability, sample size, design and significance level.
+
+## 4. Worked decision example
+
+A two-sided test reports \(p=0.032\), with preselected \(\alpha=0.05\).
+
+Since \(0.032<0.05\), reject \(H_0\). The conclusion is that the data provide statistically significant evidence against the null model at the 5% level. The result does not establish a large effect, practical importance or causation.
+
+If the p-value had been 0.08, the correct statement would be “fail to reject \(H_0\),” not “accept \(H_0\).”
+
+## 5. One-tailed versus two-tailed tests
+
+A one-tailed test allocates the rejection region to one direction. A two-tailed test allows departures in either direction. Choosing a one-tailed test after seeing the sign of the result inflates false-positive risk and is invalid.
+
+## 6. Reporting a result
+
+A defensible report includes the parameter, hypotheses, significance level, test statistic, degrees of freedom where applicable, p-value or critical comparison, effect estimate and a contextual conclusion. State assumptions and limitations.
+
+## 7. Common mistakes
+
+- Confusing \(\alpha\) with the observed p-value.
+- Treating “not significant” as proof of no effect.
+- Choosing the tail after seeing the data.
+- Ignoring effect size and uncertainty.
+- Claiming that statistical significance proves causation.
+
+## 8. Independent practice
+
+1. Write two-sided and right-tailed hypotheses for a claimed mean of 100.
+2. A p-value is 0.07 at \(\alpha=0.05\). State the decision correctly.
+3. Explain Type I and Type II errors in a quality-inspection setting.
+4. Explain why a very small p-value can accompany a practically trivial effect.
