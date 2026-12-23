@@ -105,9 +105,9 @@ export function createScapegoatTreeTrace(
     return 1 + subtreeSize(node.leftId) + subtreeSize(node.rightId);
   }
 
-  function find(key: number): { node: typeof root | undefined; parent: typeof root | undefined; depth: number } {
+  function find(key: number): { node: MutableNode | undefined; parent: MutableNode | undefined; depth: number } {
     let current = getNode(model.rootId);
-    let parent: typeof root | undefined;
+    let parent: MutableNode | undefined;
     let depth = 0;
     while (current) {
       comparisons += 1;
