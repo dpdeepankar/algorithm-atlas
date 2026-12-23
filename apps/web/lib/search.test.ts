@@ -29,7 +29,7 @@ describe("unified curriculum search", () => {
   it("finds statistical course lessons through the shared search index", () => {
     const statsDocuments = buildSearchDocuments(statisticalTechniquesRegistry, []);
     expect(searchDocuments(statsDocuments, "probability")[0]).toMatchObject({ title: "Probability Concepts", kind: "lesson" });
-    expect(searchDocuments(statsDocuments, "ANOVA")[0]?.title).toBe("Analysis of Variance: One-Way Classification");
+    expect(searchDocuments(statsDocuments, "ANOVA")[0]?.title).toBe("One-Way ANOVA: Model, Assumptions and Complete Calculation");
   });
   it("returns no results for empty input and supports result limits", () => {
     expect(searchDocuments(documents, "   ")).toEqual([]);
