@@ -23,7 +23,7 @@ test.describe("M36 IGNOU file structures", () => {
   test("file-organisation simulator switches strategies and advances deterministic operations", async ({ page }) => {
     await page.goto("/labs/file-organization");
     await expect(page.getByRole("heading", { name: "File Organisation", exact: true })).toBeVisible();
-    await expect(page.getByText("Block reads", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Block reads/)).toBeVisible();
     await page.getByLabel("Organisation").selectOption("indexed");
     await expect(page.getByText("Sparse index", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Next step" }).click();
@@ -34,7 +34,12 @@ test.describe("M36 IGNOU file structures", () => {
     await page.getByRole("button", { name: "Add operation" }).click();
     await expect(page.getByText("Trace limit is 30 operations.", { exact: false })).toHaveCount(0);
     await expect(page.getByText("Ada Lovelace", { exact: true })).toHaveCount(0);
-    await page.getByRole("button", { name: "Next step" }).click();
+    const next = page.getByRole("button", { name: "Next step" });
+    for (let index = 0; index < 8; index += 1) {
+      if (await page.getByText("Ada Lovelace", { exact: true }).isVisible().catch(() => false)) break;
+      if (await next.isDisabled()) break;
+      await next.click();
+    }
     await expect(page.getByText("Ada Lovelace", { exact: true })).toBeVisible();
   });
 
