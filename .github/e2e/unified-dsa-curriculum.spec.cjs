@@ -83,4 +83,49 @@ test.describe("Unified DSA curriculum", () => {
     await page.goto("/labs/ignou-skip-list");
     await expect(page).toHaveURL(/\/labs\/skip-list$/);
   });
+
+  test("dynamic programming lab supports step navigation, validation, reconstruction and mobile layout", async ({ page }) => {
+    await page.goto("/labs/dynamic-programming");
+    await expect(page.getByRole("heading", { level: 1, name: "Dynamic Programming: State, Transition and Table" })).toBeVisible();
+
+    const next = page.getByRole("button", { name: "Next state" });
+    const previous = page.getByRole("button", { name: "Previous" });
+    const reset = page.getByRole("button", { name: "Reset" });
+    await expect(previous).toBeDisabled();
+    await expect(page.getByText("0 / 18", { exact: false })).toBeVisible();
+
+    await next.click();
+    await expect(page.getByText("1 / 18", { exact: false })).toBeVisible();
+    await expect(previous).toBeEnabled();
+    await expect(page.getByText(/dp\[1\]\[0\] = 0/)).toBeVisible();
+
+    await next.click();
+    await expect(page.getByText("2 / 18", { exact: false })).toBeVisible();
+    await previous.click();
+    await expect(page.getByText("1 / 18", { exact: false })).toBeVisible();
+
+    const capacity = page.getByRole("spinbutton", { name: "Knapsack capacity" });
+    await capacity.fill("13");
+    await expect(page.getByRole("alert")).toContainText("0 to 12");
+    await expect(next).toBeDisabled();
+    await capacity.fill("5");
+    await expect(page.getByRole("alert")).toHaveCount(0);
+
+    for (let i = 0; i < 17; i += 1) await next.click();
+    await expect(page.getByText("18 / 18", { exact: false })).toBeVisible();
+    await expect(page.getByText(/Optimal value:/)).toContainText("7");
+    await expect(page.getByText(/Selected items:/)).toContainText("A, B");
+
+    await reset.click();
+    await expect(previous).toBeDisabled();
+    await expect(page.getByText("0 / 18", { exact: false })).toBeVisible();
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+
 });
