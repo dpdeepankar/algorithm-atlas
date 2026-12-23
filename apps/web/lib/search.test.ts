@@ -17,7 +17,7 @@ describe("unified curriculum search", () => {
     expect(results[0].kind).toBe("lesson");
     expect(results[0].title).toContain("Arrays");
   });
-  it("searches the expanded curriculum and its new academic concepts", () => {
+  it("searches the expanded curriculum and its additional concepts", () => {
     expect(searchCurriculum(dsaRegistry, catalog, "skip lists").some((item) => item.title === "Skip Lists")).toBe(true);
     expect(searchCurriculum(dsaRegistry, catalog, "indexed sequential files").some((item) => item.title === "Indexed-Sequential Files")).toBe(true);
   });
