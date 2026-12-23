@@ -68,3 +68,11 @@ Compare the measured operation counts as \(U\), \(n\), and bucket sizes vary. Ke
 
 - Willard, “Log-Logarithmic Worst-Case Range Queries Are Possible in Space \(\Theta(N)\),” *Information Processing Letters*, 1983.
 - Open Data Structures, “XFastTrie and YFastTrie”: https://opendatastructures.org/ods-python/13_2_XFastTrie_and_YFastTrie.html
+
+## Numeric prefix-search walkthrough
+
+Use a 4-bit universe (U=16, W=4) and stored keys {0010, 0111, 1010, 1110}. To search for 0110, the X-fast trie binary-searches prefix length. The 2-bit prefix 01 exists because 0111 is stored, while the 3-bit prefix 011 does not. The longest existing prefix is therefore 01. The trie topology and ordered leaf links identify 0111 as the successor and 0010 as the predecessor. The exact prefix membership answers come from the hash table for each depth; the binary search is over prefix lengths, not over the numeric key values.
+
+For a Y-fast illustration, imagine 16 stored keys partitioned into four balanced buckets of about four keys each. The X-fast representative structure stores one representative per bucket, not every key. A query first locates the candidate bucket through the representative trie, then searches within that bucket's balanced tree. If a bucket grows beyond its maintained bound, split it and update the representative structure; if it shrinks below its lower bound, merge or rebalance it. The bucket policy is what keeps local search logarithmic and the representative count proportional to n/W.
+
+The numeric example illustrates routing, not the expected-time theorem. Expected bounds still depend on the hash-table model and the chosen randomised sampling and bucket-maintenance policy.

@@ -137,3 +137,25 @@ describe("M45 NP-completeness reduction depth contract", () => {
     }
   });
 });
+
+
+describe("M46 file, memory, and ordering depth contract", () => {
+  it("contains worked block-I/O, index, memory-aliasing, comparator, and trie traces", () => {
+    const cases = [
+      ["file-concepts-and-organization.mdx", ["Worked block-capacity and scan-cost example", "Cost-model comparison", "index pages are cached"]],
+      ["sequential-and-direct-files.mdx", ["Worked lookup and update traces", "turning slot 8 into a never-used empty slot", "Merge trace for a transaction file"]],
+      ["indexed-sequential-files.mdx", ["Worked sparse-index lookup", "Overflow and maintenance", "Cost accounting"]],
+      ["ds01-memory-representation-and-references.mdx", ["Worked address and aliasing trace", "Lifetime and layout", "dangling reference"]],
+      ["sorting-on-several-keys.mdx", ["Comparator correctness and stability proof", "Duplicate-key trace", "transitivity"]],
+      ["x-fast-and-y-fast-tries.mdx", ["Numeric prefix-search walkthrough", "candidate bucket", "randomised sampling"]],
+    ] as const;
+
+    for (const [filename, required] of cases) {
+      const lessonPath = resolve(process.cwd(), `../../content/courses/dsa/lessons/${filename}`);
+      const source = readFileSync(lessonPath, "utf8");
+      for (const phrase of required) {
+        expect(source, `${filename} is missing: ${phrase}`).toContain(phrase);
+      }
+    }
+  });
+});
