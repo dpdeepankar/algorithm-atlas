@@ -47,6 +47,10 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "ignou-mcs208-u06-traversals": [{ label: "Binary tree recursive and iterative traversals", href: "/labs/ignou-tree-traversals" }, { label: "Binary Search Tree operations", href: "/labs/binary-search-tree" }],
   "ignou-mcs208-u07-avl": [{ label: "AVL insertion", href: "/labs/avl-tree" }],
   "ignou-mcs208-u07-rb-aa": [{ label: "Red-Black Tree", href: "/labs/red-black-tree" }],
+  "ignou-mcs208-u08-graph-models": [{ label: "Breadth-First Search lab", href: "/labs/breadth-first-search" }, { label: "Depth-First Search lab", href: "/labs/depth-first-search" }, { label: "Topological Sort lab", href: "/labs/topological-sort" }, { label: "Strongly Connected Components lab", href: "/labs/strongly-connected-components" }],
+  "ignou-mcs208-u08-shortest-paths": [{ label: "Dijkstra shortest-path lab", href: "/labs/dijkstra" }, { label: "Bellman-Ford shortest-path lab", href: "/labs/bellman-ford" }, { label: "Floyd-Warshall all-pairs lab", href: "/labs/floyd-warshall" }],
+  "ignou-mcs208-u08-mst": [{ label: "Minimum Spanning Tree lab", href: "/labs/minimum-spanning-tree" }],
+  "ignou-mcs208-u08-scc": [{ label: "Strongly Connected Components lab", href: "/labs/strongly-connected-components" }],
 };
 
 function findLesson(params: RouteParams) {
