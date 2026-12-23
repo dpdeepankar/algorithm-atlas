@@ -96,16 +96,23 @@
     {
       "session": 9,
       "track": "Data Structures Programming",
-      "title": "Iterative traversals and BST operations",
-      "milestone": "M30",
+      "title": "Iterative traversals, BST operations and balanced search trees",
+      "milestone": "M31",
       "status": "in-progress",
       "labPath": "/labs/binary-search-tree",
       "lessonIds": [
-        "ignou-mcs208-u06-traversals"
+        "ignou-mcs208-u06-traversals",
+        "ignou-mcs208-u07-avl",
+        "ignou-mcs208-u07-btree-splay",
+        "ignou-mcs208-u07-rb-aa"
       ],
       "reusedLessonIds": [
         "tr04-binary-search-trees",
         "tr05-bst-deletion-and-complexity"
+      ],
+      "relatedLabPaths": [
+        "/labs/avl-tree",
+        "/labs/red-black-tree"
       ]
     },
     {
