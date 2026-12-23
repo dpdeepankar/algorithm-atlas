@@ -70,8 +70,10 @@
         "Applications"
       ],
       "milestone": "M29",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u04-stacks"
+      ]
     },
     {
       "unit": 5,
@@ -88,8 +90,10 @@
         "Deque using arrays and linked lists"
       ],
       "milestone": "M29",
-      "status": "planned",
-      "lessonIds": []
+      "status": "in-progress",
+      "lessonIds": [
+        "ignou-mcs208-u05-queues"
+      ]
     },
     {
       "unit": 6,
