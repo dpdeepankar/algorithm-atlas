@@ -46,7 +46,7 @@ export function IgnouArrayMemoryLab() {
     <div className="container lab-detail-page">
       <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
       <header className="lab-detail-header">
-        <p className="eyebrow">IGNOU MCSL-209 / Data Structures Programming</p>
+        <p className="eyebrow">Data structures practical</p>
         <h1>Array memory and sparse representation</h1>
         <p>Change the matrix and address parameters. Compare row-major and column-major offsets, inspect sparse triplets, and evaluate an array-represented polynomial.</p>
         <div className="lab-complexity"><span><strong>Dense matrix storage</strong>O(rows × columns)</span><span><strong>Sparse triplets</strong>O(non-zero entries)</span></div>
