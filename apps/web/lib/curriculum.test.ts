@@ -31,13 +31,17 @@ describe("DSA curriculum", () => {
       "Unit 4 — Stacks",
       "Unit 5 — Queues",
       "Unit 6 — Trees",
+      "Unit 7 — Advanced Trees",
     ]);
-    expect(ignouRegistry.lessons).toHaveLength(9);
+    expect(ignouRegistry.lessons).toHaveLength(12);
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u03-skip-lists")).toBe("/learn/ignou-mcs-208/unit-3-lists/skip-lists");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u04-stacks")).toBe("/learn/ignou-mcs-208/unit-4-stacks/stacks-and-multiple-stacks");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u05-queues")).toBe("/learn/ignou-mcs-208/unit-5-queues/queues-deques-and-priority-queues");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u06-tree-adt")).toBe("/learn/ignou-mcs-208/unit-6-trees/tree-adt-and-binary-tree-representation");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u06-traversals")).toBe("/learn/ignou-mcs-208/unit-6-trees/recursive-and-iterative-tree-traversals");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u07-avl")).toBe("/learn/ignou-mcs-208/unit-7-advanced-trees/avl-trees-and-rotations");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u07-btree-splay")).toBe("/learn/ignou-mcs-208/unit-7-advanced-trees/b-trees-and-splay-trees");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u07-rb-aa")).toBe("/learn/ignou-mcs-208/unit-7-advanced-trees/red-black-and-aa-trees");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u02-arrays-pointers-structures")).toBe(
       "/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures",
     );
@@ -62,6 +66,9 @@ describe("DSA curriculum", () => {
     expect(labManifest.sessions[8].reusedLessonIds).toContain("tr05-bst-deletion-and-complexity");
     expect(labManifest.sessions[7].labPath).toBe("/labs/ignou-tree-traversals");
     expect(labManifest.sessions[8].labPath).toBe("/labs/binary-search-tree");
+    expect(labManifest.sessions[8].milestone).toBe("M31");
+    expect(labManifest.sessions[8].relatedLabPaths).toEqual(["/labs/avl-tree", "/labs/red-black-tree"]);
+    expect(syllabusMap.units[6].lessonIds).toHaveLength(3);
     expect(labManifest.sessions.filter((session, index) => index !== 0 && index !== 1 && index !== 2 && index !== 3 && index !== 4 && index !== 5 && index !== 6 && index !== 7 && index !== 8 && index !== 10).every((session) => session.status === "planned")).toBe(true);
   });
 
