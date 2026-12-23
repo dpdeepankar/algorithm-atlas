@@ -11,7 +11,7 @@ function permutations(values: number[]): number[][] {
 }
 
 describe("sorting trace engine", () => {
-  it.each(["bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quick-sort"] as const)(
+  it.each(["bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quick-sort", "heap-sort"] as const)(
     "%s sorts values without mutating the caller input",
     (algorithm) => {
       const original = [...input];
@@ -34,7 +34,7 @@ describe("sorting trace engine", () => {
     },
   );
 
-  it.each(["merge-sort", "quick-sort"] as const)("%s handles duplicate, sorted, reverse-sorted, and negative values", (algorithm) => {
+  it.each(["merge-sort", "quick-sort", "heap-sort"] as const)("%s handles duplicate, sorted, reverse-sorted, and negative values", (algorithm) => {
     const cases = [
       [4, 1, 4, -2, 0, 1],
       [1, 2, 3, 4, 5, 6],
