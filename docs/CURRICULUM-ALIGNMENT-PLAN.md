@@ -280,6 +280,8 @@ The curriculum alignment work is complete when:
 
 ### M26 live checkpoint
 
-- PR #46: `feat/pattern-curriculum-index-and-navigation`, previously observed head `ec09081034453cd5127e071d09a3e62ca441aa84`.
-- Pattern index contains 20 unique AP-* IDs and all mapped theory IDs now resolve to published DSA records.
-- CI/Playwright and merge are pending; the exact final head must be rechecked before merge.
+- PR #46 branch: `feat/pattern-curriculum-index-and-navigation`; latest implementation commit before this documentation update: `8360010762f7e73a95238d0998953a698de78bf0`.
+- CI run `51223591955` failed in the pattern contract unit test because four records had fewer than three progressive-practice steps. Lint and typecheck passed; build and Playwright were skipped after the unit-test failure.
+- Corrected progressive practice in `content/algorithmic-patterns/index.json` for AP-PS-03, AP-BS-06, AP-MQ-08 and AP-BM-17. Updated M26 implementation documentation with exact diagnosis and commits.
+- Documentation checkpoint commit: pending; exact final PR head and its CI run must be rechecked before merge.
+- M26 remains open/unmerged. Post-merge audit of all 64 authored MDX lessons, prerequisite DAG, pattern contract, routes/search/progress, theory links and lab mappings remains pending.
