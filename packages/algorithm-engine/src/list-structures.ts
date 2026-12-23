@@ -54,6 +54,7 @@ function relink(model: ListStructureModel, orderedIds: string[]): void {
   const byId = new Map(model.nodes.map((node) => [node.id, node]));
   model.headId = orderedIds[0] ?? null;
   model.tailId = orderedIds.at(-1) ?? null;
+  if (model.kind === "array-list") model.nodes = orderedIds.map((id) => byId.get(id)!);
   orderedIds.forEach((id, index) => {
     const node = byId.get(id)!;
     if (model.kind === "array-list") { node.prevId = null; node.nextId = null; return; }
