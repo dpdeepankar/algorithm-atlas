@@ -27,14 +27,18 @@ The index covers two pointers; sliding windows; prefix sums and difference array
 
 Browser-local progress is not cross-device or account-synchronised. Pattern recognition is not a correctness proof. Complexity fields state broad bounds and must be interpreted with the model and preconditions in each record.
 
-## Exact PR checkpoint
+## Verified merge and final audit (2026-12-23)
 
-- Initial lint correction commit: `8eb646794bfc57927c6d0f9180e576d64c311519` (replaced synchronous effect-based local progress restoration with `useSyncExternalStore`).
-- CI run `51223591955` failed in unit tests, not lint/typecheck. Exact failure: `lib/patterns.test.ts` found four records with fewer than three progressive-practice steps (`AP-PS-03`, `AP-BS-06`, `AP-MQ-08`, `AP-BM-17`).
-- Added missing progressive practice steps to all four records. First content commit: `1a2fb5285c24605ddef61ff57e330561e23d1fb7`; completion commit: `8360010762f7e73a95238d0998953a698de78bf0`.
-- Verified PR head: `6f0955a9bbaa22b100576bf441de01da64a6c824`; base main: `de3e7a17ebd23139d744302b329b5d92454c2827`.
-- CI run `51232727702` completed with lint, typecheck, unit tests, production build and Playwright setup successful; 98 browser tests passed and the new pattern test failed due to an ambiguous locator: `getByLabel("Mastered")` matched both the progressbar and checkbox. Corrected the test to target `getByRole("checkbox", { name: "Mastered" })`.
-- PR #46 remains open and unmerged. Re-run full CI on the corrected head; merge only after successful Playwright using the exact expected head SHA, then verify `merged_at`, squash SHA and main content.
+- PR #46 merged at `2026-12-23T05:15:08Z`; exact PR head `db7d37b30267b772bd5ea1911b65333113fee1e0`; squash merge SHA `5765ba7abe1e7c7b15b76e6c08380a034a13748e`.
+- PR CI run `51251332051` completed successfully. Dependency install, lint, typecheck, unit tests, production build, Playwright setup, Chromium install and browser E2E all passed.
+- Main push CI run `51254413188` completed successfully; its validation job and every listed step, including browser E2E, passed.
+- Main DSA manifest audit: 64 lesson records, 64 published, 0 drafts; module counts `[12,10,12,9,9,12]`; zero missing prerequisite IDs; prerequisite graph acyclic; all 64 published `contentPath` entries resolve to blobs in the main Git tree.
+- Pattern index audit: 20 records, 20 unique stable IDs; every record has all required teaching fields, exactly two worked examples, at least three progressive practice steps, and at least two references to published DSA lessons. No invalid theory IDs.
+- The merged PR adds `/patterns`, primary navigation, client-side search, versioned browser-local progress, registry tests and Playwright coverage. Existing labs are reused through theory links; no duplicate visualizers were added.
+- The CI history includes earlier unit-test and Playwright locator failures. They were corrected on the same feature branch; the final exact-head PR run and main push run both passed.
 
-- CI run `51242104427` on head `c16c0efe84dd3b3fe0ef2b8757c7516cbaefe7dd`: lint, typecheck, unit tests, production build and 98 browser tests passed; the pattern E2E failed at theory navigation because the same `Strings` accessible link appeared three times in the rendered theory links. Corrected the test to select the first exact-name theory link; this does not change application behavior.
-- Corrective test commit: `d69821e62985508ad3ba6bcf8028475b3f3cfd04`. A fresh exact-head CI run is required before merge.
+## Known boundaries
+
+- Progress is local to one browser/device and is not account-synchronised.
+- Pattern recognition is a hypothesis, not a correctness proof; users must establish invariants and preconditions.
+- The final audit validates manifest references and authored-file presence. It does not substitute for a human mathematical review of every lesson's pedagogical depth.
