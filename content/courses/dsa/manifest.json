@@ -234,6 +234,23 @@
         "Direct files",
         "Indexed-sequential files"
       ]
+    },
+    {
+      "id": "dsa-module-11",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "slug": "bitwise-algorithms",
+      "title": "Bitwise Algorithms and Integer Representations",
+      "description": "Reason about fixed-width integer representations, bitwise operators, masks, subset states and their complexity.",
+      "sequence": 3,
+      "level": "Advanced",
+      "topicLabels": [
+        "Binary representation",
+        "Bitwise operators",
+        "Bit masks",
+        "Subset enumeration",
+        "Bitmask dynamic programming"
+      ]
     }
   ],
   "lessons": [
@@ -1831,6 +1848,30 @@
         "dsa-lesson-sequential-direct-files"
       ],
       "contentPath": "courses/dsa/lessons/indexed-sequential-files.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dsa-lesson-bit-manipulation",
+      "courseId": "dsa",
+      "domainId": "dsa-domain-algorithm-design",
+      "moduleId": "dsa-module-11",
+      "slug": "bit-manipulation",
+      "title": "Bit Manipulation: Reasoning with Bits and Compact State",
+      "summary": "Derive fixed-width bit operations, masks, signedness rules, subset enumeration and bitmask DP state-space limits.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "bitwise-operators",
+        "fixed-width-integers",
+        "bitmask-subsets",
+        "bitmask-dp"
+      ],
+      "prerequisiteLessonIds": [
+        "dsa-lesson-f02",
+        "dsa-lesson-f04"
+      ],
+      "contentPath": "courses/dsa/lessons/bit-manipulation.mdx",
       "status": "published"
     }
   ]
