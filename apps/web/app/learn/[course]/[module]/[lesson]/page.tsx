@@ -2,13 +2,13 @@ import { readFileSync } from "node:fs";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, BookOpen, Clock3 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow } from "@/components/ui/primitives";
 import { LessonMarkdown } from "@/components/lesson-markdown";
 import { LessonLearningActions } from "@/components/lesson-learning-actions";
-import { curriculumRegistries, getCurriculumRegistry } from "@/lib/curriculum";
+import { curriculumRegistries, dsaRegistry, getCurriculumRegistry, getLegacyLessonRoute } from "@/lib/curriculum";
 
 type RouteParams = { course: string; module: string; lesson: string };
 
@@ -80,8 +80,15 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<RouteParams> }): Promise<Metadata> {
-  const result = findLesson(await params);
-  return result ? { title: result.lesson.title, description: result.lesson.summary } : {};
+  const routeParams = await params;
+  const legacyRoute = getLegacyLessonRoute(routeParams.course, routeParams.module, routeParams.lesson);
+  if (legacyRoute) redirect(legacyRoute);
+  const result = findLesson(routeParams);
+  if (result) return { title: result.lesson.title, description: result.lesson.summary };
+  const legacyRoute = getLegacyLessonRoute(routeParams.course, routeParams.module, routeParams.lesson);
+  const canonicalSlug = legacyRoute?.split("/").at(-1);
+  const canonicalLesson = dsaRegistry.lessons.find((lesson) => lesson.slug === canonicalSlug);
+  return canonicalLesson ? { title: canonicalLesson.title, description: canonicalLesson.summary } : {};
 }
 
 export default async function LessonPage({ params }: { params: Promise<RouteParams> }) {
@@ -115,8 +122,8 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
   const firstLine = source.split(/\r?\n/, 1)[0];
   const lessonBody = firstLine === "# " + lesson.title ? source.slice(firstLine.length).replace(/^\r?\n+/, "") : source;
   const headings = lessonBody.split("\n").filter((line) => /^##\s+/.test(line)).map((line) => line.replace(/^##\s+/, ""));
-  const courseHref = "/courses/" + routeParams.course;
-  const courseLabel = routeParams.course === "dsa" ? "DSA" : "IGNOU MCS-208";
+  const courseHref = "/courses/dsa";
+  const courseLabel = "DSA";
   const markdownLabLinks = [...lessonBody.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map((match) => ({
     label: match[1].trim().toLowerCase(),
     href: match[2],
