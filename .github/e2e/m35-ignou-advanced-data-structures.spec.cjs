@@ -53,7 +53,7 @@ test.describe("M35 IGNOU advanced data structures", () => {
     expect(reachedLastKey).toBe(true);
     await page.getByLabel("Unsigned key (8-bit)").fill("256");
     await page.getByRole("button", { name: "Add operation" }).click();
-    await expect(page.getByRole("alert")).toContainText("0 to 255");
+    await expect(page.getByText("For an 8-bit trie, enter an integer from 0 to 255.", { exact: true })).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.locator(".binary-trie-canvas")).toBeVisible();
   });
