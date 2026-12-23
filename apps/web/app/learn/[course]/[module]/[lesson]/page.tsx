@@ -58,6 +58,8 @@ const relatedLabs: Record<string, { label: string; href: string }[]> = {
   "ignou-mcs208-u10-hash-functions": [{ label: "Hash Table and Index Mapping lab", href: "/labs/hash-table" }],
   "ignou-mcs208-u10-collisions": [{ label: "Hash Table Collision Resolution lab", href: "/labs/hash-table" }],
   "ignou-mcs208-u10-load-factor": [{ label: "Hash Table Rehashing lab", href: "/labs/hash-table" }],
+  "ignou-mcs208-u11-scapegoat": [{ label: "Scapegoat Tree visualizer", href: "/labs/scapegoat-tree" }],
+  "ignou-mcs208-u11-binary-trie": [{ label: "Binary Trie visualizer", href: "/labs/binary-trie" }, { label: "Character Trie and Prefix Search (reused DSA lab)", href: "/labs/trie" }],
 };
 
 function findLesson(params: RouteParams) {
