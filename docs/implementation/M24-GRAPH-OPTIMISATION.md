@@ -28,7 +28,7 @@ Publish GO01–GO09 as a theory-first sequence for weighted paths and spanning-t
 
 - Manifest validation checks prerequisite references and acyclicity.
 - Published-content validation checks all nine GO MDX files.
-- Curriculum counts expect 52 published and 12 draft lessons; Module 5 has nine published lessons.
+- Curriculum counts after M25 are 64 published and 0 draft lessons; Module 5 has nine published lessons. M24 itself published GO01–GO09 (nine lessons).
 - Browser coverage checks weighted and shortest-path lesson routes, Dijkstra/Bellman-Ford/Floyd-Warshall lab links, MST lesson route and Prim/Kruskal lab links.
 - Existing graph lab correctness tests remain part of CI.
 
