@@ -20,7 +20,7 @@ test.describe("M1 homepage and course navigation", () => {
 
     await navigation.getByText("Courses", { exact: true }).click();
     await navigation.getByRole("link", { name: /Data Structures & Algorithms/ }).click();
-    await expect(page).toHaveURL(/\\/courses\\/dsa$/);
+    await expect(page).toHaveURL((url) => url.pathname === "/courses/dsa");
 
     await page.getByRole("link", { name: "Algorithm Atlas home" }).click();
     await expect(page).toHaveURL(/\/$/);
