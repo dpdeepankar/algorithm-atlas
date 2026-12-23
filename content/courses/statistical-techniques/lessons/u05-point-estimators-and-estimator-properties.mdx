@@ -1,0 +1,94 @@
+# Point Estimators and Their Properties
+
+An estimator is a rule for turning sample data into an estimate of an unknown population quantity. Different estimators can target the same parameter but have different bias and variability.
+
+## 1. Estimator versus estimate
+
+An **estimator** is a random variable or formula, such as \(\bar X\). An **estimate** is the numerical result after a particular sample is observed, such as \(\bar x=18.4\).
+
+For a population mean \(\mu\), the sample mean is:
+
+\[
+\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i.
+\]
+
+For a population proportion \(p\), the sample proportion is:
+
+\[
+\hat p=\frac{X}{n},
+\]
+
+where \(X\) is the number of sampled units with the attribute.
+
+## 2. Unbiasedness
+
+An estimator \(\hat\theta\) is unbiased for \(\theta\) if:
+
+\[
+E(\hat\theta)=\theta.
+\]
+
+The sample mean is unbiased for \(\mu\) under random sampling with finite expectation.
+
+For variance, the denominator matters. The unbiased sample variance is:
+
+\[
+S^2=\frac{\sum_{i=1}^{n}(X_i-\bar X)^2}{n-1}.
+\]
+
+Using \(n\) instead gives a biased estimator of population variance (though it is the maximum-likelihood estimator under normal sampling).
+
+## 3. Consistency
+
+An estimator is consistent if it converges in probability to the target parameter as sample size grows. Informally, larger samples concentrate the estimator near the true value, under the required assumptions.
+
+Unbiasedness at every finite sample size does not automatically imply consistency. Bias can also exist in a consistent estimator if it vanishes as sample size increases.
+
+## 4. Efficiency
+
+Among unbiased estimators of the same parameter under the same model, the one with smaller variance is more efficient. Efficiency comparisons must be made for the same target and model. A low-variance estimator can still be poor if it is biased in a consequential way.
+
+Mean squared error combines variance and squared bias:
+
+\[
+MSE(\hat\theta)=\operatorname{Var}(\hat\theta)+[Bias(\hat\theta)]^2.
+\]
+
+This makes the bias-variance trade-off explicit.
+
+## 5. Worked example
+
+Suppose two unbiased estimators target the same parameter:
+
+\[
+\operatorname{Var}(T_1)=9,\qquad \operatorname{Var}(T_2)=4.
+\]
+
+Both have zero bias, so their MSEs equal their variances. \(T_2\) is more efficient under this comparison because it has lower variance.
+
+Now suppose \(T_3\) has bias 1 and variance 2. Its MSE is \(2+1^2=3\), lower than either unbiased estimator's MSE. This does not make it universally preferable: the bias may matter, and the comparison depends on the loss function and model.
+
+## 6. Choosing an estimator
+
+Ask:
+1. Does it target the parameter of interest?
+2. Is it unbiased or does any bias vanish with sample size?
+3. How variable is it?
+4. Is it consistent under the sampling model?
+5. Is it robust to outliers or model violations?
+6. Can the sampling design support the formula?
+
+## 7. Common mistakes
+
+- Calling a realised estimate an estimator.
+- Assuming unbiased means every estimate equals the parameter.
+- Treating low variance as sufficient without considering bias.
+- Using the sample-variance denominator without explaining why.
+- Claiming consistency merely because sample size is large.
+
+## 8. Independent practice
+
+1. Define estimator and estimate using a sample mean example.
+2. Explain why sample variance uses \(n-1\) for unbiasedness.
+3. Calculate MSE for bias \(-0.5\) and variance 3.
+4. Compare two unbiased estimators with variances 5 and 8.
