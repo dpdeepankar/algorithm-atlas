@@ -1,0 +1,84 @@
+# Strongly Connected Components
+
+A directed graph can contain groups of vertices that can all reach one another, with one-way edges connecting those groups. Strongly connected components make that structure explicit.
+
+## 1. Definition
+
+A strongly connected component (SCC) is a maximal set of vertices (C) such that for every (u,v\in C), a directed path exists from (u) to (v) and from (v) to (u).
+
+- **Strongly connected:** every vertex can reach every other vertex.
+- **Weakly connected:** the graph becomes connected only after ignoring edge directions.
+- **Connected component:** the usual undirected-graph concept.
+
+A single vertex is an SCC even if it has no edges. A self-loop does not create a second vertex or a larger component.
+
+Contract each SCC into one super-vertex and preserve edges between components. The resulting condensation graph is always a DAG. If it contained a directed cycle, the components on that cycle would be mutually reachable and should have been one larger SCC.
+
+## 2. Kosaraju's algorithm
+
+Kosaraju finds all SCCs with two depth-first-search passes.
+
+**Pass 1: finishing order on the original graph**
+
+Run DFS from every undiscovered vertex. Append a vertex only after all its outgoing neighbours have been explored. This is its finishing time/order.
+
+**Transpose the graph**
+
+Reverse every edge. If the original graph contains (u\to v), the transpose contains (v\to u). Vertices remain unchanged.
+
+**Pass 2: DFS in decreasing finishing order**
+
+Visit vertices in reverse finishing order. Start a DFS only from an unassigned vertex. Every vertex reached in that DFS belongs to the same SCC. Mark those vertices assigned before moving to the next root.
+
+The key invariant is that the next unassigned root belongs to a source component in the remaining transpose condensation order. Its DFS cannot cross into a different unassigned SCC.
+
+## 3. Complexity
+
+Both passes inspect every vertex and edge a constant number of times. Constructing the transpose also takes linear time.
+
+- Time: (O(V+E)).
+- Auxiliary space: (O(V+E)) for adjacency, transpose, visited state, finishing order and DFS stack.
+
+The algorithm is not (O(VE)). Re-running a full reachability search independently for every pair of vertices would be much more expensive and unnecessary.
+
+## 4. Worked example
+
+Consider these directed edges:
+
+[
+A\to B,\quad B\to C,\quad C\to A,\quad C\to D,\quad D\to E,\quad E\to D.
+]
+
+Vertices (A,B,C) form one SCC because each can reach the other two. Vertices (D,E) form another SCC. The edge (C\to D) is one-way between components, so it does not merge them.
+
+The condensation graph has two vertices and one edge:
+
+[
+\{A,B,C\}\to\{D,E\}.
+]
+
+It is acyclic, as every condensation graph must be.
+
+## 5. Kosaraju and Tarjan
+
+Tarjan's algorithm also runs in (O(V+E)), but it uses one DFS pass with discovery indices, low-link values and an active stack. Kosaraju is often easier to visualise because its two passes expose the role of finishing order and edge reversal. Tarjan avoids explicitly building the transpose.
+
+Both algorithms require careful handling of disconnected directed graphs, self-loops and isolated vertices.
+
+## 6. Common mistakes
+
+- Using only one DFS tree and treating it as an SCC.
+- Reversing the finishing order incorrectly.
+- Forgetting to reverse every edge for the second pass.
+- Marking vertices only after recursion returns, allowing duplicate visits.
+- Treating one-way reachability as mutual reachability.
+- Ignoring isolated vertices, self-loops or disconnected regions.
+
+## 7. Practical trace
+
+The interactive lab uses Kosaraju's algorithm. Step through the first DFS finishing order, the pass transition, transpose-edge traversal and component assignment. The final component IDs are labels for groups, not a ranking or an ordering of their importance.
+
+## References
+
+- IGNOU BCA_NEW Programme Guide, Version 2.0 (July 2026), MCS-208 Unit 8: Finding Strongly Connected Components.
+- Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, strongly connected components chapter.
