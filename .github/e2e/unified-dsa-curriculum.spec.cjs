@@ -23,6 +23,34 @@ test.describe("Unified DSA curriculum", () => {
     await expect(page.getByRole("link", { name: /Explore the 20 algorithmic patterns/ })).toBeVisible();
   });
 
+
+  test("bit manipulation lesson is published and links to its paired practical", async ({ page }) => {
+    await page.goto("/courses/dsa");
+    await expect(page.getByRole("link", { name: "Bit Manipulation: Reasoning with Bits and Compact State", exact: true })).toBeVisible();
+    await page.goto("/learn/dsa/bitwise-algorithms/bit-manipulation");
+    await expect(page.getByRole("heading", { level: 1, name: "Bit Manipulation: Reasoning with Bits and Compact State" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Bit Manipulation lab" })).toHaveAttribute("href", "/labs/bit-manipulation");
+  });
+
+  test("bit manipulation lab evaluates fixed-width operations and subset states", async ({ page }) => {
+    await page.goto("/labs/bit-manipulation");
+    await expect(page.getByRole("heading", { level: 1, name: "Bit Manipulation" })).toBeVisible();
+    await page.getByLabel("Operation").selectOption("xor");
+    await expect(page.getByText("7 decimal / 00000111 binary")).toBeVisible();
+    await page.getByLabel("Word width").selectOption("32");
+    await page.getByLabel("Unsigned value").fill("2147483648");
+    await page.getByLabel("Operation").selectOption("set-bit");
+    await page.getByLabel("Bit position (LSB = 0)").fill("0");
+    await expect(page.getByText("2147483649 decimal / 10000000000000000000000000000001 binary")).toBeVisible();
+    await expect(page.getByRole("row")).toHaveCount(9);
+    await page.setViewportSize({ width: 375, height: 812 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+
   test("former course and lesson URLs redirect to canonical DSA URLs", async ({ page }) => {
     await page.goto("/courses/ignou-mcs-208");
     await expect(page).toHaveURL(/\/courses\/dsa$/);
