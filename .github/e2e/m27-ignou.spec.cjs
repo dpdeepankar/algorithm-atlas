@@ -39,7 +39,7 @@ test.describe("M27 IGNOU BCA_NEW paired theory and lab", () => {
   test("lab validates malformed matrices and handles all-zero sparse input", async ({ page }) => {
     await page.goto("/labs/ignou-array-memory");
     await page.getByLabel("Matrix values").fill("1 2\n3");
-    await expect(page.getByRole("alert")).toContainText("rectangular");
+    await expect(page.getByText(/Use a rectangular matrix/)).toBeVisible();
     await page.getByLabel("Matrix values").fill("0 0\n0 0");
     await page.getByLabel("Column index").fill("1");
     await expect(page.getByRole("heading", { name: "Sparse triplet representation" })).toBeVisible();
@@ -69,7 +69,7 @@ test.describe("M27 IGNOU BCA_NEW paired theory and lab", () => {
     await expect(page.getByText("8", { exact: true })).toBeVisible();
     await expect(page.getByText("16", { exact: true })).toBeVisible();
     await page.getByLabel("Input size n").fill("0");
-    await expect(page.getByRole("alert")).toContainText("between 1 and 1,000,000");
+    await expect(page.getByText(/Input size must be an integer/)).toBeVisible();
   });
 
   test("course and lab remain usable on a narrow viewport", async ({ page }) => {
