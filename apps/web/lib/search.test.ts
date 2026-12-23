@@ -47,6 +47,10 @@ describe("curriculum search", () => {
     expect(searchCurriculum(ignouRegistry, [], "multiple stacks").some((result) => result.kind === "lesson" && result.title === "Stacks and Multiple Stacks")).toBe(true);
     expect(searchCurriculum(ignouRegistry, [], "circular queues deques").some((result) => result.kind === "lesson" && result.title === "Queues, Circular Queues, Deques and Priority Queues")).toBe(true);
   });
+  it("indexes MCS-208 binary-tree and traversal lessons", () => {
+    expect(searchCurriculum(ignouRegistry, [], "binary tree representation").some((result) => result.kind === "lesson" && result.title === "Tree ADT and Binary Tree Representation")).toBe(true);
+    expect(searchCurriculum(ignouRegistry, [], "iterative level order traversal").some((result) => result.kind === "lesson" && result.title === "Recursive and Iterative Binary Tree Traversals")).toBe(true);
+  });
   it("requires every query token to match the same document", () => {
     expect(searchDocuments(documents, "arrays unicorn")).toEqual([]);
   });
