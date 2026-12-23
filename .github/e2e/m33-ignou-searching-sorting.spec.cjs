@@ -52,7 +52,7 @@ test.describe("M33 IGNOU searching and sorting", () => {
   test("external sort respects memory capacity and merge fan-in", async ({ page }) => {
     await page.goto("/labs/external-sorting");
     await expect(page.getByRole("heading", { level: 1, name: "External Merge Sort" })).toBeVisible();
-    await page.getByRole("combobox", { name: "Memory capacity" }).selectOption("2");
+    await page.getByRole("combobox", { name: "Memory capacity" }).selectOption("4");
     await page.getByRole("combobox", { name: "Merge fan-in" }).selectOption("3");
     await page.getByRole("combobox", { name: "Playback speed" }).selectOption("300");
     await page.getByRole("button", { name: "Play" }).click();
