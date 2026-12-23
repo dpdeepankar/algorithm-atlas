@@ -57,3 +57,11 @@ A linked stack avoids contiguous resizing but adds references and allocation ove
 
 - *Introduction to Algorithms*, Cormen et al., elementary data structures.
 - MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+
+## Linked stacks and sharing one array
+
+A linked stack stores a pointer to its top node. Push allocates a node and links it before the previous top; pop saves the value and successor, advances the top, then frees the removed node. Both operations are (O(1)), subject to allocation cost and successful memory allocation. The trade-off is per-node pointer overhead and non-contiguous storage.
+
+Two stacks can share one array by growing toward each other. Initialise `top1 = -1` and `top2 = capacity`. Stack 1 pushes by incrementing `top1`; stack 2 pushes by decrementing `top2`. The array is full exactly when `top1 + 1 == top2`. This allows the two stacks to borrow unused capacity from one another, unlike splitting the array into two fixed halves.
+
+Do not confuse a stack with a priority queue. A stack removes the most recently inserted item; a priority queue removes the item with the highest or lowest priority according to its ordering contract.
