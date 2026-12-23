@@ -32,5 +32,6 @@ Browser-local progress is not cross-device or account-synchronised. Pattern reco
 - Initial lint correction commit: `8eb646794bfc57927c6d0f9180e576d64c311519` (replaced synchronous effect-based local progress restoration with `useSyncExternalStore`).
 - CI run `51223591955` failed in unit tests, not lint/typecheck. Exact failure: `lib/patterns.test.ts` found four records with fewer than three progressive-practice steps (`AP-PS-03`, `AP-BS-06`, `AP-MQ-08`, `AP-BM-17`).
 - Added missing progressive practice steps to all four records. First content commit: `1a2fb5285c24605ddef61ff57e330561e23d1fb7`; completion commit: `8360010762f7e73a95238d0998953a698de78bf0`.
-- Latest observed PR head: `8360010762f7e73a95238d0998953a698de78bf0`. CI for this exact head must be checked before merge.
-- PR #46 remains open and unmerged. Merge only after successful complete CI including Playwright, using the exact expected head SHA; then verify `merged_at`, squash SHA and main content.
+- Verified PR head: `6f0955a9bbaa22b100576bf441de01da64a6c824`; base main: `de3e7a17ebd23139d744302b329b5d92454c2827`.
+- CI run `51232727702` completed with lint, typecheck, unit tests, production build and Playwright setup successful; 98 browser tests passed and the new pattern test failed due to an ambiguous locator: `getByLabel("Mastered")` matched both the progressbar and checkbox. Corrected the test to target `getByRole("checkbox", { name: "Mastered" })`.
+- PR #46 remains open and unmerged. Re-run full CI on the corrected head; merge only after successful Playwright using the exact expected head SHA, then verify `merged_at`, squash SHA and main content.
