@@ -34,7 +34,7 @@ No new visualizer is introduced by M25. Existing M5.3 string-search lab is relev
 - Unit tests assert six module counts [12,10,12,9,9,12] and total 64.
 - Content pipeline test checks 64 published, zero draft, and existence of authored MDX for every published record.
 - Browser learner-progress expectation updated from 52 to 64.
-- Full lint, typecheck, unit, production build and Playwright CI results are pending for this branch until the workflow completes.
+- Exact PR #45 head `bd1e324e592dbcaea6677ea1c8221d5d33496fe5` passed CI run `51213794040` (lint, typecheck, unit tests, production build, Chromium and browser E2E). PR merged at `2026-12-23T01:55:17Z`; squash merge SHA `de3e7a17ebd23139d744302b329b5d92454c2827`. Main manifest independently verified: 64 published, 0 draft.
 
 ## Boundaries and known limitations
 
