@@ -54,9 +54,9 @@ export function ArrayMemoryLab() {
 
       <section className="lab-workspace surface-card" aria-label="Array memory explorer">
         <div className="lab-workspace-heading"><div><p className="eyebrow">Experiment 1</p><h2>Two-dimensional array layout</h2></div></div>
-        <div className="ignou-lab-controls">
+        <div className="practical-lab-controls">
           <label>Matrix values<textarea aria-label="Matrix values" rows={4} value={matrixSource} onChange={(event) => setMatrixSource(event.target.value)} /></label>
-          <div className="ignou-lab-control-grid">
+          <div className="practical-lab-control-grid">
             <label>Row index<input aria-label="Row index" type="number" min="0" value={row} onChange={(event) => setRow(event.target.value)} /></label>
             <label>Column index<input aria-label="Column index" type="number" min="0" value={column} onChange={(event) => setColumn(event.target.value)} /></label>
             <label>Base address<input aria-label="Base address" type="number" value={base} onChange={(event) => setBase(event.target.value)} /></label>
@@ -66,19 +66,19 @@ export function ArrayMemoryLab() {
         {result.error ? <p className="lab-generation-error" role="alert">{result.error}</p> : null}
         {result.matrix ? (
           <>
-            <div className="ignou-matrix-grid" role="group" aria-label="Matrix cells" style={{ gridTemplateColumns: "repeat(" + result.matrix[0]!.length + ", minmax(72px, 1fr))" }}>
+            <div className="practical-matrix-grid" role="group" aria-label="Matrix cells" style={{ gridTemplateColumns: "repeat(" + result.matrix[0]!.length + ", minmax(72px, 1fr))" }}>
               {result.matrix.map((matrixRow, rowIndex) => matrixRow.map((value, columnIndex) => (
                 <div className={rowIndex === Number(row) && columnIndex === Number(column) ? "is-selected" : ""} key={rowIndex + ":" + columnIndex}>
                   <strong>{value}</strong><small>[{rowIndex},{columnIndex}]</small>
                 </div>
               )))}
             </div>
-            <div className="ignou-address-results">
+            <div className="practical-address-results">
               <div><span>Row-major address</span><strong>{result.rowAddress ?? "Invalid index"}</strong><code>B + (i × columns + j) × width</code></div>
               <div><span>Column-major address</span><strong>{result.columnAddress ?? "Invalid index"}</strong><code>B + (j × rows + i) × width</code></div>
             </div>
             {result.sparse ? (
-              <div className="ignou-sparse-result">
+              <div className="practical-sparse-result">
                 <h3>Sparse triplet representation</h3>
                 <p>Header: {result.sparse.rows} rows, {result.sparse.columns} columns, {result.sparse.nonZeroCount} non-zero values</p>
                 <table><thead><tr><th>Row</th><th>Column</th><th>Value</th></tr></thead><tbody>
@@ -93,18 +93,18 @@ export function ArrayMemoryLab() {
 
       <section className="lab-workspace surface-card" aria-label="Polynomial representation lab">
         <div className="lab-workspace-heading"><div><p className="eyebrow">Experiment 2</p><h2>Polynomial coefficient array</h2></div></div>
-        <div className="ignou-lab-control-grid">
+        <div className="practical-lab-control-grid">
           <label>Coefficients (a₀, a₁, …)<input aria-label="Polynomial coefficients" value={coefficients} onChange={(event) => setCoefficients(event.target.value)} /></label>
           <label>Evaluate at x<input aria-label="Polynomial x value" type="number" value={x} onChange={(event) => setX(event.target.value)} /></label>
         </div>
-        <p className="ignou-polynomial-expression"><strong>P(x) = {result.polynomialText || "Invalid polynomial"}</strong></p>
+        <p className="practical-polynomial-expression"><strong>P(x) = {result.polynomialText || "Invalid polynomial"}</strong></p>
         <p>Array representation: <code>[{result.polynomial.join(", ")}]</code></p>
         <p>Evaluation: <code>P({result.point}) = {result.polynomialValue ?? "Invalid input"}</code></p>
       </section>
 
       <section className="lab-workspace surface-card" aria-label="C programming practical tasks">
         <div className="lab-workspace-heading"><div><p className="eyebrow">C implementation practice</p><h2>Independent implementation tasks</h2></div></div>
-        <ol className="ignou-practical-tasks">
+        <ol className="practical-practical-tasks">
           <li>Write a C function that computes a row-major offset. Pass row count and column count explicitly.</li>
           <li>Read a rectangular matrix and output triplets containing only non-zero values.</li>
           <li>Store polynomial coefficients in ascending exponent order and evaluate using Horner&apos;s method.</li>
