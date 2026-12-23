@@ -117,8 +117,14 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
   const headings = lessonBody.split("\n").filter((line) => /^##\s+/.test(line)).map((line) => line.replace(/^##\s+/, ""));
   const courseHref = "/courses/" + routeParams.course;
   const courseLabel = routeParams.course === "dsa" ? "DSA" : "IGNOU MCS-208";
-  const markdownLabHrefs = new Set([...lessonBody.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map((match) => match[1]));
-  const supplementalLabs = (relatedLabs[lesson.id] ?? []).filter((lab) => !markdownLabHrefs.has(lab.href));
+  const markdownLabLinks = [...lessonBody.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map((match) => ({
+    label: match[1].trim().toLowerCase(),
+    href: match[2],
+  }));
+  const supplementalLabs = (relatedLabs[lesson.id] ?? []).filter((lab) => {
+    const expectedLabel = lab.label.trim().toLowerCase();
+    return !markdownLabLinks.some((link) => link.href === lab.href && (link.label === expectedLabel || link.label === expectedLabel + " lab"));
+  });
 
   return (
     <>
