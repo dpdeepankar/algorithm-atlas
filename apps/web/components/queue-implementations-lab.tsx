@@ -72,7 +72,7 @@ export function QueueImplementationsLab() {
       </header>
       <section className="lab-workspace surface-card" aria-label="Queue ADT simulator">
         <div className="lab-workspace-heading"><div><p className="eyebrow">Representation experiment</p><h2>{LABELS[mode]}</h2></div><span className="lab-step-count">Step {step} / {trace.value?.events.length ?? 0}</span></div>
-        <div className="ignou-lab-control-grid">
+        <div className="practical-lab-control-grid">
           <label>Queue representation<select aria-label="Queue representation" value={mode} onChange={(e) => { const next = e.target.value as QueueMode; setPlaying(false); setStep(0); setMode(next); setOperations(defaults(next)); }}><option value="linear-array-queue">Linear array queue</option><option value="circular-array-queue">Circular array queue</option><option value="circular-linked-queue">Circular linked queue</option><option value="deque">Deque</option><option value="priority-queue">Priority queue</option><option value="multiple-queues">Two queues sharing storage</option></select></label>
           <label>Capacity<input aria-label="Queue capacity" type="number" min="1" max="12" value={capacity} onChange={(e) => setCapacity(e.target.value)} /></label>
           <label>Value<input aria-label="Queue value" value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" /></label>
@@ -102,21 +102,21 @@ export function QueueImplementationsLab() {
         {error || trace.error ? <p className="lab-generation-error" role="alert">{error || trace.error}</p> : null}
 
         {mode === "multiple-queues" ? (
-          <div className="ignou-multiple-queues" role="group" aria-label="Two queues sharing storage">
+          <div className="practical-multiple-queues" role="group" aria-label="Two queues sharing storage">
             {model?.queues.map((queue, index) => <div key={index}><h3>Queue {index}</h3><div>{queue.length ? queue.map((item) => <span key={item.id}>{item.value}</span>) : <em>empty</em>}</div></div>)}
             <p>Shared occupancy: {model?.size ?? 0} / {model?.capacity ?? capacity} slots</p>
           </div>
         ) : mode === "linear-array-queue" || mode === "circular-array-queue" ? (
-          <div className="ignou-queue-slots" role="group" aria-label="Queue array slots">
+          <div className="practical-queue-slots" role="group" aria-label="Queue array slots">
             {model?.slots.map((slot, index) => <div className={slot ? "is-filled" : "is-empty"} key={index}><small>{index}</small><strong>{slot?.value ?? "·"}</strong>{model?.frontIndex === index ? <em>FRONT</em> : null}{model?.rearIndex === index ? <em>REAR</em> : null}</div>)}
           </div>
         ) : mode === "circular-linked-queue" ? (
-          <div className="ignou-queue-linked" role="group" aria-label="Circular linked queue nodes">
+          <div className="practical-queue-linked" role="group" aria-label="Circular linked queue nodes">
             {model?.nodes.length ? model.nodes.map((node) => <div key={node.id}><strong>{node.value}</strong><small>next → {model.nodes.find((item) => item.id === node.nextId)?.value ?? "null"}</small></div>) : <p className="lab-empty-state">The queue is empty.</p>}
             {model?.size ? <p>HEAD: {model.headId} · TAIL: {model.tailId} · tail.next points back to head</p> : null}
           </div>
         ) : (
-          <div className="ignou-queue-items" role="group" aria-label={LABELS[mode] + " contents"}>
+          <div className="practical-queue-items" role="group" aria-label={LABELS[mode] + " contents"}>
             {model?.items.length ? model.items.map((item, index) => <div key={item.id}><small>{mode === "priority-queue" ? "priority " + item.priority : index === 0 ? "FRONT" : index === model.items.length - 1 ? "REAR" : "item"}</small><strong>{item.value}</strong></div>) : <p className="lab-empty-state">The queue is empty.</p>}
           </div>
         )}
@@ -132,7 +132,7 @@ export function QueueImplementationsLab() {
         {complete ? <p className="lab-result-found">Trace complete. FIFO/deque/priority semantics and capacity invariants were checked.</p> : null}
       </section>
       <section className="lab-workspace surface-card"><p className="eyebrow">C implementation practice</p><h2>Implement and defend</h2>
-        <ol className="ignou-practical-tasks">
+        <ol className="practical-practical-tasks">
           <li>Implement a queue using an array and identify the false-overflow condition in a linear queue.</li>
           <li>Implement a circular array queue with modulo index arithmetic and an explicit size or empty/full convention.</li>
           <li>Implement a circular linked queue using a tail pointer whose next reference identifies the front.</li>
