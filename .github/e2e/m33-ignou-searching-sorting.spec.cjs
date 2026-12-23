@@ -62,9 +62,9 @@ test.describe("M33 IGNOU searching and sorting", () => {
 
   test("course page exposes the complete Unit 9 practical set", async ({ page }) => {
     await page.goto("/courses/ignou-mcs-208");
-    await expect(page.getByRole("link", { name: "Open the Linear Search lab" })).toHaveAttribute("href", "/labs/linear-search");
-    await expect(page.getByRole("link", { name: "Open the Heap Sort lab" })).toHaveAttribute("href", "/labs/heap-sort");
-    await expect(page.getByRole("link", { name: "Open the Multi-Key Sorting lab" })).toHaveAttribute("href", "/labs/multi-key-sorting");
-    await expect(page.getByRole("link", { name: "Open the External Sorting lab" })).toHaveAttribute("href", "/labs/external-sorting");
+    await expect(page.getByRole("link", { name: "Linear search" })).toHaveAttribute("href", "/labs/linear-search");
+    await expect(page.getByRole("link", { name: "Heap sort" })).toHaveAttribute("href", "/labs/heap-sort");
+    await expect(page.getByRole("link", { name: "Multi-key sorting" })).toHaveAttribute("href", "/labs/multi-key-sorting");
+    await expect(page.getByRole("link", { name: "External sorting" })).toHaveAttribute("href", "/labs/external-sorting");
   });
 });
