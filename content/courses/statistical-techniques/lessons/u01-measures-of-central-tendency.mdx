@@ -1,0 +1,92 @@
+# Measures of Central Tendency
+
+A measure of centre gives a compact description of a distribution's typical location. No single measure is best in every situation. Choose based on the data scale, distribution shape and question.
+
+## 1. Arithmetic mean
+
+For observations (x_1,\ldots,x_n), the sample mean is
+
+\[
+\bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}.
+\]
+
+For a frequency table with values (x_i) and frequencies (f_i),
+
+\[
+\bar{x}=\frac{\sum f_ix_i}{\sum f_i}.
+\]
+
+The mean uses every value and is algebraically useful. It is sensitive to extreme observations.
+
+**Worked example.** Values are 4, 5, 5, 6, 10. Sum (=30), (n=5), so (ar{x}=30/5=6). If 10 were a data-entry error and should be 100, the mean becomes 24. This sensitivity is a diagnostic, not a defect: the mean reflects the numerical magnitude of all observations.
+
+For grouped data, replace each observation by its class midpoint (m_i):
+
+\[
+\bar{x}_{g}=\frac{\sum f_im_i}{N},\quad N=\sum f_i.
+\]
+
+This is an estimate, not the exact raw-data mean.
+
+## 2. Median
+
+The median is the middle ordered observation. Sort first.
+
+- If (n) is odd, position ((n+1)/2).
+- If (n) is even, average observations at positions (n/2) and (n/2+1).
+
+**Worked example.** For 3, 4, 7, 8, 20, the median is the third value, 7. For 3, 4, 7, 8, the median is ((4+7)/2=5.5).
+
+The median is resistant to extreme magnitudes because it depends on order, not distance. It is often preferred for skewed incomes, waiting times and house prices.
+
+For grouped continuous data, estimate the median by locating the class containing (N/2):
+
+\[
+\tilde{x}=L+\left(\frac{N/2-C}{f}\right)h,
+\]
+
+where (L) is the lower boundary of the median class, (C) is cumulative frequency before that class, (f) is its frequency, and (h) is class width. This assumes observations are approximately uniformly distributed within the median class.
+
+**Worked example.** Classes 0–10, 10–20, 20–30 have frequencies 4, 8, 8. (N=20), so (N/2=10). Cumulative frequencies are 4, 12, 20, so the median class is 10–20. With (L=10,C=4,f=8,h=10): median (=10+[(10-4)/8]\times10=17.5).
+
+## 3. Mode
+
+The mode is the most frequent value. A dataset may have one mode, several modes or no useful mode. It works with nominal categories, where mean and median may not make sense.
+
+For grouped data, the modal class has the largest frequency. A common interpolation estimate is
+
+\[
+\text{Mode}=L+\frac{f_1-f_0}{2f_1-f_0-f_2}h,
+\]
+
+where (f_1) is modal-class frequency, (f_0) preceding frequency and (f_2) following frequency. The formula assumes a smooth local shape; do not treat it as an exact raw-data value.
+
+## 4. Comparing centre measures
+
+Consider 2, 3, 3, 4, 18. Mean (=6), median (=3), mode (=3). The large value pulls the mean upward. Reporting only the mean hides the typical value of most observations.
+
+A rough pattern in a unimodal distribution is:
+- Symmetric: mean, median and mode are close.
+- Right-skewed: mean tends to exceed median.
+- Left-skewed: mean tends to be below median.
+
+These are tendencies, not universal laws for every finite dataset.
+
+## Common errors
+
+- Finding the median before sorting.
+- Using (n) rather than (sum f_i) in a frequency-table denominator.
+- Applying grouped interpolation with class limits instead of boundaries.
+- Reporting a grouped estimate with unjustified precision.
+- Assuming every dataset has exactly one mode.
+- Using the mean for categories coded as arbitrary numbers.
+
+## Independent practice
+
+1. Find mean, median and mode of 2, 4, 4, 5, 10, 15.
+2. Values 1, 2, 3 have frequencies 2, 5, 3. Find the mean.
+3. A grouped table has classes 0–10, 10–20, 20–30 and frequencies 5, 9, 6. Estimate the median.
+4. Explain which centre measure you would report for strongly right-skewed salary data.
+5. Give an example where mode is meaningful but mean is not.
+
+**Answer discipline:** state whether a result is exact from raw data or an estimate from grouped data.

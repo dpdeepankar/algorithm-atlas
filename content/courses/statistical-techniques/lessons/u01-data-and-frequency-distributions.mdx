@@ -1,0 +1,97 @@
+# Data, Variables and Frequency Distributions
+
+## 1. Why classification comes before calculation
+
+Statistics is not a bag of formulas. It is a chain of decisions: define the population, identify what was measured, choose a representation, then calculate. A wrong variable classification can make a perfectly executed calculation meaningless.
+
+A **population** is the complete set of units about which a question is asked. A **sample** is the subset actually observed. A **parameter** describes a population; a **statistic** describes a sample. For example, the true mean waiting time of every customer this month is a parameter, while the mean from 120 sampled customers is a statistic.
+
+Primary data are collected directly for the current purpose. Secondary data were collected earlier for another purpose. Secondary data may be cheaper, but definitions, missingness and collection methods may not match the present question.
+
+## 2. Variables and measurement scales
+
+A **qualitative** variable records a category. A **quantitative** variable records a numerical amount.
+
+- Discrete quantitative variables arise from counts: number of defects, calls or children.
+- Continuous quantitative variables arise from measurement: time, mass or length. A recorded value may be rounded even though the underlying quantity is continuous.
+
+Measurement scales determine which operations are meaningful:
+
+| Scale | Meaning | Example | Meaningful summaries |
+|---|---|---|---|
+| Nominal | Labels, no order | Blood group | Counts, mode |
+| Ordinal | Ordered categories, unequal gaps not guaranteed | Satisfaction rating | Counts, median, percentiles |
+| Interval | Equal differences, arbitrary zero | Celsius temperature | Differences, mean, SD |
+| Ratio | Equal differences and meaningful zero | Duration, mass | All ordinary arithmetic, ratios |
+
+A satisfaction rating of 4 is not automatically twice as much satisfaction as 2. Treating ordinal codes as precise measurements requires justification.
+
+## 3. Frequency distributions
+
+A frequency distribution groups observations and records how often each value or class occurs. For ungrouped data, list each distinct value and its count. For continuous data, grouping can make a large dataset readable, but it loses within-class detail.
+
+For classes, distinguish:
+
+- **Class limits:** stated endpoints, such as 10–19.
+- **Class boundaries:** continuous cut-points, such as 9.5–19.5 when measurements are recorded to the nearest integer.
+- **Class width:** upper boundary minus lower boundary.
+- **Class midpoint:** average of the two boundaries.
+- **Frequency** (f_i): number of observations in the class.
+- **Relative frequency:** (f_i/n).
+- **Cumulative frequency:** running total through the class.
+
+The total frequency must equal the number of observations: (sum f_i=n). Relative frequencies must sum to 1, apart from rounding.
+
+### Worked example
+
+Suppose recorded waiting times (minutes) are grouped as follows:
+
+| Class limits | Boundaries | Midpoint | Frequency | Cumulative frequency |
+|---|---:|---:|---:|---:|
+| 0–4 | -0.5–4.5 | 2 | 3 | 3 |
+| 5–9 | 4.5–9.5 | 7 | 5 | 8 |
+| 10–14 | 9.5–14.5 | 12 | 4 | 12 |
+| 15–19 | 14.5–19.5 | 17 | 2 | 14 |
+
+Total (n=3+5+4+2=14). The relative frequency of 5–9 is (5/14\approx0.3571). Eight observations are at most 9 minutes.
+
+For grouped calculations, the midpoint is used as a representative value. This is an approximation because individual observations inside a class are unknown.
+
+## 4. Choosing a graph
+
+- Bar chart: categories or discrete values; bars are separated.
+- Histogram: continuous grouped data; adjacent classes touch.
+- Frequency polygon: connect class-midpoint frequencies; useful for comparing shapes.
+- Ogive: plot cumulative frequency against class boundaries; useful for approximate medians and percentiles.
+
+If class widths differ, histogram height must be **frequency density** (f_i/w_i), not raw frequency. Otherwise wider classes look artificially dominant. The bar area, not just height, should represent frequency.
+
+## 5. A reliable construction procedure
+
+1. Identify variable type and measurement scale.
+2. Check minimum, maximum and number of observations.
+3. Choose a defensible number of classes and consistent boundaries.
+4. Tally each observation exactly once.
+5. Verify (sum f_i=n).
+6. Compute relative and cumulative frequencies.
+7. Select a graph that matches the variable and purpose.
+8. Label axes, units, class boundaries and totals.
+
+## Common errors and edge cases
+
+- Using overlapping classes such as 0–10 and 10–20 for continuous observations. Define non-overlapping boundaries.
+- Treating a class midpoint as an observed value.
+- Using a histogram for unordered categories.
+- Forgetting unequal-width adjustment.
+- Building a cumulative table in descending order without stating the convention.
+- A class with zero frequency is still part of the scale and may be important for shape.
+
+## Independent practice
+
+1. Classify customer ID, number of retries, temperature, and a 1–5 satisfaction response by variable type and scale.
+2. Convert classes 20–29, 30–39, 40–49 (nearest-unit recording) into continuous boundaries and calculate widths and midpoints.
+3. For frequencies 4, 7, 5, 4, calculate relative and cumulative frequencies.
+4. Explain why a histogram with unequal class widths uses frequency density.
+5. A dataset has 80 observations but the frequency total is 78. Identify the first audit you would perform.
+
+**Self-check:** If the graph type, boundaries and frequency total are defensible, the data representation is ready for summary calculations.

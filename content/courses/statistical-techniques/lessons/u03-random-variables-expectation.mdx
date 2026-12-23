@@ -1,0 +1,69 @@
+# Random Variables, Expectation and Variance
+
+## 1. A random variable is a numerical mapping
+
+A random variable (X) assigns a number to each outcome of a random experiment. It is not the same as the observed value. For two coin tosses, let X be the number of heads. The outcomes HH, HT, TH, TT map to 2, 1, 1, 0.
+
+A **discrete** random variable takes a finite or countably infinite set of values. A **continuous** random variable can take any value in an interval.
+
+## 2. PMF and PDF
+
+For a discrete variable, the probability mass function (PMF) is (p(x)=P(X=x)). It must satisfy (p(x)\ge0) and (sum_xp(x)=1).
+
+For a continuous variable, the probability density function (PDF) (f(x)) is non-negative and integrates to 1. Interval probability is area:
+
+\[
+P(a\le X\le b)=\int_a^bf(x)\,dx.
+\]
+
+For a continuous variable, (P(X=a)=0). Density height is not itself probability; it may even exceed 1 if the interval is narrow.
+
+## 3. Expected value
+
+For discrete X,
+
+\[
+E(X)=\mu=\sum_xxp(x).
+\]
+
+Expectation is a probability-weighted long-run average, not necessarily a value the variable can actually take.
+
+**Worked example.** Let X take 0, 1, 2 with probabilities 0.2, 0.5, 0.3. Then (E(X)=0(0.2)+1(0.5)+2(0.3)=1.1). The value 1.1 is not an outcome, but the average over many repetitions approaches it under the model.
+
+For a function (g(X)), (E[g(X)]=\sum_xg(x)p(x)). In particular, (E(X^2)=\sum_xx^2p(x)).
+
+## 4. Variance and standard deviation
+
+\[
+Var(X)=E[(X-\mu)^2]=E(X^2)-[E(X)]^2.
+\]
+
+For the example, (E(X^2)=0+0.5+4(0.3)=1.7). Variance (=1.7-1.1^2=0.49), SD (=0.7).
+
+Variance is non-negative. SD is in the same unit as X. If (Y=a+bX), then (E(Y)=a+bE(X)) and (Var(Y)=b^2Var(X)).
+
+## 5. Combining random variables
+
+For any X and Y, (E(X+Y)=E(X)+E(Y)), even if they are dependent. For variance,
+
+\[
+Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y).
+\]
+
+If X and Y are independent, covariance is zero and variances add. Do not assume independence merely because variables are separately measured.
+
+## Common errors
+
+- Forgetting the probabilities must sum to 1.
+- Confusing (E(X^2)) with ([E(X)]^2).
+- Reporting variance where SD is requested.
+- Treating a PDF value as a point probability.
+- Adding variances without checking covariance/independence.
+
+## Independent practice
+
+1. Validate probabilities 0.1, 0.4, 0.6 as a PMF.
+2. For X=1,2,3 with probabilities 0.2,0.5,0.3, find mean, variance and SD.
+3. If (Y=5-2X), express its mean and variance using those of X.
+4. Explain why a continuous variable has zero probability at an exact point.
+5. State when variances of two variables can be added directly.

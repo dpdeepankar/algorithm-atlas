@@ -1,0 +1,83 @@
+# Conditional Probability and Independence
+
+## 1. Conditioning changes the information
+
+Conditional probability asks for the probability of event B after learning that A occurred:
+
+\[
+P(B\mid A)=\frac{P(A\cap B)}{P(A)},\quad P(A)>0.
+\]
+
+The condition A becomes the restricted reference set. The denominator is (P(A)), not (P(B)). The order matters: (P(B\mid A)) is generally not equal to (P(A\mid B)).
+
+**Worked example.** A card is drawn from a standard 52-card deck. Let A be “the card is a face card” and B be “the card is a king”. There are 12 face cards, of which 4 are kings. Therefore (P(B\mid A)=4/12=1/3), while (P(A\mid B)=4/4=1).
+
+## 2. Multiplication rule and tree diagrams
+
+Rearranging the conditional formula gives
+
+\[
+P(A\cap B)=P(A)P(B\mid A).
+\]
+
+A tree diagram places first-stage probabilities on the first branches and conditional probabilities on later branches. Multiply along a path; add disjoint paths that represent the requested event.
+
+**Worked example without replacement.** A box has 3 red and 2 blue tokens. Two are drawn. Probability of red then blue is ((3/5)(2/4)=3/10). Probability of blue then red is ((2/5)(3/4)=3/10). Thus probability of one of each colour is (3/10+3/10=3/5). The second-draw probabilities change because the first token is not returned.
+
+With replacement, the composition resets and the draws are independent, assuming random selection.
+
+## 3. Independence
+
+Events A and B are independent when knowing A does not change the probability of B:
+
+\[
+P(B\mid A)=P(B)
+\]
+
+when (P(A)>0). An equivalent condition is
+
+\[
+P(A\cap B)=P(A)P(B).
+\]
+
+Use the product identity to test independence from a probability table.
+
+**Worked example.** Suppose (P(A)=0.4), (P(B)=0.5), and (P(A\cap B)=0.2). Since (0.4\times0.5=0.2), A and B are independent. If the intersection were 0.1, they would be dependent.
+
+## 4. Independence versus disjointness
+
+Disjoint events cannot occur together. Independent events can occur together, and learning one occurred does not change the probability of the other.
+
+If A and B are disjoint, (P(A\cap B)=0). If they were also independent, the product (P(A)P(B)) would have to be zero. Therefore two disjoint events with positive probabilities cannot be independent.
+
+## 5. Total probability and Bayes' rule
+
+If (A_1,\ldots,A_k) partition the sample space, then
+
+\[
+P(B)=\sum_iP(B\mid A_i)P(A_i).
+\]
+
+Bayes' rule reverses conditioning:
+
+\[
+P(A_j\mid B)=\frac{P(B\mid A_j)P(A_j)}{P(B)}.
+\]
+
+**Worked example.** A condition affects 1% of a population. A test has sensitivity 90% and false-positive rate 5%. Then (P(+)=0.90(0.01)+0.05(0.99)=0.0595). The probability a person actually has the condition given a positive result is (0.009/0.0595\approx0.1513), or 15.13%. A positive result is not a 90% chance of disease; the base rate matters.
+
+## Common errors
+
+- Reversing the condition and target event.
+- Multiplying unconditional probabilities when events are dependent.
+- Forgetting to add alternative paths.
+- Treating a test's sensitivity as the posterior probability of disease.
+- Declaring events independent because they look unrelated.
+
+## Independent practice
+
+1. Given (P(A)=0.7,P(B)=0.4,P(A\cap B)=0.28), test independence.
+2. Solve two draws without replacement from 4 green and 3 yellow tokens for probability of two green.
+3. A disease prevalence is 2%, sensitivity 95%, false-positive rate 4%. Find (P(D\mid+)).
+4. Explain the difference between (P(A\mid B)) and (P(B\mid A)).
+5. Construct a tree for a product line with two factories and factory-specific defect rates.

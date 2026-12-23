@@ -1,0 +1,60 @@
+# Binomial and Poisson Distributions
+
+## 1. Binomial model
+
+A binomial variable counts successes in (n) trials. The model requires:
+1. Fixed number (n) of trials.
+2. Two outcomes per trial, success/failure.
+3. Independent trials.
+4. Constant success probability (p).
+
+Then (X\sim Bin(n,p)), with
+
+\[
+P(X=k)={n\choose k}p^k(1-p)^{n-k},\quad k=0,\ldots,n.
+\]
+
+Mean (np); variance (np(1-p)); SD (\sqrt{np(1-p)}).
+
+**Worked example.** A component fails with probability 0.1, independently. For 5 components, probability exactly one failure is (5C1(0.1)(0.9)^4=5(0.1)(0.6561)=0.32805). Probability at most one failure is (P(0)+P(1)=0.9^5+0.32805=0.91854).
+
+The complement is often efficient: (P(X\ge1)=1-P(X=0)).
+
+## 2. Poisson model
+
+A Poisson variable counts events in a fixed interval or region. It is appropriate when events occur independently at a stable average rate and the chance of multiple events in a very small interval is negligible.
+
+\[
+P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\quad k=0,1,\ldots
+\]
+
+Mean and variance are both (\lambda). If the rate is (r) events per minute, then over (t) minutes (\lambda=rt).
+
+**Worked example.** Calls arrive at an average rate of 2 per minute. For a 90-second interval, (lambda=2(1.5)=3). Probability of exactly two calls is (e^{-3}3^2/2\approx0.2240). Probability of no calls is (e^{-3}\approx0.0498).
+
+## 3. Poisson as a binomial approximation
+
+When n is large, p is small and (np) is moderate, Bin(n,p) may be approximated by Poisson((lambda=np)). This is an approximation, not an identity. Use exact binomial when computation is practical or approximation error matters.
+
+## 4. Choosing and checking the model
+
+- Fixed number of independent trials with success/failure: binomial.
+- Event count in a time/space interval with stable rate: Poisson.
+- Sampling without replacement from a small finite population: trials are dependent; hypergeometric may be appropriate.
+- Over-dispersed or clustered counts may violate the Poisson variance=mean assumption.
+
+## Common errors
+
+- Forgetting the combination coefficient.
+- Confusing exactly, at most and at least.
+- Failing to scale Poisson rate with interval duration.
+- Using binomial when success probabilities change between trials.
+- Assuming a Poisson model solely because the data are counts.
+
+## Independent practice
+
+1. For Bin(10,0.2), find mean, variance and (P(X=2)).
+2. For Bin(8,0.1), find (P(X\ge1)) using a complement.
+3. Events occur at rate 4/hour. Find probability of exactly 3 in 30 minutes.
+4. Explain conditions for a Poisson approximation to binomial.
+5. A process has observed count variance much greater than its mean. What model concern arises?

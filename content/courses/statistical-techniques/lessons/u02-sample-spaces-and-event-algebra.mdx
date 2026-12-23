@@ -1,0 +1,67 @@
+# Sample Spaces, Events and Probability Axioms
+
+## 1. Model the experiment
+
+A random experiment has an outcome that is uncertain before the experiment but belongs to a defined set of possibilities. A **trial** is one performance of the experiment. The **sample space** (S) is the set of all possible outcomes. An **event** (A) is a subset of (S).
+
+For one fair coin, (S=\{H,T\}). For two ordered tosses, (S=\{HH,HT,TH,TT\}). “Exactly one head” is (A=\{HT,TH\}). The order matters because HT and TH are distinct outcomes.
+
+A model is only as good as its sample space. If a die is not fair, the six outcomes still form the sample space, but they are not equally likely.
+
+## 2. Event operations
+
+- Complement (A^c): outcomes in (S) that are not in (A).
+- Union (A\cup B): A or B or both.
+- Intersection (A\cap B): both A and B.
+- Mutually exclusive (disjoint): (A\cap B=\varnothing).
+- Exhaustive events: their union is the full sample space.
+
+**Worked example.** For a fair die, let (A=\{2,4,6\}) and (B=\{4,5,6\}). Then (A\cap B=\{4,6\}), (A\cup B=\{2,4,5,6\}), and (A^c=\{1,3,5\}). Thus (P(A)=3/6), (P(B)=3/6), (P(A\cap B)=2/6).
+
+## 3. Probability axioms
+
+A probability assignment obeys:
+
+1. (P(A)\ge0) for every event.
+2. (P(S)=1).
+3. For pairwise disjoint events (A_i), (P(\cup_i A_i)=\sum_iP(A_i)).
+
+Consequences include (P(\varnothing)=0), (0\le P(A)\le1), and
+
+\[
+P(A^c)=1-P(A).
+\]
+
+If all elementary outcomes are equally likely, classical probability is (P(A)=|A|/|S|). Equal likelihood must be part of the model, not an assumption made for convenience.
+
+## 4. Addition rule
+
+For any two events,
+
+\[
+P(A\cup B)=P(A)+P(B)-P(A\cap B).
+\]
+
+The intersection is subtracted because it was counted twice. If events are disjoint, the intersection is zero and probabilities can be added directly.
+
+**Worked example.** In a group, 60% use service A, 35% use service B, and 20% use both. Then (P(A\cup B)=0.60+0.35-0.20=0.75). Therefore 25% use neither, assuming these categories cover the population.
+
+## 5. Complement strategy
+
+“Not”, “at least one” and “none” often suggest a complement. If three independent components each work with probability 0.9, the probability all fail is (0.1^3=0.001). The probability at least one works is (1-0.001=0.999). Independence is essential to multiply the failure probabilities.
+
+## Common traps
+
+- “A or B” usually means inclusive OR, not exclusive OR.
+- Disjoint does not mean independent.
+- A sample space can be finite, countably infinite or continuous.
+- Equally likely outcomes are not implied by symmetry in wording.
+- Do not count ordered outcomes as unordered unless the experiment makes order irrelevant.
+
+## Independent practice
+
+1. Write the sample space for three ordered coin tosses and count outcomes with exactly two heads.
+2. For (P(A)=0.55,P(B)=0.40,P(A\cap B)=0.15), find union and neither.
+3. Give two disjoint events and explain why they cannot be independent if both have positive probability.
+4. A system has two independent components with failure probabilities 0.02 and 0.05. Find the probability both fail and at least one fails.
+5. Explain why a fair die assumption changes the probability model but not the sample space.

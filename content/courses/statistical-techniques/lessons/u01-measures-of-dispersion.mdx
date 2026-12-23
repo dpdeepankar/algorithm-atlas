@@ -1,0 +1,91 @@
+# Measures of Dispersion and Relative Variation
+
+A centre alone cannot describe a distribution. Two classes can have the same mean but very different consistency. Dispersion quantifies how far observations spread around a centre.
+
+## 1. Range and quartiles
+
+\[
+\text{Range}=x_{\max}-x_{\min}.
+\]
+
+Range is easy to calculate but uses only two observations and is highly sensitive to extremes.
+
+Quartiles divide ordered data into four parts. The interquartile range is
+
+\[
+IQR=Q_3-Q_1,
+\]
+
+and the quartile deviation (semi-interquartile range) is (QD=IQR/2). Quartiles are less affected by extreme values than range or variance. Different textbooks/software may use different interpolation conventions for quartiles; state the convention when exact values matter.
+
+The five-number summary is minimum, (Q_1), median, (Q_3), maximum. A box plot visualises it and can flag potential outliers, often using fences (Q_1-1.5IQR) and (Q_3+1.5IQR). A flagged point is not automatically an error.
+
+## 2. Population and sample variance
+
+For a complete population of size (N),
+
+\[
+\sigma^2=\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}.
+\]
+
+For a sample of size (n), the usual unbiased estimator of population variance is
+
+\[
+s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}.
+\]
+
+The (n-1) denominator is Bessel's correction. Because the deviations are measured from the sample mean, one degree of freedom is used in estimating the centre. Dividing by (n) systematically underestimates population variance on average.
+
+A computational identity is
+
+\[
+\sum(x_i-\bar{x})^2=\sum x_i^2-\frac{(\sum x_i)^2}{n}.
+\]
+
+Use it carefully: subtracting large nearly equal numbers can cause numerical cancellation in computer calculations.
+
+## 3. Standard deviation
+
+\[
+\sigma=\sqrt{\sigma^2},\qquad s=\sqrt{s^2}.
+\]
+
+Variance is in squared units; standard deviation returns to the original measurement unit.
+
+**Worked example.** Data: 2, 4, 4, 6. Mean (=4). Deviations: -2, 0, 0, 2. Squared deviations sum to 8. If these four values are the population, variance (=8/4=2), SD (=\sqrt2\approx1.414). If they are a sample, variance (=8/3\approx2.667), SD (\approx1.633). Always identify the denominator from the question.
+
+For a frequency table,
+
+\[
+s^2=\frac{\sum f_i(x_i-\bar{x})^2}{n-1},
+\]
+
+where (x_i) are exact discrete values. For grouped continuous data, use class midpoints and label the answer an estimate.
+
+## 4. Coefficient of variation
+
+\[
+CV=\frac{s}{\bar{x}}\times100\%.
+\]
+
+CV compares relative spread across datasets with different units or different positive means. Example: process A has mean 50 and SD 5, so CV=10%; process B has mean 200 and SD 30, so CV=15%. A has lower relative variation even though its absolute SD is smaller.
+
+CV is not meaningful when the mean is zero or close to zero, and ratio interpretation is generally inappropriate for interval scales with arbitrary zero (such as Celsius temperature). Use comparable populations and definitions.
+
+## 5. Interpretation and audit
+
+- Low SD means values cluster near the mean, not that the process is accurate.
+- High SD can reflect genuine heterogeneity, outliers or data-quality problems.
+- Variance cannot be negative.
+- SD is zero only when all observations are equal.
+- Adding a constant changes the mean but not SD; multiplying by (c) multiplies SD by (|c|) and variance by (c^2).
+
+## Independent practice
+
+1. Find the range and five-number summary of 3, 4, 4, 7, 9, 12, 20.
+2. For 1, 3, 5, calculate population and sample variance and SD.
+3. Explain why sample variance uses (n-1).
+4. Compare CV for means/SDs (40, 4) and (100, 15).
+5. A dataset has mean 0.2 and SD 3. Explain why CV is unstable.
+
+**Presentation:** show deviations, squared deviations, denominator and square root. A bare SD answer is hard to audit.
