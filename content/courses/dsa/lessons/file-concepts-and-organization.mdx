@@ -46,3 +46,19 @@ For \(N\) records and \(b\) records per block, a full scan touches roughly \(\lc
 ## Practical lab
 
 Practise these concepts in the [File Organisation simulator lab](/labs/file-organization).
+
+## Worked block-capacity and scan-cost example
+
+Assume a disk page has 4,096 bytes, a page header and slot directory consume 96 bytes, and each fixed-length record occupies 100 bytes. The usable payload is 4,000 bytes, so the blocking factor is \(b=\lfloor 4000/100\rfloor=40\) records per block. A file of 1,000 records occupies \(\lceil1000/40\rceil=25\) data blocks. A full scan therefore transfers 25 data blocks, ignoring caching, read-ahead and partial final-page effects.
+
+If the file is a heap file and the target is uniformly distributed, a successful linear search examines about \((N+1)/2\) records on average, but block transfers depend on where those records lie and whether pages are already buffered. An unsuccessful search examines all N records and reads all 25 blocks. Do not report 500 record comparisons as 500 disk reads: several records share each page.
+
+## Cost-model comparison
+
+For a sorted file with one key per record, binary search over block separators takes at most \(\lceil\log_2 25\rceil+1\) separator probes under a simple model, followed by a scan of at most one candidate block. This is a block-level estimate; an in-memory directory of separators can reduce physical reads further. A direct file using hashing may locate a home bucket with one expected bucket access, but overflow chains add accesses and range queries remain poor.
+
+For indexed-sequential storage, suppose a sparse index has one entry per data block. The 25-entry index may fit in one index block in this toy example. Lookup reads or consults the index block, follows the selected pointer, and searches the target data block. If the index is cached, the lookup may require only the data-block read. Always state whether index pages are cached before comparing I/O counts.
+
+## Design exercise
+
+For a 10,000-record file with 40 records per block, calculate the data-block count. Compare a full heap scan, a successful uniform heap lookup, and a two-level sparse-index lookup. State the assumptions about index fan-out, caching and overflow. Then explain how the answer changes when the workload shifts from exact lookup to range scans.
