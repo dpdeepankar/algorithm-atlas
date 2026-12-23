@@ -44,7 +44,6 @@ export default function IgnouMcs208CoursePage() {
                     <p className="module-topics">{module.lessonCount} published lessons</p>
                     <ul className="course-lesson-links">
                       {ignouRegistry.getLessonsForModule(module.registryId).filter((lesson) => lesson.status === "published").map((lesson) => {
-                        const parent = ignouRegistry.getModule(lesson.moduleId);
                         return <li key={lesson.id}><Link href={ignouRegistry.getLessonRoute(lesson.id) ?? "#"}>{lesson.title}</Link><span>{lesson.estimatedMinutes} min</span></li>;
                       })}
                     </ul>
