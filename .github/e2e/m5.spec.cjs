@@ -4,7 +4,7 @@ test.describe("M5 interactive algorithm labs", () => {
   test("labs catalogue exposes sorting and searching algorithms", async ({ page }) => {
     await page.goto("/labs");
     await expect(page.getByRole("heading", { level: 1, name: "Interactive algorithm labs" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Sorting" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Sorting", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Searching" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Strings" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Naive substring search/ })).toHaveAttribute("href", "/labs/string-search");
