@@ -117,6 +117,14 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
   const headings = lessonBody.split("\n").filter((line) => /^##\s+/.test(line)).map((line) => line.replace(/^##\s+/, ""));
   const courseHref = "/courses/" + routeParams.course;
   const courseLabel = routeParams.course === "dsa" ? "DSA" : "IGNOU MCS-208";
+  const markdownLabLinks = [...lessonBody.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map((match) => ({
+    label: match[1].trim().toLowerCase(),
+    href: match[2],
+  }));
+  const supplementalLabs = (relatedLabs[lesson.id] ?? []).filter((lab) => {
+    const expectedLabel = lab.label.trim().toLowerCase();
+    return !markdownLabLinks.some((link) => link.href === lab.href && (link.label === expectedLabel || link.label === expectedLabel + " lab"));
+  });
 
   return (
     <>
@@ -151,11 +159,11 @@ export default async function LessonPage({ params }: { params: Promise<RoutePara
             <LessonLearningActions lessonId={lesson.id} />
           </header>
           <LessonMarkdown source={lessonBody} />
-          {relatedLabs[lesson.id] ? (
+          {supplementalLabs.length > 0 ? (
             <section className="lesson-related-labs" aria-labelledby="related-labs-title">
               <h2 id="related-labs-title">Explore in the interactive lab</h2>
               <p>Use the visual trace to test the concept after studying its representation and correctness argument.</p>
-              <div>{relatedLabs[lesson.id]!.map((lab) => <Link className="button-secondary" href={lab.href} key={lab.href}>{lab.label} lab</Link>)}</div>
+              <div>{supplementalLabs.map((lab) => <Link className="button-secondary" href={lab.href} key={lab.href}>{lab.label} lab</Link>)}</div>
             </section>
           ) : null}
           <nav className="lesson-pagination" aria-label="Lesson navigation">

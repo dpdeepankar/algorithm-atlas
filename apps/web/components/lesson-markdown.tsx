@@ -1,14 +1,17 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 function headingId(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 function renderInline(text: string): ReactNode[] {
-  const token = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\\\([^\n]+?\\\))/g;
+  const token = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|\\\([^\n]+?\\\))/g;
   const parts = text.split(token).filter(Boolean);
   return parts.map((part, index) => {
     if (part.startsWith("`") && part.endsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>;
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (link) return <Link key={index} href={link[2]!}>{link[1]}</Link>;
     if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>;
     if (part.startsWith("*") && part.endsWith("*")) return <em key={index}>{part.slice(1, -1)}</em>;
     if (part.startsWith("\\(") && part.endsWith("\\)")) return <code key={index}>{part.slice(2, -2)}</code>;
