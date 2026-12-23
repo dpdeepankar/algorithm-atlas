@@ -188,3 +188,20 @@ test.describe("M5 lesson and lab pairing", () => {
   });
 });
 
+
+test.describe("Independent algorithmic patterns curriculum", () => {
+  test("pattern index supports search, theory navigation and progress persistence", async ({ page }) => {
+    await page.goto("/patterns");
+    await expect(page.getByRole("heading", { name: "Algorithmic Patterns Atlas" })).toBeVisible();
+    await expect(page.getByText("20 stable pattern records")).toBeVisible();
+    const search = page.getByRole("searchbox", { name: "Search patterns" });
+    await search.fill("sliding window");
+    await expect(page.getByRole("heading", { name: "Sliding windows" })).toBeVisible();
+    await page.getByLabel("Mastered").check();
+    await expect(page.getByText("1 of 20 patterns mastered")).toBeVisible();
+    await page.reload();
+    await expect(page.getByText("1 of 20 patterns mastered")).toBeVisible();
+    await page.getByRole("link", { name: "Strings" }).click();
+    await expect(page).toHaveURL(/\/learn\/dsa\//);
+  });
+});
