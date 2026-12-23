@@ -43,6 +43,10 @@ describe("curriculum search", () => {
     const skipResults = searchCurriculum(ignouRegistry, [], "skip lists");
     expect(skipResults.some((result) => result.kind === "lesson" && result.title === "Skip Lists")).toBe(true);
   });
+  it("indexes MCS-208 stack and queue lessons", () => {
+    expect(searchCurriculum(ignouRegistry, [], "multiple stacks").some((result) => result.kind === "lesson" && result.title === "Stacks and Multiple Stacks")).toBe(true);
+    expect(searchCurriculum(ignouRegistry, [], "circular queues deques").some((result) => result.kind === "lesson" && result.title === "Queues, Circular Queues, Deques and Priority Queues")).toBe(true);
+  });
   it("requires every query token to match the same document", () => {
     expect(searchDocuments(documents, "arrays unicorn")).toEqual([]);
   });
