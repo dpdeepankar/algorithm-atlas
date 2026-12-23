@@ -12,11 +12,12 @@ export function IgnouTreeTraversalsLab() {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(650);
-  const [error, setError] = useState("");
   const result = useMemo(() => {
     try {
       if (!values.trim()) throw new Error("Enter at least one comma-separated tree key.");
-      const keys = values.split(",").map((value) => Number(value.trim()));
+      const parts = values.split(",");
+      if (parts.some((value) => !value.trim())) throw new Error("Remove empty entries from the comma-separated tree keys.");
+      const keys = parts.map((value) => Number(value.trim()));
       if (keys.some((value) => !Number.isFinite(value))) throw new Error("Every tree key must be a finite number.");
       const tree = createBinarySearchTreeTrace(keys).finalModel;
       return { trace: createTreeTraversalTrace(tree, order, strategy), error: "" };
@@ -42,7 +43,7 @@ export function IgnouTreeTraversalsLab() {
     return () => window.clearTimeout(timer);
   }, [playing, step, speed, trace]);
 
-  function reset() { setPlaying(false); setStep(0); setError(""); }
+  function reset() { setPlaying(false); setStep(0); }
 
   return (
     <div className="container lab-detail-page">
