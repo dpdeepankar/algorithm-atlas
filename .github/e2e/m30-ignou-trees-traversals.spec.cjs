@@ -20,7 +20,7 @@ test.describe("M30 IGNOU BCA_NEW trees and traversals", () => {
     await expect(page.getByRole("group", { name: "Binary tree nodes" })).toBeVisible();
     await page.getByRole("button", { name: /Play/ }).click();
     await expect(page.getByText(/Visit node 10 in inorder order/)).toBeVisible();
-    await expect(page.getByLabel("Visited node order")).toContainText("10");
+    await expect(page.getByRole("group", { name: "Visited node order" })).toContainText("10");
   });
 
   test("traversal lab supports iterative preorder and level-order queue", async ({ page }) => {
