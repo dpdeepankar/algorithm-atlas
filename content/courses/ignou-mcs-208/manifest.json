@@ -15,7 +15,8 @@
       "mcs208-domain-graphs",
       "mcs208-domain-searching-sorting",
       "mcs208-domain-hashing",
-      "mcs208-domain-advanced-data-structures"
+      "mcs208-domain-advanced-data-structures",
+      "mcs208-domain-file-structures"
     ]
   },
   "domains": [
@@ -107,6 +108,15 @@
       "title": "Advanced data structures",
       "description": "Scapegoat trees, binary tries, X-fast and Y-fast tries, with the ordinary character trie reused from the core DSA curriculum.",
       "sequence": 10,
+      "level": "Advanced"
+    },
+    {
+      "id": "mcs208-domain-file-structures",
+      "courseId": "ignou-mcs-208",
+      "slug": "file-structures",
+      "title": "File structures",
+      "description": "Organise records for sequential, direct and indexed-sequential access; reason about block I/O and update costs.",
+      "sequence": 11,
       "level": "Advanced"
     }
   ],
@@ -318,6 +328,25 @@
         "Binary tries",
         "X-Fast tries",
         "Y-Fast tries"
+      ]
+    },
+    {
+      "id": "mcs208-module-unit-12",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-file-structures",
+      "slug": "unit-12-file-structures",
+      "title": "Unit 12 — File Structures",
+      "description": "Compare sequential, direct and indexed-sequential file organisations for record access and updates.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "File terminology and record layout",
+        "File organisation and access methods",
+        "Sequential files: pile and sorted organisation",
+        "Sequential file operations, advantages and limitations",
+        "Direct file organisation and hashing",
+        "Indexed-sequential organisation",
+        "Static and dynamic indexes"
       ]
     }
   ],
@@ -902,6 +931,74 @@
         "ignou-mcs208-u10-hash-functions"
       ],
       "contentPath": "courses/ignou-mcs-208/lessons/u11-x-fast-and-y-fast-tries.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u12-file-concepts",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-file-structures",
+      "moduleId": "mcs208-module-unit-12",
+      "slug": "file-concepts-and-organization",
+      "title": "File Concepts and Organisation",
+      "summary": "Define fields, records, keys, blocks and file operations, then choose an organisation from access and update requirements.",
+      "sequence": 1,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "mcs208-file-terminology",
+        "mcs208-record-layout",
+        "mcs208-file-organization"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u10-hash-functions",
+        "ignou-mcs208-u09-external"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u12-file-concepts-and-organization.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u12-sequential-direct",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-file-structures",
+      "moduleId": "mcs208-module-unit-12",
+      "slug": "sequential-and-direct-files",
+      "title": "Sequential and Direct File Organisation",
+      "summary": "Compare pile and sorted sequential files, model record updates and log merging, and map direct-file keys to addresses with collision handling.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 80,
+      "conceptIds": [
+        "mcs208-sequential-files",
+        "mcs208-pile-files",
+        "mcs208-sorted-files",
+        "mcs208-direct-files"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u12-file-concepts"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u12-sequential-and-direct-files.mdx",
+      "status": "published"
+    },
+    {
+      "id": "ignou-mcs208-u12-indexed-sequential",
+      "courseId": "ignou-mcs-208",
+      "domainId": "mcs208-domain-file-structures",
+      "moduleId": "mcs208-module-unit-12",
+      "slug": "indexed-sequential-files",
+      "title": "Indexed-Sequential File Organisation",
+      "summary": "Build sparse and hierarchical indexes, distinguish static and dynamic maintenance, and analyse lookup and update trade-offs.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "mcs208-indexed-sequential-files",
+        "mcs208-sparse-index",
+        "mcs208-dynamic-index"
+      ],
+      "prerequisiteLessonIds": [
+        "ignou-mcs208-u12-sequential-direct"
+      ],
+      "contentPath": "courses/ignou-mcs-208/lessons/u12-indexed-sequential-files.mdx",
       "status": "published"
     }
   ]
