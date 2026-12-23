@@ -25,7 +25,7 @@ test.describe("M28 IGNOU BCA_NEW lists and skip lists", () => {
     await page.getByRole("button", { name: "Delete first match" }).click();
     await expect(page.getByText("Press Next or Play to inspect the list state.")).toBeVisible();
     await page.getByRole("button", { name: /Play/ }).click();
-    await expect(page.getByText(/Compare target/)).toBeVisible();
+    await expect(page.getByText(/Insert 15 at logical index/)).toBeVisible();
   });
 
   test("skip-list lab exposes levels and supports search, insert and delete", async ({ page }) => {
