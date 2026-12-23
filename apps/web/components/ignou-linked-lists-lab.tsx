@@ -75,7 +75,7 @@ export function IgnouLinkedListsLab() {
     <div className="container lab-detail-page">
       <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
       <header className="lab-detail-header">
-        <p className="eyebrow">IGNOU MCSL-209 / Data Structures Programming</p>
+        <p className="eyebrow">Data structures practical</p>
         <h1>List representations and pointer operations</h1>
         <p>Keep the same logical list and change its representation. Compare array shifts with pointer rewiring, inspect previous/next references, and verify circular closure.</p>
         <div className="lab-complexity"><span><strong>Array access</strong>O(1)</span><span><strong>Linked-list access</strong>O(n)</span><span><strong>Known-node relink</strong>O(1)</span></div>
