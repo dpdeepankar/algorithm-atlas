@@ -67,10 +67,8 @@ export function createScapegoatTreeTrace(
   }
   operations.forEach((operation) => validateKey(operation.key));
 
-  const root: { id: string; key: number; parentId: string | null; leftId: string | null; rightId: string | null } = {
-    id: "sg-0", key: 0, parentId: null, leftId: null, rightId: null,
-  };
-  const nodes = new Map<string, typeof root>();
+  type MutableNode = { id: string; key: number; parentId: string | null; leftId: string | null; rightId: string | null };
+  const nodes = new Map<string, MutableNode>();
   const model: ScapegoatTreeModel = {
     kind: "scapegoat-tree", rootId: null, nodes: [], size: 0, maxSize: 0,
     alpha, currentKey: null, operation: "none",
@@ -80,7 +78,7 @@ export function createScapegoatTreeTrace(
   let comparisons = 0;
   let writes = 0;
 
-  function getNode(id: string | null): typeof root | undefined {
+  function getNode(id: string | null): MutableNode | undefined {
     return id ? nodes.get(id) : undefined;
   }
 
@@ -122,7 +120,7 @@ export function createScapegoatTreeTrace(
     return { node: undefined, parent, depth };
   }
 
-  function inorder(id: string | null, output: typeof root[] = []): typeof root[] {
+  function inorder(id: string | null, output: MutableNode[] = []): MutableNode[] {
     const node = getNode(id);
     if (!node) return output;
     inorder(node.leftId, output);
@@ -131,9 +129,9 @@ export function createScapegoatTreeTrace(
     return output;
   }
 
-  function rebuild(parent: typeof root | undefined, oldRoot: typeof root): typeof root {
+  function rebuild(parent: MutableNode | undefined, oldRoot: MutableNode): MutableNode {
     const ordered = inorder(oldRoot.id);
-    function build(start: number, end: number, parentId: string | null): typeof root | undefined {
+    function build(start: number, end: number, parentId: string | null): MutableNode | undefined {
       if (start >= end) return undefined;
       const middle = Math.floor((start + end) / 2);
       const node = ordered[middle]!;
@@ -156,7 +154,7 @@ export function createScapegoatTreeTrace(
     return rebuilt;
   }
 
-  function removeNode(node: typeof root): void {
+  function removeNode(node: MutableNode): void {
     if (!node.leftId || !node.rightId) {
       const childId = node.leftId ?? node.rightId;
       const parent = getNode(node.parentId);
