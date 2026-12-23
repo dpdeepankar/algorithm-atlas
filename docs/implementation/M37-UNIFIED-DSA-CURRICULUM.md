@@ -6,17 +6,17 @@
 
 Consolidate all data-structures and algorithms theory and practical work into one course: `dsa`. There are no separate learning tracks, parallel progress models, or duplicate course experiences.
 
-## Architecture
+## Architecture at M37 merge
 
 - One canonical curriculum registry is built from `content/courses/dsa/manifest.json`.
-- The manifest retains the original 64 lesson IDs and adds 11 distinct lessons for topics not already taught in sufficient depth.
+- At M37 merge, the manifest contained 75 lessons across 10 modules and five domains, retaining the original 64 lesson IDs and adding 11 distinct lessons for topics not already taught in sufficient depth.
 - Overlapping topics map to existing canonical lessons. The coverage matrix is maintained in `content/courses/dsa/academic-coverage-map.json`.
 - The independent 20-pattern index remains a companion reference within the DSA experience.
 - Practical exercises are listed in `content/courses/dsa/lab-manifest.json` and link to canonical theory lesson IDs.
 - Former course and lesson URLs redirect to the canonical DSA course.
 - Historical lesson IDs are translated during local progress parsing so completion and bookmarks remain visible.
 
-## Added distinct lessons
+## Added distinct lessons at M37
 
 1. Skip Lists
 2. B-Trees and Splay Trees
@@ -42,13 +42,17 @@ Existing lessons are extended with C array/pointer semantics, structure padding,
 - Former practical URL slugs redirect to neutral practical URLs.
 - Existing local storage schema remains version 1; only known historical IDs are canonicalised, and unknown IDs are retained.
 
-## Validation
+## Validation at M37
 
-Unit tests verify the 75-lesson registry, 10 modules, five domains, coverage-map closure, all 29 lesson aliases, practical-to-lesson references, and progress migration. Playwright covers the unified course page, historical redirects, new lesson routes, neutral practical routes, and search.
+Unit tests verified the 75-lesson registry, 10 modules, five domains, coverage-map closure, all 29 lesson aliases, practical-to-lesson references, and progress migration. Playwright covered the unified course page, historical redirects, new lesson routes, neutral practical routes, and search. M37 exact-head and main-branch CI passed after the final corrections.
 
-## Remaining audit
+## Subsequent M39 addition
 
-- Verify all practical routes against the lab catalogue.
-- Verify all lesson files and prerequisite edges.
-- Inspect copied file-organisation material for notation and formatting.
-- Run full CI on the exact PR head and repair any failures before merge.
+M39 added the published bit-manipulation lesson, its BigInt-backed interactive practical, engine tests and the independent pattern reference AP-BM-17. Current repository baseline is **76 lessons, 11 modules, 13 coverage groups and 19 practicals**. Exact-head and post-merge CI passed.
+
+## Ongoing audit
+
+- M40: inspect lesson depth, correctness, prerequisite order and mastery assessment across all 76 lessons.
+- M41: inspect all practical routes, theory links, state transitions, edge cases, accessibility and mobile behaviour.
+- M42: final curriculum, pattern, navigation, search, progress/bookmark, security and regression audit.
+- Any genuine gap discovered must be addressed in a paired theory/practical milestone when practical work is needed; do not add duplicate lessons or weaken tests.
