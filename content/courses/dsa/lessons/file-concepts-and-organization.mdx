@@ -26,7 +26,7 @@ Create, retrieve/search, insert, update, delete, scan and reorganise/merge are l
 Relative organisation is another address-oriented scheme; indexed files may use one or more indexes. This unit's paired simulator focuses on the four strategies above.
 
 ## Block-I/O mental model
-For \\(N\\) records and \\(b\\) records per block, a full scan touches roughly \\(\\lceil N/b \\rceil\\) blocks. A pile lookup may inspect all (N) records. A sorted file can binary-search block boundary keys, then inspect the selected block. Comparison count and block-I/O count are different: a comparison may require a block read unless cached.
+For \(N\) records and \(b\) records per block, a full scan touches roughly \(\lceil N/b \rceil\) blocks. A pile lookup may inspect all (N) records. A sorted file can binary-search block boundary keys, then inspect the selected block. Comparison count and block-I/O count are different: a comparison may require a block read unless cached.
 
 ## Selection
 - Append-heavy archive with periodic scans: pile organisation.
