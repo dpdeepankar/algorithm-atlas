@@ -158,36 +158,76 @@
       "track": "Algorithms",
       "title": "Linear and binary search",
       "milestone": "M33",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/linear-search",
+      "lessonIds": [
+        "ignou-mcs208-u09-searching"
+      ],
+      "relatedLabPaths": [
+        "/labs/binary-search"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-f08"
+      ],
+      "note": "Repository session index is a proposed learning sequence, not official manual numbering. Official current Section-2 session-wise manual descriptions remain unverified."
     },
     {
       "session": 13,
       "track": "Algorithms",
       "title": "Bubble, selection and insertion sort",
       "milestone": "M33",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/bubble-sort",
+      "lessonIds": [
+        "ignou-mcs208-u09-internal-sorting"
+      ],
+      "relatedLabPaths": [
+        "/labs/selection-sort",
+        "/labs/insertion-sort"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-f09",
+        "dsa-lesson-f10"
+      ],
+      "note": "Repository session index is a proposed learning sequence, not official manual numbering. Official current Section-2 session-wise manual descriptions remain unverified."
     },
     {
       "session": 14,
       "track": "Algorithms",
       "title": "Quick sort and two-way merge sort",
       "milestone": "M33",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/quick-sort",
+      "lessonIds": [
+        "ignou-mcs208-u09-internal-sorting"
+      ],
+      "relatedLabPaths": [
+        "/labs/merge-sort"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-f11",
+        "dsa-lesson-f12"
+      ],
+      "note": "Repository session index is a proposed learning sequence, not official manual numbering. Official current Section-2 session-wise manual descriptions remain unverified."
     },
     {
       "session": 15,
       "track": "Algorithms",
       "title": "Heap sort and priority queues",
       "milestone": "M33",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/heap-sort",
+      "lessonIds": [
+        "ignou-mcs208-u09-internal-sorting"
+      ],
+      "relatedLabPaths": [
+        "/labs/binary-heap"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-tr09",
+        "dsa-lesson-tr10"
+      ],
+      "note": "Repository session index is a proposed learning sequence, not official manual numbering. Official current Section-2 session-wise manual descriptions remain unverified."
     },
     {
       "session": 16,
@@ -276,11 +316,24 @@
     {
       "session": 20,
       "track": "Algorithms",
-      "title": "Integrated algorithm selection and analysis",
+      "title": "Multi-key sorting, external sorting and integrated algorithm selection",
       "milestone": "M33",
-      "status": "planned",
-      "labPath": null,
-      "lessonIds": []
+      "status": "in-progress",
+      "labPath": "/labs/external-sorting",
+      "lessonIds": [
+        "ignou-mcs208-u09-multi-key",
+        "ignou-mcs208-u09-external"
+      ],
+      "relatedLabPaths": [
+        "/labs/multi-key-sorting"
+      ],
+      "reusedLessonIds": [
+        "dsa-lesson-f08",
+        "dsa-lesson-f09",
+        "dsa-lesson-f10",
+        "dsa-lesson-f12"
+      ],
+      "note": "Repository session index is a proposed learning sequence, not official manual numbering. Official current Section-2 session-wise manual descriptions remain unverified."
     }
   ]
 }
