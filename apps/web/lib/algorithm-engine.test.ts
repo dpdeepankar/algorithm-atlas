@@ -1632,7 +1632,7 @@ describe("Multi-key sorting trace engine", () => {
   });
 
   it("rejects duplicate record IDs and duplicate sort fields", () => {
-    expect(() => createMultiKeySortTrace([{ ...DEFAULT_MULTI_KEY_RECORDS[0] }, { ...DEFAULT_MULTI_KEY_RECORDS[0] }])).toThrow(/unique/);
+    expect(() => createMultiKeySortTrace([{ ...DEFAULT_MULTI_KEY_RECORDS[0]! }, { ...DEFAULT_MULTI_KEY_RECORDS[0] }])).toThrow(/unique/);
     expect(() => createMultiKeySortTrace(DEFAULT_MULTI_KEY_RECORDS, [
       { field: "score", direction: "asc" },
       { field: "score", direction: "desc" },
