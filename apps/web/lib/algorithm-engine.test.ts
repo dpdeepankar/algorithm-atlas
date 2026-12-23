@@ -1157,6 +1157,45 @@ describe("hash table lifecycle trace engine", () => {
     expect(() => createHashTableTrace("chaining", operations, 8)).toThrow(/prime/);
     expect(() => createHashTableTrace("linear-probing", Array(41).fill(operations[0]), 7)).toThrow(/1 and 40/);
   });
+
+  it("uses a key-specific coprime step and preserves lookup through tombstones", async () => {
+    const { createHashTableTrace, hashString, hashStringSecondary } = await import("../../../packages/algorithm-engine/src");
+    const first = "collision-a";
+    let second = "collision-b";
+    for (let suffix = 0; hashString(first, 7) !== hashString(second, 7) && suffix < 500; suffix += 1) second = "collision-" + suffix;
+    const stepA = hashStringSecondary(first, 7);
+    const stepB = hashStringSecondary(second, 7);
+    const gcd = (a: number, b: number): number => b === 0 ? a : gcd(b, a % b);
+    expect(stepA).toBeGreaterThanOrEqual(1);
+    expect(stepA).toBeLessThan(7);
+    expect(gcd(stepA, 7)).toBe(1);
+    expect(gcd(stepB, 7)).toBe(1);
+    const trace = createHashTableTrace("double-hashing", [
+      { type: "set", key: first, value: "one" },
+      { type: "set", key: second, value: "two" },
+      { type: "delete", key: first },
+      { type: "get", key: second },
+    ], 7);
+    expect(trace.events.some((event) => event.type === "hash-index" && event.message.includes("secondary step"))).toBe(true);
+    expect(trace.finalModel.strategy).toBe("double-hashing");
+    expect(trace.finalModel.lastResult).toBe("two");
+    expect(trace.finalModel.size).toBe(1);
+    expect(trace.finalModel.tombstones).toBe(1);
+  });
+
+  it("rehashes with double-hash probe sequences and preserves every live entry", async () => {
+    const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
+    const operations = Array.from({ length: 6 }, (_, index) => ({ type: "set" as const, key: "double-" + index, value: "value-" + index }));
+    const trace = createHashTableTrace("double-hashing", operations, 7);
+    expect(trace.events.some((event) => event.type === "resize-table")).toBe(true);
+    expect(trace.finalModel.capacity).toBeGreaterThan(7);
+    expect(trace.finalModel.size).toBe(6);
+    for (let index = 0; index < 6; index += 1) {
+      const lookup = createHashTableTrace("double-hashing", [...operations, { type: "get" as const, key: "double-" + index }], 7);
+      expect(lookup.finalModel.lastResult).toBe("value-" + index);
+    }
+  });
+
   it("preserves slot and occupancy invariants in every emitted snapshot", async () => {
     const { createHashTableTrace } = await import("../../../packages/algorithm-engine/src");
     const operations = [
@@ -1167,7 +1206,7 @@ describe("hash table lifecycle trace engine", () => {
       { type: "delete" as const, key: "b" },
       { type: "set" as const, key: "d", value: "4" },
     ];
-    for (const strategy of ["chaining", "linear-probing"] as const) {
+    for (const strategy of ["chaining", "linear-probing", "double-hashing"] as const) {
       const trace = createHashTableTrace(strategy, operations, 7);
       for (const event of trace.events) {
         const model = event.model;
