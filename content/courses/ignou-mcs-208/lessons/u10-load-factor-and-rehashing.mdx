@@ -1,0 +1,60 @@
+# Load Factor and Rehashing
+
+A hash table's load factor describes how full it is. It influences collision frequency, expected operation cost and when the table should be rebuilt.
+
+## 1. Live load factor
+
+For \(n\) live entries and capacity \(m\),
+
+\[
+\alpha=\frac{n}{m}.
+\]
+
+For separate chaining, \(\alpha\) is the average number of entries per bucket. For open addressing, performance usually degrades as live occupancy approaches one because fewer empty slots remain.
+
+## 2. Used load factor with tombstones
+
+For open addressing, let \(d\) be the number of tombstones. The used occupancy is
+
+\[
+\alpha_{\text{used}}=\frac{n+d}{m}.
+\]
+
+Live load and used load are different. A table may contain few live keys but still have very few genuinely empty slots because of accumulated tombstones.
+
+## 3. Rehashing
+
+Rehashing allocates a new table and reinserts every live key using the new capacity. The index changes because the modulus changes. Copying old slot positions directly is incorrect.
+
+Common maintenance actions:
+- Grow when projected live load exceeds a chosen upper threshold.
+- Clean tombstones at the same capacity when used occupancy is too high.
+- Shrink when live load falls below a separate lower threshold.
+
+Use different growth and shrink thresholds (hysteresis). Otherwise, insertions and deletions near one threshold can trigger repeated grow-shrink cycles.
+
+## 4. Amortized cost
+
+A resize is expensive because it reinserts many entries. Geometric growth spreads that cost over many insertions, giving amortized constant-time insertion under the usual assumptions. Individual operations can still take \(O(n)\) during a rebuild.
+
+Expected \(O(1)\) lookup is conditional on distribution and load factor. Worst-case lookup remains \(O(n)\), whether collisions are handled by chains or probes.
+
+## 5. Practical monitoring
+
+Track at least:
+- live entries and capacity;
+- live load factor;
+- tombstone count and used load factor for open addressing;
+- probe or chain length;
+- resize and cleanup frequency.
+
+Do not use one threshold for every operation. Growth, tombstone cleanup and shrink have different purposes.
+
+## 6. Reused core DSA theory and practical
+
+The DSA core lesson dsa-lesson-ds10 already covers geometric growth, shrink policies, rehashing, tombstone cleanup and amortized costs. The existing hash-table lab visualizes these maintenance events; M34 extends its collision strategy to double hashing.
+
+## References
+
+- IGNOU BCA_NEW Programme Guide, Version 2.0 (July 2026), MCS-208 Unit 10: Load Factor and Rehashing.
+- Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, hashing and amortized analysis.
