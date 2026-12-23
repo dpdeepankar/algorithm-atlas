@@ -68,6 +68,9 @@ describe("DSA curriculum", () => {
     expect(labManifest.sessions[8].labPath).toBe("/labs/binary-search-tree");
     expect(labManifest.sessions[8].milestone).toBe("M31");
     expect(labManifest.sessions[8].relatedLabPaths).toEqual(["/labs/avl-tree", "/labs/red-black-tree"]);
+    expect(labManifest.sessions[8].officialManualSessions).toEqual([13, 14, 19, 20]);
+    expect(labManifest.sessions[8].officialManualSections).toEqual(["1.9 Advanced Trees", "1.12 Advanced Data Structures"]);
+    expect(labManifest.sessions[8].officialManualExercises).toHaveLength(5);
     expect(syllabusMap.units[6].lessonIds).toHaveLength(3);
     expect(labManifest.sessions.filter((session, index) => index !== 0 && index !== 1 && index !== 2 && index !== 3 && index !== 4 && index !== 5 && index !== 6 && index !== 7 && index !== 8 && index !== 10).every((session) => session.status === "planned")).toBe(true);
   });
