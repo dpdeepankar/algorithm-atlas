@@ -65,6 +65,6 @@ test.describe("M33 IGNOU searching and sorting", () => {
     await expect(page.getByRole("link", { name: "Linear search" })).toHaveAttribute("href", "/labs/linear-search");
     await expect(page.getByRole("link", { name: "Heap sort" })).toHaveAttribute("href", "/labs/heap-sort");
     await expect(page.getByRole("link", { name: "Multi-key sorting" })).toHaveAttribute("href", "/labs/multi-key-sorting");
-    await expect(page.getByRole("link", { name: "External sorting" })).toHaveAttribute("href", "/labs/external-sorting");
+    await expect(page.getByRole("link", { name: "External sorting", exact: true })).toHaveAttribute("href", "/labs/external-sorting");
   });
 });
