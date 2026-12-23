@@ -30,7 +30,7 @@ export function BitManipulationLab() {
     } catch {
       return null;
     }
-  }, [value, operand, width, operation, bitIndex, shift, numericValue, numericOperand]);
+  }, [value, width, operation, bitIndex, shift, numericValue, numericOperand]);
   const valueBits = result ? formatUnsignedBits(numericValue, width) : "";
   const operandBits = Number.isSafeInteger(numericOperand) && numericOperand >= 0 && numericOperand < 2 ** width
     ? formatUnsignedBits(numericOperand, width) : "";
@@ -122,7 +122,7 @@ export function BitManipulationLab() {
             </table>
           </div>
         </div>
-        <div className="lab-complexity-note"><strong>Complexity:</strong> fixed-width bitwise operations are O(1) on the word-RAM model. Counting set bits with Kernighan's method takes O(k), where k is the number of set bits. Enumerating subsets takes O(2^n) outputs.</div>
+        <div className="lab-complexity-note"><strong>Complexity:</strong> fixed-width bitwise operations are O(1) on the word-RAM model. Counting set bits with Kernighan&apos;s method takes O(k), where k is the number of set bits. Enumerating subsets takes O(2^n) outputs.</div>
       </section>
     </div>
   );
