@@ -59,7 +59,7 @@ export function IgnouStacksLab() {
     <div className="container lab-detail-page">
       <Link href="/labs" className="course-back-link"><ArrowLeft size={14} aria-hidden="true" /> All labs</Link>
       <header className="lab-detail-header">
-        <p className="eyebrow">IGNOU MCSL-209 / Data Structures Programming</p>
+        <p className="eyebrow">Data structures practical</p>
         <h1>Stack ADT and multiple stacks</h1>
         <p>Inspect LIFO behaviour, compare array and linked implementations, and see how two stacks can share one array while growing toward each other.</p>
         <div className="lab-complexity"><span><strong>Push / pop / peek</strong>O(1)</span><span><strong>Array stack space</strong>O(capacity)</span><span><strong>Linked stack space</strong>O(n)</span></div>
