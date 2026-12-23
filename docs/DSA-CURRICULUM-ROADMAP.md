@@ -2,7 +2,7 @@
 
 ## Course structure
 
-Algorithm Atlas has one Data Structures and Algorithms course, one recommended learning sequence, and one progress model. The curriculum currently contains 75 published lessons across 10 modules and five learning domains. The independent 20-pattern index is a companion reference, not a second course.
+Algorithm Atlas has one Data Structures and Algorithms course, one recommended learning sequence, and one progress model. The curriculum currently contains 76 published lessons across 11 modules and five learning domains. The independent 20-pattern index is a companion reference, not a second course.
 
 ## Learning domains
 
@@ -24,6 +24,7 @@ Algorithm Atlas has one Data Structures and Algorithms course, one recommended l
 8. Integer and prefix tries
 9. Sorting at scale
 10. File organisation and indexing
+11. Bitwise algorithms and integer representations
 
 ## Coverage principles
 
@@ -43,7 +44,7 @@ Canonical lessons also cover C arrays and pointers, structure layout, sparse mat
 
 ## Practical work
 
-Interactive practicals cover array memory, complexity analysis, list representations, skip lists, stack and queue implementations, tree traversals, advanced tree structures, searching, sorting, hashing, graph algorithms, and file organisation. Each practical record links to canonical lesson IDs in `content/courses/dsa/lab-manifest.json`.
+Interactive practicals cover array memory, complexity analysis, list representations, skip lists, stack and queue implementations, tree traversals, advanced tree structures, searching, sorting, hashing, graph algorithms, file organisation, and bit manipulation. Each practical record links to canonical lesson IDs in `content/courses/dsa/lab-manifest.json`.
 
 ## Quality gates
 
