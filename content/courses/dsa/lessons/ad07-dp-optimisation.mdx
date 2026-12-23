@@ -1,25 +1,35 @@
 # Dynamic Programming Optimisation
 
-## Optimise after proving the state
+## Optimise only after proving the state
 
-Space reduction is valid only if discarded states cannot be read later. Rolling arrays apply when dependencies occupy a bounded frontier. Advanced optimisations require additional mathematical preconditions.
+Optimisation is a consequence of dependency analysis, not a substitute for it. First establish the state meaning, recurrence, base cases and correctness proof. Then inspect which earlier values each transition reads. A state can be discarded only when no future transition or requested reconstruction needs it.
 
 ## Worked example 1: rolling edit-distance rows
 
-Each edit-distance cell reads the previous row at j and j−1 and the current row at j−1. Keep two rows: time remains O(mn), storage falls from O(mn) to O(n). If an edit script is required, retain reconstruction information or use a divide-and-conquer reconstruction method.
+For edit distance, dp[i][j] reads the previous row at j and j−1 and the current row at j−1. Keep a previous row and a current row. The time remains O(mn), while value-table storage falls from O(mn) to O(n) when the shorter string is used as the column dimension. Initialise the first row, reset the current row's first cell for each iteration, and swap row references only after the current row is complete.
+
+If an edit script is required, two rows alone are insufficient to reconstruct all choices. Retain parent information or use a divide-and-conquer reconstruction method such as Hirschberg's algorithm. State the output requirement before claiming the space reduction.
 
 ## Worked example 2: 0/1 knapsack
 
-Each item layer reads only the previous layer. A single capacity array updated downward preserves that dependency and reduces storage to O(W), with O(nW) time. Updating upward changes the recurrence and is incorrect for 0/1 items.
+The full recurrence reads only the previous item layer, so a one-dimensional capacity array is enough for the optimum value. For each item, update capacities from W down to its weight. This preserves the previous-layer dependency and reduces storage to O(W), while time remains O(nW). Updating upward changes the recurrence because the current item can be reused within its own layer.
 
-## Further techniques
+A value-only O(W) implementation does not automatically retain the chosen item set. Reconstruction needs parent decisions, a second structure, or recomputation. The memory claim must include that metadata when the output requires a witness.
 
-Bitset DP packs Boolean states into machine words. Divide-and-conquer and Knuth optimisations require monotonicity or quadrangle-inequality conditions; they are not generic accelerators. State the exact precondition before applying one.
+## More advanced optimisation families
+
+Bitset DP packs Boolean states into machine words and can process several logical states per word operation. Its speedup depends on the machine-word model, shift costs, and the exact transition; it does not turn every DP into constant time.
+
+Divide-and-conquer DP optimisation typically relies on monotonicity of optimal split points. Knuth optimisation requires a specific quadrangle-inequality / monotone-optimum structure. Neither is a generic acceleration switch. State the recurrence and prove the required property before applying either technique. If the precondition is unknown or false, the optimisation is unjustified.
 
 ## Correctness and failure modes
 
-Prove the dependency frontier and update order. Account for reconstruction metadata. Common errors include rolling away needed parents, accidentally reusing an item, and applying specialised optimisations without proving their assumptions.
+For a rolling array, identify the dependency frontier and prove the update order preserves every value before it is overwritten. Test the smallest dimensions, impossible states, duplicate values, ties, and boundary capacities. Common errors include rolling away needed parents, resetting a row incorrectly, accidental item reuse, and applying specialised optimisations without proving their assumptions.
 
-## Assessment and references
+## Assessment
 
-Derive a safe update order, explain reconstruction requirements, and test an optimisation's preconditions. References: CLRS; CP-Algorithms, DP optimisations; AtCoder Educational DP.
+For a given recurrence, list the exact predecessor cells for one state. Derive a safe in-place update order or explain why none is safe. Compare full-table and rolling-space memory, including reconstruction metadata. Give a counterexample to an invalid loop direction and state the mathematical precondition for any advanced optimisation you propose.
+
+## References
+
+CLRS, *Introduction to Algorithms*; CP-Algorithms, Dynamic Programming Optimisations; AtCoder Educational DP Contest.
