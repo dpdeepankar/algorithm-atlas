@@ -34,8 +34,9 @@ describe("DSA curriculum", () => {
       "Unit 7 — Advanced Trees",
       "Unit 8 — Graphs",
       "Unit 9 — Searching and Sorting",
+      "Unit 10 — Hashing",
     ]);
-    expect(ignouRegistry.lessons).toHaveLength(20);
+    expect(ignouRegistry.lessons).toHaveLength(23);
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u03-skip-lists")).toBe("/learn/ignou-mcs-208/unit-3-lists/skip-lists");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u04-stacks")).toBe("/learn/ignou-mcs-208/unit-4-stacks/stacks-and-multiple-stacks");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u05-queues")).toBe("/learn/ignou-mcs-208/unit-5-queues/queues-deques-and-priority-queues");
@@ -52,6 +53,9 @@ describe("DSA curriculum", () => {
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-internal-sorting")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/internal-sorting-algorithms");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-multi-key")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/sorting-on-several-keys");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u09-external")).toBe("/learn/ignou-mcs-208/unit-9-searching-and-sorting/external-sorting-algorithms");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u10-hash-functions")).toBe("/learn/ignou-mcs-208/unit-10-hashing/hash-functions-and-index-mapping");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u10-collisions")).toBe("/learn/ignou-mcs-208/unit-10-hashing/collision-resolution-and-double-hashing");
+    expect(ignouRegistry.getLessonRoute("ignou-mcs208-u10-load-factor")).toBe("/learn/ignou-mcs-208/unit-10-hashing/load-factor-and-rehashing");
     expect(ignouRegistry.getLessonRoute("ignou-mcs208-u02-arrays-pointers-structures")).toBe(
       "/learn/ignou-mcs-208/unit-2-arrays-pointers-and-structures/arrays-pointers-and-structures",
     );
@@ -99,7 +103,11 @@ describe("DSA curriculum", () => {
     expect(labManifest.sessions[13]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/quick-sort" });
     expect(labManifest.sessions[14]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/heap-sort" });
     expect(labManifest.sessions[19]).toMatchObject({ milestone: "M33", status: "in-progress", labPath: "/labs/external-sorting" });
-    expect(labManifest.sessions.filter((session) => session.status === "planned").map((session) => session.session)).toEqual([10]);
+    expect(syllabusMap.units[9].lessonIds).toHaveLength(3);
+    expect(syllabusMap.units[9].reusedLessonIds).toEqual(["dsa-lesson-ds08", "dsa-lesson-ds09", "dsa-lesson-ds10"]);
+    expect(syllabusMap.units[9].reusedLessonIds?.every((id) => dsaRegistry.lessons.some((lesson) => lesson.id === id)) ?? false).toBe(true);
+    expect(labManifest.sessions[9]).toMatchObject({ milestone: "M34", status: "in-progress", labPath: "/labs/hash-table" });
+    expect(labManifest.sessions.filter((session) => session.status === "planned").map((session) => session.session)).toEqual([]);
   });
 
   it("keeps the original DSA route namespace unchanged", () => {
