@@ -20,6 +20,12 @@ test.describe("Statistical Techniques PYQ question bank", () => {
     await expect(page.getByText(/IGNOU|BCA|BCS-040|semester|university|board/i)).toHaveCount(0);
   });
 
+  test("formula reference uses the shared mathematical renderer", async ({ page }) => {
+    await page.goto("/courses/statistical-techniques/formula-reference");
+    await expect(page.getByRole("heading", { level: 1, name: /Statistical Formula Reference/ })).toBeVisible();
+    await expect(page.locator("mjx-container").first()).toBeVisible({ timeout: 15000 });
+  });
+
   test("question bank remains usable at a narrow viewport", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/courses/statistical-techniques/question-bank");
