@@ -9,7 +9,7 @@ import { binomialProbability, calculateSummaryStatistics, poissonProbability, si
 
 type Tool = "summary" | "binomial" | "poisson" | "interval" | "regression";
 const toolNames: Record<Tool, string> = { summary: "Descriptive statistics", binomial: "Binomial probability", poisson: "Poisson probability", interval: "Mean confidence interval (z)", regression: "Simple linear regression" };
-const parseNumbers = (value: string) => value.split(/[\\s,;]+/).filter(Boolean).map(Number);
+const parseNumbers = (value: string) => value.split(/[\\s,;]+/).filter(Boolean).map(Number);\nconst parseScalar = (value: string, label: string) => { if (value.trim() === "") throw new RangeError(`${label} is required.`); return Number(value); };
 const format = (value: number) => Number.isFinite(value) ? value.toLocaleString(undefined, { maximumFractionDigits: 6 }) : "Not defined";
 
 export default function StatisticalCalculatorsPage() {
@@ -21,9 +21,9 @@ export default function StatisticalCalculatorsPage() {
   const result = useMemo(() => {
     try {
       if (tool === "summary") { const value = calculateSummaryStatistics(parseNumbers(observations)); return { lines: [["Observations", String(value.count)], ["Mean", format(value.mean)], ["Population variance", format(value.populationVariance)], ["Sample variance", format(value.sampleVariance ?? Number.NaN)], ["Population SD", format(value.populationStandardDeviation)], ["Sample SD", format(value.sampleStandardDeviation ?? Number.NaN)], ["Minimum / maximum", `${format(value.min)} / ${format(value.max)}`]] as string[][], error: "" }; }
-      if (tool === "binomial") return { lines: [["P(X = k)", format(binomialProbability(Number(n), Number(k), Number(p)))], ["Mean np", format(Number(n) * Number(p))], ["Variance np(1−p)", format(Number(n) * Number(p) * (1 - Number(p)))]] as string[][], error: "" };
-      if (tool === "poisson") return { lines: [["P(X = k)", format(poissonProbability(Number(lambda), Number(k)))], ["Mean", format(Number(lambda))], ["Variance", format(Number(lambda))]] as string[][], error: "" };
-      if (tool === "interval") { const value = zConfidenceInterval(Number(mean), Number(sd), Number(n), Number(confidence)); return { lines: [["Standard error", format(value.standardError)], ["Critical z", format(value.criticalValue)], ["Margin of error", format(value.marginOfError)], ["Lower bound", format(value.lower)], ["Upper bound", format(value.upper)]] as string[][], error: "" }; }
+      if (tool === "binomial") return { lines: [["P(X = k)", format(binomialProbability(parseScalar(n, "n"), parseScalar(k, "k"), parseScalar(p, "p")))], ["Mean np", format(parseScalar(n, "n") * parseScalar(p, "p"))], ["Variance np(1−p)", format(parseScalar(n, "n") * parseScalar(p, "p") * (1 - parseScalar(p, "p")))]] as string[][], error: "" };
+      if (tool === "poisson") return { lines: [["P(X = k)", format(poissonProbability(parseScalar(lambda, "λ"), parseScalar(k, "k")))], ["Mean", format(Number(lambda))], ["Variance", format(Number(lambda))]] as string[][], error: "" };
+      if (tool === "interval") { const value = zConfidenceInterval(parseScalar(mean, "Mean"), parseScalar(sd, "σ"), parseScalar(n, "Sample size"), parseScalar(confidence, "Confidence level")); return { lines: [["Standard error", format(value.standardError)], ["Critical z", format(value.criticalValue)], ["Margin of error", format(value.marginOfError)], ["Lower bound", format(value.lower)], ["Upper bound", format(value.upper)]] as string[][], error: "" }; }
       const value = simpleLinearRegression(parseNumbers(xValues), parseNumbers(yValues)); return { lines: [["Slope", format(value.slope)], ["Intercept", format(value.intercept)], ["R²", format(value.rSquared)], ["Predictions", value.predictions.map(format).join(", ")], ["Residuals", value.residuals.map(format).join(", ")]] as string[][], error: "" };
     } catch (error) { return { lines: [] as string[][], error: error instanceof Error ? error.message : "Unable to calculate with these inputs." }; }
   }, [tool, observations, n, k, p, lambda, mean, sd, confidence, xValues, yValues]);
