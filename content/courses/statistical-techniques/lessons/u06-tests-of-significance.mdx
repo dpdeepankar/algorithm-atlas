@@ -1,31 +1,102 @@
 # Tests of Significance
 
-A significance test evaluates whether sample evidence is inconsistent with a null hypothesis H₀. H₁ describes the difference or direction of interest. Choose α before examining the result. The p-value is the probability, assuming H₀ and the model, of a result at least as extreme as observed. Reject H₀ when p≤α; otherwise fail to reject. Failure to reject is not proof that H₀ is true.
+A factory wants to know whether a new process has changed the average fill volume. A sample cannot prove the answer with certainty, but a significance test gives a controlled way to judge how surprising the sample would be under a reference claim.
 
-## Errors and tails
-Type I error rejects a true H₀; its probability is controlled by α. Type II error fails to reject a false H₀; probability β. Power=1−β. Choose left-, right- or two-tailed tests from the research question, not from the observed direction.
+## What you will learn
 
-## One-sample mean
-Known σ: z=(x̄−μ₀)/(σ/√n). Unknown σ under normality: t=(x̄−μ₀)/(s/√n), df=n−1.
+You will explain the null and alternative hypotheses, choose a significance level and test direction, interpret a p-value, distinguish statistical from practical importance, and report a defensible conclusion.
 
-## Difference between two means
-For independent samples with known variances, z=(x̄₁−x̄₂−Δ₀)/√(σ₁²/n₁+σ₂²/n₂). With unknown variances, Welch's t is generally suitable for unequal variances; pooled t requires equal-variance assumptions. For paired data, analyse within-pair differences.
+## 1. The two hypotheses
 
-## Variance test
-For a normal population, χ²=(n−1)s²/σ₀² follows chi-square with n−1 df under H₀:σ²=σ₀². This test is sensitive to non-normality.
+The **null hypothesis** H₀ is the reference claim used to calculate what results would look like if there were no effect or difference of interest. The **alternative hypothesis** H₁ describes the departure we want to investigate.
 
-## Example structure
-For n=25,x̄=52,s=5, testing H₀:μ=50 against H₁:μ≠50 gives t=(52−50)/(5/√25)=2, df=24. Compare |t| with the two-tailed critical value or calculate p, then state the contextual decision.
+For a population mean μ and reference value μ₀:
+- Two-sided: H₀: μ = μ₀; H₁: μ ≠ μ₀.
+- Right-sided: H₀: μ ≤ μ₀; H₁: μ > μ₀.
+- Left-sided: H₀: μ ≥ μ₀; H₁: μ < μ₀.
 
-## Exam answer template
-State H₀/H₁; α and tail; test and assumptions; statistic and df; critical value or p-value; decision and contextual interpretation.
+Choose the direction from the research question before looking at the sample result. Changing the direction after seeing the data makes the false-positive risk larger than the stated level.
 
-## Common errors
-Choosing tails after seeing data; confusing α and p; saying accept H₀; ignoring paired design; omitting assumptions and df.
+## 2. Significance level and p-value
 
-## Practice
-1. Write hypotheses for greater-than and not-equal claims.
-2. Explain Type I and II errors in inspection.
-3. Perform a one-sample t test from summary data.
-4. Choose pooled, Welch or paired procedure for study designs.
-5. Set up a chi-square variance test.
+The **significance level** α is chosen before the test. It is the maximum long-run probability of a Type I error under the model. Common choices include 0.05 and 0.01.
+
+The **p-value** is the probability, assuming H₀ and the statistical model are correct, of getting a test statistic at least as extreme as the observed one in the direction or directions specified by H₁.
+
+Decision rule: reject H₀ when p ≤ α. Otherwise, fail to reject H₀. Failing to reject is not proof that H₀ is true.
+
+A p-value is not the probability that H₀ is true, not the probability that the result happened “by chance”, and not a measure of effect size.
+
+## 3. Worked examples
+
+### Example 1: A basic decision
+
+A test reports p = 0.032. The team selected α = 0.05 before collecting data. What is the decision?
+
+1. Compare the p-value with α: 0.032 < 0.05.
+2. The p-value is at or below the threshold.
+3. Reject H₀ at the 5% significance level.
+
+**Meaning:** The data provide statistically significant evidence against the null model at the 5% level. This does not tell us whether the effect is large or useful.
+
+### Example 2: A result that is not significant
+
+A second test reports p = 0.08 with α = 0.05.
+
+1. Compare: 0.08 > 0.05.
+2. The result does not cross the preselected rejection threshold.
+3. The correct decision is to fail to reject H₀.
+
+**Meaning:** The sample does not provide enough evidence to reject the null at the 5% level. It does not prove that the null is true or that the effect is zero.
+
+### Example 3: Statistical versus practical importance
+
+A very large survey estimates that a new page layout reduces average load time by 0.02 seconds, with p = 0.001.
+
+1. Since p = 0.001 is below α = 0.05, the result is statistically significant.
+2. The estimated reduction is only 0.02 seconds.
+3. The team must compare that change with user experience, operational cost and measurement uncertainty.
+
+**Meaning:** A small p-value can accompany a tiny effect. Statistical evidence and practical value are separate questions.
+
+## 4. Type I and Type II errors
+
+A Type I error occurs when we reject a true H₀. Its probability is controlled by α under the model. A Type II error occurs when we fail to reject a false H₀; its probability is β. **Power** is 1 − β, the probability of detecting a specified real effect under the assumptions.
+
+Power depends on effect size, sample size, variability, significance level and study design. Reducing α usually makes rejection harder and can reduce power if everything else stays the same.
+
+## 5. One-tailed and two-tailed tests
+
+A one-tailed test investigates a difference in one preselected direction. A two-tailed test investigates a difference in either direction. Choose the tail from the real question, not from the sign of the observed result.
+
+## 6. How to report a test
+
+State the parameter and hypotheses, significance level, tail, test statistic, degrees of freedom if relevant, p-value or critical comparison, estimated effect and a contextual conclusion. Mention assumptions and limitations. Do not report only “significant” or “not significant”.
+
+## 7. Common mistakes
+
+- Choosing a one-tailed test after seeing the data.
+- Treating p as the probability H₀ is true.
+- Saying “accept H₀” when the test is not significant.
+- Treating statistical significance as practical importance or proof of causation.
+- Omitting the effect estimate and assumptions.
+
+## 8. Independent practice
+
+1. Write two-sided hypotheses for a population mean claimed to be 100.
+2. A test gives p = 0.07 and α = 0.05. State the decision.
+3. A test gives p = 0.004 and α = 0.01. State the decision.
+4. Explain Type I and Type II errors in a quality-inspection process.
+5. Explain why a small p-value does not prove that an effect is important.
+
+### Worked answer checks
+
+1. H₀: μ = 100; H₁: μ ≠ 100.
+2. Since 0.07 > 0.05, fail to reject H₀.
+3. Since 0.004 < 0.01, reject H₀ at the 1% level.
+4. Type I: reject the claim that the process meets the standard when it actually does. Type II: fail to detect a process that actually misses the standard.
+5. The p-value measures how incompatible the data are with the null model, not the size or value of the effect. A tiny effect can be detected with a very large sample.
+
+## Key takeaway
+
+A significance test compares data with a preselected null model. The p-value is conditional on that model, and the decision must be reported with effect size, assumptions and context.
