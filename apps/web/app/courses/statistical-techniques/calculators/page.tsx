@@ -88,6 +88,22 @@ export default function StatisticalCalculatorsPage() {
         const value = stratifiedSampleAllocation(parseNumbers(populationSizes), parseNumbers(stratumSds), parseScalar(sampleSize, "Sample size"));
         return { lines: [["Proportional allocation", list(value.proportional)], ["Neyman allocation (equal costs)", list(value.neyman)], ["Allocated sample total", String(value.neyman.reduce((sum, item) => sum + item, 0))]] as string[][], error: "" };
       }
+      if (tool === "timeSeries") {
+        const values = parseNumbers(timeSeriesObservations);
+        const moving = timeSeriesMovingAverages(values, parseScalar(movingWindow, "Moving-average window"));
+        const trend = linearTimeTrend(values);
+        const smoothing = simpleExponentialSmoothing(values, parseScalar(smoothingAlpha, "Smoothing constant α"));
+        const metrics = forecastErrorMetrics(values.slice(1), smoothing.forecasts);
+        return { lines: [
+          ["Trailing moving averages (centred period: value)", moving.map((point) => `P${point.centerIndex + 1}: ${format(point.average)}`).join(" · ")],
+          ["Linear trend", `Ŷ = ${format(trend.intercept)} + ${format(trend.slope)}t`],
+          ["Next-period trend estimate", format(trend.nextForecast)],
+          ["Simple smoothing final level / next forecast", format(smoothing.levels[smoothing.levels.length - 1])],
+          ["One-step smoothing MAE", format(metrics.mae)],
+          ["One-step smoothing RMSE", format(metrics.rmse)],
+          ["One-step smoothing mean error (bias)", format(metrics.meanError)],
+        ] as string[][], error: "" };
+      }
       const value = simpleLinearRegression(parseNumbers(xValues), parseNumbers(yValues));
       return { lines: [["Slope", format(value.slope)], ["Intercept", format(value.intercept)], ["R²", format(value.rSquared)], ["Predictions", list(value.predictions)], ["Residuals", list(value.residuals)]] as string[][], error: "" };
     } catch (error) {
