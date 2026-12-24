@@ -61,6 +61,9 @@ describe("statistical calculation primitives", () => {
     expect(value.neyman).toEqual([305, 24, 73, 98]);
     expect(value.proportional.reduce((sum, item) => sum + item, 0)).toBe(500);
     expect(value.neyman.reduce((sum, item) => sum + item, 0)).toBe(500);
+    const capped = stratifiedSampleAllocation([100, 900], [100, 1], 500);
+    expect(capped.neyman).toEqual([100, 400]);
+    expect(capped.neyman.every((allocation, index) => allocation <= [100, 900][index])).toBe(true);
     expect(() => stratifiedSampleAllocation([100, 50], [10], 20)).toThrow(/one standard deviation/);
     expect(() => stratifiedSampleAllocation([100, 50], [10, -1], 20)).toThrow(/non-negative/);
   });
