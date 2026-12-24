@@ -1,0 +1,30 @@
+# Statistical Process Control: Control Charts, Capability and Acceptance Sampling
+
+## Three different decisions
+Statistical process control (SPC) asks whether a process is predictable over time. Capability asks whether a stable process fits specifications. Acceptance sampling makes a lot-level decision from a sample. An accepted lot is not necessarily defect-free. Control limits describe process behaviour; specification limits are external requirements.
+
+## Variable charts
+For rational subgroups, X-bar charts monitor subgroup means and R charts monitor ranges:
+X-bar limits = X-double-bar ± A2 R-bar.
+R limits = D3 R-bar to D4 R-bar.
+Constants depend on subgroup size and must come from the supplied table. A negative R lower limit is set to zero.
+
+### Worked example
+Five subgroup means are 10.2, 9.8, 10.1, 10.4, 9.5; ranges are 1.2, 0.8, 1.0, 1.4, 1.1. Thus X-double-bar=10 and R-bar=1.1. For n=5, use A2=.577, D3=0, D4=2.114. X-bar limits=10±.577(1.1)=[9.3653,10.6347]. R limits=[0,2.3254]. Inspect both charts and run patterns; points inside limits alone do not prove stability.
+
+## Attribute charts
+p monitors fraction defective (varying n allowed); np monitors number defective (usually fixed n); c monitors defect count at constant opportunity; u monitors defects per unit when opportunity varies. One unit may contain several defects, so defective units and defects are not interchangeable.
+
+For constant n, p-chart limits are p-bar ± 3 sqrt[p-bar(1-p-bar)/n], truncated to [0,1]. Example: 40 defectives in 2000 inspected gives p-bar=.02. At n=100, SE=sqrt(.02×.98/100)=.014; UCL=.062 and LCL=0. A sample fraction .08 signals investigation, not a known cause.
+
+## Capability
+Cp=(USL-LSL)/(6 sigma). Cpk=min[(USL-mu)/(3 sigma),(mu-LSL)/(3 sigma)]. Example: LSL=90, USL=110, mu=104, sigma=2 gives Cp=1.667 and Cpk=min(1,2.333)=1. Stability and a defensible distribution model are prerequisites. Cp hides off-centre operation; Cpk exposes it.
+
+## Acceptance sampling
+A single plan (n,c) accepts when observed defectives d≤c. For (50,2), accept at d=0,1,2. Under a binomial approximation, P(accept)=sum[x=0..c] C(n,x)p^x(1-p)^(n-x); for a finite lot sampled without replacement, hypergeometric probabilities are exact. Producer's risk is rejecting acceptable quality; consumer's risk is accepting rejectable quality.
+
+## Practice
+1. Select p/np/c/u for four data scenarios.
+2. Recalculate X-bar limits for R-bar=1.5.
+3. Calculate Cp and Cpk for LSL=40, USL=70, mu=62, sigma=4.
+4. Explain why capability follows stability analysis.

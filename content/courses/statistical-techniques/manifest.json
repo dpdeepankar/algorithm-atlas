@@ -1172,6 +1172,118 @@
       ],
       "contentPath": "courses/statistical-techniques/lessons/u10-time-series-trend-seasonality-forecasting.mdx",
       "status": "published"
+    },
+    {
+      "id": "stat-lesson-u11-control-charts-capability",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-applied",
+      "moduleId": "stat-module-11",
+      "slug": "u11-control-charts-capability-and-acceptance-sampling",
+      "title": "Statistical Process Control: Control Charts, Capability and Acceptance Sampling",
+      "summary": "## Three different decisions",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "stat-u11-c01",
+        "stat-u11-c02",
+        "stat-u11-c03",
+        "stat-u11-c04",
+        "stat-u11-c05",
+        "stat-u11-c06",
+        "stat-u11-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u11",
+        "stat-lesson-u01-dispersion",
+        "stat-lesson-u03"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u11-control-charts-capability-and-acceptance-sampling.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u12-srs-fpc-systematic",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-sampling",
+      "moduleId": "stat-module-12",
+      "slug": "u12-srs-finite-population-correction-and-systematic-design",
+      "title": "Simple Random Sampling: Estimation, Finite-Population Correction and Systematic Design",
+      "summary": "## Frame and error",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "stat-u12-c01",
+        "stat-u12-c02",
+        "stat-u12-c03",
+        "stat-u12-c04",
+        "stat-u12-c05",
+        "stat-u12-c06",
+        "stat-u12-c07",
+        "stat-u12-c08"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u12",
+        "stat-lesson-u01-dispersion"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u12-srs-finite-population-correction-and-systematic-design.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u13-stratified-estimation",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-sampling",
+      "moduleId": "stat-module-13",
+      "slug": "u13-stratified-allocation-weighted-estimation-and-variance",
+      "title": "Stratified Sampling: Allocation, Weighted Estimation and Precision",
+      "summary": "## Construction",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "stat-u13-c01",
+        "stat-u13-c02",
+        "stat-u13-c03",
+        "stat-u13-c04",
+        "stat-u13-c05",
+        "stat-u13-c06",
+        "stat-u13-c07"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u13",
+        "stat-lesson-u12-srs-fpc-systematic"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u13-stratified-allocation-weighted-estimation-and-variance.mdx",
+      "status": "published"
+    },
+    {
+      "id": "stat-lesson-u14-cluster-multistage",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-sampling",
+      "moduleId": "stat-module-14",
+      "slug": "u14-cluster-multistage-estimation-design-effect",
+      "title": "Cluster and Multistage Sampling: Estimation, Weights and Design Effect",
+      "summary": "## Cluster versus strata",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "stat-u14-c01",
+        "stat-u14-c02",
+        "stat-u14-c03",
+        "stat-u14-c04",
+        "stat-u14-c05",
+        "stat-u14-c06",
+        "stat-u14-c07",
+        "stat-u14-c08"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u14",
+        "stat-lesson-u12-srs-fpc-systematic",
+        "stat-lesson-u13-stratified-estimation"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u14-cluster-multistage-estimation-design-effect.mdx",
+      "status": "published"
     }
   ]
 }

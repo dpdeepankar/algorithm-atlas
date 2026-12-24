@@ -1,0 +1,27 @@
+# Cluster and Multistage Sampling: Estimation, Weights and Design Effect
+
+## Cluster versus strata
+Stratified sampling draws from every stratum; cluster sampling selects only some clusters. Stratification often gains precision when units within strata are similar and strata differ. Clustering can reduce travel and frame costs, but units within clusters may be correlated.
+
+One-stage cluster sampling observes all elements in selected clusters. Two-stage sampling selects clusters, then samples elements inside them. Multistage designs add further levels such as state → district → school → student.
+
+## Two-stage estimation
+Suppose M clusters exist; select m by SRSWOR. Cluster i has N_i elements and within-cluster sample mean y-bar_i. Estimate its total as t-hat_i=N_i y-bar_i. Under equal-probability cluster selection, estimate population total as T-hat=(M/m) sum sampled t-hat_i. Divide by known population element count N for a mean.
+
+### Worked example
+M=20 schools; select m=4. Enrolments and sample means: (100,70),(80,65),(120,75),(100,68). Estimated cluster totals: 7000,5200,9000,6800; sum=28000. T-hat=(20/4)×28000=140000. If N=2000, estimated mean=70. Unequal cluster selection probabilities require probability weights, not M/m.
+
+## Inclusion weights
+For multistage selection, overall inclusion probability is the product of conditional stage probabilities. Base weight is its reciprocal. Example: district .2, school conditional .5, student conditional .1 gives probability .01 and weight 100. Nonresponse and calibration adjustments are separate steps.
+
+## Design effect
+For equal cluster size b and intracluster correlation rho, a common approximation is DEFF≈1+(b-1)rho. With b=20,rho=.10, DEFF≈2.9; effective sample size≈n/2.9. This is an approximation; unequal cluster sizes, weights and few clusters change the result. More clusters with fewer observations per cluster often provide more independent information.
+
+## Failure modes
+Do not treat clustered observations as independent, use M/m for unequal-probability designs, ignore cluster sizes, or report an SRS standard error for a complex design.
+
+## Practice
+1. Calculate two-stage expansion from supplied cluster totals.
+2. Calculate base weights from three stage probabilities.
+3. For b=15,rho=.08,n=600 calculate DEFF and effective n.
+4. Explain why more clusters may beat more respondents in the same clusters.
