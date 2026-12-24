@@ -1,29 +1,101 @@
 # Probability Concepts
 
-Probability quantifies uncertainty under a stated model; it does not guarantee an individual outcome.
+A support team wants to estimate the chance that the next customer call will need escalation. Probability gives a disciplined way to describe uncertainty. It does not tell us exactly what the next call will do.
 
-## Experiments, sample spaces and events
-A random experiment has an uncertain outcome. A trial is one performance. The sample space S contains all possible outcomes. An event is a subset of S. Complement Aᶜ means not A; A∪B means A or B (or both); A∩B means both. Mutually exclusive events have empty intersection.
+## What you will learn
 
-## Probability rules
-For equally likely outcomes P(A)=|A|/|S|. Always 0≤P(A)≤1 and P(S)=1. Complement: P(Aᶜ)=1−P(A). Addition: P(A∪B)=P(A)+P(B)−P(A∩B). For disjoint events the intersection is zero. Conditional probability P(B|A)=P(A∩B)/P(A). Multiplication: P(A∩B)=P(A)P(B|A). Independence means P(A∩B)=P(A)P(B), or P(B|A)=P(B) when defined.
+You will explain probability in plain language, identify a random experiment and its outcomes, calculate simple probabilities, and check whether a probability model is reasonable.
 
-Mutually exclusive and independent are different. Two positive-probability mutually exclusive events cannot be independent.
+## 1. What probability means
 
-## Worked examples
-For a fair die, A={even} and B={greater than 3}. P(A)=1/2, P(B)=1/2, P(A∩B)=2/6=1/3. Thus P(A∪B)=1/2+1/2−1/3=2/3.
+A **random experiment** is a process whose exact result is not known in advance, even though we know the possible results. One performance is a **trial**. The result of a trial is an **outcome**. The complete set of possible outcomes is the **sample space**, written as S. An **event** is a collection of outcomes we care about.
 
-A bag has 3 red and 2 blue balls. Two draws without replacement: P(two reds)=3/5×2/4=3/10. The draws are dependent because the first draw changes the bag.
+Probability is a number from 0 to 1. Zero means impossible under the model; one means certain under the model. A value such as 0.25 means a 25% chance in the long-run model, not a promise that one event in every four trials must occur.
 
-## Problem-solving sequence
-Define S; translate words into events; check equally likely outcomes; identify union/intersection/complement/conditional wording; test disjointness and independence separately; calculate and verify the answer lies between zero and one.
+For equally likely outcomes, the classical rule is:
 
-## Common errors
-Adding overlapping events without subtracting intersection; assuming independence because events differ; ignoring without-replacement dependence; reversing P(A|B) and P(B|A); assuming outcomes are equally likely without evidence.
+\[
+P(A)=\frac{\text{number of outcomes in event A}}{\text{number of outcomes in S}}
+\]
 
-## Practice
-1. Write the sample space for two coin tosses and find exactly one head.
-2. Given P(A)=0.6, P(B)=0.5, P(A∩B)=0.2, calculate union, complement and conditional probability.
-3. Distinguish mutually exclusive from independent events.
-4. Solve a two-draw problem without replacement using a tree diagram.
-5. Explain how conditioning changes the sample space.
+Here P means probability and A is the event. This shortcut is valid only when the outcomes in S are equally likely.
+
+## 2. Events and their language
+
+- **A or B**, written A ∪ B, means A happens, B happens, or both happen.
+- **A and B**, written A ∩ B, means both happen in the same trial.
+- **Not A**, written Aᶜ, means A does not happen.
+- **Disjoint events** cannot happen together, so their intersection is empty.
+
+The complement rule is P(Aᶜ) = 1 − P(A). The addition rule is P(A ∪ B) = P(A) + P(B) − P(A ∩ B). We subtract the overlap because it was counted twice.
+
+## 3. Worked examples
+
+### Example 1: A tiny fair-coin model
+
+A fair coin is tossed once. What is the probability of heads?
+
+1. The sample space is S = {heads, tails}.
+2. The event A = {heads} contains one outcome.
+3. Both outcomes are equally likely because the coin is assumed fair.
+4. P(A) = 1/2 = 0.5 = 50%.
+
+**Meaning:** In this model, heads has probability 50%. One toss can still produce tails. The word fair is an assumption about the coin, not a result of the calculation.
+
+### Example 2: A service desk
+
+Out of 100 recent tickets, 28 were escalated. If these tickets are treated as a representative set of equally weighted observations, what is the observed escalation proportion?
+
+1. Favourable observations = 28 escalated tickets.
+2. Total observations = 100 tickets.
+3. Observed proportion = 28/100 = 0.28.
+4. Convert to a percentage: 0.28 × 100 = 28%.
+
+**Meaning:** The observed escalation rate in this set is 28%. Using it as the probability for a future ticket assumes the recent tickets are representative and the process has not changed. If the ticket mix changes, this estimate may no longer be useful.
+
+### Example 3: Two events on a die
+
+A fair six-sided die is rolled. Let A mean an even number and B mean a number greater than 3. Find P(A ∪ B).
+
+1. S = {1, 2, 3, 4, 5, 6}; A = {2, 4, 6}; B = {4, 5, 6}.
+2. A ∩ B = {4, 6}, so P(A) = 3/6, P(B) = 3/6 and P(A ∩ B) = 2/6.
+3. Use the addition rule: P(A ∪ B) = 3/6 + 3/6 − 2/6.
+4. Therefore P(A ∪ B) = 4/6 = 2/3 ≈ 0.667.
+
+**Meaning:** Four of the six possible results satisfy at least one condition. The overlap {4, 6} must not be counted twice.
+
+## 4. How to choose a probability method
+
+If every outcome is equally likely and the sample space is manageable, count favourable outcomes and divide by the total. If the question says **not**, check whether the complement is easier. If it says **A or B**, use the addition rule and check for overlap. If it says **A and B**, you will need an intersection or a multiplication rule, developed in the later lesson on conditional probability.
+
+Do not use the equally-likely shortcut for biased coins, unequal customer groups, or outcomes with different selection chances. In those cases, use the actual probabilities or a model that reflects the selection process.
+
+## 5. Common mistakes
+
+- Treating probability as a guarantee for the next trial.
+- Assuming all outcomes are equally likely because they are listed together.
+- Adding P(A) and P(B) without subtracting their overlap.
+- Confusing an observed sample proportion with a known population probability.
+- Reporting 0.28 as 0.28% instead of 28%.
+
+## 6. Independent practice
+
+Try each question before reading its worked check.
+
+1. A fair die is rolled. Find the probability of getting a 5.
+2. A fair die is rolled. Find the probability of not getting a 1.
+3. In 80 sampled requests, 12 timed out. Calculate the observed timeout proportion and percentage.
+4. For a fair die, A = {1, 2, 3} and B = {3, 4}. Find P(A ∪ B).
+5. Explain why a 30% probability does not mean that exactly 3 of the next 10 trials must succeed.
+
+### Worked answer checks
+
+1. One favourable result out of six: P(5) = 1/6 ≈ 0.167.
+2. Five outcomes are not 1: P(not 1) = 5/6 ≈ 0.833. Equivalently, 1 − 1/6 = 5/6.
+3. 12/80 = 0.15. As a percentage, 0.15 × 100 = 15%.
+4. A ∪ B = {1, 2, 3, 4}. Therefore P(A ∪ B) = 4/6 = 2/3. The shared outcome 3 is counted once.
+5. Probability describes uncertainty over repeated comparable trials. It does not force a particular pattern in a small group of ten. The result could be 1, 3, 5 or another number of successes.
+
+## Key takeaway
+
+Probability is a number attached to an event under a clearly stated model. Define the outcomes, check the assumptions, choose the rule that matches the wording, and explain what the number means in context.
