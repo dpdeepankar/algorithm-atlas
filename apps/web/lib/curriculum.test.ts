@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import coverage from "../../../content/courses/dsa/academic-coverage-map.json";
 import statisticalCoverage from "../../../content/courses/statistical-techniques/coverage-map.json";
 import legacyIds from "../../../content/courses/dsa/legacy-lesson-id-map.json";
@@ -112,4 +114,30 @@ describe("Statistical Techniques curriculum", () => {
       "/learn/statistical-techniques/unit-14-cluster-multistage-sampling/u14-cluster-multistage-sampling",
     );
   });
+});
+
+
+describe("Statistical Techniques Unit 9 teaching depth", () => {
+  const lessonDirectory = join(process.cwd(), "content/courses/statistical-techniques/lessons");
+  const lessonFiles = [
+    "u09-regression-analysis.mdx",
+    "u09-linear-regression-least-squares-inference.mdx",
+  ];
+
+  for (const fileName of lessonFiles) {
+    it(`${fileName} retains the beginner-first lesson structure`, () => {
+      const source = readFileSync(join(lessonDirectory, fileName), "utf8");
+      const words = source.trim().split(/\\s+/).length;
+      expect(words).toBeGreaterThan(1000);
+      expect(source).toContain("## Why");
+      expect(source).toContain("## What you will learn");
+      expect(source).toContain("## Worked example 1");
+      expect(source).toContain("## Worked example 2");
+      expect(source).toContain("## Worked example 3");
+      expect(source).toContain("## Independent practice with worked answers");
+      expect(source).toContain("## Common mistakes");
+      expect(source).toContain("## Takeaway");
+      expect((source.match(/\\*\\*[1-5]\\./g) ?? []).length).toBeGreaterThanOrEqual(5);
+    });
+  }
 });
