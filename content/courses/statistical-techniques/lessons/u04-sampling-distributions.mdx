@@ -1,31 +1,102 @@
 # Sampling Distributions
 
-A population parameter (μ, σ²) describes the population. A statistic (x̄, s²) is computed from a sample. Repeated random samples produce a sampling distribution of that statistic.
+A poll estimates support for a proposal by asking a sample of people. If another sample were selected, the estimated percentage would probably change. Sampling distributions describe this change. They are the bridge between a sample and a statement about a larger population.
 
-## Standard error and CLT
-For independent observations with population variance σ², E(x̄)=μ and Var(x̄)=σ²/n, so SE(x̄)=σ/√n. When σ is unknown, s/√n estimates it. Quadrupling n halves the standard error. The central limit theorem says the sampling distribution of the mean becomes approximately normal under suitable conditions; it does not repair biased sampling or dependence.
+## What you will learn
 
-## t distribution
-When σ is unknown and normal-population assumptions apply, (x̄−μ)/(s/√n) follows Student's t with n−1 degrees of freedom. It has heavier tails than normal because σ is estimated. It approaches normal as degrees of freedom grow.
+You will distinguish a population parameter from a sample statistic, explain what a sampling distribution represents, calculate the standard error of a sample mean, and identify the assumptions behind common reference distributions.
 
-## Chi-square distribution
-For a normal population, (n−1)s²/σ² follows chi-square with n−1 degrees of freedom. It is non-negative and right-skewed at low df. It is used for variance inference and categorical-data tests.
+## 1. Population, sample, parameter and statistic
 
-## F distribution
-An F statistic is a ratio of two independent variance estimates scaled by their degrees of freedom. It is non-negative and right-skewed; specify numerator and denominator df. It is central to ANOVA.
+A **population** is the complete group we want to understand. A **sample** is the subset we actually observe. A **parameter** is a numerical property of the population, such as its mean μ or variance σ². A **statistic** is calculated from sample data, such as the sample mean x̄ or sample variance s².
 
-## Example
-If n=25 and s=10, estimated SE(x̄)=10/√25=2. A mean interval with unknown σ uses a t critical value with 24 df under the stated assumptions.
+The parameter describes the population. The statistic describes the observed sample and is often used to estimate the parameter.
 
-## Selection guide
-Known σ for a mean: z. Unknown σ for a mean: t. Normal-population variance: chi-square. Ratio of variance estimates and ANOVA: F.
+## 2. What a sampling distribution means
 
-## Common errors
-Confusing population and sampling distributions; calling SE the sample SD; using n instead of n−1 df; treating t, chi-square and F as interchangeable.
+Imagine repeatedly selecting random samples of the same size using the same design. Calculate the sample mean for every sample. The distribution of those means is the **sampling distribution of the mean**.
 
-## Practice
-1. Distinguish parameter, statistic and sampling distribution.
-2. Find SE for σ=12,n=36 and explain what happens at n=144.
-3. State df for one-sample t and variance inference.
-4. Explain where t, chi-square and F are used.
-5. State the CLT and its limitations.
+It is not the distribution of individual observations. It is the distribution of a statistic across repeated samples. This distinction explains why a sample mean can vary even when the population has not changed.
+
+For independent observations with common population mean μ and variance σ²:
+
+\[
+E(\bar X)=\mu,\qquad Var(\bar X)=\frac{\sigma^2}{n}
+\]
+
+The standard error of the sample mean is the standard deviation of this sampling distribution:
+
+\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}
+\]
+
+When population standard deviation σ is unknown, s/√n is a common estimate under simple random independent sampling.
+
+## 3. Worked examples
+
+### Example 1: Identify the quantities
+
+A company wants the average battery life of all devices in a production batch. It tests 40 devices and calculates an average life of 9.2 hours.
+
+1. Population: every device in the batch.
+2. Sample: the 40 tested devices.
+3. Parameter: the true average battery life of the batch, μ.
+4. Statistic: the observed sample average, x̄ = 9.2 hours.
+
+**Meaning:** 9.2 hours is a sample result, not automatically the exact population mean. A different sample could produce a different average.
+
+### Example 2: Standard error of a sample mean
+
+A population has standard deviation σ = 12 units. Independent random samples of size n = 36 are taken. Find the standard error of the sample mean.
+
+1. Use SE(x̄) = σ/√n.
+2. Substitute: SE = 12/√36.
+3. √36 = 6, so SE = 12/6 = 2 units.
+
+**Meaning:** Across repeated samples of 36, the sample means have standard deviation 2 units under the assumptions. This is not the spread of individual observations, which is 12 units.
+
+### Example 3: Finite-population correction
+
+A warehouse has N = 100 items. A simple random sample of n = 25 items is drawn without replacement. Suppose the population standard deviation is σ = 10. Calculate the standard error of the sample mean using the finite-population correction.
+
+1. Without the correction, σ/√n = 10/5 = 2.
+2. The correction factor is √((N − n)/(N − 1)) = √(75/99) ≈ 0.8704.
+3. Corrected SE = 2 × 0.8704 ≈ 1.7408 units.
+
+**Meaning:** Sampling a quarter of this finite population without replacement gives less sampling variability than the infinite-population formula suggests. The correction is not used automatically for every sample; it depends on the sampling design and fraction.
+
+## 4. Why sampling design matters
+
+The simple formula assumes independent observations with the stated variance. Sampling without replacement from a finite population creates dependence. Cluster sampling, repeated measurements on the same units, unequal selection probabilities and non-response can also change the variance. A larger sample does not repair a biased selection process.
+
+## 5. Where the other reference distributions fit
+
+The t distribution is used for inference about a mean when population standard deviation is unknown under appropriate assumptions. The chi-square distribution is used for inference about a normal population variance and for some categorical-data tests. The F distribution is used for ratios of variance estimates, including analysis of variance. Their detailed conditions and degrees of freedom are developed in the final lesson of this unit.
+
+## 6. Common mistakes
+
+- Calling the sample statistic a population parameter.
+- Calling the distribution of individual values a sampling distribution.
+- Confusing sample standard deviation with standard error.
+- Assuming a large sample removes selection bias.
+- Using an independent-sample formula for clustered or dependent observations.
+
+## 7. Independent practice
+
+1. A survey asks 500 voters about a proposal. Identify the population, sample, parameter and one statistic.
+2. If σ = 15 and n = 25, calculate the standard error of the sample mean.
+3. If sample size increases from 25 to 100, what happens to standard error when σ stays fixed?
+4. Explain why a sample mean varies from one random sample to another.
+5. Explain why a larger but biased sample may still give a misleading estimate.
+
+### Worked answer checks
+
+1. Population: all voters in the target group. Sample: the 500 respondents. Parameter: true population support proportion. Statistic: the proportion supporting the proposal in the sample.
+2. SE = 15/√25 = 15/5 = 3.
+3. SE at n=25 is σ/5. At n=100 it is σ/10, half as large.
+4. Each sample contains different units and therefore different observed values. The statistic changes with the sample even when the population is fixed.
+5. Bias comes from systematic selection or measurement. More observations can reduce random variation around a biased estimate without removing the bias.
+
+## Key takeaway
+
+A sample statistic is one result from one sample. A sampling distribution describes how that statistic would vary across repeated samples. Its spread depends on sample size, population variability and the sampling design.

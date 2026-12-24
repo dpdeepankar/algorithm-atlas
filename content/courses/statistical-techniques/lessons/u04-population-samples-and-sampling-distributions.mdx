@@ -1,76 +1,110 @@
 # Population, Samples and Sampling Distributions
 
-A sample statistic changes from sample to sample. Statistical inference works because we can describe that variation rather than pretending a sample is the population.
+A delivery platform wants to estimate the average delivery time across all orders. Measuring every order may be too expensive, so it measures a sample. The key question is not only what the sample average is, but how much that average could vary from sample to sample.
 
-## 1. Population, sample, parameter and statistic
+## What you will learn
 
-A **population** is the complete set of units covered by a question. A **sample** is the subset actually observed. A **parameter** is a numerical population characteristic, such as the population mean \(\mu\) or variance \(\sigma^2\). A **statistic** is calculated from sample data, such as \(\bar{x}\) or \(s^2\).
+You will define population, sample, parameter and statistic, distinguish raw-data distributions from sampling distributions, derive the expected value and variance of a sample mean, and explain why the sampling design matters.
 
-The distinction is about what the number describes, not whether it is known. A parameter is usually unknown; a statistic is computable from the observed sample.
+## 1. Population and sample
+
+A **population** is the complete set of units covered by a question. A **sample** is the subset actually observed. A **parameter** is a numerical property of the population, such as its mean μ or variance σ². A **statistic** is calculated from the sample, such as x̄ or s².
+
+A parameter is usually unknown. A statistic can be calculated once sample data are available. The statistic is used to estimate the parameter, but it is not identical to it.
 
 | Population quantity | Sample quantity |
 |---|---|
-| Mean \(\mu\) | Mean \(\bar{x}=\sum x_i/n\) |
-| Variance \(\sigma^2\) | Variance \(s^2=\sum(x_i-\bar{x})^2/(n-1)\) |
-| Proportion \(p\) | Proportion \(\hat p=x/n\) |
+| Mean μ | Mean x̄ |
+| Variance σ² | Variance s² |
+| Proportion p | Proportion p̂ |
 
-## 2. Why a sampling distribution exists
+## 2. The sampling distribution
 
-Imagine repeatedly selecting random samples of size \(n\), using the same sampling design, and calculating the sample mean each time. The resulting collection of means has its own distribution: the **sampling distribution of the mean**.
+Imagine selecting many random samples of the same size from the same population, using the same sampling design. Calculate the sample mean for each sample. The distribution of these means is the **sampling distribution of the sample mean**.
 
-This is not the distribution of individual observations. It is the distribution of a statistic across repeated samples.
+Do not confuse three different things:
+- The population distribution describes individual values in the full population.
+- The sample distribution describes individual values in the one sample you observed.
+- The sampling distribution describes a statistic across repeated samples.
 
-For independent observations with common mean \(\mu\) and finite variance \(\sigma^2\):
-
-\[
-E(\bar X)=\mu,\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}.
-\]
-
-The first result says the sample mean is centred on the population mean. The second says its variability shrinks as sample size grows.
-
-## 3. Numerical example
-
-A population has mean 40 and standard deviation 12. Random samples of size 36 are taken.
-
-The expected sample mean is:
+For independent observations with population mean μ and variance σ²:
 
 \[
-E(\bar X)=\mu=40.
+E(\bar X)=\mu,\qquad Var(\bar X)=\frac{\sigma^2}{n}
 \]
 
-The variance of the sample mean is:
+The first equation says the sample mean is centred on the population mean. The second says the variance of the sample mean gets smaller as n grows.
+
+## 3. Worked examples
+
+### Example 1: Identify a parameter and statistic
+
+A school has 800 learners. A random sample of 80 learners has an average commute of 32 minutes. Identify the population, sample, parameter and statistic.
+
+1. Population: all 800 learners.
+2. Sample: the 80 selected learners.
+3. Parameter: the true average commute for all 800 learners, μ.
+4. Statistic: the sample average, x̄ = 32 minutes.
+
+**Meaning:** The sample statistic estimates the population parameter. It is not proof that the population average is exactly 32 minutes.
+
+### Example 2: Derive a sampling standard deviation
+
+A population has mean 40 and standard deviation 12. Independent samples of size 36 are selected. Find the mean and standard deviation of the sample-mean distribution.
+
+1. Population variance is σ² = 12² = 144.
+2. Expected sample mean: E(x̄) = μ = 40.
+3. Variance of sample mean = σ²/n = 144/36 = 4.
+4. Standard deviation of sample mean = √4 = 2.
+
+**Meaning:** Repeated sample means are centred at 40, with standard deviation 2 under the assumptions. This does not mean every sample mean must be between 38 and 42.
+
+### Example 3: Why sample size matters
+
+A population standard deviation is 20. Compare the standard error for samples of size 25 and 100.
+
+1. At n = 25: SE = 20/√25 = 20/5 = 4.
+2. At n = 100: SE = 20/√100 = 20/10 = 2.
+3. The sample size increased by a factor of four; the standard error was cut in half.
+
+**Meaning:** Larger samples usually make the sample mean more precise, but the improvement follows a square-root relationship. To halve standard error, sample size must be multiplied by four.
+
+## 4. Sampling design and finite populations
+
+The independent-observation formula is not universal. If a simple random sample is drawn without replacement from a finite population of size N, a finite-population correction may be appropriate:
 
 \[
-\operatorname{Var}(\bar X)=\frac{12^2}{36}=4.
+SE(\bar X)=\frac{\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}}
 \]
 
-Its standard deviation is therefore \(\sqrt 4=2\). This standard deviation of a statistic is called its **standard error**.
+The correction factor is below 1 when n is positive. It matters most when the sample is a meaningful fraction of the population. It is not a fix for a biased sample frame or non-random selection.
 
-Interpretation: across repeated samples of 36, sample means vary around 40 with standard deviation 2 under the stated assumptions. It does not mean every sample mean lies between 38 and 42.
+Cluster sampling and unequal-probability sampling also require variance calculations that reflect their design. Do not use a simple random sample formula just because it is familiar.
 
-## 4. Sampling design matters
+## 5. Common mistakes
 
-The formula above assumes independent observations with the stated variance. Sampling without replacement from a finite population introduces dependence. Under simple random sampling without replacement, a finite-population correction may be needed:
-
-\[
-SE(\bar X)=\frac{\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}},
-\]
-
-where \(N\) is population size. This correction is appropriate when the sampling fraction is not negligible. Do not apply it automatically to an effectively infinite population or independent sampling with replacement.
-
-## 5. Common mistakes and edge cases
-
-- Calling the raw-data distribution a sampling distribution.
-- Confusing a parameter with the statistic used to estimate it.
-- Assuming a larger sample removes selection bias. It reduces random error, not systematic bias.
-- Using an independent-observation standard error for clustered or strongly dependent observations.
-- Treating repeated samples as necessary in practice. The repeated-sampling idea defines the distribution; one sample is normally observed.
+- Treating the sample mean as the known population mean.
+- Confusing the distribution of raw observations with the sampling distribution.
+- Assuming a larger sample removes bias.
+- Ignoring dependence created by sampling without replacement.
+- Reporting the standard deviation of observations as the standard error of the mean.
 
 ## 6. Independent practice
 
-1. A factory's complete daily output is the population of interest. Identify a possible sample, parameter and statistic.
-2. A population has \(\mu=75\), \(\sigma=15\), and \(n=25\). Find \(E(\bar X)\), \(\operatorname{Var}(\bar X)\) and its standard error.
-3. Explain why increasing sample size does not fix a biased sampling frame.
-4. State why a cluster sample may have a different standard error from an independent simple random sample.
+1. A hospital has 2,000 patients and measures 100. Identify the population and sample.
+2. A sample of 25 is drawn from a population with μ = 75 and σ = 15. Find E(x̄), Var(x̄) and SE(x̄).
+3. Compare SE for n = 25 and n = 100 when σ = 18.
+4. Explain why repeated samples are part of the definition of a sampling distribution even though we usually observe only one sample.
+5. Explain why a larger sample does not correct a sampling frame that excludes a section of the population.
 
-**Check your reasoning:** a correct numerical answer should name the statistic, show the formula and state the assumptions that make it valid.
+### Worked answer checks
+
+1. Population: all 2,000 patients in scope. Sample: the 100 patients measured.
+2. E(x̄) = 75. Var(x̄) = 15²/25 = 225/25 = 9. SE = √9 = 3.
+3. At n=25, SE = 18/5 = 3.6. At n=100, SE = 18/10 = 1.8. It halves.
+4. A sampling distribution describes the statistic's behaviour over all samples that the design could produce. Repeated sampling is the conceptual experiment used to define its variability.
+5. Excluded units have no chance of selection. Increasing the sample from the same incomplete frame cannot represent the missing group.
+
+## Key takeaway
+
+A parameter belongs to the population; a statistic belongs to a sample. A sampling distribution describes the statistic's repeated-sample behaviour, and its accuracy depends on the sample design as well as sample size.
