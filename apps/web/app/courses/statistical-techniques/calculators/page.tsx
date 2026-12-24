@@ -31,7 +31,8 @@ const toolNames: Record<Tool, string> = {
   interval: "Mean confidence interval (known σ)",
   fpc: "Finite population correction",
   stratified: "Stratified sample allocation",
-  regression: "Simple linear regression",\n  timeSeries: "Time-series forecasting lab",
+  regression: "Simple linear regression",
+  timeSeries: "Time-series forecasting lab",
 };
 const parseNumbers = (value: string) => value.split(/[\s,;]+/).filter(Boolean).map(Number);
 const parseScalar = (value: string, label: string) => {
@@ -51,7 +52,8 @@ export default function StatisticalCalculatorsPage() {
   const [normalValue, setNormalValue] = useState("115"); const [normalMean, setNormalMean] = useState("100");
   const [population, setPopulation] = useState("100"); const [successes, setSuccesses] = useState("20"); const [sampleSize, setSampleSize] = useState("10"); const [observed, setObserved] = useState("3");
   const [populationSizes, setPopulationSizes] = useState("5000, 1000, 2000, 2000"); const [stratumSds, setStratumSds] = useState("25, 10, 15, 20");
-  const [xValues, setXValues] = useState("1, 2, 3, 4"); const [yValues, setYValues] = useState("3, 5, 7, 9");\n  const [timeSeriesObservations, setTimeSeriesObservations] = useState("10, 14, 13, 17, 16"); const [movingWindow, setMovingWindow] = useState("3"); const [smoothingAlpha, setSmoothingAlpha] = useState("0.3");
+  const [xValues, setXValues] = useState("1, 2, 3, 4"); const [yValues, setYValues] = useState("3, 5, 7, 9");
+  const [timeSeriesObservations, setTimeSeriesObservations] = useState("10, 14, 13, 17, 16"); const [movingWindow, setMovingWindow] = useState("3"); const [smoothingAlpha, setSmoothingAlpha] = useState("0.3");
   const result = useMemo(() => {
     try {
       if (tool === "summary") {
