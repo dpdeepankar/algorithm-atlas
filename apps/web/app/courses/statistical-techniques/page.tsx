@@ -30,6 +30,7 @@ export default function StatisticalTechniquesPage() {
             </div>
           </section>
           <CourseProgressPanel lessons={publishedLessons.map((lesson) => ({ id: lesson.id }))} />
+          <SurfaceCard className="principle-card"><div><Eyebrow>Quick reference</Eyebrow><h2 className="principle-title">Formulas, assumptions and method selection</h2><p className="principle-description">Review the key equations across all fourteen units, with notes on when each method is appropriate.</p><Link href="/courses/statistical-techniques/formula-reference">Open the statistical formula reference →</Link></div><BookOpen aria-hidden="true" size={30} color="var(--color-accent)" /></SurfaceCard>
           <SurfaceCard className="principle-card">
             <div>
               <Eyebrow>Outcome-driven learning</Eyebrow>
