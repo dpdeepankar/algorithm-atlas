@@ -28,7 +28,7 @@ test.describe("Statistical Techniques PYQ question bank", () => {
 
 
   test("renders inline mathematics inside a detailed lesson", async ({ page }) => {
-    await page.goto("/learn/statistical-techniques/unit-01-descriptive-statistics/data-and-frequency-distributions");
+    await page.goto("/learn/statistical-techniques/unit-01-descriptive-statistics/u01-data-and-frequency-distributions");
     await expect(page.getByRole("heading", { level: 1, name: "Data, Variables and Frequency Distributions" })).toBeVisible();
     await expect(page.locator(".lesson-prose mjx-container").first()).toBeVisible({ timeout: 15000 });
   });
