@@ -504,7 +504,7 @@
             "Within-group SS is 2+2+2=6.",
             "df_between=3−1=2; df_within=9−3=6.",
             "MSB=26/2=13; MSW=6/6=1; F=13/1=13.",
-            "Compare F with the supplied critical value at (2,6) df and state the decision."
+            "The calculated F statistic is 13. Obtain the critical value for (2,6) degrees of freedom at the specified significance level before making a formal decision."
           ],
           "remediation": [
             "Separate within-group and between-group variation.",
@@ -636,10 +636,6 @@
             {
               "paperId": "pyq-2022-jun",
               "questionNumber": 7
-            },
-            {
-              "paperId": "pyq-2025-dec",
-              "questionNumber": 8
             }
           ],
           "answerSummary": "Moving averages: 12.33, 14.67 and 15.33, centred on months 2, 3 and 4.",
