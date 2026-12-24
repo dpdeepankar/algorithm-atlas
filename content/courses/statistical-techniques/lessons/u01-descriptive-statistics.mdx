@@ -1,186 +1,99 @@
 # Descriptive Statistics
 
-## 1. Why do we need descriptive statistics?
+## Start with a real question
 
-Imagine a shop owner records how many items were sold each day for a month. The notebook contains 30 numbers. Reading every number one by one does not quickly answer useful questions: How many items does the shop usually sell? Are sales steady or do they change a lot? Were there unusually busy days?
+Imagine you manage a delivery team. Five orders took 2, 3, 3, 4 and 8 days to arrive. You have five numbers, but what do they tell you? Was delivery usually quick? Was it consistent? Was one order unusually late?
 
-**Descriptive statistics** helps us organise data and describe what the data are telling us. It does not predict the future. It helps us understand the information we already have. Think of it as turning a messy pile of numbers into a short, useful story.
+**Descriptive statistics** helps us answer questions like these. It turns a long list of observations into useful summaries, tables and graphs. It helps us understand the data we already have. It does not, by itself, predict what will happen next.
 
-## 2. Population, sample, parameter and statistic
+## What you will learn
 
-A **population** is the complete group we want to learn about. A **sample** is a smaller part of that group that we actually observe.
+By the end of this unit, you should be able to identify the data you have, organise it, find a typical value, measure how much values differ and explain what your results mean.
 
-Suppose a company wants to know the average time all its customers wait for support.
+## 1. Understand what was measured
 
-- All support requests received this month are the population.
-- The 200 requests selected for checking are the sample.
-- The true average waiting time across every request is a **parameter**, a number that describes a population.
-- The average waiting time calculated from the 200 selected requests is a **statistic**, a number calculated from a sample.
+A **population** is the complete group you want to understand. If you want to know the average delivery time of every order placed this month, all those orders form the population.
 
-Why take a sample? Checking every person, transaction or product may take too much time or money. A carefully selected sample can give useful information at lower cost. But a poor sample can give a misleading answer, even when the arithmetic is perfect.
+A **sample** is a smaller group selected from that population. If you check only 100 orders, those 100 orders form your sample.
 
-**Example.** A college asks only students in the library whether students are happy with campus facilities. Those students may have different experiences from students who rarely visit the library. The sample may not represent the whole college.
+A **parameter** is a number that describes a population. A **statistic** is a number calculated from a sample. We often use a statistic to estimate a parameter because checking every member of a population may be too costly or slow.
 
-## 3. Types of data
+A **variable** is the thing you record, such as delivery time, number of calls, customer rating or payment method. Before calculating anything, ask: What was measured? Who was included? Are the values numbers or categories? Are any observations missing or incorrect?
 
-Before calculating anything, ask: what kind of information have we collected?
+## 2. Organise before you summarise
 
-**Categorical data** describe a group or label. Examples include blood group, payment method and product type. You can count categories and identify the most common one. But calculating an average of blood groups makes no sense.
+A **frequency table** tells you how often each value or group of values appears. It makes repeated values easier to see.
 
-**Numerical data** describe an amount or count.
+A graph then shows the shape of the data. A bar chart is useful for categories. A histogram is useful for grouped numerical measurements. A line graph is useful when the order of time matters.
 
-- **Discrete data** come from counting: number of calls, failed payments or children. You normally count whole numbers.
-- **Continuous data** come from measuring: waiting time, height, temperature or weight. A measured value can fall between two whole numbers, even if it is rounded when recorded.
+Do not choose a graph just because it looks attractive. Choose it because it matches the data and the question.
 
-A useful test: if you count separate items, the data are usually discrete. If you measure an amount, they are usually continuous.
+## 3. Find the centre
 
-### Measurement scales
+A measure of centre gives one number that represents the middle or typical location of the data.
 
-| Scale | Simple meaning | Example | Sensible summaries |
-|---|---|---|---|
-| Nominal | Names with no natural order | Blood group | Counts and mode |
-| Ordinal | Categories with an order | Poor, fair, good, excellent | Counts, middle category, percentiles |
-| Interval | Equal steps, but zero does not mean none | Temperature in °C | Differences and averages |
-| Ratio | Equal steps and a real zero | Time, distance, weight | Ordinary arithmetic, including ratios |
+- **Mean:** add all values and divide by how many values there are.
+- **Median:** put the values in order and find the middle.
+- **Mode:** find the value that occurs most often.
 
-For example, 40°C is not twice as hot as 20°C. Celsius has an arbitrary zero point. But 40 minutes is twice as long as 20 minutes because time has a meaningful zero.
+They answer slightly different questions. The mean uses every value, so an extreme value can pull it away from most observations. The median depends on order, so it is less affected by an extreme value. The mode tells you what is most common and can also be used for categories.
 
-## 4. Organising data with a frequency table
+### Worked example 1: A typical delivery time
 
-A **frequency** is the number of times a value or group appears.
+The delivery times are 2, 3, 3, 4 and 8 days.
 
-Suppose 12 customers report these waiting times in minutes:
+1. Add the values: \(2+3+3+4+8=20\).
+2. Divide by the number of orders: \(20/5=4\) days. This is the mean.
+3. The middle value in the ordered list is 3 days. This is the median.
+4. The value 3 appears twice, more than any other value. This is the mode.
 
-2, 4, 4, 5, 5, 5, 6, 7, 7, 8, 9, 10
+The mean is 4 days, but the median and mode are 3 days. The 8-day delivery pulls the mean upward. If you want to describe the time experienced by a typical customer, the median may be more useful.
 
-| Waiting time | Frequency |
-|---:|---:|
-| 2 | 1 |
-| 4 | 2 |
-| 5 | 3 |
-| 6 | 1 |
-| 7 | 2 |
-| 8 | 1 |
-| 9 | 1 |
-| 10 | 1 |
-| **Total** | **12** |
+### Worked example 2: A category, not a number
 
-The value 5 has frequency 3 because three customers waited five minutes.
+A shop records payment methods: cash, card, card, UPI, card, UPI.
 
-A **relative frequency** tells us the share of all observations in a category:
+Card appears three times, UPI twice and cash once. The mode is card. A mean payment method cannot be calculated because these are names, not measured numbers. This is why we identify the data type before choosing a formula.
 
-\[
-\text{Relative frequency}=\frac{\text{frequency}}{\text{total observations}}
-\]
+## 4. Measure the spread
 
-For five-minute waits, relative frequency is \(3/12=0.25\), or 25%. One quarter of these customers waited five minutes.
+Two teams can have the same average delivery time but very different consistency. One team may deliver almost every order in about four days. Another may deliver some orders in one day and others in seven days.
 
-A **cumulative frequency** is a running total. It answers questions such as "How many customers waited 7 minutes or less?"
+**Dispersion** means how spread out the values are. The range looks at the smallest and largest values. Variance and standard deviation use the distances of all values from the mean. The coefficient of variation compares spread relative to the mean.
 
-| Waiting time | Frequency | Cumulative frequency |
-|---:|---:|---:|
-| 2 | 1 | 1 |
-| 4 | 2 | 3 |
-| 5 | 3 | 6 |
-| 6 | 1 | 7 |
-| 7 | 2 | 9 |
-| 8 | 1 | 10 |
-| 9 | 1 | 11 |
-| 10 | 1 | 12 |
+A small spread means values are close together. A large spread means values vary more. It does not automatically tell us whether the process is good or bad. We must understand what is being measured.
 
-At seven minutes, the cumulative frequency is 9. So 9 out of 12 customers waited seven minutes or less.
+### Worked example 3: Same mean, different consistency
 
-Always check that frequencies add up to the number of observations. If they do not, some data may have been missed or counted twice.
+Team A has delivery times 3, 4 and 5 days. Team B has 1, 4 and 7 days.
 
-## 5. Grouping a large set of values
+Both teams have mean 4 days. Team A's range is \(5-3=2\) days. Team B's range is \(7-1=6\) days. The same mean hides a clear difference in consistency.
 
-When a dataset has hundreds of values, listing every distinct value may not be useful. We can put values into **class intervals** (also called classes).
+## 5. A simple decision guide
 
-Suppose delivery times are recorded to the nearest whole minute:
+| Question | Useful tool |
+|---|---|
+| What kind of information was collected? | Data type and measurement scale |
+| How often does each value occur? | Frequency table |
+| What is the typical value? | Mean, median or mode |
+| How much do values differ? | Range, IQR, variance or SD |
+| How does variation compare across scales? | Coefficient of variation |
+| How does the distribution look? | Suitable graph |
 
-| Class interval (minutes) | Frequency |
-|---|---:|
-| 0–4 | 3 |
-| 5–9 | 8 |
-| 10–14 | 6 |
-| 15–19 | 3 |
-| **Total** | **20** |
+## Common mistakes
 
-Each class has a lower and upper limit. For data rounded to the nearest minute, the class 5–9 represents actual values from 4.5 minutes up to, but not including, 9.5 minutes. These are its **class boundaries**.
+- Calculating before checking whether the data are correct.
+- Using the mean for category names.
+- Reporting an average without checking for extreme values.
+- Saying two groups are equally consistent because their means are equal.
+- Giving a number without explaining its unit or meaning.
 
-The **class width** is the distance between the boundaries. Here it is \(9.5-4.5=5\) minutes.
+## Try it yourself
 
-The **class midpoint** is the centre of the class:
+1. A support team resolves tickets in 1, 2, 2, 3 and 7 hours. Find the mean, median and mode. Which one better describes a typical ticket?
+2. A survey records browser names. Which measure of centre can you use?
+3. Two teams both average 10 minutes per call. What additional information would help you compare their consistency?
+4. Explain the difference between a population and a sample using a school or workplace example.
+5. A team has the same mean waiting time as another team but a much larger standard deviation. Explain what that tells you.
 
-\[
-\text{Midpoint}=\frac{\text{lower boundary}+\text{upper boundary}}{2}
-\]
-
-For the 5–9 class, the midpoint is \((4.5+9.5)/2=7\).
-
-Why use a midpoint? It gives one representative value for the whole class. But not every person in that class waited exactly seven minutes. Calculations using midpoints are estimates because the original values inside each class are no longer visible.
-
-## 6. Choosing the right graph
-
-A graph should make the data easier to understand. Different data need different graphs.
-
-- **Bar chart:** compare categories, such as payment methods. Bars have gaps because categories are separate.
-- **Histogram:** show numerical measurements grouped into intervals, such as delivery times. Bars touch because the intervals form a continuous scale.
-- **Frequency polygon:** plot each class midpoint against its frequency and join the points. It helps compare distribution shapes.
-- **Ogive:** plot cumulative frequency against class boundaries. It helps estimate the median and other percentiles.
-
-For a histogram with unequal class widths, do not use raw frequency as bar height. Compare **frequency densities**, which divide each class frequency by its width. Use **frequency density**:
-
-\[
-\text{Frequency density}=\frac{\text{frequency}}{\text{class width}}
-\]
-
-Why? The area of each bar should represent the frequency. A wider class has more horizontal space, so its height must be adjusted.
-
-## 7. Three quick examples
-
-**Example A: Identify the data type.** A support team records the number of tickets, ticket category and time taken to resolve each ticket.
-
-- Number of tickets: discrete numerical data because tickets are counted.
-- Ticket category: categorical data because it is a label.
-- Resolution time: continuous numerical data because time is measured.
-
-**Example B: Find a percentage.** Out of 80 payments, 52 were made using UPI. Relative frequency is \(52/80=0.65\). Multiply by 100 to get 65%. So 65% of the recorded payments used UPI.
-
-**Example C: Interpret a cumulative total.** If cumulative frequency at 10 minutes is 17 out of 20, then 17 observations are at most 10 minutes. The remaining 3 observations are above 10 minutes.
-
-## 8. Common mistakes
-
-1. **Confusing a sample with a population.** A sample is only the part observed. Do not describe a sample average as the exact population average.
-2. **Using a bar chart for continuous grouped measurements.** A histogram is normally the better choice.
-3. **Leaving gaps in a histogram.** Adjacent intervals represent a continuous scale, so their bars touch.
-4. **Treating a midpoint as an actual observation.** It is only a representative value for a class.
-5. **Forgetting to check the total frequency.** The total must match the number of observations.
-6. **Using raw frequency for unequal-width histogram bars.** Use frequency density instead.
-
-## 9. Try it yourself
-
-1. Classify these variables: customer ID, number of failed logins, temperature, and customer satisfaction rated from 1 to 5.
-2. A survey has 100 responses. 35 people choose option A. Find the relative frequency and percentage.
-3. Frequencies for three groups are 4, 7 and 5. Find the total and cumulative frequencies.
-4. Explain why the midpoint of a class is not necessarily one of the observed values.
-5. A histogram uses class widths of 5, 10 and 20. Explain why the heights should not simply be the three raw frequencies.
-6. A company surveys only customers who called support. Can it safely claim that the result represents every customer? Explain.
-
-## 10. Key idea to remember
-
-Descriptive statistics is about understanding data before making a decision. First identify what was measured and whom the data represent. Then organise the values, choose a suitable graph and describe what you see. A calculation is useful only when the data and the method make sense.
-
-## 11. Worked answers to the practice questions
-
-**1. Classify the variables.** Customer ID is nominal: it is a label, not a measured amount. Number of failed logins is discrete numerical data because it is counted in whole numbers. Temperature in degrees Celsius is continuous and measured on an interval scale. A satisfaction rating from 1 to 5 is ordinal because the order matters, but the gaps between ratings are not guaranteed to be equal.
-
-**2. Find the relative frequency.** Relative frequency = frequency ÷ total = 35 ÷ 100 = 0.35. Percentage = 0.35 × 100 = 35%. So 35% of respondents selected option A.
-
-**3. Find total and cumulative frequencies.** Total = 4 + 7 + 5 = 16. The cumulative frequencies are 4, then 4 + 7 = 11, then 11 + 5 = 16. The final cumulative frequency must equal the total.
-
-**4. Explain a class midpoint.** A midpoint is the centre of an interval and is used as a representative value. For the interval 10–20, the midpoint is (10 + 20) ÷ 2 = 15. The original observations might be 11, 14 and 19, so 15 need not occur in the data.
-
-**5. Explain unequal-width histogram bars.** Bar area, not height alone, must represent frequency. If a class has frequency 12 and width 3, its frequency density is 12 ÷ 3 = 4. A class with frequency 20 and width 10 has density 20 ÷ 10 = 2. The first bar is taller even though its total frequency is smaller, because it is much narrower.
-
-**6. Assess the support survey.** No. People who call support may have more problems than customers who do not call. This is selection bias. A better design would select customers from the full customer list using a suitable random method.
+**Key idea:** statistics is not about applying every formula. It is about choosing a useful summary for the question you are trying to answer.
