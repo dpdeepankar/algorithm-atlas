@@ -1,3 +1,27 @@
 # Chi-Square Tests for Categorical Data
 
-Compare observed categorical counts with expected counts using goodness-of-fit and independence tests.
+Chi-square tests compare observed counts O with expected counts E. The statistic is χ²=Σ(O−E)²/E. Use counts, not percentages or raw measurements.
+
+## Goodness-of-fit
+Compare one categorical variable with a specified distribution. H₀ states the category probabilities follow the model. Expected count Eᵢ=npᵢ. With k categories and no estimated parameters, df=k−1; estimating parameters reduces df accordingly.
+
+Example: a die is rolled 60 times. Under fairness, expected count per face is 10. If observed counts are 8,9,11,12,10,10, χ²=(4+1+1+4)/10=1. Compare with the critical value at df=5.
+
+## Test of independence
+For two categorical variables in an r×c contingency table, H₀ says they are independent. Expected cell count Eᵢⱼ=(row total×column total)/grand total. Degrees of freedom=(r−1)(c−1). Sum cell contributions and compare with the critical value or p-value.
+
+## Conditions and interpretation
+Observations should be independent and categories mutually exclusive. Expected counts must be adequate for the chi-square approximation; small expected cells may require an exact method or justified category combination. A significant independence test is evidence of association, not causation. A significant fit test says the proposed distribution does not fit adequately.
+
+## Exam workflow
+State hypotheses; build observed and expected tables; show expected-count formula and df; calculate each contribution; total χ²; compare; interpret in context.
+
+## Common errors
+Using percentages; wrong df; failing to derive expected counts from margins; claiming causation; ignoring small expected counts.
+
+## Practice
+1. Test whether a die is fair from observed counts.
+2. Construct expected counts for a 3×2 table.
+3. Calculate df for fit and independence tests.
+4. Distinguish the two chi-square tests.
+5. Interpret a significant association without claiming causality.

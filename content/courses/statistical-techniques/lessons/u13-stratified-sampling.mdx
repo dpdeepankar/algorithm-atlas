@@ -1,3 +1,24 @@
 # Stratified Sampling
 
-Allocate samples across meaningful strata and combine estimates using correct weights.
+Stratified sampling divides the population into non-overlapping groups and samples from every stratum. Units within a stratum should be relatively similar for the outcome, while strata differ. Every population unit belongs to exactly one stratum.
+
+## Allocation
+Let N_h be stratum size, N=ΣN_h and n_h sample allocation. Proportional: n_h=n(N_h/N), preserving population shares. Equal allocation gives each stratum the same sample, useful for subgroup comparisons but oversampling small strata. Neyman allocation under equal costs is proportional to N_h S_h, giving more sample to large and variable strata.
+
+## Estimation
+W_h=N_h/N. Stratified mean estimate x̄_st=ΣW_h x̄_h; estimated total=N x̄_st. Under SRSWOR within strata, estimated variance is ΣW_h²(1−n_h/N_h)s_h²/n_h. Use the FPC within each stratum.
+
+## Construction and post-stratification
+Good strata are mutually exclusive, exhaustive, observable before sampling and relevant to outcome variability. Post-stratification forms or adjusts groups after collection using known population totals. It may improve alignment but cannot repair all coverage or nonresponse bias.
+
+Example: population has 600 urban and 400 rural units. For n=100, proportional allocation is 60 urban and 40 rural. Equal allocation is 50/50; weighting is then essential.
+
+## Common errors
+Unweighted averaging when sizes differ; confusing proportional and equal allocation; ignoring weights when sampling fractions differ; assuming stratification always improves precision.
+
+## Practice
+1. Design strata for a national survey.
+2. Calculate proportional allocation for three strata.
+3. Compare proportional, equal and Neyman allocation.
+4. Estimate population mean using weights.
+5. Explain post-stratification and its limitations.

@@ -1,3 +1,30 @@
 # Analysis of Variance: One-Way Classification
 
-Compare multiple group means and construct a complete one-way ANOVA table.
+One-way ANOVA tests whether k population means are all equal: H₀:μ₁=…=μₖ; H₁: at least one differs. It avoids the inflated false-positive risk of many unadjusted pairwise t tests.
+
+## Variation decomposition
+SST=SSB+SSW. Between-group variation (SSB) measures group means around the grand mean; within-group variation (SSW) measures observations around their own group means. MSB=SSB/(k−1), MSW=SSW/(N−k), F=MSB/MSW. Numerator df=k−1; denominator df=N−k; total df=N−1.
+
+## ANOVA table
+Between groups: SS=SSB, df=k−1, MS=SSB/(k−1), F=MSB/MSW.
+Within groups: SS=SSW, df=N−k, MS=SSW/(N−k).
+Total: SS=SST, df=N−1. Check that sums of squares and degrees of freedom reconcile.
+
+## Assumptions
+Independent observations; approximately normal errors within groups; equal population variances for classical one-way ANOVA. A significant omnibus F says at least one mean differs, not which pair. Use a suitable multiple-comparison procedure or planned contrasts with error control.
+
+## Unbalanced and random effects
+For unequal group sizes, retain each nᵢ and compute the correctly weighted grand mean. A random-effects model treats group levels as sampled from a wider population and changes interpretation of variance components.
+
+## Important exam trap
+Group means alone are insufficient to calculate F. You also need group sizes and within-group variation. ANOVA compares signal between groups to noise within groups.
+
+## Common errors
+Claiming which pair differs from F alone; using N−k for between df; forgetting mean squares; treating unbalanced groups as equal; ignoring assumptions.
+
+## Practice
+1. State hypotheses for four groups.
+2. Complete an ANOVA table from SS and sample sizes.
+3. Verify SST=SSB+SSW and total df=N−1.
+4. Explain why significant F does not identify the differing pair.
+5. Distinguish fixed- and random-effects interpretations.

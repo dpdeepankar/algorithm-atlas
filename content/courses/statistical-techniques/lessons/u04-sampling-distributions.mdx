@@ -1,3 +1,31 @@
 # Sampling Distributions
 
-Understand the distributions of sample statistics and select t, chi-square and F correctly.
+A population parameter (μ, σ²) describes the population. A statistic (x̄, s²) is computed from a sample. Repeated random samples produce a sampling distribution of that statistic.
+
+## Standard error and CLT
+For independent observations with population variance σ², E(x̄)=μ and Var(x̄)=σ²/n, so SE(x̄)=σ/√n. When σ is unknown, s/√n estimates it. Quadrupling n halves the standard error. The central limit theorem says the sampling distribution of the mean becomes approximately normal under suitable conditions; it does not repair biased sampling or dependence.
+
+## t distribution
+When σ is unknown and normal-population assumptions apply, (x̄−μ)/(s/√n) follows Student's t with n−1 degrees of freedom. It has heavier tails than normal because σ is estimated. It approaches normal as degrees of freedom grow.
+
+## Chi-square distribution
+For a normal population, (n−1)s²/σ² follows chi-square with n−1 degrees of freedom. It is non-negative and right-skewed at low df. It is used for variance inference and categorical-data tests.
+
+## F distribution
+An F statistic is a ratio of two independent variance estimates scaled by their degrees of freedom. It is non-negative and right-skewed; specify numerator and denominator df. It is central to ANOVA.
+
+## Example
+If n=25 and s=10, estimated SE(x̄)=10/√25=2. A mean interval with unknown σ uses a t critical value with 24 df under the stated assumptions.
+
+## Selection guide
+Known σ for a mean: z. Unknown σ for a mean: t. Normal-population variance: chi-square. Ratio of variance estimates and ANOVA: F.
+
+## Common errors
+Confusing population and sampling distributions; calling SE the sample SD; using n instead of n−1 df; treating t, chi-square and F as interchangeable.
+
+## Practice
+1. Distinguish parameter, statistic and sampling distribution.
+2. Find SE for σ=12,n=36 and explain what happens at n=144.
+3. State df for one-sample t and variance inference.
+4. Explain where t, chi-square and F are used.
+5. State the CLT and its limitations.

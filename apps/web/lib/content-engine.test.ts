@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import manifest from "../../../content/courses/dsa/manifest.json";
+import statisticalTechniquesManifest from "../../../content/courses/statistical-techniques/manifest.json";
 import { buildCurriculumRegistry } from "../../../packages/content-engine/src/registry";
 import { validateCurriculumManifest } from "../../../packages/content-engine/src/validation";
 
@@ -176,6 +177,26 @@ describe("M47 dynamic-programming proof and complexity contract", () => {
       for (const phrase of required) {
         expect(source, `${filename} is missing: ${phrase}`).toContain(phrase);
       }
+    }
+  });
+});
+
+
+describe("Statistical Techniques core lesson publication contract", () => {
+  it("serves substantive lesson bodies instead of summary-only unit stubs", () => {
+    const registry = buildCurriculumRegistry(statisticalTechniquesManifest);
+    const coreLessons = registry.lessons.filter((lesson) => lesson.sequence === 1 && lesson.status === "published");
+
+    expect(coreLessons).toHaveLength(14);
+    for (const lesson of coreLessons) {
+      const filePath = resolve(process.cwd(), "../../content", lesson.contentPath);
+      const source = readFileSync(filePath, "utf8");
+      const body = source.replace(/^# .+\r?\n+/, "").trim();
+      const sectionCount = body.split(/\r?\n/).filter((line) => /^##\s/.test(line)).length;
+
+      expect(lesson.summary.length, lesson.id + " should have a concise summary").toBeLessThan(180);
+      expect(body.length, lesson.id + " should contain substantive lesson content").toBeGreaterThan(500);
+      expect(sectionCount, lesson.id + " should contain structured teaching sections").toBeGreaterThanOrEqual(3);
     }
   });
 });

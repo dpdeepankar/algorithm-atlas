@@ -1,3 +1,28 @@
 # Forecasting and Time Series Analysis
 
-Decompose time series and forecast using trend, moving averages and exponential smoothing.
+A time series is observations indexed by time. Components are trend (long-term direction), seasonal variation (regular calendar pattern), cyclical variation (longer cycles) and irregular variation (unpredictable remainder).
+
+## Decomposition models
+Additive: Y=T+S+C+I, suitable when effects have roughly constant absolute size. Multiplicative: Y=T×S×C×I, suitable when effects vary proportionally with level.
+
+## Least-squares trend
+Fit Y=a+bt. With centred time values where Σt=0, a=ΣY/n and b=Σ(tY)/Σ(t²). Otherwise use full least-squares formulas. Extrapolation assumes the historical trend remains relevant.
+
+## Moving averages
+Average a fixed window and move it through time to smooth short-term fluctuations. Even seasonal periods may require centring. Moving averages lag turning points and lose observations at the ends.
+
+## Exponential smoothing
+Fₜ₊₁=αYₜ+(1−α)Fₜ, 0<α≤1. Larger α responds more quickly to recent data; smaller α smooths more. Example: α=0.3, actual=120, previous forecast=110 gives new forecast 113. Simple smoothing is for data without strong trend/seasonality; extensions are needed when those patterns are present.
+
+## Forecast evaluation
+Errors e=actual−forecast. MAE=mean absolute error; MSE=mean squared error; RMSE=√MSE. Compare models on the same evaluation periods, ideally held-out data.
+
+## Common errors
+Confusing seasonal and cyclical; choosing additive when effects scale with level; failing to centre time; misaligning moving averages; using simple smoothing despite strong trend.
+
+## Practice
+1. Identify components in monthly sales.
+2. Choose additive or multiplicative model and justify.
+3. Fit a straight-line trend using centred time.
+4. Calculate a three-period moving average.
+5. Update a forecast using exponential smoothing and interpret α.

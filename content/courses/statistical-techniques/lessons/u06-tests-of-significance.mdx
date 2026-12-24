@@ -1,3 +1,31 @@
 # Tests of Significance
 
-Test claims about means, differences between means and variances using a defensible decision process.
+A significance test evaluates whether sample evidence is inconsistent with a null hypothesis H₀. H₁ describes the difference or direction of interest. Choose α before examining the result. The p-value is the probability, assuming H₀ and the model, of a result at least as extreme as observed. Reject H₀ when p≤α; otherwise fail to reject. Failure to reject is not proof that H₀ is true.
+
+## Errors and tails
+Type I error rejects a true H₀; its probability is controlled by α. Type II error fails to reject a false H₀; probability β. Power=1−β. Choose left-, right- or two-tailed tests from the research question, not from the observed direction.
+
+## One-sample mean
+Known σ: z=(x̄−μ₀)/(σ/√n). Unknown σ under normality: t=(x̄−μ₀)/(s/√n), df=n−1.
+
+## Difference between two means
+For independent samples with known variances, z=(x̄₁−x̄₂−Δ₀)/√(σ₁²/n₁+σ₂²/n₂). With unknown variances, Welch's t is generally suitable for unequal variances; pooled t requires equal-variance assumptions. For paired data, analyse within-pair differences.
+
+## Variance test
+For a normal population, χ²=(n−1)s²/σ₀² follows chi-square with n−1 df under H₀:σ²=σ₀². This test is sensitive to non-normality.
+
+## Example structure
+For n=25,x̄=52,s=5, testing H₀:μ=50 against H₁:μ≠50 gives t=(52−50)/(5/√25)=2, df=24. Compare |t| with the two-tailed critical value or calculate p, then state the contextual decision.
+
+## Exam answer template
+State H₀/H₁; α and tail; test and assumptions; statistic and df; critical value or p-value; decision and contextual interpretation.
+
+## Common errors
+Choosing tails after seeing data; confusing α and p; saying accept H₀; ignoring paired design; omitting assumptions and df.
+
+## Practice
+1. Write hypotheses for greater-than and not-equal claims.
+2. Explain Type I and II errors in inspection.
+3. Perform a one-sample t test from summary data.
+4. Choose pooled, Welch or paired procedure for study designs.
+5. Set up a chi-square variance test.
