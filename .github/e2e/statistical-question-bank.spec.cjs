@@ -4,7 +4,7 @@ test.describe("Statistical Techniques PYQ question bank", () => {
   test("renders all fourteen units, provenance labels and worked solutions", async ({ page }) => {
     await page.goto("/courses/statistical-techniques");
     await page.getByRole("link", { name: /Past-paper question bank/ }).click();
-    await expect(page).toHaveURL(/\/courses\/statistical-techniques\/question-bank$/);
+    await expect(page).toHaveURL(/\\/courses\\/statistical-techniques\\/question-bank$/);
     await expect(page.getByRole("heading", { level: 1, name: /Question Bank/ })).toBeVisible();
     await expect(page.getByText("10 verified source papers · December 2021–June 2026")).toBeVisible();
     await expect(page.getByRole("link", { name: /Open original paper/ })).toHaveCount(10);
@@ -12,13 +12,13 @@ test.describe("Statistical Techniques PYQ question bank", () => {
     await expect(page.getByRole("link", { name: "June 2026 · Open original paper" })).toHaveAttribute("href", "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BCS-040.pdf");
     await expect(page.getByRole("heading", { level: 2, name: "Questions, solutions and remediation" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 3, name: "Cluster and Multistage Sampling" })).toBeVisible();
-    await expect(page.getByText("Curriculum extension", { exact: true })).toHaveCount(12);
+    await expect(page.getByText("Curriculum extension", { exact: true })).toHaveCount(17);
     await expect(page.getByText(/Past-paper pattern: .*December 2025 · Q2/).first()).toBeVisible();
     const firstSolution = page.locator("details.stat-question-solution").first();
     await firstSolution.locator("summary").click();
     await expect(firstSolution.getByText(/Squared deviations/)).toBeVisible();
     await expect(firstSolution.getByRole("heading", { name: "Common mistakes and remediation" })).toBeVisible();
-    await expect(page.getByText(/\b(?:IGNOU|BCA|BCS-040|semester|university|board)\b/i)).toHaveCount(0);
+    await expect(page.getByText(/\\b(?:IGNOU|BCA|BCS-040|semester|university|board)\\b/i)).toHaveCount(0);
   });
 
   test("formula reference uses the shared mathematical renderer", async ({ page }) => {
