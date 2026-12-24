@@ -75,7 +75,10 @@ const sections = [
     ["Additive decomposition", "Yₜ = Tₜ + Sₜ + Cₜ + Iₜ", "Use when seasonal amplitude is roughly constant across the series."],
     ["Multiplicative decomposition", "Yₜ = Tₜ × Sₜ × Cₜ × Iₜ", "Use when seasonal variation scales with the series level; components are often expressed as indices."],
     ["Moving average", "MAₜ = (1/m) Σⱼ₌₀ᵐ⁻¹ Yₜ₋ⱼ", "A trailing average smooths short-term noise; centred averages are used to estimate trend."],
-    ["Simple exponential smoothing", "Lₜ = αYₜ + (1−α)Lₜ₋₁;  Fₜ₊₁ = Lₜ", "0<α≤1; initialise the level explicitly. Larger α responds faster. Basic form assumes no explicit trend or seasonality."],\n    ["Linear time trend", "Ŷₜ = a + bt", "With centred t where Σt=0: a=ΣY/n and b=Σ(tY)/Σ(t²). State the time origin and avoid unsupported extrapolation."],\n    ["Forecast error", "eₜ = Yₜ − Fₜ", "Positive means actual exceeded forecast; negative means forecast was too high."],\n    ["MAE / RMSE", "MAE = mean(|eₜ|);  RMSE = √mean(eₜ²)", "MAE is in original units; RMSE penalises large errors more strongly. Compare on the same chronological holdout periods."]
+    ["Simple exponential smoothing", "Lₜ = αYₜ + (1−α)Lₜ₋₁;  Fₜ₊₁ = Lₜ", "0<α≤1; initialise the level explicitly. Larger α responds faster. Basic form assumes no explicit trend or seasonality."],
+    ["Linear time trend", "Ŷₜ = a + bt", "With centred t where Σt=0: a=ΣY/n and b=Σ(tY)/Σ(t²). State the time origin and avoid unsupported extrapolation."],
+    ["Forecast error", "eₜ = Yₜ − Fₜ", "Positive means actual exceeded forecast; negative means forecast was too high."],
+    ["MAE / RMSE", "MAE = mean(|eₜ|);  RMSE = √mean(eₜ²)", "MAE is in original units; RMSE penalises large errors more strongly. Compare on the same chronological holdout periods."]
   ]},
   { unit: 11, title: "Statistical quality control", formulas: [
     ["Three-sigma control limits", "CL = process centre;  UCL/LCL = CL ± 3σ_stat", "Control limits describe process variation; they are not customer specification limits."],
