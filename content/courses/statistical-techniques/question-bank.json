@@ -260,12 +260,12 @@
               "questionNumber": 1
             }
           ],
-          "answerSummary": "Uncorrected SE ≈ 3.111; FPC-adjusted SE ≈ 2.700.",
+          "answerSummary": "Uncorrected SE ≈ 3.111; FPC-adjusted SE ≈ 2.701.",
           "solutionSteps": [
             "Without FPC, SE(x̄)=σ/√n=22/√50≈3.111.",
             "For sampling without replacement from a finite population, use FPC=√[(N−n)/(N−1)].",
             "FPC=√(150/199)≈0.8682.",
-            "Adjusted SE≈3.111×0.8682≈2.700.",
+            "Adjusted SE≈3.111×0.8682≈2.701.",
             "State the sampling design; do not apply FPC to sampling with replacement."
           ],
           "remediation": [
