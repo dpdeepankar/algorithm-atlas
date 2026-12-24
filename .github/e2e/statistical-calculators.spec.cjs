@@ -1,10 +1,10 @@
 const { test, expect } = require("@playwright/test");
 
 test.describe("Statistical calculator tools", () => {
-  test("exposes nine calculators and calculates normal lower-tail probability", async ({ page }) => {
+  test("exposes ten calculators and calculates normal lower-tail probability", async ({ page }) => {
     await page.goto("/courses/statistical-techniques/calculators");
     const calculation = page.getByLabel("Calculation");
-    await expect(calculation.locator("option")).toHaveCount(9);
+    await expect(calculation.locator("option")).toHaveCount(10);
     await calculation.selectOption("normal");
     await page.getByLabel("Threshold value (x)").fill("110");
     await page.getByLabel("Population mean (μ)").fill("100");
