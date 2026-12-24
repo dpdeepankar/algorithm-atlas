@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowLeft, BookOpenCheck, FileQuestion } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow, SurfaceCard } from "@/components/ui/primitives";
-import bank from "../../../../../content/courses/statistical-techniques/question-bank.json";
-import sources from "../../../../../content/courses/statistical-techniques/pyq-sources.json";
+import bank from "../../../../../../content/courses/statistical-techniques/question-bank.json";
+import sources from "../../../../../../content/courses/statistical-techniques/pyq-sources.json";
 
 export const metadata: Metadata = {
   title: "Past-Paper Practice Bank | Statistical Techniques",
