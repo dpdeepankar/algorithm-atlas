@@ -255,3 +255,15 @@ describe("Statistical Techniques math delimiter integrity", () => {
     }
   });
 });
+
+
+describe("Grouped mode assumptions", () => {
+  it("states the equal-width frequency-density adjustment in both overview and detailed lessons", () => {
+    const module = statisticalTechniquesManifest.modules.find((item) => item.id === "stat-module-01");
+    expect(module?.description).toContain("frequency densities");
+    const corePath = resolve(process.cwd(), "../../content/courses/statistical-techniques/lessons/u01-descriptive-statistics.mdx");
+    const detailPath = resolve(process.cwd(), "../../content/courses/statistical-techniques/lessons/u01-measures-of-central-tendency.mdx");
+    expect(readFileSync(corePath, "utf8")).toContain("frequency densities");
+    expect(readFileSync(detailPath, "utf8")).toContain("frequency densities");
+  });
+});
