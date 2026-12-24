@@ -1,31 +1,98 @@
 # Descriptive Statistics
 
-Raw observations are difficult to interpret. Descriptive statistics turns them into a compact account of what is typical and how values vary.
+## Start with a real question
 
-## Data and variables
-A population is the complete group of interest; a sample is the subset observed. Primary data are collected first-hand; secondary data were collected for another purpose. Qualitative variables describe categories. Quantitative variables are numerical; discrete variables count distinct values and continuous variables can take any value in an interval. Measurement scales are nominal, ordinal, interval and ratio.
+Imagine you manage a delivery team. Five orders took 2, 3, 3, 4 and 8 days to arrive. You have five numbers, but what do they tell you? Was delivery usually quick? Was it consistent? Was one order unusually late?
 
-## Frequency distributions and graphs
-A frequency table records counts. For grouped data, identify class limits, boundaries, width, midpoint and frequency. Relative frequency is frequency divided by total; cumulative frequency is the running total. Use bar charts for categories/discrete values, histograms for continuous grouped data, frequency polygons to compare distributions and ogives for cumulative positions. With unequal class widths, histogram height is frequency density.
+**Descriptive statistics** helps us answer questions like these. It turns a long list of observations into useful summaries, tables and graphs. It helps us understand the data we already have. It does not, by itself, predict what will happen next.
 
-## Measures of centre
-Mean x̄=Σx/n; with frequencies x̄=Σfx/Σf. Median is the middle ordered value; mode is the most frequent value. Mean uses every observation but is sensitive to outliers; median is robust for skewed data; mode works for categories. Grouped median estimate: L+[(N/2−c.f.)/f]h. Grouped mode estimate: L+[(f₁−f₀)/(2f₁−f₀−f₂)]h. This raw-frequency formula assumes equal class widths. For unequal class widths, use frequency densities rather than raw frequencies to identify and interpolate the modal class.
+## What you will learn
 
-## Measures of spread
-Range=max−min. Population variance σ²=Σ(x−μ)²/N. Sample variance s²=Σ(x−x̄)²/(n−1). Standard deviation is the square root of variance. Quartile deviation=(Q₃−Q₁)/2. Coefficient of variation=(SD/mean)×100%; it compares relative variability when the mean is positive.
+By the end of this unit, you should be able to identify the data you have, organise it, find a typical value, measure how much values differ and explain what your results mean.
 
-## Worked example
-For 2,4,4,6,9: mean=5, median=4, mode=4, range=7. Squared deviations from 5 sum to 28. Population variance=28/5=5.6 and population SD≈2.37. Sample variance=28/4=7 and sample SD≈2.65. Identify population versus sample before choosing denominator.
+## 1. Understand what was measured
 
-## Exam technique
-Show formula, substitution, intermediate totals, result with units and one sentence of interpretation. For grouped data, show cumulative frequencies before identifying the median or quartile class.
+A **population** is the complete group you want to understand. If you want to know the average delivery time of every order placed this month, all those orders form the population.
 
-## Common errors
-Using class limits instead of boundaries; confusing variance and SD; dividing sample variance by n; drawing histograms with gaps; comparing SDs across different scales without CV.
+A **sample** is a smaller group selected from that population. If you check only 100 orders, those 100 orders form your sample.
 
-## Practice
-1. Classify age, number of children, blood group and satisfaction rating.
-2. Construct a grouped frequency table and histogram.
-3. Calculate mean, median and mode when an outlier is present; justify the best centre.
-4. Calculate sample variance, SD and CV from a frequency table.
-5. Distinguish a frequency polygon from an ogive.
+A **parameter** is a number that describes a population. A **statistic** is a number calculated from a sample. We often use a statistic to estimate a parameter because checking every member of a population may be too costly or slow.
+
+A **variable** is the thing you record, such as delivery time, number of calls, customer rating or payment method. Before calculating anything, ask: What was measured? Who was included? Are the values numbers or categories? Are any observations missing or incorrect?
+
+## 2. Organise before you summarise
+
+A **frequency table** tells you how often each value or group of values appears. It makes repeated values easier to see.
+
+A graph then shows the shape of the data. A bar chart is useful for categories. A histogram is useful for grouped numerical measurements. A line graph is useful when the order of time matters.
+
+Do not choose a graph just because it looks attractive. Choose it because it matches the data and the question.
+
+## 3. Find the centre
+
+A measure of centre gives one number that represents the middle or typical location of the data.
+
+- **Mean:** add all values and divide by how many values there are.
+- **Median:** put the values in order and find the middle.
+- **Mode:** find the value that occurs most often.
+
+They answer slightly different questions. The mean uses every value, so an extreme value can pull it away from most observations. The median depends on order, so it is less affected by an extreme value. The mode tells you what is most common and can also be used for categories.
+
+### Worked example 1: A typical delivery time
+
+The delivery times are 2, 3, 3, 4 and 8 days.
+
+1. Add the values: \(2+3+3+4+8=20\).
+2. Divide by the number of orders: \(20/5=4\) days. This is the mean.
+3. The middle value in the ordered list is 3 days. This is the median.
+4. The value 3 appears twice, more than any other value. This is the mode.
+
+The mean is 4 days, but the median and mode are 3 days. The 8-day delivery pulls the mean upward. If you want to describe the time experienced by a typical customer, the median may be more useful.
+
+### Worked example 2: A category, not a number
+
+A shop records payment methods: cash, card, card, UPI, card, UPI.
+
+Card appears three times, UPI twice and cash once. The mode is card. A mean payment method cannot be calculated because these are names, not measured numbers. This is why we identify the data type before choosing a formula.
+
+## 4. Measure the spread
+
+Two teams can have the same average delivery time but very different consistency. One team may deliver almost every order in about four days. Another may deliver some orders in one day and others in seven days.
+
+**Dispersion** means how spread out the values are. The range looks at the smallest and largest values. Variance and standard deviation use the distances of all values from the mean. The coefficient of variation compares spread relative to the mean.
+
+A small spread means values are close together. A large spread means values vary more. It does not automatically tell us whether the process is good or bad. We must understand what is being measured.
+
+### Worked example 3: Same mean, different consistency
+
+Team A has delivery times 3, 4 and 5 days. Team B has 1, 4 and 7 days.
+
+Both teams have mean 4 days. Team A's range is \(5-3=2\) days. Team B's range is \(7-1=6\) days. The same mean hides a clear difference in consistency.
+
+## 5. A simple decision guide
+
+| Question | Useful tool |
+|---|---|
+| What kind of information was collected? | Data type and measurement scale |
+| How often does each value occur? | Frequency table |
+| What is the typical value? | Mean, median or mode |
+| How much do values differ? | Range, IQR, variance or SD |
+| How does variation compare across scales? | Coefficient of variation |
+| How does the distribution look? | Suitable graph |
+
+## Common mistakes
+
+- Calculating before checking whether the data are correct.
+- Using the mean for category names.
+- Reporting an average without checking for extreme values.
+- Saying two groups are equally consistent because their means are equal.
+- Giving a number without explaining its unit or meaning.
+
+## Try it yourself
+
+1. A support team resolves tickets in 1, 2, 2, 3 and 7 hours. Find the mean, median and mode. Which one better describes a typical ticket?
+2. A survey records browser names. Which measure of centre can you use?
+3. Two teams both average 10 minutes per call. What additional information would help you compare their consistency?
+4. Explain the difference between a population and a sample using a school or workplace example.
+
+**Key idea:** statistics is not about applying every formula. It is about choosing a useful summary for the question you are trying to answer.
