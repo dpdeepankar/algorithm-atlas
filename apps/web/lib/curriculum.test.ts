@@ -153,8 +153,9 @@ describe("Statistical Techniques Unit 10 teaching depth", () => {
   for (const fileName of lessonFiles) {
     it(`${fileName} retains the complete forecasting lesson structure`, () => {
       const source = readFileSync(join(lessonDirectory, fileName), "utf8");
-      const words = source.trim().split(/\\s+/).length;
+      const words = source.trim().split(/\s+/).length;
       expect(words).toBeGreaterThan(1000);
+      expect(source).toContain("## Why");
       expect(source).toContain("## What you will learn");
       expect(source).toContain("## Worked example 1");
       expect(source).toContain("## Worked example 2");
@@ -162,7 +163,7 @@ describe("Statistical Techniques Unit 10 teaching depth", () => {
       expect(source).toContain("## Independent practice with worked answers");
       expect(source).toContain("## Common mistakes");
       expect(source).toContain("## Takeaway");
-      expect((source.match(/\\*\\*[1-5]\\./g) ?? []).length).toBeGreaterThanOrEqual(5);
+      expect((source.match(/\*\*[1-5]\./g) ?? []).length).toBeGreaterThanOrEqual(5);
     });
   }
 });
