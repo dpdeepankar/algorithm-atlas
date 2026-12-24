@@ -95,7 +95,7 @@ export default function StatisticalCalculatorsPage() {
         const smoothing = simpleExponentialSmoothing(values, parseScalar(smoothingAlpha, "Smoothing constant α"));
         const metrics = forecastErrorMetrics(values.slice(1), smoothing.forecasts);
         return { lines: [
-          ["Trailing moving averages (centred period: value)", moving.map((point) => `P${point.centerIndex + 1}: ${format(point.average)}`).join(" · ")],
+          ["Moving averages (assigned period: value)", moving.map((point) => `P${point.centerIndex + 1}: ${format(point.average)}`).join(" · ")],
           ["Linear trend", `Ŷ = ${format(trend.intercept)} + ${format(trend.slope)}t`],
           ["Next-period trend estimate", format(trend.nextForecast)],
           ["Simple smoothing final level / next forecast", format(smoothing.levels[smoothing.levels.length - 1])],
@@ -138,7 +138,7 @@ export default function StatisticalCalculatorsPage() {
             {tool === "fpc" ? <>{field("Population SD (σ)", sd, setSd)}{field("Sample size (n)", sampleSize, setSampleSize)}{field("Population size (N)", population, setPopulation)}</> : null}
             {tool === "stratified" ? <>{field("Stratum population sizes (Nₕ)", populationSizes, setPopulationSizes, "Example: 5000, 1000, 2000, 2000")}{field("Stratum standard deviations (Sₕ)", stratumSds, setStratumSds, "Enter one value per stratum.")}{field("Total sample size (n)", sampleSize, setSampleSize)}</> : null}
             {tool === "regression" ? <>{field("x observations", xValues, setXValues)}{field("y observations", yValues, setYValues)}</> : null}
-            {tool === "timeSeries" ? <>{field("Time-ordered observations", timeSeriesObservations, setTimeSeriesObservations, "Enter oldest to newest, separated by commas or spaces.")}{field("Moving-average window", movingWindow, setMovingWindow, "Use 3 for a three-period moving average.")}{field("Smoothing constant (α)", smoothingAlpha, setSmoothingAlpha, "Must be greater than 0 and at most 1.")}</> : null}
+            {tool === "timeSeries" ? <>{field("Time-ordered observations", timeSeriesObservations, setTimeSeriesObservations, "Enter oldest to newest, separated by commas or spaces. The first value initialises simple exponential smoothing.")}{field("Moving-average window", movingWindow, setMovingWindow, "Use 3 for a three-period moving average.")}{field("Smoothing constant (α)", smoothingAlpha, setSmoothingAlpha, "Must be greater than 0 and at most 1.")}</> : null}
           </div>
           <section className="stat-calculator-results" aria-live="polite" aria-atomic="true">
             <h2>Calculated results</h2>
