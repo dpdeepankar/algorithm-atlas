@@ -310,31 +310,28 @@
         {
           "id": "st-u05-q02",
           "origin": "pyq-derived",
-          "topic": "Confidence interval for a mean with unknown population SD",
+          "topic": "Confidence interval for the difference between two means",
           "marks": 5,
           "difficulty": "Advanced",
-          "prompt": "A sample of 16 observations has mean 72 and sample SD 12. Assuming a normal population, construct a 95% t interval using t(15)=2.131.",
+          "prompt": "Two independent samples have means 1,300 and 1,200, sample sizes 50 and 60, and known population standard deviations 50 and 60. Construct a 99% confidence interval for the difference in population means using z=2.58.",
           "sourceRefs": [
             {
-              "paperId": "pyq-2025-jun",
-              "questionNumber": 3
-            },
-            {
-              "paperId": "pyq-2024-jun",
-              "questionNumber": 4
+              "paperId": "pyq-2023-dec",
+              "questionNumber": 6
             }
           ],
-          "answerSummary": "95% t interval ≈ (65.61, 78.39).",
+          "answerSummary": "99% CI for μA−μB ≈ (72.94, 127.06).",
           "solutionSteps": [
-            "Population SD is unknown, so use t with df=n−1=15.",
-            "SE=s/√n=12/4=3.",
-            "Margin of error=2.131×3=6.393.",
-            "Interval=72±6.393=(65.607,78.393), approximately (65.61,78.39)."
+            "Point estimate of the difference is 1,300−1,200=100.",
+            "Because the population SDs are known and the samples are independent, SE=√(50²/50+60²/60)=√110≈10.488.",
+            "Margin of error=2.58×10.488≈27.06.",
+            "Confidence interval=100±27.06, giving approximately (72.94,127.06).",
+            "Both endpoints are positive, so the interval supports a larger population mean for group A under the stated assumptions."
           ],
           "remediation": [
-            "Use t rather than z when σ is unknown under the stated model.",
-            "Degrees of freedom are n−1 for a one-sample t interval.",
-            "Check normality assumptions, especially for a small sample."
+            "Use the standard error for a difference of independent means, not a one-sample standard error.",
+            "Check whether the population SDs are known before choosing z or t.",
+            "Keep the subtraction order consistent when interpreting the interval."
           ]
         }
       ]
@@ -377,32 +374,32 @@
         {
           "id": "st-u06-q02",
           "origin": "pyq-derived",
-          "topic": "One-sample z test for a population mean",
+          "topic": "One-sample t-test for a mean",
           "marks": 5,
           "difficulty": "Intermediate",
-          "prompt": "A process specification claims a mean of 50. A sample of 64 has mean 48 and the known population SD is 8. Perform a two-sided 5% z test using critical values ±1.96.",
+          "prompt": "A process historically averages 145 units. A sample of 16 weeks has mean 152 and sample SD 16. Test whether the mean has increased at the 5% one-sided level using t critical=1.753 with 15 degrees of freedom.",
           "sourceRefs": [
-            {
-              "paperId": "pyq-2021-dec",
-              "questionNumber": 3
-            },
             {
               "paperId": "pyq-2024-jun",
               "questionNumber": 4
+            },
+            {
+              "paperId": "pyq-2023-jun",
+              "questionNumber": 5
             }
           ],
-          "answerSummary": "z=−2.00; reject H₀ at 5%.",
+          "answerSummary": "t=1.75; fail to reject H₀ because 1.75 is just below 1.753.",
           "solutionSteps": [
-            "State H₀: μ=50 and H₁: μ≠50 before looking at the statistic.",
-            "SE=σ/√n=8/8=1.",
-            "z=(x̄−μ₀)/SE=(48−50)/1=−2.",
-            "Because |−2|>1.96, reject H₀ at α=0.05.",
-            "The sample provides evidence that the population mean differs from 50; it does not prove the cause."
+            "State H₀: μ=145 and H₁: μ>145; this is a right-tailed test.",
+            "SE=s/√n=16/4=4.",
+            "t=(x̄−μ₀)/SE=(152−145)/4=1.75.",
+            "Degrees of freedom are 16−1=15.",
+            "Since 1.75<1.753, fail to reject H₀ at 5%. The evidence narrowly misses the stated significance threshold."
           ],
           "remediation": [
-            "Choose the tail from the research claim, not from the observed sample direction.",
-            "Do not use s in place of the known σ.",
-            "A statistically significant result is not automatically practically important."
+            "Use a t statistic because the population SD is unknown and the sample SD is supplied.",
+            "Choose the right tail from the claim that the mean increased.",
+            "Do not round the test statistic so aggressively that a borderline decision changes."
           ]
         }
       ]
@@ -701,7 +698,7 @@
           "topic": "X-bar and R control limits",
           "marks": 10,
           "difficulty": "Advanced",
-          "prompt": "Twenty subgroups of size four have sum of subgroup means 4,010 and sum of subgroup ranges 72. Given A₂=0.729, D₃=0 and D₄=2.282, calculate X-bar and R chart limits.",
+          "prompt": "Twenty-five subgroups of size four have a sum of subgroup means of 4,010 and a sum of subgroup ranges of 72. Given A₂=0.729, D₃=0 and D₄=2.282, calculate X-bar and R chart limits.",
           "sourceRefs": [
             {
               "paperId": "pyq-2023-dec",
@@ -712,11 +709,11 @@
               "questionNumber": 10
             }
           ],
-          "answerSummary": "X-bar CL=200.5, UCL≈203.124, LCL≈197.876; R CL=3.6, UCL≈8.215, LCL=0.",
+          "answerSummary": "X-bar CL=160.4, UCL≈162.500, LCL≈158.300; R CL=2.88, UCL≈6.572, LCL=0.",
           "solutionSteps": [
-            "There are 20 subgroups, so X-double-bar=4010/20=200.5 and R-bar=72/20=3.6.",
-            "X-bar limits: CL=X-double-bar; UCL=200.5+0.729×3.6≈203.124; LCL=200.5−0.729×3.6≈197.876.",
-            "R chart: CL=3.6; UCL=2.282×3.6≈8.215; LCL=0×3.6=0.",
+            "There are 25 subgroups, so X-double-bar=4010/25=160.4 and R-bar=72/25=2.88.",
+            "X-bar limits: CL=X-double-bar; UCL=160.4+0.729×2.88≈162.500; LCL=160.4−0.729×2.88≈158.300.",
+            "R chart: CL=2.88; UCL=2.282×2.88≈6.572; LCL=0×2.88=0.",
             "Plot subgroup means and ranges against their respective limits; investigate signals rather than treating limits as specifications."
           ],
           "remediation": [
