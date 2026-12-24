@@ -118,7 +118,7 @@ describe("Statistical Techniques curriculum", () => {
 
 
 describe("Statistical Techniques Unit 9 teaching depth", () => {
-  const lessonDirectory = join(process.cwd(), "content/courses/statistical-techniques/lessons");
+  const lessonDirectory = join(process.cwd(), "../../content/courses/statistical-techniques/lessons");
   const lessonFiles = [
     "u09-regression-analysis.mdx",
     "u09-linear-regression-least-squares-inference.mdx",
