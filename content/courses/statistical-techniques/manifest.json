@@ -75,7 +75,7 @@
       "domainId": "stat-domain-foundations",
       "slug": "unit-02-probability-concepts",
       "title": "Unit 2: Probability Concepts",
-      "description": "Probability quantifies uncertainty under a stated model; it does not guarantee an individual outcome.\n\n## Experiments, sample spaces and events\nA random experiment has an uncertain outcome. A trial is one performance. The sample space S contains all possible outcomes. An event is a subset of S. Complement Aᶜ means not A; A∪B means A or B (or both); A∩B means both. Mutually exclusive events have empty intersection.\n\n## Probability rules\nFor equally likely outcomes P(A)=|A|/|S|. Always 0≤P(A)≤1 and P(S)=1. Complement: P(Aᶜ)=1−P(A). Addition: P(A∪B)=P(A)+P(B)−P(A∩B). For disjoint events the intersection is zero. Conditional probability P(B|A)=P(A∩B)/P(A). Multiplication: P(A∩B)=P(A)P(B|A). Independence means P(A∩B)=P(A)P(B), or P(B|A)=P(B) when defined.\n\nMutually exclusive and independent are different. Two positive-probability mutually exclusive events cannot be independent.\n\n## Worked examples\nFor a fair die, A={even} and B={greater than 3}. P(A)=1/2, P(B)=1/2, P(A∩B)=2/6=1/3. Thus P(A∪B)=1/2+1/2−1/3=2/3.\n\nA bag has 3 red and 2 blue balls. Two draws without replacement: P(two reds)=3/5×2/4=3/10. The draws are dependent because the first draw changes the bag.\n\n## Problem-solving sequence\nDefine S; translate words into events; check equally likely outcomes; identify union/intersection/complement/conditional wording; test disjointness and independence separately; calculate and verify the answer lies between zero and one.\n\n## Common errors\nAdding overlapping events without subtracting intersection; assuming independence because events differ; ignoring without-replacement dependence; reversing P(A|B) and P(B|A); assuming outcomes are equally likely without evidence.\n\n## Practice\n1. Write the sample space for two coin tosses and find exactly one head.\n2. Given P(A)=0.6, P(B)=0.5, P(A∩B)=0.2, calculate union, complement and conditional probability.\n3. Distinguish mutually exclusive from independent events.\n4. Solve a two-draw problem without replacement using a tree diagram.\n5. Explain how conditioning changes the sample space.",
+      "description": "Probability gives a numerical way to describe uncertainty under a stated model. This unit builds the model before asking you to calculate: define the experiment, list its possible outcomes, and describe the event of interest. You will learn how “or”, “and”, “not” and “given that” translate into event operations and probability rules. You will then count outcomes when listing them is impractical, decide whether order and repetition matter, and use conditional probability to update a probability when new information is known. Worked examples use coins, dice, teams, service operations, reliability and diagnostic testing. The unit also explains assumptions such as equally likely outcomes, independence and sampling without replacement, because a correct calculation based on a false assumption is still a wrong answer.",
       "sequence": 2,
       "level": "Foundation",
       "topicLabels": [
@@ -786,8 +786,8 @@
       "moduleId": "stat-module-02",
       "slug": "u02-conditional-probability-and-independence",
       "title": "Conditional Probability and Independence",
-      "summary": "Calculate conditional probabilities, use multiplication rules and distinguish independence from mutual exclusivity.",
-      "sequence": 3,
+      "summary": "Update probabilities with known information, use tree diagrams and Bayes' rule, and test independence.",
+      "sequence": 4,
       "difficulty": "Intermediate",
       "estimatedMinutes": 45,
       "conceptIds": [
@@ -796,7 +796,7 @@
         "stat-u02-independence"
       ],
       "prerequisiteLessonIds": [
-        "stat-lesson-u02-event-algebra"
+        "stat-lesson-u02-counting"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u02-conditional-probability-and-independence.mdx",
       "status": "published"
@@ -808,8 +808,8 @@
       "moduleId": "stat-module-02",
       "slug": "u02-counting-techniques",
       "title": "Counting Techniques for Probability",
-      "summary": "Use the multiplication principle, permutations and combinations to count outcomes without listing them.",
-      "sequence": 4,
+      "summary": "Count ordered arrangements and unordered selections, account for repetition, and build probabilities from consistent counts.",
+      "sequence": 3,
       "difficulty": "Intermediate",
       "estimatedMinutes": 35,
       "conceptIds": [
@@ -817,7 +817,7 @@
         "stat-u02-combinations"
       ],
       "prerequisiteLessonIds": [
-        "stat-lesson-u02-conditional"
+        "stat-lesson-u02-event-algebra"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u02-counting-techniques.mdx",
       "status": "published"
