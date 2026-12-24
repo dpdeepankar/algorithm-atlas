@@ -15,7 +15,7 @@ test.describe("Statistical calculator tools", () => {
 
   test("parses mixed whitespace and delimiter-separated observations", async ({ page }) => {
     await page.goto("/courses/statistical-techniques/calculators");
-    await page.getByLabel("Observations (comma or space separated)").fill("2\\t4;4 6\\n9");
+    await page.getByLabel("Observations (comma or space separated)").fill("2\t4;4 6\n9");
     await expect(page.getByText("5", { exact: true })).toBeVisible();
     await expect(page.getByText("5.6", { exact: true })).toBeVisible();
   });
