@@ -1,28 +1,179 @@
-# Forecasting and Time Series Analysis
+# Time Series: Structure, Decomposition and Trend
 
-A time series is observations indexed by time. Components are trend (long-term direction), seasonal variation (regular calendar pattern), cyclical variation (longer cycles) and irregular variation (unpredictable remainder).
+## Why time order changes the problem
 
-## Decomposition models
-Additive: Y=T+S+C+I, suitable when effects have roughly constant absolute size. Multiplicative: Y=T×S×C×I, suitable when effects vary proportionally with level.
+Imagine a service team records the number of incidents every day. A list of daily counts can be summarised with a mean, but that mean hides an important fact: Monday may regularly be busier than Sunday, and the incident rate may be increasing month after month. The same observations in a different order would have the same mean but tell a different operational story.
 
-## Least-squares trend
-Fit Y=a+bt. With centred time values where Σt=0, a=ΣY/n and b=Σ(tY)/Σ(t²). Otherwise use full least-squares formulas. Extrapolation assumes the historical trend remains relevant.
+A **time series** is a set of observations recorded in time order, usually at regular intervals. The time index is part of the information. Do not randomly shuffle a time series before analysing it: doing so destroys trend, seasonality and dependence between nearby observations.
 
-## Moving averages
-Average a fixed window and move it through time to smooth short-term fluctuations. Even seasonal periods may require centring. Moving averages lag turning points and lose observations at the ends.
+Time-series analysis has two related goals. **Description** identifies patterns that have already occurred. **Forecasting** uses past information to estimate future values. A forecast is conditional on the process continuing in a sufficiently similar way. It is not a promise from the universe, which remains unhelpfully outside our control.
 
-## Exponential smoothing
-Fₜ₊₁=αYₜ+(1−α)Fₜ, 0<α≤1. Larger α responds more quickly to recent data; smaller α smooths more. Example: α=0.3, actual=120, previous forecast=110 gives new forecast 113. Simple smoothing is for data without strong trend/seasonality; extensions are needed when those patterns are present.
+## What you will learn
 
-## Forecast evaluation
-Errors e=actual−forecast. MAE=mean absolute error; MSE=mean squared error; RMSE=√MSE. Compare models on the same evaluation periods, ideally held-out data.
+You will be able to:
 
-## Common errors
-Confusing seasonal and cyclical; choosing additive when effects scale with level; failing to centre time; misaligning moving averages; using simple smoothing despite strong trend.
+- Identify trend, seasonal, cyclical and irregular movements.
+- Distinguish additive from multiplicative decomposition.
+- Explain the difference between a time-series component and a random fluctuation.
+- Fit a straight-line trend using centred time values.
+- Interpret trend forecasts and explain why extrapolation can fail.
+- Recognise when a linear trend is not an adequate model.
 
-## Practice
-1. Identify components in monthly sales.
-2. Choose additive or multiplicative model and justify.
-3. Fit a straight-line trend using centred time.
-4. Calculate a three-period moving average.
-5. Update a forecast using exponential smoothing and interpret α.
+## The four components
+
+A useful conceptual decomposition separates a series into four parts:
+
+- **Trend (T):** the long-term direction, such as gradual growth in monthly demand.
+- **Seasonal variation (S):** a pattern that repeats at a known calendar frequency, such as higher retail demand every December or more support calls each Monday.
+- **Cyclical variation (C):** longer waves around the trend, often linked to business or economic cycles. Their duration is not fixed like a calendar season.
+- **Irregular variation (I):** remaining unpredictable movement, including one-off disruptions and measurement noise.
+
+A practical classification question is: *does the pattern repeat at a stable calendar interval?* If yes, it is seasonal. If it moves over longer, less regular periods, it may be cyclical. A one-time outage is irregular, not a new season.
+
+## Additive and multiplicative decomposition
+
+The additive model is:
+
+\[
+Y_t=T_t+S_t+C_t+I_t.
+\]
+
+Use it when seasonal and cyclical swings have roughly constant **absolute size** as the series level changes. For example, demand may rise from 100 to 150 units while the recurring seasonal effect remains around plus or minus 10 units.
+
+The multiplicative model is:
+
+\[
+Y_t=T_t\times S_t\times C_t\times I_t.
+\]
+
+Use it when variation is proportional to the level. A seasonal uplift of about 20% is larger in absolute units when the underlying level is 1,000 than when it is 100. Multiplicative components are commonly represented as indices around 1. The model requires positive values for the usual ratio interpretation. Taking logarithms turns products into sums:
+
+\[
+\log Y_t=\log T_t+\log S_t+\log C_t+\log I_t.
+\]
+
+Do not select a model just because one formula looks familiar. Compare the size of seasonal swings at low and high levels.
+
+## Worked example 1: classify the components
+
+A delivery company observes the following:
+
+1. Orders rise gradually over three years.
+2. Orders are repeatedly higher every weekend.
+3. Orders fall during a recession and recover over several years.
+4. A one-day transport strike causes an unusual drop.
+
+**Reasoning:** The gradual rise is trend. The weekend pattern repeats at a known weekly interval, so it is seasonal. The multi-year recession and recovery is cyclical. The one-day strike is irregular.
+
+The distinction matters because each pattern needs a different response. A weekly staffing rota can account for seasonality. A one-off strike should not be built into the recurring seasonal profile.
+
+## Worked example 2: choose the decomposition form
+
+A product has average monthly demand near 100 units in an early year and 200 units in a later year. The recurring seasonal peak is about 20 units above the trend in the early year and 40 units above it later.
+
+The seasonal swing doubles when the trend level doubles. Its absolute size is not constant, but its relative size is approximately constant:
+
+\[
+20/100=0.20,\qquad 40/200=0.20.
+\]
+
+A multiplicative model is the more plausible starting point. If the seasonal peak had stayed about 20 units above trend in both years, an additive model would be more plausible.
+
+## Linear trend by least squares
+
+A simple trend model is:
+
+\[
+\hat Y_t=a+bt,
+\]
+
+where \(t\) is a numerical time index, \(a\) is the fitted intercept and \(b\) is the estimated change per time period. A positive slope indicates an upward trend; a negative slope indicates a downward trend.
+
+When time values are centred so that \(\sum t=0\), the calculations simplify:
+
+\[
+a=\frac{\sum Y_t}{n},\qquad
+b=\frac{\sum tY_t}{\sum t^2}.
+\]
+
+The fitted value at time \(t\) is \(\hat Y_t=a+bt\). If the time values are not centred, use the ordinary least-squares formulas:
+
+\[
+b=\frac{\sum(t-\bar t)(Y-\bar Y)}{\sum(t-\bar t)^2},
+\qquad a=\bar Y-b\bar t.
+\]
+
+The origin of the time index changes the intercept but not the fitted trend slope. State your coding clearly.
+
+## Worked example 3: calculate a centred trend
+
+Four quarterly observations are 12, 15, 14 and 17. Assign centred time values \(-3,-1,1,3\). Their sum is zero.
+
+| Period | \(t\) | \(Y\) | \(tY\) | \(t^2\) |
+|---:|---:|---:|---:|---:|
+| 1 | -3 | 12 | -36 | 9 |
+| 2 | -1 | 15 | -15 | 1 |
+| 3 | 1 | 14 | 14 | 1 |
+| 4 | 3 | 17 | 51 | 9 |
+| **Total** | **0** | **58** | **14** | **20** |
+
+Therefore:
+
+\[
+a=58/4=14.5,\qquad b=14/20=0.7.
+\]
+
+The trend equation is:
+
+\[
+\hat Y_t=14.5+0.7t.
+\]
+
+For the next quarter, the centred time value is 5:
+
+\[
+\hat Y=14.5+0.7(5)=18.
+\]
+
+The model estimates 18 units. This is a trend estimate, not a seasonal forecast: no seasonal adjustment has been applied.
+
+## Trend is not destiny: model checks and limitations
+
+Before extrapolating, plot the series and fitted trend. Look for curvature, abrupt level changes, changing seasonal amplitude and long runs of residuals on one side of the trend. A straight line can summarise a local pattern while being a poor long-range forecast.
+
+A policy change, new product, competitor, system migration or capacity constraint can change the process. Historical relationships may stop applying. Forecast uncertainty also tends to increase with horizon.
+
+## Common mistakes
+
+- Calling every repeated movement seasonal. Seasonality has a known calendar period; cycles do not have a fixed one.
+- Choosing multiplicative decomposition without checking whether values and components are positive and proportional.
+- Forgetting to centre time values before using the simplified trend equations.
+- Mixing time coding conventions halfway through a calculation.
+- Treating a fitted trend as a complete forecast when seasonal effects remain.
+- Extrapolating far beyond the observed period without explaining the assumption.
+
+## Independent practice with worked answers
+
+**1. Component identification.** A call centre has a steady long-term rise in calls, a recurring Monday peak and one exceptional spike during a major outage. Identify the three components.
+
+*Answer:* The long-term rise is trend, the recurring Monday peak is seasonal variation, and the exceptional outage spike is irregular variation.
+
+**2. Additive or multiplicative?** Seasonal movement remains close to 15 units while the series level doubles. Which model is more appropriate?
+
+*Answer:* Additive decomposition is the better starting point because the absolute seasonal amplitude remains approximately constant.
+
+**3. Centre a trend.** Observations are 8, 10 and 15 with centred times -1, 0 and 1. Find the least-squares trend.
+
+*Answer:* \(a=(8+10+15)/3=11\). The slope is \(b=[(-1)(8)+(0)(10)+(1)(15)]/[1+0+1]=7/2=3.5\). Thus \(\hat Y=11+3.5t\).
+
+**4. Forecast one period.** Use the trend in question 3 for the next centred time value, \(t=2\).
+
+*Answer:* \(\hat Y=11+3.5(2)=18\). This is a trend-only estimate and assumes the linear pattern continues.
+
+**5. Explain a failure.** A trend model forecasts demand after a major product launch, but actual demand is far higher. Give a plausible reason.
+
+*Answer:* The launch is a structural change not represented by the old trend. The historical relationship is no longer a reliable description of the process, so the model must be re-evaluated with post-launch data.
+
+## Takeaway
+
+Time order carries information that ordinary summaries discard. Identify trend, seasonality, cycles and irregular movement before choosing a model. Use additive decomposition for roughly constant absolute swings and multiplicative decomposition for proportional swings. Fit trends transparently, check residual patterns and treat every extrapolation as a conditional assumption.
