@@ -20,7 +20,26 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           window.MathJax = {
             tex: { inlineMath: [['\\\\(', '\\\\)'], ['$', '$']], displayMath: [['\\\\[', '\\\\]'], ['$$', '$$']] },
             options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
-            startup: { typeset: true }
+            startup: {
+              typeset: true,
+              ready: () => {
+                MathJax.startup.defaultReady();
+                MathJax.startup.promise.then(() => {
+                  const observer = new MutationObserver((records) => {
+                    const roots = records.flatMap((record) => Array.from(record.addedNodes))
+                      .filter((node) => node instanceof HTMLElement)
+                      .flatMap((node) => {
+                        const matches = [];
+                        if (node.matches(".lesson-prose, .course-rich-content, .formula-display, .stat-question-card")) matches.push(node);
+                        matches.push(...node.querySelectorAll(".lesson-prose, .course-rich-content, .formula-display, .stat-question-card"));
+                        return matches;
+                      });
+                    if (roots.length) MathJax.typesetPromise(roots).catch(() => {});
+                  });
+                  observer.observe(document.body, { childList: true, subtree: true });
+                });
+              }
+            }
           };
         `}</Script>
         <Script id="mathjax-runtime" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" strategy="afterInteractive" />
