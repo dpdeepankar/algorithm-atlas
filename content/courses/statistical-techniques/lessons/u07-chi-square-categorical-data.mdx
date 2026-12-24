@@ -1,27 +1,109 @@
 # Chi-Square Tests for Categorical Data
 
-Chi-square tests compare observed counts O with expected counts E. The statistic is χ²=Σ(O−E)²/E. Use counts, not percentages or raw measurements.
+A support team records each incident as a login issue, network issue or application issue. It wants to know whether the observed mix matches an expected pattern. Chi-square tests compare observed category counts with counts predicted by a model.
 
-## Goodness-of-fit
-Compare one categorical variable with a specified distribution. H₀ states the category probabilities follow the model. Expected count Eᵢ=npᵢ. With k categories and no estimated parameters, df=k−1; estimating parameters reduces df accordingly.
+## What you will learn
 
-Example: a die is rolled 60 times. Under fairness, expected count per face is 10. If observed counts are 8,9,11,12,10,10, χ²=(4+1+1+4)/10=1. Compare with the critical value at df=5.
+You will explain the chi-square statistic, distinguish goodness-of-fit from independence tests, calculate expected counts and degrees of freedom, and check when the chi-square approximation is suitable.
 
-## Test of independence
-For two categorical variables in an r×c contingency table, H₀ says they are independent. Expected cell count Eᵢⱼ=(row total×column total)/grand total. Degrees of freedom=(r−1)(c−1). Sum cell contributions and compare with the critical value or p-value.
+## 1. The chi-square statistic
 
-## Conditions and interpretation
-Observations should be independent and categories mutually exclusive. Expected counts must be adequate for the chi-square approximation; small expected cells may require an exact method or justified category combination. A significant independence test is evidence of association, not causation. A significant fit test says the proposed distribution does not fit adequately.
+The chi-square statistic compares an observed count O with an expected count E:
 
-## Exam workflow
-State hypotheses; build observed and expected tables; show expected-count formula and df; calculate each contribution; total χ²; compare; interpret in context.
+\[
+\chi^2=\sum\frac{(O-E)^2}{E}
+\]
 
-## Common errors
-Using percentages; wrong df; failing to derive expected counts from margins; claiming causation; ignoring small expected counts.
+For each category or table cell, subtract expected from observed, square the difference, and divide by expected. Add the contributions. Squaring makes positive and negative differences contribute equally. Dividing by E scales the difference relative to the expected count.
 
-## Practice
-1. Test whether a die is fair from observed counts.
-2. Construct expected counts for a 3×2 table.
-3. Calculate df for fit and independence tests.
-4. Distinguish the two chi-square tests.
-5. Interpret a significant association without claiming causality.
+Use counts, not percentages or raw measurements. A large statistic means the observed counts are far from the null model relative to the expected counts.
+
+## 2. Goodness-of-fit
+
+A **goodness-of-fit test** compares one categorical variable with a specified probability distribution. If category i has expected probability pᵢ and the total sample size is n, its expected count is Eᵢ = npᵢ.
+
+If there are k categories and no parameters are estimated from the sample, degrees of freedom are k − 1. If m parameters are estimated from the same data, degrees of freedom are usually k − 1 − m.
+
+## 3. Test of independence
+
+An **independence test** asks whether two categorical variables are associated. Arrange observed counts in an r by c contingency table. Under independence, the expected count in a cell is:
+
+\[
+E_{ij}=\frac{(\text{row total})(\text{column total})}{\text{grand total}}
+\]
+
+Degrees of freedom are (r − 1)(c − 1). The expected counts are calculated from the row and column totals, not chosen by guesswork.
+
+## 4. Worked examples
+
+### Example 1: Expected counts for a die
+
+A fair die is rolled 60 times. Find the expected count for each face and the degrees of freedom.
+
+1. There are 6 equally likely faces, each with probability 1/6.
+2. Expected count per face = n × p = 60 × 1/6 = 10.
+3. The expected counts are 10, 10, 10, 10, 10 and 10.
+4. Degrees of freedom = k − 1 = 6 − 1 = 5.
+
+**Meaning:** Under the fair-die model, each face is expected to appear 10 times on average over 60 rolls. This is not a guarantee that every observed count will equal 10.
+
+### Example 2: A small goodness-of-fit calculation
+
+A die is rolled 60 times. Observed counts are 8, 9, 11, 12, 10 and 10. Under fairness, each expected count is 10. Calculate chi-square.
+
+1. Contributions are (8 − 10)²/10 = 4/10 = 0.4; (9 − 10)²/10 = 0.1; (11 − 10)²/10 = 0.1.
+2. The remaining contributions are (12 − 10)²/10 = 0.4; (10 − 10)²/10 = 0; (10 − 10)²/10 = 0.
+3. Add: χ² = 0.4 + 0.1 + 0.1 + 0.4 = 1.0.
+4. Degrees of freedom = 5.
+
+**Meaning:** The statistic is 1.0. To decide whether the observed pattern is unusual, compare it with the chi-square reference distribution with 5 degrees of freedom at the chosen significance level.
+
+### Example 3: Expected count in a contingency table
+
+A survey records 60 customers in group A and 40 in group B. There are 50 customers who prefer service X and 50 who prefer service Y. Find the expected count for group A and service X under independence.
+
+1. Row total for group A = 60.
+2. Column total for service X = 50.
+3. Grand total = 100.
+4. Expected count = (60 × 50)/100 = 30.
+
+**Meaning:** If group and service preference are independent, 30 customers are expected in this cell. The same calculation is repeated for every cell.
+
+## 5. Assumptions and conditions
+
+Observations should be independent. Categories must be mutually exclusive, so one unit belongs to one category or one cell. The categories should cover the possible responses relevant to the question. Expected counts should generally be large enough for the chi-square approximation; a common practical rule is at least 5 in each cell. Sparse tables may need an exact method or a justified category combination.
+
+A significant independence test is evidence of association, not proof of causation. A significant goodness-of-fit test is evidence that the specified distribution does not fit adequately.
+
+## 6. How to choose the test
+
+Use goodness-of-fit when there is one categorical variable and a specified set of category probabilities. Use independence when two categorical variables are recorded for the same units and the question is whether they are associated. Do not use a chi-square count test for continuous measurements or confuse it with the chi-square test for a normal population variance.
+
+## 7. Common mistakes
+
+- Using percentages instead of counts.
+- Calculating expected counts from the wrong totals.
+- Using k − 1 degrees of freedom for an independence table.
+- Ignoring small expected counts.
+- Claiming that association proves causation.
+- Treating a non-significant result as proof of independence.
+
+## 8. Independent practice
+
+1. A model has four categories with probabilities 0.1, 0.2, 0.3 and 0.4. If n = 200, find expected counts.
+2. For the four-category fully specified model in question 1, find degrees of freedom.
+3. A 3 by 4 contingency table is analysed. Find degrees of freedom.
+4. A survey has row total 80, column total 30 and grand total 120. Find the expected cell count.
+5. Explain the difference between goodness-of-fit and independence tests.
+
+### Worked answer checks
+
+1. Expected counts are 200(0.1) = 20, 200(0.2) = 40, 200(0.3) = 60 and 200(0.4) = 80.
+2. df = k − 1 = 4 − 1 = 3, because no parameters are estimated from the sample.
+3. df = (3 − 1)(4 − 1) = 2 × 3 = 6.
+4. Expected count = (80 × 30)/120 = 2,400/120 = 20.
+5. Goodness-of-fit compares one categorical variable with specified probabilities. Independence tests whether two categorical variables are associated.
+
+## Key takeaway
+
+Chi-square tests work with observed and expected counts. Decide whether the question concerns one variable's distribution or the relationship between two variables, then calculate expected counts and degrees of freedom from the correct model.
