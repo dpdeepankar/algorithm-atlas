@@ -1,30 +1,104 @@
 # Estimation
 
-A point estimator is a rule computed from sample data; the resulting value is an estimate. x̄ estimates μ and p̂ estimates p. Common qualities are unbiasedness (expected value equals the parameter), consistency (converges as n grows) and efficiency (lower variance among comparable estimators).
+A product team cannot measure every user's experience, so it measures a sample and estimates the population average. Estimation is the process of using sample information to learn about an unknown population quantity. A useful estimate needs more than a number: we need to understand how it was produced and how uncertain it is.
 
-## Confidence intervals
-A confidence interval is produced by a procedure with stated long-run coverage. A 95% procedure captures the fixed true parameter in 95% of repeated samples under its assumptions. It is not strictly correct to say that a fixed parameter has 95% probability of lying in this already-computed interval.
+## What you will learn
 
-General form: estimate ± critical value × standard error. Higher confidence widens the interval; larger samples usually narrow it.
+You will distinguish an estimator from an estimate, explain unbiasedness, consistency and efficiency, construct basic confidence intervals for means and proportions, and interpret confidence correctly.
 
-## Mean with known population variance
-For suitable random/independent sampling, x̄ ± z(α/2)σ/√n. At 95%, z≈1.96. Example: x̄=50, σ=10,n=100 gives SE=1 and interval (48.04,51.96).
+## 1. Estimator and estimate
 
-## Proportion
-p̂=x/n and approximate SE=√[p̂(1−p̂)/n]. Interval: p̂ ± z(α/2)SE. Check that the sample contains enough expected successes and failures; small samples may need an exact or adjusted interval.
+An **estimator** is a rule or formula that uses sample data to estimate an unknown population parameter. An **estimate** is the numerical result after a particular sample is observed.
 
-## Mean with unknown variance
-A standard extension under a normal-population model is x̄ ± t(α/2,n−1)s/√n. Follow the variance assumption stated in the problem.
+The sample mean x̄ estimates the population mean μ. The sample proportion p̂ estimates the population proportion p. The formula is the estimator; the calculated number is the estimate.
 
-## Exam method
-Define parameter; identify estimator; list known values; choose z or t; calculate SE; obtain critical value; calculate endpoints; interpret in context.
+## 2. What makes an estimator useful?
 
-## Common errors
-Using σ when only s is known; using z instead of t; omitting df; confusing interval for a mean with range of individual observations; interpreting confidence as probability about a fixed parameter.
+- **Unbiasedness:** an estimator is unbiased if its expected value equals the parameter it targets.
+- **Consistency:** an estimator is consistent if it gets closer to the target in probability as sample size grows.
+- **Efficiency:** among comparable unbiased estimators, one with lower variance is more efficient.
+- **Mean squared error (MSE):** combines variance and squared bias, so it measures total estimation error under squared-error loss.
 
-## Practice
-1. Define estimator, estimate, unbiasedness and consistency.
-2. Construct 90% and 95% intervals for a mean with known σ.
-3. Calculate a proportion interval and check approximation conditions.
-4. Explain why higher confidence widens an interval.
-5. Interpret a confidence interval accurately.
+\[
+MSE(\hat\theta)=Var(\hat\theta)+Bias(\hat\theta)^2
+\]
+
+Here θ is the unknown parameter and θ-hat is its estimator.
+
+## 3. Confidence intervals
+
+A confidence interval gives a range produced by a procedure with a stated long-run coverage rate. A 95% confidence procedure covers the fixed population parameter in 95% of repeated samples when its assumptions hold. The parameter is treated as fixed; the interval changes from sample to sample.
+
+The general structure is:
+
+\[
+\text{estimate}\ \pm\ \text{critical value}\times\text{standard error}
+\]
+
+A higher confidence level usually makes the interval wider. A larger sample usually makes it narrower, all else equal.
+
+## 4. Worked examples
+
+### Example 1: Estimator versus estimate
+
+A sample of 25 delivery times has a mean of 42 minutes. Identify the estimator and estimate for the population mean.
+
+1. The estimator is the sample mean formula x̄ = (sum of sample values)/n.
+2. The observed sample gives x̄ = 42 minutes.
+3. The target parameter is μ, the true mean delivery time for the population.
+
+**Meaning:** The rule x̄ is the estimator. The number 42 minutes is the estimate from this sample. A new sample may produce another number.
+
+### Example 2: Compare two unbiased estimators
+
+Two estimators T₁ and T₂ target the same parameter. Both are unbiased. Their variances are 9 and 4. Which is more efficient?
+
+1. Because both are unbiased, each has zero bias.
+2. MSE(T₁) = variance = 9.
+3. MSE(T₂) = variance = 4.
+4. T₂ has lower variance and lower MSE under this comparison.
+
+**Meaning:** T₂ is more efficient among these two unbiased estimators under the same model. The comparison is valid only because they target the same parameter under comparable conditions.
+
+### Example 3: Bias and MSE
+
+An estimator has bias 1.5 and variance 2. Find its MSE.
+
+1. Square the bias: 1.5² = 2.25.
+2. Add variance: MSE = 2 + 2.25 = 4.25.
+
+**Meaning:** The estimator's squared-error measure is 4.25. An estimator with some bias can still have lower MSE than an unbiased alternative, but the choice depends on the consequences of bias and the loss function.
+
+## 5. Basic interval choices
+
+For a population mean with known σ, a z interval is used under suitable random-sampling and normality or large-sample conditions. When σ is unknown, a t interval uses s and n − 1 degrees of freedom under the classical assumptions. For a population proportion, a large-sample interval uses p̂ and an estimated standard error, but small samples or proportions near 0 or 1 need a better interval method.
+
+The later lessons work through mean and proportion intervals separately.
+
+## 6. Common mistakes
+
+- Calling a numerical estimate an estimator.
+- Assuming unbiasedness means every sample estimate equals the parameter.
+- Choosing an estimator based only on variance while ignoring bias.
+- Treating a confidence interval as a range containing most individual observations.
+- Saying there is a 95% probability that a fixed parameter lies in an already calculated frequentist interval.
+
+## 7. Independent practice
+
+1. A sample mean formula is used to estimate average salary. Identify the estimator and the estimate if the calculated mean is ₹48,000.
+2. An estimator has bias 0 and variance 6. Find its MSE.
+3. An estimator has bias −2 and variance 5. Find its MSE.
+4. Two unbiased estimators have variances 12 and 7. Which is more efficient under the same model?
+5. Explain in plain language what a 95% confidence procedure guarantees over repeated samples.
+
+### Worked answer checks
+
+1. Estimator: x̄, the sample-mean rule. Estimate: ₹48,000 from the observed sample.
+2. MSE = 6 + 0² = 6.
+3. MSE = 5 + (−2)² = 5 + 4 = 9.
+4. The estimator with variance 7 is more efficient because it has lower variance for the same target and model.
+5. If the sampling and model assumptions hold, 95% of intervals produced by repeating the same procedure cover the fixed population parameter in the long run.
+
+## Key takeaway
+
+An estimator is a rule; an estimate is its result. Compare estimators using bias and variability, and interpret confidence intervals as repeated-sampling procedures rather than probabilities attached to fixed parameters.
