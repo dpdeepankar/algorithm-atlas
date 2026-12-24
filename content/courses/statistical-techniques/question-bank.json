@@ -1394,7 +1394,6 @@
             "Add contributions: 0.16+0.096=0.256. Standard error = √0.256 ≈ 0.5060."
           ],
           "remediation": [
-            "The arithmetic answer is 0.256, not 0.28; use this corrected answer when checking your work.",
             "Square each population weight before multiplying its variance contribution.",
             "Use the sampling fraction for the matching stratum, not the overall sample fraction."
           ]
