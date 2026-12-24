@@ -1,0 +1,60 @@
+/* Shared course-content primitives. Used by every course, not individual course skins. */
+.lesson-prose .math-inline { white-space: nowrap; }
+.lesson-prose .math-block {
+  overflow-x: auto;
+  margin: 22px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  text-align: center;
+  font-size: 1.04em;
+}
+.lesson-prose .table-scroll,
+.course-rich-content .table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px 0 26px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  scrollbar-width: thin;
+}
+.lesson-prose table,
+.course-rich-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.lesson-prose th,
+.lesson-prose td,
+.course-rich-content th,
+.course-rich-content td {
+  min-width: 112px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.lesson-prose th,
+.course-rich-content th {
+  background: var(--color-surface-muted);
+  color: var(--color-foreground);
+  font-weight: 720;
+  white-space: nowrap;
+}
+.lesson-prose td,
+.course-rich-content td { color: var(--color-muted); }
+.lesson-prose tr:last-child td,
+.course-rich-content tr:last-child td { border-bottom: 0; }
+.lesson-prose tbody tr:nth-child(even),
+.course-rich-content tbody tr:nth-child(even) { background: color-mix(in srgb, var(--color-surface-muted) 45%, transparent); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 3px 0 7px; }
+.stat-question-card .math-block { overflow-x: auto; }
+@media (max-width: 640px) {
+  .lesson-prose th, .lesson-prose td,
+  .course-rich-content th, .course-rich-content td { padding: 9px 11px; font-size: 12px; }
+}
