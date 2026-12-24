@@ -23,7 +23,7 @@ This is not the distribution of individual observations. It is the distribution 
 For independent observations with common mean \(\mu\) and finite variance \(\sigma^2\):
 
 \[
-E\(\bar X\)=\mu,\qquad \operatorname{Var}\(\bar X\)=\frac{\sigma^2}{n}.
+E(\bar X)=\mu,\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}.
 \]
 
 The first result says the sample mean is centred on the population mean. The second says its variability shrinks as sample size grows.
@@ -35,13 +35,13 @@ A population has mean 40 and standard deviation 12. Random samples of size 36 ar
 The expected sample mean is:
 
 \[
-E\(\bar X\)=\mu=40.
+E(\bar X)=\mu=40.
 \]
 
 The variance of the sample mean is:
 
 \[
-\operatorname{Var}\(\bar X\)=\frac{12^2}{36}=4.
+\operatorname{Var}(\bar X)=\frac{12^2}{36}=4.
 \]
 
 Its standard deviation is therefore \(\sqrt 4=2\). This standard deviation of a statistic is called its **standard error**.
@@ -53,7 +53,7 @@ Interpretation: across repeated samples of 36, sample means vary around 40 with 
 The formula above assumes independent observations with the stated variance. Sampling without replacement from a finite population introduces dependence. Under simple random sampling without replacement, a finite-population correction may be needed:
 
 \[
-SE\(\bar X\)=\frac{\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}},
+SE(\bar X)=\frac{\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}},
 \]
 
 where \(N\) is population size. This correction is appropriate when the sampling fraction is not negligible. Do not apply it automatically to an effectively infinite population or independent sampling with replacement.
