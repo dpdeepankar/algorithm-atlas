@@ -5,6 +5,8 @@ test.describe("Statistical Techniques PYQ question bank", () => {
     await page.goto("/courses/statistical-techniques/question-bank");
     await expect(page.getByRole("heading", { level: 1, name: /Question Bank/ })).toBeVisible();
     await expect(page.getByText("9 verified source papers · Dec 2021–Dec 2025")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Open original paper/ })).toHaveCount(9);
+    await expect(page.getByRole("link", { name: "December 2021 · Open original paper" })).toHaveAttribute("href", "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/SOCIS/BCA/BCS-040.pdf");
     await expect(page.getByRole("heading", { level: 2, name: "Questions, solutions and remediation" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 3, name: "Cluster and Multistage Sampling" })).toBeVisible();
     await expect(page.getByText("Curriculum extension", { exact: true })).toHaveCount(2);
