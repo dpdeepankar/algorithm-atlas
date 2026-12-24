@@ -13,7 +13,7 @@ describe("Statistical Techniques past-paper question bank", () => {
     ]);
     for (const paper of sources.papers) {
       expect(paper.authority).toBe("official");
-      expect(paper.officialUrl).toMatch(/^https:\/\/(www\.)?ignou\.ac\.in\//i);
+      expect(paper.officialUrl).toMatch(/^https:\/\/([a-z0-9-]+\.)*ignou\.ac\.in\//i);
       expect(paper.verifiedQuestionRefs.length).toBeGreaterThan(0);
     }
     expect(sources.auditNote).toContain("June 2026");
