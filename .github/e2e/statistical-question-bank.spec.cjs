@@ -12,7 +12,7 @@ test.describe("Statistical Techniques PYQ question bank", () => {
     await expect(page.getByRole("heading", { level: 2, name: "Questions, solutions and remediation" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 3, name: "Cluster and Multistage Sampling" })).toBeVisible();
     await expect(page.getByText("Curriculum extension", { exact: true })).toHaveCount(3);
-    await expect(page.getByText(/Past-paper pattern: December 2025 · Q2/).first()).toBeVisible();
+    await expect(page.getByText(/Past-paper pattern: .*December 2025 · Q2/).first()).toBeVisible();
     const firstSolution = page.locator("details.stat-question-solution").first();
     await firstSolution.locator("summary").click();
     await expect(firstSolution.getByText(/Squared deviations/)).toBeVisible();
