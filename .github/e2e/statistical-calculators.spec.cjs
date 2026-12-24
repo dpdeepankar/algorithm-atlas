@@ -26,7 +26,7 @@ test.describe("Statistical calculator tools", () => {
     await page.getByLabel("Population SD (σ)").fill("22");
     await page.getByLabel("Sample size (n)").fill("50");
     await page.getByLabel("Population size (N)").fill("200");
-    await expect(page.getByText("2.700", { exact: true })).toBeVisible();
+    await expect(page.getByText("2.7012", { exact: true })).toBeVisible();
   });
 
   test("calculates proportional and Neyman stratum allocations", async ({ page }) => {
