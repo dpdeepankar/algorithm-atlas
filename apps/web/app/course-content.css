@@ -58,3 +58,15 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 3
   .lesson-prose th, .lesson-prose td,
   .course-rich-content th, .course-rich-content td { padding: 9px 11px; font-size: 12px; }
 }
+
+.formula-display {
+  min-width: 0;
+  overflow-x: auto;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-foreground);
+  font-size: 14px;
+}
+.formula-display mjx-container { max-width: 100%; }
+.stat-question-card mjx-container { max-width: 100%; }
