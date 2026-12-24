@@ -28,7 +28,7 @@ export default function StatisticalQuestionBankPage() {
             <div className="course-meta">
               <span><BookOpenCheck aria-hidden="true" size={14} /> {bank.units.length} units</span>
               <span><FileQuestion aria-hidden="true" size={14} /> {questionCount} questions</span>
-              <span>{sources.papers.length} verified source papers · Dec 2021–Dec 2025</span>
+              <span>{sources.papers.length} verified source papers · {sources.papers[0]?.session}–{sources.papers[sources.papers.length - 1]?.session}</span>
             </div>
           </section>
           <SurfaceCard className="principle-card">
@@ -83,8 +83,8 @@ export default function StatisticalQuestionBankPage() {
           <SurfaceCard className="principle-card">
             <div>
               <Eyebrow>Source coverage</Eyebrow>
-              <h2 className="principle-title">Nine verified papers, with transparent gaps.</h2>
-              <p className="principle-description">The reviewed source set runs from December 2021 through December 2025. A June 2026 paper was not present in the official download listing when this bank was audited. Unit 14 is clearly labelled as curriculum-extension practice because no direct cluster-sampling question was found in the reviewed papers.</p>
+              <h2 className="principle-title">{sources.papers.length} verified papers, with transparent gaps.</h2>
+              <p className="principle-description">The reviewed source set runs from {sources.papers[0]?.session} through {sources.papers[sources.papers.length - 1]?.session}. Each source link opens the original paper. Unit 14 is clearly labelled as curriculum-extension practice because no direct cluster-sampling question was found in the reviewed papers.</p>
               <ul className="stat-pyq-source-list">{sources.papers.map((paper) => <li key={paper.id}><a href={paper.officialUrl} target="_blank" rel="noreferrer">{paper.session} · Open original paper</a></li>)}</ul>
             </div>
           </SurfaceCard>
