@@ -148,10 +148,6 @@
           "prompt": "A component passes an inspection with probability 0.2, independently on each trial. For five components, calculate the probability that exactly two pass.",
           "sourceRefs": [
             {
-              "paperId": "pyq-2023-jun",
-              "questionNumber": 3
-            },
-            {
               "paperId": "pyq-2024-dec",
               "questionNumber": 3
             },
@@ -181,6 +177,14 @@
           "difficulty": "Intermediate",
           "prompt": "A help desk receives an average of three calls per minute. Under a Poisson model, find the probability of at most one call in a minute.",
           "sourceRefs": [
+            {
+              "paperId": "pyq-2023-jun",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2024-jun",
+              "questionNumber": 10
+            },
             {
               "paperId": "pyq-2025-jun",
               "questionNumber": 1
@@ -282,29 +286,25 @@
           "topic": "Confidence interval for a mean with known population SD",
           "marks": 5,
           "difficulty": "Intermediate",
-          "prompt": "A random sample of 100 items has mean 50 units. The known population standard deviation is 10. Construct a 95% confidence interval using z=1.96.",
+          "prompt": "A random sample of 50 students is selected from a population of 200. The sample mean is 75 and sample standard deviation is 10. Construct 95% confidence limits using z=1.96 and the finite population correction.",
           "sourceRefs": [
-            {
-              "paperId": "pyq-2021-dec",
-              "questionNumber": 4
-            },
             {
               "paperId": "pyq-2022-jun",
               "questionNumber": 1
             }
           ],
-          "answerSummary": "95% CI = (48.04, 51.96).",
+          "answerSummary": "95% CI ≈ (72.59, 77.41), using the finite population correction.",
           "solutionSteps": [
-            "Use x̄ ± z(α/2)σ/√n because population SD is known.",
-            "SE=10/√100=1.",
-            "Margin of error=1.96×1=1.96.",
-            "Lower=50−1.96=48.04; upper=50+1.96=51.96.",
-            "Interpret this as the output of a procedure with 95% long-run coverage under its assumptions."
+            "Because sampling is without replacement from a finite population, include the finite population correction (FPC).",
+            "SE(x̄)=s/√n × √[(N−n)/(N−1)] = 10/√50 × √(150/199) ≈ 1.228.",
+            "Margin of error=1.96×1.228≈2.407.",
+            "Confidence limits are 75±2.407, approximately (72.59,77.41).",
+            "State the z critical value and FPC convention used; the interval estimates the population mean."
           ],
           "remediation": [
-            "Do not substitute sample SD s when σ is explicitly known.",
-            "A confidence interval is not a range containing 95% of individual observations.",
-            "Show the standard error and margin of error separately."
+            "Do not omit the FPC when the stated design samples a substantial fraction of a finite population without replacement.",
+            "Use sample SD s and the supplied z critical value exactly as the question specifies.",
+            "Keep the population size N distinct from sample size n."
           ]
         },
         {
@@ -421,8 +421,8 @@
               "questionNumber": 6
             },
             {
-              "paperId": "pyq-2025-jun",
-              "questionNumber": 7
+              "paperId": "pyq-2024-jun",
+              "questionNumber": 10
             }
           ],
           "answerSummary": "χ²=2.00; fail to reject H₀.",
