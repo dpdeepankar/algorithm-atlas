@@ -267,3 +267,30 @@ describe("Grouped mode assumptions", () => {
     expect(readFileSync(detailPath, "utf8")).toContain("frequency densities");
   });
 });
+
+
+describe("Statistical Techniques Unit 1 teaching-depth contract", () => {
+  const unitOne = statisticalTechniquesManifest.lessons.filter((lesson) => lesson.moduleId === "stat-module-01");
+
+  it("gives every Unit 1 lesson a real-world opening, worked examples and guided practice", () => {
+    expect(unitOne).toHaveLength(4);
+    for (const lesson of unitOne) {
+      const sourcePath = resolve(process.cwd(), "../../content", lesson.contentPath);
+      const source = readFileSync(sourcePath, "utf8");
+      const label = lesson.title + " teaching contract";
+      expect(source, label).toContain("## Start with a real question");
+      expect(source, label).toContain("### Worked example 1");
+      expect(source, label).toContain("### Worked example 2");
+      expect(source, label).toContain("## Try it yourself");
+      expect(source.split(/\s+/).length, label + " needs enough explanation").toBeGreaterThan(500);
+      expect(source.match(/### Worked example \d+/g)?.length ?? 0, label + " needs at least three worked examples").toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("keeps Unit 1 learner-facing and free of source-syllabus identity", () => {
+    for (const lesson of unitOne) {
+      const source = readFileSync(resolve(process.cwd(), "../../content", lesson.contentPath), "utf8");
+      expect(source).not.toMatch(/IGNOU|BCS-040|semester|degree|board syllabus/i);
+    }
+  });
+});
