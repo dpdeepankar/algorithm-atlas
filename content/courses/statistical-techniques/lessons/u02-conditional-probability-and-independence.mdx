@@ -5,7 +5,7 @@
 Conditional probability asks for the probability of event B after learning that A occurred:
 
 \[
-P\(B\mid A\)=\frac{P\(A\cap B\)}{P(A)},\quad P(A)>0.
+P(B\mid A)=\frac{P(A\cap B)}{P(A)},\quad P(A)>0.
 \]
 
 The condition A becomes the restricted reference set. The denominator is (P(A)), not (P(B)). The order matters: \(P(B\mid A)\) is generally not equal to \(P(A\mid B)\).
@@ -17,7 +17,7 @@ The condition A becomes the restricted reference set. The denominator is (P(A)),
 Rearranging the conditional formula gives
 
 \[
-P\(A\cap B\)=P(A)P\(B\mid A\).
+P(A\cap B)=P(A)P(B\mid A).
 \]
 
 A tree diagram places first-stage probabilities on the first branches and conditional probabilities on later branches. Multiply along a path; add disjoint paths that represent the requested event.
@@ -31,13 +31,13 @@ With replacement, the composition resets and the draws are independent, assuming
 Events A and B are independent when knowing A does not change the probability of B:
 
 \[
-P\(B\mid A\)=P(B)
+P(B\mid A)=P(B)
 \]
 
 when (P(A)>0). An equivalent condition is
 
 \[
-P\(A\cap B\)=P(A)P(B).
+P(A\cap B)=P(A)P(B).
 \]
 
 Use the product identity to test independence from a probability table.
@@ -55,13 +55,13 @@ If A and B are disjoint, \(P(A\cap B)=0\). If they were also independent, the pr
 If \(A_1,\ldots,A_k\) partition the sample space, then
 
 \[
-P(B)=\sum_iP\(B\mid A_i\)P\(A_i\).
+P(B)=\sum_iP(B\mid A_i)P(A_i).
 \]
 
 Bayes' rule reverses conditioning:
 
 \[
-P\(A_j\mid B\)=\frac{P\(B\mid A_j\)P\(A_j\)}{P(B)}.
+P(A_j\mid B)=\frac{P(B\mid A_j)P(A_j)}{P(B)}.
 \]
 
 **Worked example.** A condition affects 1% of a population. A test has sensitivity 90% and false-positive rate 5%. Then (P(+)=0.90(0.01)+0.05(0.99)=0.0595). The probability a person actually has the condition given a positive result is \(0.009/0.0595\approx0.1513\), or 15.13%. A positive result is not a 90% chance of disease; the base rate matters.

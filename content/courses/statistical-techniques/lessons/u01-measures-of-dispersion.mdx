@@ -25,13 +25,13 @@ The five-number summary is minimum, \(Q_1\), median, \(Q_3\), maximum. A box plo
 For a complete population of size (N),
 
 \[
-\sigma^2=\frac{\sum_{i=1}^{N}\(x_i-\mu\)^2}{N}.
+\sigma^2=\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}.
 \]
 
 For a sample of size (n), the usual unbiased estimator of population variance is
 
 \[
-s^2=\frac{\sum_{i=1}^{n}\(x_i-\bar{x}\)^2}{n-1}.
+s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}.
 \]
 
 The (n-1) denominator is Bessel's correction. Because the deviations are measured from the sample mean, one degree of freedom is used in estimating the centre. Dividing by (n) systematically underestimates population variance on average.
@@ -39,7 +39,7 @@ The (n-1) denominator is Bessel's correction. Because the deviations are measure
 A computational identity is
 
 \[
-\sum\(x_i-\bar{x}\)^2=\sum x_i^2-\frac{\(\sum x_i\)^2}{n}.
+\sum(x_i-\bar{x})^2=\sum x_i^2-\frac{(\sum x_i)^2}{n}.
 \]
 
 Use it carefully: subtracting large nearly equal numbers can cause numerical cancellation in computer calculations.
@@ -57,7 +57,7 @@ Variance is in squared units; standard deviation returns to the original measure
 For a frequency table,
 
 \[
-s^2=\frac{\sum f_i\(x_i-\bar{x}\)^2}{n-1},
+s^2=\frac{\sum f_i(x_i-\bar{x})^2}{n-1},
 \]
 
 where \(x_i\) are exact discrete values. For grouped continuous data, use class midpoints and label the answer an estimate.
