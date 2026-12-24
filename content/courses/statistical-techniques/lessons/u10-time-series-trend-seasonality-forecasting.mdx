@@ -1,64 +1,207 @@
-# Time-Series Analysis: Components and Forecasting
+# Forecasting Methods: Moving Averages, Smoothing and Evaluation
 
-## What makes time-series data special?
+## Why forecasting needs more than a formula
 
-A time series is a sequence of observations ordered in time, usually at equally spaced intervals. The order matters: nearby observations may be dependent. Randomly shuffling the data destroys information about trend, seasonality and serial correlation.
+A forecast estimates a future value using information available at the time the forecast is made. A retailer may forecast next month's demand to plan stock. An operations team may forecast daily ticket volume to schedule staff. In both cases, a forecast is useful only if its timing, assumptions and error are understood.
 
-Common components are trend (long-run direction), seasonal variation (repeating pattern with a known calendar period), cyclical movement (longer irregular expansions and contractions) and irregular variation (unpredictable remainder).
+A time series contains ordered observations. Forecasting methods differ in the patterns they can represent. A simple moving average smooths short-term noise. A centred moving average helps estimate trend. Simple exponential smoothing updates a level when there is no strong trend or seasonality. More complex methods are needed when the data contain systematic trend or seasonal structure.
 
-## Decomposition models
+## What you will learn
 
-An additive model is
-\[
-Y_t=T_t+S_t+C_t+I_t,
-\]
-appropriate when seasonal amplitude is roughly constant across the level. A multiplicative model is
-\[
-Y_t=T_tS_tC_tI_t,
-\]
-useful when seasonal swings scale with the level and all components are positive. A log transform can turn multiplicative structure into additive structure.
+You will be able to:
+
+- Calculate trailing and centred moving averages.
+- Explain why even-length moving averages require centring.
+- Update a simple exponential smoothing forecast.
+- Explain how the smoothing constant controls responsiveness.
+- Fit and compare forecasts using MAE, MSE and RMSE.
+- Use chronological validation and a baseline forecast without leaking future information.
+- Recognise when simple smoothing is unsuitable.
 
 ## Moving averages
 
-A q-period moving average smooths short-term noise:
+A moving average replaces a sequence of observations with the average of a fixed-size window. For a window of length \(m\), a trailing moving average is:
+
 \[
-MA_t=\frac{1}{q}\sum_{j=0}^{q-1}Y_{t-j}.
+MA_t=\frac{Y_t+Y_{t-1}+\cdots+Y_{t-m+1}}{m}.
 \]
-For an even seasonal period, a centred moving average may be needed to align the trend estimate with a time point.
 
-### Worked example
+The window moves forward one observation at a time. This reduces short-term fluctuation, making the underlying movement easier to see. It also removes detail and usually lags behind a turning point.
 
-Monthly demand for four months is 10, 12, 14, 16. The 3-month moving average for month 3 (using months 1–3) is \((10+12+14)/3=12\). For month 4 it is \((12+14+16)/3=14\). These are smoothed historical values; the trailing average for month 4 can be used as a simple next-period forecast of 14, but it lags a rising trend.
+For an **odd** window, the average is naturally assigned to the middle observation. For an **even** window, the average falls between two time points. To align the trend estimate with an actual period, calculate a second moving average of adjacent moving averages. This is called centring.
 
-## Exponential smoothing
+## Worked example 1: three-period moving averages
 
-Simple exponential smoothing updates a level estimate:
+Monthly demand over five months is 10, 14, 13, 17 and 16 units.
+
 \[
-L_t=\alpha Y_t+(1-\alpha)L_{t-1},\quad 0<\alpha\le1.
+MA_2=(10+14+13)/3=12.33
 \]
-A larger alpha responds faster to recent observations; a smaller alpha smooths more strongly. It is suitable when there is no systematic trend or seasonality. Holt's method adds a trend component; seasonal methods such as Holt-Winters add seasonal state.
-
-If \(\alpha=0.3\), previous level is 20 and latest actual is 24, then new level is \(0.3(24)+0.7(20)=21.2\). The one-step forecast is 21.2 under simple smoothing.
-
-## Trend estimation and forecast evaluation
-
-A linear trend can be fitted as \(\hat Y_t=a+bt\), but inspect residuals for remaining patterns. Split data chronologically into training and test periods; do not randomly split a time series. Compare forecasts using measures such as
 \[
-MAE=\frac{1}{n}\sum|Y_t-\hat Y_t|,\quad
-RMSE=\sqrt{\frac{1}{n}\sum(Y_t-\hat Y_t)^2}.
+MA_3=(14+13+17)/3=14.67
 \]
-RMSE penalises large errors more strongly. MAPE is undefined when actual values are zero and unstable near zero.
+\[
+MA_4=(13+17+16)/3=15.33
+\]
 
-A forecast should be compared with a simple baseline such as last-value or seasonal-naive forecasting. A complex model that cannot beat a baseline on held-out future data has not earned its complexity.
+The averages are assigned to months 2, 3 and 4 respectively because each three-month window has a middle month. The smoothed values show an upward movement, but the original month-to-month variation is no longer visible.
+
+## Worked example 2: centre an even-period moving average
+
+Quarterly observations are 8, 12, 16, 20 and 24. Calculate four-quarter moving averages:
+
+\[
+MA_{1-4}=(8+12+16+20)/4=14
+\]
+\[
+MA_{2-5}=(12+16+20+24)/4=18.
+\]
+
+The first average is centred halfway between periods 2 and 3. The second is centred halfway between periods 3 and 4. Average these adjacent values to obtain the centred moving average for period 3:
+
+\[
+CMA_3=(14+18)/2=16.
+\]
+
+Centring aligns the estimate to an actual time period. Do not label the first four-quarter average as period 4: it represents the midpoint of periods 1 through 4.
+
+## Simple exponential smoothing
+
+Simple exponential smoothing updates the estimated level using the latest actual observation and the previous level estimate:
+
+\[
+L_t=\alpha Y_t+(1-\alpha)L_{t-1},
+\qquad 0<\alpha\leq1.
+\]
+
+The next one-step forecast is:
+
+\[
+F_{t+1}=L_t.
+\]
+
+Here \(\alpha\) is the smoothing constant.
+
+- A larger \(\alpha\) gives more weight to the latest observation. The forecast reacts quickly but may retain more noise.
+- A smaller \(\alpha\) gives more weight to the previous level. The forecast is smoother but reacts more slowly to a real change.
+
+The first level must be initialised, often with the first observation or an average of early observations. State the initialisation convention because different choices can produce different early forecasts.
+
+Simple exponential smoothing has no explicit trend or seasonal component. If the series has a sustained trend, use a trend-aware method such as Holt's method. If it has trend and seasonality, a seasonal method such as Holt-Winters may be appropriate. Do not ask a level-only model to solve a trend problem by turning its smoothing constant to maximum. That is not how mathematics works.
+
+## Worked example 3: update a smoothed level
+
+Suppose the previous level estimate is 110 units, the latest actual observation is 120 units, and \(\alpha=0.3\).
+
+\[
+L_t=0.3(120)+0.7(110)
+\]
+\[
+=36+77=113.
+\]
+
+The next one-step forecast is 113 units. The forecast moves from 110 toward the new observation, but it does not jump all the way to 120 because the previous level still receives 70% weight.
+
+If \(\alpha=1\), the new level equals the latest observation. If \(\alpha\) is close to zero, the level changes slowly.
+
+## Forecast errors and evaluation
+
+For an observed value \(Y_t\) and forecast \(F_t\), define the forecast error as:
+
+\[
+e_t=Y_t-F_t.
+\]
+
+A positive error means actual demand exceeded the forecast. A negative error means the forecast was too high.
+
+Three common measures are:
+
+\[
+MAE=\frac{1}{n}\sum_{t=1}^{n}|e_t|
+\]
+
+\[
+MSE=\frac{1}{n}\sum_{t=1}^{n}e_t^2
+\]
+
+\[
+RMSE=\sqrt{MSE}.
+\]
+
+MAE is the average absolute error in the original units. MSE is in squared units and penalises large errors more strongly. RMSE returns to the original units while retaining that stronger penalty. MAPE expresses errors as percentages but is undefined when an actual value is zero and can become misleadingly large when actual values are close to zero.
+
+No single measure is universally best. Choose based on the decision cost. If very large misses are especially damaging, RMSE may be informative. If the typical absolute miss is easier to explain, MAE is often clearer.
+
+## Worked example 4: compare two forecast errors
+
+Actual demand is 100, 120 and 80. Model A forecasts 90, 125 and 85. Its errors are 10, -5 and -5.
+
+\[
+MAE_A=(10+5+5)/3=6.67
+\]
+\[
+MSE_A=(100+25+25)/3=50,\quad RMSE_A=\sqrt{50}=7.07.
+\]
+
+Model B forecasts 95, 110 and 100. Its errors are 5, 10 and -20.
+
+\[
+MAE_B=(5+10+20)/3=11.67
+\]
+\[
+MSE_B=(25+100+400)/3=175,\quad RMSE_B=\sqrt{175}=13.23.
+\]
+
+Model A has lower MAE and RMSE on these periods. Model B's large miss on the final period is penalised heavily by squared error.
+
+## Validate forecasts in time order
+
+A forecasting model must be evaluated on observations that were genuinely in the future relative to the training data. Train on earlier periods and test on later periods. A random split can put later observations into training and earlier observations into testing, allowing future information to influence a forecast that supposedly predicts the past.
+
+A simple baseline is essential:
+
+- **Last-value (naive) forecast:** the next forecast equals the latest observed value.
+- **Seasonal-naive forecast:** forecast a period using the value from the same season in the previous cycle.
+
+A complex model that cannot beat a sensible baseline on held-out future periods has not justified its complexity. Compare models on the same forecast origins and horizons.
 
 ## Assumptions and failure modes
 
-Check regular time spacing, missing periods, structural breaks, changing variance, outliers and residual autocorrelation. A trend extrapolation can fail after a policy, market or process change. Seasonal patterns require enough cycles to estimate reliably. Prediction uncertainty generally grows with forecast horizon.
+Check that observations are correctly ordered and intervals are consistent. Investigate missing periods, duplicate timestamps, outliers, structural breaks and changing seasonal patterns. Moving averages can lag turning points and discard endpoints. Simple exponential smoothing cannot represent a persistent trend or seasonality by itself. Error metrics can hide systematic bias, so inspect the signed errors as well as their absolute size.
 
-## Independent practice
+## Common mistakes
 
-1. Classify additive versus multiplicative seasonality from a described plot.
-2. Compute a 4-period moving average.
-3. Update simple exponential smoothing for given alpha, level and observation.
-4. Explain why random train/test splitting leaks temporal information.
-5. Compare MAE and RMSE and explain MAPE's zero-value problem.
+- Assigning an odd-window moving average to the final period rather than its middle period.
+- Forgetting to centre an even-period moving average.
+- Using a simple moving average as if it were automatically a next-period forecast.
+- Reversing the weights in exponential smoothing.
+- Treating a high smoothing constant as universally better.
+- Randomly shuffling time-series observations before train/test evaluation.
+- Comparing models on different test periods.
+- Using MAPE when actual values are zero or near zero.
+
+## Independent practice with worked answers
+
+**1. Three-period moving average.** Values are 6, 9, 12, 15 and 18. Calculate the three-period moving averages and state their positions.
+
+*Answer:* The averages are \((6+9+12)/3=9\), \((9+12+15)/3=12\), and \((12+15+18)/3=15\). Assign them to periods 2, 3 and 4.
+
+**2. Centring.** Four-period moving averages are 20 and 24 for adjacent windows. Find the centred value between them.
+
+*Answer:* \((20+24)/2=22\). It is assigned to the period shared by the two window midpoints.
+
+**3. Exponential smoothing.** Previous level is 50, actual observation is 62 and \(\alpha=0.25\). Find the new level.
+
+*Answer:* \(L_t=0.25(62)+0.75(50)=15.5+37.5=53\). The next one-step forecast is 53.
+
+**4. Error measures.** Forecast errors are 2, -2 and 5. Calculate MAE and RMSE.
+
+*Answer:* \(MAE=(2+2+5)/3=3\). \(MSE=(4+4+25)/3=11\), so \(RMSE=\sqrt{11}\approx3.32\).
+
+**5. Validation design.** A dataset contains monthly observations from January to December. Explain a valid chronological split for forecasting the final quarter.
+
+*Answer:* Train using January through September, then forecast October through December without using those actual values during model fitting or tuning. Compare forecasts with the held-out actuals. Do not randomly mix October–December into training.
+
+## Takeaway
+
+Moving averages smooth noise but lag and lose endpoints. Exponential smoothing gives recent observations a controlled weight, but simple smoothing assumes no explicit trend or seasonality. Evaluate forecasts with clearly defined errors, compare against a naive baseline and preserve time order so that future data never leak into the past.

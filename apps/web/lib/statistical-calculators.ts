@@ -173,3 +173,68 @@ export function simpleLinearRegression(xInput: number[], yInput: number[]): { sl
   const rSquared = totalSumSquares === 0 ? (residualSumSquares === 0 ? 1 : 0) : 1 - residualSumSquares / totalSumSquares;
   return { slope, intercept, rSquared, predictions, residuals };
 }
+
+
+export type MovingAveragePoint = { startIndex: number; endIndex: number; centerIndex: number; average: number };
+
+export function timeSeriesMovingAverages(valuesInput: number[], window: number): MovingAveragePoint[] {
+  const values = finiteValues(valuesInput);
+  integerAtLeast(window, 2, "Moving-average window");
+  if (window > values.length) throw new RangeError("Moving-average window cannot exceed the number of observations.");
+  const points: MovingAveragePoint[] = [];
+  for (let start = 0; start <= values.length - window; start += 1) {
+    const segment = values.slice(start, start + window);
+    points.push({
+      startIndex: start,
+      endIndex: start + window - 1,
+      centerIndex: start + (window - 1) / 2,
+      average: segment.reduce((sum, value) => sum + value, 0) / window,
+    });
+  }
+  if (window % 2 === 1) return points;
+  return points.slice(0, -1).map((point, index) => ({
+    startIndex: point.startIndex,
+    endIndex: points[index + 1].endIndex,
+    centerIndex: (point.centerIndex + points[index + 1].centerIndex) / 2,
+    average: (point.average + points[index + 1].average) / 2,
+  }));
+}
+
+export function linearTimeTrend(valuesInput: number[]): { intercept: number; slope: number; fitted: number[]; residuals: number[]; nextForecast: number } {
+  const values = finiteValues(valuesInput);
+  if (values.length < 2) throw new RangeError("A linear time trend requires at least two observations.");
+  const times = values.map((_, index) => index + 1);
+  const timeMean = (values.length + 1) / 2;
+  const valueMean = values.reduce((sum, value) => sum + value, 0) / values.length;
+  const denominator = times.reduce((sum, time) => sum + (time - timeMean) ** 2, 0);
+  const slope = times.reduce((sum, time, index) => sum + (time - timeMean) * (values[index] - valueMean), 0) / denominator;
+  const intercept = valueMean - slope * timeMean;
+  const fitted = times.map((time) => intercept + slope * time);
+  const residuals = values.map((value, index) => value - fitted[index]);
+  return { intercept, slope, fitted, residuals, nextForecast: intercept + slope * (values.length + 1) };
+}
+
+export function simpleExponentialSmoothing(valuesInput: number[], alpha: number): { levels: number[]; forecasts: number[] } {
+  const values = finiteValues(valuesInput);
+  if (values.length < 2) throw new RangeError("Exponential smoothing requires at least two observations.");
+  if (!Number.isFinite(alpha) || alpha <= 0 || alpha > 1) throw new RangeError("Smoothing constant α must be greater than 0 and at most 1.");
+  const levels = [values[0]];
+  const forecasts: number[] = [];
+  for (let index = 1; index < values.length; index += 1) {
+    const previousLevel = levels[index - 1];
+    forecasts.push(previousLevel);
+    levels.push(alpha * values[index] + (1 - alpha) * previousLevel);
+  }
+  return { levels, forecasts };
+}
+
+export function forecastErrorMetrics(actualInput: number[], forecastInput: number[]): { mae: number; mse: number; rmse: number; meanError: number } {
+  const actual = finiteValues(actualInput);
+  const forecasts = finiteValues(forecastInput);
+  if (actual.length !== forecasts.length) throw new RangeError("Actual and forecast arrays must have the same length.");
+  const errors = actual.map((value, index) => value - forecasts[index]);
+  const mae = errors.reduce((sum, value) => sum + Math.abs(value), 0) / errors.length;
+  const mse = errors.reduce((sum, value) => sum + value ** 2, 0) / errors.length;
+  const meanError = errors.reduce((sum, value) => sum + value, 0) / errors.length;
+  return { mae, mse, rmse: Math.sqrt(mse), meanError };
+}

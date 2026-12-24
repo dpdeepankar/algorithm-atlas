@@ -846,6 +846,90 @@
             "For an odd window, place the average at the middle period, not the final period.",
             "Moving averages smooth noise and can hide or delay sudden turning points."
           ]
+        },
+        {
+          "id": "st-u10-q04",
+          "origin": "curriculum-extension",
+          "topic": "Additive versus multiplicative decomposition",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A product's trend level rises from 200 to 400 units. Its recurring seasonal peak is about 30 units above trend at the first level and 60 units above trend at the second. Choose an additive or multiplicative decomposition model and justify the choice.",
+          "sourceRefs": [],
+          "answerSummary": "Multiplicative decomposition is more plausible because seasonal amplitude scales with the series level.",
+          "solutionSteps": [
+            "Compare the seasonal amplitude with the trend level: 30/200=0.15 and 60/400=0.15.",
+            "The absolute seasonal effect doubles as the series level doubles, while the relative effect remains 15%.",
+            "A multiplicative model is therefore a more plausible starting point than an additive model with constant absolute seasonal effects.",
+            "Check that the series values are positive and inspect more than two periods before committing to the model."
+          ],
+          "remediation": [
+            "Do not choose a multiplicative model solely because values are large.",
+            "Compare absolute and relative seasonal amplitude.",
+            "Check positivity and stability of the seasonal pattern."
+          ]
+        },
+        {
+          "id": "st-u10-q05",
+          "origin": "curriculum-extension",
+          "topic": "Simple exponential smoothing",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A smoothed level is 80 units. The latest actual observation is 92 units and the smoothing constant is 0.25. Calculate the updated level and the next one-step forecast.",
+          "sourceRefs": [],
+          "answerSummary": "Updated level and next one-step forecast = 83 units.",
+          "solutionSteps": [
+            "Use L_t=αY_t+(1−α)L_(t−1).",
+            "Substitute α=0.25, actual Y_t=92 and previous level 80.",
+            "L_t=0.25×92+0.75×80=23+60=83.",
+            "The next one-step forecast is the updated level, 83 units."
+          ],
+          "remediation": [
+            "Give the latest observation weight α, not 1−α.",
+            "Check that 0<α≤1.",
+            "The one-step forecast is the updated level after incorporating the current observation."
+          ]
+        },
+        {
+          "id": "st-u10-q06",
+          "origin": "curriculum-extension",
+          "topic": "Forecast error metrics",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Actual values are 50, 60 and 70. Forecasts are 48, 65 and 68. Calculate forecast errors, MAE and RMSE.",
+          "sourceRefs": [],
+          "answerSummary": "Errors are 2, −5 and 2; MAE=3; RMSE≈3.32.",
+          "solutionSteps": [
+            "Calculate error as actual minus forecast: 50−48=2, 60−65=−5 and 70−68=2.",
+            "MAE=(|2|+|−5|+|2|)/3=9/3=3.",
+            "MSE=(2²+(−5)²+2²)/3=(4+25+4)/3=11.",
+            "RMSE=√11≈3.32."
+          ],
+          "remediation": [
+            "Keep the sign convention actual minus forecast consistent.",
+            "Take absolute values for MAE and square errors for MSE.",
+            "The RMSE is √11≈3.32, not 3.74; use the squared-error total carefully."
+          ]
+        },
+        {
+          "id": "st-u10-q07",
+          "origin": "curriculum-extension",
+          "topic": "Centring an even-period moving average",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Two adjacent four-period moving averages are 24 and 30. Calculate the centred moving average for the period midway between their centres and explain why centring is required.",
+          "sourceRefs": [],
+          "answerSummary": "Centred moving average = 27; centring aligns an even-window estimate to an observed time period.",
+          "solutionSteps": [
+            "A four-period moving average is centred halfway between two observations.",
+            "The next four-period window shifts the midpoint forward by one period.",
+            "Average the adjacent moving averages: (24+30)/2=27.",
+            "The centred value is aligned to the actual period shared by the two half-period positions."
+          ],
+          "remediation": [
+            "An even window has no single middle observation.",
+            "Do not assign an even moving average to the final period in its window.",
+            "Average adjacent moving averages to centre the trend estimate."
+          ]
         }
       ]
     },

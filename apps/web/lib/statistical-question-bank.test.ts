@@ -25,6 +25,12 @@ describe("Statistical Techniques past-paper question bank", () => {
     for (const unit of bank.units) expect(unit.questions.length).toBeGreaterThanOrEqual(2);
   });
 
+  it("keeps Unit 10 provenance distinct from curriculum extensions", () => {
+    const unit = bank.units.find((entry) => entry.unit === 10);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(4);
+  });
+
   it("gives every question a worked answer and targeted remediation", () => {
     const ids = bank.units.flatMap((unit) => unit.questions.map((question) => question.id));
     expect(new Set(ids).size).toBe(ids.length);
@@ -56,6 +62,14 @@ describe("Statistical Techniques past-paper question bank", () => {
       }
     }
     expect(bank.units.filter((unit) => unit.questions.some((question) => question.origin === "pyq-derived"))).toHaveLength(13);
+  });
+
+  it("checks Unit 10 forecasting extension arithmetic independently", () => {
+    expect(0.25 * 92 + 0.75 * 80).toBe(83);
+    expect((Math.abs(2) + Math.abs(-5) + Math.abs(2)) / 3).toBe(3);
+    expect(Math.sqrt((2 ** 2 + (-5) ** 2 + 2 ** 2) / 3)).toBeCloseTo(Math.sqrt(11), 12);
+    expect((24 + 30) / 2).toBe(27);
+    expect((10 + 14 + 13) / 3).toBeCloseTo(37 / 3, 12);
   });
 
   it("keeps learner-facing question content free of prohibited source identity", () => {
