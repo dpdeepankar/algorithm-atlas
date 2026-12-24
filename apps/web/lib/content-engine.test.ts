@@ -214,8 +214,8 @@ describe("Statistical Techniques lesson presentation contract", () => {
     const examples = [
       ["u01-data-and-frequency-distributions.mdx", "\\(f_i\\)"],
       ["u01-measures-of-central-tendency.mdx", "\\(x_1,\\ldots,x_n\\)"],
-      ["u02-sample-spaces-and-event-algebra.mdx", "P(A\\\\cup B)=P(A)+P(B)-P(A\\\\cap B)"],
-      ["u02-conditional-probability-and-independence.mdx", "P(B\\\\mid A)="],
+      ["u02-sample-spaces-and-event-algebra.mdx", "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"],
+      ["u02-conditional-probability-and-independence.mdx", "P(B\\mid A)="],
       ["u03-random-variables-expectation.mdx", "\\(E(X^2)\\)"],
       ["u03-binomial-and-poisson-distributions.mdx", "\\(\\lambda\\)"],
       ["u03-uniform-and-normal-distributions.mdx", "\\(X\\sim N(\\mu,\\sigma^2)\\)"],
@@ -311,7 +311,7 @@ describe("Statistical Techniques Unit 2 teaching-depth contract", () => {
       expect(source, filename + " should explain learner outcomes").toContain("## What you will learn");
       expect(source, filename + " should include at least three worked examples").toMatch(/### Example 1:/);
       expect(source, filename + " should include a third worked example").toMatch(/### Example 3:/);
-      expect(source, filename + " should include independent practice").toMatch(/^##\\s+\\d*\\.?\\s*Independent practice/im);
+      expect(source, filename + " should include independent practice").toMatch(/^##\s+\d*\.?\s*Independent practice/im);
       expect(source, filename + " should include worked answer checks").toContain("### Worked answer checks");
       expect(source, filename + " should close with a takeaway").toContain("## Key takeaway");
       expect(source.length, filename + " should not be a compressed summary").toBeGreaterThan(3500);
