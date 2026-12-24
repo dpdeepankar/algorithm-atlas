@@ -1,28 +1,268 @@
-# Regression Analysis
+# Regression Analysis: Relationships, Correlation and the Least-Squares Line
 
-Regression models the conditional mean of a response Y using predictors. Simple linear regression: Yᵢ=β₀+β₁Xᵢ+εᵢ. β₀ is the intercept and β₁ is expected change in Y per one-unit increase in X.
+## Why this matters
 
-## Least squares
-The fitted line is ŷ=a+bx. Least squares minimises Σ(yᵢ−ŷᵢ)². Slope b=Σ[(xᵢ−x̄)(yᵢ−ȳ)]/Σ(xᵢ−x̄)²; intercept a=ȳ−b x̄. Residual eᵢ=yᵢ−ŷᵢ. Identify predictor and response; reversing them changes the line.
+A delivery team may want to know whether longer travel time is associated with higher fuel use. A shop may want to understand whether advertising spend is related to sales. A support team may ask whether more incoming tickets are associated with longer resolution time.
 
-## Goodness of fit
-R² is the proportion of sample variation in Y explained by the fitted model (ordinary least squares with intercept). It does not prove causation or guarantee good extrapolation. Inspect residuals for nonlinearity, unequal variance and unusual observations. Correlation is symmetric association; regression is directional modelling.
+A scatter plot helps us see a pattern, but we also need a careful way to describe that pattern and make predictions. **Regression** builds a mathematical description of the average relationship between an outcome and one or more inputs. It does not automatically explain why the relationship exists.
 
-## Multiple regression
-With two predictors, Y=β₀+β₁X₁+β₂X₂+ε. β₁ is expected change in Y for a one-unit increase in X₁ holding X₂ constant. Correlated predictors can cause multicollinearity and unstable coefficients. State linearity, independence and constant-variance assumptions.
+## What you will learn
 
-## Worked interpretation
-If ŷ=12+3X, then X=5 predicts 27. The slope means predicted Y rises by 3 per unit X in the model's relevant range. It does not prove that changing X causes Y to change.
+By the end, you should be able to:
 
-## Exam method
-Identify Y and X; write model; calculate coefficients; form equation; predict; interpret slope/intercept; explain R² and residuals; state limitations.
+- Identify the response and predictor in a question.
+- Distinguish correlation from regression.
+- Fit a simple straight line using least squares.
+- Interpret the slope, intercept, fitted value and residual.
+- Calculate and explain \(R^2\).
+- Check whether a straight-line model is a sensible choice.
 
-## Common errors
-Reversing variables; interpreting an irrelevant intercept; treating R² as prediction accuracy; claiming causation; ignoring extrapolation and multicollinearity.
+## Build the idea first
 
-## Practice
-1. Calculate a least-squares line from paired data.
-2. Interpret slope and intercept.
-3. Calculate prediction and residual.
-4. Explain R².
-5. Interpret a coefficient in a two-predictor model holding the other fixed.
+Suppose we record the number of hours spent studying and the marks earned by several learners. Each learner gives one pair of values. We can plot the pairs as dots. If the dots generally rise from left to right, higher study time tends to occur with higher marks.
+
+The variable we want to explain or predict is the **response**, usually written \(Y\). The variable used to help explain or predict it is the **predictor**, usually written \(X\). In this example, marks are \(Y\) and study hours are \(X\).
+
+A straight line is a simple summary of the pattern. It will not pass through every dot because real observations contain other influences and random variation. The line describes the average response associated with each predictor value.
+
+## Correlation and regression answer different questions
+
+**Correlation** measures the direction and strength of a straight-line association between two numerical variables. It treats the variables symmetrically: the correlation of \(X\) with \(Y\) is the same as the correlation of \(Y\) with \(X\).
+
+**Regression** is directional. It chooses one variable as the response and models its average value using the predictor. Reversing the response and predictor generally produces a different fitted line.
+
+Correlation is usually represented by \(r\), which lies between \(-1\) and \(+1\).
+
+- \(r\) near \(+1\): a strong positive straight-line pattern.
+- \(r\) near \(-1\): a strong negative straight-line pattern.
+- \(r\) near \(0\): little straight-line association.
+
+A value near zero does not rule out a curved relationship. Always inspect a scatter plot.
+
+## The simple linear regression model
+
+The population model is
+
+\[
+Y_i=\beta_0+\beta_1X_i+\varepsilon_i.
+\]
+
+The symbols mean:
+
+| Symbol | Meaning |
+|---|---|
+| \(Y_i\) | Response for observation \(i\) |
+| \(X_i\) | Predictor value for observation \(i\) |
+| \(\beta_0\) | Population intercept |
+| \(\beta_1\) | Population slope |
+| \(\varepsilon_i\) | Unexplained error for observation \(i\) |
+
+The population coefficients are usually unknown. We estimate them from sample data. The fitted line is
+
+\[
+\hat y=b_0+b_1x.
+\]
+
+Here, \(b_0\) is the estimated intercept, \(b_1\) is the estimated slope, and \(\hat y\) is the predicted average response at predictor value \(x\).
+
+## Why least squares works
+
+For each observed pair, the fitted line gives a predicted value \(\hat y_i\). The **residual** is the observed value minus the predicted value:
+
+\[
+e_i=y_i-\hat y_i.
+\]
+
+A positive residual means the point is above the line. A negative residual means it is below the line.
+
+The least-squares method chooses the line that makes the sum of squared residuals as small as possible:
+
+\[
+SSE=\sum_{i=1}^{n}(y_i-b_0-b_1x_i)^2.
+\]
+
+Squaring prevents positive and negative residuals from cancelling. It also gives larger errors more weight. Minimising this total leads to:
+
+\[
+b_1=\frac{\sum (x_i-\bar x)(y_i-\bar y)}
+{\sum (x_i-\bar x)^2},
+\qquad
+b_0=\bar y-b_1\bar x.
+\]
+
+The bars indicate sample averages. The numerator measures how \(X\) and \(Y\) vary together. The denominator measures how much the predictor varies. The slope therefore describes the change in predicted \(Y\) for a one-unit increase in \(X\).
+
+The fitted line passes through \((\bar x,\bar y)\). This is a useful arithmetic check.
+
+## Worked example 1: a tiny data set
+
+Three observations are:
+
+| Study hours \(x\) | Marks \(y\) |
+|---:|---:|
+| 1 | 2 |
+| 2 | 3 |
+| 3 | 5 |
+
+**Step 1: Find the averages.**
+
+\[
+\bar x=(1+2+3)/3=2
+\]
+\[
+\bar y=(2+3+5)/3=10/3=3.3333
+\]
+
+**Step 2: Calculate the slope numerator and denominator.**
+
+| \(x\) | \(y\) | \(x-\bar x\) | \(y-\bar y\) | Product | \((x-\bar x)^2\) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | -1 | -1.3333 | 1.3333 | 1 |
+| 2 | 3 | 0 | -0.3333 | 0 | 0 |
+| 3 | 5 | 1 | 1.6667 | 1.6667 | 1 |
+| **Total** | | | | **3** | **2** |
+
+\[
+b_1=3/2=1.5
+\]
+\[
+b_0=3.3333-(1.5)(2)=0.3333
+\]
+
+The fitted line is \(\hat y=0.3333+1.5x\).
+
+**Step 3: Predict at \(x=2\).**
+
+\[
+\hat y=0.3333+1.5(2)=3.3333
+\]
+
+The predicted mark is about 3.33. It is an average model prediction, not a promise that every learner studying two hours will score exactly that mark.
+
+## Worked example 2: a business relationship
+
+A shop records advertising hours and daily sales in hundreds of currency units:
+
+| Advertising hours \(x\) | Sales \(y\) |
+|---:|---:|
+| 1 | 50 |
+| 2 | 55 |
+| 3 | 65 |
+| 4 | 70 |
+
+**Step 1: Calculate the means.**
+
+\[
+\bar x=(1+2+3+4)/4=2.5,\quad \bar y=(50+55+65+70)/4=60
+\]
+
+**Step 2: Calculate the slope.**
+
+The products of deviations are \(15, 2.5, 2.5, 15\), which sum to 35. The squared predictor deviations are \(2.25,0.25,0.25,2.25\), which sum to 5.
+
+\[
+b_1=35/5=7
+\]
+\[
+b_0=60-(7)(2.5)=42.5
+\]
+
+The fitted line is \(\hat y=42.5+7x\).
+
+**Step 3: Predict at three advertising hours.**
+
+\[
+\hat y=42.5+7(3)=63.5
+\]
+
+The model predicts sales of 63.5 hundred currency units, or 6,350 units if the recorded scale is hundreds. The slope says that one additional advertising hour is associated with seven hundred units higher predicted sales in the observed range. This is an association, not proof that advertising alone caused the increase.
+
+## Worked example 3: residuals and goodness of fit
+
+Continue with the shop data and fitted line \(\hat y=42.5+7x\).
+
+| \(x\) | Actual \(y\) | Predicted \(\hat y\) | Residual \(e=y-\hat y\) |
+|---:|---:|---:|---:|
+| 1 | 50 | 49.5 | 0.5 |
+| 2 | 55 | 56.5 | -1.5 |
+| 3 | 65 | 63.5 | 1.5 |
+| 4 | 70 | 70.5 | -0.5 |
+
+Square the residuals:
+
+\[
+SSE=0.5^2+(-1.5)^2+1.5^2+(-0.5)^2
+=0.25+2.25+2.25+0.25=5.
+\]
+
+The total variation around the mean is:
+
+\[
+SST=\sum(y_i-\bar y)^2
+=100+25+25+100=250.
+\]
+
+The coefficient of determination is:
+
+\[
+R^2=1-\frac{SSE}{SST}
+=1-\frac{5}{250}=0.98.
+\]
+
+So 98% of the sample variation in sales around its mean is accounted for by this fitted straight-line model. It does not mean the model is 98% accurate, and it does not prove that advertising caused sales to rise. The sample is small, and other factors may explain the pattern.
+
+## How to choose and check a regression model
+
+A simple straight-line model is a reasonable starting point when:
+
+- Both variables are numerical.
+- The scatter plot shows an approximately straight pattern.
+- Observations are collected in a way that makes independence plausible.
+- Predictions stay within or close to the observed predictor range.
+
+Check a residual plot. Residuals should not show a clear curve or a widening/narrowing band. A curved pattern suggests the straight line misses structure. A funnel shape suggests changing error spread. A single unusual point may strongly affect the fitted line.
+
+Use caution when observations are repeated measurements from the same person or site. They may not be independent. Do not use a simple regression line to claim causation from observational data alone.
+
+## When not to use the simple line
+
+- The relationship is strongly curved and no suitable transformation or nonlinear model is justified.
+- The response is a category rather than a numerical measurement.
+- A few extreme observations dominate the line.
+- The predictor value is far outside the observed range.
+- The data are clustered or repeated and the dependence is ignored.
+
+## Common mistakes
+
+1. Swapping \(X\) and \(Y\) after calculating the line.
+2. Saying the slope is a percentage when its units are response-units per predictor-unit.
+3. Treating the intercept as meaningful when \(X=0\) is impossible or far outside the data.
+4. Calling \(R^2\) a percentage of predictions that are correct.
+5. Assuming a strong association proves cause and effect.
+6. Predicting far beyond the data without warning.
+
+## Independent practice with worked answers
+
+**1. Identify the variables.** A team predicts monthly support cost from the number of tickets. Which is \(X\), and which is \(Y\)?
+
+*Answer:* Ticket count is \(X\), the predictor. Support cost is \(Y\), the response, because cost is being modelled from ticket count.
+
+**2. Interpret a fitted line.** A model is \(\hat y=20+4x\). Explain the slope.
+
+*Answer:* For each one-unit increase in \(x\), the model's predicted average \(y\) increases by four units. This is a model association, not necessarily a causal effect.
+
+**3. Calculate a prediction.** Use \(\hat y=20+4x\) at \(x=6\).
+
+*Answer:* \(\hat y=20+4(6)=20+24=44\). The predicted response is 44 units.
+
+**4. Calculate a residual.** The observed response is 48 and the prediction is 44.
+
+*Answer:* \(e=y-\hat y=48-44=4\). The observation is four units above the fitted line.
+
+**5. Interpret \(R^2=0.64\).**
+
+*Answer:* The fitted model accounts for 64% of the observed sample variation in the response around its mean. It does not establish causation, guarantee future accuracy or show that assumptions are satisfied.
+
+## Takeaway
+
+Regression gives a directional model for the average response. Least squares chooses the line with the smallest squared residual total. Interpret the slope in units, inspect residuals, treat \(R^2\) as a description of sample fit, and avoid causal claims without a suitable study design.
