@@ -1,15 +1,18 @@
 const { test, expect } = require("@playwright/test");
 
 test.describe("Unified course navigation and search", () => {
-  test("courses menu exposes one complete DSA course", async ({ page }) => {
+  test("courses menu exposes every published course", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
     await page.getByText("Courses", { exact: true }).click();
-    const courseLink = page.getByRole("link", { name: /Data Structures & Algorithms/ });
-    await expect(courseLink).toHaveAttribute("href", "/courses/dsa");
-    await expect(page.getByRole("link", { name: /IGNOU|MCS-208/ })).toHaveCount(0);
+    const dropdown = page.locator(".courses-dropdown");
+    const dsa = dropdown.getByRole("link", { name: /Data Structures & Algorithms/ });
+    const statistics = dropdown.getByRole("link", { name: /Statistical Techniques/ });
+    await expect(dsa).toHaveAttribute("href", "/courses/dsa");
+    await expect(statistics).toHaveAttribute("href", "/courses/statistical-techniques");
+    await expect(dropdown.getByRole("link", { name: /IGNOU|MCS-208/ })).toHaveCount(0);
     await page.keyboard.press("Escape");
-    await expect(courseLink).toBeHidden();
+    await expect(statistics).toBeHidden();
   });
 
   test("header search expands, submits a query, and can be dismissed", async ({ page }) => {
@@ -25,12 +28,14 @@ test.describe("Unified course navigation and search", () => {
     await expect(page.getByRole("link", { name: /Indexed-Sequential Files/ })).toBeVisible();
   });
 
-  test("mobile navigation exposes the unified course and responsive search", async ({ page }) => {
+  test("mobile navigation exposes all courses and responsive search", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     await page.getByText("Courses", { exact: true }).click();
-    await expect(page.getByRole("link", { name: /Data Structures & Algorithms/ })).toBeVisible();
+    const dropdown = page.locator(".courses-dropdown");
+    await expect(dropdown.getByRole("link", { name: /Data Structures & Algorithms/ })).toBeVisible();
+    await expect(dropdown.getByRole("link", { name: /Statistical Techniques/ })).toBeVisible();
     await page.getByRole("button", { name: "Open search" }).click();
     const search = page.getByRole("searchbox", { name: "Search courses and concepts" });
     await expect(search).toBeVisible();

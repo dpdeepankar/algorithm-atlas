@@ -130,7 +130,7 @@ export default function StatisticalFormulaReferencePage() {
             <div className="module-list">
               {section.formulas.map(([name, formula, note]) => (
                 <SurfaceCard className="module-card" key={name}>
-                  <div><h3 className="module-title">{name}</h3><p className="module-topics"><strong>{formula}</strong></p><p className="module-topics">{note}</p></div>
+                  <div><h3 className="module-title">{name}</h3><p className="module-topics formula-display"><strong>{"\\("}{formula}{"\\)"}</strong></p><p className="module-topics">{note}</p></div>
                 </SurfaceCard>
               ))}
             </div>

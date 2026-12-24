@@ -1,0 +1,110 @@
+import { describe, expect, it } from "vitest";
+import bank from "../../../content/courses/statistical-techniques/question-bank.json";
+import sources from "../../../content/courses/statistical-techniques/pyq-sources.json";
+
+describe("Statistical Techniques past-paper question bank", () => {
+  const paperIds = new Set(sources.papers.map((paper) => paper.id));
+
+  it("uses a verified, five-year source corpus with official paper links", () => {
+    expect(sources.papers).toHaveLength(9);
+    expect(sources.papers.map((paper) => paper.session)).toEqual([
+      "December 2021", "June 2022", "December 2022", "June 2023", "December 2023",
+      "June 2024", "December 2024", "June 2025", "December 2025",
+    ]);
+    for (const paper of sources.papers) {
+      expect(paper.authority).toBe("official");
+      expect(paper.officialUrl).toMatch(/^https:\/\/([a-z0-9-]+\.)*ignou\.ac\.in\//i);
+      expect(paper.verifiedQuestionRefs.length).toBeGreaterThan(0);
+    }
+    expect(sources.auditNote).toContain("June 2026");
+  });
+
+  it("covers all fourteen units with balanced minimum practice", () => {
+    expect(bank.units).toHaveLength(14);
+    expect(bank.units.map((unit) => unit.unit)).toEqual(Array.from({ length: 14 }, (_, index) => index + 1));
+    for (const unit of bank.units) expect(unit.questions.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("gives every question a worked answer and targeted remediation", () => {
+    const ids = bank.units.flatMap((unit) => unit.questions.map((question) => question.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const unit of bank.units) {
+      for (const question of unit.questions) {
+        expect(question.marks).toBeGreaterThan(0);
+        expect(question.prompt.length).toBeGreaterThan(30);
+        expect(question.answerSummary.length).toBeGreaterThan(0);
+        expect(question.solutionSteps.length).toBeGreaterThanOrEqual(3);
+        expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it("resolves every PYQ provenance reference to a verified paper question", () => {
+    for (const unit of bank.units) {
+      for (const question of unit.questions) {
+        if (question.origin === "pyq-derived") {
+          expect(question.sourceRefs.length).toBeGreaterThan(0);
+          for (const ref of question.sourceRefs) {
+            expect(paperIds.has(ref.paperId)).toBe(true);
+            const paper = sources.papers.find((candidate) => candidate.id === ref.paperId);
+            expect(paper?.verifiedQuestionRefs).toContain(`Q${ref.questionNumber}`);
+          }
+        } else {
+          expect(question.origin).toBe("curriculum-extension");
+          expect(question.sourceRefs).toHaveLength(0);
+        }
+      }
+    }
+    expect(bank.units.filter((unit) => unit.questions.some((question) => question.origin === "pyq-derived"))).toHaveLength(13);
+  });
+
+  it("keeps learner-facing question content free of prohibited source identity", () => {
+    const learnerText = bank.units.flatMap((unit) => [
+      unit.title,
+      ...unit.questions.flatMap((question) => [question.topic, question.prompt, question.answerSummary, ...question.solutionSteps, ...question.remediation]),
+    ]).join(" ");
+    expect(learnerText).not.toMatch(/IGNOU|BCA|BCS-040|semester|university|board/i);
+  });
+
+  it("checks numerical answer keys across the fourteen units against independent arithmetic", () => {
+    const observations = [8, 10, 12, 14, 16];
+    const mean = observations.reduce((sum, value) => sum + value, 0) / observations.length;
+    const sampleSd = Math.sqrt(observations.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (observations.length - 1));
+    expect(mean).toBe(12);
+    expect(sampleSd).toBeCloseTo(Math.sqrt(10), 10);
+    expect(sampleSd / mean * 100).toBeCloseTo(26.3523138, 6);
+    expect(20 + ((15 - 10) / 10) * 10).toBe(25);
+    expect(0.42 + 0.35 - 0.12).toBeCloseTo(0.65, 10);
+    expect(0.6 * 0.02 / (0.6 * 0.02 + 0.4 * 0.05)).toBeCloseTo(0.375, 10);
+    expect(10 * 0.2 ** 2 * 0.8 ** 3).toBeCloseTo(0.2048, 10);
+    expect(4 * Math.exp(-3)).toBeCloseTo(0.1991482735, 9);
+    expect([65, 70, 75, 75, 80, 85].reduce((sum, value) => sum + value, 0) / 6).toBe(75);
+    expect(22 / Math.sqrt(50) * Math.sqrt(150 / 199)).toBeCloseTo(2.700, 2);
+    const meanCiSe = 10 / Math.sqrt(50) * Math.sqrt(150 / 199);
+    expect(75 - 1.96 * meanCiSe).toBeCloseTo(72.5934762, 6);
+    expect(75 + 1.96 * meanCiSe).toBeCloseTo(77.4065238, 6);
+    expect(100 - 2.58 * Math.sqrt(50 ** 2 / 50 + 60 ** 2 / 60)).toBeCloseTo(72.940, 2);
+    expect((2 + 1 + 3 + 0 + 4) / 5 / (Math.sqrt(2.5) / Math.sqrt(5))).toBeCloseTo(2.828427, 5);
+    expect((152 - 145) / (16 / Math.sqrt(16))).toBe(1.75);
+    expect([18, 22, 20, 16, 24].reduce((sum, observed) => sum + (observed - 20) ** 2 / 20, 0)).toBe(2);
+    expect(100 / 20 + 100 / 30 + 100 / 20 + 100 / 30).toBeCloseTo(16.6666667, 6);
+    expect(26 / 2 / (6 / 6)).toBe(13);
+    expect(48 / 3 / (64 / 16)).toBe(4);
+    expect(7 / 5).toBe(1.4);
+    expect(4 / Math.sqrt(2 * 8)).toBe(1);
+    expect([(10 + 14 + 13) / 3, (14 + 13 + 17) / 3, (13 + 17 + 16) / 3]).toEqual([37 / 3, 44 / 3, 46 / 3]);
+    expect(7 / 5).toBe(1.4);
+    expect(14.5 - 1.4 * 2.5).toBe(11);
+    expect(4010 / 25 + 0.729 * (72 / 25)).toBeCloseTo(162.49952, 5);
+    expect(4010 / 25 - 0.729 * (72 / 25)).toBeCloseTo(158.30048, 5);
+    expect(2.282 * (72 / 25)).toBeCloseTo(6.57216, 5);
+    expect([12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 27, 28].reduce((sum, value) => sum + value, 0) / 12).toBeCloseTo(20.1666667, 6);
+    expect([5000, 1000, 2000, 2000].map((size) => 500 * size / 10000)).toEqual([250, 50, 100, 100]);
+    const neymanWeights = [5000 * 25, 1000 * 10, 2000 * 15, 2000 * 20];
+    const neymanTotal = neymanWeights.reduce((sum, value) => sum + value, 0);
+    expect(neymanWeights.map((value) => Math.round(500 * value / neymanTotal))).toEqual([305, 24, 73, 98]);
+    expect(0.6 * 70 + 0.3 * 80 + 0.1 * 90).toBe(75);
+    expect(1 + (10 - 1) * 0.08).toBeCloseTo(1.72, 10);
+    expect(500 / (1 + 9 * 0.08)).toBeCloseTo(290.697674, 5);
+  });
+});

@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "courseId": "statistical-techniques",
+  "internalCourseCode": "BCS-040",
+  "corpusWindow": "2021-12 through 2026-12",
+  "verifiedPaperSessionsThrough": "2025-12",
+  "auditNote": "Nine official term-end papers were located for the December 2021–December 2025 sessions. The question items cited in this bank were inspected and mapped to their exact session and question number. The official June 2026 download listing returned no records for this course at the time of audit. June 2021 was excluded because it falls outside the rolling five-year window. Learner questions are paraphrased and use changed values or contexts; the catalogue is provenance metadata, not learner-facing copy.",
+  "papers": [
+    {
+      "id": "pyq-2021-dec",
+      "session": "December 2021",
+      "year": 2021,
+      "officialUrl": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/SOCIS/BCA/BCS-040.pdf",
+      "authority": "official",
+      "verifiedQuestionRefs": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ]
+    },
+    {
+      "id": "pyq-2022-jun",
+      "session": "June 2022",
+      "year": 2022,
+      "officialUrl": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202022/SOCIS/BCA/BCS-40.pdf",
+      "authority": "official",
+      "verifiedQuestionRefs": [
+        "Q1",
+        "Q3",
+        "Q4",
+        "Q7",
+        "Q8",
+        "Q9"
+      ]
+    },
+    {
+      "id": "pyq-2022-dec",
+      "session": "December 2022",
+      "year": 2022,
+      "officialUrl": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/SOCIS/BCA/BCS-040.pdf",
+      "authority": "official",
+      "verifiedQuestionRefs": [
+        "Q3",
+        "Q6"
+      ]
+    },
+    {
+      "id": "pyq-2023-jun",
+      "session": "June 2023",
+      "year": 2023,
+      "officialUrl": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOCIS/BCA/BCS-040.pdf",
+      "authority": "official",
+      "verifiedQuestionRefs": [
+        "Q2",
+        "Q3",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q10"
+      ]
+    },
+    {
+      "id": "pyq-2023-dec",
+      "session": "December 2023",
+      "year": 2023,
+      "officialUrl": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOCIS/BCA/BCS-040.pdf",
+      "authority": "official",
+      "verifiedQuestionRefs": [
+        "Q2",
+        "Q3",
+        "Q6"
+      ]
+    },
+    {
+      "id": "pyq-2024-jun",
+      "session": "June 2024",
+      "year": 2024,
+      "officialUrl": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOCIS/BCA/BCS-040.pdf",
+      "authority": "official",
+      "verifiedQuestionRefs": [
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q6",
+        "Q8",
+        "Q9",
+        "Q10"
+      ]
+    },
+    {
+      "id": "pyq-2024-dec",
+      "session": "December 2024",
+      "year": 2024,
+      "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/downloads/BCS-040.pdf",
+      "authority": "official",
+      "verifiedQuestionRefs": [
+        "Q3"
+      ]
+    },
+    {
+      "id": "pyq-2025-jun",
+      "session": "June 2025",
+      "year": 2025,
+      "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BCS-040.pdf",
+      "authority": "official",
+      "verifiedQuestionRefs": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q5",
+        "Q6",
+        "Q7"
+      ]
+    },
+    {
+      "id": "pyq-2025-dec",
+      "session": "December 2025",
+      "year": 2025,
+      "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BCS-040.pdf",
+      "authority": "official",
+      "verifiedQuestionRefs": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9"
+      ]
+    }
+  ]
+}
