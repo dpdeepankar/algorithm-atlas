@@ -127,7 +127,7 @@ describe("Statistical Techniques Unit 9 teaching depth", () => {
   for (const fileName of lessonFiles) {
     it(`${fileName} retains the beginner-first lesson structure`, () => {
       const source = readFileSync(join(lessonDirectory, fileName), "utf8");
-      const words = source.trim().split(/\\s+/).length;
+      const words = source.trim().split(/\s+/).length;
       expect(words).toBeGreaterThan(1000);
       expect(source).toContain("## Why");
       expect(source).toContain("## What you will learn");
@@ -137,7 +137,7 @@ describe("Statistical Techniques Unit 9 teaching depth", () => {
       expect(source).toContain("## Independent practice with worked answers");
       expect(source).toContain("## Common mistakes");
       expect(source).toContain("## Takeaway");
-      expect((source.match(/\\*\\*[1-5]\\./g) ?? []).length).toBeGreaterThanOrEqual(5);
+      expect((source.match(/\*\*[1-5]\./g) ?? []).length).toBeGreaterThanOrEqual(5);
     });
   }
 });
