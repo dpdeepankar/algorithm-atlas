@@ -1,0 +1,21 @@
+# Simple Random and Systematic Sampling
+
+A census measures every unit; a sample measures a subset. Sampling error is only one source of error: coverage, nonresponse and measurement errors remain. A sampling frame lists eligible units.
+
+## Simple random sampling
+In SRS every possible sample of a fixed size has equal selection probability. With replacement permits repeated selection; without replacement does not. Use a genuine random mechanism, not convenience selection. Under SRS without replacement, x̄ estimates μ. Estimated variance of x̄ is (1−n/N)s²/n; the finite population correction in SE is √(1−n/N). Estimated population total is N x̄. Do not use this FPC for sampling with replacement.
+
+## Systematic sampling
+Choose a random start among the first k positions, then select every kth unit, where k≈N/n. Linear systematic sampling stops at the end; circular sampling wraps to the beginning. It spreads selections across an ordered frame but can fail when periodicity aligns with k.
+
+Example: N=1000,n=100 gives k=10. If random start is 7, select 7,17,27,…,997. Choosing 10,20,30 without a random start is not a probability sample.
+
+## Common errors
+Confusing unit and element; forgetting random start; ignoring periodicity; applying FPC to sampling with replacement; assuming a large sample is automatically unbiased.
+
+## Practice
+1. Compare census, SRS with replacement and without replacement.
+2. Draw an SRS from a numbered frame.
+3. Calculate systematic interval and selected units.
+4. Explain linear versus circular sampling.
+5. Estimate population mean and total and state assumptions.
