@@ -14,7 +14,7 @@ Every lesson should contain the following elements, adapted to the topic rather 
 2. **What the learner will be able to do.** State clear outcomes using actions such as calculate, compare, choose, interpret or explain.
 3. **Build the idea before the formula.** Explain the intuition in ordinary language. Define every new technical term when it first appears.
 4. **Show the notation.** Explain what each symbol means, what unit it has and what the formula calculates.
-5. **Work through examples.** Include at least two fully solved examples. Use different data or situations where possible. Show the setup, each calculation step, the reason for the step and the meaning of the answer.
+5. **Work through examples.** Include at least three fully solved examples. Use different data or situations where possible. Show the setup, each calculation step, the reason for the step and the meaning of the answer.
 6. **Show how to choose the method.** Explain when the method applies, what assumptions it needs and when another method is safer.
 7. **Expose common mistakes.** Explain why a tempting incorrect approach fails and how to avoid it.
 8. **Give independent practice.** Include questions that move from basic understanding to calculation and interpretation.
@@ -45,7 +45,7 @@ A solved example must be reproducible by a learner. It should show:
 - A sentence interpreting the answer in the original situation.
 - A short note about any assumption or approximation.
 
-Use at least two worked examples in every lesson. For a major method, include a simple example and a second example that demonstrates a common variation or decision.
+Use at least three worked examples in every lesson. For a major method, include a simple example and a second example that demonstrates a common variation or decision.
 
 ## Mathematical and statistical review
 
