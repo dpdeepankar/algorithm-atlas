@@ -279,6 +279,7 @@ describe("Statistical Techniques Unit 1 teaching-depth contract", () => {
       const source = readFileSync(sourcePath, "utf8");
       const label = lesson.title + " teaching contract";
       expect(source, label).toContain("## Start with a real question");
+      expect(source, label).toContain("## What you will learn");
       expect(source, label).toContain("### Worked example 1");
       expect(source, label).toContain("### Worked example 2");
       expect(source, label).toContain("## Try it yourself");
