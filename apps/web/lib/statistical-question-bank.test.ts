@@ -64,6 +64,14 @@ describe("Statistical Techniques past-paper question bank", () => {
     expect(bank.units.filter((unit) => unit.questions.some((question) => question.origin === "pyq-derived"))).toHaveLength(13);
   });
 
+  it("checks Unit 10 forecasting extension arithmetic independently", () => {
+    expect(0.25 * 92 + 0.75 * 80).toBe(83);
+    expect((Math.abs(2) + Math.abs(-5) + Math.abs(2)) / 3).toBe(3);
+    expect(Math.sqrt((2 ** 2 + (-5) ** 2 + 2 ** 2) / 3)).toBeCloseTo(Math.sqrt(11), 12);
+    expect((24 + 30) / 2).toBe(27);
+    expect((30 + 14 + 13) / 3).toBeCloseTo(19, 12);
+  });
+
   it("keeps learner-facing question content free of prohibited source identity", () => {
     const learnerText = bank.units.flatMap((unit) => [
       unit.title,
