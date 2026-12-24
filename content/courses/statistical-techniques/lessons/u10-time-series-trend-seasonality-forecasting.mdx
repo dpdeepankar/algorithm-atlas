@@ -34,7 +34,7 @@ Monthly demand for four months is 10, 12, 14, 16. The 3-month moving average for
 
 Simple exponential smoothing updates a level estimate:
 \[
-L_t=\alpha Y_t+\(1-\alpha\)L_{t-1},\quad 0<\alpha\le1.
+L_t=\alpha Y_t+(1-\alpha)L_{t-1},\quad 0<\alpha\le1.
 \]
 A larger alpha responds faster to recent observations; a smaller alpha smooths more strongly. It is suitable when there is no systematic trend or seasonality. Holt's method adds a trend component; seasonal methods such as Holt-Winters add seasonal state.
 
@@ -45,7 +45,7 @@ If \(\alpha=0.3\), previous level is 20 and latest actual is 24, then new level 
 A linear trend can be fitted as \(\hat Y_t=a+bt\), but inspect residuals for remaining patterns. Split data chronologically into training and test periods; do not randomly split a time series. Compare forecasts using measures such as
 \[
 MAE=\frac{1}{n}\sum|Y_t-\hat Y_t|,\quad
-RMSE=\sqrt{\frac{1}{n}\sum\(Y_t-\hat Y_t\)^2}.
+RMSE=\sqrt{\frac{1}{n}\sum(Y_t-\hat Y_t)^2}.
 \]
 RMSE penalises large errors more strongly. MAPE is undefined when actual values are zero and unstable near zero.
 
