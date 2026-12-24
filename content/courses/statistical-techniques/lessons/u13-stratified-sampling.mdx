@@ -1,24 +1,146 @@
-# Stratified Sampling
+# Stratified Sampling: Build Groups Before You Select
 
-Stratified sampling divides the population into non-overlapping groups and samples from every stratum. Units within a stratum should be relatively similar for the outcome, while strata differ. Every population unit belongs to exactly one stratum.
+A national service wants to estimate average waiting time. A single random sample might contain many customers from large cities and very few from small towns. If the small-town experience is different, the overall estimate can be noisy and the small towns may be poorly represented. **Stratified sampling** addresses this by dividing the population into meaningful groups first, then selecting a probability sample inside every group.
 
-## Allocation
-Let N_h be stratum size, N=ΣN_h and n_h sample allocation. Proportional: n_h=n(N_h/N), preserving population shares. Equal allocation gives each stratum the same sample, useful for subgroup comparisons but oversampling small strata. Neyman allocation under equal costs is proportional to N_h S_h, giving more sample to large and variable strata.
+## Learning outcomes
 
-## Estimation
-W_h=N_h/N. Stratified mean estimate x̄_st=ΣW_h x̄_h; estimated total=N x̄_st. Under SRSWOR within strata, estimated variance is ΣW_h²(1−n_h/N_h)s_h²/n_h. Use the FPC within each stratum.
+You will explain what a stratum is, check whether a grouping is valid, compare proportional, equal and Neyman allocation, calculate sample sizes, and explain the trade-offs.
 
-## Construction and post-stratification
-Good strata are mutually exclusive, exhaustive, observable before sampling and relevant to outcome variability. Post-stratification forms or adjusts groups after collection using known population totals. It may improve alignment but cannot repair all coverage or nonresponse bias.
+## The idea before the formula
 
-Example: population has 600 urban and 400 rural units. For n=100, proportional allocation is 60 urban and 40 rural. Equal allocation is 50/50; weighting is then essential.
+A **stratum** is one group in a population created before the sample is selected. The plural is *strata*. For example, regions, age bands or store types may be strata. A good set of strata is:
 
-## Common errors
-Unweighted averaging when sizes differ; confusing proportional and equal allocation; ignoring weights when sampling fractions differ; assuming stratification always improves precision.
+- **Mutually exclusive:** a unit belongs to one stratum only.
+- **Exhaustive:** every eligible population unit belongs to some stratum.
+- **Known before selection:** membership can be established from the frame.
+- **Useful for the outcome:** units within a stratum are expected to be more alike than units in different strata.
 
-## Practice
-1. Design strata for a national survey.
-2. Calculate proportional allocation for three strata.
-3. Compare proportional, equal and Neyman allocation.
-4. Estimate population mean using weights.
-5. Explain post-stratification and its limitations.
+Do not confuse strata with clusters. A stratified design samples from every stratum. A cluster design selects only some clusters. Stratification is often used to guarantee coverage of important groups; clustering is often used to reduce travel or listing cost.
+
+Imagine sorting fruit into apples, oranges and pears before randomly choosing some fruit from each basket. That is the mental model. The groups are formed first; random selection happens within each group.
+
+## Allocation: how many from each stratum?
+
+Let:
+
+- \(N_h\) = population size in stratum \(h\)
+- \(N=\sum_h N_h\) = total population size
+- \(n\) = total sample size
+- \(n_h\) = sample size assigned to stratum \(h\)
+- \(S_h\) = standard deviation within stratum \(h\), a measure of spread
+
+**Proportional allocation** keeps each stratum's share in the sample equal to its share in the population:
+
+\[
+n_h=n\frac{N_h}{N}
+\]
+
+This is easy to explain and, when within-stratum spreads are similar and costs are similar, is often a sensible default.
+
+**Equal allocation** gives the same number to every stratum. It can help compare small groups, but it deliberately over-represents small strata. Use population weights when combining the results.
+
+**Neyman allocation** gives more observations to strata that are larger and more variable:
+
+\[
+n_h=n\frac{N_hS_h}{\sum_j N_jS_j}
+\]
+
+This formula assumes equal cost per sampled unit. It gives more sample to a stratum when either its population is larger or its values vary more.
+
+## Three worked examples
+
+### 1. Tiny example: proportional allocation
+
+Two groups contain 60 and 40 people. We need 10 people in total.
+
+Total population: \(N=60+40=100\).
+
+For group 1:
+
+\[
+n_1=10\frac{60}{100}=6
+\]
+
+For group 2:
+
+\[
+n_2=10\frac{40}{100}=4
+\]
+
+The allocations are 6 and 4. They add to 10 and preserve the population shares of 60% and 40%.
+
+### 2. Everyday example: equal allocation
+
+A survey has 900 urban and 100 rural households. We want 100 responses and need a useful comparison between the two groups.
+
+Equal allocation gives 50 urban and 50 rural households. The sample is not 90% urban and 10% rural, so an unweighted average would not represent the population.
+
+The population weights are:
+
+\[
+W_U=900/1000=0.9,\qquad W_R=100/1000=0.1
+\]
+
+If the urban sample mean is 30 minutes and the rural mean is 45 minutes:
+
+\[
+\bar y_{st}=0.9(30)+0.1(45)=27+4.5=31.5
+\]
+
+The population estimate is 31.5 minutes, not the unweighted average of 37.5 minutes. Equal allocation helped compare the small rural group; weighting restored the correct population contribution.
+
+### 3. More involved example: Neyman allocation
+
+Three strata have the following sizes and standard deviations. The total sample size is 100.
+
+| Stratum | \(N_h\) | \(S_h\) | \(N_hS_h\) |
+|---|---:|---:|---:|
+| A | 400 | 2 | 800 |
+| B | 300 | 4 | 1,200 |
+| C | 300 | 3 | 900 |
+| Total | 1,000 | | 2,900 |
+
+The allocation weights are 800, 1,200 and 900. Divide each by 2,900 and multiply by 100:
+
+\[
+n_A=100(800/2900)=27.586
+\]
+\[
+n_B=100(1200/2900)=41.379
+\]
+\[
+n_C=100(900/2900)=31.034
+\]
+
+One valid integer allocation is 28, 41 and 31. The total is exactly 100. Stratum B receives the largest sample because it has both substantial population size and the largest within-group spread.
+
+Rounding must preserve the required total. Do not round every value independently and forget to check the sum.
+
+## Unequal sampling costs
+
+If a unit in one stratum costs more to reach than a unit in another, equal-cost Neyman allocation is not the right optimum. With per-unit cost \(c_h\), a common cost-adjusted allocation is proportional to:
+
+\[
+\frac{N_hS_h}{\sqrt{c_h}}
+\]
+
+This assumes a fixed total budget and the usual independent within-stratum sampling setup. Real designs may also have minimum sample requirements, travel constraints and nonresponse. State those constraints instead of blindly applying the formula.
+
+## When to use it, and when not to
+
+Use stratification when group membership is known before selection, every group needs representation, and groups differ in ways related to the outcome. It can improve precision when units are relatively similar within each stratum.
+
+Do not create arbitrary groups just to make the design look sophisticated. If group labels are unreliable, overlap, omit people or are unrelated to the outcome, the design may add work without improving precision. If the main constraint is travel and a list of individuals is unavailable, a cluster design may be more practical.
+
+Common mistakes include treating clusters and strata as synonyms, using sample shares instead of population weights, assuming Neyman allocation works unchanged when costs differ, and rounding allocations without preserving the total.
+
+## Independent practice with worked answers
+
+1. **A population has 80 members in group A and 20 in group B. Allocate a sample of 20 proportionally.** \(n_A=20(80/100)=16\); \(n_B=20(20/100)=4\).
+2. **Why must strata be exhaustive?** Otherwise some population units have no stratum and cannot be selected through the design.
+3. **A small group needs its own reliable estimate. Which allocation may help?** Equal or deliberately oversampled allocation can help, but population weights are needed for an overall estimate.
+4. **For \(N_h=(100,200)\), \(S_h=(2,3)\), find Neyman shares.** Weights are 200 and 600, total 800. Shares are 0.25 and 0.75.
+5. **Why can equal allocation distort an overall average?** It gives small and large strata equal sample counts even when their population sizes differ.
+6. **When is Neyman allocation not appropriate as written?** When costs differ, constraints bind, or the spread estimates are unreliable; use a design that accounts for those facts.
+
+**Takeaway:** Stratification is a two-step design: define valid groups, then select within every group. Allocation controls representation; weights control the population estimate.

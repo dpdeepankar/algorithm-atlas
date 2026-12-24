@@ -12,7 +12,7 @@ test.describe("Statistical Techniques PYQ question bank", () => {
     await expect(page.getByRole("link", { name: "June 2026 · Open original paper" })).toHaveAttribute("href", "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BCS-040.pdf");
     await expect(page.getByRole("heading", { level: 2, name: "Questions, solutions and remediation" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 3, name: "Cluster and Multistage Sampling" })).toBeVisible();
-    await expect(page.getByText("Curriculum extension", { exact: true })).toHaveCount(17);
+    await expect(page.getByText("Curriculum extension", { exact: true })).toHaveCount(21);
     await expect(page.getByText(/Past-paper pattern: .*December 2025 · Q2/).first()).toBeVisible();
     const firstSolution = page.locator("details.stat-question-solution").first();
     await firstSolution.locator("summary").click();
