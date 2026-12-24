@@ -2601,3 +2601,89 @@ button {
     text-align: left;
   }
 }
+
+
+/* Statistical Techniques PYQ question bank */
+.stat-question-unit {
+  min-width: 0;
+  width: 100%;
+}
+.stat-question-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.stat-question-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.stat-question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.stat-question-meta span {
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 650;
+}
+.stat-question-card h4 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+.stat-question-card > p {
+  margin: 0 0 12px;
+  color: var(--color-foreground);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.stat-question-card .stat-question-source {
+  color: var(--color-muted);
+  font-size: 11px;
+}
+.stat-question-solution {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+.stat-question-solution summary {
+  cursor: pointer;
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+.stat-question-solution p,
+.stat-question-solution li {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.stat-question-solution ol,
+.stat-question-solution ul {
+  display: grid;
+  gap: 7px;
+  padding-left: 22px;
+}
+.stat-question-solution h5 {
+  margin: 16px 0 8px;
+  font-size: 12px;
+}
+@media (max-width: 620px) {
+  .stat-question-card {
+    padding: 14px;
+  }
+  .stat-question-meta {
+    gap: 6px;
+  }
+  .stat-question-card p {
+    overflow-wrap: anywhere;
+  }
+}
