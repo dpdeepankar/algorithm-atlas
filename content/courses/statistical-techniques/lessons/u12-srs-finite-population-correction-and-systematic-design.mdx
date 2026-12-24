@@ -1,30 +1,49 @@
-# Simple Random Sampling: Estimation, Finite-Population Correction and Systematic Design
+# Systematic Sampling: Random Starts, Regular Steps and Periodicity
 
-## Frame and error
-A sampling frame is the operational list from which units are selected. Coverage error, nonresponse and measurement error are not fixed by increasing sample size. A probability sample uses a random mechanism with known non-zero inclusion probabilities; convenience selection is not probability sampling.
+A warehouse wants to inspect 40 items from a list of 800. Inspecting every twentieth item is easy. But if the list repeats a product pattern every twenty positions, the sample can be badly misleading. Systematic sampling is efficient only when the order of the frame is understood.
 
-## SRS and finite population correction
-Under SRS without replacement (SRSWOR), every sample of size n has equal probability. The sample mean estimates the population mean. Estimated variance of the mean is (1-n/N)s²/n and its standard error is s/sqrt(n) × sqrt(1-n/N). The finite population correction applies to sampling without replacement, not independent draws with replacement.
+## Learning outcomes
+You will calculate a sampling interval, select a valid random start, build linear and circular samples, estimate a mean and total, and recognise periodicity.
 
-### Worked example
-N=500, n=50, sample mean=18, s²=25.
-Sampling fraction=0.1.
-Estimated variance=(1-.1)(25/50)=.45; SE=sqrt(.45)=.6708.
-Estimated total=N×mean=9000.
-If n=N, sampling uncertainty is zero for a correctly measured census, but non-sampling errors remain.
+## How the design works
+Systematic sampling chooses a random starting position, then takes every k-th unit. The interval is:
 
-## Systematic sampling
-Set interval k≈N/n, choose a random start r from 1,...,k, then select r,r+k,r+2k,... . Linear sampling stops at the end; circular sampling wraps.
+\[
+k=N/n
+\]
 
-Example: N=840,n=70 gives k=12. Random start 5 selects 5,17,29,...,833. Starting deterministically at 12,24,... omits randomisation. A periodic frame pattern aligned with k can create severe bias even with a random start.
+N is the number of frame units and n is the desired sample size. When k is an integer, choose r randomly from 1 to k, then select r, r+k, r+2k and so on. A fixed start such as position 20 every time is not random sampling.
 
-If N/n is not integral, specify the exact selection algorithm and verify inclusion probabilities rather than silently rounding.
+## Three worked examples
 
-## Design trade-offs
-SRS is simple but needs a usable frame and can be costly across geography. Systematic sampling spreads selections efficiently but is vulnerable to periodicity. Stratified sampling selects from every stratum; cluster sampling selects groups.
+**1. Small list.** There are 20 books and we need 5. k=20/5=4. A random start r=3 gives 3, 7, 11, 15, 19. Each step adds four. The start is chosen from 1,2,3,4.
 
-## Practice
-1. For N=1200,n=120,s²=36 calculate variance and SE.
-2. Generate systematic selections for N=600,n=50,start=4.
-3. Explain periodicity risk.
-4. Distinguish sampling, coverage and nonresponse error.
+**2. Service queue.** A queue has N=600 tickets and the review sample is n=30. k=600/30=20. If r=8, inspect positions 8, 28, 48, …, 588. This spreads checks through the queue. Before trusting it, inspect whether ticket types repeat in a cycle aligned with 20.
+
+**3. Estimate a total.** A frame has N=840 households. A systematic sample of n=70 produces total observed usage of 9,800 units. The sample mean is 9,800/70=140 units per household. The estimated population total is 840×140=117,600 units. This estimate relies on a valid design. Do not automatically use the SRS variance formula for a systematic sample; uncertainty depends on the systematic design and its assumptions.
+
+## Linear, circular and non-integer cases
+A **linear** design stops when the next position exceeds N. A **circular** design treats the list as a loop and wraps to the beginning. The wrap rule must be explicit. For N=18,n=4, k=4.5 is not an integer. Silently rounding to 4 changes the design and may not produce the required sample size or equal inclusion probabilities. Use a documented algorithm and verify its selection probabilities.
+
+## Periodicity and method choice
+**Periodicity** is a repeating pattern in the ordered frame. Suppose products repeat A,B,C,D and k=4. Every selected position has the same phase in the cycle. Depending on r, the sample may contain only A, only B, only C or only D. Random start changes which type is selected; it does not guarantee all types appear.
+
+| Design | Advantage | Main risk |
+|---|---|---|
+| SRS | Clear equal-probability sample | Operationally cumbersome |
+| Systematic | Spreads units across an ordered list | Periodicity aligned with k |
+| Stratified | Samples every important group | Needs group information and correct weights |
+| Cluster | Can reduce travel/listing cost | Similarity within clusters can increase variance |
+
+Use systematic sampling when the frame is reliable, order is useful and harmful periodicity is unlikely. Use stratification when every known group must be represented. A random start does not repair undercoverage or duplicates in a bad frame.
+
+## Independent practice with worked answers
+
+1. **N=100,n=10. Find k.** k=100/10=10.
+2. **N=60,n=6,r=4. List the sample.** k=10; positions are 4,14,24,34,44,54.
+3. **Why is a fixed start unsafe?** It removes randomness; other possible starts can never occur.
+4. **A,B,C repeat and k=6. What happens?** Six is two cycles, so selected units retain the same phase and may all be one type.
+5. **N=500 and sample mean ₹800. Estimate total.** 500×800=₹400,000.
+6. **When prefer stratification?** When estimates are required for every region or category. Sample within each group rather than hoping a single interval represents small groups.
+
+**Takeaway:** Systematic sampling combines one random start with regular spacing. Inspect the frame's order, define edge cases and match the variance calculation to the actual design.

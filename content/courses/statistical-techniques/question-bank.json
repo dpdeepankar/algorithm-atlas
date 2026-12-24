@@ -1162,6 +1162,105 @@
             "State the sampling frame and random-start procedure.",
             "Assess periodic structure before using systematic sampling."
           ]
+        },
+        {
+          "id": "st-u12-q03",
+          "origin": "curriculum-extension",
+          "topic": "Finite-population correction",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A population contains 400 units. An SRS without replacement selects 80. The sample variance is 64. Find the estimated variance and standard error of the sample mean.",
+          "sourceRefs": [],
+          "answerSummary": "Variance=0.64; SE=0.8.",
+          "solutionSteps": [
+            "Use (1−n/N)s²/n.",
+            "The sampling fraction is 80/400=0.2; correction is 0.8.",
+            "Variance=0.8×64/80=0.64.",
+            "SE=√0.64=0.8 units."
+          ],
+          "remediation": [
+            "Use s², not s, in the variance formula.",
+            "Use FPC only for sampling without replacement."
+          ]
+        },
+        {
+          "id": "st-u12-q04",
+          "origin": "curriculum-extension",
+          "topic": "Population total estimation",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A random sample of 25 devices from 250 has mean repair cost ₹360. Estimate the population mean and total.",
+          "sourceRefs": [],
+          "answerSummary": "Mean=₹360; total=₹90,000.",
+          "solutionSteps": [
+            "The sample mean estimates the population mean: ₹360.",
+            "Total estimate=N×x̄=250×360=₹90,000.",
+            "This is an estimate because only 25 devices were measured."
+          ],
+          "remediation": [
+            "Multiply by N, not n, for the population total.",
+            "Keep per-device mean and total units distinct."
+          ]
+        },
+        {
+          "id": "st-u12-q05",
+          "origin": "curriculum-extension",
+          "topic": "Systematic sample construction",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A frame has 72 units and sample size 8. With random start 6, list the linear sample.",
+          "sourceRefs": [],
+          "answerSummary": "6, 15, 24, 33, 42, 51, 60, 69.",
+          "solutionSteps": [
+            "k=72/8=9.",
+            "The start 6 is within positions 1 through 9.",
+            "Add 9 repeatedly: 6,15,24,33,42,51,60,69.",
+            "The next position 78 exceeds 72, so stop."
+          ],
+          "remediation": [
+            "Choose the start from 1 through k.",
+            "Stop when the next position exceeds N."
+          ]
+        },
+        {
+          "id": "st-u12-q06",
+          "origin": "curriculum-extension",
+          "topic": "Periodicity diagnosis",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A frame repeats A,B,C. A systematic sample uses interval 6. Explain the risk.",
+          "sourceRefs": [],
+          "answerSummary": "The interval is two full cycles, so every selected position has the same type.",
+          "solutionSteps": [
+            "The pattern repeats every three positions.",
+            "The interval six is a multiple of three.",
+            "Adding six preserves the same phase of the cycle.",
+            "The sample may contain only one type; reorder or stratify."
+          ],
+          "remediation": [
+            "Compare interval with cycle length.",
+            "A random start does not guarantee all groups appear."
+          ]
+        },
+        {
+          "id": "st-u12-q07",
+          "origin": "curriculum-extension",
+          "topic": "Design choice",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A survey must report separately for five regions. Recommend a design and explain why.",
+          "sourceRefs": [],
+          "answerSummary": "Stratify by region and sample randomly within every region.",
+          "solutionSteps": [
+            "The reporting requirement needs a defensible estimate for each region.",
+            "Treat each region as a stratum and build a frame within it.",
+            "Select a probability sample in every stratum.",
+            "Use population weights when combining regional means nationally."
+          ],
+          "remediation": [
+            "Match design to reporting domains.",
+            "Stratification samples every stratum; cluster sampling selects some groups."
+          ]
         }
       ]
     },
