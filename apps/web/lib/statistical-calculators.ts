@@ -16,6 +16,53 @@ function integerAtLeast(value: number, minimum: number, label: string): number {
   return value;
 }
 
+function logCombination(n: number, r: number): number {
+  if (r < 0 || r > n) return Number.NEGATIVE_INFINITY;
+  const terms = Math.min(r, n - r);
+  let result = 0;
+  for (let index = 1; index <= terms; index += 1) result += Math.log(n - terms + index) - Math.log(index);
+  return result;
+}
+
+function allocateInteger(total: number, weights: number[], capacities: number[]): number[] {
+  const allocated = weights.map(() => 0);
+  let remaining = total;
+  while (remaining > 0) {
+    const active = allocated.map((value, index) => index).filter((index) => valueAt(allocated, index) < capacities[index]);
+    if (active.length === 0) throw new RangeError("The requested allocation exceeds available stratum capacities.");
+    const activeWeightTotal = active.reduce((sum, index) => sum + weights[index], 0);
+    const effectiveWeights = activeWeightTotal > 0
+      ? weights
+      : weights.map((_, index) => Math.max(0, capacities[index] - allocated[index]));
+    const effectiveTotal = active.reduce((sum, index) => sum + effectiveWeights[index], 0);
+    if (effectiveTotal <= 0) throw new RangeError("Allocation weights must have a positive total.");
+    const exact = active.map((index) => ({ index, quota: remaining * effectiveWeights[index] / effectiveTotal }));
+    let allocatedThisRound = 0;
+    for (const item of exact) {
+      const available = capacities[item.index] - allocated[item.index];
+      const addition = Math.min(available, Math.floor(item.quota));
+      allocated[item.index] += addition;
+      allocatedThisRound += addition;
+    }
+    remaining -= allocatedThisRound;
+    if (remaining === 0) break;
+    const order = exact
+      .filter((item) => allocated[item.index] < capacities[item.index])
+      .sort((left, right) => (right.quota - Math.floor(right.quota)) - (left.quota - Math.floor(left.quota)) || left.index - right.index);
+    for (const item of order) {
+      if (remaining === 0) break;
+      allocated[item.index] += 1;
+      remaining -= 1;
+    }
+    if (allocatedThisRound === 0 && order.length === 0) throw new RangeError("Unable to distribute the requested sample within stratum capacities.");
+  }
+  return allocated;
+}
+
+function valueAt(values: number[], index: number): number {
+  return values[index];
+}
+
 export function calculateSummaryStatistics(input: number[]): SummaryStatistics {
   const values = finiteValues(input);
   const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -41,6 +88,60 @@ export function poissonProbability(lambda: number, k: number): number {
   let logFactorial = 0;
   for (let i = 2; i <= k; i += 1) logFactorial += Math.log(i);
   return Math.exp(-lambda + k * Math.log(lambda) - logFactorial);
+}
+
+export function hypergeometricProbability(populationSize: number, successCount: number, sampleSize: number, observedSuccesses: number): number {
+  integerAtLeast(populationSize, 1, "Population size");
+  integerAtLeast(successCount, 0, "Success count");
+  integerAtLeast(sampleSize, 0, "Sample size");
+  integerAtLeast(observedSuccesses, 0, "Observed successes");
+  if (successCount > populationSize) throw new RangeError("Success count cannot exceed population size.");
+  if (sampleSize > populationSize) throw new RangeError("Sample size cannot exceed population size for sampling without replacement.");
+  const minimum = Math.max(0, sampleSize - (populationSize - successCount));
+  const maximum = Math.min(sampleSize, successCount);
+  if (observedSuccesses < minimum || observedSuccesses > maximum) return 0;
+  return Math.exp(
+    logCombination(successCount, observedSuccesses)
+    + logCombination(populationSize - successCount, sampleSize - observedSuccesses)
+    - logCombination(populationSize, sampleSize),
+  );
+}
+
+export function normalProbabilityAtOrBelow(value: number, mean: number, standardDeviation: number): { zScore: number; probability: number } {
+  if (![value, mean, standardDeviation].every(Number.isFinite)) throw new RangeError("Value, mean and standard deviation must be finite.");
+  if (standardDeviation < 0) throw new RangeError("Standard deviation must be non-negative.");
+  if (standardDeviation === 0) return { zScore: value < mean ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY, probability: value < mean ? 0 : 1 };
+  const zScore = (value - mean) / standardDeviation;
+  const absoluteZ = Math.abs(zScore) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * absoluteZ);
+  const erf = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-absoluteZ * absoluteZ);
+  const cdf = 0.5 * (1 + (zScore < 0 ? -erf : erf));
+  return { zScore, probability: Math.min(1, Math.max(0, cdf)) };
+}
+
+export function finitePopulationStandardError(standardDeviation: number, sampleSize: number, populationSize: number): { uncorrected: number; correction: number; adjusted: number } {
+  if (!Number.isFinite(standardDeviation) || standardDeviation < 0) throw new RangeError("Standard deviation must be finite and non-negative.");
+  integerAtLeast(populationSize, 2, "Population size");
+  integerAtLeast(sampleSize, 1, "Sample size");
+  if (sampleSize > populationSize) throw new RangeError("Sample size cannot exceed population size.");
+  const uncorrected = standardDeviation / Math.sqrt(sampleSize);
+  const correction = Math.sqrt((populationSize - sampleSize) / (populationSize - 1));
+  return { uncorrected, correction, adjusted: uncorrected * correction };
+}
+
+export function stratifiedSampleAllocation(populationSizes: number[], standardDeviations: number[], sampleSize: number): { proportional: number[]; neyman: number[] } {
+  const sizes = finiteValues(populationSizes);
+  const deviations = finiteValues(standardDeviations);
+  if (sizes.length !== deviations.length) throw new RangeError("Enter one standard deviation for every stratum.");
+  if (!sizes.every((value) => Number.isSafeInteger(value) && value > 0)) throw new RangeError("Every stratum population size must be a positive integer.");
+  if (!deviations.every((value) => value >= 0)) throw new RangeError("Stratum standard deviations must be non-negative.");
+  const populationTotal = sizes.reduce((sum, value) => sum + value, 0);
+  integerAtLeast(sampleSize, 1, "Sample size");
+  if (sampleSize > populationTotal) throw new RangeError("Sample size cannot exceed total population size.");
+  const proportional = allocateInteger(sampleSize, sizes, sizes);
+  const neymanWeights = sizes.map((size, index) => size * deviations[index]);
+  const neyman = neymanWeights.every((weight) => weight === 0) ? proportional : allocateInteger(sampleSize, neymanWeights, sizes);
+  return { proportional, neyman };
 }
 
 export function zConfidenceInterval(mean: number, standardDeviation: number, sampleSize: number, confidence: number): { lower: number; upper: number; marginOfError: number; standardError: number; criticalValue: number } {
