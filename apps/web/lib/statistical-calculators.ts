@@ -29,7 +29,7 @@ function allocateInteger(total: number, weights: number[]): number[] {
   if (weightTotal <= 0) throw new RangeError("Allocation weights must have a positive total.");
   const exact = weights.map((weight) => (total * weight) / weightTotal);
   const allocated = exact.map(Math.floor);
-  let remainder = total - allocated.reduce((sum, value) => sum + value, 0);
+  const remainder = total - allocated.reduce((sum, value) => sum + value, 0);
   const order = exact.map((value, index) => ({ index, fraction: value - allocated[index] }))
     .sort((left, right) => right.fraction - left.fraction || left.index - right.index);
   for (let index = 0; index < remainder; index += 1) allocated[order[index].index] += 1;
