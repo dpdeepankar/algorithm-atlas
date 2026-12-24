@@ -18,20 +18,20 @@ IQR=Q_3-Q_1,
 
 and the quartile deviation (semi-interquartile range) is (QD=IQR/2). Quartiles are less affected by extreme values than range or variance. Different textbooks/software may use different interpolation conventions for quartiles; state the convention when exact values matter.
 
-The five-number summary is minimum, (Q_1), median, (Q_3), maximum. A box plot visualises it and can flag potential outliers, often using fences (Q_1-1.5IQR) and (Q_3+1.5IQR). A flagged point is not automatically an error.
+The five-number summary is minimum, \(Q_1\), median, \(Q_3\), maximum. A box plot visualises it and can flag potential outliers, often using fences \(Q_1-1.5IQR\) and \(Q_3+1.5IQR\). A flagged point is not automatically an error.
 
 ## 2. Population and sample variance
 
 For a complete population of size (N),
 
 \[
-\sigma^2=\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}.
+\sigma^2=\frac{\sum_{i=1}^{N}\(x_i-\mu\)^2}{N}.
 \]
 
 For a sample of size (n), the usual unbiased estimator of population variance is
 
 \[
-s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}.
+s^2=\frac{\sum_{i=1}^{n}\(x_i-\bar{x}\)^2}{n-1}.
 \]
 
 The (n-1) denominator is Bessel's correction. Because the deviations are measured from the sample mean, one degree of freedom is used in estimating the centre. Dividing by (n) systematically underestimates population variance on average.
@@ -39,7 +39,7 @@ The (n-1) denominator is Bessel's correction. Because the deviations are measure
 A computational identity is
 
 \[
-\sum(x_i-\bar{x})^2=\sum x_i^2-\frac{(\sum x_i)^2}{n}.
+\sum\(x_i-\bar{x}\)^2=\sum x_i^2-\frac{\(\sum x_i\)^2}{n}.
 \]
 
 Use it carefully: subtracting large nearly equal numbers can cause numerical cancellation in computer calculations.
@@ -52,15 +52,15 @@ Use it carefully: subtracting large nearly equal numbers can cause numerical can
 
 Variance is in squared units; standard deviation returns to the original measurement unit.
 
-**Worked example.** Data: 2, 4, 4, 6. Mean (=4). Deviations: -2, 0, 0, 2. Squared deviations sum to 8. If these four values are the population, variance (=8/4=2), SD (=\sqrt2\approx1.414). If they are a sample, variance (=8/3\approx2.667), SD (\approx1.633). Always identify the denominator from the question.
+**Worked example.** Data: 2, 4, 4, 6. Mean (=4). Deviations: -2, 0, 0, 2. Squared deviations sum to 8. If these four values are the population, variance (=8/4=2), SD \(=\sqrt2\approx1.414\). If they are a sample, variance \(=8/3\approx2.667\), SD \(\approx1.633\). Always identify the denominator from the question.
 
 For a frequency table,
 
 \[
-s^2=\frac{\sum f_i(x_i-\bar{x})^2}{n-1},
+s^2=\frac{\sum f_i\(x_i-\bar{x}\)^2}{n-1},
 \]
 
-where (x_i) are exact discrete values. For grouped continuous data, use class midpoints and label the answer an estimate.
+where \(x_i\) are exact discrete values. For grouped continuous data, use class midpoints and label the answer an estimate.
 
 ## 4. Coefficient of variation
 
@@ -78,7 +78,7 @@ CV is not meaningful when the mean is zero or close to zero, and ratio interpret
 - High SD can reflect genuine heterogeneity, outliers or data-quality problems.
 - Variance cannot be negative.
 - SD is zero only when all observations are equal.
-- Adding a constant changes the mean but not SD; multiplying by (c) multiplies SD by (|c|) and variance by (c^2).
+- Adding a constant changes the mean but not SD; multiplying by (c) multiplies SD by (|c|) and variance by \(c^2\).
 
 ## Independent practice
 
