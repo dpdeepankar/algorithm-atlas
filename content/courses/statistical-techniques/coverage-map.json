@@ -4,7 +4,10 @@
       "unit": 1,
       "title": "Descriptive Statistics",
       "lessonIds": [
-        "stat-lesson-u01"
+        "stat-lesson-u01",
+        "stat-lesson-u01-data-frequency",
+        "stat-lesson-u01-central-tendency",
+        "stat-lesson-u01-dispersion"
       ],
       "topics": [
         "Collecting data and sources",
@@ -19,7 +22,10 @@
       "unit": 2,
       "title": "Probability Concepts",
       "lessonIds": [
-        "stat-lesson-u02"
+        "stat-lesson-u02",
+        "stat-lesson-u02-event-algebra",
+        "stat-lesson-u02-conditional",
+        "stat-lesson-u02-counting"
       ],
       "topics": [
         "Random experiments and trials",
@@ -35,7 +41,10 @@
       "unit": 3,
       "title": "Probability Distributions",
       "lessonIds": [
-        "stat-lesson-u03"
+        "stat-lesson-u03",
+        "stat-lesson-u03-random-variables",
+        "stat-lesson-u03-binomial-poisson",
+        "stat-lesson-u03-uniform-normal"
       ],
       "topics": [
         "Random variables",
@@ -52,7 +61,10 @@
       "unit": 4,
       "title": "Sampling Distributions",
       "lessonIds": [
-        "stat-lesson-u04"
+        "stat-lesson-u04",
+        "stat-lesson-u04-population-sampling",
+        "stat-lesson-u04-se-clt",
+        "stat-lesson-u04-reference-distributions"
       ],
       "topics": [
         "Population, sample, parameter and statistic",
@@ -69,7 +81,10 @@
       "unit": 5,
       "title": "Estimation",
       "lessonIds": [
-        "stat-lesson-u05"
+        "stat-lesson-u05",
+        "stat-lesson-u05-estimators",
+        "stat-lesson-u05-mean-intervals",
+        "stat-lesson-u05-proportion-intervals"
       ],
       "topics": [
         "Point estimators and estimates",
@@ -85,7 +100,10 @@
       "unit": 6,
       "title": "Tests of Significance",
       "lessonIds": [
-        "stat-lesson-u06"
+        "stat-lesson-u06",
+        "stat-lesson-u06-hypothesis-framework",
+        "stat-lesson-u06-mean-tests",
+        "stat-lesson-u06-paired-variance"
       ],
       "topics": [
         "Null and alternative hypotheses",
@@ -101,7 +119,8 @@
       "unit": 7,
       "title": "Chi-Square Tests for Categorical Data",
       "lessonIds": [
-        "stat-lesson-u07"
+        "stat-lesson-u07",
+        "stat-lesson-u07-goodness-independence"
       ],
       "topics": [
         "Observed and expected frequencies",
@@ -116,7 +135,8 @@
       "unit": 8,
       "title": "Analysis of Variance: One-Way Classification",
       "lessonIds": [
-        "stat-lesson-u08"
+        "stat-lesson-u08",
+        "stat-lesson-u08-anova-worked"
       ],
       "topics": [
         "Purpose and assumptions",
@@ -132,7 +152,8 @@
       "unit": 9,
       "title": "Regression Analysis",
       "lessonIds": [
-        "stat-lesson-u09"
+        "stat-lesson-u09",
+        "stat-lesson-u09-regression-least-squares"
       ],
       "topics": [
         "Simple linear regression model",
@@ -148,7 +169,8 @@
       "unit": 10,
       "title": "Forecasting and Time Series Analysis",
       "lessonIds": [
-        "stat-lesson-u10"
+        "stat-lesson-u10",
+        "stat-lesson-u10-time-series-forecasting"
       ],
       "topics": [
         "Time series and forecasting",
@@ -163,7 +185,8 @@
       "unit": 11,
       "title": "Statistical Quality Control",
       "lessonIds": [
-        "stat-lesson-u11"
+        "stat-lesson-u11",
+        "stat-lesson-u11-control-charts-capability"
       ],
       "topics": [
         "Quality and sources of variation",
@@ -179,7 +202,8 @@
       "unit": 12,
       "title": "Simple Random and Systematic Sampling",
       "lessonIds": [
-        "stat-lesson-u12"
+        "stat-lesson-u12",
+        "stat-lesson-u12-srs-fpc-systematic"
       ],
       "topics": [
         "Sampling frame and sampling units",
@@ -196,7 +220,8 @@
       "unit": 13,
       "title": "Stratified Sampling",
       "lessonIds": [
-        "stat-lesson-u13"
+        "stat-lesson-u13",
+        "stat-lesson-u13-stratified-estimation"
       ],
       "topics": [
         "Strata and construction",
@@ -212,7 +237,8 @@
       "unit": 14,
       "title": "Cluster and Multistage Sampling",
       "lessonIds": [
-        "stat-lesson-u14"
+        "stat-lesson-u14",
+        "stat-lesson-u14-cluster-multistage"
       ],
       "topics": [
         "Clusters and sampling stages",
