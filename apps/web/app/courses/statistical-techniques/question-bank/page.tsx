@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Fourteen units of past-paper-derived statistical practice with worked solutions and targeted remediation.",
 };
 
-const paperById = new Map(sources.papers.map((paper) => [paper.id, paper]));
+const paperById = new Map(sources.papers.map((paper) => [paper.id, paper] as const));
 const questionCount = bank.units.reduce((total, unit) => total + unit.questions.length, 0);
 
 export default function StatisticalQuestionBankPage() {
