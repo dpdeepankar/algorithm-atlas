@@ -2,7 +2,10 @@ const { test, expect } = require("@playwright/test");
 
 test.describe("Statistical Techniques PYQ question bank", () => {
   test("renders all fourteen units, provenance labels and worked solutions", async ({ page }) => {
-    await page.goto("/courses/statistical-techniques/question-bank");
+    await page.goto("/courses/statistical-techniques");
+    await page.getByRole("link", { name: /Open the PYQ question bank/ }).click();
+    await expect(page).toHaveURL(/\\/courses\\/statistical-techniques\\/question-bank$/);
+    await expect(page.getByRole("heading", { level: 1, name: /Question Bank/ })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1, name: /Question Bank/ })).toBeVisible();
     await expect(page.getByText("9 verified source papers · Dec 2021–Dec 2025")).toBeVisible();
     await expect(page.getByRole("link", { name: /Open original paper/ })).toHaveCount(9);
