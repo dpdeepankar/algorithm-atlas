@@ -218,7 +218,7 @@ describe("Statistical Techniques lesson presentation contract", () => {
       ["u02-conditional-probability-and-independence.mdx", "\\(P(B\\mid A)\\)"],
       ["u03-random-variables-expectation.mdx", "\\(X^2\\)"],
       ["u03-binomial-and-poisson-distributions.mdx", "\\(\\lambda\\)"],
-      ["u03-uniform-and-normal-distributions.mdx", "\\(\\mu,\\sigma^2\\)"],
+      ["u03-uniform-and-normal-distributions.mdx", "\\(X\\sim N(\\mu,\\sigma^2)\\)"],
     ] as const;
 
     for (const [filename, expression] of examples) {
