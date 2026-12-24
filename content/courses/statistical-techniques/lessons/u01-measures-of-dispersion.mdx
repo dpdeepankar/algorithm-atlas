@@ -218,3 +218,18 @@ A common rule flags values below \(Q_1-1.5IQR\) or above \(Q_3+1.5IQR\) as possi
 6. Explain why a value flagged by a box plot should be investigated rather than deleted automatically.
 
 **Remember:** centre and spread answer different questions. A useful statistical summary usually reports both.
+
+## Assumptions and limits
+
+The range is easy to calculate, but it uses only two observations. Variance and standard deviation use the mean, so extreme values can affect them strongly. Population variance divides by \(N\) when the data include the entire population. Sample variance divides by \(n-1\) when the data are a sample and we want the usual unbiased estimate of population variance. Do not switch these denominators without checking what the data represent.
+
+The coefficient of variation is useful only when the mean is meaningfully positive and the measurement has a true zero. Do not use it to compare Celsius temperatures or when the mean is zero or close to zero. A box-plot rule flags possible outliers; it does not prove that a value is an error.
+
+## Practice: worked answers
+
+1. **Range of 3, 5, 5, 8, 12.** Largest minus smallest \(=12-3=9\).
+2. **Population variance and standard deviation for 2, 4, 6.** Mean \(=(2+4+6)/3=4\). Squared deviations are \((2-4)^2=4\), \((4-4)^2=0\), and \((6-4)^2=4\). Their total is 8. Population variance \(=8/3\\approx2.67\). Standard deviation \(=\\sqrt{8/3}\\approx1.63\).
+3. **Sample variance for 2, 4, 6.** The squared-deviation total is still 8, but sample variance divides by \(n-1=2\): \(s^2=8/2=4\). Sample standard deviation is \(s=\\sqrt4=2\). It differs because the sample formula uses one fewer degree of freedom.
+4. **Coefficient of variation.** \(CV=(8/80)\\times100=10\\%.\)
+5. **Compare two processes.** Process A has \(CV=(6/40)\\times100=15\\%.\) Process B has \(CV=(10/100)\\times100=10\\%.\) Process B has lower relative variation.
+6. **A possible outlier.** A box plot uses a rule to flag a value that is far from the middle half of the data. The value may be a genuine rare event, a measurement problem or a typing error. Check the original record and the real-world context before removing it.
