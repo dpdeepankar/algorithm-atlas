@@ -29,6 +29,7 @@ test.describe("Statistical Techniques accessibility and responsive route audit",
             || associatedLabel?.textContent?.trim()
             || referencedLabelText
             || element.getAttribute("title")?.trim()
+            || element.textContent?.trim()
           );
         });
         const unnamedLinks = Array.from(document.querySelectorAll("a")).filter((link) => (
