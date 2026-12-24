@@ -1,263 +1,175 @@
-# Measures of Central Tendency: Mean, Median and Mode
+# Measures of Central Tendency
 
-## 1. What does a "typical" value mean?
+## Start with a real question
 
-Suppose five people report their daily travel time in minutes: 20, 22, 24, 25 and 29. You may want to describe these five values with one number. That number should give a useful idea of the centre of the data.
+A team leader wants to describe how long a support ticket usually takes to resolve. One ticket took 20 hours, while most tickets took between 2 and 5 hours. Should the team leader report the mean, the median or the mode?
 
-A **measure of central tendency** is a number used to describe the centre or typical value of a dataset. The three common measures are:
+All three are measures of **central tendency**. They describe the centre of a set of values, but they do not always give the same answer.
 
-- **Mean:** the arithmetic average.
-- **Median:** the middle value after sorting the data.
-- **Mode:** the value that appears most often.
+## 1. The mean: the balancing point
 
-They answer slightly different questions. There is no single measure that is best for every dataset.
-
-## 2. Arithmetic mean: the balancing-point average
-
-For observations written as \(x_1,\ldots,x_n\), the sample mean is written \(\bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}\). In words, add all the values and divide by how many values there are. The symbol \(n\) means the number of observations.
+The **arithmetic mean** is what people usually call the average. Add all observations and divide by the number of observations.
 
 \[
-\bar{x}=\frac{\text{sum of all observations}}{\text{number of observations}}
+\bar{x}=\frac{\text{sum of all observations}}{\text{number of observations}}.
 \]
 
-Here, \(\bar{x}\) is read as "x-bar" and means the sample mean.
+### Worked example 1: Mean from raw values
 
-### Worked example 1: a small dataset
+Five tickets take 2, 3, 3, 4 and 8 hours.
 
-Five students scored 40, 50, 60, 70 and 80.
+1. Add the times: \(2+3+3+4+8=20\).
+2. Count the tickets: \(n=5\).
+3. Divide: \(\bar{x}=20/5=4\) hours.
 
-1. Add the marks: \(40+50+60+70+80=300\).
-2. Count the students: \(n=5\).
-3. Divide the total by the count: \(\bar{x}=300/5=60\).
+The average resolution time is 4 hours. Notice that no ticket actually took exactly 4 hours. An average does not need to be one of the observed values.
 
-The average score is 60 marks.
+The mean uses every observation. This is useful, but it also means a very large or very small value can pull the mean.
 
-A useful way to picture the mean is as a balancing point. Imagine each score is a weight placed on a number line. The mean is the point where the values balance.
+### Worked example 2: Mean from a frequency table
 
-### Worked example 2: when one value is unusually large
+A shop records how many items customers buy.
 
-Five monthly bills are ₹800, ₹900, ₹950, ₹1,000 and ₹3,350.
-
-1. Total = ₹800 + ₹900 + ₹950 + ₹1,000 + ₹3,350 = ₹7,000.
-2. Number of bills = 5.
-3. Mean = ₹7,000 / 5 = ₹1,400.
-
-The mean bill is ₹1,400, even though four of the five bills are ₹1,000 or less. The unusually large bill pulls the mean upward.
-
-This is called sensitivity to an **outlier**. An outlier is a value that is unusually far from most of the other values. The mean uses every value, so an extreme value can move it noticeably.
-
-### Mean from a frequency table
-
-Sometimes a value appears many times. A frequency table avoids writing the same value repeatedly.
-
-| Number of calls | Number of days (frequency) | Calls × frequency |
+| Items bought (x) | Number of customers (f) | fx |
 |---:|---:|---:|
-| 10 | 2 | 20 |
-| 20 | 3 | 60 |
-| 30 | 1 | 30 |
-| **Total** | **6** | **110** |
+| 1 | 2 | 2 |
+| 2 | 3 | 6 |
+| 3 | 4 | 12 |
+| 4 | 1 | 4 |
+| **Total** | **10** | **24** |
 
-There were six days. The total number of calls was 110.
-
-\[
-\bar{x}=\frac{\sum fx}{\sum f}=\frac{110}{6}=18.33
-\]
-
-The average was about 18.33 calls per day.
-
-In this formula, \(x\) is the value, \(f\) is how often it occurs, and \(\sum\) means "add all the entries".
-
-### Mean from grouped data
-
-If values are given in ranges, the exact observations inside each range are unknown. We use each class midpoint as a representative value:
+The value 3 occurred four times, so it contributes \(3\times4=12\) to the total.
 
 \[
-\bar{x}_{g}=\frac{\sum fm}{N}
+\bar{x}=\frac{\sum fx}{\sum f}=\frac{24}{10}=2.4.
 \]
 
-Here, \(m\) is the class midpoint and \(N\) is the total frequency.
+The average customer bought 2.4 items. Individual customers cannot buy 0.4 of an item in this example, but the average across customers can be a decimal.
 
-| Waiting time (minutes) | Frequency | Midpoint | Midpoint × frequency |
-|---|---:|---:|---:|
-| 0–10 | 2 | 5 | 10 |
-| 10–20 | 5 | 15 | 75 |
-| 20–30 | 3 | 25 | 75 |
-| **Total** | **10** | | **160** |
-
-Estimated mean = \(160/10=16\) minutes.
-
-This is an **estimate**, not the exact mean. We acted as if every person in a class had waited for its midpoint. The actual waiting times may differ.
-
-## 3. Median: the middle value
-
-The **median** is the value in the middle after all observations are arranged from smallest to largest. Sorting is essential. Do not try to find the median from an unsorted list.
-
-### When the number of values is odd
-
-Scores are 3, 8, 4, 10 and 5.
-
-1. Sort them: 3, 4, 5, 8, 10.
-2. There are five values. The middle position is \((n+1)/2=(5+1)/2=3\).
-3. The third value is 5.
-
-Median = 5.
-
-### When the number of values is even
-
-Travel times are 10, 15, 20 and 35 minutes.
-
-1. The data are already sorted.
-2. There are four values, so the two middle positions are 2 and 3.
-3. The middle values are 15 and 20.
-4. Median = \((15+20)/2=17.5\) minutes.
-
-The median does not have to be one of the original observations.
-
-### Why is the median useful?
-
-Consider the bills from earlier: ₹800, ₹900, ₹950, ₹1,000 and ₹3,350.
-
-The middle value is ₹950, so the median bill is ₹950. Compare:
-
-- Mean = ₹1,400.
-- Median = ₹950.
-
-The mean is pulled upward by the large bill. The median is based on position, so the size of the largest bill does not pull it in the same way. This is why the median is often useful for salaries, house prices and waiting times when a few values are unusually large.
-
-### Median from grouped data
-
-For grouped continuous data, we do not know every individual observation. We estimate the median by finding the class that contains the middle position.
+For grouped data, we do not know the exact values inside each class. We use the class midpoint as an estimate:
 
 \[
-\text{Estimated median}=L+\left(\frac{N/2-C}{f}\right)h
+\bar{x}_{g}=\frac{\sum fm}{\sum f},
 \]
 
-Meaning of each symbol:
+where \(m\) is the class midpoint and \(f\) is the class frequency. Always call this a grouped-data estimate.
 
-- \(L\): lower boundary of the median class.
-- \(N\): total frequency.
-- \(C\): cumulative frequency before the median class.
-- \(f\): frequency of the median class.
-- \(h\): width of the median class.
+## 2. The median: the middle value
 
-**Worked example.** Waiting times are grouped as follows:
+The **median** is the middle value after sorting the observations from smallest to largest. Always sort first.
 
-| Class (minutes) | Frequency | Cumulative frequency |
+- If the number of observations is odd, take the middle value.
+- If it is even, take the average of the two middle values.
+
+### Worked example 3: Odd and even counts
+
+For 2, 4, 5, 7, 20, the middle value is 5. The median is 5.
+
+For 2, 4, 5, 7, the two middle values are 4 and 5. The median is:
+
+\[
+\frac{4+5}{2}=4.5.
+\]
+
+The median is not pulled strongly by an extreme value because it depends on position, not the size of every value.
+
+This is why the median is often useful for income, house prices and waiting times when a few very large values make the data uneven.
+
+## 3. Median from grouped data
+
+For grouped continuous data, first find the class containing the middle observation. The estimated median is:
+
+\[
+\text{Median}=L+\left(\frac{N/2-C}{f}\right)h,
+\]
+
+where:
+
+- \(L\) is the lower boundary of the median class.
+- \(N\) is the total frequency.
+- \(C\) is the cumulative frequency before the median class.
+- \(f\) is the frequency of the median class.
+- \(h\) is the class width.
+
+### Worked example 4: Grouped median
+
+| Waiting time (minutes) | Frequency | Cumulative frequency |
 |---|---:|---:|
 | 0–10 | 4 | 4 |
 | 10–20 | 8 | 12 |
-| 20–30 | 8 | 20 |
+| 20–30 | 6 | 18 |
 
-Total \(N=20\), so the middle position is \(N/2=10\). The cumulative frequency first reaches or passes 10 in the 10–20 class. That is the median class.
+There are \(N=18\) observations. The middle position is \(N/2=9\).
 
-Use \(L=10\), \(C=4\), \(f=8\), and \(h=10\):
+The cumulative frequency reaches 4 after the first class and 12 after the second. So the 9th observation lies in the 10–20 class.
 
-\[
-10+\left(\frac{10-4}{8}\right)\times10
-=10+7.5=17.5
-\]
-
-Estimated median = 17.5 minutes.
-
-This estimate assumes observations are spread evenly through the median class. It is not an exact median from the original raw data.
-
-## 4. Mode: the most common value
-
-The **mode** is the value that appears most often.
-
-For the values 2, 3, 3, 4, 5, 5, 5, 8, the mode is 5 because it appears three times.
-
-A dataset can have:
-- one mode;
-- two or more modes;
-- no useful mode if no value occurs more often than the others.
-
-Mode is especially useful for categories. If a shop wants to know its most popular phone colour, the answer is the colour sold most often. An average of colour labels would be meaningless.
-
-### Mode from grouped data
-
-For grouped data, first identify the **modal class**, the class with the highest frequency. A common estimate is:
+Use \(L=10\), \(C=4\), \(f=8\) and \(h=10\):
 
 \[
-\text{Mode}=L+\frac{f_1-f_0}{2f_1-f_0-f_2}\times h
+\text{Median}=10+\left(\frac{9-4}{8}\right)10
+=10+6.25=16.25.
 \]
 
-Here \(L\) is the lower boundary of the modal class, \(f_1\) is its frequency, \(f_0\) is the frequency before it, \(f_2\) is the frequency after it, and \(h\) is class width.
+The estimated median waiting time is 16.25 minutes. It is an estimate because the exact positions of observations inside the class are unknown. The formula assumes values are spread evenly within that class.
 
-This is an interpolation estimate. The usual raw-frequency formula assumes equal class widths and a reasonably smooth shape around the modal class. If class widths differ, compare frequency densities first. Do not blindly select the class with the largest raw frequency.
+## 4. The mode: the most common value
 
-**Worked example.** Three equal-width classes have frequencies 4, 10 and 6. The middle class is 10–20, so \(L=10\), \(f_1=10\), \(f_0=4\), \(f_2=6\), and \(h=10\).
+The **mode** is the value that occurs most often. A dataset can have one mode, more than one mode or no useful mode.
+
+Mode is especially useful for categories. If the most common payment method is UPI, that is meaningful. Calculating a mean payment method is not.
+
+For grouped data, the class with the highest frequency is the **modal class**. A common estimate for equal-width classes is:
 
 \[
-10+\frac{10-4}{2(10)-4-6}\times10
-=10+\frac{6}{10}\times10=16
+\text{Mode}=L+\frac{f_1-f_0}{2f_1-f_0-f_2}h.
 \]
 
-Estimated mode = 16. This is an estimate of the most common region, not a guarantee that an actual observation equals 16.
+Here \(L\) is the lower boundary of the modal class, \(f_1\) is its frequency, \(f_0\) is the previous class frequency, \(f_2\) is the next class frequency and \(h\) is the class width.
 
-## 5. How do we choose the right measure?
+### Worked example 5: Grouped mode
 
-| Situation | Useful measure | Reason |
+Use the table from the median example. The highest frequency is 8, so the 10–20 class is the modal class.
+
+\[
+\text{Mode}=10+\frac{8-4}{2(8)-4-6}\times10
+=10+\frac{4}{6}\times10
+\approx16.67.
+\]
+
+The estimated mode is about 16.67 minutes. This formula assumes equal class widths and a smooth shape near the modal class. For unequal class widths, compare frequency densities rather than raw frequencies.
+
+## 5. Which measure should you choose?
+
+| Situation | A useful choice | Why |
 |---|---|---|
-| Test scores with no extreme values | Mean | Uses every score |
-| Salaries with a few very high values | Median | Less affected by extreme salaries |
-| Most popular product category | Mode | Works with categories |
-| Strongly skewed waiting times | Median, often with mean | Shows the middle without being pulled as much |
-| Need a value for later algebraic calculations | Mean | Has useful mathematical properties |
+| Values are fairly balanced with no extreme observations | Mean | Uses every value |
+| Data have a few very large or small values | Median | Less affected by extremes |
+| You want the most common category | Mode | Works with categories |
+| You have grouped continuous data | Grouped estimates | Exact observations are unavailable |
 
-A quick comparison:
+### Worked example 6: One unusual value changes the answer
 
-Data: 2, 3, 3, 4, 18
+Consider salaries of 20, 22, 23, 24 and 100 thousand rupees.
 
-- Mean = \((2+3+3+4+18)/5=30/5=6\).
-- Median = 3, the middle value.
-- Mode = 3, the most frequent value.
+The mean is \(189/5=37.8\) thousand. The median is 23 thousand. Four of the five salaries are between 20 and 24 thousand. The mean is mathematically correct, but it does not describe what most people in this small group earn very well.
 
-The mean is larger because 18 pulls it upward. The median and mode describe where most values sit more closely.
+A clear report could give both the median and mean, then explain why they differ.
 
-For a roughly symmetric, single-peaked distribution, the mean, median and mode are often close. In a right-skewed distribution, a long tail of large values often pulls the mean above the median. In a left-skewed distribution, a long tail of small values often pulls the mean below the median. These are common patterns, not rules that must hold for every dataset.
+## Common mistakes
 
-## 6. Common mistakes
+- Finding the median before sorting.
+- Dividing a frequency-table total by the number of rows instead of the total frequency.
+- Treating a grouped estimate as an exact value.
+- Assuming every dataset has one mode.
+- Using mean for category names.
+- Forgetting to use class boundaries and cumulative frequency for grouped median.
 
-1. Calculating the median before sorting the values.
-2. Dividing by the number of rows in a frequency table instead of the total frequency.
-3. Treating a grouped-data estimate as an exact answer.
-4. Assuming every dataset has exactly one mode.
-5. Calculating a mean for category labels such as blood group or product colour.
-6. Using the grouped-mode formula with unequal class widths without checking frequency density.
-7. Reporting a number without explaining what it means or including its unit.
+## Try it yourself
 
-## 7. Independent practice
+1. Find mean, median and mode for 3, 4, 4, 5, 9.
+2. Values 1, 2 and 3 have frequencies 2, 5 and 3. Calculate the mean.
+3. Find the median of 2, 5, 7, 8, 10, 14.
+4. A dataset contains product colours. Which measure of centre is useful and why?
+5. Explain why the median may describe salaries better than the mean when a few salaries are extremely high.
 
-1. Find the mean, median and mode of 2, 4, 4, 5, 10.
-2. Values 1, 2 and 3 have frequencies 2, 5 and 3. Build the frequency-product column and find the mean.
-3. A team's weekly travel times are 12, 15, 18, 20 and 75 minutes. Find mean and median. Which better describes a typical week, and why?
-4. Three classes have frequencies 5, 9 and 6. Find the modal class. If the classes have unequal widths, what extra calculation should you perform?
-5. For grouped classes 0–10, 10–20 and 20–30 with frequencies 4, 8 and 8, estimate the median.
-6. Give an example where mode is meaningful but mean is not.
-7. Explain why a grouped mean is only an estimate.
-
-## 8. Quick recap
-
-- Mean: add the values and divide by their count.
-- Median: sort the values and find the middle.
-- Mode: find the most frequent value.
-- Extreme values can pull the mean. The median is usually less affected.
-- Grouped-data calculations use estimates because individual values inside each class are hidden.
-- Choose the measure that answers the real question, not simply the one whose formula you remember.
-
-## 9. Worked answers to the independent practice
-
-**1. Mean, median and mode of 2, 4, 4, 5, 10.** Sum = 2 + 4 + 4 + 5 + 10 = 25, so mean = 25 ÷ 5 = 5. The sorted middle value is 4, so median = 4. The value 4 occurs twice and every other value occurs once, so mode = 4.
-
-**2. Mean from a frequency table.** Multiply each value by its frequency: 1×2=2, 2×5=10 and 3×3=9. The products total 21 and the frequencies total 2+5+3=10. Mean = 21 ÷ 10 = 2.1.
-
-**3. Travel times with an unusually large value.** Mean = (12+15+18+20+75) ÷ 5 = 140 ÷ 5 = 28 minutes. The sorted middle value is 18 minutes, so the median is 18. The median better describes a typical week because the 75-minute value pulls the mean upward.
-
-**4. Identify a modal class.** The modal class is the class with the greatest frequency when class widths are equal. If widths differ, calculate frequency density = frequency ÷ class width for every class and compare densities. For example, frequency 12 over width 3 gives density 4, while frequency 20 over width 10 gives density 2.
-
-**5. Estimate the grouped median.** Total N = 4+8+8 = 20, so N/2=10. Cumulative frequencies are 4, 12 and 20; therefore the median class is 10–20. Use L=10, C=4, f=8 and h=10: median = 10 + [(10−4)/8]×10 = 10 + 7.5 = 17.5. This is an estimate because the individual values inside the class are unknown.
-
-**6. Give a case where mode is meaningful but mean is not.** Product colour is categorical. If red is chosen 18 times, blue 12 times and black 10 times, red is the mode. Adding colour labels or calculating their average has no meaningful interpretation.
-
-**7. Explain why grouped mean is an estimate.** A grouped table gives intervals and counts, not each original observation. Replacing all values in a class with its midpoint assumes that midpoint represents the class. The estimate can differ from the exact raw-data mean, especially when values are unevenly spread within classes.
+**A good answer does more than give a number. It tells the reader what that number represents and whether it is exact or estimated.**
