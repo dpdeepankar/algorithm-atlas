@@ -5,11 +5,14 @@ test.describe("Unified course navigation and search", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
     await page.getByText("Courses", { exact: true }).click();
-    await expect(page.getByRole("link", { name: /Data Structures & Algorithms/ })).toHaveAttribute("href", "/courses/dsa");
-    await expect(page.getByRole("link", { name: /Statistical Techniques/ })).toHaveAttribute("href", "/courses/statistical-techniques");
-    await expect(page.getByRole("link", { name: /IGNOU|MCS-208/ })).toHaveCount(0);
+    const dropdown = page.locator(".courses-dropdown");
+    const dsa = dropdown.getByRole("link", { name: /Data Structures & Algorithms/ });
+    const statistics = dropdown.getByRole("link", { name: /Statistical Techniques/ });
+    await expect(dsa).toHaveAttribute("href", "/courses/dsa");
+    await expect(statistics).toHaveAttribute("href", "/courses/statistical-techniques");
+    await expect(dropdown.getByRole("link", { name: /IGNOU|MCS-208/ })).toHaveCount(0);
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("link", { name: /Statistical Techniques/ })).toBeHidden();
+    await expect(statistics).toBeHidden();
   });
 
   test("header search expands, submits a query, and can be dismissed", async ({ page }) => {
@@ -30,8 +33,9 @@ test.describe("Unified course navigation and search", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     await page.getByText("Courses", { exact: true }).click();
-    await expect(page.getByRole("link", { name: /Data Structures & Algorithms/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Statistical Techniques/ })).toBeVisible();
+    const dropdown = page.locator(".courses-dropdown");
+    await expect(dropdown.getByRole("link", { name: /Data Structures & Algorithms/ })).toBeVisible();
+    await expect(dropdown.getByRole("link", { name: /Statistical Techniques/ })).toBeVisible();
     await page.getByRole("button", { name: "Open search" }).click();
     const search = page.getByRole("searchbox", { name: "Search courses and concepts" });
     await expect(search).toBeVisible();
