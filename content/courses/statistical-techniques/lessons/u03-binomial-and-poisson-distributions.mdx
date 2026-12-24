@@ -8,17 +8,17 @@ A binomial variable counts successes in (n) trials. The model requires:
 3. Independent trials.
 4. Constant success probability (p).
 
-Then (X\sim Bin(n,p)), with
+Then \(X\sim Bin(n,p)\), with
 
 \[
 P(X=k)={n\choose k}p^k(1-p)^{n-k},\quad k=0,\ldots,n.
 \]
 
-Mean (np); variance (np(1-p)); SD (\sqrt{np(1-p)}).
+Mean (np); variance (np(1-p)); SD \(\sqrt{np(1-p)}\).
 
-**Worked example.** A component fails with probability 0.1, independently. For 5 components, probability exactly one failure is (5C1(0.1)(0.9)^4=5(0.1)(0.6561)=0.32805). Probability at most one failure is (P(0)+P(1)=0.9^5+0.32805=0.91854).
+**Worked example.** A component fails with probability 0.1, independently. For 5 components, probability exactly one failure is \(5C1(0.1)(0.9)^4=5(0.1)(0.6561)=0.32805\). Probability at most one failure is \(P(0)+P(1)=0.9^5+0.32805=0.91854\).
 
-The complement is often efficient: (P(X\ge1)=1-P(X=0)).
+The complement is often efficient: \(P(X\ge1)=1-P(X=0)\).
 
 ## 2. Poisson model
 
@@ -28,9 +28,9 @@ A Poisson variable counts events in a fixed interval or region. It is appropriat
 P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\quad k=0,1,\ldots
 \]
 
-Mean and variance are both (\lambda). If the rate is (r) events per minute, then over (t) minutes (\lambda=rt).
+Mean and variance are both \(\lambda\). If the rate is (r) events per minute, then over (t) minutes \(\lambda=rt\).
 
-**Worked example.** Calls arrive at an average rate of 2 per minute. For a 90-second interval, (lambda=2(1.5)=3). Probability of exactly two calls is (e^{-3}3^2/2\approx0.2240). Probability of no calls is (e^{-3}\approx0.0498).
+**Worked example.** Calls arrive at an average rate of 2 per minute. For a 90-second interval, (lambda=2(1.5)=3). Probability of exactly two calls is \(e^{-3}3^2/2\approx0.2240\). Probability of no calls is \(e^{-3}\approx0.0498\).
 
 ## 3. Poisson as a binomial approximation
 
@@ -54,7 +54,7 @@ When n is large, p is small and (np) is moderate, Bin(n,p) may be approximated b
 ## Independent practice
 
 1. For Bin(10,0.2), find mean, variance and (P(X=2)).
-2. For Bin(8,0.1), find (P(X\ge1)) using a complement.
+2. For Bin(8,0.1), find \(P(X\ge1)\) using a complement.
 3. Events occur at rate 4/hour. Find probability of exactly 3 in 30 minutes.
 4. Explain conditions for a Poisson approximation to binomial.
 5. A process has observed count variance much greater than its mean. What model concern arises?
