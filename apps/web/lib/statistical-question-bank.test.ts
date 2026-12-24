@@ -25,6 +25,12 @@ describe("Statistical Techniques past-paper question bank", () => {
     for (const unit of bank.units) expect(unit.questions.length).toBeGreaterThanOrEqual(2);
   });
 
+  it("keeps Unit 10 provenance distinct from curriculum extensions", () => {
+    const unit = bank.units.find((entry) => entry.unit === 10);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(4);
+  });
+
   it("gives every question a worked answer and targeted remediation", () => {
     const ids = bank.units.flatMap((unit) => unit.questions.map((question) => question.id));
     expect(new Set(ids).size).toBe(ids.length);
