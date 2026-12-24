@@ -69,7 +69,7 @@ describe("Statistical Techniques past-paper question bank", () => {
     expect((Math.abs(2) + Math.abs(-5) + Math.abs(2)) / 3).toBe(3);
     expect(Math.sqrt((2 ** 2 + (-5) ** 2 + 2 ** 2) / 3)).toBeCloseTo(Math.sqrt(11), 12);
     expect((24 + 30) / 2).toBe(27);
-    expect((30 + 14 + 13) / 3).toBeCloseTo(19, 12);
+    expect((10 + 14 + 13) / 3).toBeCloseTo(37 / 3, 12);
   });
 
   it("keeps learner-facing question content free of prohibited source identity", () => {
