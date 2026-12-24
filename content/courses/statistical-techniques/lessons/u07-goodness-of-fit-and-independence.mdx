@@ -6,7 +6,7 @@ A categorical variable records labels such as defect type, payment method or res
 
 The statistic is
 \[
-\chi^2=\sum_{i=1}^{k}\frac{(O_i-E_i)^2}{E_i},
+\chi^2=\sum_{i=1}^{k}\frac{\(O_i-E_i\)^2}{E_i},
 \]
 where \(O_i\) is the observed count and \(E_i\) is the expected count. Each contribution is non-negative. A large discrepancy relative to its expected count increases the statistic.
 
@@ -35,7 +35,7 @@ Thus \(\chi^2=5.50\), with \(df=5\). At the 5% level the upper-tail critical val
 
 Use the independence test for two categorical variables measured on the same observational units. Under independence,
 \[
-E_{ij}=\frac{(\text{row total}_i)(\text{column total}_j)}{n}.
+E_{ij}=\frac{\(\text{row total}_i\)\(\text{column total}_j\)}{n}.
 \]
 Degrees of freedom are \((r-1)(c-1)\). Calculate each expected cell count from the margins, then sum its chi-square contribution.
 
