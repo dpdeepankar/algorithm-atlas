@@ -1,0 +1,937 @@
+{
+  "version": 1,
+  "courseId": "statistical-techniques",
+  "title": "Past-paper-derived question bank",
+  "sourceCatalogPath": "content/courses/statistical-techniques/pyq-sources.json",
+  "sourceWindow": "December 2021–December 2026; official papers verified through December 2025",
+  "methodology": "Questions marked pyq-derived are paraphrased and use changed values or contexts based on question types verified in the cited official papers. They are not verbatim reproductions. curriculum-extension questions fill unit coverage where no direct question on that specific unit was found in the reviewed corpus. Every item includes a worked answer and targeted remediation.",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Descriptive Statistics",
+      "questions": [
+        {
+          "id": "st-u01-q01",
+          "origin": "pyq-derived",
+          "topic": "Mean, sample standard deviation and coefficient of variation",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A sample of five machine readings is 8, 10, 12, 14 and 16. Calculate the mean, sample standard deviation and coefficient of variation. Explain why the sample denominator is used.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2021-dec",
+              "questionNumber": 1
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 2
+            }
+          ],
+          "answerSummary": "Mean = 12; sample SD = √10 ≈ 3.162; CV ≈ 26.35%.",
+          "solutionSteps": [
+            "Compute x̄ = (8+10+12+14+16)/5 = 60/5 = 12.",
+            "Squared deviations from 12 are 16, 4, 0, 4 and 16; their sum is 40.",
+            "Because these are sample observations, s² = 40/(5−1) = 10 and s = √10 ≈ 3.162.",
+            "CV = (s/x̄)×100 = (3.162/12)×100 ≈ 26.35%.",
+            "Use n−1 because the sample variance estimates an unknown population variance."
+          ],
+          "remediation": [
+            "If you divided by n, you calculated population variance, not sample variance.",
+            "If you reported SD without identifying the denominator, revisit population versus sample notation.",
+            "CV is a relative measure; do not use it blindly when the mean is zero or negative."
+          ]
+        },
+        {
+          "id": "st-u01-q02",
+          "origin": "pyq-derived",
+          "topic": "Grouped median",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A grouped distribution has class intervals 0–10, 10–20, 20–30, 30–40 and 40–50 with frequencies 4, 6, 10, 8 and 2. Estimate the median and identify the median class.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2022-dec",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 4
+            }
+          ],
+          "answerSummary": "Median = 25; median class = 20–30.",
+          "solutionSteps": [
+            "Total frequency N = 4+6+10+8+2 = 30; therefore N/2 = 15.",
+            "Cumulative frequencies are 4, 10, 20, 28 and 30, so the 15th observation lies in 20–30.",
+            "Use Median = L + [(N/2 − c.f.)/f]h with L=20, c.f.=10, f=10 and h=10.",
+            "Median = 20 + [(15−10)/10]×10 = 25."
+          ],
+          "remediation": [
+            "Find N/2 before selecting the class.",
+            "Use cumulative frequency before the median class, not the cumulative frequency at its end.",
+            "Check that class width and lower boundary are consistent."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Probability Concepts",
+      "questions": [
+        {
+          "id": "st-u02-q01",
+          "origin": "pyq-derived",
+          "topic": "Addition law with overlapping events",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "In a survey, 42% of people use service A, 35% use service B and 12% use both. Find the probability that a randomly selected person uses at least one service.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2021-dec",
+              "questionNumber": 2
+            },
+            {
+              "paperId": "pyq-2024-jun",
+              "questionNumber": 3
+            }
+          ],
+          "answerSummary": "P(A ∪ B) = 0.65.",
+          "solutionSteps": [
+            "Translate “at least one” into A ∪ B.",
+            "Apply P(A ∪ B)=P(A)+P(B)−P(A ∩ B).",
+            "Substitute 0.42+0.35−0.12 = 0.65.",
+            "The overlap is subtracted once because it was counted in both individual probabilities."
+          ],
+          "remediation": [
+            "Do not simply add overlapping event probabilities.",
+            "Check whether the question says A or B, both, or exactly one.",
+            "Use a Venn diagram if the overlap is difficult to track."
+          ]
+        },
+        {
+          "id": "st-u02-q02",
+          "origin": "pyq-derived",
+          "topic": "Bayes theorem and conditional probability",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "Division A produces 60% of a company's devices and has a 2% defect rate. Division B produces 40% and has a 5% defect rate. A randomly selected device is defective. Find the probability it came from A.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2023-dec",
+              "questionNumber": 2
+            }
+          ],
+          "answerSummary": "P(A | defective) = 0.375.",
+          "solutionSteps": [
+            "Let D denote defective. P(A)=0.60, P(B)=0.40, P(D|A)=0.02 and P(D|B)=0.05.",
+            "Total probability: P(D)=0.60×0.02 + 0.40×0.05 = 0.012+0.020 = 0.032.",
+            "Bayes theorem gives P(A|D)=P(D|A)P(A)/P(D).",
+            "P(A|D)=0.012/0.032=0.375, or 37.5%."
+          ],
+          "remediation": [
+            "Do not confuse P(D|A) with P(A|D).",
+            "Calculate the total probability of the evidence before applying Bayes theorem.",
+            "Ensure the prior production proportions sum to one."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Probability Distributions",
+      "questions": [
+        {
+          "id": "st-u03-q01",
+          "origin": "pyq-derived",
+          "topic": "Binomial point probability",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A component passes an inspection with probability 0.2, independently on each trial. For five components, calculate the probability that exactly two pass.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2023-jun",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2024-dec",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 1
+            }
+          ],
+          "answerSummary": "P(X=2) = 0.2048.",
+          "solutionSteps": [
+            "Identify n=5, p=0.2, k=2 and q=1−p=0.8.",
+            "Check the binomial conditions: fixed n, two outcomes, independence and constant p.",
+            "Use P(X=k)=C(n,k)p^kq^(n−k).",
+            "P(X=2)=C(5,2)(0.2)^2(0.8)^3 = 10×0.04×0.512 = 0.2048."
+          ],
+          "remediation": [
+            "Do not omit the combination term C(n,k).",
+            "Use the failure probability q for the remaining n−k trials.",
+            "If trials are dependent or p changes, the binomial model may not apply."
+          ]
+        },
+        {
+          "id": "st-u03-q02",
+          "origin": "pyq-derived",
+          "topic": "Poisson cumulative probability",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A help desk receives an average of three calls per minute. Under a Poisson model, find the probability of at most one call in a minute.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2025-jun",
+              "questionNumber": 1
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 1
+            }
+          ],
+          "answerSummary": "P(X≤1)=4e^(−3)≈0.1991.",
+          "solutionSteps": [
+            "Set λ=3 and use P(X=k)=e^(−λ)λ^k/k!.",
+            "“At most one” means P(X=0)+P(X=1).",
+            "P(X=0)=e^(−3); P(X=1)=3e^(−3).",
+            "Add them: 4e^(−3)≈0.1991."
+          ],
+          "remediation": [
+            "“At most” includes zero; “exactly” does not.",
+            "Keep the time interval consistent with λ.",
+            "Check that a Poisson count model is plausible for the event process."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Sampling Distributions",
+      "questions": [
+        {
+          "id": "st-u04-q01",
+          "origin": "pyq-derived",
+          "topic": "Sampling distribution of the sample mean",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A population contains values 60, 70, 80 and 90. List every sample of size two without replacement, calculate each sample mean and verify that the mean of the sampling distribution equals the population mean.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2024-jun",
+              "questionNumber": 2
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 3
+            }
+          ],
+          "answerSummary": "Sample means: 65, 70, 75, 75, 80, 85; their average is 75, equal to the population mean.",
+          "solutionSteps": [
+            "There are C(4,2)=6 equally likely samples.",
+            "The pairs and means are (60,70)→65, (60,80)→70, (60,90)→75, (70,80)→75, (70,90)→80 and (80,90)→85.",
+            "Average the six sample means: (65+70+75+75+80+85)/6 = 450/6 = 75.",
+            "The population mean is (60+70+80+90)/4 = 75; the two means agree."
+          ],
+          "remediation": [
+            "Without replacement means combinations, not ordered permutations.",
+            "Give each possible sample its probability before forming the distribution.",
+            "Do not confuse the sample distribution with the sampling distribution of a statistic."
+          ]
+        },
+        {
+          "id": "st-u04-q02",
+          "origin": "pyq-derived",
+          "topic": "Standard error and finite population correction",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A population has standard deviation 22. A sample of 50 is selected from a population of 200. Calculate the standard error of the sample mean without and with the finite population correction (FPC).",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2025-jun",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2022-jun",
+              "questionNumber": 1
+            }
+          ],
+          "answerSummary": "Uncorrected SE ≈ 3.111; FPC-adjusted SE ≈ 2.700.",
+          "solutionSteps": [
+            "Without FPC, SE(x̄)=σ/√n=22/√50≈3.111.",
+            "For sampling without replacement from a finite population, use FPC=√[(N−n)/(N−1)].",
+            "FPC=√(150/199)≈0.8682.",
+            "Adjusted SE≈3.111×0.8682≈2.700.",
+            "State the sampling design; do not apply FPC to sampling with replacement."
+          ],
+          "remediation": [
+            "SE is the standard deviation of a statistic's sampling distribution, not the raw-data SD.",
+            "Use the stated finite-population convention consistently.",
+            "FPC reduces uncertainty when a substantial fraction of the population is sampled."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Estimation",
+      "questions": [
+        {
+          "id": "st-u05-q01",
+          "origin": "pyq-derived",
+          "topic": "Confidence interval for a mean with known population SD",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A random sample of 100 items has mean 50 units. The known population standard deviation is 10. Construct a 95% confidence interval using z=1.96.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2021-dec",
+              "questionNumber": 4
+            },
+            {
+              "paperId": "pyq-2022-jun",
+              "questionNumber": 1
+            }
+          ],
+          "answerSummary": "95% CI = (48.04, 51.96).",
+          "solutionSteps": [
+            "Use x̄ ± z(α/2)σ/√n because population SD is known.",
+            "SE=10/√100=1.",
+            "Margin of error=1.96×1=1.96.",
+            "Lower=50−1.96=48.04; upper=50+1.96=51.96.",
+            "Interpret this as the output of a procedure with 95% long-run coverage under its assumptions."
+          ],
+          "remediation": [
+            "Do not substitute sample SD s when σ is explicitly known.",
+            "A confidence interval is not a range containing 95% of individual observations.",
+            "Show the standard error and margin of error separately."
+          ]
+        },
+        {
+          "id": "st-u05-q02",
+          "origin": "pyq-derived",
+          "topic": "Confidence interval for a mean with unknown population SD",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A sample of 16 observations has mean 72 and sample SD 12. Assuming a normal population, construct a 95% t interval using t(15)=2.131.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2025-jun",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2024-jun",
+              "questionNumber": 4
+            }
+          ],
+          "answerSummary": "95% t interval ≈ (65.61, 78.39).",
+          "solutionSteps": [
+            "Population SD is unknown, so use t with df=n−1=15.",
+            "SE=s/√n=12/4=3.",
+            "Margin of error=2.131×3=6.393.",
+            "Interval=72±6.393=(65.607,78.393), approximately (65.61,78.39)."
+          ],
+          "remediation": [
+            "Use t rather than z when σ is unknown under the stated model.",
+            "Degrees of freedom are n−1 for a one-sample t interval.",
+            "Check normality assumptions, especially for a small sample."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Tests of Significance",
+      "questions": [
+        {
+          "id": "st-u06-q01",
+          "origin": "pyq-derived",
+          "topic": "Paired t-test",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "Five people have paired before-minus-after differences of 2, 1, 3, 0 and 4 units. Test whether the mean difference is zero using a two-sided 5% test. Use t critical = 2.776 with 4 degrees of freedom.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2021-dec",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2025-jun",
+              "questionNumber": 7
+            }
+          ],
+          "answerSummary": "t=2.828; reject H₀ at 5%.",
+          "solutionSteps": [
+            "Compute differences first; their mean is d̄=(2+1+3+0+4)/5=2.",
+            "Squared deviations from 2 sum to 10, so sample variance=10/4=2.5 and s_d=√2.5≈1.581.",
+            "SE=s_d/√5≈0.7071; t=d̄/SE≈2.828.",
+            "df=5−1=4. Since |2.828|>2.776, reject H₀ at the stated level.",
+            "Conclude that the paired mean difference is statistically significant; describe its direction from the defined subtraction."
+          ],
+          "remediation": [
+            "Pair each before value with its matching after value.",
+            "Analyse within-person differences, not two independent samples.",
+            "The sign of the difference depends on the subtraction order."
+          ]
+        },
+        {
+          "id": "st-u06-q02",
+          "origin": "pyq-derived",
+          "topic": "One-sample z test for a population mean",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A process specification claims a mean of 50. A sample of 64 has mean 48 and the known population SD is 8. Perform a two-sided 5% z test using critical values ±1.96.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2021-dec",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2024-jun",
+              "questionNumber": 4
+            }
+          ],
+          "answerSummary": "z=−2.00; reject H₀ at 5%.",
+          "solutionSteps": [
+            "State H₀: μ=50 and H₁: μ≠50 before looking at the statistic.",
+            "SE=σ/√n=8/8=1.",
+            "z=(x̄−μ₀)/SE=(48−50)/1=−2.",
+            "Because |−2|>1.96, reject H₀ at α=0.05.",
+            "The sample provides evidence that the population mean differs from 50; it does not prove the cause."
+          ],
+          "remediation": [
+            "Choose the tail from the research claim, not from the observed sample direction.",
+            "Do not use s in place of the known σ.",
+            "A statistically significant result is not automatically practically important."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "Chi-Square Tests for Categorical Data",
+      "questions": [
+        {
+          "id": "st-u07-q01",
+          "origin": "pyq-derived",
+          "topic": "Chi-square goodness-of-fit",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Five equally likely categories produce observed counts 18, 22, 20, 16 and 24. Test equal proportions at 5% using χ² critical=9.488 with 4 degrees of freedom.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2023-jun",
+              "questionNumber": 6
+            },
+            {
+              "paperId": "pyq-2025-jun",
+              "questionNumber": 7
+            }
+          ],
+          "answerSummary": "χ²=2.00; fail to reject H₀.",
+          "solutionSteps": [
+            "Total observed count is 100, so each expected count under equal proportions is 20.",
+            "Calculate contributions (O−E)²/E: 0.2, 0.2, 0, 0.8 and 0.8.",
+            "Sum contributions: χ²=2.00.",
+            "Degrees of freedom=k−1=4.",
+            "Since 2.00<9.488, fail to reject equal proportions at 5%."
+          ],
+          "remediation": [
+            "Expected counts come from H₀, not from observed proportions.",
+            "For goodness-of-fit with k specified categories, df is typically k−1, adjusted if parameters are estimated.",
+            "Failing to reject does not prove categories are exactly equally likely."
+          ]
+        },
+        {
+          "id": "st-u07-q02",
+          "origin": "pyq-derived",
+          "topic": "Chi-square test of independence",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A survey records two categorical attributes in a 2×2 table: Group A has 30 yes and 20 no; Group B has 10 yes and 40 no. Test independence at 5% using χ² critical=3.841.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2022-jun",
+              "questionNumber": 8
+            },
+            {
+              "paperId": "pyq-2025-jun",
+              "questionNumber": 7
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 6
+            }
+          ],
+          "answerSummary": "χ²≈16.667 with 1 df; reject independence.",
+          "solutionSteps": [
+            "Row totals are 50 and 50; column totals are 40 and 60; grand total is 100.",
+            "Expected counts are row total×column total/grand total: 20, 30, 20 and 30.",
+            "Compute χ²=Σ(O−E)²/E = 100/20+100/30+100/20+100/30≈16.667.",
+            "Degrees of freedom=(2−1)(2−1)=1.",
+            "Since 16.667>3.841, reject independence; the sample shows an association."
+          ],
+          "remediation": [
+            "Use counts, not percentages, in the statistic.",
+            "Expected cells are computed from marginal totals.",
+            "Association does not establish causation."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "Analysis of Variance: One-Way Classification",
+      "questions": [
+        {
+          "id": "st-u08-q01",
+          "origin": "pyq-derived",
+          "topic": "One-way ANOVA from raw group observations",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Three independent processes produce the following output scores: A={8,9,7}, B={5,6,4}, C={9,10,8}. Construct the one-way ANOVA table and calculate F.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2021-dec",
+              "questionNumber": 7
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 7
+            }
+          ],
+          "answerSummary": "SSB=26, SSW=6, df=(2,6), MSB=13, MSW=1, F=13.",
+          "solutionSteps": [
+            "Group means are 8, 5 and 9; the grand mean is 66/9=7.333.",
+            "Between-group SS = Σnᵢ(x̄ᵢ−x̄)² = 26.",
+            "Within-group SS is 2+2+2=6.",
+            "df_between=3−1=2; df_within=9−3=6.",
+            "MSB=26/2=13; MSW=6/6=1; F=13/1=13.",
+            "Compare F with the supplied critical value at (2,6) df and state the decision."
+          ],
+          "remediation": [
+            "Separate within-group and between-group variation.",
+            "Use total sample size N for total degrees of freedom N−1.",
+            "A significant omnibus F does not identify which pair of groups differs."
+          ]
+        },
+        {
+          "id": "st-u08-q02",
+          "origin": "pyq-derived",
+          "topic": "Complete an ANOVA table from sums of squares",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Four treatments are observed across 20 measurements. Given SSB=48 and SSW=64, complete the degrees of freedom, mean squares and F statistic.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2025-jun",
+              "questionNumber": 2
+            },
+            {
+              "paperId": "pyq-2022-jun",
+              "questionNumber": 9
+            }
+          ],
+          "answerSummary": "dfB=3, dfW=16, dfT=19; MSB=16, MSW=4; F=4.",
+          "solutionSteps": [
+            "Number of groups k=4 and total observations N=20.",
+            "dfB=k−1=3; dfW=N−k=16; dfT=N−1=19.",
+            "MSB=SSB/dfB=48/3=16.",
+            "MSW=SSW/dfW=64/16=4.",
+            "F=MSB/MSW=16/4=4."
+          ],
+          "remediation": [
+            "Check dfB+dfW=dfT.",
+            "Do not divide sums of squares by the wrong degrees of freedom.",
+            "State equal-variance and independence assumptions."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "Regression Analysis",
+      "questions": [
+        {
+          "id": "st-u09-q01",
+          "origin": "pyq-derived",
+          "topic": "Least-squares regression line and prediction",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "For observations (1,2), (2,3), (3,5) and (4,6), calculate the least-squares line predicting y from x and predict y when x=5.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2022-dec",
+              "questionNumber": 6
+            },
+            {
+              "paperId": "pyq-2024-jun",
+              "questionNumber": 8
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 9
+            }
+          ],
+          "answerSummary": "ŷ=0.5+1.4x; prediction at x=5 is 7.5.",
+          "solutionSteps": [
+            "x̄=2.5 and ȳ=4.",
+            "Σ(x−x̄)(y−ȳ)=7 and Σ(x−x̄)²=5.",
+            "Slope b=7/5=1.4; intercept a=ȳ−b x̄=4−1.4×2.5=0.5.",
+            "Regression line is ŷ=0.5+1.4x.",
+            "At x=5, ŷ=0.5+7=7.5. This is an estimate within the model's relevant range."
+          ],
+          "remediation": [
+            "Regression of y on x is not interchangeable with regression of x on y.",
+            "Do not claim causation from an observational fit.",
+            "Avoid extrapolation far beyond the observed x range."
+          ]
+        },
+        {
+          "id": "st-u09-q02",
+          "origin": "pyq-derived",
+          "topic": "Correlation coefficient and direction",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Three paired observations are (1,2), (2,4) and (3,6). Calculate Pearson's correlation coefficient and interpret it.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2022-jun",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2025-jun",
+              "questionNumber": 5
+            }
+          ],
+          "answerSummary": "r=1: perfect positive linear association in these three observations.",
+          "solutionSteps": [
+            "The means are x̄=2 and ȳ=4.",
+            "The centred x values are −1,0,1 and centred y values are −2,0,2.",
+            "Σ(x−x̄)(y−ȳ)=4; Σ(x−x̄)²=2; Σ(y−ȳ)²=8.",
+            "r=4/√(2×8)=1.",
+            "This describes perfect positive linear association in the sample; it does not establish causation."
+          ],
+          "remediation": [
+            "Correlation is unit-free and lies between −1 and +1.",
+            "Do not confuse correlation with the regression slope.",
+            "A perfect sample correlation from three points is not strong evidence for a general population law."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 10,
+      "title": "Forecasting and Time Series Analysis",
+      "questions": [
+        {
+          "id": "st-u10-q01",
+          "origin": "pyq-derived",
+          "topic": "Three-period moving average",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Monthly demand over five consecutive months is 10, 14, 13, 17 and 16 units. Calculate the three-period moving averages and assign each average to its centred month.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2021-dec",
+              "questionNumber": 6
+            },
+            {
+              "paperId": "pyq-2022-jun",
+              "questionNumber": 7
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 8
+            }
+          ],
+          "answerSummary": "Moving averages: 12.33, 14.67 and 15.33, centred on months 2, 3 and 4.",
+          "solutionSteps": [
+            "Average months 1–3: (10+14+13)/3=12.33; centre on month 2.",
+            "Average months 2–4: (14+13+17)/3=14.67; centre on month 3.",
+            "Average months 3–5: (13+17+16)/3=15.33; centre on month 4.",
+            "The moving average smooths short-term variation but does not produce values at the endpoints for this odd window."
+          ],
+          "remediation": [
+            "For an odd window, centre each average on its middle period.",
+            "Do not label a moving average at the last observation in the window.",
+            "Smoothing can lag turning points."
+          ]
+        },
+        {
+          "id": "st-u10-q02",
+          "origin": "pyq-derived",
+          "topic": "Least-squares linear trend",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "For four equally spaced periods x=1,2,3,4, the observed values are 12, 15, 14 and 17. Fit a linear trend y=a+bx and estimate the value at period 5.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2023-jun",
+              "questionNumber": 2
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 8
+            }
+          ],
+          "answerSummary": "Trend ŷ=11+1.4x; period-5 estimate = 18.",
+          "solutionSteps": [
+            "x̄=2.5 and ȳ=14.5.",
+            "Σ(x−x̄)(y−ȳ)=7; Σ(x−x̄)²=5.",
+            "Slope b=7/5=1.4.",
+            "Intercept a=14.5−1.4×2.5=11.",
+            "Trend is ŷ=11+1.4x; at x=5, ŷ=18."
+          ],
+          "remediation": [
+            "Use consistent time coding; changing the origin changes the intercept.",
+            "A trend extrapolation assumes the pattern remains relevant.",
+            "Distinguish a fitted trend from a moving average."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 11,
+      "title": "Statistical Quality Control",
+      "questions": [
+        {
+          "id": "st-u11-q01",
+          "origin": "pyq-derived",
+          "topic": "X-bar and R control limits",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Twenty subgroups of size four have sum of subgroup means 4,010 and sum of subgroup ranges 72. Given A₂=0.729, D₃=0 and D₄=2.282, calculate X-bar and R chart limits.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2023-dec",
+              "questionNumber": 3
+            },
+            {
+              "paperId": "pyq-2023-jun",
+              "questionNumber": 10
+            }
+          ],
+          "answerSummary": "X-bar CL=200.5, UCL≈203.124, LCL≈197.876; R CL=3.6, UCL≈8.215, LCL=0.",
+          "solutionSteps": [
+            "There are 20 subgroups, so X-double-bar=4010/20=200.5 and R-bar=72/20=3.6.",
+            "X-bar limits: CL=X-double-bar; UCL=200.5+0.729×3.6≈203.124; LCL=200.5−0.729×3.6≈197.876.",
+            "R chart: CL=3.6; UCL=2.282×3.6≈8.215; LCL=0×3.6=0.",
+            "Plot subgroup means and ranges against their respective limits; investigate signals rather than treating limits as specifications."
+          ],
+          "remediation": [
+            "Divide both sums by the number of subgroups, not subgroup size.",
+            "Use A₂ for X-bar limits and D₃/D₄ for R limits.",
+            "Control limits describe process behaviour; specification limits describe requirements."
+          ]
+        },
+        {
+          "id": "st-u11-q02",
+          "origin": "curriculum-extension",
+          "topic": "Control limits versus specification limits",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A process has control limits of 48 and 52 units and customer specification limits of 45 and 55 units. Explain what stability and capability mean, and why these limits answer different questions.",
+          "sourceRefs": [],
+          "answerSummary": "Control limits assess process stability; specification limits assess conformance to requirements.",
+          "solutionSteps": [
+            "Control limits are estimated from process data and represent expected common-cause variation under a stable process.",
+            "Specification limits are set by design, customer or engineering requirements.",
+            "A process can be stable while too variable or off-centre to meet specifications.",
+            "Capability indices such as Cp and Cpk compare process spread and centring with specification width, but interpretation requires a stable process and suitable distribution assumptions."
+          ],
+          "remediation": [
+            "Do not call a process capable merely because it is stable.",
+            "Do not calculate capability from control limits as if they were specification limits.",
+            "Check stability before interpreting Cp or Cpk."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 12,
+      "title": "Simple Random and Systematic Sampling",
+      "questions": [
+        {
+          "id": "st-u12-q01",
+          "origin": "pyq-derived",
+          "topic": "Systematic sample selection and sample mean",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A frame contains 120 ordered units and a sample of 12 is required. Use a random start of 7 to select a linear systematic sample. If the measured values for the selected units are 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 27 and 28, calculate the sample mean.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2021-dec",
+              "questionNumber": 5
+            },
+            {
+              "paperId": "pyq-2024-jun",
+              "questionNumber": 9
+            },
+            {
+              "paperId": "pyq-2025-dec",
+              "questionNumber": 5
+            }
+          ],
+          "answerSummary": "Select units 7,17,27,…,117; sample mean ≈20.17.",
+          "solutionSteps": [
+            "Sampling interval k=N/n=120/12=10.",
+            "Starting at 7, select 7,17,27,37,47,57,67,77,87,97,107 and 117.",
+            "Sum the supplied measurements: 242.",
+            "Sample mean=242/12≈20.17."
+          ],
+          "remediation": [
+            "The random start must be selected from the first interval.",
+            "Use a consistent interval and do not skip a selected unit.",
+            "Check for periodicity in the ordered frame."
+          ]
+        },
+        {
+          "id": "st-u12-q02",
+          "origin": "pyq-derived",
+          "topic": "SRS versus systematic sampling",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Compare simple random sampling without replacement with systematic sampling. Give one advantage and one risk of each method.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2022-jun",
+              "questionNumber": 4
+            },
+            {
+              "paperId": "pyq-2025-jun",
+              "questionNumber": 6
+            }
+          ],
+          "answerSummary": "SRSWOR gives equal probability to each fixed-size sample; systematic sampling selects a random start and then every k-th unit.",
+          "solutionSteps": [
+            "SRSWOR selects n distinct units through a random mechanism; each possible sample of size n has equal probability.",
+            "Systematic sampling orders a frame, chooses a random start in the first interval and selects every k-th unit.",
+            "SRSWOR is conceptually robust but may be operationally expensive without a usable random-selection process.",
+            "Systematic sampling spreads selections across the frame but can be biased or inefficient if periodicity aligns with k."
+          ],
+          "remediation": [
+            "Do not call a fixed-start every-k selection random.",
+            "State the sampling frame and random-start procedure.",
+            "Assess periodic structure before using systematic sampling."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 13,
+      "title": "Stratified Sampling",
+      "questions": [
+        {
+          "id": "st-u13-q01",
+          "origin": "pyq-derived",
+          "topic": "Proportional and Neyman allocation",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A population of 10,000 is divided into four strata with sizes 5,000, 1,000, 2,000 and 2,000 and standard deviations 25, 10, 15 and 20. Allocate a sample of 500 proportionally and by Neyman allocation under equal costs.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2021-dec",
+              "questionNumber": 8
+            },
+            {
+              "paperId": "pyq-2023-jun",
+              "questionNumber": 7
+            }
+          ],
+          "answerSummary": "Proportional: (250,50,100,100). Neyman: approximately (305,24,73,98).",
+          "solutionSteps": [
+            "Proportional allocation uses n_h=nN_h/N: (250,50,100,100).",
+            "For equal costs, Neyman weights are N_hS_h: 125000, 10000, 30000 and 40000.",
+            "The total weight is 205000; multiply each weight share by n=500.",
+            "Unrounded allocations are approximately 304.878, 24.390, 73.171 and 97.561.",
+            "Round to (305,24,73,98); verify the rounded allocations sum to 500."
+          ],
+          "remediation": [
+            "Proportional allocation depends only on stratum size.",
+            "Neyman allocation depends on both size and within-stratum variability.",
+            "If costs differ, use a cost-adjusted optimum allocation rather than this equal-cost formula."
+          ]
+        },
+        {
+          "id": "st-u13-q02",
+          "origin": "pyq-derived",
+          "topic": "Weighted stratified mean",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A population has three strata with sizes 600, 300 and 100. Their estimated means are 70, 80 and 90. Calculate the stratified estimate of the population mean.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2023-jun",
+              "questionNumber": 7
+            },
+            {
+              "paperId": "pyq-2024-jun",
+              "questionNumber": 6
+            }
+          ],
+          "answerSummary": "Estimated population mean = 75.",
+          "solutionSteps": [
+            "Compute weights W_h=N_h/N: 0.6, 0.3 and 0.1.",
+            "Use x-bar_st=ΣW_h x-bar_h.",
+            "Estimate=0.6×70+0.3×80+0.1×90=42+24+9=75.",
+            "The weights sum to one and reflect population shares."
+          ],
+          "remediation": [
+            "Do not take a simple average of stratum means when stratum sizes differ.",
+            "Use population weights, not sample allocation shares, for the population mean estimator.",
+            "Check that all strata are mutually exclusive and collectively exhaustive."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 14,
+      "title": "Cluster and Multistage Sampling",
+      "questions": [
+        {
+          "id": "st-u14-q01",
+          "origin": "curriculum-extension",
+          "topic": "Cluster versus stratified sampling design",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A national survey has a complete list of districts but no complete list of households. Compare a design that samples households from every district with one that selects districts first and households within selected districts.",
+          "sourceRefs": [],
+          "answerSummary": "The first is stratified sampling by district; the second is a two-stage cluster design.",
+          "solutionSteps": [
+            "If every district is treated as a stratum and households are sampled from each one, the design is stratified sampling.",
+            "If a subset of districts is selected first and households are then sampled inside those districts, the design is two-stage cluster sampling.",
+            "Stratification samples from every stratum; cluster sampling selects only some clusters.",
+            "The second design may reduce listing and travel costs, but within-district similarity can increase variance."
+          ],
+          "remediation": [
+            "Do not use stratified and cluster sampling as synonyms.",
+            "Identify the first-stage and second-stage sampling units.",
+            "Account for unequal selection probabilities with appropriate weights."
+          ]
+        },
+        {
+          "id": "st-u14-q02",
+          "origin": "curriculum-extension",
+          "topic": "Design effect and effective sample size",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A clustered sample contains 500 observations, average cluster size m=10 and estimated intracluster correlation ρ=0.08. Using DEFF=1+(m−1)ρ, calculate design effect and approximate effective sample size.",
+          "sourceRefs": [],
+          "answerSummary": "DEFF=1.72; effective sample size≈291.",
+          "solutionSteps": [
+            "DEFF=1+(10−1)×0.08=1+0.72=1.72.",
+            "Approximate effective sample size=n/DEFF=500/1.72≈290.7.",
+            "Round to approximately 291 independent-observation equivalents.",
+            "The actual variance depends on the sampling design, weighting and cluster-size structure."
+          ],
+          "remediation": [
+            "A larger positive intracluster correlation reduces effective information.",
+            "Do not treat the approximation as a universal variance estimator.",
+            "State the assumptions behind the design-effect formula."
+          ]
+        }
+      ]
+    }
+  ]
+}
