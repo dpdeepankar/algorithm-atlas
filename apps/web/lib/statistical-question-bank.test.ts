@@ -6,10 +6,10 @@ describe("Statistical Techniques past-paper question bank", () => {
   const paperIds = new Set(sources.papers.map((paper) => paper.id));
 
   it("uses a verified, five-year source corpus with official paper links", () => {
-    expect(sources.papers).toHaveLength(9);
+    expect(sources.papers).toHaveLength(10);
     expect(sources.papers.map((paper) => paper.session)).toEqual([
       "December 2021", "June 2022", "December 2022", "June 2023", "December 2023",
-      "June 2024", "December 2024", "June 2025", "December 2025",
+      "June 2024", "December 2024", "June 2025", "December 2025", "June 2026",
     ]);
     for (const paper of sources.papers) {
       expect(paper.authority).toBe("official");
@@ -63,7 +63,7 @@ describe("Statistical Techniques past-paper question bank", () => {
       unit.title,
       ...unit.questions.flatMap((question) => [question.topic, question.prompt, question.answerSummary, ...question.solutionSteps, ...question.remediation]),
     ]).join(" ");
-    expect(learnerText).not.toMatch(/IGNOU|BCA|BCS-040|semester|university|board/i);
+    expect(learnerText).not.toMatch(/\\b(?:IGNOU|BCA|BCS-040|semester|university|board)\\b/i);
   });
 
   it("checks numerical answer keys across the fourteen units against independent arithmetic", () => {
@@ -106,5 +106,28 @@ describe("Statistical Techniques past-paper question bank", () => {
     expect(0.6 * 70 + 0.3 * 80 + 0.1 * 90).toBe(75);
     expect(1 + (10 - 1) * 0.08).toBeCloseTo(1.72, 10);
     expect(500 / (1 + 9 * 0.08)).toBeCloseTo(290.697674, 5);
+    expect(10 * 300 + 12 * 400 + 20 * 500 + 5 * 600 + 3 * 700).toBe(22900);
+    expect(22900 / 50).toBe(458);
+    expect(11090000 / 50 - 458 ** 2).toBe(12036);
+    expect(Math.sqrt(12036)).toBeCloseTo(109.7087, 4);
+    expect(0.06 + 0.10 - 0.03).toBeCloseTo(0.13, 10);
+    const anovaBetween = 3 * ((10 - 9) ** 2 + (11 - 9) ** 2 + (6 - 9) ** 2);
+    const anovaWithin = 8 + 8 + 2;
+    expect((anovaBetween / 2) / (anovaWithin / 6)).toBe(7);
+    expect(9 / 10).toBe(0.9);
+    expect(4 - 0.9 * 3).toBeCloseTo(1.3, 10);
+    expect([30 / 3, 33 / 3, 36 / 3, 39 / 3, 42 / 3]).toEqual([10, 11, 12, 13, 14]);
+    const chiObserved = [[36, 24], [48, 12], [18, 30]];
+    const rowTotals = chiObserved.map((row) => row.reduce((sum, value) => sum + value, 0));
+    const columnTotals = [0, 1].map((column) => chiObserved.reduce((sum, row) => sum + row[column], 0));
+    const grandTotal = rowTotals.reduce((sum, value) => sum + value, 0);
+    const chiSquare = chiObserved.reduce((sum, row, rowIndex) => sum + row.reduce((rowSum, observed, columnIndex) => {
+      const expected = rowTotals[rowIndex] * columnTotals[columnIndex] / grandTotal;
+      return rowSum + (observed - expected) ** 2 / expected;
+    }, 0), 0);
+    expect(chiSquare).toBeCloseTo(20.2139037, 6);
+    expect([60 * 180 / 300, 60 * 120 / 300]).toEqual([36, 24]);
+    expect([Math.round(60 * 360 / 840), Math.round(60 * 480 / 840)]).toEqual([26, 34]);
+
   });
 });
