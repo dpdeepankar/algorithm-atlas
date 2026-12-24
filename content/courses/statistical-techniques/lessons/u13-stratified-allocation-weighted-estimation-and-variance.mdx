@@ -5,10 +5,10 @@ Partition the population into mutually exclusive, exhaustive strata and sample w
 
 ## Allocation
 Let N_h be stratum size, N=sum N_h, n_h sample allocation and S_h within-stratum SD.
-- Proportional: n_h=n(N_h/N).
+- Proportional: n_h=n\(N_h/N\).
 - Equal: same n_h per stratum; useful for subgroup comparisons but requires weights.
 - Neyman (equal costs): n_h proportional to N_h S_h.
-With unequal costs c_h, optimum allocation is proportional to N_h S_h/sqrt(c_h), subject to constraints.
+With unequal costs c_h, optimum allocation is proportional to N_h S_h/sqrt\(c_h\), subject to constraints.
 
 ## Weighted estimation
 W_h=N_h/N. Stratified mean = sum W_h y-bar_h. Estimated total=N times the stratified mean. Do not average stratum means equally unless their weights are equal.
@@ -18,7 +18,7 @@ W_h=N_h/N. Stratified mean = sum W_h y-bar_h. Estimated total=N times the strati
 
 ## Variance
 Under independent SRSWOR within strata:
-Var estimate(y-bar_st)=sum W_h²(1-f_h)s_h²/n_h, where f_h=n_h/N_h. Apply FPC separately within each stratum.
+Var estimate\(y-bar_st\)=sum W_h²\(1-f_h\)s_h²/n_h, where f_h=n_h/N_h. Apply FPC separately within each stratum.
 
 Example: two equal strata, W=.5, N_h=200,n_h=40,s1²=16,s2²=36. Both f=.2. Variance=.25(.8)(16/40)+.25(.8)(36/40)=.26; SE=.5099.
 
