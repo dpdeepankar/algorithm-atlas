@@ -4,7 +4,7 @@
   "internalCourseCode": "BCS-040",
   "corpusWindow": "2021-12 through 2026-12",
   "verifiedPaperSessionsThrough": "2025-12",
-  "auditNote": "Nine official term-end papers were located and reviewed: December 2021; June and December 2022; June and December 2023; June and December 2024; June and December 2025. The official June 2026 download listing returned no records at the time of audit. June 2021 was excluded because it falls outside the rolling five-year window. Questions in the learner bank are paraphrased and numerically varied; the catalogue is provenance metadata, not learner-facing copy.",
+  "auditNote": "Nine official term-end papers were located for the December 2021–December 2025 sessions. The question items cited in this bank were inspected and mapped to their exact session and question number. The official June 2026 download listing returned no records for this course at the time of audit. June 2021 was excluded because it falls outside the rolling five-year window. Learner questions are paraphrased and use changed values or contexts; the catalogue is provenance metadata, not learner-facing copy.",
   "papers": [
     {
       "id": "pyq-2021-dec",
@@ -20,9 +20,7 @@
         "Q5",
         "Q6",
         "Q7",
-        "Q8",
-        "Q9",
-        "Q10"
+        "Q8"
       ]
     },
     {
@@ -33,11 +31,8 @@
       "authority": "official",
       "verifiedQuestionRefs": [
         "Q1",
-        "Q2",
         "Q3",
         "Q4",
-        "Q5",
-        "Q6",
         "Q7",
         "Q8",
         "Q9"
@@ -50,15 +45,8 @@
       "officialUrl": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/SOCIS/BCA/BCS-040.pdf",
       "authority": "official",
       "verifiedQuestionRefs": [
-        "Q1",
-        "Q2",
         "Q3",
-        "Q4",
-        "Q5",
-        "Q6",
-        "Q7",
-        "Q8",
-        "Q9"
+        "Q6"
       ]
     },
     {
@@ -68,15 +56,11 @@
       "officialUrl": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOCIS/BCA/BCS-040.pdf",
       "authority": "official",
       "verifiedQuestionRefs": [
-        "Q1",
         "Q2",
         "Q3",
-        "Q4",
         "Q5",
         "Q6",
         "Q7",
-        "Q8",
-        "Q9",
         "Q10"
       ]
     },
@@ -87,16 +71,9 @@
       "officialUrl": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOCIS/BCA/BCS-040.pdf",
       "authority": "official",
       "verifiedQuestionRefs": [
-        "Q1",
         "Q2",
         "Q3",
-        "Q4",
-        "Q5",
-        "Q6",
-        "Q7",
-        "Q8",
-        "Q9",
-        "Q10"
+        "Q6"
       ]
     },
     {
@@ -106,16 +83,12 @@
       "officialUrl": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOCIS/BCA/BCS-040.pdf",
       "authority": "official",
       "verifiedQuestionRefs": [
-        "Q1",
         "Q2",
         "Q3",
         "Q4",
-        "Q5",
         "Q6",
-        "Q7",
         "Q8",
-        "Q9",
-        "Q10"
+        "Q9"
       ]
     },
     {
@@ -125,16 +98,7 @@
       "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/downloads/BCS-040.pdf",
       "authority": "official",
       "verifiedQuestionRefs": [
-        "Q1",
-        "Q2",
-        "Q3",
-        "Q4",
-        "Q5",
-        "Q6",
-        "Q7",
-        "Q8",
-        "Q9",
-        "Q10"
+        "Q3"
       ]
     },
     {
@@ -147,13 +111,9 @@
         "Q1",
         "Q2",
         "Q3",
-        "Q4",
         "Q5",
         "Q6",
-        "Q7",
-        "Q8",
-        "Q9",
-        "Q10"
+        "Q7"
       ]
     },
     {
@@ -171,8 +131,7 @@
         "Q6",
         "Q7",
         "Q8",
-        "Q9",
-        "Q10"
+        "Q9"
       ]
     }
   ]
