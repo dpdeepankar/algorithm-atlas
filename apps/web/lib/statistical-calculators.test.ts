@@ -23,7 +23,10 @@ describe("statistical calculation primitives", () => {
     expect(() => poissonProbability(-1, 2)).toThrow(/non-negative/);
   });
   it("computes a two-sided z interval with an explicit supported critical value", () => {
-    expect(zConfidenceInterval(100, 15, 100, 0.95)).toMatchObject({ lower: 97.0600540239, upper: 102.9399459761, standardError: 1.5 });
+    const interval = zConfidenceInterval(100, 15, 100, 0.95);
+    expect(interval.lower).toBeCloseTo(97.06005402319, 10);
+    expect(interval.upper).toBeCloseTo(102.93994597681, 10);
+    expect(interval.standardError).toBe(1.5);
     expect(() => zConfidenceInterval(10, 2, 20, 0.975)).toThrow(/Supported confidence/);
     expect(() => zConfidenceInterval(10, 2, 0, 0.95)).toThrow(/Sample size/);
   });
