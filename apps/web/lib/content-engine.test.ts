@@ -200,3 +200,31 @@ describe("Statistical Techniques core lesson publication contract", () => {
     }
   });
 });
+
+
+describe("Statistical Techniques lesson presentation contract", () => {
+  it("keeps every learner-facing lesson summary as prose rather than a Markdown heading", () => {
+    for (const lesson of statisticalTechniquesManifest.lessons) {
+      expect(lesson.summary.trim(), lesson.id).not.toMatch(/^#+\\s/);
+      expect(lesson.summary.trim().length, lesson.id).toBeGreaterThan(20);
+    }
+  });
+
+  it("delimits inline mathematical notation in early lessons for MathJax", () => {
+    const examples = [
+      ["u01-data-and-frequency-distributions.mdx", "\\(f_i\\)"],
+      ["u01-measures-of-central-tendency.mdx", "\\(x_1,\\ldots,x_n\\)"],
+      ["u02-sample-spaces-and-event-algebra.mdx", "\\(A\\cup B\\)"],
+      ["u02-conditional-probability-and-independence.mdx", "\\(P(B\\mid A)\\)"],
+      ["u03-random-variables-expectation.mdx", "\\(X^2\\)"],
+      ["u03-binomial-and-poisson-distributions.mdx", "\\(\\lambda\\)"],
+      ["u03-uniform-and-normal-distributions.mdx", "\\(\\mu,\\sigma^2\\)"],
+    ] as const;
+
+    for (const [filename, expression] of examples) {
+      const lessonPath = resolve(process.cwd(), `../../content/courses/statistical-techniques/lessons/${filename}`);
+      const source = readFileSync(lessonPath, "utf8");
+      expect(source, filename).toContain(expression);
+    }
+  });
+});
