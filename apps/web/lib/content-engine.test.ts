@@ -228,3 +228,30 @@ describe("Statistical Techniques lesson presentation contract", () => {
     }
   });
 });
+
+
+describe("Statistical Techniques math delimiter integrity", () => {
+  it("keeps inline math delimiters balanced and non-nested in every lesson", () => {
+    const registry = buildCurriculumRegistry(statisticalTechniquesManifest);
+    for (const lesson of registry.lessons) {
+      const lessonPath = resolve(process.cwd(), "../../content", lesson.contentPath);
+      const source = readFileSync(lessonPath, "utf8");
+      let inCode = false;
+      for (const [lineIndex, line] of source.split(/\r?\n/).entries()) {
+        if (line.slice(0, 3) === String.fromCharCode(96, 96, 96)) { inCode = !inCode; continue; }
+        if (inCode) continue;
+        let inlineOpen = false;
+        for (const token of line.matchAll(/\\\(|\\\)/g)) {
+          if (token[0] === "\\(") {
+            expect(inlineOpen, lesson.id + ":" + (lineIndex + 1) + " nested").toBe(false);
+            inlineOpen = true;
+          } else {
+            expect(inlineOpen, lesson.id + ":" + (lineIndex + 1) + " unmatched close").toBe(true);
+            inlineOpen = false;
+          }
+        }
+        expect(inlineOpen, lesson.id + ":" + (lineIndex + 1) + " unmatched open").toBe(false);
+      }
+    }
+  });
+});
