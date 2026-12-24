@@ -283,7 +283,9 @@ describe("Statistical Techniques Unit 1 teaching-depth contract", () => {
       expect(source, label).toContain("### Worked example 2");
       expect(source, label).toContain("## Try it yourself");
       expect(source.split(/\s+/).length, label + " needs enough explanation").toBeGreaterThan(500);
-      expect(source.match(/### Worked example \d+/g)?.length ?? 0, label + " needs at least two worked examples").toBeGreaterThanOrEqual(2);
+      expect(source.match(/### Worked example \d+/g)?.length ?? 0, label + " needs at least three worked examples").toBeGreaterThanOrEqual(3);
+      expect(source, label + " needs worked answers for independent practice").toContain("## Practice: worked answers");
+      expect(source, label + " must explain assumptions or limitations").toMatch(/assumptions|limitations|limits/i);
     }
   });
 
