@@ -9,7 +9,7 @@ import { binomialProbability, calculateSummaryStatistics, poissonProbability, si
 
 type Tool = "summary" | "binomial" | "poisson" | "interval" | "regression";
 const toolNames: Record<Tool, string> = { summary: "Descriptive statistics", binomial: "Binomial probability", poisson: "Poisson probability", interval: "Mean confidence interval (z)", regression: "Simple linear regression" };
-const parseNumbers = (value: string) => value.split(/[\\s,;]+/).filter(Boolean).map(Number);\nconst parseScalar = (value: string, label: string) => { if (value.trim() === "") throw new RangeError(`${label} is required.`); return Number(value); };
+const parseNumbers = (value: string) => value.split(/[\s,;]+/).filter(Boolean).map(Number);\nconst parseScalar = (value: string, label: string) => { if (value.trim() === "") throw new RangeError(`${label} is required.`); return Number(value); };
 const format = (value: number) => Number.isFinite(value) ? value.toLocaleString(undefined, { maximumFractionDigits: 6 }) : "Not defined";
 
 export default function StatisticalCalculatorsPage() {
