@@ -15,9 +15,13 @@ import {
   simpleLinearRegression,
   stratifiedSampleAllocation,
   zConfidenceInterval,
+  timeSeriesMovingAverages,
+  linearTimeTrend,
+  simpleExponentialSmoothing,
+  forecastErrorMetrics,
 } from "@/lib/statistical-calculators";
 
-type Tool = "summary" | "binomial" | "poisson" | "normal" | "hypergeometric" | "interval" | "fpc" | "stratified" | "regression";
+type Tool = "summary" | "binomial" | "poisson" | "normal" | "hypergeometric" | "interval" | "fpc" | "stratified" | "regression" | "timeSeries";
 const toolNames: Record<Tool, string> = {
   summary: "Descriptive statistics",
   binomial: "Binomial probability",
@@ -27,7 +31,7 @@ const toolNames: Record<Tool, string> = {
   interval: "Mean confidence interval (known σ)",
   fpc: "Finite population correction",
   stratified: "Stratified sample allocation",
-  regression: "Simple linear regression",
+  regression: "Simple linear regression",\n  timeSeries: "Time-series forecasting lab",
 };
 const parseNumbers = (value: string) => value.split(/[\s,;]+/).filter(Boolean).map(Number);
 const parseScalar = (value: string, label: string) => {
@@ -47,7 +51,7 @@ export default function StatisticalCalculatorsPage() {
   const [normalValue, setNormalValue] = useState("115"); const [normalMean, setNormalMean] = useState("100");
   const [population, setPopulation] = useState("100"); const [successes, setSuccesses] = useState("20"); const [sampleSize, setSampleSize] = useState("10"); const [observed, setObserved] = useState("3");
   const [populationSizes, setPopulationSizes] = useState("5000, 1000, 2000, 2000"); const [stratumSds, setStratumSds] = useState("25, 10, 15, 20");
-  const [xValues, setXValues] = useState("1, 2, 3, 4"); const [yValues, setYValues] = useState("3, 5, 7, 9");
+  const [xValues, setXValues] = useState("1, 2, 3, 4"); const [yValues, setYValues] = useState("3, 5, 7, 9");\n  const [timeSeriesObservations, setTimeSeriesObservations] = useState("10, 14, 13, 17, 16"); const [movingWindow, setMovingWindow] = useState("3"); const [smoothingAlpha, setSmoothingAlpha] = useState("0.3");
   const result = useMemo(() => {
     try {
       if (tool === "summary") {
@@ -87,7 +91,7 @@ export default function StatisticalCalculatorsPage() {
     } catch (error) {
       return { lines: [] as string[][], error: error instanceof Error ? error.message : "Unable to calculate with these inputs." };
     }
-  }, [tool, observations, n, k, p, lambda, mean, sd, confidence, normalValue, normalMean, population, successes, sampleSize, observed, populationSizes, stratumSds, xValues, yValues]);
+  }, [tool, observations, n, k, p, lambda, mean, sd, confidence, normalValue, normalMean, population, successes, sampleSize, observed, populationSizes, stratumSds, xValues, yValues, timeSeriesObservations, movingWindow, smoothingAlpha]);
 
   const field = (label: string, value: string, update: (next: string) => void, hint?: string) => (
     <label className="stat-calculator-field">{label}<input value={value} onChange={(event) => update(event.target.value)} inputMode="decimal" aria-label={label} />{hint ? <small>{hint}</small> : null}</label>
@@ -102,7 +106,7 @@ export default function StatisticalCalculatorsPage() {
           <Eyebrow>Interactive calculation tools / Unit-linked practice</Eyebrow>
           <h1 className="course-title">Statistical<br />Calculators</h1>
           <p className="course-description">Explore common statistical calculations with visible inputs, intermediate quantities and explicit validation. These tools support learning; always check the method assumptions before interpreting a result.</p>
-          <div className="course-meta"><span><Calculator size={14} /> Nine calculation tools</span><span><ChartNoAxesCombined size={14} /> Live recalculation</span></div>
+          <div className="course-meta"><span><Calculator size={14} /> Ten calculation tools</span><span><ChartNoAxesCombined size={14} /> Live recalculation</span></div>
         </section>
         <SurfaceCard className="stat-calculator-card">
           <label className="stat-calculator-field">Calculation<select value={tool} onChange={(event) => setTool(event.target.value as Tool)}>{Object.entries(toolNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
@@ -116,6 +120,7 @@ export default function StatisticalCalculatorsPage() {
             {tool === "fpc" ? <>{field("Population SD (σ)", sd, setSd)}{field("Sample size (n)", sampleSize, setSampleSize)}{field("Population size (N)", population, setPopulation)}</> : null}
             {tool === "stratified" ? <>{field("Stratum population sizes (Nₕ)", populationSizes, setPopulationSizes, "Example: 5000, 1000, 2000, 2000")}{field("Stratum standard deviations (Sₕ)", stratumSds, setStratumSds, "Enter one value per stratum.")}{field("Total sample size (n)", sampleSize, setSampleSize)}</> : null}
             {tool === "regression" ? <>{field("x observations", xValues, setXValues)}{field("y observations", yValues, setYValues)}</> : null}
+            {tool === "timeSeries" ? <>{field("Time-ordered observations", timeSeriesObservations, setTimeSeriesObservations, "Enter oldest to newest, separated by commas or spaces.")}{field("Moving-average window", movingWindow, setMovingWindow, "Use 3 for a three-period moving average.")}{field("Smoothing constant (α)", smoothingAlpha, setSmoothingAlpha, "Must be greater than 0 and at most 1.")}</> : null}
           </div>
           <section className="stat-calculator-results" aria-live="polite" aria-atomic="true">
             <h2>Calculated results</h2>
@@ -126,7 +131,7 @@ export default function StatisticalCalculatorsPage() {
           <div>
             <Eyebrow>Interpretation matters</Eyebrow>
             <h2 className="principle-title">A correct number can still answer the wrong question.</h2>
-            <p className="principle-description">The mean interval tool assumes a known population standard deviation and a normal critical value. The normal calculator reports a lower-tail probability. Hypergeometric probability applies to sampling without replacement. Neyman allocation assumes equal unit costs. Regression describes a fitted linear association, not causation.</p>
+            <p className="principle-description">The mean interval tool assumes a known population standard deviation and a normal critical value. The normal calculator reports a lower-tail probability. Hypergeometric probability applies to sampling without replacement. Neyman allocation assumes equal unit costs. Regression describes a fitted linear association, not causation. The time-series lab assumes observations are entered in chronological order; its linear trend and simple smoothing forecasts are baselines, not seasonal models.</p>
             <Link href="/courses/statistical-techniques/formula-reference">Review formulas and assumptions →</Link>
           </div>
         </SurfaceCard>
