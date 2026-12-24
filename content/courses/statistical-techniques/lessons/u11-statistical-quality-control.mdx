@@ -1,27 +1,131 @@
-# Statistical Quality Control
+# Quality, Variation and the Logic of Process Control
 
-Statistical quality control uses data to monitor processes. Common-cause variation is inherent in a stable process; special-cause variation signals a disturbance. A control chart plots a statistic over time with centre line and upper/lower control limits.
+## Why this matters
 
-Control limits describe process behaviour. Specification limits are customer or engineering requirements. A process can be stable but incapable of meeting specifications, or temporarily capable but unstable.
+Imagine a café that fills takeaway cups. The target is 300 ml. One cup contains 298 ml, the next 302 ml, and another 299 ml. A process never produces perfectly identical results. The useful question is not whether every cup is exactly 300 ml. It is whether the process behaves predictably and whether its usual variation is small enough to meet the requirement.
 
-## Charts for variables
-X-bar charts monitor subgroup means; R charts monitor subgroup ranges. UCL(X̄)=X̄̄+A₂R̄, CL=X̄̄, LCL(X̄)=X̄̄−A₂R̄. For R: UCL=D₄R̄, CL=R̄, LCL=D₃R̄. Constants depend on subgroup size and come from the supplied table; negative lower range limits become zero.
+Statistical quality control uses repeated measurements to separate ordinary process variation from signals that something changed. It helps a team decide when to leave a stable process alone and when to investigate. It does not identify the cause automatically.
 
-## Charts for attributes
-p: fraction defective, varying subgroup size. np: number defective, usually fixed size. c: defect count for constant inspection opportunity. u: defects per unit when opportunity/sample size varies. Choose based on defective units versus defects and whether sample size is constant.
+## What you will learn
 
-## Capability
-Cp=(USL−LSL)/(6σ) compares process spread with specification width. Cpk=min[(USL−μ)/(3σ),(μ−LSL)/(3σ)] accounts for centring. Assess stability and distribution assumptions before interpreting capability.
+- Explain common-cause and special-cause variation.
+- Distinguish a process control limit from a customer specification limit.
+- Explain what a control chart shows and how to read a signal.
+- Choose a chart from the type of data being collected.
+- Explain why process stability must be checked before capability.
 
-## Acceptance sampling
-A single plan specifies sample size n and acceptance number c. Accept the lot if observed defectives≤c; otherwise reject. Producer's and consumer's risks describe incorrect rejection and acceptance at specified quality levels. Sampling is lot disposition, not process improvement.
+## Build the idea before the chart
 
-## Common errors
-Confusing control and specification limits; choosing chart from wrong data type; interpreting Cp without stability/centring; assuming an accepted lot has no defects.
+**A process** is a repeatable set of steps that turns inputs into an output: filling a cup, handling a support ticket or machining a component.
 
-## Practice
-1. Distinguish common and special causes.
-2. Select a chart for four data scenarios.
-3. Calculate X-bar and R limits using supplied constants.
-4. Interpret Cp and Cpk.
-5. Apply a single sampling plan.
+**Variation** means that repeated outputs are not exactly the same.
+
+There are two useful sources of variation:
+
+- **Common-cause variation** is the background variation built into the current process. It may come from many small influences acting together.
+- **Special-cause variation** is a change or unusual event, such as a worn tool, a wrong setting, a new supplier batch or a measurement error.
+
+A stable process has only its established common-cause pattern. Stable does not mean perfect. It means the process is predictable enough that its future behaviour can be estimated from its past behaviour, provided the process does not change.
+
+A control chart is a time-ordered graph of a measured value or summary. It normally contains:
+- a **centre line (CL)**, the process average or expected level;
+- an **upper control limit (UCL)**;
+- a **lower control limit (LCL)**.
+
+The limits are calculated from process data and a statistical model. They are not targets and are not customer requirements.
+
+| Question | Control limits | Specification limits |
+|---|---|---|
+| Set by | Process data and a chart model | Customer, design or regulation |
+| Ask | Is the process behaving consistently? | Does output meet the requirement? |
+| Can they change? | Yes, when the process or justified model changes | Only when the requirement changes |
+| Typical labels | UCL, CL, LCL | USL, target, LSL |
+
+A process may be stable but make too many items outside specifications. It may also make acceptable items today while being unstable and at risk of future failures. These are different decisions.
+
+## A simple control-chart signal
+
+A point outside a control limit is evidence that the observed pattern is unusual under the chart model. Some charts also use run rules, such as a long sequence on one side of the centre line. Run rules must be chosen before looking at the chart; inventing rules after seeing a graph increases false alarms.
+
+One point outside a limit does not tell you the cause. Check the measurement system, timing, materials, operators, environment and process changes. Do not adjust a stable process merely because one value is not exactly on target. Unnecessary adjustment can create more variation, a behaviour sometimes called tampering.
+
+## Worked example 1: a tiny example
+
+A process has a centre line of 50 units, an LCL of 44 and a UCL of 56. A measurement is 57.
+
+**Step 1: Compare the point with the limits.**  
+57 is greater than 56.
+
+**Step 2: State the signal.**  
+The point is above the UCL, so the chart signals an unusual result that should be investigated.
+
+**Interpretation:** The chart does not prove that the machine is broken. It says that this result is unlikely under the process pattern used to calculate the limits.
+
+## Worked example 2: everyday service operation
+
+A help desk tracks the average first-response time for daily groups of tickets. Its centre line is 40 minutes, UCL is 55 minutes and LCL is 25 minutes. The next five daily averages are 42, 44, 46, 48 and 50 minutes.
+
+Every point is inside the limits, but all five rise in order. A preselected rule that flags six consecutive increases would not yet trigger; a rule for five or more consecutive increases would trigger now.
+
+**Reasoning:** The values are not outside the limits, but their ordered pattern may be inconsistent with random common-cause movement. The team should check whether workload, staffing, routing or ticket mix changed.
+
+**Interpretation:** Being inside the limits is not the same as proving that no meaningful pattern exists. Use documented signal rules and avoid inventing a rule after the event.
+
+## Worked example 3: a more involved process decision
+
+A packaging line has a stable long-run average fill of 502 ml and a standard deviation of 3 ml. The label requirement is 490 ml to 510 ml. A supervisor proposes changing the machine after observing one fill of 494 ml.
+
+The value 494 ml is within the specification interval. More importantly, a single value cannot establish that the process has shifted. If the control chart has not signalled and the measurement is reliable, changing the setting immediately may move a stable process away from its established centre.
+
+A better sequence is:
+1. Check whether the chart has a point or run-rule signal.
+2. Check the measurement instrument and recording.
+3. If there is a signal, investigate the time, material lot, operator and settings.
+4. Change the process only when evidence supports a cause or a planned improvement.
+
+**Interpretation:** A value can be below target yet still be ordinary process variation. Reacting to every deviation creates avoidable adjustment.
+
+## How to choose the next method
+
+First ask what one row of your data represents.
+
+- A measured quantity such as weight, time or diameter is **variable data**.
+- A unit classified as defective or not defective is **attribute data**.
+- A unit can contain several defects. A scratch and a dent on one item are two defects but only one defective item.
+
+For measured data, subgroup measurements can be summarised by their mean and range. For attribute data, choose a chart based on whether you count defective units or defects, and whether the inspection opportunity stays constant. The next lesson develops these choices and the calculations.
+
+## Assumptions and limits
+
+A chart assumes that observations are collected in a meaningful time order, the measurement process is trustworthy, subgrouping reflects the process, and the chosen probability model is reasonable. Autocorrelation, changing sample sizes, mixed processes and rare events can make standard limits misleading. A chart is a monitoring aid, not a substitute for process knowledge.
+
+Do not use control limits as specification limits. Do not assume every point inside limits is proof of stability. Do not treat a signal as a diagnosis. Do not keep recalculating limits to hide inconvenient points; first investigate and document a genuine process change.
+
+## Common mistakes
+
+- **Confusing target with centre line:** the target is a desired value; the centre line estimates the process level.
+- **Confusing control with specification limits:** one is about process behaviour, the other about requirements.
+- **Adjusting every time a point moves:** ordinary variation is expected.
+- **Ignoring time order:** a list of values without their sequence can hide a shift or trend.
+- **Calling a process capable because it is stable:** stability and capability answer different questions.
+
+## Independent practice with worked answers
+
+**1.** A chart has UCL 18 and a value of 18.4. What does it indicate?  
+*Answer:* It is above the UCL. Investigate the unusual signal; the chart does not identify its cause.
+
+**2.** A process has stable output but regularly misses a narrow customer tolerance. Is it stable, capable, both or neither?  
+*Answer:* It may be stable but not capable. Stability is predictability; capability is ability to meet specifications.
+
+**3.** A team changes a machine setting after every small fluctuation. Name the risk.  
+*Answer:* Tampering. Reacting to common-cause variation can increase variation rather than improve the process.
+
+**4.** A chart shows seven consecutive points above the centre line, all inside the limits. Why might this matter?  
+*Answer:* A long one-sided run can indicate a shift. Apply a preselected run rule and investigate; do not rely only on outside-limit points.
+
+**5.** A customer changes the acceptable diameter range. Should the process control limits automatically change?  
+*Answer:* No. Specification limits change because the requirement changed. Control limits change only when process evidence and a justified model support recalculation.
+
+## Takeaway
+
+A control chart asks whether a process is predictable, not whether every output meets a customer requirement. Learn the normal pattern, define signal rules before monitoring, and investigate unusual evidence rather than reacting to every fluctuation.

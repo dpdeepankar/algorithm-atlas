@@ -987,6 +987,111 @@
             "Do not calculate capability from control limits as if they were specification limits.",
             "Check stability before interpreting Cp or Cpk."
           ]
+        },
+        {
+          "id": "st-u11-q03",
+          "origin": "curriculum-extension",
+          "topic": "Selecting a control chart",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A clinic records the number of patients who arrive late in samples of different sizes each day. Which chart should it consider, and why?",
+          "sourceRefs": [],
+          "answerSummary": "A p chart, because the data are the fraction of inspected patients who are late and the daily sample size varies.",
+          "solutionSteps": [
+            "Each patient is classified as late or not late, so the data count nonconforming units rather than multiple defects per unit.",
+            "Daily sample sizes vary, so the number late alone is not directly comparable across days.",
+            "Calculate the fraction late for each day and use a p chart with limits that reflect each day's sample size.",
+            "Investigate any point or preselected pattern signal; the chart does not explain the cause."
+          ],
+          "remediation": [
+            "Use p for a proportion when sample size may vary.",
+            "Use np for a count of defective units when sample size is fixed.",
+            "Do not use c or u unless the observations count defects rather than defective units."
+          ]
+        },
+        {
+          "id": "st-u11-q04",
+          "origin": "curriculum-extension",
+          "topic": "p-chart limits",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A stable baseline has 30 defective units among 1,500 inspected. For a later subgroup of 100 units, calculate the three-sigma p-chart limits.",
+          "sourceRefs": [],
+          "answerSummary": "p-bar=0.02; UCL=0.062; LCL=0 after truncation.",
+          "solutionSteps": [
+            "Calculate the baseline fraction: p-bar=30/1500=0.02.",
+            "Calculate the standard error: sqrt(0.02×0.98/100)=sqrt(0.000196)=0.014.",
+            "Three standard errors equal 3×0.014=0.042.",
+            "UCL=0.02+0.042=0.062. LCL=0.02−0.042=−0.022, so set LCL to zero because a fraction cannot be negative."
+          ],
+          "remediation": [
+            "Use the baseline fraction, not the latest subgroup fraction, for the centre line.",
+            "Use the subgroup sample size in the standard error.",
+            "Truncate impossible proportion limits to the interval from zero to one."
+          ]
+        },
+        {
+          "id": "st-u11-q05",
+          "origin": "curriculum-extension",
+          "topic": "Process capability",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A component has LSL=20, USL=32, process mean 29 and process standard deviation 2. Calculate Cp and Cpk and explain the difference.",
+          "sourceRefs": [],
+          "answerSummary": "Cp=1; Cpk=0.5. The process mean is closer to the upper specification limit.",
+          "solutionSteps": [
+            "Cp=(USL−LSL)/(6σ)=(32−20)/(6×2)=12/12=1.",
+            "Upper-side index=(32−29)/(3×2)=3/6=0.5.",
+            "Lower-side index=(29−20)/(3×2)=9/6=1.5.",
+            "Cpk is the smaller side, 0.5. Cp measures spread against width; Cpk also accounts for off-centre operation."
+          ],
+          "remediation": [
+            "Use specification limits, not control limits, in Cp and Cpk.",
+            "Cp does not include the process mean.",
+            "Cpk is the minimum of the upper-side and lower-side indices."
+          ]
+        },
+        {
+          "id": "st-u11-q06",
+          "origin": "curriculum-extension",
+          "topic": "Single acceptance sampling",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A single sampling plan inspects 40 units and accepts a lot when no more than 2 are defective. The sample contains 3 defectives. Apply the rule and state one limitation.",
+          "sourceRefs": [],
+          "answerSummary": "Reject the lot because 3 is greater than the acceptance number 2; the sample does not reveal every unit's condition.",
+          "solutionSteps": [
+            "Identify the sample size n=40 and acceptance number c=2.",
+            "Count the observed defectives d=3.",
+            "Compare d with c: 3>2, so reject the lot under this plan.",
+            "The decision is probabilistic: an accepted lot can still contain defective units, and a rejected lot may contain many good units."
+          ],
+          "remediation": [
+            "Accept when d≤c; reject when d>c.",
+            "Do not interpret acceptance as zero defects.",
+            "Acceptance sampling makes a lot decision and does not diagnose the production process."
+          ]
+        },
+        {
+          "id": "st-u11-q07",
+          "origin": "curriculum-extension",
+          "topic": "Control charts versus capability",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A process shows a stable control-chart pattern, but its natural spread is wider than the customer specification width. What can you conclude?",
+          "sourceRefs": [],
+          "answerSummary": "The process may be stable but incapable of consistently meeting specifications.",
+          "solutionSteps": [
+            "Stability means the process pattern is predictable over time.",
+            "Capability compares the stable process distribution with the specification interval.",
+            "If process spread is wider than the specification width, the process is not capable of reliably meeting the requirement.",
+            "Reduce or redesign process variation, then recheck stability and capability after the change."
+          ],
+          "remediation": [
+            "Separate process stability from specification conformance.",
+            "Do not change control limits to make them fit customer limits.",
+            "Recalculate capability only after a justified process improvement and stability check."
+          ]
         }
       ]
     },

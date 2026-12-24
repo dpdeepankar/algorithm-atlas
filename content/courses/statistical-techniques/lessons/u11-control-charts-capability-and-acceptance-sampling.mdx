@@ -1,30 +1,191 @@
-# Statistical Process Control: Control Charts, Capability and Acceptance Sampling
+# Control Charts, Process Capability and Acceptance Sampling
 
-## Three different decisions
-Statistical process control (SPC) asks whether a process is predictable over time. Capability asks whether a stable process fits specifications. Acceptance sampling makes a lot-level decision from a sample. An accepted lot is not necessarily defect-free. Control limits describe process behaviour; specification limits are external requirements.
+## Why this matters
 
-## Variable charts
-For rational subgroups, X-bar charts monitor subgroup means and R charts monitor ranges:
-X-bar limits = X-double-bar ± A2 R-bar.
-R limits = D3 R-bar to D4 R-bar.
-Constants depend on subgroup size and must come from the supplied table. A negative R lower limit is set to zero.
+A factory may measure bottle fill, a call centre may count late responses, and a warehouse may record damaged packages. These data can support three different decisions: is the process changing, can its stable output meet requirements, and should a particular delivery lot be accepted? Those questions need different methods. Mixing them leads to confident but incorrect decisions.
 
-### Worked example
-Five subgroup means are 10.2, 9.8, 10.1, 10.4, 9.5; ranges are 1.2, 0.8, 1.0, 1.4, 1.1. Thus X-double-bar=10 and R-bar=1.1. For n=5, use A2=.577, D3=0, D4=2.114. X-bar limits=10±.577(1.1)=[9.3653,10.6347]. R limits=[0,2.3254]. Inspect both charts and run patterns; points inside limits alone do not prove stability.
+This lesson turns the ideas from the previous lesson into chart selection and calculation. It also explains what capability indices and a single acceptance-sampling plan can and cannot say.
 
-## Attribute charts
-p monitors fraction defective (varying n allowed); np monitors number defective (usually fixed n); c monitors defect count at constant opportunity; u monitors defects per unit when opportunity varies. One unit may contain several defects, so defective units and defects are not interchangeable.
+## What you will learn
 
-For constant n, p-chart limits are p-bar ± 3 sqrt[p-bar(1-p-bar)/n], truncated to [0,1]. Example: 40 defectives in 2000 inspected gives p-bar=.02. At n=100, SE=sqrt\(.02×.98/100\)=.014; UCL=.062 and LCL=0. A sample fraction .08 signals investigation, not a known cause.
+- Calculate X-bar and R chart limits from subgroup summaries.
+- Select p, np, c or u charts from the data and inspection design.
+- Calculate and interpret Cp and Cpk.
+- Apply a single sampling plan and explain producer's and consumer's risk.
+- State the assumptions and limitations behind each result.
 
-## Capability
-Cp=(USL-LSL)/(6 sigma). Cpk=min[(USL-mu)/(3 sigma),(mu-LSL)/(3 sigma)]. Example: LSL=90, USL=110, mu=104, sigma=2 gives Cp=1.667 and Cpk=min(1,2.333)=1. Stability and a defensible distribution model are prerequisites. Cp hides off-centre operation; Cpk exposes it.
+## 1. Charts for measured quantities: X-bar and R
 
-## Acceptance sampling
-A single plan (n,c) accepts when observed defectives d≤c. For (50,2), accept at d=0,1,2. Under a binomial approximation, P(accept)=sum[x=0..c] C(n,x)p^x(1-p)^(n-x); for a finite lot sampled without replacement, hypergeometric probabilities are exact. Producer's risk is rejecting acceptable quality; consumer's risk is accepting rejectable quality.
+When a process produces measurements such as weight or response time, collect small groups of observations at regular times. Such a group is called a **subgroup**. The subgroup mean tracks the process level. The subgroup range tracks its short-term spread.
 
-## Practice
-1. Select p/np/c/u for four data scenarios.
-2. Recalculate X-bar limits for R-bar=1.5.
-3. Calculate Cp and Cpk for LSL=40, USL=70, mu=62, sigma=4.
-4. Explain why capability follows stability analysis.
+For subgroup size n, use constants supplied for that n:
+
+\[
+CL_{\bar X}=\bar{\bar X},\quad UCL_{\bar X}=\bar{\bar X}+A_2\bar R,\quad LCL_{\bar X}=\bar{\bar X}-A_2\bar R
+\]
+
+\[
+CL_R=\bar R,\quad UCL_R=D_4\bar R,\quad LCL_R=D_3\bar R
+\]
+
+Here:
+- \(\bar{\bar X}\) is the average of all subgroup means;
+- \(\bar R\) is the average of subgroup ranges;
+- \(A_2,D_3,D_4\) are chart constants determined by subgroup size;
+- CL, UCL and LCL mean centre, upper and lower control limits.
+
+The X-bar chart checks movement in subgroup averages. The R chart checks whether within-subgroup spread is behaving consistently. Check the spread chart before interpreting the mean chart: unusual spread can make the mean limits unreliable. If a calculated R lower limit is negative, use zero because a range cannot be negative.
+
+## Worked example 1: tiny X-bar and R calculation
+
+Three subgroup means are 10, 12 and 11. Their ranges are 2, 1 and 3. For this small teaching example, use supplied constants A2=1.023, D3=0 and D4=2.574.
+
+**Step 1: Calculate the grand mean.**  
+\(\bar{\bar X}=(10+12+11)/3=33/3=11\).
+
+**Step 2: Calculate average range.**  
+\(\bar R=(2+1+3)/3=6/3=2\).
+
+**Step 3: Calculate X-bar limits.**  
+UCL = 11 + 1.023×2 = 13.046.  
+LCL = 11 − 1.023×2 = 8.954.  
+CL = 11.
+
+**Step 4: Calculate R limits.**  
+UCL = 2.574×2 = 5.148.  
+LCL = 0×2 = 0.  
+CL = 2.
+
+**Interpretation:** Plot the subgroup means and ranges separately. The values above define the chart boundaries; they do not replace checking for runs or other preselected signals.
+
+## 2. Charts for counts and classifications
+
+Choose an attribute chart by answering two questions: are you counting defective units or counting defects, and does the amount inspected stay constant?
+
+| Chart | What is counted | When it fits |
+|---|---|---|
+| p | Fraction of units defective | Subgroup size may vary |
+| np | Number of units defective | Subgroup size is fixed |
+| c | Number of defects | Inspection opportunity is constant |
+| u | Defects per unit | Opportunity or number of units varies |
+
+A defective unit is a unit that fails a rule. A defect is one flaw. One product can contain more than one defect.
+
+For a p chart with constant subgroup size n, the centre is \(\bar p\), the overall fraction defective. The standard error is \(\sqrt{\bar p(1-\bar p)/n}\), and three-sigma limits are:
+
+\[
+UCL=\bar p+3\sqrt{\frac{\bar p(1-\bar p)}{n}},\quad LCL=\bar p-3\sqrt{\frac{\bar p(1-\bar p)}{n}}
+\]
+
+A proportion cannot be below zero or above one, so truncate limits to [0,1]. For varying subgroup sizes, calculate limits using each subgroup's own n.
+
+## Worked example 2: everyday service-quality p chart
+
+Across a long baseline, 40 of 2,000 support tickets missed the response target. Thus \(\bar p=40/2000=0.02\), or 2%. A daily subgroup contains 100 tickets.
+
+Standard error = \(\sqrt{0.02×0.98/100}=\sqrt{0.000196}=0.014\).  
+Three standard errors = 3×0.014 = 0.042.  
+UCL = 0.02 + 0.042 = 0.062.  
+LCL = 0.02 − 0.042 = −0.022, truncated to 0.
+
+If 9 of today's 100 tickets miss the target, p=9/100=0.09. Since 0.09 is above 0.062, the chart signals an unusual result.
+
+**Interpretation:** Investigate what changed in ticket mix, staffing, routing or measurement. The chart does not prove which factor caused the increase.
+
+## 3. Process capability: comparing stable spread with requirements
+
+Capability asks whether a stable process can fit within specification limits. The lower specification limit is LSL; the upper is USL. The process mean is \(\mu\), and \(\sigma\) is the process standard deviation.
+
+\[
+C_p=\frac{USL-LSL}{6\sigma}
+\]
+
+Cp compares the width of the specification interval with a six-standard-deviation process spread. It assumes a meaningful stable estimate of spread. It does not account for an off-centre mean.
+
+\[
+C_{pk}=\min\left(\frac{USL-\mu}{3\sigma},\frac{\mu-LSL}{3\sigma}\right)
+\]
+
+Cpk compares the mean's distance to each specification edge in units of three standard deviations, then keeps the smaller side. It therefore reflects both spread and centring. A higher index means more room between the mean and the nearest limit, relative to process spread. No universal pass threshold should be assumed without the applicable business or engineering requirement.
+
+## Worked example 3: capability with an off-centre process
+
+A shaft must measure from 90 mm to 110 mm. A stable process has mean 104 mm and standard deviation 2 mm.
+
+Cp = (110−90)/(6×2) = 20/12 = 1.667.
+
+Upper-side index = (110−104)/(3×2) = 6/6 = 1.  
+Lower-side index = (104−90)/(3×2) = 14/6 ≈ 2.333.
+
+Cpk = min(1, 2.333) = 1.
+
+**Interpretation:** Cp suggests the process spread is narrower than the specification width, but the process is closer to the upper limit. Cpk exposes that off-centre position. Cp alone would hide it.
+
+## 4. Acceptance sampling: a lot-level decision
+
+Acceptance sampling examines a sample from a delivery lot and decides whether to accept or reject that lot. A **single plan** contains:
+- n: number of units inspected;
+- c: acceptance number, the largest number of defectives allowed;
+- d: observed defectives.
+
+Accept when d≤c. Reject when d>c.
+
+If sampling is approximately independent with a constant defect probability p, a binomial model gives:
+
+\[
+P(accept)=\sum_{x=0}^{c}{n\choose x}p^x(1-p)^{n-x}
+\]
+
+For a finite lot sampled without replacement, the hypergeometric model is exact when the lot size and number of defectives are known. The binomial model is an approximation that is often reasonable when the sample is a small fraction of a large lot.
+
+**Producer's risk** is the chance of rejecting a lot at a quality level considered acceptable. **Consumer's risk** is the chance of accepting a lot at a quality level considered poor. The plan trades these risks against inspection cost. Acceptance does not mean every item is good, and sampling does not improve the production process.
+
+## Worked example 4: apply a single plan
+
+A plan inspects n=20 units and accepts the lot if no more than c=1 defective is found. The sample contains d=2 defectives.
+
+Compare d with c: 2>1. Therefore reject the lot under this plan.
+
+If the sample had d=1, it would be accepted. That decision would not prove the lot has no defects; it would only mean the observed count met the agreed rule.
+
+## Choosing a method and knowing when not to use it
+
+- Use X-bar and R when measurements are collected in rational subgroups and subgroup sizes are suitable for the supplied constants.
+- Use p or np for defective units; choose p when subgroup size varies and np when it is fixed.
+- Use c or u for defect counts; choose c when inspection opportunity is fixed and u when it varies.
+- Use Cp/Cpk only after checking stability and whether the distribution assumptions are defensible. Strong skew, mixtures or dependence may require another capability approach.
+- Use acceptance sampling for a lot decision, not for diagnosing or improving the process.
+
+Do not use a chart constant for the wrong subgroup size. Do not mix defect counts with defective-unit counts. Do not infer capability from unstable data. Do not treat an accepted lot as defect-free. Do not compare two plans without considering their operating-characteristic curves and risk points.
+
+## Common mistakes
+
+1. Calculating X-bar limits but ignoring the R chart.
+2. Using a p chart when the question counts multiple defects per unit.
+3. Forgetting to truncate a negative p-chart LCL to zero.
+4. Reporting Cp as if it measured centring.
+5. Treating the sample acceptance rule as a guarantee about every unit in a lot.
+
+## Independent practice with worked answers
+
+**1.** Subgroup means are 20, 22 and 21. Find the grand mean.  
+*Answer:* (20+22+21)/3=63/3=21.
+
+**2.** A fixed sample of 80 items contains 6 defective items. Should p or np be considered?  
+*Answer:* Either can be used for fixed subgroup size. p charts the fraction 6/80=0.075; np charts the count 6. State the chosen chart consistently.
+
+**3.** An inspector counts scratches on each panel. The panel size and inspection area are identical. Which chart fits?  
+*Answer:* A c chart, because it counts defects with constant inspection opportunity. If panel area varied, consider a u chart.
+
+**4.** LSL=40, USL=70, mean=62 and sigma=4. Calculate Cp and Cpk.  
+*Answer:* Cp=30/(24)=1.25. Upper index=(70−62)/12=0.667. Lower index=(62−40)/12=1.833. Cpk=0.667. The process is off-centre toward the upper limit.
+
+**5.** A plan has n=50 and c=2. The sample contains 2 defectives. What is the decision?  
+*Answer:* Accept, because d=2 is not greater than c=2. This is a lot decision under the plan, not proof that the lot contains no defects.
+
+**6.** Why should capability not be interpreted before stability?  
+*Answer:* Capability uses a process mean and spread as if they describe a continuing process. If the process is shifting, one mean and standard deviation may not represent future output.
+
+## Takeaway
+
+Control charts monitor process behaviour, capability compares a stable process with requirements, and acceptance sampling makes a lot decision. Select the method from the decision and data structure, calculate with the correct constants, and state the assumptions before interpreting a number.
