@@ -191,7 +191,13 @@ export function timeSeriesMovingAverages(valuesInput: number[], window: number):
       average: segment.reduce((sum, value) => sum + value, 0) / window,
     });
   }
-  return points;
+  if (window % 2 === 1) return points;
+  return points.slice(0, -1).map((point, index) => ({
+    startIndex: point.startIndex,
+    endIndex: points[index + 1].endIndex,
+    centerIndex: (point.centerIndex + points[index + 1].centerIndex) / 2,
+    average: (point.average + points[index + 1].average) / 2,
+  }));
 }
 
 export function linearTimeTrend(valuesInput: number[]): { intercept: number; slope: number; fitted: number[]; residuals: number[]; nextForecast: number } {
