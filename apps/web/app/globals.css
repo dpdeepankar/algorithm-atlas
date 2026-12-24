@@ -2687,3 +2687,19 @@ button {
     overflow-wrap: anywhere;
   }
 }
+
+.stat-pyq-source-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+.stat-pyq-source-list li {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.stat-pyq-source-list a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
