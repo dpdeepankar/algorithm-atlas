@@ -1,91 +1,220 @@
 # Measures of Dispersion and Relative Variation
 
-A centre alone cannot describe a distribution. Two classes can have the same mean but very different consistency. Dispersion quantifies how far observations spread around a centre.
+## Start with a real question
 
-## 1. Range and quartiles
+Two support teams both resolve tickets in an average of 5 hours. Does that mean they work in the same way?
 
-\[
-\text{Range}=x_{\max}-x_{\min}.
-\]
+Team A resolves almost every ticket in 4, 5 or 6 hours. Team B has ticket times of 1, 5 and 9 hours. Their averages are equal, but Team B is less consistent.
 
-Range is easy to calculate but uses only two observations and is highly sensitive to extremes.
+**Dispersion** describes how spread out the values are. A measure of centre tells us what is typical. A measure of dispersion tells us how much values differ from one another.
 
-Quartiles divide ordered data into four parts. The interquartile range is
+## 1. Range: the quickest measure
 
-\[
-IQR=Q_3-Q_1,
-\]
-
-and the quartile deviation (semi-interquartile range) is (QD=IQR/2). Quartiles are less affected by extreme values than range or variance. Different textbooks/software may use different interpolation conventions for quartiles; state the convention when exact values matter.
-
-The five-number summary is minimum, \(Q_1\), median, \(Q_3\), maximum. A box plot visualises it and can flag potential outliers, often using fences \(Q_1-1.5IQR\) and \(Q_3+1.5IQR\). A flagged point is not automatically an error.
-
-## 2. Population and sample variance
-
-For a complete population of size (N),
+The **range** is the largest value minus the smallest value.
 
 \[
-\sigma^2=\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}.
+\text{Range}=\text{Maximum}-\text{Minimum}.
 \]
 
-For a sample of size (n), the usual unbiased estimator of population variance is
+### Worked example 1: Compare two teams
+
+Team A: 4, 5, 6 hours. Range \(=6-4=2\) hours.
+
+Team B: 1, 5, 9 hours. Range \(=9-1=8\) hours.
+
+Both teams have mean 5 hours, but Team B has a much wider range.
+
+The range is easy to calculate, but it uses only two values. One unusual observation can change it a lot.
+
+## 2. Quartiles and the interquartile range
+
+Quartiles split ordered data into four parts:
+
+- \(Q_1\): the lower quartile. About 25% of observations are at or below it.
+- \(Q_2\): the median. About 50% are at or below it.
+- \(Q_3\): the upper quartile. About 75% are at or below it.
+
+The **interquartile range** is:
 
 \[
-s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}.
+IQR=Q_3-Q_1.
 \]
 
-The (n-1) denominator is Bessel's correction. Because the deviations are measured from the sample mean, one degree of freedom is used in estimating the centre. Dividing by (n) systematically underestimates population variance on average.
-
-A computational identity is
+It describes the spread of the middle half of the data. The quartile deviation is half of this value:
 
 \[
-\sum(x_i-\bar{x})^2=\sum x_i^2-\frac{(\sum x_i)^2}{n}.
+QD=\frac{Q_3-Q_1}{2}.
 \]
 
-Use it carefully: subtracting large nearly equal numbers can cause numerical cancellation in computer calculations.
+Different books and software can use different methods to calculate quartiles when the sample is small. Follow the method specified in a question. If no method is given, state the convention you use.
 
-## 3. Standard deviation
+### Worked example 2: Find the middle-half spread
+
+Take the ordered values:
+
+2, 3, 4, 5, 7, 8, 10, 12.
+
+The lower half is 2, 3, 4, 5. Its middle two values are 3 and 4, so \(Q_1=(3+4)/2=3.5\).
+
+The upper half is 7, 8, 10, 12. Its middle two values are 8 and 10, so \(Q_3=(8+10)/2=9\).
+
+Therefore \(IQR=9-3.5=5.5\). The middle half of the observations covers a range of 5.5 units.
+
+## 3. Variance: average squared distance from the mean
+
+Variance uses every observation. First find the mean. Then find each value's distance from the mean. Square each distance so negative and positive differences do not cancel. Finally, calculate the average of those squared distances.
+
+For a complete population:
+
+\[
+\sigma^2=\frac{\sum(x_i-\mu)^2}{N}.
+\]
+
+For a sample, the usual sample variance is:
+
+\[
+s^2=\frac{\sum(x_i-\bar{x})^2}{n-1}.
+\]
+
+The sample formula uses \(n-1\), not \(n\), because the sample mean has already been estimated from the same observations. This adjustment is called **Bessel's correction**. It makes the sample variance an unbiased estimator of the population variance under the usual random-sampling assumptions.
+
+### Worked example 3: Calculate variance step by step
+
+The observed values are 2, 4, 4 and 6.
+
+First calculate the mean:
+
+\[
+\bar{x}=\frac{2+4+4+6}{4}=4.
+\]
+
+Now calculate each deviation and square it.
+
+| Value (x) | Deviation from 4 | Squared deviation |
+|---:|---:|---:|
+| 2 | -2 | 4 |
+| 4 | 0 | 0 |
+| 4 | 0 | 0 |
+| 6 | 2 | 4 |
+| **Total** | **0** | **8** |
+
+If these four values are the entire population, divide by \(N=4\):
+
+\[
+\sigma^2=8/4=2.
+\]
+
+If these four values are a sample, divide by \(n-1=3\):
+
+\[
+s^2=8/3\approx2.67.
+\]
+
+The observations are the same. The denominator changes because the question describes a different situation.
+
+## 4. Standard deviation: return to the original unit
+
+Standard deviation is the square root of variance:
 
 \[
 \sigma=\sqrt{\sigma^2},\qquad s=\sqrt{s^2}.
 \]
 
-Variance is in squared units; standard deviation returns to the original measurement unit.
+In the previous example, the population standard deviation is \(\sqrt2\approx1.41\). The sample standard deviation is \(\sqrt{2.67}\approx1.63\).
 
-**Worked example.** Data: 2, 4, 4, 6. Mean (=4). Deviations: -2, 0, 0, 2. Squared deviations sum to 8. If these four values are the population, variance (=8/4=2), SD \(=\sqrt2\approx1.414\). If they are a sample, variance \(=8/3\approx2.667\), SD \(\approx1.633\). Always identify the denominator from the question.
+Why take the square root? Variance is measured in squared units. If the original data are hours, variance is in hours squared. Standard deviation returns to hours, which is easier to understand.
 
-For a frequency table,
+A standard deviation of 1.63 hours does not mean every observation is exactly 1.63 hours away from the mean. It is a summary of spread.
+
+## 5. Variance from a frequency table
+
+If a value occurs many times, use its frequency rather than writing the same value repeatedly.
+
+For values \(x_i\) with frequencies \(f_i\), first calculate:
+
+\[
+\bar{x}=\frac{\sum f_ix_i}{\sum f_i}.
+\]
+
+Then for a sample:
 
 \[
 s^2=\frac{\sum f_i(x_i-\bar{x})^2}{n-1},
+\qquad n=\sum f_i.
 \]
 
-where \(x_i\) are exact discrete values. For grouped continuous data, use class midpoints and label the answer an estimate.
+For grouped continuous data, use class midpoints in place of exact values. The result is an estimate because the original values inside each class are not known.
 
-## 4. Coefficient of variation
+### Worked example 4: Frequency table
+
+| Number of errors (x) | Frequency (f) | fx |
+|---:|---:|---:|
+| 1 | 2 | 2 |
+| 2 | 2 | 4 |
+| 3 | 1 | 3 |
+| **Total** | **5** | **9** |
+
+The mean is \(9/5=1.8\).
+
+The weighted squared deviations are:
 
 \[
-CV=\frac{s}{\bar{x}}\times100\%.
+2(1-1.8)^2+2(2-1.8)^2+1(3-1.8)^2
+=1.28+0.08+1.44=2.8.
 \]
 
-CV compares relative spread across datasets with different units or different positive means. Example: process A has mean 50 and SD 5, so CV=10%; process B has mean 200 and SD 30, so CV=15%. A has lower relative variation even though its absolute SD is smaller.
+If these five observations are a sample, \(s^2=2.8/4=0.7\), and \(s=\sqrt{0.7}\approx0.84\) errors.
 
-CV is not meaningful when the mean is zero or close to zero, and ratio interpretation is generally inappropriate for interval scales with arbitrary zero (such as Celsius temperature). Use comparable populations and definitions.
+## 6. Coefficient of variation: compare relative spread
 
-## 5. Interpretation and audit
+Standard deviation is measured in the same unit as the data. That makes direct comparison difficult when two groups have very different averages or scales.
 
-- Low SD means values cluster near the mean, not that the process is accurate.
-- High SD can reflect genuine heterogeneity, outliers or data-quality problems.
-- Variance cannot be negative.
-- SD is zero only when all observations are equal.
-- Adding a constant changes the mean but not SD; multiplying by (c) multiplies SD by (|c|) and variance by \(c^2\).
+The **coefficient of variation (CV)** expresses standard deviation as a percentage of the mean:
 
-## Independent practice
+\[
+CV=\frac{\text{Standard deviation}}{\text{Mean}}\times100\%.
+\]
 
-1. Find the range and five-number summary of 3, 4, 4, 7, 9, 12, 20.
-2. For 1, 3, 5, calculate population and sample variance and SD.
-3. Explain why sample variance uses (n-1).
-4. Compare CV for means/SDs (40, 4) and (100, 15).
-5. A dataset has mean 0.2 and SD 3. Explain why CV is unstable.
+### Worked example 5: Compare two processes
 
-**Presentation:** show deviations, squared deviations, denominator and square root. A bare SD answer is hard to audit.
+Process A has mean 50 units and standard deviation 5 units:
+
+\[
+CV_A=(5/50)\times100=10\%.
+\]
+
+Process B has mean 200 units and standard deviation 30 units:
+
+\[
+CV_B=(30/200)\times100=15\%.
+\]
+
+Process B has the larger relative variation. Process A is more consistent relative to its average, even though Process B's measurements are on a larger scale.
+
+Use CV only when the mean is positive and the zero point is meaningful. It is not suitable when the mean is zero or very close to zero. It is also generally not suitable for Celsius temperature because Celsius zero is not an absence of temperature.
+
+## 7. Box plots and possible outliers
+
+A box plot displays the minimum, first quartile, median, third quartile and maximum. It gives a quick view of the centre and spread.
+
+A common rule flags values below \(Q_1-1.5IQR\) or above \(Q_3+1.5IQR\) as possible outliers. A flagged value is not automatically wrong. It may be a genuine rare event, a measurement error or a data-entry mistake. Investigate it before removing it.
+
+## Common mistakes
+
+- Using only the range when the full spread matters.
+- Dividing sample squared deviations by \(n\) instead of \(n-1\).
+- Forgetting to square negative deviations.
+- Calling variance and standard deviation the same thing.
+- Comparing standard deviations from very different scales without considering CV.
+- Removing a possible outlier without checking the original observation.
+
+## Try it yourself
+
+1. Find the range of 3, 5, 5, 8, 12.
+2. Calculate the population variance and standard deviation for 2, 4, 6.
+3. Calculate the sample variance for 2, 4, 6 and explain why the answer differs.
+4. A process has mean 80 and SD 8. Find its CV.
+5. Process A has mean 40 and SD 6. Process B has mean 100 and SD 10. Which has lower relative variation?
+6. Explain why a value flagged by a box plot should be investigated rather than deleted automatically.
+
+**Remember:** centre and spread answer different questions. A useful statistical summary usually reports both.
