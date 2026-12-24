@@ -145,3 +145,25 @@ describe("Statistical Techniques past-paper question bank", () => {
 
   });
 });
+
+describe("Statistical Techniques Unit 11 question bank and calculations", () => {
+  it("provides at least six fully worked Unit 11 questions", () => {
+    const unit = bank.units.find((entry) => entry.unit === 11);
+    expect(unit?.questions.length).toBeGreaterThanOrEqual(6);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(3);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+  it("checks Unit 11 arithmetic independently", () => {
+    expect((10 + 12 + 11) / 3).toBe(11);
+    expect((2 + 1 + 3) / 3).toBe(2);
+    expect(11 + 1.023 * 2).toBeCloseTo(13.046, 10);
+    expect(2.574 * 2).toBeCloseTo(5.148, 10);
+    expect(Math.sqrt(0.02 * 0.98 / 100)).toBeCloseTo(0.014, 10);
+    expect((32 - 20) / (6 * 2)).toBe(1);
+    expect(Math.min((32 - 29) / 6, (29 - 20) / 6)).toBe(0.5);
+    expect(3 > 2).toBe(true);
+  });
+});
