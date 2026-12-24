@@ -1386,7 +1386,7 @@
           "difficulty": "Advanced",
           "prompt": "Two strata have weights 0.4 and 0.6. Their sampling fractions are 0.2 and 0.5, sample variances are 25 and 16, and sample sizes are 20 and 30. Calculate the estimated variance and standard error of the stratified mean.",
           "sourceRefs": [],
-          "answerSummary": "Estimated variance = 0.28; standard error ≈ 0.5292.",
+          "answerSummary": "Estimated variance = 0.256; standard error ≈ 0.5060.",
           "solutionSteps": [
             "Use Σ W_h²(1−f_h)s_h²/n_h for independent SRS without replacement within strata.",
             "Stratum 1 contribution = 0.4²×0.8×25/20 = 0.16×0.8×1.25 = 0.16.",
