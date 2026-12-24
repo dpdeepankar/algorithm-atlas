@@ -1356,6 +1356,89 @@
             "Check that rounded allocations add exactly to the required sample size.",
             "If sampling costs differ, the equal-cost Neyman formula is not the appropriate optimum allocation."
           ]
+        },
+        {
+          "id": "st-u13-q04",
+          "origin": "curriculum-extension",
+          "topic": "Weighted total from unequal strata",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A population has 300 small stores and 700 large stores. Their sample mean monthly sales are ₹40,000 and ₹70,000. Estimate the population mean and total monthly sales.",
+          "sourceRefs": [],
+          "answerSummary": "Weighted mean = ₹61,000; estimated total = ₹61,000,000.",
+          "solutionSteps": [
+            "Total population N=300+700=1,000. The population weights are 300/1,000=0.3 and 700/1,000=0.7.",
+            "Weighted mean = 0.3×40,000 + 0.7×70,000 = 12,000 + 49,000 = ₹61,000.",
+            "Estimated total = N×weighted mean = 1,000×61,000 = ₹61,000,000.",
+            "The large-store stratum contributes more because it represents 70% of the population."
+          ],
+          "remediation": [
+            "Use population proportions, not equal weights, when stratum sizes differ.",
+            "Multiply the weighted mean by total population size for the total estimate.",
+            "Keep currency per store distinct from total currency."
+          ]
+        },
+        {
+          "id": "st-u13-q05",
+          "origin": "curriculum-extension",
+          "topic": "Stratified variance and standard error",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "Two strata have weights 0.4 and 0.6. Their sampling fractions are 0.2 and 0.5, sample variances are 25 and 16, and sample sizes are 20 and 30. Calculate the estimated variance and standard error of the stratified mean.",
+          "sourceRefs": [],
+          "answerSummary": "Estimated variance = 0.256; standard error ≈ 0.5060.",
+          "solutionSteps": [
+            "Use Σ W_h²(1−f_h)s_h²/n_h for independent SRS without replacement within strata.",
+            "Stratum 1 contribution = 0.4²×0.8×25/20 = 0.16×0.8×1.25 = 0.16.",
+            "Stratum 2 contribution = 0.6²×0.5×16/30 = 0.36×0.5×0.533333… = 0.096.",
+            "Add contributions: 0.16+0.096=0.256. Standard error = √0.256 ≈ 0.5060."
+          ],
+          "remediation": [
+            "Square each population weight before multiplying its variance contribution.",
+            "Use the sampling fraction for the matching stratum, not the overall sample fraction."
+          ]
+        },
+        {
+          "id": "st-u13-q06",
+          "origin": "curriculum-extension",
+          "topic": "Cost-adjusted allocation",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "Two strata have N₁=400, S₁=3, cost c₁=1 and N₂=600, S₂=2, cost c₂=4. Find the relative cost-adjusted allocation weights proportional to N_h S_h/√c_h.",
+          "sourceRefs": [],
+          "answerSummary": "Relative weights are 1,200 and 600, so the sample split is two-thirds and one-third.",
+          "solutionSteps": [
+            "For stratum 1, N₁S₁/√c₁ = 400×3/1 = 1,200.",
+            "For stratum 2, N₂S₂/√c₂ = 600×2/2 = 600.",
+            "Total weight = 1,800. Shares are 1,200/1,800=2/3 and 600/1,800=1/3.",
+            "For a total sample of 90, the allocation is 60 and 30. This result assumes the stated cost model and no additional minimum or maximum constraints."
+          ],
+          "remediation": [
+            "Take the square root of the cost before dividing.",
+            "Do not use the equal-cost Neyman formula when costs differ.",
+            "Check that final allocations sum to the total sample size."
+          ]
+        },
+        {
+          "id": "st-u13-q07",
+          "origin": "curriculum-extension",
+          "topic": "Post-stratification limitations",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A completed survey contains too few responses from younger adults. Known population totals by age are available. Explain how post-stratification can help and identify two problems it cannot automatically fix.",
+          "sourceRefs": [],
+          "answerSummary": "Post-stratification can weight age groups to known population shares, but it cannot automatically remove within-age nonresponse bias or repair missing coverage.",
+          "solutionSteps": [
+            "Create age groups after collection and calculate the sample share and known population share for each group.",
+            "Adjust group contributions so the combined estimate reflects the known population totals.",
+            "This can correct a mismatch in age composition when responses within groups are sufficiently representative.",
+            "It cannot automatically correct systematic nonresponse among younger adults or people omitted from the original frame."
+          ],
+          "remediation": [
+            "Separate composition adjustment from bias correction.",
+            "Known group totals do not prove that respondents represent nonrespondents within each group.",
+            "Post-stratification does not recover people who had zero chance of entering the sample."
+          ]
         }
       ]
     },

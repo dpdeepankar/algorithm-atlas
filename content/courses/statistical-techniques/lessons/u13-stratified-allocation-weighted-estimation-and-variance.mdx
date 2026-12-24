@@ -1,31 +1,143 @@
-# Stratified Sampling: Allocation, Weighted Estimation and Precision
+# Stratified Sampling: Weighted Estimates, Variance and Post-Stratification
 
-## Construction
-Partition the population into mutually exclusive, exhaustive strata and sample within every stratum. Good strata are observable before selection and relatively homogeneous for the outcome. Stratification guarantees representation and can improve precision.
+Selecting a sample from every group is only half the job. If the groups have different population sizes, their sample results must be combined carefully. This lesson shows how to estimate a population mean and total, measure uncertainty, and understand post-stratification.
 
-## Allocation
-Let N_h be stratum size, N=sum N_h, n_h sample allocation and S_h within-stratum SD.
-- Proportional: n_h=n\(N_h/N\).
-- Equal: same n_h per stratum; useful for subgroup comparisons but requires weights.
-- Neyman (equal costs): n_h proportional to N_h S_h.
-With unequal costs c_h, optimum allocation is proportional to N_h S_h/sqrt\(c_h\), subject to constraints.
+## Learning outcomes
 
-## Weighted estimation
-W_h=N_h/N. Stratified mean = sum W_h y-bar_h. Estimated total=N times the stratified mean. Do not average stratum means equally unless their weights are equal.
+You will calculate population weights, combine stratum means, estimate a total, calculate the variance and standard error under independent simple random sampling within strata, and explain post-stratification.
 
-### Worked example
-600 urban and 400 rural households have sample means 32 and 20. Weights .6 and .4. Estimated population mean=.6(32)+.4(20)=27.2; total for N=1000 is 27,200. Naive mean 26 is wrong for the population target.
+## Why weighting matters
 
-## Variance
-Under independent SRSWOR within strata:
-Var estimate\(y-bar_st\)=sum W_h²\(1-f_h\)s_h²/n_h, where f_h=n_h/N_h. Apply FPC separately within each stratum.
+Suppose a town is 80% urban and 20% rural. A survey deliberately selects 50 people from each group so that the rural experience can be studied. The sample is half urban and half rural, but the population is not. Giving the two sample means equal weight would describe the sample design, not the population.
 
-Example: two equal strata, W=.5, N_h=200,n_h=40,s1²=16,s2²=36. Both f=.2. Variance=.25(.8)(16/40)+.25(.8)(36/40)=.26; SE=.5099.
+The population weight for stratum \(h\) is:
 
-Post-stratification uses known group totals after collection. It can improve alignment but cannot automatically remove coverage or nonresponse bias.
+\[
+W_h=\frac{N_h}{N}
+\]
 
-## Practice
-1. Allocate n=150 proportionally across 500,300,200.
-2. Find Neyman allocation for N_h=(400,300,300), S_h=(2,4,3), n=100.
-3. Estimate a mean from three weighted strata.
-4. Explain why unweighted averaging after equal allocation is wrong.
+The weights add to one because the strata cover the population without overlap.
+
+The stratified estimate of the population mean is:
+
+\[
+\bar y_{st}=\sum_h W_h\bar y_h
+\]
+
+Here \(\bar y_h\) is the sample mean inside stratum \(h\). Multiply each stratum mean by its population share, then add. The result gives large strata their proper influence.
+
+The estimated population total is:
+
+\[
+\hat T=N\bar y_{st}=\sum_h N_h\bar y_h
+\]
+
+The hat marks an estimate. A sample does not reveal the exact total unless every unit is measured.
+
+## Three worked examples
+
+### 1. Tiny example: two weighted groups
+
+A population has 3 red and 1 blue item. Their measured group means are 10 and 20.
+
+Weights are \(W_R=3/4=0.75\) and \(W_B=1/4=0.25\).
+
+\[
+\bar y_{st}=0.75(10)+0.25(20)=7.5+5=12.5
+\]
+
+The population estimate is 12.5. The simple average of 10 and 20 is 15, which overstates the estimate because blue items are only one quarter of the population.
+
+### 2. Everyday example: service waiting time
+
+A service has 600 urban and 400 rural customers. A sample gives mean waits of 32 and 20 minutes.
+
+\[
+W_U=600/1000=0.6,\quad W_R=400/1000=0.4
+\]
+
+\[
+\bar y_{st}=0.6(32)+0.4(20)=19.2+8=27.2
+\]
+
+The estimated population mean is 27.2 minutes. The estimated total waiting time across 1,000 customers is:
+
+\[
+\hat T=1000(27.2)=27,200\text{ minutes}
+\]
+
+The total is an estimate, not a direct count of every customer's waiting time.
+
+### 3. More involved example: variance and standard error
+
+For independent SRS without replacement inside each stratum, an estimated variance of the stratified mean is:
+
+\[
+\widehat{Var}(\bar y_{st})=
+\sum_h W_h^2(1-f_h)\frac{s_h^2}{n_h}
+\]
+
+where \(f_h=n_h/N_h\) is the sampling fraction and \(s_h^2\) is the sample variance within stratum \(h\). The factor \(1-f_h\) is the finite-population correction for that stratum.
+
+Consider two equal-sized strata. Each has \(N_h=200\), each sample has \(n_h=40\), and the sample variances are 16 and 36.
+
+Weights are 0.5 and 0.5. Each sampling fraction is \(40/200=0.2\).
+
+First stratum contribution:
+
+\[
+0.5^2(1-0.2)(16/40)=0.25(0.8)(0.4)=0.08
+\]
+
+Second stratum contribution:
+
+\[
+0.5^2(1-0.2)(36/40)=0.25(0.8)(0.9)=0.18
+\]
+
+Add the contributions:
+
+\[
+\widehat{Var}(\bar y_{st})=0.08+0.18=0.26
+\]
+
+The standard error is the square root:
+
+\[
+SE(\bar y_{st})=\sqrt{0.26}\approx0.510
+\]
+
+The estimated standard error is about 0.51 units. It describes the expected sampling variation of the weighted mean under this design. It is not the standard deviation of all individual observations.
+
+## Assumptions and limits
+
+The displayed variance formula assumes independent SRS without replacement within each stratum and correctly measured stratum sizes and sample variances. It does not automatically apply to systematic selection, clustered selection, unequal-probability selection or nonresponse-adjusted designs. Those designs need variance methods that match their selection process.
+
+A stratum with \(n_h=1\) has no ordinary within-stratum sample variance estimate. Do not quietly substitute zero. Plan enough observations per stratum or use a justified alternative variance method.
+
+If a stratum is sampled completely, \(n_h=N_h\), its finite-population correction is zero. There is no sampling uncertainty for that stratum's mean, although measurement and coverage errors can remain.
+
+## Post-stratification
+
+**Post-stratification** forms or adjusts groups after data collection using known population totals. For example, a survey may initially sample people without using age groups, then weight the responses to known age-group population shares.
+
+It can improve alignment when the sample's group composition differs from the population. But it cannot automatically repair a missing group, severe nonresponse bias within groups, inaccurate population totals or poor measurements. It is an adjustment, not a magic eraser for bad data.
+
+## Choosing and checking the calculation
+
+- Use the weighted mean when the target is the whole population and stratum sizes differ.
+- Use a separate stratum estimate when the question asks about one group.
+- Use the weighted variance formula only when its within-stratum design assumptions hold.
+- Keep population weights \(W_h\) separate from sample allocation shares \(n_h/n\).
+- Check that weights add to one and allocations add to the required sample size.
+
+## Independent practice with worked answers
+
+1. **Weights for strata of 500 and 300 in a population of 800?** \(W_1=500/800=0.625\), \(W_2=300/800=0.375\). They add to one.
+2. **Means are 40 and 60 with weights 0.7 and 0.3. Find the estimate.** \(0.7(40)+0.3(60)=28+18=46\).
+3. **Population size is 250 and weighted mean is 12. Estimate the total.** \(250(12)=3,000\).
+4. **Why is an equal average of stratum means often wrong?** It gives each stratum equal influence even when population shares differ.
+5. **What is the sampling fraction when \(N_h=120,n_h=30\)?** \(30/120=0.25\). The FPC multiplier in the variance is \(1-0.25=0.75\).
+6. **What if one stratum has only one sampled unit?** Its usual sample variance cannot be calculated. Increase the sample or use a defensible alternative; do not set the variance to zero.
+
+**Takeaway:** Use population weights to combine stratum means. Add the design-specific variance contributions to quantify uncertainty. Never detach the estimator from the way the sample was selected.

@@ -167,3 +167,34 @@ describe("Statistical Techniques Unit 11 question bank and calculations", () => 
     expect(3 > 2).toBe(true);
   });
 });
+
+describe("Statistical Techniques Unit 13 stratified sampling", () => {
+  it("provides seven worked Unit 13 questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 13);
+    expect(unit?.questions).toHaveLength(7);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(3);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+  it("checks proportional, Neyman, weighted and variance calculations", () => {
+    expect([20 * 80 / 100, 20 * 20 / 100]).toEqual([16, 4]);
+    const weights = [400 * 2, 300 * 4, 300 * 3];
+    expect(weights.map((value) => 100 * value / 2900)).toEqual([
+      80000 / 2900, 120000 / 2900, 90000 / 2900
+    ]);
+    expect(0.9 * 30 + 0.1 * 45).toBe(31.5);
+    expect(0.6 * 32 + 0.4 * 20).toBeCloseTo(27.2, 12);
+    expect(1000 * 27.2).toBe(27200);
+    const variance = 0.5 ** 2 * 0.8 * 16 / 40 + 0.5 ** 2 * 0.8 * 36 / 40;
+    expect(variance).toBeCloseTo(0.26, 12);
+    expect(Math.sqrt(variance)).toBeCloseTo(0.5099019514, 9);
+    expect(0.3 * 40000 + 0.7 * 70000).toBe(61000);
+    expect(1000 * 61000).toBe(61000000);
+    const secondVariance = 0.4 ** 2 * 0.8 * 25 / 20 + 0.6 ** 2 * 0.5 * 16 / 30;
+    expect(secondVariance).toBeCloseTo(0.256, 12);
+    expect(Math.sqrt(secondVariance)).toBeCloseTo(0.5059644256, 9);
+    expect([1200 / 1800, 600 / 1800]).toEqual([2 / 3, 1 / 3]);
+  });
+});
