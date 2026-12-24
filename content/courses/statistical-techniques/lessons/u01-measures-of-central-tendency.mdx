@@ -6,9 +6,17 @@ A team leader wants to describe how long a support ticket usually takes to resol
 
 All three are measures of **central tendency**. They describe the centre of a set of values, but they do not always give the same answer.
 
+## What you will learn
+
+You will learn to calculate the mean from raw and frequency data, find the median and mode, estimate the centre of grouped data, and choose a measure that fits the data and the question.
+
+## Before you start
+
+You should know how to read a simple frequency table. If you need a refresher, review the previous lesson before continuing.
+
 ## 1. The mean: the balancing point
 
-The **arithmetic mean** is what people usually call the average. Add all observations and divide by the number of observations. If the observations are written as \(x_1,\ldots,x_n\), each x is one recorded value and n is the total number of observations.
+The **arithmetic mean** is what people usually call the average. Add all observations and divide by the number of observations. We can write the observations as \(x_1,\ldots,x_n\). Here each x is one observed value and n is the number of values.
 
 \[
 \bar{x}=\frac{\text{sum of all observations}}{\text{number of observations}}.
@@ -93,7 +101,7 @@ where:
 
 ### Worked example 4: Grouped median
 
-| Waiting time (minutes) | Frequency | Cumulative frequency |
+| Waiting time (minutes), treated as 0–less than 10, 10–less than 20 and 20–less than 30 | Frequency | Cumulative frequency |
 |---|---:|---:|
 | 0–10 | 4 | 4 |
 | 10–20 | 8 | 12 |
@@ -155,6 +163,10 @@ The mean is \(189/5=37.8\) thousand. The median is 23 thousand. Four of the five
 
 A clear report could give both the median and mean, then explain why they differ.
 
+## Assumptions and limitations
+
+The raw-data mean is exact for the observations provided, but it may not describe a strongly skewed group well. A grouped mean uses class midpoints and is only an estimate. The grouped median assumes values are spread evenly inside the median class. The grouped-mode formula assumes a smooth pattern near the modal class; when raw frequencies are used, it also assumes equal class widths.
+
 ## Common mistakes
 
 - Finding the median before sorting.
@@ -174,16 +186,18 @@ A clear report could give both the median and mean, then explain why they differ
 
 **A good answer does more than give a number. It tells the reader what that number represents and whether it is exact or estimated.**
 
-## When to use each measure
+## Quick recap
 
-Use the **mean** when the values are numerical and you want an average that uses every observation. It can be misleading when a few values are extremely large or small. Use the **median** when values can be ordered and you want the middle, especially when the distribution has extreme values or is strongly skewed. Use the **mode** when you need the most common value or category. For grouped data, the mean, median and mode formulas produce estimates because the exact observations inside each class are hidden.
-
-For the grouped median formula, the observations are treated as if they are spread evenly inside the median class. The grouped-mode estimate also relies on a smooth pattern around the modal class and equal class widths for the usual frequency formula. If those assumptions are not reasonable, explain the limitation and avoid presenting the estimate as exact.
+- Mean uses every value and can be pulled by extreme observations.
+- Median is the middle after sorting.
+- Mode is the most common value and also works for categories.
+- Grouped-data mean, median and mode are estimates because individual observations are hidden inside classes.
+- Choose the measure that best answers the question, not the one whose formula you remember first.
 
 ## Practice: worked answers
 
-1. **Values 3, 4, 4, 5, 9.** Mean \(=(3+4+4+5+9)/5=25/5=5\). The middle value is 4, so median = 4. The most frequent value is 4, so mode = 4.
-2. **Frequency table.** Multiply each value by its frequency: \(1\\times2=2\), \(2\\times5=10\), \(3\\times3=9\). The weighted total is \(2+10+9=21\), and the total frequency is \(2+5+3=10\). Mean \(=21/10=2.1\).
-3. **Six values.** The sorted values are already 2, 5, 7, 8, 10, 14. With an even number of observations, average the two middle values: median \(=(7+8)/2=7.5\).
-4. **Product colours.** Use the mode. Count each colour and choose the colour with the highest frequency. A mean of colour names has no sensible meaning.
-5. **Salaries with a few very high values.** The mean includes every salary, so very high salaries pull it upward. The median is the middle salary and is much less affected by the size of those extreme values. Reporting both can show the difference clearly.
+1. Mean = 25/5 = 5. Median = 4. Mode = 4.
+2. Mean = (1×2 + 2×5 + 3×3)/(2+5+3) = 21/10 = 2.1.
+3. The middle two values are 7 and 8. Median = (7+8)/2 = 7.5.
+4. The mode is useful because it identifies the most common colour. A mean of colour names has no meaning.
+5. The median depends on the middle position and is not pulled strongly by a few very high salaries. The mean uses every salary and can be pulled upward.
