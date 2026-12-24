@@ -1,3 +1,27 @@
 # Statistical Quality Control
 
-Monitor process stability with control charts and understand capability and acceptance sampling.
+Statistical quality control uses data to monitor processes. Common-cause variation is inherent in a stable process; special-cause variation signals a disturbance. A control chart plots a statistic over time with centre line and upper/lower control limits.
+
+Control limits describe process behaviour. Specification limits are customer or engineering requirements. A process can be stable but incapable of meeting specifications, or temporarily capable but unstable.
+
+## Charts for variables
+X-bar charts monitor subgroup means; R charts monitor subgroup ranges. UCL(X̄)=X̄̄+A₂R̄, CL=X̄̄, LCL(X̄)=X̄̄−A₂R̄. For R: UCL=D₄R̄, CL=R̄, LCL=D₃R̄. Constants depend on subgroup size and come from the supplied table; negative lower range limits become zero.
+
+## Charts for attributes
+p: fraction defective, varying subgroup size. np: number defective, usually fixed size. c: defect count for constant inspection opportunity. u: defects per unit when opportunity/sample size varies. Choose based on defective units versus defects and whether sample size is constant.
+
+## Capability
+Cp=(USL−LSL)/(6σ) compares process spread with specification width. Cpk=min[(USL−μ)/(3σ),(μ−LSL)/(3σ)] accounts for centring. Assess stability and distribution assumptions before interpreting capability.
+
+## Acceptance sampling
+A single plan specifies sample size n and acceptance number c. Accept the lot if observed defectives≤c; otherwise reject. Producer's and consumer's risks describe incorrect rejection and acceptance at specified quality levels. Sampling is lot disposition, not process improvement.
+
+## Common errors
+Confusing control and specification limits; choosing chart from wrong data type; interpreting Cp without stability/centring; assuming an accepted lot has no defects.
+
+## Practice
+1. Distinguish common and special causes.
+2. Select a chart for four data scenarios.
+3. Calculate X-bar and R limits using supplied constants.
+4. Interpret Cp and Cpk.
+5. Apply a single sampling plan.

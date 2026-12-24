@@ -1,3 +1,29 @@
 # Probability Concepts
 
-Model uncertainty and calculate simple, compound, conditional and independent event probabilities.
+Probability quantifies uncertainty under a stated model; it does not guarantee an individual outcome.
+
+## Experiments, sample spaces and events
+A random experiment has an uncertain outcome. A trial is one performance. The sample space S contains all possible outcomes. An event is a subset of S. Complement Aᶜ means not A; A∪B means A or B (or both); A∩B means both. Mutually exclusive events have empty intersection.
+
+## Probability rules
+For equally likely outcomes P(A)=|A|/|S|. Always 0≤P(A)≤1 and P(S)=1. Complement: P(Aᶜ)=1−P(A). Addition: P(A∪B)=P(A)+P(B)−P(A∩B). For disjoint events the intersection is zero. Conditional probability P(B|A)=P(A∩B)/P(A). Multiplication: P(A∩B)=P(A)P(B|A). Independence means P(A∩B)=P(A)P(B), or P(B|A)=P(B) when defined.
+
+Mutually exclusive and independent are different. Two positive-probability mutually exclusive events cannot be independent.
+
+## Worked examples
+For a fair die, A={even} and B={greater than 3}. P(A)=1/2, P(B)=1/2, P(A∩B)=2/6=1/3. Thus P(A∪B)=1/2+1/2−1/3=2/3.
+
+A bag has 3 red and 2 blue balls. Two draws without replacement: P(two reds)=3/5×2/4=3/10. The draws are dependent because the first draw changes the bag.
+
+## Problem-solving sequence
+Define S; translate words into events; check equally likely outcomes; identify union/intersection/complement/conditional wording; test disjointness and independence separately; calculate and verify the answer lies between zero and one.
+
+## Common errors
+Adding overlapping events without subtracting intersection; assuming independence because events differ; ignoring without-replacement dependence; reversing P(A|B) and P(B|A); assuming outcomes are equally likely without evidence.
+
+## Practice
+1. Write the sample space for two coin tosses and find exactly one head.
+2. Given P(A)=0.6, P(B)=0.5, P(A∩B)=0.2, calculate union, complement and conditional probability.
+3. Distinguish mutually exclusive from independent events.
+4. Solve a two-draw problem without replacement using a tree diagram.
+5. Explain how conditioning changes the sample space.

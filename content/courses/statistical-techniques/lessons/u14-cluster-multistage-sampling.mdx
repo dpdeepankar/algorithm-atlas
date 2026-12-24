@@ -1,3 +1,28 @@
 # Cluster and Multistage Sampling
 
-Use naturally occurring clusters and multiple sampling stages when individual-level frames are costly.
+Cluster sampling divides a population into natural groups such as schools, villages or branches. Select clusters; then observe all units or a subsample within them. It reduces listing and travel costs when units are dispersed.
+
+## Cluster versus stratified sampling
+Stratified sampling draws from every stratum. Cluster sampling selects only some clusters. In stratification, within-stratum similarity can improve precision. In cluster sampling, people within a cluster may be similar, reducing independent information per observation.
+
+## Stages
+One-stage cluster sampling selects clusters and observes every unit in them. Two-stage sampling selects clusters, then samples units inside selected clusters. Multistage sampling extends this hierarchy, e.g. states→districts→schools→students.
+
+## Estimation and assumptions
+For equal-sized clusters selected with equal probability, an estimator may use the mean of sampled cluster means. Unequal sizes or unequal selection probabilities require design-specific weights and estimators. In two-stage sampling, estimate selected-cluster totals from within-cluster samples, then expand using first-stage probabilities. The exact variance formula depends on the design; state assumptions before using a shortcut.
+
+## Efficiency
+High within-cluster similarity can inflate variance relative to SRS. The design effect measures this inflation. More clusters with fewer observations per cluster can provide more independent information than a few large clusters, subject to field costs.
+
+## Example
+If a national student list is unavailable but a school list exists, select schools at stage one and students within each selected school at stage two. This is two-stage cluster sampling.
+
+## Common errors
+Calling stratified and cluster sampling the same; assuming selected clusters must be fully enumerated; ignoring unequal cluster sizes; assuming 100 people from one cluster equal 100 spread across many clusters.
+
+## Practice
+1. Contrast stratified and cluster sampling with a diagram.
+2. Identify stages in a state-district-school-student design.
+3. Distinguish one-stage and two-stage designs.
+4. Explain why intracluster similarity reduces effective information.
+5. Describe how unequal cluster sizes affect weighting.

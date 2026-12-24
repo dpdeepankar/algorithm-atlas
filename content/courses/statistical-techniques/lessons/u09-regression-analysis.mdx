@@ -1,3 +1,28 @@
 # Regression Analysis
 
-Fit and interpret simple and multiple linear regression models and evaluate their limitations.
+Regression models the conditional mean of a response Y using predictors. Simple linear regression: Yᵢ=β₀+β₁Xᵢ+εᵢ. β₀ is the intercept and β₁ is expected change in Y per one-unit increase in X.
+
+## Least squares
+The fitted line is ŷ=a+bx. Least squares minimises Σ(yᵢ−ŷᵢ)². Slope b=Σ[(xᵢ−x̄)(yᵢ−ȳ)]/Σ(xᵢ−x̄)²; intercept a=ȳ−b x̄. Residual eᵢ=yᵢ−ŷᵢ. Identify predictor and response; reversing them changes the line.
+
+## Goodness of fit
+R² is the proportion of sample variation in Y explained by the fitted model (ordinary least squares with intercept). It does not prove causation or guarantee good extrapolation. Inspect residuals for nonlinearity, unequal variance and unusual observations. Correlation is symmetric association; regression is directional modelling.
+
+## Multiple regression
+With two predictors, Y=β₀+β₁X₁+β₂X₂+ε. β₁ is expected change in Y for a one-unit increase in X₁ holding X₂ constant. Correlated predictors can cause multicollinearity and unstable coefficients. State linearity, independence and constant-variance assumptions.
+
+## Worked interpretation
+If ŷ=12+3X, then X=5 predicts 27. The slope means predicted Y rises by 3 per unit X in the model's relevant range. It does not prove that changing X causes Y to change.
+
+## Exam method
+Identify Y and X; write model; calculate coefficients; form equation; predict; interpret slope/intercept; explain R² and residuals; state limitations.
+
+## Common errors
+Reversing variables; interpreting an irrelevant intercept; treating R² as prediction accuracy; claiming causation; ignoring extrapolation and multicollinearity.
+
+## Practice
+1. Calculate a least-squares line from paired data.
+2. Interpret slope and intercept.
+3. Calculate prediction and residual.
+4. Explain R².
+5. Interpret a coefficient in a two-predictor model holding the other fixed.

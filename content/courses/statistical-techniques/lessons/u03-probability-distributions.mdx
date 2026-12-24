@@ -1,3 +1,31 @@
 # Probability Distributions
 
-Model random outcomes with binomial, Poisson, uniform and normal distributions.
+A random variable assigns a number to each outcome. Discrete variables have countable values and a probability mass function whose probabilities sum to one. Continuous variables use a density; probability is area over an interval and P(X=a)=0.
+
+## Expectation and variance
+For discrete X, E(X)=Σxp(x), Var(X)=E(X²)−[E(X)]² and SD=√Var(X).
+
+## Binomial distribution
+Use X~Bin(n,p) for a fixed number n of independent two-outcome trials with constant success probability p. P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ; mean=np; variance=np(1−p). Example: n=5,p=0.1, exactly one failure gives C(5,1)(0.1)(0.9)⁴=0.32805.
+
+## Poisson distribution
+Use X~Poisson(λ) for event counts in a fixed interval under a stable average rate and independence assumptions. P(X=k)=e⁻λ λᵏ/k!, mean=variance=λ. If average arrivals are 2 per minute, P(exactly 3)=e⁻²2³/3!≈0.1804. Scale λ when interval length changes.
+
+## Uniform distribution
+For X~Uniform(a,b), density=1/(b−a), P(c≤X≤d)=(d−c)/(b−a), mean=(a+b)/2 and variance=(b−a)²/12.
+
+## Normal distribution
+A normal distribution is symmetric and bell-shaped, defined by μ and σ. Standardise X with Z=(X−μ)/σ. Convert raw values to z-scores, then use the supplied standard normal table. The 68–95–99.7 rule is approximate. Check whether the table reports left-tail, right-tail or area from zero.
+
+## Model selection
+Fixed independent yes/no trials: binomial. Event count per interval at a stable rate: Poisson. Equally likely values on a bounded interval: uniform. Symmetric continuous measurements: normal when assumptions are defensible.
+
+## Common errors
+Forgetting the binomial coefficient; using Poisson without checking assumptions; confusing variance and SD; treating PDF height as probability; complementing the wrong normal tail.
+
+## Practice
+1. Identify a suitable distribution and justify assumptions.
+2. Calculate P(X=2) for Bin(8,0.25), mean and variance.
+3. Calculate P(X≤2) for Poisson(3).
+4. Find a uniform interval probability, mean and variance.
+5. Convert normal values to z-scores and calculate left/right tails.
