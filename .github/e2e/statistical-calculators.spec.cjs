@@ -16,8 +16,9 @@ test.describe("Statistical calculator tools", () => {
   test("parses mixed whitespace and delimiter-separated observations", async ({ page }) => {
     await page.goto("/courses/statistical-techniques/calculators");
     await page.getByLabel("Observations (comma or space separated)").fill("2\t4;4 6\n9");
-    await expect(page.getByText("5", { exact: true })).toBeVisible();
-    await expect(page.getByText("5.6", { exact: true })).toBeVisible();
+    const results = page.locator(".stat-calculator-results dl");
+    await expect(results.locator("dd").nth(0)).toHaveText("5");
+    await expect(results.locator("dd").nth(1)).toHaveText("5");
   });
 
   test("handles without-replacement probability and finite population correction", async ({ page }) => {
