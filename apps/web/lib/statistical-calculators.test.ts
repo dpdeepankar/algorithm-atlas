@@ -98,6 +98,13 @@ describe("time-series calculation primitives", () => {
     expect(result.map((point) => point.centerIndex)).toEqual([1, 2, 3]);
   });
 
+  it("centres even-period moving averages on an actual time point", () => {
+    const result = timeSeriesMovingAverages([8, 12, 16, 20, 24], 4);
+    expect(result).toHaveLength(1);
+    expect(result[0].centerIndex).toBe(2);
+    expect(result[0].average).toBe(16);
+  });
+
   it("rejects invalid moving-average windows", () => {
     expect(() => timeSeriesMovingAverages([1, 2, 3], 1)).toThrow(/at least 2/);
     expect(() => timeSeriesMovingAverages([1, 2, 3], 4)).toThrow(/cannot exceed/);
