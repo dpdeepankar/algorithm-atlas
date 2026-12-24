@@ -7,13 +7,13 @@ A population proportion is the fraction of all population units with a specified
 If \(x\) of \(n\) sampled units have the attribute:
 
 \[
-\hat p=\frac{x}{n},\qquad \widehat{SE}\(\hat p\)=\sqrt{\frac{\hat p\(1-\hat p\)}{n}}.
+\hat p=\frac{x}{n},\qquad \widehat{SE}(\hat p)=\sqrt{\frac{\hat p(1-\hat p)}{n}}.
 \]
 
 The common large-sample Wald interval is:
 
 \[
-\hat p\pm z_{\alpha/2}\sqrt{\frac{\hat p\(1-\hat p\)}{n}}.
+\hat p\pm z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}.
 \]
 
 This approximation can perform poorly when the sample is small or \(\hat p\) is near 0 or 1. In those cases, use a more reliable method such as Wilson or an exact binomial interval rather than forcing the Wald formula.
@@ -41,7 +41,7 @@ A traditional rule checks whether expected successes and failures are sufficient
 For a target margin of error \(E\) at a chosen confidence level:
 
 \[
-n\approx\frac{z_{\alpha/2}^2p^*\(1-p^*\)}{E^2}.
+n\approx\frac{z_{\alpha/2}^2p^*(1-p^*)}{E^2}.
 \]
 
 If no prior estimate is available, use \(p^*=0.5\), which gives the largest required sample size for a fixed confidence and margin. Always round the calculated sample size up.

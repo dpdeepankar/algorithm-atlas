@@ -25,7 +25,7 @@ where \(X\) is the number of sampled units with the attribute.
 An estimator \(\hat\theta\) is unbiased for \(\theta\) if:
 
 \[
-E\(\hat\theta\)=\theta.
+E(\hat\theta)=\theta.
 \]
 
 The sample mean is unbiased for \(\mu\) under random sampling with finite expectation.
@@ -33,7 +33,7 @@ The sample mean is unbiased for \(\mu\) under random sampling with finite expect
 For variance, the denominator matters. The unbiased sample variance is:
 
 \[
-S^2=\frac{\sum_{i=1}^{n}\(X_i-\bar X\)^2}{n-1}.
+S^2=\frac{\sum_{i=1}^{n}(X_i-\bar X)^2}{n-1}.
 \]
 
 Using \(n\) instead gives a biased estimator of population variance (though it is the maximum-likelihood estimator under normal sampling).
@@ -51,7 +51,7 @@ Among unbiased estimators of the same parameter under the same model, the one wi
 Mean squared error combines variance and squared bias:
 
 \[
-MSE\(\hat\theta\)=\operatorname{Var}\(\hat\theta\)+[Bias\(\hat\theta\)]^2.
+MSE(\hat\theta)=\operatorname{Var}(\hat\theta)+[Bias(\hat\theta)]^2.
 \]
 
 This makes the bias-variance trade-off explicit.
@@ -61,7 +61,7 @@ This makes the bias-variance trade-off explicit.
 Suppose two unbiased estimators target the same parameter:
 
 \[
-\operatorname{Var}\(T_1\)=9,\qquad \operatorname{Var}\(T_2\)=4.
+\operatorname{Var}(T_1)=9,\qquad \operatorname{Var}(T_2)=4.
 \]
 
 Both have zero bias, so their MSEs equal their variances. \(T_2\) is more efficient under this comparison because it has lower variance.
