@@ -292,7 +292,7 @@ describe("Statistical Techniques Unit 1 teaching-depth contract", () => {
   it("keeps Unit 1 learner-facing and free of source-syllabus identity", () => {
     for (const lesson of unitOne) {
       const source = readFileSync(resolve(process.cwd(), "../../content", lesson.contentPath), "utf8");
-      expect(source).not.toMatch(/IGNOU|BCS-040|semester|degree|board syllabus/i);
+      expect(source).not.toMatch(/IGNOU|BCS-040|\\bsemester\\b|\\bdegree\\b|\\bdegrees\\b(?!\\s+of\\s+freedom)|\\bboard\\b|\\bcourse code\\b/i);
     }
   });
 });
