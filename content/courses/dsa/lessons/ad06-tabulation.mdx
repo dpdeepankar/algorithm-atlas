@@ -1,0 +1,49 @@
+# Tabulation
+
+## Bottom-up evaluation
+
+Tabulation stores subproblem answers in a table and evaluates them in an order where every dependency is already final. Model the states as a directed dependency graph: an edge points from a state to a state it needs. For an acyclic graph, any topological ordering is valid. A loop nest is not automatically a valid order; prove that each referenced cell has already been initialised and computed.
+
+Boundary initialisation is part of the algorithm and its proof. A wrong boundary can make every later transition consistently wrong.
+
+## Worked example 1: 0/1 knapsack
+
+Use dp[i][c] for the maximum value using the first i items with capacity at most c. Initialise dp[0][c]=0 for every capacity. For each item i, compute capacities from 0 through W using the skip value dp[i−1][c] and, when it fits, the take value vᵢ+dp[i−1][c−wᵢ]. The full table is O(nW) time and O(nW) space.
+
+A one-dimensional array is possible because row i reads only row i−1. Iterate c downward from W to wᵢ. Then dp[c−wᵢ] still belongs to the previous item layer. If c is iterated upward, dp[c−wᵢ] may already include the current item, allowing that item to be selected repeatedly. For one item of weight 2 and value 3 with capacity 4, upward iteration can produce value 6, which is illegal in 0/1 knapsack.
+
+## Worked example 2: edit distance
+
+Let dp[i][j] be the minimum number of insertions, deletions and substitutions needed to convert the first i characters of A into the first j characters of B. Initialise dp[i][0]=i and dp[0][j]=j. If the final characters match, use dp[i−1][j−1]. Otherwise use one plus the minimum of delete dp[i−1][j], insert dp[i][j−1], and replace dp[i−1][j−1]. Row-major order is valid because all three dependencies are above or to the left. Time and space are O(mn).
+
+## Table invariant and proof
+
+Before computing dp[i][j], every predecessor referenced by its recurrence must already satisfy its semantic definition. After the cell is written, it must satisfy that definition too. Induction over the fill order proves the entire table. For a recurrence with dependencies in multiple directions, draw the dependency DAG and find a topological order instead of assuming row-major order works.
+
+## Reconstructing a solution
+
+The optimum value alone may not identify the decisions that produced it. For knapsack, walk backward from dp[n][W]. If dp[i][c] is strictly greater than dp[i−1][c], item i was selected and capacity becomes c−wᵢ; otherwise skip it. Continue until i=0. If ties exist, define a deterministic tie policy. For edit distance, store parent choices or recompute predecessor comparisons to recover an edit script.
+
+## Failure modes and assessment
+
+Wrong loop direction, uninitialised boundaries, overwriting dependencies, and confusing “exactly c” with “at most c” are common defects. Draw the dependency DAG for a small instance, prove the fill order is topological, reconstruct a knapsack solution from its table, and show the ascending-loop counterexample above.
+
+## References
+
+CLRS, *Introduction to Algorithms*; MIT 6.006 dynamic programming lectures; Kleinberg and Tardos, *Algorithm Design*.
+
+## Small edit-distance table trace
+
+Convert A = "ab" to B = "ac". The table uses prefixes, so row i and column j refer to the first i and j characters.
+
+| i,j | 0 | 1:a | 2:ac |
+|---|---:|---:|---:|
+| 0: empty A | 0 | 1 | 2 |
+| 1:a | 1 | 0 | 1 |
+| 2:ab | 2 | 1 | 1 |
+
+The cell dp[1][1] is zero because the prefixes "a" and "a" match. At dp[2][2], the final characters b and c differ, so the candidates are delete: dp[1][2]+1=2, insert: dp[2][1]+1=2, replace: dp[1][1]+1=1. The minimum is 1. The trace makes the boundary initialisation and all three predecessor directions concrete.
+
+## Deriving the tabulation order
+
+For edit distance, each state (i,j) depends only on (i−1,j), (i,j−1), and (i−1,j−1). Lexicographic row-major order is topological because the first dependency is in an earlier row, the second is an earlier column in the current row, and the diagonal is in an earlier row and column. This is a proof of the loop order. A recurrence that also depends on (i+1,j) would invalidate this order and require a different traversal or a reformulated state.

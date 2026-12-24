@@ -1,0 +1,75 @@
+# Traversal State and Invariants
+
+Graph traversal is not merely “visit connected nodes.” A correct traversal controls which vertices have been discovered, which are waiting to be processed, which have been processed, and which edges have been examined. These states prevent repeated work and make correctness arguments possible.
+
+## 1. Three distinct states
+
+- **Undiscovered:** no processed vertex has caused the vertex to enter the frontier.
+- **Discovered / frontier:** the vertex has been found and is waiting for processing.
+- **Processed / visited:** the vertex has been removed from the frontier and its outgoing adjacency has been processed.
+
+Some implementations use a boolean visited flag at discovery time. Others distinguish discovered and processed explicitly. Both can be correct, but the transition point must be consistent with the algorithm.
+
+## 2. The frontier controls execution
+
+The frontier stores discovered vertices whose adjacency has not yet been fully processed. Its data structure determines processing order: FIFO queue for breadth-first order, LIFO stack for depth-first order, or a priority queue for priority-based selection such as Dijkstra.
+
+A frontier is not the set of all reachable vertices. It is the pending work at one moment.
+
+## 3. Discovery invariant
+
+For ordinary reachability traversal:
+1. Every discovered vertex is reachable from the source.
+2. Every discovered vertex is either in the frontier or has been processed.
+3. A vertex is inserted into the frontier at most once when marked at discovery.
+4. Every processed vertex has had each outgoing adjacency entry examined.
+
+Mark-before-enqueue prevents two different parents from inserting the same vertex repeatedly. DFS variants that mark on pop can create duplicate stack entries; that is a different design with different space and event behaviour.
+
+## 4. Worked trace
+
+Consider undirected edges A-B, A-C, B-D, C-D, starting at A. BFS marks A and enqueues it. It removes A, then discovers B and C. Removing B discovers D. When C is removed, D is already discovered and is not enqueued again. FIFO processes vertices in nondecreasing distance from A.
+
+DFS uses a stack; its exact order depends on neighbour ordering and whether neighbours are pushed in forward or reverse order. A traversal order is not uniquely defined by the graph alone.
+
+## 5. Reachability correctness
+
+Every discovered vertex is reachable: initially this is true for the source, and each newly discovered vertex is reached through an edge from an already reachable processed vertex.
+
+When the frontier becomes empty, every vertex reachable from the source has been discovered. Otherwise take a path from the source to an undiscovered vertex and consider the first undiscovered vertex on that path. Its predecessor would have been processed and would have discovered it, a contradiction.
+
+## 6. Complexity accounting
+
+With adjacency lists, each vertex is inserted at most once and each adjacency entry is examined once. Total time is O(Vr+Er) for the reachable subgraph, bounded by O(V+E). Discovered/visited state and frontier use O(V) auxiliary space.
+
+With an adjacency matrix, scanning a full row costs O(V), so a full traversal can cost O(V²). The graph representation changes traversal cost.
+
+## 7. Engineering boundaries and failure modes
+
+- Marking only after processing can create duplicate frontier entries.
+- Forgetting the source's initial state can break correctness.
+- Assuming a traversal from one source visits disconnected components.
+- Treating DFS order as unique without specifying neighbour order.
+- Using a queue for BFS but removing from its end.
+- Mutating shared graph input while producing visual snapshots.
+- Reporting O(V+E) while actually scanning a matrix row for every vertex.
+
+For directed graphs, only outgoing edges are followed. Reachability is directional.
+
+## 8. Practice and mastery
+
+**Recall:** Explain undiscovered, frontier, and processed states.
+
+**Trace:** For a diamond-shaped graph, show why mark-before-enqueue prevents duplicate discovery.
+
+**Derive:** Prove that every discovered vertex is reachable and that an exhausted frontier implies all reachable vertices were found.
+
+**Implement:** Write a traversal skeleton with an explicit queue or stack and a discovery set. State when a vertex is marked.
+
+**Defend:** Compare mark-on-push and mark-on-pop DFS. Explain duplicate stack entries and their effect on memory and correctness.
+
+## Further reading
+
+- MIT OpenCourseWare 6.006, graph traversal lectures: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- Princeton Algorithms, Graphs: https://algs4.cs.princeton.edu/41graph/
+- Cormen et al., *Introduction to Algorithms*, BFS and DFS.

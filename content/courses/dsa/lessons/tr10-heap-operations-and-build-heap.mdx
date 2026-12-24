@@ -1,0 +1,191 @@
+# Heap Operations and Build-Heap
+
+TR09 established the two invariants that make a binary heap useful: complete-tree shape and heap order. This lesson derives the operations that restore heap order after updates, then explains why building a heap bottom-up takes linear time even though a single sift-down can take logarithmic time.
+
+## 1. The repair-path mental model
+
+A binary heap is stored in an array. Its complete-tree shape never changes arbitrarily: insertion appends at the next available index, and extract-root removes the last index after replacing the root.
+
+The only invariant that may be temporarily broken is heap order. Repair is therefore local:
+- **Sift-up** moves a newly inserted value toward the root while it outranks its parent.
+- **Sift-down** moves a replacement value toward a child that outranks it.
+- **Bottom-up build-heap** applies sift-down to internal nodes, starting at the last parent and moving toward the root.
+
+Every repair follows one root-to-leaf path, whose length is O(log n) because the tree is complete.
+
+## 2. Insert: append, then sift-up
+
+To insert value x:
+
+1. Append x at index n, the next available leaf position.
+2. Compare x with its parent at floor((i − 1) / 2).
+3. If x has higher heap priority, swap it with its parent.
+4. Continue until the parent has at least as much priority, or x reaches the root.
+
+For a min-heap, “higher priority” means smaller. For a max-heap, it means larger.
+
+The array remains complete because insertion appends at the next free position. Each swap moves x one level upward and preserves the relative order of all unaffected subtrees. At most the tree height swaps are needed:
+
+\[
+T_{insert}(n) = O(\log n)
+\]
+
+The worst case occurs when the inserted value travels from the last level to the root.
+
+## 3. Peek: read the root
+
+A min-heap stores a minimum at index 0; a max-heap stores a maximum there. Peek returns the root without modifying the array:
+
+\[
+T_{peek}(n) = O(1)
+\]
+
+No search or repair is required. This guarantee is about the extremal value only, not arbitrary-key lookup.
+
+## 4. Extract-root: replace, then sift-down
+
+To remove the highest-priority value:
+
+1. Save the root value as the result.
+2. Remove the last array element.
+3. If the heap is non-empty, move that last element to index 0.
+4. Compare the replacement with its existing children.
+5. Swap it with the child that has higher heap priority if the heap-order invariant is violated.
+6. Continue down until the replacement outranks both children or reaches a leaf.
+
+Why choose the higher-priority child? In a min-heap, choosing the smaller child ensures the new parent is no greater than either child after the swap. Choosing the larger child is the symmetric rule for a max-heap.
+
+The complete-tree shape is preserved because only the last position is removed. The replacement follows one downward path:
+
+\[
+T_{extract}(n) = O(\log n)
+\]
+
+If the heap contains one element, extraction simply empties it. An empty-heap extraction returns no value according to the API's chosen empty-result contract.
+
+## 5. Sift-down as a local invariant repair
+
+At an index i, sift-down considers i, its left child 2i+1, and its right child 2i+2. It selects the highest-priority among the existing candidates.
+
+- If i already has the highest priority, the local heap property is valid and the process stops.
+- Otherwise, swap i with the selected child and continue from that child's index.
+
+Each iteration descends one level. The selected child is the one that can become the new parent without violating the relationship with the other child.
+
+The procedure performs O(log n) comparisons and swaps in the worst case. A missing child is simply ignored; do not read beyond the array boundary.
+
+## 6. Build-heap: why bottom-up is O(n)
+
+A naive strategy inserts n values one at a time. Each insertion can cost O(log n), giving O(n log n) worst-case time.
+
+Bottom-up build-heap uses a stronger observation: leaves already satisfy the heap property because they have no children. Only internal nodes need to be repaired.
+
+The last non-leaf index is:
+
+\[
+\left\lfloor \frac{n}{2} \right\rfloor - 1
+\]
+
+Process indices in descending order, from that index to zero. When a node is processed, its child subtrees have already been made into heaps. One sift-down therefore makes the entire subtree rooted at the current node a heap.
+
+### Deriving the linear bound
+
+A node at height h above the leaves can move down at most h levels, so its sift-down cost is O(h). In a complete binary tree, the number of nodes at height h is at most:
+
+\[
+\left\lceil \frac{n}{2^{h+1}} \right\rceil
+\]
+
+The total work is bounded by a constant multiple of:
+
+\[
+\sum_{h=0}^{\lfloor \log_2 n \rfloor}
+\frac{n}{2^{h+1}}\,h
+=
+O(n)\sum_{h=0}^{\infty}\frac{h}{2^h}
+=
+O(n)
+\]
+
+The series converges to a constant. Most nodes are near the leaves and can move only a few levels. A small number of nodes near the root may move farther, but they cannot make the total work n log n.
+
+Therefore:
+
+\[
+T_{buildHeap}(n) = O(n)
+\]
+
+This is a classic example where summing the cost of each individual operation gives a tighter result than multiplying the worst-case cost by the number of nodes.
+
+## 7. Build-heap versus repeated insertion
+
+| Method | Worst-case construction time | Work pattern |
+|---|---:|---|
+| Repeated insertion | O(n log n) | Each new item may sift up O(log n) levels |
+| Bottom-up build-heap | O(n) | Sift down every internal node, with most nodes close to leaves |
+
+Both produce a valid heap. The difference is the order in which work is performed. Bottom-up construction uses the fact that subtrees can be made into heaps before their parents are processed.
+
+Do not claim that each sift-down is O(1). Some sift-downs cost O(log n). The linear result comes from the distribution of node heights across the whole tree.
+
+## 8. Complexity summary
+
+| Operation | Worst-case time | Reason |
+|---|---:|---|
+| Peek | O(1) | Read index 0 |
+| Insert | O(log n) | One upward path |
+| Sift-up | O(log n) | At most the heap height |
+| Extract-root | O(log n) | One downward path |
+| Sift-down | O(log n) | At most the heap height |
+| Bottom-up build-heap | O(n) | Height-weighted sum over internal nodes |
+
+The array uses O(n) space. The trace visualizer stores snapshots for teaching, which adds memory proportional to the number of events and the bounded model size; that is not part of the abstract in-place heap implementation's auxiliary-space analysis.
+
+## 9. Correctness obligations
+
+After every completed operation, verify:
+
+1. The array still represents a complete binary tree.
+2. Every parent has heap priority over each existing child.
+3. Sift-up compares only a node with its parent.
+4. Sift-down chooses the higher-priority child before swapping.
+5. Build-heap processes internal nodes in reverse level order.
+6. Empty and singleton heaps obey the API's boundary contract.
+
+For build-heap, the key loop invariant is: before processing index i, every subtree rooted at an index greater than i is already a heap. After sift-down at i, its entire subtree is a heap too. At i = 0, the whole array is a heap.
+
+## 10. Interactive heap lab
+
+Open the Binary Heap & Priority Queue lab from the related-lab panel below. Choose **Load operations trace** to inspect insertion, peek, and extract-root. Choose **Load bottom-up build example** to start from an unordered array and step through the bottom-up heapify process. Switch between min and max modes to see the symmetric priority rule.
+
+The separate structure preset from TR09 remains available for complete-tree shape and array indexing.
+
+## 11. Practice and mastery
+
+**Recall**
+
+1. Why does insertion append at the end rather than at an arbitrary array index?
+2. Why must sift-down choose the higher-priority child?
+3. What is the last non-leaf index in a zero-based heap array?
+
+**Trace**
+
+Insert 4, 9, 2, 11, 7 into an empty min-heap. Show the array after each sift-up swap. Then extract the root and trace every sift-down comparison.
+
+**Derive**
+
+Prove the build-heap loop invariant. Then derive the O(n) total by summing node counts weighted by height. Explain why O(log n) per sift-down does not imply O(n log n) total construction time.
+
+**Compare**
+
+Construct the same heap using repeated insertion and bottom-up build-heap. Compare the number of comparisons and swaps. Explain why the exact counts depend on input order even though the asymptotic bounds hold.
+
+**Defend**
+
+A service needs to ingest a large batch of priorities, then repeatedly remove the highest-priority item. Explain when bottom-up construction is preferable to repeated insertion and what changes if items arrive continuously.
+
+## Further reading
+
+- Cormen, Leiserson, Rivest, and Stein, *Introduction to Algorithms*, sections on heaps and priority queues.
+- Open Data Structures, *Heaps*: https://opendatastructures.org/
+- MIT OpenCourseWare, 6.006 Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/

@@ -1,0 +1,60 @@
+# Sequential and Direct File Organisation
+
+## Sequential files
+A sequential file stores records in a sequence. A **pile (heap) file** places records wherever free space or append position is available, commonly at the end. Insertion is simple; exact lookup may scan all records. Deletion can mark a record and defer compaction.
+
+A **sorted sequential file** maintains key order. Full scans produce ordered output, and block boundary keys can narrow searches. Random insertion is expensive: records may need shifting, an overflow area, or later reorganisation.
+
+For \(N\) records and \(b\) records per block, a pile scan can require \(\lceil N/b \rceil\) block reads. Sorted lookup can binary-search block separators, then inspect a candidate block. These are logical estimates, not hardware guarantees.
+
+## Operations
+- Retrieve: scan until a match; sorted order can stop once the current key exceeds the target.
+- Insert: append to a pile; find a position and shift/reorganise a sorted file.
+- Update: overwrite if record layout permits; a growing record may need relocation.
+- Delete: mark or physically remove; sorted files may need compaction.
+- Merge: combine a transaction/log file with a sorted master. A two-way merge advances the smaller current key and emits ordered output.
+
+Appending changes to a transaction log can simplify writes, but introduces log management and a merge step before the master reflects all changes.
+
+## Direct file organisation
+A hash function maps a key to a home address, for example (h(k)=k\bmod m). Distinct keys can map to the same address. If (m=10), keys 17 and 27 both map to slot 7. A collision policy must find another location without overwriting the existing record.
+
+Common policies include overflow chains/areas and open addressing. The lab uses bounded linear probing as one deterministic teaching model; it is not the only direct-file design.
+
+| Operation | Pile | Sorted | Direct/hash |
+|---|---|---|---|
+| Insert | Usually cheap | Potentially expensive | Expected cheap, collision-dependent |
+| Exact lookup | Linear scan | Block search + local scan | Expected near constant |
+| Range scan | Full scan/filter | Efficient ordered range | Poor without a separate order/index |
+| Delete | Mark/compact | Remove/shift/reorganise | Locate and safely remove |
+
+## Failure modes
+- A poor hash function creates long collision sequences.
+- Frequent random inserts make sorted-file maintenance expensive.
+- A pile file is a poor choice when exact lookup dominates.
+- Treating a tombstone as an empty slot can break a probe chain.
+
+## Check your understanding
+1. Why is sorted sequential storage good for range retrieval but awkward for random insertion?
+2. What invariant must a collision strategy preserve?
+3. How does a transaction log trade write-path work for later work?
+
+## References
+- Further reading: file organisation and access-method chapters in a standard file-structures or database-systems textbook.
+- Knuth, *The Art of Computer Programming*, Volume 3, searching and hashing.
+
+## Practical lab
+
+Practise these concepts in the [File Organisation simulator lab](/labs/file-organization).
+
+## Worked lookup and update traces
+
+Take a heap file with 10 records per block and 95 records. It occupies 10 blocks. An unsuccessful exact lookup for key 812 must inspect every record and therefore touches all 10 blocks in the uncached worst case. If the target is found in record 23, a sequential scan reads the first three blocks, not 23 separate blocks. With buffered sequential I/O, one block transfer can expose ten records to the search routine.
+
+Now consider a sorted file with the same blocking factor. Search the first-key value of each block, choose the block whose key range can contain the target, then scan within that block. A successful lookup requires a logarithmic number of separator comparisons plus one candidate-block read, assuming the separator array is already in memory. If separator pages are not cached, include those reads too. An unsuccessful lookup can stop when the next separator proves the key lies outside the file's key range.
+
+For direct organisation, let \(h(k)=k\bmod 10\). Insert keys 17, 27 and 37. All map to home slot 7. Under linear probing, 17 occupies slot 7, 27 occupies slot 8 and 37 occupies slot 9. Searching for 37 checks 7, then 8, then 9. Deleting 27 must leave a tombstone (or use another deletion strategy that preserves reachability); turning slot 8 into a never-used empty slot would make a later search for 37 stop too early and incorrectly report absence.
+
+## Merge trace for a transaction file
+
+Suppose the sorted master keys are [10, 20, 40] and the sorted transaction keys are [15, 20, 35]. A two-way merge emits 10, then 15, then resolves key 20 according to the transaction operation (update or delete), then emits 35 and 40. The merge advances at least one input pointer each step, so it is linear in the combined number of records: \(O(N+T)\) comparisons and sequential reads. The policy for duplicate transaction keys must be defined before the merge; otherwise the final master is ambiguous.

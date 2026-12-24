@@ -1,0 +1,54 @@
+# Kruskal's Algorithm
+
+## Greedy edge selection
+
+Kruskal's algorithm constructs a minimum spanning forest by sorting edges in nondecreasing weight and accepting an edge only when its endpoints currently belong to different components. DSU implements the component test efficiently.
+
+The algorithm is based on the cut property. At each stage, the accepted edges form a forest. An edge joining two different components cannot create a cycle; selecting the lightest such edge is safe.
+
+## Algorithm
+
+    sort edges by nondecreasing weight
+    initialise DSU with one set per vertex
+    forest = []
+    for (u,v,w) in edges:
+        if union(u,v):
+            forest.append((u,v,w))
+            if forest has V-1 edges: break
+
+For disconnected graphs, the algorithm naturally returns a minimum spanning forest with V-C edges, where C is the number of connected components. Stable tie-breaking can make output reproducible but does not make a non-unique MST unique mathematically.
+
+## Worked example 1
+
+Edges AB=1, AC=4, BC=2, CD=3, BD=6. Sorted order is AB, BC, CD, AC, BD. Accept AB, BC, CD. The forest now has V-1=3 edges and total weight 6. Remaining edges would create cycles.
+
+## Worked example 2
+
+Triangle AB=-2, BC=1, AC=4. Accept AB and BC; reject AC because its endpoints are already connected. The MST weight is -1. Negative edges are valid.
+
+## Correctness and complexity
+
+Before each accepted edge, the selected edges form a forest. The edge joins two distinct components and is a minimum-weight crossing edge for a cut separating those components, so the cut property guarantees a safe extension. Sorting costs O(E log E); DSU operations total O(E α(V)). Overall O(E log E), with O(V+E) storage.
+
+## Prim versus Kruskal
+
+Prim grows one component by cheapest frontier connection; Kruskal globally orders edges and merges components. Prim often fits adjacency-based dense or connected workloads; Kruskal is natural for edge lists and sparse graphs. Both solve undirected MST, not single-source shortest paths.
+
+## Failure modes
+
+- Sorting descending instead of ascending.
+- Calling DSU on uninitialised or unmapped vertex IDs.
+- Accepting an edge whose endpoints already share a root.
+- Stopping only after a fixed number of edges on disconnected graphs.
+- Forgetting that ties can produce different valid forests.
+- Treating DSU as a path reconstruction structure.
+
+## Practice and mastery
+
+Trace sorted edges and DSU components; prove accepted edges remain acyclic; derive V-C accepted edges for a forest; compare Prim and Kruskal on sparse and dense graphs; test self-loops, parallel edges, ties, negative weights, and disconnected inputs.
+
+## Further reading
+
+- Cormen et al., *Introduction to Algorithms*, Kruskal and MST proofs.
+- Princeton Algorithms: https://algs4.cs.princeton.edu/43mst/
+- NIST DADS: https://xlinux.nist.gov/dads/

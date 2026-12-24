@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, "feat/**"]
+
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate web application
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Production build
+        run: pnpm build
+
+      - name: Install Playwright test runner
+        run: npm install --prefix /tmp/algorithm-atlas-e2e --no-save --no-package-lock @playwright/test@1.57.0
+
+      - name: Install Chromium
+        run: /tmp/algorithm-atlas-e2e/node_modules/.bin/playwright install chromium
+
+      - name: Run browser end-to-end tests
+        env:
+          CI: true
+          NODE_PATH: /tmp/algorithm-atlas-e2e/node_modules
+        run: /tmp/algorithm-atlas-e2e/node_modules/.bin/playwright test --config=.github/e2e/playwright.config.cjs

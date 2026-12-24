@@ -1,0 +1,78 @@
+# X-Fast and Y-Fast Tries: Fast Ordered Queries over Integer Universes
+
+A binary trie needs one step per key bit. When the universe is large, that is \(W=\log_2 U\) steps. X-fast tries reduce the number of levels searched by indexing every prefix. Y-fast tries keep the query speed while avoiding a prefix index for every key.
+
+## 1. The ordered-set problem
+
+Assume a set of \(n\) integers drawn from a universe \([0,U)\). The important operations are membership, predecessor, successor, insertion and deletion. A balanced search tree provides \(O(\log n)\) worst-case operations. A binary trie uses the fixed bit width \(W=\lceil\log_2 U\rceil\), which can be attractive when \(W\) is small relative to \(n\).
+
+X-fast and Y-fast tries exploit the bit representation while adding ordered-query support.
+
+## 2. X-fast trie: hash every prefix level
+
+At depth \(d\), an X-fast trie maintains a hash table of all distinct prefixes of length \(d\) represented by stored keys. It also maintains the binary trie topology and linked predecessor/successor leaves.
+
+To find the longest existing prefix of a query key:
+1. Binary-search the prefix length between 0 and \(W\).
+2. At each midpoint, check whether the query prefix exists in that level's hash table.
+3. Continue in the lower or upper half according to membership.
+4. Use the longest matching prefix and the stored leaf links to identify the predecessor or successor candidate.
+
+There are \(O(\log W)\) hash lookups, so expected query time is \(O(\log W)\). Insertion and deletion can update up to \(W\) prefix tables, giving expected \(O(W)\) update time. Each of \(n\) keys contributes up to \(W\) prefixes, so space is \(O(nW)\).
+
+## 3. Y-fast trie: sample representatives
+
+An X-fast trie spends \(O(nW)\) space because it indexes prefixes for every key. A Y-fast trie partitions the ordered keys into buckets and stores only one representative per bucket in the X-fast trie. Each bucket is a balanced search tree.
+
+With expected bucket size \(\Theta(W)\):
+- The X-fast trie has about \(n/W\) representatives.
+- Searching the representative structure takes expected \(O(\log W)\).
+- Searching inside one balanced bucket costs \(O(\log W)\).
+- Total expected query time remains \(O(\log W)\).
+- The representative trie uses \(O((n/W)W)=O(n)\) space; bucket contents also use \(O(n)\) space.
+
+Insertions and deletions update one bucket and occasionally split or merge buckets. The representative structure is updated when a bucket boundary changes. With a suitable randomised sampling and bucket-maintenance policy, expected update cost is \(O(\log W)\) amortised and total space is \(O(n)\).
+
+## 4. Compare the structures
+
+| Structure | Query | Update | Space |
+|---|---:|---:|---:|
+| Balanced BST | \(O(\log n)\) worst | \(O(\log n)\) worst | \(O(n)\) |
+| Binary trie | \(O(W)\) | \(O(W)\) | \(O(nW)\) |
+| X-fast trie | \(O(\log W)\) expected | \(O(W)\) expected | \(O(nW)\) |
+| Y-fast trie | \(O(\log W)\) expected | \(O(\log W)\) expected amortised | \(O(n)\) |
+
+Here \(W=\lceil\log_2 U\rceil\). Thus \(O(\log W)\) is \(O(\log\log U)\). Hash-table expected-time assumptions and the bucket split/merge policy are part of the bound, not footnotes.
+
+## 5. Failure modes and assumptions
+
+- Using a variable-width encoding breaks the fixed-universe prefix model.
+- Omitting a prefix from one level's hash table can invalidate binary search over prefix lengths.
+- Stale predecessor/successor links can return the wrong ordered neighbour.
+- Y-fast buckets that grow without bound lose the intended local-search cost.
+- Splitting a bucket without updating its representative breaks routing from the X-fast layer.
+- Treating expected hash-table time as worst-case time overstates the guarantee.
+
+## 6. Implementation exercise
+
+Implement the structures in layers:
+1. A fixed-width binary trie with exact lookup and safe deletion.
+2. One hash table per prefix depth and binary search over prefix lengths.
+3. Ordered leaf links for predecessor and successor.
+4. A Y-fast representative set with balanced buckets and explicit split/merge invariants.
+5. Instrument hash lookups, bucket comparisons, prefix writes and memory use.
+
+Compare the measured operation counts as \(U\), \(n\), and bucket sizes vary. Keep the theoretical universe width distinct from the number of stored keys.
+
+## References
+
+- Willard, “Log-Logarithmic Worst-Case Range Queries Are Possible in Space \(\Theta(N)\),” *Information Processing Letters*, 1983.
+- Open Data Structures, “XFastTrie and YFastTrie”: https://opendatastructures.org/ods-python/13_2_XFastTrie_and_YFastTrie.html
+
+## Numeric prefix-search walkthrough
+
+Use a 4-bit universe (U=16, W=4) and stored keys {0010, 0111, 1010, 1110}. To search for 0110, the X-fast trie binary-searches prefix length. The 2-bit prefix 01 exists because 0111 is stored, while the 3-bit prefix 011 does not. The longest existing prefix is therefore 01. The trie topology and ordered leaf links identify 0111 as the successor and 0010 as the predecessor. The exact prefix membership answers come from the hash table for each depth; the binary search is over prefix lengths, not over the numeric key values.
+
+For a Y-fast illustration, imagine 16 stored keys partitioned into four balanced buckets of about four keys each. The X-fast representative structure stores one representative per bucket, not every key. A query first locates the candidate bucket through the representative trie, then searches within that bucket's balanced tree. If a bucket grows beyond its maintained bound, split it and update the representative structure; if it shrinks below its lower bound, merge or rebalance it. The bucket policy is what keeps local search logarithmic and the representative count proportional to n/W.
+
+The numeric example illustrates routing, not the expected-time theorem. Expected bounds still depend on the hash-table model and the chosen randomised sampling and bucket-maintenance policy.

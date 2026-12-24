@@ -1,0 +1,138 @@
+# Strings
+
+A string is an ordered sequence of text units, but "text unit" hides an important engineering decision. Depending on the language and operation, an index may identify a byte, a UTF-16 code unit, a Unicode code point, or a user-perceived grapheme cluster. Algorithms that ignore this distinction can corrupt text or report surprising lengths.
+
+## 1. A string is a sequence with a representation contract
+
+At the abstract level, a string is a finite sequence over an alphabet. If S = s₀s₁…sₙ₋₁, its length and indexing semantics depend on the chosen unit.
+
+- **Code unit:** the fixed-width storage unit used by an encoding. JavaScript strings use UTF-16 code units.
+- **Unicode code point:** a Unicode scalar value, represented by one or two UTF-16 code units.
+- **Grapheme cluster:** a sequence of code points that a user generally perceives as one character. A base letter plus a combining accent can be one grapheme but multiple code points.
+
+Many emoji use surrogate pairs. A family emoji may contain several code points joined into one displayed grapheme. Therefore JavaScript's length property, iteration with for...of, and a grapheme-aware segmentation API can return three different counts for the same visible text.
+
+Never say "character index" without stating the unit. For protocol fields and ASCII identifiers, code-unit indexing may be sufficient. For user-facing text, grapheme-aware cursor movement and selection are often required.
+
+## 2. Storage and immutability
+
+A language may store strings as UTF-8, UTF-16, UTF-32, compact byte sequences, ropes, or implementation-specific representations. The abstract string contract does not require one physical layout.
+
+Many mainstream languages expose immutable strings. Concatenation produces a new string value rather than modifying the original. This simplifies sharing and prevents one reference from silently changing text observed by another part of a program. The cost is that repeated construction can copy data.
+
+If a loop appends one character at a time to an immutable string and each append copies the accumulated prefix, total copied units are:
+
+\[
+1+2+\cdots +(n-1)=\frac{n(n-1)}{2}=\Theta(n^2).
+\]
+
+A mutable builder or a list of fragments followed by one join can reduce construction to linear total work, subject to the language's implementation contract.
+
+Immutability is not the same as constant-time copying. Some runtimes use sharing or ropes, but code should not assume that unless the language documents it.
+
+## 3. Common operations and their cost model
+
+The following table gives a useful baseline for a contiguous, immutable string representation. Exact costs differ by runtime and encoding.
+
+| Operation | Typical cost | Important qualification |
+|---|---:|---|
+| Read a code unit at index i | O(1) | Only for a representation with direct indexing |
+| Traverse all units | Θ(n) | Decode/segment costs may apply |
+| Compare two strings | O(min(n, m)) | May stop at the first difference |
+| Concatenate A and B | Θ(|A| + |B|) | A builder may amortise repeated appends |
+| Copy a substring | Θ(k) | Some runtimes may share storage instead |
+| Find pattern length m in text length n, naively | O((n − m + 1)m) | Worst case Θ(nm) |
+| Replace or insert in the middle | Often Θ(n) | Immutable representation usually creates a new value |
+
+Complexity must describe the operation's actual contract. A substring view that shares storage may make creation cheap but keep a much larger backing string alive. A copied substring costs time and memory immediately but can release the original storage.
+
+## 4. Derive naive substring search
+
+Given text T of length n and pattern P of length m, find the first starting index where every pattern unit matches the corresponding text unit.
+
+~~~text
+NAIVE-SEARCH(T, P):
+    n = length(T)
+    m = length(P)
+    if m = 0: return 0
+
+    for start from 0 through n - m:
+        j = 0
+        while j < m and T[start + j] = P[j]:
+            j = j + 1
+        if j = m:
+            return start
+
+    return NOT-FOUND
+~~~
+
+The outer-loop invariant is: every alignment before start has already been shown not to contain the pattern. The inner-loop invariant is: the first j pattern units match the text segment beginning at start.
+
+If all m units match, the current alignment is the first possible match because alignments are examined in increasing order. If a mismatch occurs, the current alignment is impossible, so moving to the next start preserves the outer invariant.
+
+There are n − m + 1 legal alignments when m ≤ n. Each may perform up to m comparisons:
+
+\[
+T(n,m)=O((n-m+1)m)=O(nm).
+\]
+
+The algorithm uses O(1) auxiliary working space. A trace or teaching visualisation stores historical snapshots, which is additional instrumentation memory and is not part of the algorithm's auxiliary-space bound.
+
+## 5. Why repeated prefixes are expensive
+
+Consider text AAAAAAAAAB and pattern AAAAB. Several alignments compare a long run of A values before discovering that the final expected character does not match. The naive algorithm repeats those comparisons after shifting by one.
+
+This is not a correctness bug. It is redundant work. Knuth-Morris-Pratt later in the curriculum uses prefix/suffix information to avoid restarting from pattern position zero. That optimisation requires its own prefix-function derivation; it should not be treated as magic.
+
+## 6. Unicode and normalisation hazards
+
+Two strings can look identical while having different code-point sequences. An accented letter may be represented as one precomposed code point or as a base letter followed by a combining mark.
+
+Consequences:
+
+- Byte equality, code-unit equality, code-point equality, and visual equality are not interchangeable.
+- Case folding and locale-aware comparison differ from ASCII lowercasing.
+- Canonically equivalent text may need Unicode normalisation before comparison, depending on the product contract.
+- A user-visible cursor should generally move by grapheme cluster, not arbitrary code unit.
+- A substring search must state whether its indices refer to bytes, code units, code points, or grapheme clusters.
+
+Normalisation is not automatically correct for every identifier or cryptographic input. Apply it only when the domain's equality contract requires it.
+
+## 7. Implementation and engineering choices
+
+- For repeated concatenation, prefer a builder or collect fragments and join once.
+- For parsing a protocol with byte offsets, work with bytes and preserve the protocol's encoding rules.
+- For UI cursor movement and truncation, use grapheme-aware segmentation.
+- For case-insensitive search, define locale and Unicode case-folding requirements explicitly.
+- For large text search, choose an algorithm based on pattern size, input distribution, streaming constraints, and worst-case guarantees.
+
+Do not use naive substring search for a workload with strict latency requirements and adversarial inputs merely because it is easy to write. Its worst-case comparison count is quadratic when pattern length scales with text length.
+
+## 8. Failure modes
+
+- Treating UTF-16 code units as user-perceived characters.
+- Assuming string indexing is constant time in every language and representation.
+- Repeatedly concatenating immutable strings in a loop.
+- Returning a code-unit offset where the caller expects a byte or grapheme offset.
+- Comparing visually equivalent but differently normalised strings without a defined equality policy.
+- Claiming naive search is O(n) because the text is traversed once; the pattern may be compared repeatedly at each alignment.
+- Forgetting the empty-pattern contract or the case where the pattern is longer than the text.
+
+## 9. Practice and assessment
+
+**Recall:** Distinguish byte, code unit, code point, and grapheme cluster. Which unit does JavaScript's length count?
+
+**Trace:** Run naive search for pattern ABAB in text ABABAB. Record every comparison and identify the first match.
+
+**Derive:** Prove the outer-loop invariant. Derive the worst-case comparison bound for text A repeated n times and pattern A repeated m−1 times followed by B.
+
+**Implement:** Write a naive substring search that returns an index in a clearly documented unit. Test empty patterns, longer-than-text patterns, overlapping matches, supplementary Unicode characters, and combining marks.
+
+**Defend:** Choose a representation and matching policy for (a) a UTF-8 protocol parser, (b) a search box for human names, and (c) a compiler identifier table. Explain why one policy does not fit all three.
+
+## Further reading
+
+- Unicode Standard Annex #29, Unicode Text Segmentation: https://www.unicode.org/reports/tr29/
+- Unicode Standard Annex #15, Unicode Normalization Forms: https://www.unicode.org/reports/tr15/
+- The Art of Computer Programming, Volume 3: Sorting and Searching, Donald Knuth.
+- MIT OpenCourseWare, 6.006 Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/

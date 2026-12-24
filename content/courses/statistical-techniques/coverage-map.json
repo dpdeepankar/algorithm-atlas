@@ -1,0 +1,255 @@
+{
+  "units": [
+    {
+      "unit": 1,
+      "title": "Descriptive Statistics",
+      "lessonIds": [
+        "stat-lesson-u01",
+        "stat-lesson-u01-data-frequency",
+        "stat-lesson-u01-central-tendency",
+        "stat-lesson-u01-dispersion"
+      ],
+      "topics": [
+        "Collecting data and sources",
+        "Qualitative and quantitative data",
+        "Frequency distributions and graphs",
+        "Mean, median and mode",
+        "Range, quartile deviation, variance and standard deviation",
+        "Coefficient of variation"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Probability Concepts",
+      "lessonIds": [
+        "stat-lesson-u02",
+        "stat-lesson-u02-event-algebra",
+        "stat-lesson-u02-conditional",
+        "stat-lesson-u02-counting"
+      ],
+      "topics": [
+        "Random experiments and trials",
+        "Sample spaces and events",
+        "Event operations and algebra",
+        "Axioms and classical probability",
+        "Addition and multiplication rules",
+        "Conditional probability",
+        "Independent events"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Probability Distributions",
+      "lessonIds": [
+        "stat-lesson-u03",
+        "stat-lesson-u03-random-variables",
+        "stat-lesson-u03-binomial-poisson",
+        "stat-lesson-u03-uniform-normal"
+      ],
+      "topics": [
+        "Random variables",
+        "Discrete and continuous variables",
+        "PMF and PDF",
+        "Expectation and variance",
+        "Binomial distribution",
+        "Poisson distribution",
+        "Uniform distribution",
+        "Normal distribution and z-scores"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Sampling Distributions",
+      "lessonIds": [
+        "stat-lesson-u04",
+        "stat-lesson-u04-population-sampling",
+        "stat-lesson-u04-se-clt",
+        "stat-lesson-u04-reference-distributions"
+      ],
+      "topics": [
+        "Population, sample, parameter and statistic",
+        "Sampling variability",
+        "Sampling distribution of the mean",
+        "Standard error",
+        "Central limit theorem",
+        "Student t distribution",
+        "Chi-square distribution",
+        "F distribution"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Estimation",
+      "lessonIds": [
+        "stat-lesson-u05",
+        "stat-lesson-u05-estimators",
+        "stat-lesson-u05-mean-intervals",
+        "stat-lesson-u05-proportion-intervals"
+      ],
+      "topics": [
+        "Point estimators and estimates",
+        "Unbiasedness, consistency and efficiency",
+        "Interval estimation",
+        "Confidence level and margin of error",
+        "Mean interval with known variance",
+        "Proportion interval",
+        "Interpretation"
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Tests of Significance",
+      "lessonIds": [
+        "stat-lesson-u06",
+        "stat-lesson-u06-hypothesis-framework",
+        "stat-lesson-u06-mean-tests",
+        "stat-lesson-u06-paired-variance"
+      ],
+      "topics": [
+        "Null and alternative hypotheses",
+        "Significance level and p-value",
+        "One- and two-tailed tests",
+        "Type I and Type II errors",
+        "One-sample mean tests",
+        "Difference between two means",
+        "Variance tests"
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "Chi-Square Tests for Categorical Data",
+      "lessonIds": [
+        "stat-lesson-u07",
+        "stat-lesson-u07-goodness-independence"
+      ],
+      "topics": [
+        "Observed and expected frequencies",
+        "Goodness-of-fit",
+        "Degrees of freedom",
+        "Contingency tables",
+        "Test of independence",
+        "Expected-cell conditions"
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "Analysis of Variance: One-Way Classification",
+      "lessonIds": [
+        "stat-lesson-u08",
+        "stat-lesson-u08-anova-worked"
+      ],
+      "topics": [
+        "Purpose and assumptions",
+        "Between- and within-group variation",
+        "Sums of squares",
+        "Degrees of freedom and mean squares",
+        "F statistic and ANOVA table",
+        "Pairwise comparisons",
+        "Unbalanced data and random effects"
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "Regression Analysis",
+      "lessonIds": [
+        "stat-lesson-u09",
+        "stat-lesson-u09-regression-least-squares"
+      ],
+      "topics": [
+        "Simple linear regression model",
+        "Least-squares line",
+        "Slope and intercept",
+        "Residuals and goodness of fit",
+        "R-squared",
+        "Correlation versus regression",
+        "Multiple regression with two predictors"
+      ]
+    },
+    {
+      "unit": 10,
+      "title": "Forecasting and Time Series Analysis",
+      "lessonIds": [
+        "stat-lesson-u10",
+        "stat-lesson-u10-time-series-forecasting"
+      ],
+      "topics": [
+        "Time series and forecasting",
+        "Trend, seasonal, cyclical and irregular components",
+        "Additive and multiplicative models",
+        "Least-squares trend",
+        "Moving averages",
+        "Exponential smoothing"
+      ]
+    },
+    {
+      "unit": 11,
+      "title": "Statistical Quality Control",
+      "lessonIds": [
+        "stat-lesson-u11",
+        "stat-lesson-u11-control-charts-capability"
+      ],
+      "topics": [
+        "Quality and sources of variation",
+        "Statistical process control",
+        "Control versus specification limits",
+        "X-bar and R charts",
+        "p, np, c and u charts",
+        "Process capability",
+        "Acceptance sampling and single plans"
+      ]
+    },
+    {
+      "unit": 12,
+      "title": "Simple Random and Systematic Sampling",
+      "lessonIds": [
+        "stat-lesson-u12",
+        "stat-lesson-u12-srs-fpc-systematic"
+      ],
+      "topics": [
+        "Sampling frame and sampling units",
+        "SRS with and without replacement",
+        "Selection methods",
+        "Estimating mean and total",
+        "Finite population correction",
+        "Systematic sampling",
+        "Linear and circular designs",
+        "Advantages and limitations"
+      ]
+    },
+    {
+      "unit": 13,
+      "title": "Stratified Sampling",
+      "lessonIds": [
+        "stat-lesson-u13",
+        "stat-lesson-u13-stratified-estimation"
+      ],
+      "topics": [
+        "Strata and construction",
+        "Proportional allocation",
+        "Equal and optimum allocation",
+        "Mean and total estimation",
+        "Variance estimation",
+        "Post-stratification",
+        "Advantages and limitations"
+      ]
+    },
+    {
+      "unit": 14,
+      "title": "Cluster and Multistage Sampling",
+      "lessonIds": [
+        "stat-lesson-u14",
+        "stat-lesson-u14-cluster-multistage"
+      ],
+      "topics": [
+        "Clusters and sampling stages",
+        "One- and two-stage cluster designs",
+        "Cluster versus stratified sampling",
+        "Mean estimation",
+        "Intracluster similarity and design effect",
+        "Multistage sampling",
+        "Two-stage estimation",
+        "Advantages and limitations"
+      ]
+    }
+  ]
+}

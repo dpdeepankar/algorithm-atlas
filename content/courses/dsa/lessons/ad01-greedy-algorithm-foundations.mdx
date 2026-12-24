@@ -1,0 +1,31 @@
+# Greedy Algorithm Foundations
+
+## Model and recognition
+
+A greedy algorithm extends a partial solution by repeatedly choosing a locally preferred feasible action. The proof obligation is global: show that some optimum can be transformed to include every greedy choice. Feasibility must be preserved after each commitment.
+
+Promising signals include a natural ordering of candidates, an exchangeable first decision, or a cut property. Greedy is not justified merely because a local rule seems intuitive.
+
+## Worked example 1: interval scheduling
+
+For intervals [1,4), [3,5), [0,6), [5,7), [8,9), sort by finish time. Select [1,4), reject the two overlapping intervals, then select [5,7) and [8,9). The solution has three intervals. The state is the finish time of the last selected interval; the invariant is that the selected prefix is compatible.
+
+## Worked example 2: fractional versus 0/1 knapsack
+
+For capacity 50 and items (value,weight) (60,10), (100,20), (120,30), descending value density yields 240 in fractional knapsack by taking 20 units of the third item. In 0/1 knapsack, indivisibility invalidates that choice; items two and three yield 220. The same ranking is not an exact 0/1 algorithm.
+
+## Correctness and complexity
+
+An exchange proof takes an arbitrary optimum, finds its first disagreement with greedy, and replaces that decision without violating feasibility or worsening the objective. Repeat until the optimum agrees with greedy. Sorting-based schedules cost O(n log n) time and O(n) storage; the scan is linear.
+
+## Trade-offs and failure modes
+
+Greedy is often fast and memory-light, but a wrong local rule can fail badly. Distinguish maximal from maximum; state tie semantics; check constraints coupling future choices; do not use a fractional proof for indivisible decisions.
+
+## Assessment
+
+Prove earliest-finish scheduling optimal; produce a counterexample for weighted interval scheduling; identify a safe-choice theorem before implementing a new greedy rule.
+
+## References
+
+CLRS, Greedy Algorithms; Kleinberg and Tardos, Algorithm Design; Princeton Algorithms, MST and greedy materials.

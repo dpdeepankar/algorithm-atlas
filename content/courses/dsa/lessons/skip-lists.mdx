@@ -1,0 +1,116 @@
+# Skip Lists
+
+## 1. Why introduce another ordered structure?
+
+A sorted linked list supports sequential search in Θ(n). A skip list adds multiple forward levels so a search can jump over groups of nodes. The bottom level contains every key; higher levels contain progressively fewer keys.
+
+A skip list is probabilistic in its usual form. Random level promotion gives expected O(log n) search, insertion and deletion, while worst-case time remains O(n). It is not a deterministic balanced tree and should not be described as having guaranteed logarithmic height.
+
+## 2. Structure and level promotion
+
+Each node stores a key and an array of forward pointers. Level zero contains all nodes in sorted order. A node promoted to level k appears at every level from zero through k.
+
+When inserting a key:
+1. Start at the highest active level.
+2. Move forward while the next key is smaller than the target.
+3. Descend one level and continue from the current node.
+4. Record the predecessor at every level.
+5. Generate the new node's height and splice it into those levels.
+
+A common model promotes a node to the next level with probability p, often 1/2. With independent promotion, expected node height is bounded and expected search path length is logarithmic.
+
+## 3. Search
+
+Search starts at the top-left sentinel. At each level, move right while the next key is smaller than the target. If the next key is too large or absent, descend. At level zero, equality determines whether the key exists.
+
+The algorithm uses comparisons to avoid scanning every key at the bottom level. Its expected search complexity is O(log n), but an unlucky promotion pattern can leave a long bottom-level scan and O(n) worst-case behaviour.
+
+## 4. Search pseudocode and C representation
+
+The search keeps its current predecessor while descending. The same predecessor array is reused by insertion and deletion.
+
+```text
+current = header
+for level from highestActiveLevel down to 0:
+    while current.forward[level] exists and current.forward[level].key < target:
+        current = current.forward[level]
+candidate = current.forward[0]
+return candidate exists and candidate.key == target
+@@FENCE@@
+
+A C node can use a flexible array member for the forward pointers. Allocate enough memory for the node header plus one pointer per level.
+
+@@FENCE@@c
+#include <stddef.h>
+#include <stdlib.h>
+
+typedef struct SkipNode {
+    int key;
+    size_t level;
+    struct SkipNode *forward[];
+} SkipNode;
+
+SkipNode *create_skip_node(int key, size_t level) {
+    SkipNode *node = malloc(sizeof *node + (level + 1) * sizeof node->forward[0]);
+    if (node == NULL) return NULL;
+    node->key = key;
+    node->level = level;
+    for (size_t i = 0; i <= level; ++i) node->forward[i] = NULL;
+    return node;
+}
+@@FENCE@@
+
+The list header must itself have enough forward pointers for the maximum supported level. Validate level bounds before allocation, check allocation failure, and free every node exactly once. A production implementation should also define integer overflow and duplicate-key behaviour.
+
+## 5. Insertion and deletion
+
+Insertion records an update[] predecessor array. The new node's forward pointer at each of its levels receives the predecessor's old forward pointer; then the predecessor points to the new node.
+
+Deletion uses the same predecessor search. At every level where the predecessor points to the target, bypass the target. Remove empty top levels from the active height. A key absent from the list must not change any pointer.
+
+## 6. Deterministic teaching mode versus production randomness
+
+The app uses a seeded deterministic promotion function so the same input and seed produce the same visual trace. This is a reproducibility feature for learning, not a claim that the hash-based level assignment is the standard randomised skip-list construction. A production implementation should use a suitable random source and document its probability assumptions.
+
+## 7. Complexity
+
+| Operation | Expected | Worst case |
+|---|---:|---:|
+| Search | O(log n) | O(n) |
+| Insert | O(log n) | O(n) |
+| Delete | O(log n) | O(n) |
+| Space | O(n) expected | O(n) |
+
+For promotion probability p, the expected number of levels is proportional to log base 1/p of n. A smaller p reduces pointer overhead but increases horizontal movement. A larger p adds index pointers but shortens horizontal search.
+
+## 8. Correctness invariants
+
+- Every key appears exactly once at level zero.
+- Every level is strictly sorted.
+- A key at level i also appears at every lower level.
+- Forward pointers only move to larger keys.
+- The active top level is non-empty unless the structure is empty.
+- Insertion and deletion preserve all lower-level membership requirements.
+
+## 9. Failure modes
+
+- Forgetting to update a predecessor at one of the node's levels.
+- Searching from a lower level rather than the highest active level.
+- Allowing duplicate keys without defining duplicate semantics.
+- Leaving an empty top level after deletion.
+- Treating expected O(log n) as a worst-case guarantee.
+- Using an unseeded random source in a test that expects reproducible traces.
+
+## 10. Practice and assessment
+
+1. Trace search for 37 in a skip list with keys 5, 12, 19, 27, 37, 44, 51.
+2. Build the predecessor array for insertion of 31.
+3. Delete a key that appears on several levels and show every pointer bypass.
+4. Compare expected skip-list search with a sorted singly linked list.
+5. Explain why a deterministic seed helps tests but does not establish probabilistic independence.
+6. Implement search, insertion and deletion in C using dynamically allocated forward-pointer arrays.
+
+## Further reading
+- William Pugh, “Skip Lists: A Probabilistic Alternative to Balanced Trees,” Communications of the ACM, 1990.
+- Weiss, Data Structures and Algorithm Analysis in C, skip lists.
+- Further reading: William Pugh, “Skip Lists: A Probabilistic Alternative to Balanced Trees” (1990).

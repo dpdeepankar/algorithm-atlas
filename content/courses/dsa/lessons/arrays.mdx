@@ -1,0 +1,48 @@
+# Arrays: contiguous storage and indexed access
+
+An array stores elements in a sequence of indexed positions. In a conventional contiguous array, the address of an element can be calculated from the base address, element size, and index.
+
+## Why indexed access is constant time
+
+For a zero-based array, the address of element \(i\) is conceptually:
+
+\[
+\text{address}(A[i]) = \text{base}(A) + i \times \text{elementSize}
+\]
+
+The runtime does not need to scan earlier elements. Under the usual random-access memory model, indexed access is therefore \(O(1)\).
+
+## Operation trade-offs
+
+- Read or write by index: \(O(1)\).
+- Search an unsorted array: \(O(n)\).
+- Insert or delete near the beginning: \(O(n)\), because elements may need to shift.
+- Append to a dynamic array: amortized \(O(1)\), with occasional resizing costing \(O(n)\).
+
+The word *amortized* matters. It describes the average cost per operation over a sequence of operations, not a promise that every append is constant time.
+
+## Exercise
+
+A dynamic array doubles its capacity whenever it becomes full. Explain why a resize is expensive, then derive why the total number of copied elements across \(n\) appends is still \(O(n)\). State the resulting amortized append cost.
+
+## Memory layout, pointers, and structured records
+
+For a row-major matrix with (R) rows, (C) columns, element width (w), and base address (B), the address of (A[i][j]) is
+
+[
+B + w(iC+j).
+]
+
+Column-major storage instead uses (B+w(jR+i)). These formulas are not cosmetic: a loop that follows the physical layout usually has better cache locality than one that jumps across memory.
+
+In C, an array expression commonly converts to a pointer to its first element. Thus (a[i]) is defined in terms of pointer arithmetic as (*(a+i)). The pointer increment is scaled by the size of the pointed-to type. An array and a pointer are not interchangeable objects, however: an array has fixed storage for its elements, while a pointer is a separate object that stores an address. The conversion also has exceptions, including the operands of `sizeof` and unary `&`.
+
+A structure groups fields with potentially different types. The compiler may insert padding so each field satisfies its alignment requirement. Consequently, `sizeof(struct T)` can exceed the sum of its field sizes. Do not assume a portable byte layout for a structure when serialising data or exchanging binary records; define an explicit encoding instead.
+
+## Sparse matrices and polynomial representations
+
+A dense (R\times C) matrix stores (RC) values even when most entries are zero. A triplet representation stores only non-zero entries as ((row,column,value)), requiring (O(nnz)) storage rather than (O(RC)), where (nnz) is the number of non-zero values. Coordinate/triplet form is simple for construction and display; compressed sparse row (CSR) is usually better for repeated row traversal.
+
+A polynomial can be represented by an array whose index is the exponent and whose value is the coefficient. This is convenient when the degree range is modest and dense. For sparse high-degree polynomials, store only non-zero ((exponent,coefficient)) pairs. Representation choice follows the distribution of the data, not the label of the problem.
+
+**Implementation checks:** validate row and column bounds before calculating an address; avoid integer overflow in (iC+j); distinguish allocated capacity from logical length; and test empty, all-zero, and single-element matrices.

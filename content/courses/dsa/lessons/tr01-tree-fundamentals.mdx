@@ -1,0 +1,62 @@
+# Tree fundamentals
+
+A tree represents hierarchy or parent-child relationships. File systems, syntax structures, and search indexes use tree-shaped relationships, though their operational requirements differ.
+
+## 1. Formal model
+
+A rooted tree is connected and acyclic, with one distinguished root. Every node except the root has exactly one parent. A node may have zero or more children.
+
+For a finite tree with n nodes, there are n−1 edges and exactly one simple path between any two nodes.
+
+- **Root:** node with no parent.
+- **Leaf:** node with no children.
+- **Depth:** number of edges from root to node.
+- **Height:** maximum number of edges on a downward path to a leaf.
+- **Subtree:** a node and all descendants.
+
+State the height convention: some texts count nodes rather than edges.
+
+## 2. Recursive structure and representation
+
+Every subtree rooted at a node is itself a tree. Common representations include parent arrays, child lists, linked nodes, and first-child/next-sibling links. Choose based on operations: a parent array gives direct parent lookup but may make child enumeration expensive.
+
+A forest is a disjoint collection of trees. A connected acyclic undirected graph is a tree.
+
+## 3. Structural facts
+
+- Removing any edge disconnects a tree.
+- Adding an edge between existing nodes creates exactly one cycle.
+- There is exactly one simple path between any two nodes.
+- A full traversal visits each node once: Θ(n) time.
+
+DFS auxiliary space is proportional to height; BFS queue space is proportional to maximum width, with O(n) worst case.
+
+## 4. Failure modes
+
+- Assuming a tree is balanced or ordered.
+- Mixing node-count and edge-count height.
+- Treating a forest as one connected tree.
+- Claiming logarithmic search without ordering and a height bound.
+
+## 5. Practice
+
+**Recall:** Define root, leaf, depth, height, subtree, and forest.
+
+**Derive:** Prove a finite tree with n vertices has n−1 edges.
+
+**Trace:** List each node's parent, children, depth, and subtree size.
+
+**Implement:** Represent a rooted tree with child lists and compute node count and height.
+
+**Defend:** Explain why a tree-shaped model alone does not make lookup O(log n).
+
+## Further reading
+
+- MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- *Introduction to Algorithms*, Cormen et al.
+
+## Tree ADT and implementation choices
+
+A tree ADT defines a root and parent-child relationships independently of how nodes are stored. A general tree may have any number of children; a binary tree restricts each node to at most a left and right child. Operations such as finding a parent, enumerating children, and traversing descendants belong to the abstract contract, not to one memory layout.
+
+A linked representation stores child references in each node and handles sparse or irregular shapes naturally. An array representation is compact for complete or nearly complete binary trees, using index relationships to locate parents and children. The representation should follow the shape and operation workload. Storing a sparse, skewed tree in a large implicit array can waste substantial space.

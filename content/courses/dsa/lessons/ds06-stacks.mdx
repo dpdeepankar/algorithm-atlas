@@ -1,0 +1,67 @@
+# Stacks
+
+A stack is a container whose primary access rule is last-in, first-out (LIFO). The most recently inserted item is removed first.
+
+## 1. Abstract data type
+
+- `push(x)`: place x on top.
+- `pop()`: remove and return the top item.
+- `peek()`: inspect the top without removing it.
+- `isEmpty()`: test whether an item exists.
+
+An abstract data type specifies observable behaviour, not memory layout. Array-backed and linked stacks can implement the same contract.
+
+## 2. Invariant
+
+Only the top element is directly accessible through the stack interface. After push(x), x is top. After pop(), the previous top is removed and its predecessor becomes top.
+
+## 3. Array implementation
+
+Maintain an array and logical size k. Push writes at index k then increments k. Pop decrements k and returns the element at the new k. Empty pop/peek must have defined behaviour. With a dynamic array, push is amortized O(1); a resizing push may cost O(n).
+
+## 4. Applications
+
+Function execution, delimiter matching, depth-first search, and undo histories all use LIFO dependencies, though their implementations differ.
+
+## 5. Complexity
+
+| Operation | Array-backed stack |
+|---|---:|
+| Push | O(1) amortized |
+| Pop | O(1) |
+| Peek | O(1) |
+| Space | O(n) |
+
+A linked stack avoids contiguous resizing but adds references and allocation overhead.
+
+## 6. Failure modes
+
+- Undefined empty pop/peek.
+- Off-by-one size updates.
+- Assuming a stack gives breadth-first exploration.
+- Ignoring dynamic-array resize cost.
+
+## 7. Practice
+
+**Recall:** State LIFO and define push, pop, peek.
+
+**Trace:** Execute push(4), push(7), pop(), push(2), peek(), pop(), pop().
+
+**Derive:** Prove that popping a batch of pushed values reverses their order.
+
+**Implement:** Test empty, singleton, duplicate, and alternating push/pop sequences.
+
+**Defend:** Explain why a stack suits DFS but not BFS level ordering.
+
+## Further reading
+
+- *Introduction to Algorithms*, Cormen et al., elementary data structures.
+- MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+
+## Linked stacks and sharing one array
+
+A linked stack stores a pointer to its top node. Push allocates a node and links it before the previous top; pop saves the value and successor, advances the top, then frees the removed node. Both operations are (O(1)), subject to allocation cost and successful memory allocation. The trade-off is per-node pointer overhead and non-contiguous storage.
+
+Two stacks can share one array by growing toward each other. Initialise `top1 = -1` and `top2 = capacity`. Stack 1 pushes by incrementing `top1`; stack 2 pushes by decrementing `top2`. The array is full exactly when `top1 + 1 == top2`. This allows the two stacks to borrow unused capacity from one another, unlike splitting the array into two fixed halves.
+
+Do not confuse a stack with a priority queue. A stack removes the most recently inserted item; a priority queue removes the item with the highest or lowest priority according to its ordering contract.

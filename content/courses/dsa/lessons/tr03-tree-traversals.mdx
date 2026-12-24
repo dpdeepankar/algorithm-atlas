@@ -1,0 +1,105 @@
+# Tree traversals
+
+A traversal defines the order in which nodes are visited. It is not necessarily a search: traversal systematically visits nodes, while search may stop after finding a target.
+
+## 1. Depth-first orders
+
+The visit action distinguishes the three classic orders:
+
+```text
+PREORDER(node):
+    if node is null: return
+    visit(node)
+    PREORDER(node.left)
+    PREORDER(node.right)
+
+INORDER(node):
+    if node is null: return
+    INORDER(node.left)
+    visit(node)
+    INORDER(node.right)
+
+POSTORDER(node):
+    if node is null: return
+    POSTORDER(node.left)
+    POSTORDER(node.right)
+    visit(node)
+```
+
+Preorder emits parent before descendants, useful for serialisation. Inorder emits left, node, right; in a BST it emits sorted keys. Postorder emits children before parent, useful when a parent depends on completed child results.
+
+## 2. Worked example
+
+```text
+        A
+       / \
+      B   C
+     / \   \
+    D   E   F
+```
+
+- Preorder: A, B, D, E, C, F
+- Inorder: D, B, E, A, C, F
+- Postorder: D, E, B, F, C, A
+
+## 3. Level order
+
+A FIFO queue holds discovered nodes:
+
+```text
+LEVEL-ORDER(root):
+    if root is null: return
+    queue.enqueue(root)
+    while queue is not empty:
+        node = queue.dequeue()
+        visit(node)
+        if node.left exists: queue.enqueue(node.left)
+        if node.right exists: queue.enqueue(node.right)
+```
+
+FIFO ensures nodes at depth d are processed before depth d+1. A stack instead produces depth-first behaviour.
+
+## 4. Correctness and complexity
+
+Each node in a tree has exactly one parent except the root, and each child reference is processed once. Every traversal visits each node exactly once: Θ(n) time.
+
+Recursive DFS uses O(h) call-stack space. Iterative DFS uses O(h) stack space in the usual traversal. Level-order uses O(w) queue space, where w is maximum width and O(n) worst case.
+
+Termination follows because recursive calls move to proper smaller subtrees. In level order, each node is enqueued at most once.
+
+## 5. Failure modes
+
+- Moving the visit action changes traversal semantics.
+- Forgetting the null base case.
+- Enqueuing a child more than once in a graph-like shared structure.
+- Using a stack when FIFO ordering is required.
+- Claiming O(log n) for a full traversal of a balanced tree.
+
+## 6. Practice
+
+**Recall:** State preorder, inorder, postorder, and level-order visit order.
+
+**Trace:** Derive all four sequences for a tree you design.
+
+**Derive:** Prove every node is visited exactly once and derive Θ(n).
+
+**Implement:** Write recursive DFS and iterative level-order. Test empty, singleton, skewed, and complete trees.
+
+**Defend:** Explain why inorder sorts a BST but not an arbitrary binary tree.
+
+## Interactive visualisation
+
+The [Binary Search Tree lab](/labs/binary-search-tree) shows the linked-node structure built by insertion. Inspect parent/child relationships before tracing traversal orders.
+
+## Further reading
+
+- MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- *Introduction to Algorithms*, Cormen et al., tree traversals.
+
+## Iterative depth-first traversals
+
+Recursion uses the program call stack to remember unfinished work. An iterative traversal makes that state explicit.
+
+For iterative preorder, push the root; repeatedly pop and visit a node, then push its right child before its left child so the left subtree is processed first. For iterative inorder, walk left while pushing nodes, pop and visit the next node, then move to its right child. Both visit each node once and use (O(h)) auxiliary stack space for a tree of height (h).
+
+Postorder can be implemented with two stacks or with one stack plus an explicit visited/return state. The two-stack method is straightforward but uses (O(n)) auxiliary space. Level-order traversal uses a queue and visits nodes in nondecreasing depth. The iterative and recursive versions must produce identical orders for the same tree.

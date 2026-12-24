@@ -1,0 +1,144 @@
+# Time and space complexity
+
+Complexity analysis estimates how an algorithm's resource requirements grow with input size. It does not predict an exact runtime on a particular laptop. It gives us a machine-independent model for comparing approaches.
+
+## 1. Define input size before counting
+
+Let n be the number of elements in an array. For a graph, input size may involve both the number of vertices V and edges E. For a string, it is often the number of characters.
+
+A correct analysis starts by stating what n represents. Saying an algorithm is O(n) without defining n is incomplete.
+
+Also identify the operation being counted. Depending on the algorithm, useful basic operations include comparisons, array writes, hash probes, edge examinations, or arithmetic operations.
+
+## 2. Count work, then simplify
+
+Consider a loop that visits every array element once:
+
+```text
+for i = 0 to n - 1:
+    inspect A[i]
+```
+
+It performs n inspections. Its running time is therefore T(n)=an+b for constants a and b in a simple cost model, which is Θ(n).
+
+Asymptotic notation deliberately ignores constant factors and lower-order terms. It does not say those factors never matter in practice.
+
+## 3. Sequential loops
+
+If two loops run one after another, their costs add:
+
+\[
+T(n)=3n+5n+7=8n+7=\Theta(n)
+\]
+
+The dominant growth term is linear. Sequential loops are not automatically quadratic.
+
+## 4. Nested loops
+
+If an inner loop runs n times for each of n outer iterations, the total work is:
+
+\[
+\sum_{i=1}^{n} n = n^2
+\]
+
+If the inner loop runs i times on outer iteration i, the total is:
+
+\[
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}=\Theta(n^2)
+\]
+
+The exact counts differ, but the asymptotic class is the same.
+
+## 5. Dependent loop bounds
+
+Consider:
+
+```text
+i = 1
+while i < n:
+    i = i * 2
+```
+
+After k iterations, i is 2ᵏ. The loop stops when 2ᵏ ≥ n, so the iteration count is ceil(log₂ n), giving Θ(log n).
+
+A loop that halves its remaining input is often logarithmic, but check the exact update and termination condition rather than guessing from appearance.
+
+## 6. Time complexity cases
+
+An algorithm can have different costs for different inputs of the same size.
+
+For linear search:
+- Best case: the target is at index zero, so one comparison is enough: Θ(1).
+- Worst case: the target is last or absent, so n comparisons may be required: Θ(n).
+- Average case: depends on the input distribution and target assumptions; under a simple uniform successful-search model, the expected comparisons are approximately (n+1)/2, which is Θ(n).
+
+Big-O itself is an upper-bound notation. Worst-case analysis is a choice of input case, not the definition of Big-O.
+
+## 7. Space complexity
+
+Space analysis must state what memory is included.
+
+- **Input space:** memory already occupied by the supplied input.
+- **Auxiliary space:** additional working memory used by the algorithm.
+- **Output space:** memory required to produce the result.
+- **Call-stack space:** memory consumed by active recursive calls.
+
+For an in-place array algorithm using a fixed number of variables, auxiliary space can be Θ(1). An algorithm that allocates another array of n elements uses Θ(n) auxiliary space.
+
+Recursive algorithms can use stack space even when they do not explicitly allocate arrays. A recursion depth of n generally implies Θ(n) stack space.
+
+## 8. Multi-parameter complexity
+
+For graph algorithms, use both V and E. BFS with adjacency lists takes O(V+E) time because it visits vertices and examines edges. Writing this as O(n) hides the two independent input dimensions.
+
+For dense graphs, E can be proportional to V². For sparse graphs, E may be proportional to V. The distinction affects practical performance.
+
+## 9. Worked comparison
+
+Suppose three algorithms solve the same task:
+- Algorithm A performs about n² operations.
+- Algorithm B performs about n log₂ n operations.
+- Algorithm C performs about 100n operations.
+
+For small n, constants and implementation details may dominate. As n grows, the quadratic algorithm eventually becomes much more expensive. Between B and C, the crossover point depends on constants, memory behaviour, and the machine.
+
+Asymptotic analysis tells us the growth trend, not every practical performance outcome.
+
+## 10. Common mistakes
+
+- Calling every nested loop O(n²) without counting its actual bounds.
+- Adding sequential loop costs as if they multiply.
+- Ignoring recursion stack space.
+- Reporting O(n) without defining input size.
+- Calling Big-O synonymous with worst case.
+- Counting source-code lines instead of executed work.
+- Treating theoretical complexity as a precise runtime benchmark.
+
+## 11. Practice and assessment
+
+**Recall**
+1. What is the difference between time and auxiliary-space complexity?
+2. Why must input size be defined?
+3. Does Big-O automatically mean worst case?
+
+**Reason**
+1. Analyse a loop that runs n times followed by a loop that runs 2n times.
+2. Count the iterations of a nested loop whose inner bound is i.
+3. Explain the stack-space cost of a recursive function with depth n.
+
+**Derive**
+1. Derive the number of iterations in a loop that doubles i until i is at least n.
+2. Derive the time complexity of a graph traversal that visits every vertex and examines every adjacency list.
+3. State the assumptions behind average-case linear search.
+
+**Apply**
+Write two algorithms that compute the sum of an array: one using a loop and one recursively. Compare time and auxiliary space.
+
+**Defend**
+An engineer claims an algorithm is O(n) because it contains one loop. Explain why this is not enough evidence.
+
+## Further reading
+
+- MIT OpenCourseWare, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- *Introduction to Algorithms*, Cormen, Leiserson, Rivest, and Stein.
+- *Algorithms*, Sedgewick and Wayne.

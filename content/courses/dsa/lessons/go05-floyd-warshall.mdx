@@ -1,0 +1,53 @@
+# Floyd-Warshall
+
+## All-pairs shortest paths
+
+Floyd-Warshall computes shortest-path distances between every ordered pair of vertices. It uses dynamic programming over the set of vertices permitted as intermediate points. It supports negative edges, but a negative cycle makes affected shortest-walk distances undefined as finite minima.
+
+Let D^(k)[i][j] be the best path from i to j whose intermediate vertices come only from the first k vertices in a fixed ordering. The recurrence is:
+
+    D^(k)[i][j] = min(
+        D^(k-1)[i][j],
+        D^(k-1)[i][k] + D^(k-1)[k][j]
+    )
+
+Either the best path does not use k, or it uses k and can be split at k. Initialise D[i][i]=0, direct edges to their minimum weight, and all absent edges to infinity.
+
+## In-place implementation
+
+    for k in vertices:
+        for i in vertices:
+            if D[i][k] == infinity: continue
+            for j in vertices:
+                if D[k][j] == infinity: continue
+                D[i][j] = min(D[i][j], D[i][k] + D[k][j])
+
+The k loop must be outermost to preserve the staged recurrence. The guards avoid invalid sentinel arithmetic. After completion, D[v][v] < 0 indicates a negative cycle reachable from v.
+
+## Worked example 1
+
+Edges A→B(3), B→C(2), A→C(10). Initially D[A][C]=10. When B is admitted as an intermediate, D[A][C] becomes min(10,3+2)=5. Other pairs remain unchanged.
+
+## Worked example 2
+
+Edges A→B(4), B→C(-2), A→C(7), C→A(3). The path A-B-C costs 2, improving A→C from 7. The cycle A-B-C-A costs 5, so it is not negative. The final diagonal remains non-negative.
+
+## Complexity and use
+
+Time is O(V³), space O(V²). This is attractive for modest dense graphs or workloads requiring many pair queries. It is usually unsuitable for very large sparse graphs. A next-hop or predecessor matrix can reconstruct paths, but update it consistently whenever a distance improves.
+
+## Correctness and failure modes
+
+Induct on k: the recurrence considers exactly the two exhaustive cases for whether an optimal path uses vertex k as an intermediate. The recurrence assumes a finite shortest path exists; negative cycles violate that assumption.
+
+Common bugs include placing k in the wrong loop, adding infinity, forgetting diagonal zeros, overwriting duplicate direct edges with a larger weight, and reporting finite paths through negative-cycle-affected pairs without qualification.
+
+## Practice and mastery
+
+Derive the recurrence; trace a 3×3 matrix; test negative edges without negative cycles; test negative-cycle detection; compare all-pairs Floyd-Warshall with repeated single-source runs.
+
+## Further reading
+
+- Cormen et al., *Introduction to Algorithms*, all-pairs shortest paths.
+- Princeton Algorithms: https://algs4.cs.princeton.edu/44sp/
+- MIT OCW 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/

@@ -1,0 +1,64 @@
+# Shortest-Path Foundations and Relaxation
+
+## Problem definition
+
+For a source s, the shortest-path distance \(\delta(s,v)\) is the minimum weight of any path from s to v, or infinity when v is unreachable. If a reachable negative cycle exists, no finite minimum over walks exists for vertices that can be reached after exploiting that cycle.
+
+An algorithm usually stores an estimate d[v] and a predecessor pred[v]. Initially d[s]=0 and every other estimate is infinity. The predecessor relation reconstructs a candidate route; it is not merely bookkeeping.
+
+## Relaxation
+
+For edge (u,v) with weight w(u,v), relaxation tests whether d[u]+w(u,v) improves d[v]. If so, assign the new value and pred[v]=u. The key invariant is that every finite d[v] represents the cost of some discovered s-to-v walk, so it is an upper bound on the true shortest distance when no negative-cycle issue invalidates the optimum.
+
+Pseudocode:
+
+    RELAX(u, v, w):
+        if d[u] != infinity and d[u] + w(u,v) < d[v]:
+            d[v] = d[u] + w(u,v)
+            pred[v] = u
+
+The infinity guard prevents arithmetic on a sentinel. Production implementations must also consider numeric overflow.
+
+## Optimal substructure
+
+If a shortest path from s to v ends with edge (u,v), its prefix to u must itself be shortest. Otherwise replacing that prefix with a cheaper route would improve the full path. This principle justifies predecessor-based reconstruction and repeated edge relaxation.
+
+## Worked example 1
+
+Edges S→A(4), S→B(5), B→A(-3), A→T(2). Initialise d=(0,∞,∞,∞). Relax S→A gives 4; S→B gives 5; B→A improves A to 2 and predecessor A becomes B; A→T gives 4. The reconstructed route is S-B-A-T with cost 4.
+
+## Worked example 2
+
+Edges S→A(2), A→B(3), S→B(8). Initially B is 8. Relaxing A→B changes it to 5. Relaxing the direct edge later cannot improve it. Relaxation is monotonic for finite estimates: values only decrease.
+
+## Correctness obligations and algorithm choice
+
+Relaxation is a shared primitive, not a complete shortest-path algorithm. Dijkstra finalises the smallest tentative label and requires non-negative weights. Bellman-Ford repeatedly scans all edges and supports negative weights while detecting reachable negative cycles. Floyd-Warshall computes all-pairs distances with a dynamic-programming recurrence.
+
+A useful optimality condition is that for every edge (u,v), d[v] ≤ d[u]+w(u,v), while predecessor paths realise the finite labels. Algorithms differ in how they establish these conditions and when a label can be trusted as final.
+
+## Complexity and failure modes
+
+One relaxation is O(1). Repeated scans cost O(VE); a heap-based Dijkstra is O((V+E) log V) with a binary heap and adjacency lists; Floyd-Warshall is O(V³) time and O(V²) space.
+
+Do not relax from infinity, confuse tentative with final distances, forget to update the predecessor with the distance, or stop Bellman-Ford early without proving no further relaxation is possible.
+
+## Practice and mastery
+
+1. Trace relaxations in different edge orders and explain why one pass is not generally enough.
+2. Reconstruct a path from predecessor links and detect a malformed predecessor cycle.
+3. Prove the shortest-path prefix property.
+4. Compare Dijkstra, Bellman-Ford, and Floyd-Warshall by graph size, weight constraints, and query shape.
+5. Explain how unreachable vertices and negative cycles change the output contract.
+
+## Further reading
+
+- Cormen et al., *Introduction to Algorithms*, shortest-path algorithms.
+- MIT OCW 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- Princeton Algorithms, shortest paths: https://algs4.cs.princeton.edu/44sp/
+
+## Shortest paths in directed acyclic graphs
+
+A DAG permits a useful special case: process vertices in topological order and relax each outgoing edge once. This takes (O(V+E)) time after topological ordering and works even with negative edge weights, because a DAG contains no directed cycle through which a path cost can decrease indefinitely. It can outperform Dijkstra for DAG workloads and avoids Bellman-Ford's repeated full-edge passes.
+
+Represent unreachable distances with an explicit infinity sentinel and guard additions before computing (dist[u]+w). Otherwise a large sentinel plus a weight can overflow and appear to be a valid smaller distance. Preserve predecessor information only when path reconstruction is required.

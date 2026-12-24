@@ -1,0 +1,64 @@
+# File Concepts and Organisation
+
+## Why file organisation exists
+A file is a persistent collection of records. Unlike an in-memory array, file data is commonly transferred in blocks. Organisation determines how records are placed and how a program finds, inserts, changes and removes them. The right choice depends on the workload, not a universal speed ranking.
+
+## Vocabulary
+- **Field:** one attribute, such as account number.
+- **Record:** related fields describing one entity.
+- **Key:** a field or field combination used to identify or order a record.
+- **Block:** a transfer unit containing one or more records.
+- **Record layout:** field order, encoding, size and interpretation.
+
+Fixed-length records simplify address calculation and block packing. Variable-length records save space for uneven fields but require length metadata, delimiters or slot directories and careful free-space management. If a block has usable capacity (B) bytes and each fixed record occupies (R) bytes, capacity is (lfloor B/R floor) records, before headers and metadata.
+
+## File operations
+Create, retrieve/search, insert, update, delete, scan and reorganise/merge are logical operations. Physical cost depends on organisation and buffering. Delete may physically remove a record or mark it deleted; marking is cheap immediately but compaction may be needed later. A growing variable-length update may require relocation.
+
+## Organisation choices
+| Organisation | Placement | Strong workload | Main cost |
+|---|---|---|---|
+| Pile / heap sequential | Append as records arrive | Fast append and full scans | Exact lookup scans |
+| Sorted sequential | Maintain key order | Ordered scans and range retrieval | Random inserts/deletes can reorganise data |
+| Direct / hashed | Compute home address from key | Exact-key lookup | Collisions and overflow |
+| Indexed sequential | Sorted data plus index | Exact, range and sequential access | Index storage and maintenance |
+
+Relative organisation is another address-oriented scheme; indexed files may use one or more indexes. This unit's paired simulator focuses on the four strategies above.
+
+## Block-I/O mental model
+For \(N\) records and \(b\) records per block, a full scan touches roughly \(\lceil N/b \rceil\) blocks. A pile lookup may inspect all (N) records. A sorted file can binary-search block boundary keys, then inspect the selected block. Comparison count and block-I/O count are different: a comparison may require a block read unless cached.
+
+## Selection
+- Append-heavy archive with periodic scans: pile organisation.
+- Ordered reports and range queries with few inserts: sorted sequential.
+- Exact-key lookup: direct/hash organisation.
+- Mixed exact and range access: indexed sequential.
+
+## Check your understanding
+1. Why count block reads separately from record comparisons?
+2. Which organisation fits append-only telemetry scanned daily, and what is the trade-off?
+3. Why can a logical delete be cheap now but expensive later?
+
+## References
+- Further reading: file organisation and access-method chapters in a standard file-structures or database-systems textbook.
+- Silberschatz, Korth and Sudarshan, *Database System Concepts*, file organisation chapters.
+
+## Practical lab
+
+Practise these concepts in the [File Organisation simulator lab](/labs/file-organization).
+
+## Worked block-capacity and scan-cost example
+
+Assume a disk page has 4,096 bytes, a page header and slot directory consume 96 bytes, and each fixed-length record occupies 100 bytes. The usable payload is 4,000 bytes, so the blocking factor is \(b=\lfloor 4000/100\rfloor=40\) records per block. A file of 1,000 records occupies \(\lceil1000/40\rceil=25\) data blocks. A full scan therefore transfers 25 data blocks, ignoring caching, read-ahead and partial final-page effects.
+
+If the file is a heap file and the target is uniformly distributed, a successful linear search examines about \((N+1)/2\) records on average, but block transfers depend on where those records lie and whether pages are already buffered. An unsuccessful search examines all N records and reads all 25 blocks. Do not report 500 record comparisons as 500 disk reads: several records share each page.
+
+## Cost-model comparison
+
+For a sorted file with one key per record, binary search over block separators takes at most \(\lceil\log_2 25\rceil+1\) separator probes under a simple model, followed by a scan of at most one candidate block. This is a block-level estimate; an in-memory directory of separators can reduce physical reads further. A direct file using hashing may locate a home bucket with one expected bucket access, but overflow chains add accesses and range queries remain poor.
+
+For indexed-sequential storage, suppose a sparse index has one entry per data block. The 25-entry index may fit in one index block in this toy example. Lookup reads or consults the index block, follows the selected pointer, and searches the target data block. If the index is cached, the lookup may require only the data-block read. Always state whether index pages are cached before comparing I/O counts.
+
+## Design exercise
+
+For a 10,000-record file with 40 records per block, calculate the data-block count. Compare a full heap scan, a successful uniform heap lookup, and a two-level sparse-index lookup. State the assumptions about index fan-out, caching and overflow. Then explain how the answer changes when the workload shifts from exact lookup to range scans.

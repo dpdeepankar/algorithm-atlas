@@ -1,0 +1,133 @@
+# Linked Lists
+
+A linked list stores a sequence as separately allocated nodes connected by references. Unlike an array, the logical order is defined by links, not by adjacent memory addresses. This changes the cost model: reaching the k-th item requires following the chain, while inserting after a node whose reference you already have can require only a constant number of pointer updates.
+
+## 1. Abstract sequence versus physical representation
+
+A sequence is an ordered collection \(x_0, x_1, \ldots, x_{n-1}\). A singly linked representation stores each value in a node with a reference to its successor:
+
+```text
+head
+  |
+  v
+[value | next] -> [value | next] -> [value | null]
+```
+
+The head identifies the first node. The tail is often maintained separately to support constant-time append. The final node's next reference is null. Nodes need not be contiguous in memory.
+
+A reference is not the value itself. It identifies another node. Updating a link changes reachability and therefore changes the logical sequence even if no values move in memory.
+
+## 2. Derive the operation costs
+
+Assume a conventional singly linked list with a head reference, an optional tail reference, and a stored size. Each next-reference read or write costs O(1).
+
+| Operation | Cost | Reason |
+|---|---:|---|
+| Read head / prepend | O(1) | Update the new node's next and head |
+| Read index k | O(n) | Follow k links from head |
+| Search by value | O(n) | May inspect every node |
+| Append with tail | O(1) | Link old tail to new node and update tail |
+| Append without tail | O(n) | Must traverse to find the last node |
+| Insert after a known node | O(1) | Change two next references |
+| Find a position, then insert | O(n) | Traversal dominates |
+| Delete head | O(1) | Advance head |
+| Delete after a known predecessor | O(1) | Bypass the target node |
+| Delete by value | O(n) | Must find target and predecessor |
+| Reverse | O(n) | Reverse every next reference |
+
+The phrase **known node** matters. A linked list does not make arbitrary insertion O(1). If the caller supplies an index or value, locating the insertion point is still linear.
+
+## 3. Singly linked list mechanics
+
+For prepend(x), allocate node p, set p.next = head, then head = p. If the list was empty, tail must also become p.
+
+For append(x), allocate p with p.next = null. If tail exists, set tail.next = p; otherwise set head = p. Then set tail = p. Maintaining the tail reference is what makes append constant time.
+
+To insert x after node q, first set p.next = q.next, then q.next = p. The order is important: overwriting q.next first would lose the remainder of the chain.
+
+To delete the first matching value, maintain both previous and current references. When current matches, either move head to current.next (if previous is null) or set previous.next = current.next. If current was tail, update tail to previous. Decrement size exactly once. In languages with manual memory management, also release the removed node only after it is no longer reachable.
+
+## 4. Reversal and its invariant
+
+Iterative reversal uses three references: previous, current, and next.
+
+```text
+previous = null
+current = head
+while current != null:
+    next = current.next
+    current.next = previous
+    previous = current
+    current = next
+head = previous
+tail = old head
+```
+
+Before each iteration, the prefix ending at previous is already reversed, and current begins the unprocessed suffix. Saving next before changing current.next prevents losing the remaining nodes. Each node is processed once, so time is O(n) and auxiliary space is O(1).
+
+## 5. Doubly linked lists
+
+A doubly linked node stores both next and previous references. This supports traversal in both directions and deletion in O(1) when a node reference is already known. The trade-off is extra memory and more invariants: after inserting or deleting, both directions must agree.
+
+For adjacent nodes a and b, the consistency condition is a.next = b and b.prev = a. Head.prev and tail.next are null in a non-circular list. A partial update can leave a forward traversal apparently correct while reverse traversal is corrupted.
+
+Circular lists replace a null endpoint with a link back to the other end. They are useful for cyclic scheduling and ring-like iteration, but termination conditions must use node identity or a known count, not null.
+
+## 6. Array versus linked list
+
+Arrays provide O(1) indexed access, compact storage, and good cache locality. Inserting in the middle usually shifts Θ(n) elements. Linked lists provide O(1) insertion/deletion only when the relevant node (and for singly linked deletion, its predecessor) is already known. They pay for per-node allocation, references, pointer chasing, and poor locality.
+
+Do not choose a linked list merely because the workload contains insertions. If operations repeatedly ask for item i, an array or dynamic array is usually the better structure. If you need fast membership tests, a hash table may be more appropriate. A linked list is a good fit when stable node references and local splicing are central to the workload.
+
+## 7. Correctness invariants and failure modes
+
+For a non-circular singly linked list:
+
+1. Every node reachable from head appears exactly once.
+2. Following next references eventually reaches null; there are no cycles.
+3. The number of reachable nodes equals size.
+4. If size is zero, head and tail are null.
+5. If size is positive, head and tail are non-null and tail.next is null.
+6. The final reachable node is tail.
+
+Common bugs include losing the suffix by overwriting next too early, failing to update tail after deleting the last node, forgetting the empty-to-singleton transition, decrementing size twice, and creating accidental cycles during reversal.
+
+## 8. Engineering applications
+
+Linked structures appear in intrusive lists, memory allocators, free lists, LRU cache implementations, and adjacency structures. An LRU cache often combines a hash map for O(1)-expected key lookup with a doubly linked list for O(1) recency updates. The list alone cannot provide O(1) lookup by key; the map supplies that capability.
+
+## 9. Practice and assessment
+
+**Recall:** Define head, tail, node, next reference, and null terminator. Explain why a linked list is not necessarily stored contiguously.
+
+**Trace:** Starting with 10 → 20 → 30, prepend 5, insert 25 after 20, delete 10, then reverse. Record head, tail, size, and every changed next reference.
+
+**Derive:** Prove that the iterative reversal loop preserves the partition between the reversed prefix and unprocessed suffix. Derive the exact number of link rewrites.
+
+**Implement:** Build singly and doubly linked lists. Test empty, singleton, duplicate values, deleting head/tail/missing values, inserting after missing anchors, repeated reversal, and transitions between empty and non-empty states.
+
+**Defend:** Compare array, singly linked, and doubly linked representations for (a) indexed reads, (b) frequent middle insertions with known node handles, and (c) an LRU cache. State which operation dominates each choice.
+
+## Further reading
+
+- Cormen, Leiserson, Rivest, and Stein, *Introduction to Algorithms*, Data Structures chapter.
+- Open Data Structures, Pat Morin, Linked Lists: https://opendatastructures.org/
+- MIT OpenCourseWare 6.006, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+
+## Circular representations and safe mutation
+
+A circular singly linked list has its final node point back to the head. A circular doubly linked list maintains both forward and backward links, including the wraparound relationship. A sentinel node can remove special cases at the head and tail, but it changes the representation invariant and must be treated consistently.
+
+For a circular singly linked list with a tail pointer, the head is `tail->next`. Appending can be (O(1)): link the new node after the tail, point it to the old head, then advance the tail. In a circular doubly linked list, insertion between nodes (a) and (b) must update all four relationships: (a.next), (b.prev), (new.prev), and (new.next). Updating only the forward links leaves a structurally inconsistent list.
+
+In C, mutation order matters. Save the successor before freeing a node; never dereference a pointer after `free`; never free the same allocation twice; and ensure every allocated node is reachable from the owning list or deliberately released. A lost link can leak an entire suffix. A dangling link can turn a later traversal into undefined behaviour.
+
+**Additional invariant checks:** an empty circular list has either a null tail or a self-linked sentinel, depending on the chosen representation; a one-node circular list links to itself; and in a circular doubly linked list, `node->next->prev == node` and `node->prev->next == node` for every node.
+
+## The List ADT and an array-backed implementation
+
+The List ADT describes an ordered sequence independently of storage. Its common operations are create, length, retrieve by index, search by value, insert at an index, remove at an index, and append. Define the index convention explicitly: for a zero-based list of length (n), valid element indices are (0\) through (n-1), while insertion positions may include (n).
+
+An array-backed list stores a logical length separately from allocated capacity. Reading an element by index is (O(1)); inserting or removing near the front requires shifting a suffix and is (O(n)). Appending is amortized (O(1)) when the backing array grows geometrically, but a resize operation itself copies (O(n)) elements. A linked list avoids suffix shifting when the insertion node is already known, but finding the (i)-th element still requires (O(n)) traversal.
+
+The representation invariant is (0 \le length \le capacity). Every valid index must refer to an initialised element, and removal must reduce the logical length without leaving the removed value reachable as part of the sequence.

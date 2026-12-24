@@ -1,0 +1,97 @@
+# Graph Representations
+
+A graph is an abstract model. A program needs a concrete representation that makes its important operations efficient. The three foundational choices are adjacency lists, adjacency matrices, and edge lists. None is universally best.
+
+## 1. Representation contract
+
+Let V be the number of vertices and E the number of edges. A representation must preserve enough information to answer the operations the application needs: test adjacency, enumerate neighbours, enumerate edges, add or remove relationships, and retrieve weights when present. Assign stable vertex identifiers and map them to dense indices for array-backed storage. Never assume external IDs are dense integers.
+
+## 2. Adjacency lists
+
+An adjacency list stores, for each vertex, its outgoing neighbours. An undirected edge is stored in both endpoint lists; a directed edge is stored only in the source list. Weighted graphs store a neighbour plus weight and often an edge identifier.
+
+Space is O(V+E). Enumerating neighbours of u costs O(deg(u)). Enumerating all edges costs O(V+E), with care not to report undirected edges twice. Testing one edge costs O(deg(u)) with an unsorted list, or expected O(1) with a suitable neighbour set at additional memory cost.
+
+Adjacency lists are usually a strong default for sparse graphs and traversal algorithms because they visit only existing edges.
+
+## 3. Adjacency matrix
+
+An adjacency matrix is a V by V table. Entry A[u][v] indicates whether an edge exists, or stores its weight / an absence sentinel. For an undirected graph the matrix is symmetric; for a directed graph it need not be.
+
+Space is O(V²). Adjacency testing is O(1), but enumerating all neighbours of one vertex costs O(V), even when the vertex has very few neighbours. Iterating all possible pairs costs O(V²).
+
+Matrices can be appropriate for dense graphs, frequent adjacency queries, or algorithms whose state is naturally a pairwise table. They are wasteful for huge sparse graphs.
+
+## 4. Edge list
+
+An edge list stores each edge as a record (source, target, weight?). Space is O(V+E) when the vertex set is stored separately. Enumerating edges is O(E). Finding all neighbours or testing one edge generally requires scanning or an auxiliary index.
+
+Edge lists are useful when an algorithm repeatedly processes edges globally, such as sorting edges for Kruskal's minimum spanning tree algorithm. They are also convenient for interchange formats and input parsing.
+
+## 5. Compare the operations
+
+| Operation | Adjacency list | Adjacency matrix | Edge list |
+|---|---:|---:|---:|
+| Space | O(V+E) | O(V²) | O(V+E) |
+| Enumerate neighbours of u | O(deg(u)) | O(V) | O(E) |
+| Test edge (u,v) | O(deg(u)) typical | O(1) | O(E) |
+| Enumerate all edges | O(V+E) | O(V²) scan | O(E) |
+
+These bounds describe common implementations, not every indexed or specialised variant. For an undirected adjacency list, storing both directions makes neighbour traversal direct but duplicates each edge reference.
+
+## 6. Worked example
+
+Take vertices A, B, C, D and undirected edges A-B, A-C, C-D.
+
+Adjacency lists:
+- A: B, C
+- B: A
+- C: A, D
+- D: C
+
+The matrix, in vertex order A, B, C, D:
+
+|   | A | B | C | D |
+|---|---:|---:|---:|---:|
+| A | 0 | 1 | 1 | 0 |
+| B | 1 | 0 | 0 | 0 |
+| C | 1 | 0 | 0 | 1 |
+| D | 0 | 0 | 1 | 0 |
+
+The edge list contains (A,B), (A,C), (C,D). Notice that the matrix has 16 cells although only 3 relationships exist.
+
+## 7. Engineering choices and failure modes
+
+A dependency analyser that frequently enumerates each service's dependencies is naturally served by adjacency lists. A dense all-pairs relation may justify a matrix. A batch pipeline that sorts every relationship by cost may prefer an edge list. Large systems sometimes keep multiple indexes, increasing update and consistency complexity.
+
+Common mistakes:
+- Allocating a matrix for millions of vertices and few edges.
+- Forgetting the reverse adjacency entry for an undirected edge.
+- Inserting a reverse edge into a directed graph.
+- Counting every undirected edge twice in reports.
+- Using vertex labels directly as array offsets without a validated mapping.
+- Claiming O(1) edge lookup for an unsorted adjacency list.
+
+## 8. Practice and mastery
+
+**Recall:** State the space and neighbour-enumeration costs of all three representations.
+
+**Trace:** Convert a directed weighted graph into an adjacency list, matrix, and edge list without adding reverse edges.
+
+**Derive:** Explain why a matrix has quadratic storage even when the graph is sparse.
+
+**Implement:** Build adjacency lists from an edge list, validating duplicate vertex IDs and unknown endpoints.
+
+**Defend:** Choose a representation for a sparse social graph, a dense compatibility matrix, and a batch edge-sorting workload.
+
+## Further reading
+
+- Princeton Algorithms, Graph representations: https://algs4.cs.princeton.edu/41graph/
+- MIT OpenCourseWare 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/
+- Cormen et al., *Introduction to Algorithms*, graph representations.
+
+## Implementing graph representations in C
+
+An adjacency matrix can be represented as a two-dimensional array. It gives (O(1)) edge-existence checks but uses (O(V^2)) storage, even for sparse graphs. An adjacency list can use an array of vertex-head pointers, with each head referencing a linked list of outgoing neighbours; it uses (O(V+E)) storage and is usually preferable for sparse graphs. An edge list stores endpoint pairs (and optional weights), which is convenient for algorithms that process every edge.
+
+For an undirected graph, each edge ((u,v)) normally appears in both adjacency lists. For a directed graph, it appears only in the source vertex's outgoing list. Be explicit about whether a self-loop is stored once or twice and whether parallel edges are allowed. These representation choices affect degree counts and traversal behaviour.
