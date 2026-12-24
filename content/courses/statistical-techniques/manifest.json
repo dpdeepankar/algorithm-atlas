@@ -57,7 +57,7 @@
       "domainId": "stat-domain-foundations",
       "slug": "unit-01-descriptive-statistics",
       "title": "Unit 1: Descriptive Statistics",
-      "description": "Learn to turn raw information into useful summaries. Start by identifying what was measured and organising values into frequency tables. Then find a typical value with the mean, median or mode, and measure consistency with range, quartiles, variance, standard deviation and coefficient of variation. For histograms with unequal class widths, use frequency density to compare classes fairly. Each lesson uses everyday examples and shows calculations step by step.",
+      "description": "Learn to turn raw information into useful summaries. Start by identifying what was measured and organising values into frequency tables. Then find a typical value with the mean, median or mode, and measure consistency with range, quartiles, variance, standard deviation and coefficient of variation. For histograms with unequal class widths, use frequency densities to compare classes fairly. Each lesson uses everyday examples and shows calculations step by step.",
       "sequence": 1,
       "level": "Foundation",
       "topicLabels": [
