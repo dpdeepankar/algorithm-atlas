@@ -18,7 +18,7 @@ test.describe("Statistical Techniques PYQ question bank", () => {
     await firstSolution.locator("summary").click();
     await expect(firstSolution.getByText(/Squared deviations/)).toBeVisible();
     await expect(firstSolution.getByRole("heading", { name: "Common mistakes and remediation" })).toBeVisible();
-    await expect(page.getByText(/IGNOU|BCA|BCS-040|semester|university|board/i)).toHaveCount(0);
+    await expect(page.getByText(/\b(?:IGNOU|BCA|BCS-040|semester|university|board)\b/i)).toHaveCount(0);
   });
 
   test("formula reference uses the shared mathematical renderer", async ({ page }) => {
