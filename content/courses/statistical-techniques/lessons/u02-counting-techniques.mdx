@@ -6,7 +6,7 @@ Counting methods make finite probability problems manageable. The core principle
 
 If a process has (a) choices for stage one and (b) choices for stage two, and every first-stage choice can be paired with every second-stage choice, there are (ab) combined outcomes.
 
-Example: 3 shirts and 2 trousers produce (3\times2=6) outfits. If later choices depend on earlier choices, count the actual branches rather than multiplying fixed counts blindly.
+Example: 3 shirts and 2 trousers produce \(3\times2=6\) outfits. If later choices depend on earlier choices, count the actual branches rather than multiplying fixed counts blindly.
 
 ## 2. Permutations: order matters
 
@@ -18,7 +18,7 @@ The number of ordered selections of (r) distinct objects from (n) is
 
 For arranging all (n) distinct objects, there are (n!) arrangements.
 
-Example: assign president, secretary and treasurer from 8 people. Roles differ, so order matters: (8P3=8\times7\times6=336).
+Example: assign president, secretary and treasurer from 8 people. Roles differ, so order matters: \(8P3=8\times7\times6=336\).
 
 ## 3. Combinations: order does not matter
 
@@ -30,11 +30,11 @@ The number of unordered selections of (r) distinct objects from (n) is
 
 Example: select a 3-person committee from 8 people. The same three people form the same committee in any order, so (8C3=56).
 
-The relationship is (nP_r=nC_r\times r!): choose the group, then arrange it.
+The relationship is \(nP_r=nC_r\times r!\): choose the group, then arrange it.
 
 ## 4. Counting with restrictions
 
-Example: A 5-card hand is selected from 52 cards. The total number of hands is (52C5). The number of hands containing exactly two aces is (4C2\times48C3): choose two of four aces and three of the 48 non-aces. Probability is favourable hands divided by total hands, assuming every 5-card hand is equally likely.
+Example: A 5-card hand is selected from 52 cards. The total number of hands is (52C5). The number of hands containing exactly two aces is \(4C2\times48C3\): choose two of four aces and three of the 48 non-aces. Probability is favourable hands divided by total hands, assuming every 5-card hand is equally likely.
 
 For arrangements with repeated objects, divide by factorials of repeat counts. For example, the number of distinct arrangements of the letters in LEVEL is (5!/(2!2!)=30), because L and E each repeat twice.
 

@@ -2,21 +2,21 @@
 
 ## 1. Continuous uniform distribution
 
-For (X\sim U(a,b)), every equal-length subinterval has equal probability. The density is (1/(b-a)) between a and b.
+For \(X\sim U(a,b)\), every equal-length subinterval has equal probability. The density is (1/(b-a)) between a and b.
 
 \[
 P(c\le X\le d)=\frac{d-c}{b-a},\quad a\le c\le d\le b.
 \]
 
-Mean (=(a+b)/2); variance (=(b-a)^2/12).
+Mean (=(a+b)/2); variance \(=(b-a)^2/12\).
 
-**Worked example.** A bus arrival delay is modelled uniformly from 0 to 12 minutes. Probability delay is between 3 and 8 minutes is ((8-3)/(12-0)=5/12\approx0.4167). Probability delay exceeds 9 minutes is (3/12=0.25).
+**Worked example.** A bus arrival delay is modelled uniformly from 0 to 12 minutes. Probability delay is between 3 and 8 minutes is \((8-3)/(12-0)=5/12\approx0.4167\). Probability delay exceeds 9 minutes is (3/12=0.25).
 
 Check bounds. An interval extending outside [a,b] must be clipped to the support; an interval outside has probability zero.
 
 ## 2. Normal distribution
 
-A normal variable (X\sim N(\mu,\sigma^2)) is symmetric, bell-shaped and fully specified by mean (mu) and variance (sigma^2). The standard deviation is (sigma), not (sigma^2).
+A normal variable \(X\sim N(\mu,\sigma^2)\) is symmetric, bell-shaped and fully specified by mean (mu) and variance \(sigma^2\). The standard deviation is (sigma), not \(sigma^2\).
 
 Standardise:
 
@@ -26,25 +26,25 @@ Z=\frac{X-\mu}{\sigma}\sim N(0,1).
 
 A z-score tells how many standard deviations an observation lies above or below the mean.
 
-**Worked example.** Product fill volume is normally distributed with mean 500 ml and SD 10 ml. For 520 ml, (z=(520-500)/10=2). Thus the observation is two SDs above the mean. If a standard normal table gives (Phi(2)=0.9772), then (P(X\le520)=0.9772), and (P(X>520)=1-0.9772=0.0228).
+**Worked example.** Product fill volume is normally distributed with mean 500 ml and SD 10 ml. For 520 ml, (z=(520-500)/10=2). Thus the observation is two SDs above the mean. If a standard normal table gives (Phi(2)=0.9772), then \(P(X\le520)=0.9772\), and (P(X>520)=1-0.9772=0.0228).
 
 ## 3. Tail and interval calculations
 
-Let (Phi(z)=P(Z\le z)). Then:
-- Left tail: (P(Z\le z)=\Phi(z)).
-- Right tail: (P(Z>z)=1-\Phi(z)).
-- Between: (P(a<Z<b)=\Phi(b)-\Phi(a)).
-- Symmetry: (Phi(-z)=1-\Phi(z)).
+Let \(Phi(z)=P(Z\le z)\). Then:
+- Left tail: \(P(Z\le z)=\Phi(z)\).
+- Right tail: \(P(Z>z)=1-\Phi(z)\).
+- Between: \(P(a<Z<b)=\Phi(b)-\Phi(a)\).
+- Symmetry: \(Phi(-z)=1-\Phi(z)\).
 
 For raw X, standardise both endpoints before using the table.
 
-**Worked example.** For the same fill-volume model, (P(490<X<515)) uses z-scores -1 and 1.5. Probability (=\Phi(1.5)-\Phi(-1)=0.9332-0.1587=0.7745).
+**Worked example.** For the same fill-volume model, (P(490<X<515)) uses z-scores -1 and 1.5. Probability \(=\Phi(1.5)-\Phi(-1)=0.9332-0.1587=0.7745\).
 
 ## 4. Approximation and assumptions
 
 The 68–95–99.7 rule says roughly 68%, 95% and 99.7% lie within 1, 2 and 3 SDs of the mean. These are approximations. A normal model may be poor for bounded, heavily skewed or multimodal data.
 
-Continuity correction is used when a discrete count is approximated by a continuous normal distribution. For example, (P(X\le k)) is approximated using a boundary (k+0.5), with the suitability of the approximation checked first.
+Continuity correction is used when a discrete count is approximated by a continuous normal distribution. For example, \(P(X\le k)\) is approximated using a boundary (k+0.5), with the suitability of the approximation checked first.
 
 ## Common errors
 

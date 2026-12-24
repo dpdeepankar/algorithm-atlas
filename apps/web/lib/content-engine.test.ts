@@ -200,3 +200,58 @@ describe("Statistical Techniques core lesson publication contract", () => {
     }
   });
 });
+
+
+describe("Statistical Techniques lesson presentation contract", () => {
+  it("keeps every learner-facing lesson summary as prose rather than a Markdown heading", () => {
+    for (const lesson of statisticalTechniquesManifest.lessons) {
+      expect(lesson.summary.trim(), lesson.id).not.toMatch(/^#+\s/);
+      expect(lesson.summary.trim().length, lesson.id).toBeGreaterThan(20);
+    }
+  });
+
+  it("delimits inline mathematical notation in early lessons for MathJax", () => {
+    const examples = [
+      ["u01-data-and-frequency-distributions.mdx", "\\(f_i\\)"],
+      ["u01-measures-of-central-tendency.mdx", "\\(x_1,\\ldots,x_n\\)"],
+      ["u02-sample-spaces-and-event-algebra.mdx", "\\(A\\cup B\\)"],
+      ["u02-conditional-probability-and-independence.mdx", "\\(P(B\\mid A)\\)"],
+      ["u03-random-variables-expectation.mdx", "\\(E(X^2)\\)"],
+      ["u03-binomial-and-poisson-distributions.mdx", "\\(\\lambda\\)"],
+      ["u03-uniform-and-normal-distributions.mdx", "\\(X\\sim N(\\mu,\\sigma^2)\\)"],
+    ] as const;
+
+    for (const [filename, expression] of examples) {
+      const lessonPath = resolve(process.cwd(), `../../content/courses/statistical-techniques/lessons/${filename}`);
+      const source = readFileSync(lessonPath, "utf8");
+      expect(source, filename).toContain(expression);
+    }
+  });
+});
+
+
+describe("Statistical Techniques math delimiter integrity", () => {
+  it("keeps inline math delimiters balanced and non-nested in every lesson", () => {
+    const registry = buildCurriculumRegistry(statisticalTechniquesManifest);
+    for (const lesson of registry.lessons) {
+      const lessonPath = resolve(process.cwd(), "../../content", lesson.contentPath);
+      const source = readFileSync(lessonPath, "utf8");
+      let inCode = false;
+      for (const [lineIndex, line] of source.split(/\r?\n/).entries()) {
+        if (line.slice(0, 3) === String.fromCharCode(96, 96, 96)) { inCode = !inCode; continue; }
+        if (inCode) continue;
+        let inlineOpen = false;
+        for (const token of line.matchAll(/\\\(|\\\)/g)) {
+          if (token[0] === "\\(") {
+            expect(inlineOpen, lesson.id + ":" + (lineIndex + 1) + " nested").toBe(false);
+            inlineOpen = true;
+          } else {
+            expect(inlineOpen, lesson.id + ":" + (lineIndex + 1) + " unmatched close").toBe(true);
+            inlineOpen = false;
+          }
+        }
+        expect(inlineOpen, lesson.id + ":" + (lineIndex + 1) + " unmatched open").toBe(false);
+      }
+    }
+  });
+});

@@ -26,6 +26,13 @@ test.describe("Statistical Techniques PYQ question bank", () => {
     await expect(page.locator("mjx-container").first()).toBeVisible({ timeout: 15000 });
   });
 
+
+  test("renders inline mathematics inside a detailed lesson", async ({ page }) => {
+    await page.goto("/learn/statistical-techniques/unit-01-descriptive-statistics/u01-data-and-frequency-distributions");
+    await expect(page.getByRole("heading", { level: 1, name: "Data, Variables and Frequency Distributions" })).toBeVisible();
+    await expect(page.locator(".lesson-prose mjx-container").first()).toBeVisible({ timeout: 15000 });
+  });
+
   test("question bank remains usable at a narrow viewport", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/courses/statistical-techniques/question-bank");

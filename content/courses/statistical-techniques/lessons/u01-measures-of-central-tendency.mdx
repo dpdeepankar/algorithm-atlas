@@ -4,13 +4,13 @@ A measure of centre gives a compact description of a distribution's typical loca
 
 ## 1. Arithmetic mean
 
-For observations (x_1,\ldots,x_n), the sample mean is
+For observations \(x_1,\ldots,x_n\), the sample mean is
 
 \[
 \bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}.
 \]
 
-For a frequency table with values (x_i) and frequencies (f_i),
+For a frequency table with values \(x_i\) and frequencies \(f_i\),
 
 \[
 \bar{x}=\frac{\sum f_ix_i}{\sum f_i}.
@@ -18,9 +18,9 @@ For a frequency table with values (x_i) and frequencies (f_i),
 
 The mean uses every value and is algebraically useful. It is sensitive to extreme observations.
 
-**Worked example.** Values are 4, 5, 5, 6, 10. Sum (=30), (n=5), so (\(\bar{x}\)=30/5=6). If 10 were a data-entry error and should be 100, the mean becomes 24. This sensitivity is a diagnostic, not a defect: the mean reflects the numerical magnitude of all observations.
+**Worked example.** Values are 4, 5, 5, 6, 10. Sum (=30), (n=5), so \(\bar{x}=30/5=6\). If 10 were a data-entry error and should be 100, the mean becomes 24. This sensitivity is a diagnostic, not a defect: the mean reflects the numerical magnitude of all observations.
 
-For grouped data, replace each observation by its class midpoint (m_i):
+For grouped data, replace each observation by its class midpoint \(m_i\):
 
 \[
 \bar{x}_{g}=\frac{\sum f_im_i}{N},\quad N=\sum f_i.
@@ -47,7 +47,7 @@ For grouped continuous data, estimate the median by locating the class containin
 
 where (L) is the lower boundary of the median class, (C) is cumulative frequency before that class, (f) is its frequency, and (h) is class width. This assumes observations are approximately uniformly distributed within the median class.
 
-**Worked example.** Classes 0–10, 10–20, 20–30 have frequencies 4, 8, 8. (N=20), so (N/2=10). Cumulative frequencies are 4, 12, 20, so the median class is 10–20. With (L=10,C=4,f=8,h=10): median (=10+[(10-4)/8]\times10=17.5).
+**Worked example.** Classes 0–10, 10–20, 20–30 have frequencies 4, 8, 8. (N=20), so (N/2=10). Cumulative frequencies are 4, 12, 20, so the median class is 10–20. With (L=10,C=4,f=8,h=10): median \(=10+[(10-4)/8]\times10=17.5\).
 
 ## 3. Mode
 
@@ -59,7 +59,7 @@ For grouped data, the modal class has the largest frequency. A common interpolat
 \text{Mode}=L+\frac{f_1-f_0}{2f_1-f_0-f_2}h,
 \]
 
-where (f_1) is modal-class frequency, (f_0) preceding frequency and (f_2) following frequency. The formula assumes a smooth local shape; do not treat it as an exact raw-data value.
+where \(f_1\) is modal-class frequency, \(f_0\) preceding frequency and \(f_2\) following frequency. The formula assumes a smooth local shape; do not treat it as an exact raw-data value.
 
 ## 4. Comparing centre measures
 
@@ -75,7 +75,7 @@ These are tendencies, not universal laws for every finite dataset.
 ## Common errors
 
 - Finding the median before sorting.
-- Using (n) rather than (sum f_i) in a frequency-table denominator.
+- Using (n) rather than \(sum f_i\) in a frequency-table denominator.
 - Applying grouped interpolation with class limits instead of boundaries.
 - Reporting a grouped estimate with unjustified precision.
 - Assuming every dataset has exactly one mode.
