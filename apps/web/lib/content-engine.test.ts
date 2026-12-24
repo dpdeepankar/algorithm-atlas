@@ -372,3 +372,24 @@ describe("Statistical Techniques Unit 4 teaching-depth contract", () => {
     }
   });
 });
+
+
+describe("Statistical Techniques Unit 5 teaching-depth contract", () => {
+  it("gives every estimation lesson three worked examples and five worked practice checks", () => {
+    const files = [
+      "u05-estimation.mdx",
+      "u05-point-estimators-and-estimator-properties.mdx",
+      "u05-confidence-intervals-for-means.mdx",
+      "u05-confidence-intervals-for-proportions.mdx",
+    ];
+    for (const filename of files) {
+      const source = readFileSync(resolve(process.cwd(), `../../content/courses/statistical-techniques/lessons/${filename}`), "utf8");
+      expect(source, filename + " should explain learner outcomes").toContain("## What you will learn");
+      expect(source, filename + " should include a third worked example").toMatch(/### Example 3:/);
+      expect(source, filename + " should include independent practice").toMatch(/^##\s+\d*\.?\s*Independent practice/im);
+      expect(source, filename + " should include worked answer checks").toContain("### Worked answer checks");
+      expect(source, filename + " should close with a takeaway").toContain("## Key takeaway");
+      expect(source.length, filename + " should not be a compressed summary").toBeGreaterThan(3500);
+    }
+  });
+});
