@@ -1,63 +1,122 @@
 # Counting Techniques for Probability
 
-Counting methods make finite probability problems manageable. The core principle is to count favourable outcomes and total outcomes under the same definition of an outcome.
+Some probability questions have too many outcomes to list one by one. Counting techniques let us count them without writing every possibility. The important decision is whether order matters and whether choices can be repeated.
 
-## 1. Multiplication principle
+## What you will learn
 
-If a process has (a) choices for stage one and (b) choices for stage two, and every first-stage choice can be paired with every second-stage choice, there are (ab) combined outcomes.
+You will use the multiplication principle, calculate permutations and combinations, handle repeated objects, and build a probability from favourable and total counts.
 
-Example: 3 shirts and 2 trousers produce \(3\times2=6\) outfits. If later choices depend on earlier choices, count the actual branches rather than multiplying fixed counts blindly.
+## 1. The multiplication principle
+
+If a process has stages, and each stage has a known number of available choices, multiply the choices along each complete path. If stage two has a different number of choices depending on stage one, use the actual branch counts rather than blindly multiplying one fixed number.
+
+For example, 3 shirts and 2 pairs of trousers create 3 × 2 = 6 outfits.
 
 ## 2. Permutations: order matters
 
-The number of ordered selections of (r) distinct objects from (n) is
+A **permutation** is an arrangement where changing the order creates a different result. Assigning a chairperson, secretary and treasurer is a permutation because the roles differ.
+
+For selecting and arranging r distinct objects from n distinct objects:
 
 \[
-{}^nP_r=\frac{n!}{(n-r)!}.
+{}^nP_r=\frac{n!}{(n-r)!}
 \]
 
-For arranging all (n) distinct objects, there are (n!) arrangements.
-
-Example: assign president, secretary and treasurer from 8 people. Roles differ, so order matters: \(8P3=8\times7\times6=336\).
+The exclamation mark means factorial: n! = n × (n−1) × ... × 2 × 1, and 0! = 1. Here n is the number available and r is the number placed in ordered positions.
 
 ## 3. Combinations: order does not matter
 
-The number of unordered selections of (r) distinct objects from (n) is
+A **combination** is a selection where the order does not create a new group. A three-person committee is the same committee regardless of the order in which its members are named.
 
 \[
-{n\choose r}=\frac{n!}{r!(n-r)!}.
+{n\choose r}=\frac{n!}{r!(n-r)!}
 \]
 
-Example: select a 3-person committee from 8 people. The same three people form the same committee in any order, so (8C3=56).
+The denominator removes the r! different arrangements of the same selected group. This is why combinations are smaller than permutations when r is greater than one.
 
-The relationship is \(nP_r=nC_r\times r!\): choose the group, then arrange it.
+The relationship is nPᵣ = nCᵣ × r!: choose the group, then arrange its members.
 
-## 4. Counting with restrictions
+## 4. Worked examples
 
-Example: A 5-card hand is selected from 52 cards. The total number of hands is (52C5). The number of hands containing exactly two aces is \(4C2\times48C3\): choose two of four aces and three of the 48 non-aces. Probability is favourable hands divided by total hands, assuming every 5-card hand is equally likely.
+### Example 1: A short access code
 
-For arrangements with repeated objects, divide by factorials of repeat counts. For example, the number of distinct arrangements of the letters in LEVEL is (5!/(2!2!)=30), because L and E each repeat twice.
+A code has two positions. Each position can contain any digit from 0 to 9, and repetition is allowed. How many codes exist?
 
-## 5. Model checks
+1. There are 10 choices for the first position.
+2. Repetition is allowed, so there are still 10 choices for the second position.
+3. Total = 10 × 10 = 100 codes.
 
-- Does order matter? Use permutation if yes, combination if no.
-- Are selections with or without replacement?
-- Are objects distinguishable?
-- Are all outcomes equally likely?
-- Does a restriction change the total sample space or only favourable count?
+**Meaning:** There are 100 possible codes, from 00 through 99. If the first position could not be zero, the count would instead be 9 × 10 = 90.
 
-## Common errors
+### Example 2: Selecting a project team
 
-- Using permutations for committees.
-- Using combinations for assigning distinct roles.
-- Counting the same arrangement multiple times when objects repeat.
-- Assuming all counted outcomes have equal probability.
-- Forgetting that sequential draws without replacement change available choices.
+Choose a four-person team from ten engineers. Roles are not assigned, so order does not matter.
 
-## Independent practice
+1. Use a combination with n = 10 and r = 4.
+2. 10C4 = 10! / (4! × 6!).
+3. Cancel 6!: (10 × 9 × 8 × 7) / (4 × 3 × 2 × 1).
+4. Numerator = 5040; denominator = 24.
+5. Total = 5040/24 = 210 teams.
 
-1. Count ordered 4-digit codes with no repeated digit from 0–9, allowing a leading zero.
-2. Select a 4-person team from 10 people.
-3. Arrange the letters of STATISTICS, accounting for repeated letters.
-4. From 5 red and 7 blue balls, count 3-ball selections with exactly 2 red.
-5. Explain why a random 5-card hand uses combinations rather than permutations.
+**Meaning:** There are 210 different four-person teams. Listing the same four people in another order does not create a new team.
+
+### Example 3: A restricted card hand
+
+A five-card hand is drawn from a standard 52-card deck. Find the probability of exactly two aces.
+
+1. A hand is unordered, so use combinations.
+2. Choose two of the four aces: 4C2 = (4 × 3)/(2 × 1) = 6.
+3. Choose three of the 48 non-aces: 48C3 = (48 × 47 × 46)/(3 × 2 × 1) = 17,296.
+4. Favourable hands = 6 × 17,296 = 103,776.
+5. Total five-card hands = 52C5 = 2,598,960.
+6. Probability = 103,776/2,598,960 ≈ 0.03993, or about 3.993%.
+
+**Meaning:** About 4 in 100 five-card hands contain exactly two aces. This assumes the deck is standard and every five-card hand is equally likely.
+
+## 5. Repeated objects and restrictions
+
+When objects repeat, dividing by the factorial of each repeat count removes duplicate arrangements. For the word LEVEL, there are five letters, with L repeated twice and E repeated twice. Distinct arrangements = 5!/(2! × 2!) = 120/4 = 30.
+
+For selections without replacement, the number of available choices falls after each selection. For selections with replacement, the same object may be selected again. Read the question carefully; that small phrase changes the count.
+
+## 6. How to choose the method
+
+Ask these questions in order:
+
+1. Is the process made of stages? Multiply the valid choices at each stage.
+2. Does changing order create a different result? If yes, use permutations.
+3. Is only the selected group important? If yes, use combinations.
+4. Can an object be selected more than once? Adjust the choices for replacement.
+5. Are repeated objects indistinguishable? Divide out duplicate arrangements.
+6. Are all outcomes equally likely? Only then can a probability be calculated as favourable count divided by total count.
+
+Counting outcomes is not enough if those outcomes have unequal probabilities. In that case, use a probability model rather than a simple ratio of counts.
+
+## 7. Common mistakes
+
+- Using a permutation for a committee.
+- Using a combination for distinct job roles.
+- Forgetting whether repetition is allowed.
+- Treating a leading zero as invalid when the question defines a code that permits it.
+- Forgetting to divide for repeated identical objects.
+- Counting favourable outcomes under a different definition from total outcomes.
+
+## 8. Independent practice
+
+1. A three-character code uses digits 0–9, repetition allowed. How many codes are possible?
+2. Assign first, second and third place among eight runners. How many results are possible?
+3. Select three people from eight for a committee. How many committees are possible?
+4. How many distinct arrangements can be made from the letters in BANANA?
+5. A bag contains 5 red and 7 blue balls. How many unordered three-ball selections contain exactly two red balls?
+
+### Worked answer checks
+
+1. 10 × 10 × 10 = 1,000 codes.
+2. Order matters: 8P3 = 8 × 7 × 6 = 336.
+3. Order does not matter: 8C3 = (8 × 7 × 6)/(3 × 2 × 1) = 56.
+4. BANANA has six letters: A repeats three times and N repeats twice. Distinct arrangements = 6!/(3! × 2!) = 720/12 = 60.
+5. Choose two of five red and one of seven blue: 5C2 × 7C1 = 10 × 7 = 70 selections.
+
+## Key takeaway
+
+Counting is a model of the process, not just a formula choice. Decide what makes two outcomes different, account for replacement and repetition, and keep the favourable and total counts consistent.
