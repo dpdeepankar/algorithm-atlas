@@ -1,28 +1,104 @@
-# Cluster and Multistage Sampling
+# Cluster and Multistage Sampling: Choose Groups, Then Choose People
 
-Cluster sampling divides a population into natural groups such as schools, villages or branches. Select clusters; then observe all units or a subsample within them. It reduces listing and travel costs when units are dispersed.
+A national service wants to estimate customer waiting time. It has a list of service centres, but building a list of every customer is expensive. Sampling centres first and customers second may make the survey practical. This is **cluster sampling**: select natural groups, then measure all or some members inside selected groups.
 
-## Cluster versus stratified sampling
-Stratified sampling draws from every stratum. Cluster sampling selects only some clusters. In stratification, within-stratum similarity can improve precision. In cluster sampling, people within a cluster may be similar, reducing independent information per observation.
+## Learning outcomes
 
-## Stages
-One-stage cluster sampling selects clusters and observes every unit in them. Two-stage sampling selects clusters, then samples units inside selected clusters. Multistage sampling extends this hierarchy, e.g. states→districts→schools→students.
+You will identify sampling units and stages, distinguish clusters from strata, compare one-stage and two-stage designs, calculate a basic cluster estimate, and explain why people in the same cluster may provide less independent information.
 
-## Estimation and assumptions
-For equal-sized clusters selected with equal probability, an estimator may use the mean of sampled cluster means. Unequal sizes or unequal selection probabilities require design-specific weights and estimators. In two-stage sampling, estimate selected-cluster totals from within-cluster samples, then expand using first-stage probabilities. The exact variance formula depends on the design; state assumptions before using a shortcut.
+## A picture before the formula
 
-## Efficiency
-High within-cluster similarity can inflate variance relative to SRS. The design effect measures this inflation. More clusters with fewer observations per cluster can provide more independent information than a few large clusters, subject to field costs.
+A **cluster** is a natural group such as a school, village, hospital or branch. A **sampling unit** is the item selected at a particular stage. A **sampling frame** is the list used to select those items. Consider:
 
-## Example
-If a national student list is unavailable but a school list exists, select schools at stage one and students within each selected school at stage two. This is two-stage cluster sampling.
+`Country → districts → schools → students`
 
-## Common errors
-Calling stratified and cluster sampling the same; assuming selected clusters must be fully enumerated; ignoring unequal cluster sizes; assuming 100 people from one cluster equal 100 spread across many clusters.
+If districts are selected first, districts are first-stage units. If schools are then selected, schools are second-stage units. Students may be selected at a later stage. The people whose measurements are recorded are the elements.
 
-## Practice
-1. Contrast stratified and cluster sampling with a diagram.
-2. Identify stages in a state-district-school-student design.
-3. Distinguish one-stage and two-stage designs.
-4. Explain why intracluster similarity reduces effective information.
-5. Describe how unequal cluster sizes affect weighting.
+## Cluster sampling versus stratified sampling
+
+Both designs use groups, but the selection rule differs.
+
+| Feature | Stratified sampling | Cluster sampling |
+|---|---|---|
+| Groups | Sample from every stratum | Select only some clusters |
+| Main purpose | Represent important groups; sometimes improve precision | Reduce listing, travel or field cost |
+| Similarity | Similarity within strata can help precision | Similarity within clusters can reduce independent information |
+
+If households are sampled from every district, districts act as strata. If only some districts are selected and households are sampled inside them, districts act as clusters. A group is not automatically one or the other. Its role comes from the design.
+
+## One-stage, two-stage and multistage designs
+
+In **one-stage cluster sampling**, select clusters and measure every element in each selected cluster. Example: select five schools and survey every student in those schools.
+
+In **two-stage cluster sampling**, select clusters first, then select elements inside each selected cluster. Example: select five schools and randomly select 30 students in each.
+
+A **multistage design** adds more levels, such as states, districts, schools and students. Record the selection method and probability at every stage. Otherwise the estimator and uncertainty calculation cannot be reconstructed.
+
+## Three worked examples
+
+### 1. Tiny example: identify the stages
+
+A list contains 12 villages. Select 3 villages and survey every household in them.
+
+- First-stage units: villages.
+- No second-stage sample is drawn because every household in selected villages is measured.
+- This is one-stage cluster sampling.
+- If each selected village has 20 households, the observed count is (3(20)=60).
+
+The 60 households are not 60 independently selected villages. Their shared village matters when estimating uncertainty.
+
+### 2. Everyday example: survey service branches
+
+A company has 40 branches. It randomly selects 8 branches, then randomly selects 25 customers from each selected branch.
+
+The first-stage sampling fraction is (8/40=0.20). For branch (i), the second-stage fraction is (25/N_i), where (N_i) is the branch's customer count. The nominal sample size is (8(25)=200).
+
+This is a two-stage design. Second-stage fractions may differ across branches. If selection probabilities differ, a plain unweighted average may not represent all customers.
+
+### 3. More involved example: expand estimated cluster totals
+
+There are (M=20) schools. Four are selected by simple random sampling without replacement. Within each selected school, students are sampled and the school total is estimated from its sample mean.
+
+| School | Enrolment (N_i) | Sample mean | Estimated total (N_iar y_i) |
+|---|---:|---:|---:|
+| A | 100 | 70 | 7,000 |
+| B | 80 | 65 | 5,200 |
+| C | 120 | 75 | 9,000 |
+| D | 100 | 68 | 6,800 |
+| Total | 400 | | 28,000 |
+
+The sum 28,000 estimates the total across the four sampled schools, not all 20 schools. The first-stage expansion factor is (M/m=20/4=5).
+
+[
+hat T=\frac{M}{m}\sum_{i\in s}\hat t_i
+=5(28,000)=140,000
+]
+
+The estimated population total is 140,000. If the known student population is 2,000, the estimated mean is (140,000/2,000=70) per student.
+
+This expansion assumes equal-probability first-stage selection and valid estimated totals within sampled schools. Unequal selection probabilities require probability weights instead.
+
+## Assumptions and method choice
+
+Use cluster sampling when a list of groups is available but a complete list of individuals is costly or unavailable. One-stage sampling is suitable when every member of selected clusters can be measured. Two-stage sampling is useful when clusters are large and measuring everyone is too expensive.
+
+Do not use (M/m) just because clusters exist. The simple expansion requires equal first-stage selection probabilities. Unequal probabilities, replacement, nonresponse and unequal cluster sizes may require different estimators.
+
+## Common mistakes
+
+- Calling any grouped design cluster sampling.
+- Forgetting which unit is selected at each stage.
+- Treating people in the same cluster as independent by default.
+- Expanding with (M/m) when first-stage probabilities differ.
+- Confusing the number of clusters with the number of people measured.
+
+## Independent practice with worked answers
+
+1. **Select four hospitals and measure every patient. What design?** One-stage cluster sampling: hospitals are selected and all patients inside them are measured.
+2. **Select four hospitals, then 20 patients per hospital. What design?** Two-stage cluster sampling: hospitals first, patients second.
+3. **Why can clustering reduce cost?** Fieldwork can be concentrated in selected locations rather than scattered individuals.
+4. **Why may 100 people in one school provide less information than 100 across ten schools?** People in one school share conditions, so their outcomes may be correlated.
+5. **When is (M/m) expansion suitable?** When (m) clusters are selected by equal-probability simple random sampling from (M) clusters and their totals are estimated compatibly.
+6. **If every district is included and households are sampled in each, are districts clusters?** They act as strata because every district contributes a sample.
+
+**Takeaway:** Identify the unit selected at each stage. The design determines the estimator and uncertainty calculation.

@@ -1,27 +1,122 @@
-# Cluster and Multistage Sampling: Estimation, Weights and Design Effect
+# Cluster Sampling: Weights, Design Effect and Uncertainty
 
-## Cluster versus strata
-Stratified sampling draws from every stratum; cluster sampling selects only some clusters. Stratification often gains precision when units within strata are similar and strata differ. Clustering can reduce travel and frame costs, but units within clusters may be correlated.
+Two surveys can measure the same number of people and still have different precision. Surveying 200 people from two schools is not usually equivalent to surveying 200 people across 20 schools. People in one school share teachers, facilities and local conditions. Their similarity is called **intracluster correlation**.
 
-One-stage cluster sampling observes all elements in selected clusters. Two-stage sampling selects clusters, then samples elements inside them. Multistage designs add further levels such as state → district → school → student.
+## Learning outcomes
 
-## Two-stage estimation
-Suppose M clusters exist; select m by SRSWOR. Cluster i has N_i elements and within-cluster sample mean y-bar_i. Estimate its total as t-hat_i=N_i y-bar_i. Under equal-probability cluster selection, estimate population total as T-hat=(M/m) sum sampled t-hat_i. Divide by known population element count N for a mean.
+You will calculate multistage inclusion probabilities and base weights, expand totals under equal-probability cluster selection, calculate an approximate design effect and effective sample size, and explain the limits of these shortcuts.
 
-### Worked example
-M=20 schools; select m=4. Enrolments and sample means: (100,70),(80,65),(120,75),(100,68). Estimated cluster totals: 7000,5200,9000,6800; sum=28000. T-hat=(20/4)×28000=140000. If N=2000, estimated mean=70. Unequal cluster selection probabilities require probability weights, not M/m.
+## Why selection weights matter
 
-## Inclusion weights
-For multistage selection, overall inclusion probability is the product of conditional stage probabilities. Base weight is its reciprocal. Example: district .2, school conditional .5, student conditional .1 gives probability .01 and weight 100. Nonresponse and calibration adjustments are separate steps.
+At each stage, a unit has a chance of selection. When stage probabilities are conditional, the overall inclusion probability is their product:
 
-## Design effect
-For equal cluster size b and intracluster correlation rho, a common approximation is DEFF≈1+(b-1)rho. With b=20,rho=.10, DEFF≈2.9; effective sample size≈n/2.9. This is an approximation; unequal cluster sizes, weights and few clusters change the result. More clusters with fewer observations per cluster often provide more independent information.
+[
+\pi_i=\pi_{1i}\times\pi_{2i}\times\cdots\times\pi_{ki}
+]
 
-## Failure modes
-Do not treat clustered observations as independent, use M/m for unequal-probability designs, ignore cluster sizes, or report an SRS standard error for a complex design.
+The **base weight** is the reciprocal:
 
-## Practice
-1. Calculate two-stage expansion from supplied cluster totals.
-2. Calculate base weights from three stage probabilities.
-3. For b=15,rho=.08,n=600 calculate DEFF and effective n.
-4. Explain why more clusters may beat more respondents in the same clusters.
+[
+w_i=\frac{1}{\pi_i}
+]
+
+A small selection probability produces a large weight because the selected unit represents more population units. The base weight corrects for selection probability; it does not automatically correct nonresponse.
+
+## Three worked examples
+
+### 1. Tiny example: two stages
+
+A district is selected with probability 0.5. A school within it is selected with conditional probability 0.4.
+
+[
+\pi=0.5(0.4)=0.20,\qquad w=1/0.20=5
+]
+
+The base weight is 5 under this design. The second probability is conditional on the district being selected, so multiply the probabilities rather than add them.
+
+### 2. Everyday example: three-stage student survey
+
+A student has a 0.2 chance of being in a selected district, a 0.5 conditional chance of being in a selected school, and a 0.1 conditional chance of being selected within that school.
+
+[
+\pi=0.2(0.5)(0.1)=0.01
+]
+
+[
+w=1/0.01=100
+]
+
+The base weight is 100 before nonresponse or calibration adjustments. Those later adjustments need separate information and assumptions.
+
+### 3. More involved example: design effect
+
+A survey records (n=500) people. Average cluster size is (b=10), and estimated intracluster correlation is (ho=0.08).
+
+For approximately equal cluster sizes, a common planning approximation is:
+
+[
+DEFF\approx1+(b-1)\rho
+]
+
+Here (DEFF) is the design effect: variance under the actual design divided by variance under a simple random sample of the same nominal size.
+
+[
+DEFF\approx1+(10-1)(0.08)=1+0.72=1.72
+]
+
+Approximate effective sample size:
+
+[
+n_{eff}\approx\frac{n}{DEFF}=\frac{500}{1.72}\approx290.7
+]
+
+So 500 clustered observations provide roughly the same variance information as 291 independent observations under this approximation. This is not a claim that the other observations are useless. It describes the loss of independent information caused by similarity within clusters.
+
+## What intracluster correlation means
+
+The intracluster correlation (ho) describes how similar two observations from the same cluster are relative to total variation. A value near zero means little within-cluster similarity. A positive value means members of the same cluster tend to resemble one another.
+
+The approximation (1+(b-1)ho) assumes equal cluster sizes and a simplified correlation structure. Unequal sizes, unequal weights, few clusters and multiple stages can change the design effect. Use a design-aware variance estimator for final analysis.
+
+## Estimating a total in two stages
+
+If (M) clusters exist and (m) are selected by simple random sampling without replacement, estimate each selected cluster total from its within-cluster sample. Then:
+
+[
+\hat T=\frac{M}{m}\sum_{i\in s}\hat t_i
+]
+
+Here (hat t_i) is the estimated total for selected cluster (i). This expansion assumes equal first-stage selection probability. If probabilities differ, use inverse-probability weights.
+
+## Choosing the calculation
+
+| Situation | Suitable approach |
+|---|---|
+| Equal-probability cluster sample and estimated cluster totals | (M/m) expansion |
+| Unequal stage probabilities | Inverse-probability weights |
+| Early planning with roughly equal cluster sizes | Approximate design effect |
+| Final uncertainty for a complex survey | Design-specific variance estimator |
+
+Do not report an ordinary SRS standard error for a clustered design unless the design supports it. A correct point estimate with the wrong standard error is misleading.
+
+## Common mistakes and edge cases
+
+- Multiplying unconditional probabilities when a stage probability is conditional.
+- Treating base weights as nonresponse-adjusted weights.
+- Treating the design-effect approximation as exact.
+- Ignoring unequal cluster sizes.
+- Assuming many people means many independent clusters.
+- Applying (M/m) when cluster selection probabilities differ.
+
+If (ho=0), the approximation gives (DEFF=1). Positive correlation increases the design effect as cluster size grows. The approximation should not be extrapolated beyond its assumptions.
+
+## Independent practice with worked answers
+
+1. **Stage probabilities are 0.25 and 0.5. Find the base weight.** Overall probability (=0.125); weight (=1/0.125=8).
+2. **Three conditional probabilities are 0.5, 0.4 and 0.25. Find the inclusion probability.** (0.5(0.4)(0.25)=0.05).
+3. **For (b=6) and (ho=0.10), calculate DEFF.** (1+(6-1)(0.10)=1.5).
+4. **For (n=300) and DEFF 1.5, find effective sample size.** (300/1.5=200).
+5. **Why is (M/m) unsafe under unequal cluster probabilities?** It assumes equal first-stage chances. Unequal probabilities require weights based on the actual design.
+6. **Does a base weight automatically correct nonresponse?** No. It corrects selection probability only; nonresponse adjustment is separate.
+
+**Takeaway:** Cluster designs change how much independent information a sample contains. Calculate weights from the actual stages and use uncertainty methods that respect clustering.

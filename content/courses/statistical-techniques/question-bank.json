@@ -1487,6 +1487,111 @@
             "Do not treat the approximation as a universal variance estimator.",
             "State the assumptions behind the design-effect formula."
           ]
+        },
+        {
+          "id": "st-u14-q03",
+          "origin": "curriculum-extension",
+          "topic": "Two-stage cluster total expansion",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A population contains 30 clusters. Six are selected by simple random sampling. Their estimated totals are 120, 150, 90, 110, 130 and 100. Estimate the population total.",
+          "sourceRefs": [],
+          "answerSummary": "Estimated total = 3,500.",
+          "solutionSteps": [
+            "Add the six estimated totals: 120+150+90+110+130+100=700.",
+            "The first-stage expansion factor is M/m=30/6=5 because clusters were selected with equal probability.",
+            "Estimated population total=5×700=3,500.",
+            "This relies on equal-probability first-stage selection and valid estimated totals within sampled clusters."
+          ],
+          "remediation": [
+            "Sum cluster totals before applying the expansion factor.",
+            "Use M/m only for equal-probability first-stage selection.",
+            "Keep the cluster total and population total units consistent."
+          ]
+        },
+        {
+          "id": "st-u14-q04",
+          "origin": "curriculum-extension",
+          "topic": "Multistage inclusion probability and base weight",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A person has conditional selection probabilities 0.4 at the district stage, 0.5 at the school stage and 0.2 at the person stage. Find the overall inclusion probability and base weight.",
+          "sourceRefs": [],
+          "answerSummary": "Inclusion probability = 0.04; base weight = 25.",
+          "solutionSteps": [
+            "Multiply the conditional probabilities: 0.4×0.5×0.2=0.04.",
+            "The overall selection probability is 0.04, or 4%.",
+            "Take the reciprocal: 1/0.04=25.",
+            "The base weight represents selection only; it does not automatically adjust for nonresponse."
+          ],
+          "remediation": [
+            "Multiply conditional stage probabilities, not add them.",
+            "Take the reciprocal after finding the overall probability.",
+            "Do not confuse base weights with later nonresponse adjustments."
+          ]
+        },
+        {
+          "id": "st-u14-q05",
+          "origin": "curriculum-extension",
+          "topic": "Design effect and effective sample size",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A survey has 800 observations, average cluster size 16 and intracluster correlation 0.05. Using the equal-cluster approximation, calculate design effect and effective sample size.",
+          "sourceRefs": [],
+          "answerSummary": "DEFF = 1.75; effective sample size ≈ 457.",
+          "solutionSteps": [
+            "Use DEFF≈1+(b−1)ρ, with b=16 and ρ=0.05.",
+            "DEFF≈1+15×0.05=1.75.",
+            "Effective sample size≈800/1.75≈457.14.",
+            "Report approximately 457 independent-observation equivalents and state that this is an approximation."
+          ],
+          "remediation": [
+            "Subtract one from cluster size before multiplying by correlation.",
+            "Divide nominal sample size by design effect.",
+            "State the equal-cluster and simplified-correlation assumptions."
+          ]
+        },
+        {
+          "id": "st-u14-q06",
+          "origin": "curriculum-extension",
+          "topic": "Choosing cluster or stratified design",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A survey must report results for every region, but a complete household list is available only inside selected towns. Explain a possible multistage design and one limitation.",
+          "sourceRefs": [],
+          "answerSummary": "Regions can be strata, towns can be first-stage clusters within regions, and households can be sampled within selected towns; clustered uncertainty must be accounted for.",
+          "solutionSteps": [
+            "Create mutually exclusive and exhaustive regional strata because every region needs representation.",
+            "Select towns within each region as first-stage clusters.",
+            "Use household lists inside selected towns to sample households at a later stage.",
+            "Calculate weights from conditional stage probabilities and use a variance method reflecting the multistage design."
+          ],
+          "remediation": [
+            "Every stratum must be represented if the design is stratified by region.",
+            "Clusters are selected within strata; they are not the same thing as strata.",
+            "Do not use an SRS variance formula for the clustered design."
+          ]
+        },
+        {
+          "id": "st-u14-q07",
+          "origin": "curriculum-extension",
+          "topic": "Limits of design-effect approximation",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A study reports DEFF=2.4 using the equal-cluster approximation. Explain the meaning and name two reasons the approximation may be inaccurate.",
+          "sourceRefs": [],
+          "answerSummary": "The estimated variance is about 2.4 times the SRS variance for the same nominal sample size; unequal cluster sizes and complex weights can make the approximation inaccurate.",
+          "solutionSteps": [
+            "Design effect is the ratio of variance under the actual design to variance under SRS at the same nominal sample size.",
+            "A value of 2.4 indicates higher variance under the clustered design.",
+            "Unequal cluster sizes can change the relationship between average size and correlation.",
+            "Unequal weights, few clusters or multiple selection stages can also make the simple approximation inaccurate."
+          ],
+          "remediation": [
+            "Design effect is a variance ratio, not a sample-size multiplier to add.",
+            "Effective sample size is approximately nominal n divided by DEFF.",
+            "Use design-aware variance estimation for final analysis."
+          ]
         }
       ]
     }
