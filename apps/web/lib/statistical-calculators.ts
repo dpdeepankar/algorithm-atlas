@@ -24,16 +24,43 @@ function logCombination(n: number, r: number): number {
   return result;
 }
 
-function allocateInteger(total: number, weights: number[]): number[] {
-  const weightTotal = weights.reduce((sum, value) => sum + value, 0);
-  if (weightTotal <= 0) throw new RangeError("Allocation weights must have a positive total.");
-  const exact = weights.map((weight) => (total * weight) / weightTotal);
-  const allocated = exact.map(Math.floor);
-  const remainder = total - allocated.reduce((sum, value) => sum + value, 0);
-  const order = exact.map((value, index) => ({ index, fraction: value - allocated[index] }))
-    .sort((left, right) => right.fraction - left.fraction || left.index - right.index);
-  for (let index = 0; index < remainder; index += 1) allocated[order[index].index] += 1;
+function allocateInteger(total: number, weights: number[], capacities: number[]): number[] {
+  const allocated = weights.map(() => 0);
+  let remaining = total;
+  while (remaining > 0) {
+    const active = allocated.map((value, index) => index).filter((index) => valueAt(allocated, index) < capacities[index]);
+    if (active.length === 0) throw new RangeError("The requested allocation exceeds available stratum capacities.");
+    const activeWeightTotal = active.reduce((sum, index) => sum + weights[index], 0);
+    const effectiveWeights = activeWeightTotal > 0
+      ? weights
+      : weights.map((_, index) => Math.max(0, capacities[index] - allocated[index]));
+    const effectiveTotal = active.reduce((sum, index) => sum + effectiveWeights[index], 0);
+    if (effectiveTotal <= 0) throw new RangeError("Allocation weights must have a positive total.");
+    const exact = active.map((index) => ({ index, quota: remaining * effectiveWeights[index] / effectiveTotal }));
+    let allocatedThisRound = 0;
+    for (const item of exact) {
+      const available = capacities[item.index] - allocated[item.index];
+      const addition = Math.min(available, Math.floor(item.quota));
+      allocated[item.index] += addition;
+      allocatedThisRound += addition;
+    }
+    remaining -= allocatedThisRound;
+    if (remaining === 0) break;
+    const order = exact
+      .filter((item) => allocated[item.index] < capacities[item.index])
+      .sort((left, right) => (right.quota - Math.floor(right.quota)) - (left.quota - Math.floor(left.quota)) || left.index - right.index);
+    for (const item of order) {
+      if (remaining === 0) break;
+      allocated[item.index] += 1;
+      remaining -= 1;
+    }
+    if (allocatedThisRound === 0 && order.length === 0) throw new RangeError("Unable to distribute the requested sample within stratum capacities.");
+  }
   return allocated;
+}
+
+function valueAt(values: number[], index: number): number {
+  return values[index];
 }
 
 export function calculateSummaryStatistics(input: number[]): SummaryStatistics {
@@ -111,9 +138,9 @@ export function stratifiedSampleAllocation(populationSizes: number[], standardDe
   const populationTotal = sizes.reduce((sum, value) => sum + value, 0);
   integerAtLeast(sampleSize, 1, "Sample size");
   if (sampleSize > populationTotal) throw new RangeError("Sample size cannot exceed total population size.");
-  const proportional = allocateInteger(sampleSize, sizes);
+  const proportional = allocateInteger(sampleSize, sizes, sizes);
   const neymanWeights = sizes.map((size, index) => size * deviations[index]);
-  const neyman = neymanWeights.every((weight) => weight === 0) ? proportional : allocateInteger(sampleSize, neymanWeights);
+  const neyman = neymanWeights.every((weight) => weight === 0) ? proportional : allocateInteger(sampleSize, neymanWeights, sizes);
   return { proportional, neyman };
 }
 
