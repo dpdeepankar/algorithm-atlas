@@ -526,6 +526,34 @@
             "Expected cells are computed from marginal totals.",
             "Association does not establish causation."
           ]
+        },
+        {
+          "id": "st-u07-q03",
+          "origin": "pyq-derived",
+          "topic": "Chi-square test of independence",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A survey records whether a home is clean, fairly clean or dirty and whether the child's health is good or poor. The counts are: clean home (36 good, 24 poor), fairly clean (48 good, 12 poor), dirty (18 good, 30 poor). Test independence at the 5% level using χ² critical = 5.991 with 2 degrees of freedom.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 9
+            }
+          ],
+          "answerSummary": "χ² ≈ 20.214; reject independence at the 5% level.",
+          "solutionSteps": [
+            "H₀: home condition and child health category are independent. H₁: they are associated.",
+            "Row totals are 60, 60 and 48. Column totals are 102 and 66. Grand total N=168.",
+            "For each cell, expected count = (row total × column total)/168. The expected rows are approximately (36.429, 23.571), (36.429, 23.571) and (29.143, 18.857).",
+            "Compute χ²=Σ(O−E)²/E across all six cells. The contributions sum to approximately 20.214.",
+            "Degrees of freedom=(3−1)(2−1)=2. Since 20.214>5.991, reject H₀ at 5%. The sample shows evidence of an association; it does not establish causation.",
+            "All expected counts exceed 5, so the usual large-sample chi-square approximation is reasonable for this table."
+          ],
+          "remediation": [
+            "Calculate expected counts from row and column totals, not from observed cell values alone.",
+            "Use degrees of freedom (rows−1)(columns−1).",
+            "A significant association does not prove that one variable causes the other."
+          ]
         }
       ]
     },
