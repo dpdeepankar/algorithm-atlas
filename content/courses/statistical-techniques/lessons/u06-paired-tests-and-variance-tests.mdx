@@ -1,74 +1,105 @@
 # Paired Tests and Tests for a Population Variance
 
-Paired designs reduce nuisance variation by comparing related measurements. Variance tests answer a different question and rely strongly on distributional assumptions.
+A team measures each operator's performance before and after training. The two measurements belong to the same person, so they are linked. A paired test uses that link. Variance tests answer a different question: how spread out is the population?
+
+## What you will learn
+
+You will calculate paired differences and a paired t statistic, test a normal population variance with chi-square, calculate a classical variance ratio with F, and check the assumptions behind these procedures.
 
 ## 1. Paired t test
 
-For each pair, define a difference \(d_i=\text{after}_i-\text{before}_i\). Test the mean difference \(\mu_d\), not the two raw means separately.
+For each matched pair, calculate one difference dᵢ using a consistent direction, such as after minus before. Then test the mean difference μd:
 
 \[
-t=\frac{\bar d-\Delta_0}{s_d/\sqrt n},\qquad df=n-1.
+t=\frac{\bar d-\Delta_0}{s_d/\sqrt n},\qquad df=n-1
 \]
 
-The assumptions concern the differences: pairs are independent of other pairs, and the differences are approximately normal for exact small-sample inference.
+Here d-bar is the average pair difference, s-d is the standard deviation of differences, n is the number of pairs, and Δ₀ is the hypothesised mean difference. The pairs should be independent of other pairs. For exact small-sample inference, the differences should be approximately normal.
 
-**Worked example.** Five paired differences are 2, 1, 3, 0, 4. Then \(\bar d=2\). Squared deviations from 2 are 0,1,1,4,4, summing to 10. Thus:
+## 2. Chi-square test for one population variance
+
+For a random sample from a normal population, test H₀: σ² = σ₀² with:
 
 \[
-s_d^2=10/(5-1)=2.5,\quad s_d=1.581.
+\chi^2=\frac{(n-1)s^2}{\sigma_0^2},\qquad df=n-1
 \]
 
-\[
-t=\frac{2}{1.581/\sqrt5}\approx2.828,\quad df=4.
-\]
+The chi-square distribution is not symmetric. A two-sided alternative needs both lower and upper tails. This classical test is sensitive to non-normality.
 
-This is a two-sided test statistic if the alternative is that the mean difference is not zero. With only five pairs, inspect the difference distribution carefully.
+## 3. F test for a ratio of two variances
 
-## 2. One-population variance test
-
-For a random sample from a normal population, test \(H_0:\sigma^2=\sigma_0^2\) using:
-
-\[
-\chi^2=\frac{(n-1)s^2}{\sigma_0^2},\qquad df=n-1.
-\]
-
-The chi-square distribution is asymmetric, so a two-sided test uses both lower and upper critical values. A one-sided alternative uses the corresponding tail.
-
-**Worked example.** A sample of 20 has variance 30. Test against \(\sigma_0^2=16\):
-
-\[
-\chi^2=\frac{19\times30}{16}=35.625,\quad df=19.
-\]
-
-Compare with the relevant chi-square critical value(s) or calculate the p-value. Do not make a decision without specifying the alternative and significance level.
-
-## 3. Comparing two variances
-
-Under independent normal samples, the classical variance-ratio statistic is:
+For two independent samples from normal populations, the classical statistic under equal population variances is:
 
 \[
 F=\frac{s_1^2}{s_2^2}
 \]
 
-under equal population variances, with numerator df \(n_1-1\) and denominator df \(n_2-1\). The result is sensitive to non-normality; Levene-type procedures are often preferred when normality is doubtful.
+Numerator degrees of freedom are n₁ − 1; denominator degrees of freedom are n₂ − 1. The order matters when using an F table. The method is sensitive to departures from normality; Levene-type methods are often preferred when normality is doubtful.
 
-## 4. Design and interpretation
+## 4. Worked examples
 
-A paired test asks whether the mean within-pair change differs from a reference. A variance test asks whether population variability matches a specified value or another population's variability. These are different parameters and require different statistics.
+### Example 1: Paired measurements
 
-Statistical significance does not establish practical importance. Report the estimated difference or variance ratio and its uncertainty where possible.
+Five workers improve their output by 2, 1, 3, 0 and 4 units after training. Calculate the paired t statistic for H₀: μd = 0.
 
-## 5. Common mistakes
+1. Mean difference = (2 + 1 + 3 + 0 + 4)/5 = 10/5 = 2.
+2. Deviations from 2 are 0, −1, 1, −2 and 2. Squared deviations sum to 0 + 1 + 1 + 4 + 4 = 10.
+3. Sample variance of differences = 10/(5 − 1) = 2.5.
+4. Standard deviation = √2.5 ≈ 1.581.
+5. Standard error = 1.581/√5 ≈ 0.707.
+6. t = 2/0.707 ≈ 2.828; df = 4.
+
+**Meaning:** The paired statistic is about 2.828. With only five pairs, inspect the difference distribution carefully and use the correct two-sided or one-sided reference based on the research question.
+
+### Example 2: One-population variance test
+
+A normal population sample has n = 20 and sample variance s² = 30. Test against null variance σ₀² = 16 by calculating the statistic.
+
+1. Degrees of freedom = 20 − 1 = 19.
+2. Numerator = (n − 1)s² = 19 × 30 = 570.
+3. χ² = 570/16 = 35.625.
+
+**Meaning:** The statistic is 35.625 with 19 degrees of freedom. Compare it with the correct chi-square tail or tails after specifying the alternative and α. The normal-population assumption is essential.
+
+### Example 3: Ratio of two sample variances
+
+Two independent normal samples have n₁ = 12, s₁² = 25 and n₂ = 18, s₂² = 16. Calculate the variance ratio and degrees of freedom.
+
+1. F = s₁²/s₂² = 25/16 = 1.5625.
+2. Numerator degrees of freedom = 12 − 1 = 11.
+3. Denominator degrees of freedom = 18 − 1 = 17.
+4. The reference distribution is F(11, 17).
+
+**Meaning:** The first sample variance is 1.5625 times the second. This statistic alone is not a conclusion; compare with the correct F distribution and account for the method's normality sensitivity.
+
+## 5. How to choose the method
+
+Use paired t when observations are naturally matched and the question concerns mean change. Use chi-square for a single normal population variance. Use the classical F ratio to compare two normal population variances when its assumptions are defensible. Do not substitute one method for another because the formulas look similar.
+
+## 6. Common mistakes
 
 - Calculating paired differences in inconsistent directions.
-- Using the number of observations across both columns as paired sample size.
-- Using \(n\) instead of \(n-1\) in sample variance.
-- Applying the classical chi-square variance test to strongly non-normal data without warning.
+- Using the total number of measurements instead of the number of pairs.
+- Dividing sample variance by n instead of n − 1.
+- Ignoring normality in classical variance tests.
 - Swapping numerator and denominator degrees of freedom in an F table.
 
-## 6. Independent practice
+## 7. Independent practice
 
-1. Form five paired differences and calculate their mean.
-2. For \(n=15,s^2=12,\sigma_0^2=9\), calculate the variance-test statistic and df.
-3. State numerator and denominator df for two independent samples of sizes 12 and 18.
-4. Explain why normality is especially important for classical variance tests.
+1. Four paired differences are 1, 2, 3 and 2. Find their mean.
+2. For n = 15, s² = 12 and σ₀² = 9, calculate the chi-square statistic and degrees of freedom.
+3. State numerator and denominator degrees of freedom for independent samples of sizes 12 and 18 in an F test.
+4. Explain why a paired t test is not the same as an independent two-sample t test.
+5. Explain why classical chi-square and F variance tests are sensitive to non-normality.
+
+### Worked answer checks
+
+1. Mean difference = (1 + 2 + 3 + 2)/4 = 8/4 = 2.
+2. χ² = (15 − 1) × 12/9 = 168/9 ≈ 18.667; df = 14.
+3. Numerator df = 12 − 1 = 11; denominator df = 18 − 1 = 17.
+4. Paired testing analyses within-pair differences and their variability. Independent testing treats the groups as unrelated and uses a different standard error.
+5. The exact reference distributions for these variance statistics depend on normal-population assumptions. Skewness or heavy tails can change the distribution of sample variances and invalidate the critical values.
+
+## Key takeaway
+
+Paired tests analyse differences within matched units. Chi-square and F tests analyse variance under strong distributional assumptions. Match the statistic to the study design and parameter.
