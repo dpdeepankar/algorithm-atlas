@@ -100,6 +100,9 @@ describe("Statistical Techniques past-paper question bank", () => {
     expect(2.282 * (72 / 25)).toBeCloseTo(6.57216, 5);
     expect([12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 27, 28].reduce((sum, value) => sum + value, 0) / 12).toBeCloseTo(20.1666667, 6);
     expect([5000, 1000, 2000, 2000].map((size) => 500 * size / 10000)).toEqual([250, 50, 100, 100]);
+    const neymanWeights = [5000 * 25, 1000 * 10, 2000 * 15, 2000 * 20];
+    const neymanTotal = neymanWeights.reduce((sum, value) => sum + value, 0);
+    expect(neymanWeights.map((value) => Math.round(500 * value / neymanTotal))).toEqual([305, 24, 73, 98]);
     expect(0.6 * 70 + 0.3 * 80 + 0.1 * 90).toBe(75);
     expect(1 + (10 - 1) * 0.08).toBeCloseTo(1.72, 10);
     expect(500 / (1 + 9 * 0.08)).toBeCloseTo(290.697674, 5);
