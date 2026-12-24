@@ -6,6 +6,10 @@ A help desk receives hundreds of calls every day. A manager wants to know how ma
 
 A raw list of hundreds of observations is difficult to understand. A **frequency distribution** organises the observations so that patterns become visible.
 
+## What you will learn
+
+You will learn to classify variables, build and check a frequency table, calculate relative and cumulative frequencies, choose a suitable graph and explain why histogram heights need adjustment when class widths differ.
+
 ## 1. Population, sample and variable
 
 A **population** is the complete group we want to study. If we are studying all support calls received in December, those calls are the population.
@@ -41,7 +45,7 @@ For example, 20°C is not twice as hot as 10°C because the Celsius zero point i
 
 ## 4. Make a frequency table
 
-A **frequency** is a count. It tells us how many times a value appears.
+A **frequency** is a count. It tells us how many times a value appears. For class i, its relative frequency is \(f_i/n\), where \(f_i\) is the class frequency and \(n\) is the total number of observations.
 
 ### Worked example 1: Count support calls
 
@@ -61,7 +65,7 @@ First, list each different value. Then count how often it appears.
 
 Check the total: \(4+3+2+1=10\). It must match the number of observations. If it does not, a value may have been missed or counted twice.
 
-The value 2 occurred in 4 out of 10 windows. Its **relative frequency** is calculated by dividing its count by the total. If the frequency of value i is written as \(f_i\), and the total number of observations is n, then relative frequency is \(f_i/n\):
+The value 2 occurred in 4 out of 10 windows. Its **relative frequency** is:
 
 \[
 \frac{4}{10}=0.4=40\%.
@@ -113,7 +117,7 @@ When a class contains many values, we do not know each original value. The midpo
 - **Frequency polygon:** join class-midpoint frequencies with straight lines. It helps compare distributions.
 - **Ogive:** plot cumulative frequency against class boundaries. It helps estimate medians and percentiles.
 
-For equal-width classes, histogram bar height can be the frequency. For unequal-width classes, compare **frequency densities** (frequency divided by class width):
+For equal-width classes, histogram bar height can be the frequency. For unequal-width classes, use **frequency density**:
 
 \[
 \text{Frequency density}=\frac{\text{Frequency}}{\text{Class width}}.
@@ -140,6 +144,10 @@ Class B has more observations, but its histogram bar is shorter. That is correct
 7. Calculate relative and cumulative frequencies.
 8. Choose a graph that matches the data and label it with units.
 
+## Assumptions and limitations
+
+The choice of class intervals affects what a grouped table or graph shows. Too few classes can hide useful patterns; too many can make the table difficult to read. A midpoint stands in for all values in its class, so grouped calculations are estimates. Frequency density is only correct when class boundaries and widths are correct.
+
 ## Common mistakes
 
 - Using classes that overlap, such as 10–20 and 20–30, without defining which class contains 20.
@@ -159,10 +167,18 @@ Class B has more observations, but its histogram bar is shorter. That is correct
 
 **Remember:** a frequency table is only useful when every observation is counted once and the class boundaries are clear.
 
+## Quick recap
+
+- First identify what was measured and what type of data it is.
+- Frequency is a count; relative frequency is a share; cumulative frequency is a running total.
+- Class boundaries remove gaps and overlaps between continuous classes.
+- Midpoints represent grouped values, so calculations using them are estimates.
+- Histogram bar area represents frequency. Use frequency density when class widths differ.
+
 ## Practice: worked answers
 
-1. **Classify the variables.** Number of failed requests is discrete numerical data because requests are counted. Response time is continuous numerical data because time is measured. Browser name is categorical nominal data because it is a label without a natural order. Satisfaction level is ordinal categorical data if the levels have a meaningful order.
-2. **Build the table.** For 1, 2, 1, 3, 2, 1, 4, 2, the frequencies are: value 1 occurs 3 times; value 2 occurs 3 times; value 3 occurs once; value 4 occurs once. There are 8 observations. Relative frequencies are \(3/8=37.5\\%\), \(3/8=37.5\\%\), \(1/8=12.5\\%\) and \(1/8=12.5\\%\). Check: the percentages add to 100%.
-3. **Find class boundaries.** If values are recorded to the nearest whole number, subtract 0.5 from each lower limit and add 0.5 to each upper limit. The classes 0–9, 10–19 and 20–29 become \(-0.5\)–9.5, 9.5–19.5 and 19.5–29.5. The shared boundaries meet without gaps or overlap.
-4. **Frequency density.** Divide frequency by class width: \(18/6=3\). The frequency density is 3 observations per unit of class width.
-5. **Why do the frequencies add to 46 instead of 48?** Two observations may have been omitted, or values may have been placed in the wrong classes. Check the original records and class boundaries. Do not simply change a frequency to force the total to match.
+1. Number of failed requests: discrete numerical, ratio scale. Response time: continuous numerical, ratio scale. Browser name: categorical nominal. Satisfaction level: categorical ordinal.
+2. Frequencies: value 1 appears 3 times, 2 appears 3 times, 3 appears once and 4 appears once. Relative frequencies are 3/8, 3/8, 1/8 and 1/8.
+3. Boundaries: -0.5–9.5, 9.5–19.5 and 19.5–29.5.
+4. Frequency density = 18/6 = 3.
+5. Two observations may have been missed or a count may be wrong. Check the raw list, repeat the tally and verify that every observation was counted once.
