@@ -21,13 +21,13 @@ test.describe("Statistical Techniques accessibility and responsive route audit",
         const controls = Array.from(document.querySelectorAll("button, input, select, textarea"));
         const unnamedControls = controls.filter((element) => {
           const id = element.getAttribute("id");
-          const associatedLabel = id ? document.querySelector(`label[for="${CSS.escape(id)}"]`) : null;
+          const associatedLabel = (id ? document.querySelector(`label[for="${CSS.escape(id)}"]`) : null) || element.closest("label");
           const labelledBy = element.getAttribute("aria-labelledby");
-          const referencedLabel = labelledBy ? document.getElementById(labelledBy) : null;
+          const referencedLabelText = labelledBy ? labelledBy.split(/\\s+/).map((labelId) => document.getElementById(labelId)?.textContent || "").join(" ").trim() : "";
           return !(
             element.getAttribute("aria-label")?.trim()
             || associatedLabel?.textContent?.trim()
-            || referencedLabel?.textContent?.trim()
+            || referencedLabelText
             || element.getAttribute("title")?.trim()
           );
         });
