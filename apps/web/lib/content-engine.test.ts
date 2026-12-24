@@ -205,7 +205,7 @@ describe("Statistical Techniques core lesson publication contract", () => {
 describe("Statistical Techniques lesson presentation contract", () => {
   it("keeps every learner-facing lesson summary as prose rather than a Markdown heading", () => {
     for (const lesson of statisticalTechniquesManifest.lessons) {
-      expect(lesson.summary.trim(), lesson.id).not.toMatch(/^#+\\s/);
+      expect(lesson.summary.trim(), lesson.id).not.toMatch(/^#+\s/);
       expect(lesson.summary.trim().length, lesson.id).toBeGreaterThan(20);
     }
   });
