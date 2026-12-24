@@ -1,31 +1,103 @@
 # Probability Distributions
 
-A random variable assigns a number to each outcome. Discrete variables have countable values and a probability mass function whose probabilities sum to one. Continuous variables use a density; probability is area over an interval and P(X=a)=0.
+A weather app may report a 40% chance of rain. A service team may count the number of failed requests in one minute. These are different kinds of uncertainty. A probability distribution describes the possible numerical values and how likely they are.
 
-## Expectation and variance
-For discrete X, E(X)=Σxp(x), Var(X)=E(X²)−[E(X)]² and SD=√Var(X).
+## What you will learn
 
-## Binomial distribution
-Use X~Bin(n,p) for a fixed number n of independent two-outcome trials with constant success probability p. P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ; mean=np; variance=np(1−p). Example: n=5,p=0.1, exactly one failure gives C(5,1)(0.1)(0.9)⁴=0.32805.
+You will explain what a random variable is, distinguish discrete and continuous variables, read a probability mass function and a density function, and choose a suitable distribution family for a simple problem.
 
-## Poisson distribution
-Use X~Poisson(λ) for event counts in a fixed interval under a stable average rate and independence assumptions. P(X=k)=e⁻λ λᵏ/k!, mean=variance=λ. If average arrivals are 2 per minute, P(exactly 3)=e⁻²2³/3!≈0.1804. Scale λ when interval length changes.
+## 1. From outcomes to numbers
 
-## Uniform distribution
-For X~Uniform(a,b), density=1/(b−a), P(c≤X≤d)=(d−c)/(b−a), mean=(a+b)/2 and variance=(b−a)²/12.
+A **random variable** is a rule that assigns a number to each outcome of a random experiment. We usually write it as X. For two coin tosses, define X as the number of heads. The outcomes HH, HT, TH and TT become the values 2, 1, 1 and 0.
 
-## Normal distribution
-A normal distribution is symmetric and bell-shaped, defined by μ and σ. Standardise X with Z=(X−μ)/σ. Convert raw values to z-scores, then use the supplied standard normal table. The 68–95–99.7 rule is approximate. Check whether the table reports left-tail, right-tail or area from zero.
+The random variable is the rule. The value observed in one trial is the result of applying that rule. This distinction matters because a distribution describes all possible values, not only the value observed today.
 
-## Model selection
-Fixed independent yes/no trials: binomial. Event count per interval at a stable rate: Poisson. Equally likely values on a bounded interval: uniform. Symmetric continuous measurements: normal when assumptions are defensible.
+A **probability distribution** tells us which values are possible and how probability is assigned to them. The set of values the variable can take is called its support.
 
-## Common errors
-Forgetting the binomial coefficient; using Poisson without checking assumptions; confusing variance and SD; treating PDF height as probability; complementing the wrong normal tail.
+## 2. Discrete and continuous variables
 
-## Practice
-1. Identify a suitable distribution and justify assumptions.
-2. Calculate P(X=2) for Bin(8,0.25), mean and variance.
-3. Calculate P(X≤2) for Poisson(3).
-4. Find a uniform interval probability, mean and variance.
-5. Convert normal values to z-scores and calculate left/right tails.
+A **discrete variable** has separate countable values, such as 0, 1, 2, 3 failed requests. Its probability mass function (PMF) gives the probability of each value:
+
+\[
+p(x)=P(X=x)
+\]
+
+A valid PMF has two properties: every probability is non-negative, and all probabilities add to 1.
+
+A **continuous variable** can take any value in an interval, such as response time or package weight. It is described by a probability density function (PDF), written f(x). Probability is the area under the density curve over an interval:
+
+\[
+P(a\le X\le b)=\int_a^b f(x)\,dx
+\]
+
+The total area under a valid density is 1. For a continuous variable, the probability of one exact value is zero: P(X = a) = 0. This does not mean the value is impossible. It means an interval is needed to have positive area.
+
+Density height is not probability. A density can be greater than 1 when the measured interval is narrow, while total area still equals 1.
+
+## 3. Worked examples
+
+### Example 1: Number of heads
+
+A fair coin is tossed twice. Let X be the number of heads. Find its distribution.
+
+1. The equally likely outcomes are HH, HT, TH and TT.
+2. X = 0 for TT; X = 1 for HT and TH; X = 2 for HH.
+3. P(X=0)=1/4, P(X=1)=2/4 and P(X=2)=1/4.
+4. Check: 1/4 + 2/4 + 1/4 = 1.
+
+**Meaning:** X is discrete because it takes only 0, 1 or 2. The probability of exactly one head is 0.5.
+
+### Example 2: Request duration
+
+A monitoring system records response time in seconds. For a simple illustrative model, suppose the response time is uniformly distributed between 0 and 2 seconds. Find the probability that a request takes between 0.5 and 1.5 seconds.
+
+1. The interval width is 1.5 − 0.5 = 1 second.
+2. The full support width is 2 − 0 = 2 seconds.
+3. Probability = interval width / full width = 1/2 = 0.5.
+
+**Meaning:** Under this uniform model, half of requests take between 0.5 and 1.5 seconds. Real response times are not automatically uniform; the model must be checked against data.
+
+### Example 3: Check a discrete probability model
+
+A machine produces 0, 1 or 2 defects per batch, with probabilities 0.70, 0.25 and 0.10. Is this a valid distribution?
+
+1. Each value is non-negative, so the first condition passes.
+2. Add the probabilities: 0.70 + 0.25 + 0.10 = 1.05.
+3. A valid distribution must total exactly 1, apart from stated rounding.
+4. Since 1.05 is greater than 1, the model is invalid as written.
+
+**Meaning:** Do not calculate an expected defect count from an invalid PMF. First check the data or correct the probability assignments.
+
+## 4. How to choose a model
+
+If the variable counts separate events, begin with a discrete model. If it measures a quantity on a continuum, such as time or weight, a continuous model may be appropriate. A binomial distribution counts successes in a fixed number of independent yes/no trials. A Poisson distribution models event counts over an interval under a stable rate. A uniform distribution gives equal density over a bounded interval. A normal distribution models a symmetric, bell-shaped measurement when that shape is defensible.
+
+These are model families, not labels to attach automatically. A count is not automatically Poisson, and a measurement is not automatically normal.
+
+## 5. Common mistakes
+
+- Confusing a random variable with one observed value.
+- Forgetting that a PMF must sum to one.
+- Treating PDF height as the probability of an exact value.
+- Assuming a continuous variable cannot equal a particular number because its point probability is zero.
+- Choosing a distribution by appearance of the question rather than checking its assumptions.
+
+## 6. Independent practice
+
+1. A fair coin is tossed three times. Let X count heads. What values can X take?
+2. A PMF assigns probabilities 0.2, 0.3 and 0.5. Does it pass the total-probability check?
+3. A PMF assigns 0.2, 0.4 and 0.6. Explain why it is invalid.
+4. Explain why P(X = 5) is zero for a continuous variable with a density.
+5. Choose discrete or continuous for the number of calls in an hour and for the duration of a call. Explain each choice.
+
+### Worked answer checks
+
+1. X can be 0, 1, 2 or 3 heads.
+2. Yes. 0.2 + 0.3 + 0.5 = 1, and each value is non-negative.
+3. The total is 1.2, which exceeds 1. A valid PMF cannot assign more than total probability 1.
+4. A single point has zero width, so the area under a continuous density at that point is zero. An interval around 5 can still have positive probability.
+5. Number of calls is discrete because it is counted in whole numbers. Call duration is continuous because it is measured on a time scale and can take fractional values.
+
+## Key takeaway
+
+A distribution is a complete probability model for a numerical variable. First decide what is being counted or measured, then check the PMF or density rules, and only then calculate.

@@ -1,63 +1,110 @@
 # Uniform and Normal Distributions
 
+A delivery delay may be spread across a known range. Product measurements may cluster around a target with fewer observations far from the centre. Uniform and normal distributions describe these different patterns.
+
+## What you will learn
+
+You will calculate probabilities under a continuous uniform model, standardise a normal value into a z-score, find left-tail, right-tail and interval probabilities, and recognise when a normal model or approximation is not appropriate.
+
 ## 1. Continuous uniform distribution
 
-For \(X\sim U(a,b)\), every equal-length subinterval has equal probability. The density is (1/(b-a)) between a and b.
+For X ~ U(a, b), values between a and b have the same density. The letters a and b are the lower and upper limits. The density is 1/(b − a). For an interval from c to d inside those limits:
 
 \[
-P(c\le X\le d)=\frac{d-c}{b-a},\quad a\le c\le d\le b.
+P(c\le X\le d)=\frac{d-c}{b-a}
 \]
 
-Mean (=(a+b)/2); variance \(=(b-a)^2/12\).
+The numerator is the length of the interval of interest. The denominator is the full range length. The mean is (a + b)/2 and the variance is (b − a)²/12.
 
-**Worked example.** A bus arrival delay is modelled uniformly from 0 to 12 minutes. Probability delay is between 3 and 8 minutes is \((8-3)/(12-0)=5/12\approx0.4167\). Probability delay exceeds 9 minutes is (3/12=0.25).
+The model assigns zero probability outside [a, b]. If a requested interval extends beyond the limits, only its overlap with [a, b] contributes probability.
 
-Check bounds. An interval extending outside [a,b] must be clipped to the support; an interval outside has probability zero.
+## 2. Normal distribution and z-scores
 
-## 2. Normal distribution
+A normal distribution is symmetric and bell-shaped. It is written X ~ N(μ, σ²), where μ is the mean and σ² is the variance. The standard deviation σ is the square root of variance.
 
-A normal variable \(X\sim N(\mu,\sigma^2)\) is symmetric, bell-shaped and fully specified by mean (mu) and variance \(sigma^2\). The standard deviation is (sigma), not \(sigma^2\).
-
-Standardise:
+Convert a raw value x to a standard score:
 
 \[
-Z=\frac{X-\mu}{\sigma}\sim N(0,1).
+z=\frac{x-\mu}{\sigma}
 \]
 
-A z-score tells how many standard deviations an observation lies above or below the mean.
+The z-score tells how many standard deviations the value lies above or below the mean. A positive z-score is above the mean; a negative score is below it.
 
-**Worked example.** Product fill volume is normally distributed with mean 500 ml and SD 10 ml. For 520 ml, (z=(520-500)/10=2). Thus the observation is two SDs above the mean. If a standard normal table gives (Phi(2)=0.9772), then \(P(X\le520)=0.9772\), and (P(X>520)=1-0.9772=0.0228).
+The standard normal variable Z has mean 0 and standard deviation 1. A standard normal table often reports Φ(z) = P(Z ≤ z), the area to the left. Always check the table heading because not every table uses the same convention.
 
-## 3. Tail and interval calculations
+## 3. Worked examples
 
-Let \(Phi(z)=P(Z\le z)\). Then:
-- Left tail: \(P(Z\le z)=\Phi(z)\).
-- Right tail: \(P(Z>z)=1-\Phi(z)\).
-- Between: \(P(a<Z<b)=\Phi(b)-\Phi(a)\).
-- Symmetry: \(Phi(-z)=1-\Phi(z)\).
+### Example 1: A uniform waiting time
 
-For raw X, standardise both endpoints before using the table.
+Suppose a simplified shuttle model treats waiting time as uniform from 0 to 12 minutes. Find the probability that the wait is between 3 and 8 minutes.
 
-**Worked example.** For the same fill-volume model, (P(490<X<515)) uses z-scores -1 and 1.5. Probability \(=\Phi(1.5)-\Phi(-1)=0.9332-0.1587=0.7745\).
+1. Full range length = 12 − 0 = 12 minutes.
+2. Requested interval length = 8 − 3 = 5 minutes.
+3. Probability = 5/12 ≈ 0.4167.
 
-## 4. Approximation and assumptions
+**Meaning:** Under this model, the chance is about 41.67%. The uniform assumption means every equal-length interval has the same probability; actual transport delays may not behave this way.
 
-The 68–95–99.7 rule says roughly 68%, 95% and 99.7% lie within 1, 2 and 3 SDs of the mean. These are approximations. A normal model may be poor for bounded, heavily skewed or multimodal data.
+### Example 2: A normal product measurement
 
-Continuity correction is used when a discrete count is approximated by a continuous normal distribution. For example, \(P(X\le k)\) is approximated using a boundary (k+0.5), with the suitability of the approximation checked first.
+A filling machine produces volumes modelled as normal with mean 500 ml and standard deviation 10 ml. Find the probability a fill is at most 520 ml, given Φ(2) = 0.9772.
 
-## Common errors
+1. Identify x = 520, μ = 500 and σ = 10.
+2. Standardise: z = (520 − 500)/10 = 20/10 = 2.
+3. The table gives the left-tail probability Φ(2) = 0.9772.
 
-- Using variance where SD is required in the z-score.
-- Reading the wrong tail from a z-table.
+**Meaning:** The model estimates that 97.72% of fills are at most 520 ml. This conclusion depends on the normal model fitting the process.
+
+### Example 3: Probability between two normal values
+
+Using the same machine, find the probability that a fill is between 490 ml and 515 ml. Given Φ(−1) = 0.1587 and Φ(1.5) = 0.9332.
+
+1. Lower z-score = (490 − 500)/10 = −1.
+2. Upper z-score = (515 − 500)/10 = 1.5.
+3. Area between the values = Φ(1.5) − Φ(−1).
+4. Probability = 0.9332 − 0.1587 = 0.7745 = 77.45%.
+
+**Meaning:** About 77.45% of fills fall in this interval under the model. Subtract the lower cumulative area from the upper cumulative area.
+
+## 4. Tail rules and symmetry
+
+If Φ(z) is the left-tail area, then the right tail is 1 − Φ(z). The area between two z-scores a and b is Φ(b) − Φ(a), when a is less than b. Symmetry gives Φ(−z) = 1 − Φ(z).
+
+For a raw measurement, convert both interval endpoints to z-scores before using the table. Do not subtract raw values from a table that expects z-scores.
+
+The 68–95–99.7 rule is a useful approximation: roughly 68%, 95% and 99.7% of a normal distribution lie within one, two and three standard deviations of the mean. These percentages are approximate, not exact cut-offs.
+
+## 5. When a normal approximation is used
+
+A discrete count, such as a binomial count, is sometimes approximated by a continuous normal distribution when conditions are suitable. A continuity correction moves the boundary by 0.5 because a continuous interval is used to represent discrete integer values. For example, P(X ≤ k) is approximated with a normal area up to k + 0.5. Check the approximation conditions and use an exact calculation when accuracy requires it.
+
+## 6. How to choose the method
+
+Use uniform only when equal-length intervals are reasonably equally likely within a fixed range. Use normal when the variable is continuous and a symmetric bell-shaped model is defensible. Use a z-score to compare a raw value with the model's mean and spread. For a requested tail, identify whether the table gives left-tail or right-tail area before calculating.
+
+## 7. Common mistakes
+
+- Using variance instead of standard deviation in the z-score.
+- Reading a left-tail table as if it gave a right tail.
 - Forgetting to standardise both interval endpoints.
-- Treating normality as guaranteed by a large sample.
-- Applying the uniform formula outside its support.
+- Applying the uniform formula outside its support without clipping the interval.
+- Assuming a large sample automatically makes the original data normal.
 
-## Independent practice
+## 8. Independent practice
 
-1. If X~U(4,16), calculate (P(7<X<10)), mean and variance.
-2. If X~N(100,15²), find z for x=130.
-3. Given (Phi(1.25)=0.8944), find the right-tail probability.
-4. Calculate (P(-1<Z<1.5)) using (Phi(-1)=0.1587), (Phi(1.5)=0.9332).
-5. Explain the difference between a normal approximation and an exact binomial probability.
+1. If X ~ U(2, 14), find P(5 < X < 8).
+2. For X ~ U(4, 16), calculate the mean and variance.
+3. If X ~ N(100, 15²), find the z-score for x = 130.
+4. Given Φ(1.25) = 0.8944, find P(Z > 1.25).
+5. Given Φ(−1) = 0.1587 and Φ(1.5) = 0.9332, find P(−1 < Z < 1.5).
+
+### Worked answer checks
+
+1. Interval length = 8 − 5 = 3; full length = 14 − 2 = 12. Probability = 3/12 = 0.25.
+2. Mean = (4 + 16)/2 = 10. Variance = (16 − 4)²/12 = 144/12 = 12.
+3. z = (130 − 100)/15 = 30/15 = 2.
+4. Right tail = 1 − 0.8944 = 0.1056.
+5. Between = 0.9332 − 0.1587 = 0.7745.
+
+## Key takeaway
+
+Uniform probability is based on interval lengths. Normal probability is based on area under a bell-shaped curve after standardising. Read the support, parameters and table convention carefully before calculating.
