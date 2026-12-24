@@ -29,7 +29,7 @@ const toolNames: Record<Tool, string> = {
   stratified: "Stratified sample allocation",
   regression: "Simple linear regression",
 };
-const parseNumbers = (value: string) => value.split(/[\\s,;]+/).filter(Boolean).map(Number);
+const parseNumbers = (value: string) => value.split(/[\s,;]+/).filter(Boolean).map(Number);
 const parseScalar = (value: string, label: string) => {
   if (value.trim() === "") throw new RangeError(`${label} is required.`);
   const parsed = Number(value);
