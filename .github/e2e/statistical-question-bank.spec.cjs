@@ -4,7 +4,7 @@ test.describe("Statistical Techniques PYQ question bank", () => {
   test("renders all fourteen units, provenance labels and worked solutions", async ({ page }) => {
     await page.goto("/courses/statistical-techniques");
     await page.getByRole("link", { name: /Past-paper question bank/ }).click();
-    await expect(page).toHaveURL(/\\/courses\\/statistical-techniques\\/question-bank$/);
+    await expect(page).toHaveURL(/\/courses\/statistical-techniques\/question-bank$/);
     await expect(page.getByRole("heading", { level: 1, name: /Question Bank/ })).toBeVisible();
     await expect(page.getByText("10 verified source papers · December 2021–June 2026")).toBeVisible();
     await expect(page.getByRole("link", { name: /Open original paper/ })).toHaveCount(10);
@@ -18,7 +18,7 @@ test.describe("Statistical Techniques PYQ question bank", () => {
     await firstSolution.locator("summary").click();
     await expect(firstSolution.getByText(/Squared deviations/)).toBeVisible();
     await expect(firstSolution.getByRole("heading", { name: "Common mistakes and remediation" })).toBeVisible();
-    await expect(page.getByText(/\\b(?:IGNOU|BCA|BCS-040|semester|university|board)\\b/i)).toHaveCount(0);
+    await expect(page.getByText(/\b(?:IGNOU|BCA|BCS-040|semester|university|board)\b/i)).toHaveCount(0);
   });
 
   test("formula reference uses the shared mathematical renderer", async ({ page }) => {
