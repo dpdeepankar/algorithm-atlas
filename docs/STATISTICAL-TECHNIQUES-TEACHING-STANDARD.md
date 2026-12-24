@@ -17,8 +17,9 @@ Every lesson should contain the following elements, adapted to the topic rather 
 5. **Work through examples.** Include at least three fully solved examples. Use different data or situations where possible. Show the setup, each calculation step, the reason for the step and the meaning of the answer.
 6. **Show how to choose the method.** Explain when the method applies, what assumptions it needs and when another method is safer.
 7. **Expose common mistakes.** Explain why a tempting incorrect approach fails and how to avoid it.
-8. **Give independent practice.** Include questions that move from basic understanding to calculation and interpretation.
-9. **Close with the takeaway.** Summarise the decision or mental model the learner should retain.
+8. **Give independent practice.** Include at least five questions that move from basic understanding to calculation and interpretation.
+9. **Provide answer checks.** Give worked answers or link to complete solutions so learners can find and correct mistakes.
+10. **Close with the takeaway.** Summarise the decision or mental model the learner should retain.
 
 ## Language rules
 
@@ -45,7 +46,7 @@ A solved example must be reproducible by a learner. It should show:
 - A sentence interpreting the answer in the original situation.
 - A short note about any assumption or approximation.
 
-Use at least three worked examples in every lesson. For a major method, include a simple example and a second example that demonstrates a common variation or decision.
+Use at least three worked examples in every lesson: a very small beginner example, a familiar real-world example and a more involved calculation. For a major method, include examples that demonstrate a common variation or decision. Each lesson must also include at least five independent-practice questions and worked answers or complete linked solutions.
 
 ## Mathematical and statistical review
 
@@ -65,7 +66,7 @@ Reviewers must check:
 
 - Preserve all published lesson IDs, slugs, routes, sequence and prerequisite relationships unless a separately reviewed curriculum change is justified.
 - Keep learner-facing content free of institution, degree, semester, board, course-code and source-syllabus identity.
-- Every published lesson must have at least two worked examples and an independent-practice section.
+- Every published lesson must have at least three worked examples, at least five independent-practice questions, answer checks or complete linked solutions, a real-world opening, learning outcomes, assumptions/limitations and a recap.
 - Detailed lessons must explain concepts and calculations, not merely list formulas.
 - Do not create mock-exam mode or evidence-based readiness/mastery tracking.
 - Do not publish a lab or practical before the theory required to understand it.
