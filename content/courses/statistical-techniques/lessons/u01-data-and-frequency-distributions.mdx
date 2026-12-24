@@ -1,97 +1,160 @@
 # Data, Variables and Frequency Distributions
 
-## 1. Why classification comes before calculation
+## Start with a real question
 
-Statistics is not a bag of formulas. It is a chain of decisions: define the population, identify what was measured, choose a representation, then calculate. A wrong variable classification can make a perfectly executed calculation meaningless.
+A help desk receives hundreds of calls every day. A manager wants to know how many calls arrive in each time window, how long customers wait and which support category receives the most calls.
 
-A **population** is the complete set of units about which a question is asked. A **sample** is the subset actually observed. A **parameter** describes a population; a **statistic** describes a sample. For example, the true mean waiting time of every customer this month is a parameter, while the mean from 120 sampled customers is a statistic.
+A raw list of hundreds of observations is difficult to understand. A **frequency distribution** organises the observations so that patterns become visible.
 
-Primary data are collected directly for the current purpose. Secondary data were collected earlier for another purpose. Secondary data may be cheaper, but definitions, missingness and collection methods may not match the present question.
+## 1. Population, sample and variable
 
-## 2. Variables and measurement scales
+A **population** is the complete group we want to study. If we are studying all support calls received in December, those calls are the population.
 
-A **qualitative** variable records a category. A **quantitative** variable records a numerical amount.
+A **sample** is a smaller group selected from the population. If we inspect 200 calls, those 200 calls are the sample.
 
-- Discrete quantitative variables arise from counts: number of defects, calls or children.
-- Continuous quantitative variables arise from measurement: time, mass or length. A recorded value may be rounded even though the underlying quantity is continuous.
+A **variable** is the feature recorded for each unit. Examples include waiting time, number of calls, support category and customer rating.
 
-Measurement scales determine which operations are meaningful:
+A **parameter** describes a population. A **statistic** is calculated from a sample. For example, the true average waiting time of all calls is a parameter. The average waiting time of 200 selected calls is a statistic.
 
-| Scale | Meaning | Example | Meaningful summaries |
+## 2. Types of data
+
+- **Categorical data** describe a group or label, such as payment method or product type.
+- **Numerical data** describe an amount or count, such as waiting time or number of failed requests.
+
+Numerical data can be:
+
+- **Discrete:** counted in separate steps. Examples: number of calls, defects or children.
+- **Continuous:** measured and can take values between two points. Examples: time, weight, temperature and distance.
+
+A rating from 1 to 5 is ordered, but the gap between 1 and 2 may not represent exactly the same change as the gap between 4 and 5. Do not assume every number is a true measurement.
+
+## 3. Measurement scales
+
+| Scale | What it means | Example | Useful summary |
 |---|---|---|---|
-| Nominal | Labels, no order | Blood group | Counts, mode |
-| Ordinal | Ordered categories, unequal gaps not guaranteed | Satisfaction rating | Counts, median, percentiles |
-| Interval | Equal differences, arbitrary zero | Celsius temperature | Differences, mean, SD |
-| Ratio | Equal differences and meaningful zero | Duration, mass | All ordinary arithmetic, ratios |
+| Nominal | Names with no natural order | Browser, blood group | Counts and mode |
+| Ordinal | Categories with an order | Low, medium, high | Counts, median, percentiles |
+| Interval | Equal differences, but zero is not an absence | Celsius temperature | Mean and standard deviation |
+| Ratio | Equal differences and a meaningful zero | Waiting time, weight | Mean, SD and ratios |
 
-A satisfaction rating of 4 is not automatically twice as much satisfaction as 2. Treating ordinal codes as precise measurements requires justification.
+For example, 20°C is not twice as hot as 10°C because the Celsius zero point is not the absence of temperature. But 20 minutes is twice as long as 10 minutes.
 
-## 3. Frequency distributions
+## 4. Make a frequency table
 
-A frequency distribution groups observations and records how often each value or class occurs. For ungrouped data, list each distinct value and its count. For continuous data, grouping can make a large dataset readable, but it loses within-class detail.
+A **frequency** is a count. It tells us how many times a value appears.
 
-For classes, distinguish:
+### Worked example 1: Count support calls
 
-- **Class limits:** stated endpoints, such as 10–19.
-- **Class boundaries:** continuous cut-points, such as 9.5–19.5 when measurements are recorded to the nearest integer.
+Suppose the number of calls received in ten short time windows is:
+
+2, 3, 2, 4, 3, 2, 5, 3, 2, 4.
+
+First, list each different value. Then count how often it appears.
+
+| Calls in a window | Frequency |
+|---:|---:|
+| 2 | 4 |
+| 3 | 3 |
+| 4 | 2 |
+| 5 | 1 |
+| **Total** | **10** |
+
+Check the total: \(4+3+2+1=10\). It must match the number of observations. If it does not, a value may have been missed or counted twice.
+
+The value 2 occurred in 4 out of 10 windows. Its **relative frequency** is:
+
+\[
+\frac{4}{10}=0.4=40\%.
+\]
+
+**Cumulative frequency** is a running total. Up to 2 calls, the total is 4. Up to 3 calls, it is \(4+3=7\). Up to 4 calls, it is 9. Up to 5 calls, it is 10.
+
+| Calls | Frequency | Relative frequency | Cumulative frequency |
+|---:|---:|---:|---:|
+| 2 | 4 | 40% | 4 |
+| 3 | 3 | 30% | 7 |
+| 4 | 2 | 20% | 9 |
+| 5 | 1 | 10% | 10 |
+
+The table tells us that 70% of the windows had two or three calls.
+
+## 5. Group continuous measurements
+
+When there are many different measurements, we can group them into **class intervals**. A class interval is a range of values, such as 10 to less than 20.
+
+Important terms:
+
+- **Class limits:** the written endpoints of a class.
+- **Class boundaries:** the exact cut-points that separate neighbouring classes.
 - **Class width:** upper boundary minus lower boundary.
-- **Class midpoint:** average of the two boundaries.
-- **Frequency** \(f_i\): number of observations in the class.
-- **Relative frequency:** \(f_i/n\).
-- **Cumulative frequency:** running total through the class.
+- **Class midpoint:** the centre of the class.
+- **Frequency:** the number of observations in that class.
 
-The total frequency must equal the number of observations: \(sum f_i=n\). Relative frequencies must sum to 1, apart from rounding.
+### Worked example 2: Group waiting times
 
-### Worked example
+Suppose waiting times are recorded to the nearest whole minute. We group them into classes 10–19, 20–29 and 30–39.
 
-Suppose recorded waiting times (minutes) are grouped as follows:
+| Class limits | Class boundaries | Midpoint | Frequency |
+|---|---|---:|---:|
+| 10–19 | 9.5–19.5 | 14.5 | 6 |
+| 20–29 | 19.5–29.5 | 24.5 | 9 |
+| 30–39 | 29.5–39.5 | 34.5 | 5 |
 
-| Class limits | Boundaries | Midpoint | Frequency | Cumulative frequency |
-|---|---:|---:|---:|---:|
-| 0–4 | -0.5–4.5 | 2 | 3 | 3 |
-| 5–9 | 4.5–9.5 | 7 | 5 | 8 |
-| 10–14 | 9.5–14.5 | 12 | 4 | 12 |
-| 15–19 | 14.5–19.5 | 17 | 2 | 14 |
+For the last class, the midpoint is \((29.5+39.5)/2=34.5\). Its width is \(39.5-29.5=10\).
 
-Total (n=3+5+4+2=14). The relative frequency of 5–9 is \(5/14\approx0.3571\). Eight observations are at most 9 minutes.
+The frequency total is \(6+9+5=20\). The middle class contains 9 observations, or \(9/20=45\%\) of the sample.
 
-For grouped calculations, the midpoint is used as a representative value. This is an approximation because individual observations inside a class are unknown.
+When a class contains many values, we do not know each original value. The midpoint is used as a representative value for later calculations. Results based on midpoints are estimates, not exact answers from the original observations.
 
-## 4. Choosing a graph
+## 6. Choose the correct graph
 
-- Bar chart: categories or discrete values; bars are separated.
-- Histogram: continuous grouped data; adjacent classes touch.
-- Frequency polygon: connect class-midpoint frequencies; useful for comparing shapes.
-- Ogive: plot cumulative frequency against class boundaries; useful for approximate medians and percentiles.
+- **Bar chart:** use for categories or separate count values. Leave gaps between bars.
+- **Histogram:** use for continuous measurements grouped into intervals. Bars touch because the intervals form a continuous scale.
+- **Frequency polygon:** join class-midpoint frequencies with straight lines. It helps compare distributions.
+- **Ogive:** plot cumulative frequency against class boundaries. It helps estimate medians and percentiles.
 
-If class widths differ, histogram height must be **frequency density** \(f_i/w_i\), not raw frequency. Otherwise wider classes look artificially dominant. The bar area, not just height, should represent frequency.
+For equal-width classes, histogram bar height can be the frequency. For unequal-width classes, use **frequency density**:
 
-## 5. A reliable construction procedure
+\[
+\text{Frequency density}=\frac{\text{Frequency}}{\text{Class width}}.
+\]
 
-1. Identify variable type and measurement scale.
-2. Check minimum, maximum and number of observations.
-3. Choose a defensible number of classes and consistent boundaries.
-4. Tally each observation exactly once.
-5. Verify \(sum f_i=n\).
-6. Compute relative and cumulative frequencies.
-7. Select a graph that matches the variable and purpose.
-8. Label axes, units, class boundaries and totals.
+Why? A wide class naturally covers more values. If we use raw frequency as height, a wide class may look more important simply because it is wider. In a correct histogram, bar area represents frequency.
 
-## Common errors and edge cases
+### Worked example 3: Unequal class widths
 
-- Using overlapping classes such as 0–10 and 10–20 for continuous observations. Define non-overlapping boundaries.
-- Treating a class midpoint as an observed value.
-- Using a histogram for unordered categories.
-- Forgetting unequal-width adjustment.
-- Building a cumulative table in descending order without stating the convention.
-- A class with zero frequency is still part of the scale and may be important for shape.
+Class A has width 5 and frequency 10. Its frequency density is \(10/5=2\).
 
-## Independent practice
+Class B has width 10 and frequency 15. Its frequency density is \(15/10=1.5\).
 
-1. Classify customer ID, number of retries, temperature, and a 1–5 satisfaction response by variable type and scale.
-2. Convert classes 20–29, 30–39, 40–49 (nearest-unit recording) into continuous boundaries and calculate widths and midpoints.
-3. For frequencies 4, 7, 5, 4, calculate relative and cumulative frequencies.
-4. Explain why a histogram with unequal class widths uses frequency density.
-5. A dataset has 80 observations but the frequency total is 78. Identify the first audit you would perform.
+Class B has more observations, but its histogram bar is shorter. That is correct because Class B covers twice the width. The bar areas are 10 and 15, matching the frequencies.
 
-**Self-check:** If the graph type, boundaries and frequency total are defensible, the data representation is ready for summary calculations.
+## 7. A safe construction method
+
+1. Identify what each observation represents.
+2. Check the number of observations and look for missing or impossible values.
+3. Decide whether the variable is categorical, discrete or continuous.
+4. Choose non-overlapping classes if grouping is needed.
+5. Count each observation exactly once.
+6. Check that frequencies add to the sample size.
+7. Calculate relative and cumulative frequencies.
+8. Choose a graph that matches the data and label it with units.
+
+## Common mistakes
+
+- Using classes that overlap, such as 10–20 and 20–30, without defining which class contains 20.
+- Confusing class limits with class boundaries.
+- Treating a midpoint as an actual observation.
+- Drawing a histogram with gaps.
+- Using raw frequency as histogram height when class widths differ.
+- Forgetting to check that the frequency total matches the sample size.
+
+## Try it yourself
+
+1. Classify number of failed requests, response time, browser name and satisfaction level.
+2. The values are 1, 2, 1, 3, 2, 1, 4, 2. Build a frequency and relative-frequency table.
+3. For classes 0–9, 10–19 and 20–29, recorded to the nearest whole number, write the continuous class boundaries.
+4. A class has frequency 18 and width 6. Find its frequency density.
+5. A frequency table has 48 observations, but its frequencies add to 46. Give two possible reasons.
+
+**Remember:** a frequency table is only useful when every observation is counted once and the class boundaries are clear.
