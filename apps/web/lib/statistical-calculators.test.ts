@@ -9,6 +9,10 @@ import {
   simpleLinearRegression,
   stratifiedSampleAllocation,
   zConfidenceInterval,
+  timeSeriesMovingAverages,
+  linearTimeTrend,
+  simpleExponentialSmoothing,
+  forecastErrorMetrics,
 } from "./statistical-calculators";
 
 describe("statistical calculation primitives", () => {
@@ -83,5 +87,48 @@ describe("statistical calculation primitives", () => {
     expect(fit.residuals.every((value) => Math.abs(value) < 1e-10)).toBe(true);
     expect(() => simpleLinearRegression([1, 1], [2, 3])).toThrow(/distinct x/);
     expect(() => simpleLinearRegression([1, 2], [3])).toThrow(/equal-length/);
+  });
+});
+
+
+describe("time-series calculation primitives", () => {
+  it("calculates trailing moving averages and assigns their correct centre positions", () => {
+    const result = timeSeriesMovingAverages([10, 14, 13, 17, 16], 3);
+    expect(result.map((point) => point.average)).toEqual([37 / 3, 44 / 3, 46 / 3]);
+    expect(result.map((point) => point.centerIndex)).toEqual([1, 2, 3]);
+  });
+
+  it("rejects invalid moving-average windows", () => {
+    expect(() => timeSeriesMovingAverages([1, 2, 3], 1)).toThrow(/at least 2/);
+    expect(() => timeSeriesMovingAverages([1, 2, 3], 4)).toThrow(/cannot exceed/);
+  });
+
+  it("fits a least-squares trend and forecasts the next period", () => {
+    const result = linearTimeTrend([12, 15, 14, 17]);
+    expect(result.slope).toBeCloseTo(1.4, 12);
+    expect(result.intercept).toBeCloseTo(11, 12);
+    expect(result.nextForecast).toBeCloseTo(18, 12);
+    expect(result.residuals.reduce((sum, value) => sum + value, 0)).toBeCloseTo(0, 12);
+  });
+
+  it("updates simple exponential smoothing and aligns one-step forecasts", () => {
+    const result = simpleExponentialSmoothing([110, 120], 0.3);
+    expect(result.levels).toEqual([110, 113]);
+    expect(result.forecasts).toEqual([110]);
+  });
+
+  it("rejects invalid smoothing constants and insufficient data", () => {
+    expect(() => simpleExponentialSmoothing([10, 12], 0)).toThrow(/greater than 0/);
+    expect(() => simpleExponentialSmoothing([10, 12], 1.1)).toThrow(/at most 1/);
+    expect(() => linearTimeTrend([10])).toThrow(/at least two/);
+  });
+
+  it("evaluates forecast errors in original units and penalises large misses in RMSE", () => {
+    const result = forecastErrorMetrics([120, 130, 80], [110, 125, 85]);
+    expect(result.mae).toBeCloseTo(20 / 3, 12);
+    expect(result.mse).toBeCloseTo(50, 12);
+    expect(result.rmse).toBeCloseTo(Math.sqrt(50), 12);
+    expect(result.meanError).toBeCloseTo(10 / 3, 12);
+    expect(() => forecastErrorMetrics([1, 2], [1])).toThrow(/same length/);
   });
 });
