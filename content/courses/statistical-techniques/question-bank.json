@@ -3,8 +3,8 @@
   "courseId": "statistical-techniques",
   "title": "Past-paper-derived question bank",
   "sourceCatalogPath": "content/courses/statistical-techniques/pyq-sources.json",
-  "sourceWindow": "December 2021–December 2026; official papers verified through December 2025",
-  "methodology": "Questions marked pyq-derived are paraphrased and use changed values or contexts based on question types verified in the cited official papers. They are not verbatim reproductions. curriculum-extension questions fill unit coverage where no direct question on that specific unit was found in the reviewed corpus. Every item includes a worked answer and targeted remediation.",
+  "sourceWindow": "December 2021–June 2026; official papers verified through June 2026",
+  "methodology": "Questions marked pyq-derived are paraphrased and use changed values or contexts based on question types verified in the cited official papers. They are not verbatim reproductions. curriculum-extension questions fill unit coverage where no direct question on that specific unit was found in the reviewed corpus. Every item includes a worked answer and targeted remediation. The June 2026 paper is now included after direct verification of the official PDF. New items paraphrase its question patterns with changed contexts or values and retain exact session/question provenance.",
   "units": [
     {
       "unit": 1,
@@ -70,6 +70,33 @@
             "Use cumulative frequency before the median class, not the cumulative frequency at its end.",
             "Check that class width and lower boundary are consistent."
           ]
+        },
+        {
+          "id": "st-u01-q03",
+          "origin": "pyq-derived",
+          "topic": "Grouped mean and standard deviation",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A factory groups the daily pay of 50 workers into five equal-width wage bands. The band midpoints are ₹300, ₹400, ₹500, ₹600 and ₹700, with frequencies 10, 12, 20, 5 and 3. Estimate the mean and population standard deviation from the grouped data.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 1
+            }
+          ],
+          "answerSummary": "Estimated mean = ₹458; population SD ≈ ₹109.71.",
+          "solutionSteps": [
+            "Use each class midpoint as the representative wage. The total frequency is N=10+12+20+5+3=50.",
+            "Calculate Σfm = 10×300 + 12×400 + 20×500 + 5×600 + 3×700 = 22,900. The grouped mean is 22,900/50 = ₹458.",
+            "Calculate Σfm² = 10×300² + 12×400² + 20×500² + 5×600² + 3×700² = 11,090,000.",
+            "Population variance = Σfm²/N − mean² = 11,090,000/50 − 458² = 221,800 − 209,764 = 12,036.",
+            "Population SD = √12,036 ≈ ₹109.71. This is an estimate because the individual wages inside each band are not known."
+          ],
+          "remediation": [
+            "Multiply every midpoint by its frequency before adding.",
+            "For the grouped population variance shortcut, subtract the square of the grouped mean from Σfm²/N.",
+            "Do not call the result exact: midpoint replacement loses within-class detail."
+          ]
         }
       ]
     },
@@ -131,6 +158,32 @@
             "Do not confuse P(D|A) with P(A|D).",
             "Calculate the total probability of the evidence before applying Bayes theorem.",
             "Ensure the prior production proportions sum to one."
+          ]
+        },
+        {
+          "id": "st-u02-q03",
+          "origin": "pyq-derived",
+          "topic": "Addition rule for overlapping events",
+          "marks": 5,
+          "difficulty": "Beginner",
+          "prompt": "In a computer lab, 6% of machines have a keyboard fault, 10% have a mouse fault and 3% have both faults. Find the probability that a randomly selected machine has at least one of these faults.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 2
+            }
+          ],
+          "answerSummary": "P(keyboard or mouse fault) = 0.13, or 13%.",
+          "solutionSteps": [
+            "Let K mean a keyboard fault and M mean a mouse fault. “At least one” means K∪M.",
+            "Use P(K∪M)=P(K)+P(M)−P(K∩M). The overlap is subtracted because it was counted twice.",
+            "Substitute: 0.06+0.10−0.03=0.13.",
+            "The probability is 0.13, or 13%."
+          ],
+          "remediation": [
+            "Translate “at least one” into a union, not an intersection.",
+            "Subtract the overlap once; adding both probabilities alone double-counts machines with both faults.",
+            "Check that the final probability lies between zero and one."
           ]
         }
       ]
@@ -473,6 +526,34 @@
             "Expected cells are computed from marginal totals.",
             "Association does not establish causation."
           ]
+        },
+        {
+          "id": "st-u07-q03",
+          "origin": "pyq-derived",
+          "topic": "Chi-square test of independence",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A survey records whether a home is clean, fairly clean or dirty and whether the child's health is good or poor. The counts are: clean home (36 good, 24 poor), fairly clean (48 good, 12 poor), dirty (18 good, 30 poor). Test independence at the 5% level using χ² critical = 5.991 with 2 degrees of freedom.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 9
+            }
+          ],
+          "answerSummary": "χ² ≈ 20.214; reject independence at the 5% level.",
+          "solutionSteps": [
+            "H₀: home condition and child health category are independent. H₁: they are associated.",
+            "Row totals are 60, 60 and 48. Column totals are 102 and 66. Grand total N=168.",
+            "For each cell, expected count = (row total × column total)/168. The expected rows are approximately (36.429, 23.571), (36.429, 23.571) and (29.143, 18.857).",
+            "Compute χ²=Σ(O−E)²/E across all six cells. The contributions sum to approximately 20.214.",
+            "Degrees of freedom=(3−1)(2−1)=2. Since 20.214>5.991, reject H₀ at 5%. The sample shows evidence of an association; it does not establish causation.",
+            "All expected counts exceed 5, so the usual large-sample chi-square approximation is reasonable for this table."
+          ],
+          "remediation": [
+            "Calculate expected counts from row and column totals, not from observed cell values alone.",
+            "Use degrees of freedom (rows−1)(columns−1).",
+            "A significant association does not prove that one variable causes the other."
+          ]
         }
       ]
     },
@@ -541,6 +622,34 @@
             "Check dfB+dfW=dfT.",
             "Do not divide sums of squares by the wrong degrees of freedom.",
             "State equal-variance and independence assumptions."
+          ]
+        },
+        {
+          "id": "st-u08-q03",
+          "origin": "pyq-derived",
+          "topic": "One-way analysis of variance",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Three drying methods produce these sample times (minutes): A: 8, 10, 12; B: 9, 11, 13; C: 5, 6, 7. At the 5% level, test whether the three population mean drying times are equal. Use F critical = 5.14 for (2,6) degrees of freedom.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 8
+            }
+          ],
+          "answerSummary": "F = 7.00; reject equal means at 5% using the supplied critical value.",
+          "solutionSteps": [
+            "State H₀: μA=μB=μC. H₁: at least one population mean differs. The three groups are independent and ANOVA assumes approximately normal errors with equal population variances.",
+            "Group means are A=10, B=11 and C=6. The grand mean is (30+33+18)/9=9.",
+            "Between-group sum of squares: SSB=3[(10−9)²+(11−9)²+(6−9)²]=3(1+4+9)=42.",
+            "Within-group sum of squares: A contributes (8−10)²+(10−10)²+(12−10)²=8; B contributes 8; C contributes 2. Thus SSW=18.",
+            "Degrees of freedom are 2 between groups and 6 within groups. MSB=42/2=21; MSW=18/6=3.",
+            "F=MSB/MSW=21/3=7. Since 7.00>5.14, reject H₀. The data provide evidence that not all three population mean times are equal."
+          ],
+          "remediation": [
+            "ANOVA compares variation between group means with variation inside groups.",
+            "Do not conclude that every pair of means differs; a follow-up comparison is needed to locate differences.",
+            "Check independence, approximate normality within groups and similar variances before relying on the F test."
           ]
         }
       ]
@@ -614,6 +723,34 @@
             "Do not confuse correlation with the regression slope.",
             "A perfect sample correlation from three points is not strong evidence for a general population law."
           ]
+        },
+        {
+          "id": "st-u09-q03",
+          "origin": "pyq-derived",
+          "topic": "Least-squares regression line",
+          "marks": 10,
+          "difficulty": "Intermediate",
+          "prompt": "A service team records a workload score x and a delay score y for five days: (1,2), (2,3), (3,5), (4,4), (5,6). Fit the least-squares line predicting y from x and estimate y when x=6.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 7
+            }
+          ],
+          "answerSummary": "Regression line ŷ = 1.3 + 0.9x; at x=6, predicted y=6.7.",
+          "solutionSteps": [
+            "Compute x̄=(1+2+3+4+5)/5=3 and ȳ=(2+3+5+4+6)/5=4.",
+            "For the slope, calculate Sxx=Σ(x−x̄)²=4+1+0+1+4=10.",
+            "Calculate Sxy=Σ(x−x̄)(y−ȳ)=4+1+0+0+4=9.",
+            "Slope b=Sxy/Sxx=9/10=0.9.",
+            "Intercept a=ȳ−b x̄=4−0.9×3=1.3. Therefore ŷ=1.3+0.9x.",
+            "At x=6, ŷ=1.3+0.9×6=6.7. This is a model-based prediction, not proof that x causes y."
+          ],
+          "remediation": [
+            "Keep x as the predictor and y as the response; reversing them changes the fitted line.",
+            "Use deviations from both means when calculating Sxy.",
+            "Treat predictions beyond the observed x range as extrapolations and be cautious."
+          ]
         }
       ]
     },
@@ -680,6 +817,34 @@
             "Use consistent time coding; changing the origin changes the intercept.",
             "A trend extrapolation assumes the pattern remains relevant.",
             "Distinguish a fitted trend from a moving average."
+          ]
+        },
+        {
+          "id": "st-u10-q03",
+          "origin": "pyq-derived",
+          "topic": "Three-period moving average",
+          "marks": 5,
+          "difficulty": "Beginner",
+          "prompt": "Weekly demand over seven weeks is 8, 10, 12, 11, 13, 15 and 14 units. Calculate the three-week moving averages and state the week to which each average is assigned.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 3
+            }
+          ],
+          "answerSummary": "Moving averages are 10, 11, 12, 13 and 14 units, centred on weeks 2–6.",
+          "solutionSteps": [
+            "Average weeks 1–3: (8+10+12)/3=30/3=10; assign it to week 2.",
+            "Average weeks 2–4: (10+12+11)/3=33/3=11; assign it to week 3.",
+            "Average weeks 3–5: (12+11+13)/3=36/3=12; assign it to week 4.",
+            "Average weeks 4–6: (11+13+15)/3=39/3=13; assign it to week 5.",
+            "Average weeks 5–7: (13+15+14)/3=42/3=14; assign it to week 6.",
+            "The three-period window is odd, so each average is centred on its middle week. The method smooths short-term changes but does not produce values for weeks 1 and 7."
+          ],
+          "remediation": [
+            "Use exactly three consecutive observations for each average.",
+            "For an odd window, place the average at the middle period, not the final period.",
+            "Moving averages smooth noise and can hide or delay sudden turning points."
           ]
         }
       ]
@@ -874,6 +1039,34 @@
             "Do not take a simple average of stratum means when stratum sizes differ.",
             "Use population weights, not sample allocation shares, for the population mean estimator.",
             "Check that all strata are mutually exclusive and collectively exhaustive."
+          ]
+        },
+        {
+          "id": "st-u13-q03",
+          "origin": "pyq-derived",
+          "topic": "Proportional and Neyman allocation",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Two towns contain 180 and 120 households. A stratified sample of 60 households is required. Previous variability estimates are S₁=2 and S₂=4. Find integer sample allocations using proportional allocation and Neyman allocation with equal unit costs.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 5
+            }
+          ],
+          "answerSummary": "Proportional allocation: 36 and 24. Neyman allocation: 30 and 30.",
+          "solutionSteps": [
+            "Total population N=180+120=300 and total sample size n=60.",
+            "Proportional allocation uses nₕ=nNₕ/N. Town 1: 60×180/300=36; town 2: 60×120/300=24.",
+            "For equal costs, Neyman allocation weights each stratum by NₕSₕ. The weights are 180×2=360 and 120×4=480; total weight=840.",
+            "Town 1 receives 60×360/840≈25.714; town 2 receives 60×480/840≈34.286.",
+            "Round while preserving the total: 26 and 34. The larger variability in town 2 gives it a larger share under Neyman allocation.",
+            "The proportional result reflects population size only; Neyman allocation also reflects within-stratum variability."
+          ],
+          "remediation": [
+            "Proportional allocation uses Nₕ only; Neyman allocation uses NₕSₕ when costs are equal.",
+            "Check that rounded allocations add exactly to the required sample size.",
+            "If sampling costs differ, the equal-cost Neyman formula is not the appropriate optimum allocation."
           ]
         }
       ]
