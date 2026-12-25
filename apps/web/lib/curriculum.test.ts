@@ -191,7 +191,7 @@ describe("Statistical Techniques Unit 1 teaching quality baseline", () => {
       expect(source).toMatch(/^## Common mistakes/m);
       expect(source).toMatch(/^## Quick recap/m);
       expect(source).toMatch(/^## Practice: worked answers/m);
-      expect((source.match(/^\s*\\d+\\.\s+/gm) ?? []).length, fileName).toBeGreaterThanOrEqual(10);
+      expect((source.match(/^\s*\d+\.\s+/gm) ?? []).length, fileName).toBeGreaterThanOrEqual(10);
     });
   }
 
