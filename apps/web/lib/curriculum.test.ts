@@ -167,3 +167,42 @@ describe("Statistical Techniques Unit 10 teaching depth", () => {
     });
   }
 });
+
+
+describe("Statistical Techniques Unit 1 teaching quality baseline", () => {
+  const lessonDirectory = join(process.cwd(), "../../content/courses/statistical-techniques/lessons");
+  const lessonFiles = [
+    "u01-descriptive-statistics.mdx",
+    "u01-data-and-frequency-distributions.mdx",
+    "u01-measures-of-central-tendency.mdx",
+    "u01-measures-of-dispersion.mdx",
+  ];
+
+  for (const fileName of lessonFiles) {
+    it(`${fileName} meets the beginner-first teaching structure`, () => {
+      const source = readFileSync(join(lessonDirectory, fileName), "utf8");
+      expect(source.trim().split(/\\s+/).length, fileName).toBeGreaterThan(1200);
+      expect(source).toMatch(/^## Start with a real question/m);
+      expect(source).toMatch(/^## What you will learn/m);
+      expect(source).toMatch(/^###? Worked example 1/m);
+      expect(source).toMatch(/^###? Worked example 2/m);
+      expect(source).toMatch(/^###? Worked example 3/m);
+      expect(source).toMatch(/^## Assumptions and limitations/m);
+      expect(source).toMatch(/^## Common mistakes/m);
+      expect(source).toMatch(/^## Quick recap/m);
+      expect(source).toMatch(/^## Practice: worked answers/m);
+      expect((source.match(/^\\s*\\d+\\.\\s+/gm) ?? []).length, fileName).toBeGreaterThanOrEqual(10);
+    });
+  }
+
+  it("keeps the Unit 1 module description aligned with the published lesson sequence", () => {
+    const manifest = JSON.parse(readFileSync(join(process.cwd(), "../../content/courses/statistical-techniques/manifest.json"), "utf8"));
+    const module = manifest.modules.find((item: { id: string }) => item.id === "stat-module-01");
+    expect(module).toBeDefined();
+    expect(module.description).toContain("frequency tables");
+    expect(module.description).toContain("mean, median or mode");
+    expect(module.description).toContain("standard deviation");
+    expect(module.description).toContain("coefficient of variation");
+    expect(module.description.trim().split(/\\s+/).length).toBeGreaterThan(55);
+  });
+});
