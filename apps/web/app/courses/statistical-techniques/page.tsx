@@ -37,7 +37,7 @@ export default function StatisticalTechniquesPage() {
               <Eyebrow>One coherent curriculum</Eyebrow>
               <h2 className="principle-title">Understand the method, then apply it correctly.</h2>
               <p className="principle-description">Move from descriptive statistics and probability to inference, modelling, quality control and sampling design. Lessons, worked questions and calculation tools use the same notation and shared reading experience.</p>
-              <p className="principle-description"><Link href="/courses/statistical-techniques/question-bank">Past-paper question bank</Link> · <Link href="/courses/statistical-techniques/formula-reference">Formula reference</Link> · <Link href="/courses/statistical-techniques/calculators">Statistical calculators</Link></p>
+              <p className="principle-description"><Link href="/courses/statistical-techniques/question-bank">Past-paper question bank</Link> · <Link href="/courses/statistical-techniques/formula-reference">Formula reference</Link> · <Link href="/courses/statistical-techniques/calculators">Statistical calculators</Link> · <Link href="/courses/statistical-techniques/cumulative-practice">Cumulative practice</Link></p>
             </div>
             <ChartNoAxesCombined aria-hidden="true" size={30} color="var(--color-accent)" />
           </SurfaceCard>
