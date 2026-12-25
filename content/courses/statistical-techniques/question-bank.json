@@ -259,6 +259,145 @@
             "Keep the time interval consistent with λ.",
             "Check that a Poisson count model is plausible for the event process."
           ]
+        },
+        {
+          "id": "st-u03-q03",
+          "origin": "curriculum-extension",
+          "topic": "Expected value and variance from a probability table",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A support team records the number X of urgent incidents in a shift. The model assigns probabilities P(X=0)=0.5, P(X=1)=0.3 and P(X=2)=0.2. Calculate the expected number of incidents, the variance and the standard deviation. Interpret the results.",
+          "sourceRefs": [],
+          "answerSummary": "E(X)=0.7 incidents; Var(X)=0.61 incidents²; SD(X)≈0.781 incidents.",
+          "solutionSteps": [
+            "First check the probability model: 0.5+0.3+0.2=1 and every probability is non-negative.",
+            "Expected value is E(X)=Σxp(x)=0(0.5)+1(0.3)+2(0.2)=0+0.3+0.4=0.7 incidents.",
+            "Find E(X²)=0²(0.5)+1²(0.3)+2²(0.2)=0+0.3+0.8=1.1.",
+            "Variance is E(X²)−[E(X)]²=1.1−0.7²=1.1−0.49=0.61 incidents².",
+            "Standard deviation is √0.61≈0.781 incidents. The model's long-run average is 0.7 urgent incidents per shift, while a typical spread measure is about 0.78 incidents."
+          ],
+          "remediation": [
+            "Check that probabilities sum to one before calculating an expectation.",
+            "Do not confuse E(X²) with [E(X)]²; calculate the former by squaring each possible value first.",
+            "Variance is in squared units; take its square root to return to the original incident-count unit."
+          ]
+        },
+        {
+          "id": "st-u03-q04",
+          "origin": "curriculum-extension",
+          "topic": "Normal distribution interval probability",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "The fill volume of a machine is modelled as normal with mean 250 ml and standard deviation 8 ml. Given Φ(1.25)=0.8944 and Φ(−1)=0.1587, estimate the probability that a fill is between 242 ml and 260 ml.",
+          "sourceRefs": [],
+          "answerSummary": "P(242≤X≤260)=0.7357, or 73.57%.",
+          "solutionSteps": [
+            "Identify μ=250 ml, σ=8 ml, lower value x₁=242 and upper value x₂=260.",
+            "Convert the lower value to a z-score: z₁=(242−250)/8=−8/8=−1.",
+            "Convert the upper value: z₂=(260−250)/8=10/8=1.25.",
+            "The probability between the limits is Φ(1.25)−Φ(−1)=0.8944−0.1587=0.7357.",
+            "The estimated probability is 0.7357, or 73.57%, provided the normal model is a reasonable description of fill volumes."
+          ],
+          "remediation": [
+            "Use standard deviation, not variance, in the z-score denominator.",
+            "Standardise both endpoints before looking up the table.",
+            "For an interval, subtract the lower cumulative area from the upper cumulative area."
+          ]
+        },
+        {
+          "id": "st-u03-q05",
+          "origin": "curriculum-extension",
+          "topic": "Continuous uniform probability with interval clipping",
+          "marks": 5,
+          "difficulty": "Beginner",
+          "prompt": "A simplified model treats a service wait X as uniformly distributed from 4 to 16 minutes. Find P(10≤X≤20) and explain why the interval must be clipped to the model's range.",
+          "sourceRefs": [],
+          "answerSummary": "P(10≤X≤20)=6/12=0.5, or 50%.",
+          "solutionSteps": [
+            "The model only allows values from a=4 to b=16 minutes, so values above 16 have zero probability.",
+            "The requested interval [10,20] overlaps the model range only from 10 to 16 minutes.",
+            "The full range length is b−a=16−4=12 minutes.",
+            "The overlapping interval length is 16−10=6 minutes.",
+            "Under a continuous uniform model, probability is interval length divided by full range length: 6/12=0.5. The model assigns a 50% chance to a wait between 10 and 16 minutes, which is the same event as between 10 and 20 under this model."
+          ],
+          "remediation": [
+            "Do not use 20−10 as the interval length because values above the upper support limit are impossible under the model.",
+            "Uniform probability depends on interval length only within the stated support.",
+            "State the model assumption; real waiting times may not be uniformly distributed."
+          ]
+        },
+        {
+          "id": "st-u03-q06",
+          "origin": "curriculum-extension",
+          "topic": "Choosing a count distribution",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "For each situation, choose a suitable starting model and state one assumption to check: (a) the number of defective items in 12 independently inspected items when each has the same defect chance; (b) the number of calls arriving in a 10-minute interval at a stable rate; (c) the number of defective items in a sample of 4 drawn without replacement from a small batch containing 20 items, 3 of which are defective.",
+          "sourceRefs": [],
+          "answerSummary": "(a) Binomial; (b) Poisson; (c) Hypergeometric.",
+          "solutionSteps": [
+            "(a) Use a binomial model because the number of trials is fixed at 12, each trial has defective/not defective outcomes, and the stated setup gives the same defect probability. Check independence and constant probability.",
+            "(b) Use a Poisson model for an event count over a fixed time interval. Convert the event rate to the 10-minute interval and check that the rate is stable and events are reasonably independent.",
+            "(c) Use a hypergeometric model because the sample is drawn without replacement from a finite batch with a known number of defectives. The chance changes after each draw, so binomial independence is not appropriate.",
+            "The model choice follows the sampling process, not merely the fact that all three outcomes are counts."
+          ],
+          "remediation": [
+            "Ask whether the number of trials is fixed and whether each trial has the same independent success chance.",
+            "For a Poisson model, define the interval before assigning λ.",
+            "Sampling without replacement from a small finite population changes later probabilities; consider the hypergeometric model."
+          ]
+        },
+        {
+          "id": "st-u03-q07",
+          "origin": "curriculum-extension",
+          "topic": "Linear transformation of a random variable",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A sensor reading X has mean 18 units and variance 4 units². A reporting system converts it using Y=5+2.5X. Find the mean, variance and standard deviation of Y, showing why the multiplier is squared for variance.",
+          "sourceRefs": [],
+          "answerSummary": "E(Y)=50 units; Var(Y)=25 units²; SD(Y)=5 units.",
+          "solutionSteps": [
+            "For a linear transformation Y=a+bX, the mean changes as E(Y)=a+bE(X). Here a=5, b=2.5 and E(X)=18.",
+            "E(Y)=5+2.5(18)=5+45=50 units.",
+            "Adding a constant shifts every value but does not change distances from the mean. Multiplying every deviation by b multiplies its square by b², so Var(Y)=b²Var(X).",
+            "Var(Y)=2.5²×4=6.25×4=25 units².",
+            "SD(Y)=√25=5 units. The conversion shifts the mean to 50 and scales the standard deviation by 2.5."
+          ],
+          "remediation": [
+            "Add the constant to the mean but not to the variance.",
+            "Square the multiplier when transforming variance; do not multiply variance by b only.",
+            "Take the square root of variance to express spread in the transformed variable's original unit."
+          ]
+        },
+        {
+          "id": "st-u03-q08",
+          "origin": "pyq-derived",
+          "topic": "Binomial distribution: model, probability and moments",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Write a short explanatory note on the binomial distribution. Define its parameters, state the conditions that make the model appropriate, give its probability formula, and explain its mean and variance using a small example.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 6
+            }
+          ],
+          "answerSummary": "For X~Bin(n,p), P(X=k)=C(n,k)p^k(1−p)^(n−k), E(X)=np and Var(X)=np(1−p), under fixed independent trials with constant success probability.",
+          "solutionSteps": [
+            "Let X count the number of successes in n trials. Each trial must have exactly two outcomes, such as pass/fail, and the trials must be independent.",
+            "The success probability p must be the same on every trial. The number of trials n is fixed before observing the results. These conditions distinguish a binomial count from a Poisson event count or a hypergeometric count drawn without replacement.",
+            "For k successes, the probability is P(X=k)=C(n,k)p^k(1−p)^(n−k). Here C(n,k) counts the different ways to choose which k of the n trials are successes; p^k is the probability of those successes; and (1−p)^(n−k) is the probability of the remaining failures.",
+            "For a small example, suppose 3 independent components each pass with probability p=1/3. The probability exactly one passes is C(3,1)(1/3)(2/3)^2 = 3×(1/3)×(4/9)=4/9.",
+            "The expected number of successes is E(X)=np=3×(1/3)=1. The variance is Var(X)=np(1−p)=3×(1/3)×(2/3)=2/3, and the standard deviation is √(2/3)≈0.816.",
+            "The mean describes the long-run average count across repeated groups of three trials. The variance describes squared spread around that mean. The model is unsuitable when trial probabilities differ, outcomes are dependent, or sampling without replacement from a small finite population materially changes the success chance."
+          ],
+          "remediation": [
+            "Check that n is fixed and each trial has two clearly defined outcomes.",
+            "Check independence and a constant success probability before using the binomial formula.",
+            "Use C(n,k), not n/k, to count the possible placements of k successes.",
+            "Use np for the mean and np(1−p) for the variance; the standard deviation is the square root of the variance.",
+            "If sampling is without replacement from a small finite population, compare the hypergeometric model instead."
+          ]
         }
       ]
     },
