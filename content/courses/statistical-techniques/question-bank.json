@@ -1024,6 +1024,94 @@
             "Use degrees of freedom (rows−1)(columns−1).",
             "A significant association does not prove that one variable causes the other."
           ]
+        },
+        {
+          "id": "st-u07-q04",
+          "origin": "curriculum-extension",
+          "topic": "Chi-square goodness-of-fit with equal expected counts",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A help desk groups 100 incoming requests into five issue categories. The observed counts are 18, 22, 20, 16 and 24. If the service team expects equal use of the five categories, calculate the chi-square goodness-of-fit statistic and degrees of freedom. Explain what the statistic measures.",
+          "sourceRefs": [],
+          "answerSummary": "χ² = 2.00 with 4 degrees of freedom.",
+          "solutionSteps": [
+            "State the null model: each of the five categories has probability 1/5. With 100 requests, each expected count is E=100/5=20.",
+            "For each category calculate (O−E)²/E. The contributions are (18−20)²/20=4/20=0.2; (22−20)²/20=0.2; (20−20)²/20=0; (16−20)²/20=16/20=0.8; and (24−20)²/20=16/20=0.8.",
+            "Add the contributions: χ²=0.2+0.2+0+0.8+0.8=2.00.",
+            "For k=5 categories with no parameters estimated from the sample, degrees of freedom are k−1=4.",
+            "The statistic measures the total squared gap between observed and expected counts after scaling each gap by its expected count. A value of 2 is not by itself a decision; compare it with the chi-square distribution with 4 degrees of freedom at the chosen significance level."
+          ],
+          "remediation": [
+            "Use expected counts, not observed counts, in the denominator.",
+            "Square each difference before dividing; positive and negative gaps must not cancel.",
+            "Degrees of freedom are k−1 only when no model parameters were estimated from the data."
+          ]
+        },
+        {
+          "id": "st-u07-q05",
+          "origin": "curriculum-extension",
+          "topic": "Chi-square test of independence in a two-way table",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A random sample of 100 customers is classified by membership (member or non-member) and payment choice (cash or digital). The observed table is [[30,20],[20,30]]. Calculate the expected counts and Pearson chi-square statistic, then state the degrees of freedom.",
+          "sourceRefs": [],
+          "answerSummary": "All four expected counts are 25; χ²=4.00 with 1 degree of freedom.",
+          "solutionSteps": [
+            "Find the row totals (50 and 50), column totals (50 and 50), and grand total 100.",
+            "Under independence, expected count Eᵢⱼ=(row total×column total)/grand total. Each cell therefore has E=50×50/100=25.",
+            "Calculate each contribution: (30−25)²/25=1; (20−25)²/25=1; (20−25)²/25=1; and (30−25)²/25=1.",
+            "Add the four contributions to obtain χ²=4.00.",
+            "For a table with r=2 rows and c=2 columns, degrees of freedom are (r−1)(c−1)=1. The test assesses evidence of association, not its direction or practical importance."
+          ],
+          "remediation": [
+            "Compute expected counts from both margins; do not assume equal expectations unless the margins imply them.",
+            "Use (r−1)(c−1) for an independence table, not k−1.",
+            "A significant association does not prove that membership causes payment choice."
+          ]
+        },
+        {
+          "id": "st-u07-q06",
+          "origin": "curriculum-extension",
+          "topic": "Yates continuity correction for a two-by-two table",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "For a two-by-two table, suppose the four observed counts are 30, 20, 20 and 30 and each expected count under independence is 25. Calculate Pearson's chi-square statistic and the Yates-corrected statistic. Explain why the correction is sometimes used.",
+          "sourceRefs": [],
+          "answerSummary": "Pearson χ²=4.00; Yates-corrected χ²=3.24.",
+          "solutionSteps": [
+            "Each observed count differs from its expected count by 5, so Pearson's contribution in each cell is 5²/25=1; the four-cell total is χ²=4.00.",
+            "For the continuity-corrected version, replace each absolute difference |O−E| by max(|O−E|−0.5,0). Here each corrected gap is 5−0.5=4.5.",
+            "Each corrected contribution is 4.5²/25=20.25/25=0.81.",
+            "Add four equal contributions: χ²_Yates=4×0.81=3.24.",
+            "The correction compensates approximately for using a continuous chi-square curve to represent discrete counts in a two-by-two table. It is a convention for particular small-sample settings, not a universal adjustment for every chi-square test."
+          ],
+          "remediation": [
+            "Apply the 0.5 adjustment to the absolute difference, not to the expected count.",
+            "Do not use Yates correction for every r-by-c table.",
+            "Check the analysis convention and expected-count conditions before choosing the corrected or uncorrected test."
+          ]
+        },
+        {
+          "id": "st-u07-q07",
+          "origin": "curriculum-extension",
+          "topic": "Expected-count conditions and combining sparse categories",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A goodness-of-fit analysis has three ordered categories with observed counts 12, 18 and 30. Under the proposed model, each category has expected count 20. Calculate the initial chi-square statistic and explain why combining categories merely to improve expected counts must be justified before examining the result.",
+          "sourceRefs": [],
+          "answerSummary": "The initial statistic is χ²=8.40 with 2 degrees of freedom; any defensible category combination changes the tested model and degrees of freedom.",
+          "solutionSteps": [
+            "Observed counts are 12, 18 and 30; the model assigns expected count 20 to each category. The totals agree: 12+18+30=60 and 20+20+20=60.",
+            "Calculate contributions: (12−20)²/20=64/20=3.2; (18−20)²/20=4/20=0.2; (30−20)²/20=100/20=5.0.",
+            "Add them: χ²=3.2+0.2+5.0=8.40. With three categories and no fitted parameters, df=3−1=2.",
+            "Expected-count rules are approximations for the chi-square reference distribution. If categories are combined, the combined observed and expected counts must be added consistently and the degrees of freedom recalculated.",
+            "Categories should be combined only when the grouping is substantively meaningful and specified independently of the observed result. Combining after seeing the data can hide a real pattern and makes the reported test misleading."
+          ],
+          "remediation": [
+            "Check expected counts, not only observed counts, before relying on the chi-square approximation.",
+            "When categories are combined, add both their observed and expected counts and recompute degrees of freedom.",
+            "Do not merge categories solely because doing so produces a more favourable p-value."
+          ]
         }
       ]
     },

@@ -315,3 +315,29 @@ describe("Statistical Techniques Unit 6 significance-testing question bank", () 
     expect(1 - 0.05).toBeCloseTo(0.95, 12);
   });
 });
+
+
+describe("Statistical Techniques Unit 7 chi-square question bank", () => {
+  it("provides seven worked questions and preserves honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 7);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(4);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+  it("checks goodness-of-fit, independence and continuity-correction arithmetic independently", () => {
+    const goodness = [18, 22, 20, 16, 24].reduce((sum, observed) => sum + (observed - 20) ** 2 / 20, 0);
+    expect(goodness).toBe(2);
+    const observed = [[30, 20], [20, 30]];
+    const expected = observed.map((row) => row.map(() => 25));
+    const pearson = observed.reduce((sum, row, i) => sum + row.reduce((rowSum, value, j) => rowSum + (value - expected[i][j]) ** 2 / expected[i][j], 0), 0);
+    expect(pearson).toBe(4);
+    const yates = observed.reduce((sum, row, i) => sum + row.reduce((rowSum, value, j) => rowSum + (Math.max(Math.abs(value - expected[i][j]) - 0.5, 0) ** 2) / expected[i][j], 0), 0);
+    expect(yates).toBeCloseTo(3.24, 12);
+    expect([12, 18, 30].reduce((sum, value) => sum + (value - 20) ** 2 / 20, 0)).toBeCloseTo(8.4, 12);
+  });
+});
