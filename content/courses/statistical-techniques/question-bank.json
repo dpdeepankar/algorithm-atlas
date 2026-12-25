@@ -368,6 +368,34 @@
             "Square the multiplier when transforming variance; do not multiply variance by b only.",
             "Take the square root of variance to express spread in the transformed variable's original unit."
           ]
+        },
+        {
+          "id": "st-u03-q08",
+          "origin": "pyq-derived",
+          "topic": "Comparing binomial and Poisson distributions",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Explain how the binomial and Poisson distributions differ. Include the type of count each models, the parameters that control it, the main assumptions, and one situation where each model is a sensible choice.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 6
+            }
+          ],
+          "answerSummary": "Binomial models successes in a fixed number of independent trials with constant success probability; Poisson models event counts in a fixed interval under a stable rate and independent-event assumptions.",
+          "solutionSteps": [
+            "A binomial variable counts successes in a fixed number n of trials. Each trial has two outcomes, trials are independent, and the success probability p stays the same. Its parameters are n and p; its mean is np and variance is np(1−p).",
+            "A Poisson variable counts events in a defined time, area, distance or other interval. Its parameter λ is the expected count in that interval. Under the model, events occur independently and the rate is stable; its mean and variance are both λ.",
+            "Example for binomial: count how many of 12 independently tested components fail when each has the same failure probability. The fixed number of components and constant probability support a binomial model.",
+            "Example for Poisson: count calls arriving during a 10-minute period when the average arrival rate is stable and arrivals are reasonably independent. Convert the rate to the 10-minute interval to obtain λ.",
+            "The models are not interchangeable merely because both produce counts. If sampling is without replacement from a small finite batch, a hypergeometric model may be more suitable; if event counts are strongly clustered or over-dispersed, a simple Poisson model may be inadequate."
+          ],
+          "remediation": [
+            "Ask whether the count is successes among a fixed number of trials or events in an interval.",
+            "For binomial, identify n and p and check fixed trials, independence and constant probability.",
+            "For Poisson, define the interval and convert the event rate into λ for that interval.",
+            "Do not assume a Poisson model just because the data are counts; inspect clustering and rate stability."
+          ]
         }
       ]
     },
