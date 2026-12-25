@@ -212,7 +212,7 @@ describe("Statistical Techniques Unit 14 cluster sampling", () => {
   });
   it("checks cluster expansion, multistage weights and design effect", () => {
     expect((30 / 6) * (120 + 150 + 90 + 110 + 130 + 100)).toBe(3500);
-    expect(0.4 * 0.5 * 0.2).toBe(0.04);
+    expect(0.4 * 0.5 * 0.2).toBeCloseTo(0.04, 12);
     expect(1 / 0.04).toBe(25);
     expect(1 + (16 - 1) * 0.05).toBeCloseTo(1.75, 12);
     expect(800 / 1.75).toBeCloseTo(457.142857, 6);
