@@ -636,6 +636,116 @@
             "Check whether the population SDs are known before choosing z or t.",
             "Keep the subtraction order consistent when interpreting the interval."
           ]
+        },
+        {
+          "id": "st-u05-q03",
+          "origin": "curriculum-extension",
+          "topic": "Confidence interval for a population proportion",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "In a random sample of 400 customers, 224 use a new feature. Construct an approximate 95% confidence interval for the population proportion using z=1.96. Interpret the interval and state the approximation checks.",
+          "sourceRefs": [],
+          "answerSummary": "p̂=0.56; SE≈0.02482; 95% CI≈(0.5114, 0.6086), or 51.14% to 60.86%.",
+          "solutionSteps": [
+            "The sample proportion is p̂=x/n=224/400=0.56. The estimated population proportion is therefore 56%.",
+            "For a large-sample proportion interval, estimate the standard error with √[p̂(1−p̂)/n]. Substitute √[0.56×0.44/400]=√0.000616≈0.02482.",
+            "The 95% z critical value is 1.96, so the margin of error is 1.96×0.02482≈0.04865.",
+            "The interval is 0.56±0.04865, giving lower limit 0.51135 and upper limit 0.60865. Rounded to percentages, this is about 51.14% to 60.86%.",
+            "The sample has 224 observed users and 176 non-users, both above the common count-of-10 check. Interpret the interval as a method that captures the fixed population proportion in about 95% of repeated samples under the stated random-sampling conditions."
+          ],
+          "remediation": [
+            "Use the observed sample proportion in the estimated standard error; do not use the count 224 directly as p̂.",
+            "The margin of error is z multiplied by the standard error, not z added to it.",
+            "Check both successes and failures and do not claim that the fixed population proportion has a 95% probability of lying in this already-computed interval."
+          ]
+        },
+        {
+          "id": "st-u05-q04",
+          "origin": "curriculum-extension",
+          "topic": "Sample size for estimating a mean",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A planner wants to estimate a population mean with a margin of error no greater than 3 units at 95% confidence. A reliable planning estimate of the population standard deviation is 12 units. Using z=1.96, find the minimum sample size.",
+          "sourceRefs": [],
+          "answerSummary": "The calculated size is 61.47, so at least 62 observations are required.",
+          "solutionSteps": [
+            "For a planned confidence interval for a mean with a planning value σ, use n=(zσ/E)², where E is the desired maximum margin of error.",
+            "Here z=1.96, σ=12 and E=3. Substitute n=(1.96×12/3)².",
+            "Calculate 1.96×12=23.52 and 23.52/3=7.84.",
+            "Square the result: 7.84²=61.4656.",
+            "A sample size must be a whole number and must not fall below the calculated requirement. Round up to 62, not down to 61. This planning formula assumes the standard-deviation estimate is suitable and the sampling design supports the stated standard error."
+          ],
+          "remediation": [
+            "Use the margin of error E in the denominator before squaring the entire ratio.",
+            "Always round a required sample size upward, even when the decimal part is small.",
+            "If the population is finite or the design is clustered, adjust the planning calculation rather than applying the simple independent-sample formula blindly."
+          ]
+        },
+        {
+          "id": "st-u05-q05",
+          "origin": "curriculum-extension",
+          "topic": "Confidence interval for a mean when population SD is unknown",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A random sample of 25 independent service times has mean 82 minutes and sample standard deviation 10 minutes. Construct an approximate 95% confidence interval using t=2.064 for 24 degrees of freedom.",
+          "sourceRefs": [],
+          "answerSummary": "SE=2 minutes; 95% t interval≈(77.87, 86.13) minutes.",
+          "solutionSteps": [
+            "The population standard deviation is not supplied, so estimate uncertainty using the sample standard deviation s=10. The sample size is n=25 and the sample mean is 82 minutes.",
+            "Calculate the estimated standard error: s/√n=10/√25=10/5=2 minutes.",
+            "Use the supplied t critical value 2.064 because the population standard deviation is unknown and the interval uses 24 degrees of freedom.",
+            "The margin of error is 2.064×2=4.128 minutes.",
+            "The confidence limits are 82−4.128=77.872 and 82+4.128=86.128, or approximately 77.87 to 86.13 minutes. For a small sample, the t procedure relies on independent observations and an approximately normal population, with no severe outliers."
+          ],
+          "remediation": [
+            "Use s rather than σ when the population standard deviation is unknown.",
+            "The t critical value depends on the degrees of freedom and confidence level; do not reuse a z value automatically.",
+            "Inspect the data shape for severe skew or outliers before trusting a small-sample t interval."
+          ]
+        },
+        {
+          "id": "st-u05-q06",
+          "origin": "curriculum-extension",
+          "topic": "Confidence interval for the difference between two proportions",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "In two independent customer groups, 124 of 200 customers in group A and 90 of 180 in group B use a service. Construct an approximate 95% confidence interval for pA−pB using z=1.96.",
+          "sourceRefs": [],
+          "answerSummary": "p̂A=0.62, p̂B=0.50; difference=0.12; 95% CI≈(0.0207, 0.2193).",
+          "solutionSteps": [
+            "Calculate each sample proportion: p̂A=124/200=0.62 and p̂B=90/180=0.50. The estimated difference p̂A−p̂B is 0.12.",
+            "For independent samples, estimate the standard error as √[p̂A(1−p̂A)/nA + p̂B(1−p̂B)/nB].",
+            "Substitute: √[0.62×0.38/200 + 0.50×0.50/180] = √[0.001178+0.001389]≈√0.002567≈0.05066.",
+            "The 95% margin of error is 1.96×0.05066≈0.09929.",
+            "The interval is 0.12±0.09929, approximately (0.0207, 0.2193). Both limits are positive, suggesting a higher population usage proportion in group A under the independent random-sampling and large-count assumptions."
+          ],
+          "remediation": [
+            "Keep the order pA−pB consistent in the point estimate and interpretation.",
+            "For independent groups, add the two estimated proportion variances; do not pool proportions for this ordinary confidence interval.",
+            "Check success and failure counts in both groups and remember that a positive interval describes an estimated difference, not proof of causation."
+          ]
+        },
+        {
+          "id": "st-u05-q07",
+          "origin": "curriculum-extension",
+          "topic": "Correct interpretation of a confidence level",
+          "marks": 5,
+          "difficulty": "Beginner",
+          "prompt": "A team repeatedly draws random samples of the same size and constructs a 95% confidence interval for a fixed population mean each time. Explain what the 95% confidence level means, and identify two interpretations that are incorrect.",
+          "sourceRefs": [],
+          "answerSummary": "Across repeated samples, about 95% of intervals produced by this method would contain the fixed population mean; it is not a 95% probability statement about one already-computed interval.",
+          "solutionSteps": [
+            "Imagine repeating the same sampling process many times, each time drawing a new random sample and calculating an interval by the same rule.",
+            "The population mean is treated as fixed. The interval changes from sample to sample because the observed sample mean and standard error change.",
+            "A 95% confidence method has a long-run capture rate of about 95% when its assumptions hold. In many repeated samples, about 95 out of every 100 resulting intervals would contain the fixed population mean.",
+            "It is incorrect to say that 95% of the population observations lie inside the confidence interval; the interval estimates a population parameter, not the spread of individual observations.",
+            "It is also incorrect, in the standard frequentist interpretation, to say that the fixed mean has a 95% probability of being inside this particular interval after it has been computed. State instead that the interval was produced by a method with 95% long-run coverage."
+          ],
+          "remediation": [
+            "Separate a confidence interval for a mean from a prediction interval for individual observations.",
+            "Think about repeated samples to explain the confidence level; do not assign probability to a fixed parameter after observing the interval.",
+            "Coverage depends on the sampling and model assumptions, so a biased sample does not become reliable merely because the label says 95%."
+          ]
         }
       ]
     },
