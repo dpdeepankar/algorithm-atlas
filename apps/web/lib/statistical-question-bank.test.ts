@@ -341,3 +341,37 @@ describe("Statistical Techniques Unit 7 chi-square question bank", () => {
     expect([12, 18, 30].reduce((sum, value) => sum + (value - 20) ** 2 / 20, 0)).toBeCloseTo(8.4, 12);
   });
 });
+
+
+describe("Statistical Techniques Unit 8 one-way ANOVA question bank", () => {
+  it("provides seven worked questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 8);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(4);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+
+  it("checks one-way ANOVA sums of squares, degrees of freedom, F and effect size independently", () => {
+    const groups = [[4, 6, 8], [7, 9, 11], [10, 12, 14]];
+    const means = groups.map((group) => group.reduce((sum, value) => sum + value, 0) / group.length);
+    const all = groups.flat();
+    const grandMean = all.reduce((sum, value) => sum + value, 0) / all.length;
+    const ssBetween = groups.reduce((sum, group, index) => sum + group.length * (means[index] - grandMean) ** 2, 0);
+    const ssWithin = groups.reduce((sum, group, index) => sum + group.reduce((part, value) => part + (value - means[index]) ** 2, 0), 0);
+    expect(means).toEqual([6, 9, 12]);
+    expect(grandMean).toBe(9);
+    expect(ssBetween).toBe(54);
+    expect(ssWithin).toBe(24);
+    expect((ssBetween / (groups.length - 1)) / (ssWithin / (all.length - groups.length))).toBe(6.75);
+    expect(90 / 2).toBe(45);
+    expect(60 / 12).toBe(5);
+    expect(45 / 5).toBe(9);
+    expect(54 / (54 + 24)).toBeCloseTo(0.6923076923, 10);
+    expect([0.03 < 0.05, 0.004 < 0.05, 0.18 < 0.05]).toEqual([true, true, false]);
+  });
+});
