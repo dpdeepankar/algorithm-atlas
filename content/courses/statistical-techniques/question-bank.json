@@ -1209,6 +1209,97 @@
             "Do not conclude that every pair of means differs; a follow-up comparison is needed to locate differences.",
             "Check independence, approximate normality within groups and similar variances before relying on the F test."
           ]
+        },
+        {
+          "id": "st-u08-q04",
+          "origin": "curriculum-extension",
+          "topic": "One-way ANOVA from three balanced groups",
+          "marks": 10,
+          "difficulty": "Intermediate",
+          "prompt": "Three independent production lines record the following cycle times in minutes: A={4,6,8}, B={7,9,11}, and C={10,12,14}. Calculate the one-way ANOVA F statistic and explain what it compares.",
+          "sourceRefs": [],
+          "answerSummary": "Group means are 6, 9 and 12; grand mean = 9; SSB = 54; SSW = 24; df = (2,6); MSB = 27; MSW = 4; F = 6.75.",
+          "solutionSteps": [
+            "Find each group mean: A=(4+6+8)/3=6, B=(7+9+11)/3=9, and C=(10+12+14)/3=12. Each group contains three observations.",
+            "The grand mean is (18+27+36)/9=81/9=9. This is the mean of all nine observations combined.",
+            "Between-group variation is SSB=Σnᵢ(x̄ᵢ−x̄)²=3[(6−9)²+(9−9)²+(12−9)²]=3(9+0+9)=54.",
+            "Within-group variation is the sum of squared deviations inside each group. Each group contributes 4+0+4=8, so SSW=8+8+8=24.",
+            "With k=3 groups and N=9 observations, df between=k−1=2 and df within=N−k=6. Therefore MSB=54/2=27 and MSW=24/6=4.",
+            "F=MSB/MSW=27/4=6.75. This ratio says the observed separation between group means is 6.75 times the within-group variation estimate. A formal decision still requires the relevant F critical value or p-value."
+          ],
+          "remediation": [
+            "Calculate within-group squared deviations around each group mean, not around the grand mean.",
+            "Use k−1 for between-group degrees of freedom and N−k for within-group degrees of freedom.",
+            "An F statistic alone is not a decision; compare it with a critical value or use its p-value at a stated significance level."
+          ]
+        },
+        {
+          "id": "st-u08-q05",
+          "origin": "curriculum-extension",
+          "topic": "Complete an unequal-size one-way ANOVA table from summary values",
+          "marks": 10,
+          "difficulty": "Intermediate",
+          "prompt": "A study compares three independent training methods using 15 participants in total. The reported between-group sum of squares is 90 and the within-group sum of squares is 60. Complete the ANOVA degrees of freedom, mean squares and F statistic.",
+          "sourceRefs": [],
+          "answerSummary": "df between = 2; df within = 12; df total = 14; MSB = 45; MSW = 5; F = 9.",
+          "solutionSteps": [
+            "Identify k=3 groups and total sample size N=15. The supplied sums of squares are SSB=90 and SSW=60.",
+            "Between-group degrees of freedom are k−1=3−1=2. Within-group degrees of freedom are N−k=15−3=12.",
+            "Total degrees of freedom are N−1=14. Check the identity 2+12=14 before proceeding.",
+            "Mean square between groups is MSB=SSB/dfB=90/2=45.",
+            "Mean square within groups is MSW=SSW/dfW=60/12=5.",
+            "The test statistic is F=MSB/MSW=45/5=9. The value must be assessed using an F distribution with (2,12) degrees of freedom and the chosen significance level."
+          ],
+          "remediation": [
+            "Do not use N−1 as the within-group degrees of freedom; that is the total degrees of freedom.",
+            "Mean square is a sum of squares divided by its matching degrees of freedom.",
+            "Do not infer a significant result without a critical value or p-value."
+          ]
+        },
+        {
+          "id": "st-u08-q06",
+          "origin": "curriculum-extension",
+          "topic": "ANOVA effect size using eta squared",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A one-way ANOVA reports between-group sum of squares SSB=54 and within-group sum of squares SSW=24. Calculate eta squared and interpret the result as a descriptive effect size.",
+          "sourceRefs": [],
+          "answerSummary": "SST=78 and eta squared=54/78≈0.6923, so about 69.23% of the observed total variation is between the groups in this sample.",
+          "solutionSteps": [
+            "Eta squared describes the share of total observed variation associated with differences between the group means in this one-way ANOVA.",
+            "Total sum of squares is SST=SSB+SSW=54+24=78.",
+            "Use eta²=SSB/SST, where SSB is between-group variation and SST is total variation.",
+            "Substitute eta²=54/78=0.692307… .",
+            "Convert to a percentage: 0.692307…×100≈69.23%. In this sample, about 69.23% of the total variation is between groups; this descriptive proportion does not by itself prove causation or statistical significance."
+          ],
+          "remediation": [
+            "Use SSB+SSW as the total sum of squares when the one-way ANOVA decomposition is valid.",
+            "Eta squared is a proportion between zero and one, not an F statistic.",
+            "Keep effect size separate from significance: a large sample effect and a small p-value answer different questions."
+          ]
+        },
+        {
+          "id": "st-u08-q07",
+          "origin": "curriculum-extension",
+          "topic": "Interpreting adjusted post-hoc comparisons after ANOVA",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "After a significant one-way ANOVA, a suitable multiple-comparison procedure reports adjusted p-values A versus B = 0.03, A versus C = 0.004 and B versus C = 0.18. At α=0.05, state which pairs differ and explain why the omnibus ANOVA alone cannot provide this answer.",
+          "sourceRefs": [],
+          "answerSummary": "A–B and A–C are statistically significant at 0.05; B–C is not. The omnibus ANOVA only indicates that at least one population mean differs.",
+          "solutionSteps": [
+            "The omnibus one-way ANOVA tests the combined null hypothesis that all population means are equal. A significant result says at least one mean differs, but it does not identify the pair.",
+            "Use the adjusted p-values from the stated multiple-comparison procedure and compare each with α=0.05.",
+            "For A versus B, 0.03<0.05, so reject equality for that pair under the adjusted procedure.",
+            "For A versus C, 0.004<0.05, so reject equality for that pair as well.",
+            "For B versus C, 0.18>0.05, so there is insufficient evidence of a difference for that pair at this threshold.",
+            "Report the two supported pairwise differences and the one non-significant comparison. Do not say that every group differs, and do not treat a non-significant result as proof that two population means are identical."
+          ],
+          "remediation": [
+            "Use post-hoc or planned pairwise comparisons to locate differences after the omnibus test.",
+            "Respect adjusted p-values; unadjusted repeated tests can inflate the chance of a false positive.",
+            "Say 'insufficient evidence of a difference' rather than claiming that non-significant groups are identical."
+          ]
         }
       ]
     },
