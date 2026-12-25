@@ -814,6 +814,116 @@
             "Choose the right tail from the claim that the mean increased.",
             "Do not round the test statistic so aggressively that a borderline decision changes."
           ]
+        },
+        {
+          "id": "st-u06-q03",
+          "origin": "curriculum-extension",
+          "topic": "Two-sided z-test for a population mean with known standard deviation",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A filling process has a known population standard deviation of 6 ml. A random sample of 36 containers has mean fill 52 ml. Test H₀: μ=50 against H₁: μ≠50 at the 5% level, using critical values ±1.96. State the assumptions and conclusion.",
+          "sourceRefs": [],
+          "answerSummary": "z=2.00; reject H₀ at 5%. The sample provides evidence that the population mean differs from 50 ml.",
+          "solutionSteps": [
+            "The population standard deviation is known (σ=6), the sample size is 36, and the claim is a difference in either direction. Set H₀: μ=50 and H₁: μ≠50; this requires a two-sided test.",
+            "For a one-sample z test, SE=σ/√n=6/√36=6/6=1 ml. This measures the standard deviation of sample means under H₀.",
+            "Calculate z=(x̄−μ₀)/SE=(52−50)/1=2.00.",
+            "At a two-sided 5% level, the supplied critical values are −1.96 and +1.96. Since 2.00 is greater than 1.96, the statistic falls in the rejection region.",
+            "Reject H₀ at the 5% level. The sample supports a difference from 50 ml; it does not prove the process is practically important or identify a cause. The z method assumes a random, independent sample and a known σ, with a normal population or adequate sample-size approximation."
+          ],
+          "remediation": [
+            "Use σ, not the sample SD, because the population SD is stated as known.",
+            "A two-sided alternative puts half the significance level in each tail; compare |z| with 1.96.",
+            "Rejecting H₀ is evidence against the null, not proof that the null has zero probability."
+          ]
+        },
+        {
+          "id": "st-u06-q04",
+          "origin": "curriculum-extension",
+          "topic": "One-sample proportion significance test",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A service team claims that 50% of users adopt a feature. In a random sample of 200 users, 112 adopted it. Test H₀: p=0.50 against H₁: p≠0.50 at 5%, using critical values ±1.96. Check the large-count condition.",
+          "sourceRefs": [],
+          "answerSummary": "p̂=0.56; z≈1.697; fail to reject H₀ at 5%.",
+          "solutionSteps": [
+            "Define p as the population adoption proportion. The hypotheses are H₀: p=0.50 and H₁: p≠0.50, so the test is two-sided.",
+            "The sample proportion is p̂=112/200=0.56. Under H₀, the standard error is √[p₀(1−p₀)/n]=√[0.5×0.5/200]=√0.00125≈0.03536.",
+            "Calculate z=(p̂−p₀)/SE=(0.56−0.50)/0.03536≈1.697.",
+            "The null-based expected counts are np₀=100 and n(1−p₀)=100, both comfortably above 10. The supplied two-sided critical values are ±1.96.",
+            "Because |1.697| is less than 1.96, fail to reject H₀ at 5%. The sample is 6 percentage points above 50%, but this test does not provide enough evidence at the chosen threshold to conclude that the population proportion differs from 50%."
+          ],
+          "remediation": [
+            "Use p₀ in the null standard error, not p̂; this is a significance test rather than a confidence interval.",
+            "Check both expected successes and failures under H₀.",
+            "Failing to reject is not proof that p equals 0.50; it means the evidence did not cross the chosen threshold."
+          ]
+        },
+        {
+          "id": "st-u06-q05",
+          "origin": "curriculum-extension",
+          "topic": "Chi-square goodness-of-fit test",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A fair five-sided outcome model predicts equal frequencies. In 100 trials, observed counts are 18, 22, 20, 16 and 24. Use a chi-square goodness-of-fit test at 5%, with critical value 9.488 for 4 degrees of freedom. Decide whether the data show a departure from equal probabilities.",
+          "sourceRefs": [],
+          "answerSummary": "χ²=2.00 with 4 degrees of freedom; fail to reject equal probabilities at 5%.",
+          "solutionSteps": [
+            "Under the null hypothesis, all five outcomes have probability 1/5. With 100 trials, each expected frequency is E=100/5=20.",
+            "For a goodness-of-fit test, add (O−E)²/E across categories. The observed counts are 18, 22, 20, 16 and 24, and each expected count is 20.",
+            "The five contributions are (18−20)²/20=0.2, (22−20)²/20=0.2, 0, (16−20)²/20=0.8 and (24−20)²/20=0.8.",
+            "Add the contributions: χ²=0.2+0.2+0+0.8+0.8=2.00. Degrees of freedom are k−1=5−1=4 because the five expected probabilities are specified and sum to one.",
+            "The statistic 2.00 is below the supplied critical value 9.488. Fail to reject the equal-probability model at 5%. The observed differences are not large enough, relative to expected counts, to establish a departure under this test. Expected counts are all 20, satisfying the usual approximation condition."
+          ],
+          "remediation": [
+            "Use expected counts, not expected probabilities, in each (O−E)²/E term.",
+            "Calculate degrees of freedom from the number of categories and any estimated parameters.",
+            "A non-significant result does not prove exact fairness; it means this sample does not show a statistically significant departure."
+          ]
+        },
+        {
+          "id": "st-u06-q06",
+          "origin": "curriculum-extension",
+          "topic": "Welch two-sample t-test for independent means",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "Two independent service teams have sample means 84 and 78 minutes. Their sample standard deviations are 10 and 8 minutes, with 25 observations in each team. Test whether their population means differ. Use the Welch standard error and a supplied two-sided critical value of 2.017 at approximately 43 degrees of freedom.",
+          "sourceRefs": [],
+          "answerSummary": "Difference=6; SE≈2.561; t≈2.343; reject equality at the supplied 5% critical value.",
+          "solutionSteps": [
+            "The samples come from different independent teams, so compare their means as independent groups. Set H₀: μA−μB=0 and H₁: μA−μB≠0.",
+            "The observed difference is 84−78=6 minutes. Welch's estimated standard error is √(sA²/nA+sB²/nB)=√(10²/25+8²/25)=√(4+2.56)=√6.56≈2.561.",
+            "Calculate t=6/2.561≈2.343. Welch's method does not require equal population variances; its degrees of freedom are estimated from both sample variances and sizes.",
+            "Compare |t|≈2.343 with the supplied two-sided critical value 2.017. Since 2.343>2.017, reject H₀ at the stated level.",
+            "The data provide evidence that the population mean service times differ. The positive difference means team A's sample mean is higher. This conclusion assumes independent random samples and distributions for which the Welch approximation is reasonable; severe outliers or very small, highly skewed samples need extra care."
+          ],
+          "remediation": [
+            "Do not use a paired test: the teams contain different people and independent observations.",
+            "Welch's standard error adds the two variance-over-sample-size terms; do not pool variances unless the equal-variance method is justified.",
+            "Keep the difference order consistent when describing which mean is higher."
+          ]
+        },
+        {
+          "id": "st-u06-q07",
+          "origin": "curriculum-extension",
+          "topic": "Type I error, Type II error and test power",
+          "marks": 5,
+          "difficulty": "Beginner",
+          "prompt": "A quality test uses significance level α=0.05 to check whether a machine is miscalibrated. Explain Type I error, Type II error and power in this setting. State how lowering α generally affects the two error risks when sample size and test design stay fixed.",
+          "sourceRefs": [],
+          "answerSummary": "Type I: flag a correctly calibrated machine. Type II: miss a miscalibrated machine. Power is the chance of detecting a real departure; lowering α generally reduces Type I risk but can increase Type II risk.",
+          "solutionSteps": [
+            "The null hypothesis represents a correctly calibrated machine. A test uses sample evidence to decide whether to reject that starting claim.",
+            "A Type I error occurs when the test rejects a true null hypothesis: the team flags a machine as miscalibrated even though it is correctly calibrated. Its long-run probability is controlled by α under the model assumptions.",
+            "A Type II error occurs when the null is false but the test fails to reject it: a genuinely miscalibrated machine is not detected. Its probability is β for a specified alternative.",
+            "Power is 1−β. It is the probability that the test correctly rejects the null when a particular real departure exists.",
+            "Lowering α makes rejection harder, so Type I risk falls. With sample size and design fixed, this usually raises Type II risk and lowers power for a given alternative. A larger sample or better measurement may improve power without simply increasing α."
+          ],
+          "remediation": [
+            "Type I means false alarm; Type II means missed real effect. Tie each to whether H₀ is actually true.",
+            "Power is the probability of detecting a specified alternative, not the probability that H₁ is true.",
+            "When discussing β or power, specify the size of the real departure because detection probability changes with the alternative."
+          ]
         }
       ]
     },
