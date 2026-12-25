@@ -237,3 +237,31 @@ describe("Statistical Techniques Unit 3 verified binomial PYQ", () => {
     expect(3 * (1 / 3) * (2 / 3)).toBeCloseTo(2 / 3, 12);
   });
 });
+
+
+describe("Statistical Techniques Unit 4 sampling-distribution question bank", () => {
+  it("provides seven fully worked questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 4);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(2);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(5);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+
+  it("checks Unit 4 sampling-distribution arithmetic independently", () => {
+    expect(15 / Math.sqrt(100)).toBe(1.5);
+    expect(1.5 * Math.sqrt(400 / 499)).toBeCloseTo(1.34297, 4);
+    expect(12 / Math.sqrt(36)).toBe(2);
+    expect((53 - 50) / 2).toBe(1.5);
+    expect(1 - 0.9332).toBeCloseTo(0.0668, 12);
+    expect((42 - 40) / (8 / Math.sqrt(16))).toBe(1);
+    expect((20 - 1) * 25 / 16).toBe(29.6875);
+    expect(0.4 * 0.6 / 200).toBe(0.0012);
+    expect(Math.sqrt(0.0012)).toBeCloseTo(0.03464101615, 9);
+    expect([200 * 0.4, 200 * 0.6]).toEqual([80, 120]);
+  });
+});
