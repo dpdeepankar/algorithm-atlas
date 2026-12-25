@@ -1400,6 +1400,94 @@
             "Use deviations from both means when calculating Sxy.",
             "Treat predictions beyond the observed x range as extrapolations and be cautious."
           ]
+        },
+        {
+          "id": "st-u09-q04",
+          "origin": "curriculum-extension",
+          "topic": "Pearson correlation from paired observations",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A team records study hours x and task scores y for five people: (1,2), (2,3), (3,5), (4,4), (5,6). Calculate Pearson's correlation coefficient and interpret its direction and strength.",
+          "sourceRefs": [],
+          "answerSummary": "r ≈ 0.90, a strong positive linear association in this small dataset.",
+          "solutionSteps": [
+            "List the paired values and calculate the means: x̄=(1+2+3+4+5)/5=3 and ȳ=(2+3+5+4+6)/5=4.",
+            "Find deviations: x−x̄ = −2,−1,0,1,2; y−ȳ = −2,−1,1,0,2.",
+            "Multiply paired deviations and add: Σ(x−x̄)(y−ȳ)=4+1+0+0+4=9.",
+            "Square and add each set of deviations: Σ(x−x̄)²=4+1+0+1+4=10 and Σ(y−ȳ)²=4+1+1+0+4=10.",
+            "Use r=Σ(dxdy)/√[Σdx²Σdy²]=9/√(10×10)=9/10=0.90. The sample shows a strong positive linear association, but this does not prove that extra study hours cause higher scores."
+          ],
+          "remediation": [
+            "Keep each x value paired with its matching y value when calculating products.",
+            "Correlation is unit-free and ranges from −1 to +1; do not report 0.90 as 90 percent explained.",
+            "Inspect a scatterplot for curved patterns and outliers before relying on r."
+          ]
+        },
+        {
+          "id": "st-u09-q05",
+          "origin": "curriculum-extension",
+          "topic": "Regression line by least squares",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "For paired observations with x̄=4, ȳ=12, Sxx=10 and Sxy=15, calculate the least-squares regression line of y on x and predict y when x=6. Explain the prediction.",
+          "sourceRefs": [],
+          "answerSummary": "Slope b=1.5, intercept a=6, fitted line ŷ=6+1.5x; at x=6, ŷ=15.",
+          "solutionSteps": [
+            "The regression line is ŷ=a+bx, where b is the change in predicted y for a one-unit increase in x.",
+            "Calculate the slope b=Sxy/Sxx=15/10=1.5.",
+            "The fitted line passes through (x̄,ȳ), so a=ȳ−b x̄=12−1.5×4=12−6=6.",
+            "Write the line as ŷ=6+1.5x.",
+            "At x=6, ŷ=6+1.5×6=6+9=15. This is the model's predicted average response at x=6, not a guaranteed individual outcome; prediction is safest within the observed x range."
+          ],
+          "remediation": [
+            "For regression of y on x, use Sxy/Sxx, not Sxy/Syy.",
+            "Calculate the intercept from a=ȳ−b x̄; the line must pass through the sample means.",
+            "Do not extrapolate far beyond observed x values without evidence that the relationship continues."
+          ]
+        },
+        {
+          "id": "st-u09-q06",
+          "origin": "curriculum-extension",
+          "topic": "Coefficient of determination and unexplained variation",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A fitted simple linear regression has correlation r=−0.8. Calculate the coefficient of determination and explain what it says about the fitted linear relationship.",
+          "sourceRefs": [],
+          "answerSummary": "R²=r²=0.64; 64% of the sample variation in y is accounted for by the fitted linear relationship.",
+          "solutionSteps": [
+            "The coefficient of determination R² describes the fraction of variation in the response accounted for by the fitted regression model in the sample.",
+            "For simple linear regression with an intercept, R²=r², where r is the Pearson correlation.",
+            "Substitute r=−0.8: R²=(−0.8)²=0.64.",
+            "Convert to a percentage: 0.64×100=64%. The remaining 1−0.64=0.36, or 36%, is not accounted for by this fitted linear relationship.",
+            "The negative sign of r describes direction, while R² is non-negative and describes the proportion accounted for. R² does not prove causation or guarantee accurate predictions for new data."
+          ],
+          "remediation": [
+            "Square the correlation, including when it is negative; R² cannot be negative in this setting.",
+            "Do not interpret R²=0.64 as a 64% probability that a prediction is correct.",
+            "Check residual plots and the data collection process; a high R² can still hide bias or influential outliers."
+          ]
+        },
+        {
+          "id": "st-u09-q07",
+          "origin": "curriculum-extension",
+          "topic": "Spearman rank correlation with tied ranks",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "Two reviewers rank six service cases. Their rank pairs are (1,2), (2,1), (3,3), (4,5), (5,4), (6,6). Calculate Spearman's rank correlation using the Pearson correlation of the ranks and interpret it.",
+          "sourceRefs": [],
+          "answerSummary": "The rank correlation is approximately 0.886, indicating strong positive agreement in ordering.",
+          "solutionSteps": [
+            "Spearman correlation measures how closely two variables move together in rank order. Here the supplied ranks have no ties, so the ordinary rank-difference shortcut applies.",
+            "Calculate d=rank A−rank B for each pair: −1, 1, 0, −1, 1, 0.",
+            "Square and add: Σd²=1+1+0+1+1+0=4; the number of pairs is n=6.",
+            "Use ρ=1−6Σd²/[n(n²−1)]=1−6×4/[6(36−1)]=1−24/210=0.885714.",
+            "Thus ρ≈0.886, showing strong positive agreement in ordering. If tied ranks occur, use average ranks and compute Pearson correlation on those ranks rather than applying this shortcut unchanged."
+          ],
+          "remediation": [
+            "Rank both variables consistently, with the same direction for highest and lowest.",
+            "The shortcut formula assumes no tied ranks; use average ranks and Pearson correlation when ties occur.",
+            "A rank correlation describes monotonic ordering, not necessarily a straight-line relationship."
+          ]
         }
       ]
     },
