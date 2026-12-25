@@ -218,3 +218,22 @@ describe("Statistical Techniques Unit 14 cluster sampling", () => {
     expect(800 / 1.75).toBeCloseTo(457.142857, 6);
   });
 });
+
+
+describe("Statistical Techniques Unit 3 verified binomial PYQ", () => {
+  it("maps the June 2026 explanatory item to Q6 and includes a complete worked answer", () => {
+    const unit = bank.units.find((entry) => entry.unit === 3);
+    const question = unit?.questions.find((entry) => entry.id === "st-u03-q08");
+    expect(question?.origin).toBe("pyq-derived");
+    expect(question?.sourceRefs).toEqual([{ paperId: "pyq-2026-jun", questionNumber: 6 }]);
+    expect(question?.solutionSteps.length).toBeGreaterThanOrEqual(5);
+    expect(question?.remediation.length).toBeGreaterThanOrEqual(3);
+    expect(question?.topic).toBe("Binomial distribution: model, probability and moments");
+  });
+
+  it("checks the binomial probability, mean and variance independently", () => {
+    expect(3 * (1 / 3) * (2 / 3) ** 2).toBeCloseTo(4 / 9, 12);
+    expect(3 * (1 / 3)).toBe(1);
+    expect(3 * (1 / 3) * (2 / 3)).toBeCloseTo(2 / 3, 12);
+  });
+});
