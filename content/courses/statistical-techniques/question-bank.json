@@ -427,7 +427,8 @@
             "There are C(4,2)=6 equally likely samples.",
             "The pairs and means are (60,70)→65, (60,80)→70, (60,90)→75, (70,80)→75, (70,90)→80 and (80,90)→85.",
             "Average the six sample means: (65+70+75+75+80+85)/6 = 450/6 = 75.",
-            "The population mean is (60+70+80+90)/4 = 75; the two means agree."
+            "The population mean is (60+70+80+90)/4 = 75; the two means agree.",
+            "Because every possible pair was listed, this is the exact sampling distribution for samples of size two from these four values, not an approximation. It also shows that the sample mean is centred on the population mean in this example."
           ],
           "remediation": [
             "Without replacement means combinations, not ordered permutations.",
@@ -464,6 +465,116 @@
             "SE is the standard deviation of a statistic's sampling distribution, not the raw-data SD.",
             "Use the stated finite-population convention consistently.",
             "FPC reduces uncertainty when a substantial fraction of the population is sampled."
+          ]
+        },
+        {
+          "id": "st-u04-q03",
+          "origin": "curriculum-extension",
+          "topic": "Finite-population correction and standard error",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A simple random sample of 100 items is selected without replacement from a finite population of 500 items. The population standard deviation is 15 units. Calculate the standard error of the sample mean with and without the finite-population correction, then explain why the corrected value is smaller.",
+          "sourceRefs": [],
+          "answerSummary": "Uncorrected SE = 1.5 units; FPC-adjusted SE = 1.5√(400/499) ≈ 1.343 units.",
+          "solutionSteps": [
+            "Identify N=500, n=100 and σ=15. The sample is selected without replacement, so a finite-population correction is appropriate.",
+            "Without the correction, SE(x̄)=σ/√n=15/√100=15/10=1.5 units.",
+            "The finite-population correction is √[(N−n)/(N−1)]=√[(500−100)/(500−1)]=√(400/499)≈0.8953.",
+            "Multiply the uncorrected standard error by the correction: 1.5×0.8953≈1.343 units.",
+            "The corrected value is smaller because observing 100 of the 500 population items leaves less uncertainty than sampling 100 independent observations from a very large population."
+          ],
+          "remediation": [
+            "Use N for population size and n for sample size; reversing them changes the correction.",
+            "Apply this correction to simple random sampling without replacement, not automatically to sampling with replacement.",
+            "The correction does not repair selection bias or a population frame that omits eligible items."
+          ]
+        },
+        {
+          "id": "st-u04-q04",
+          "origin": "curriculum-extension",
+          "topic": "Central limit theorem and probability for a sample mean",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A population has mean 50 and standard deviation 12. A random independent sample of 36 observations is selected. Using a normal approximation for the sample mean, estimate the probability that the sample mean exceeds 53.",
+          "sourceRefs": [],
+          "answerSummary": "SE = 2; z = 1.5; P(X̄ > 53) ≈ 0.0668, or 6.68%.",
+          "solutionSteps": [
+            "Given μ=50, σ=12 and n=36. The standard error is σ/√n=12/√36=12/6=2.",
+            "Standardise the sample-mean boundary: z=(53−50)/2=3/2=1.5.",
+            "The required probability is P(Z>1.5), not the area to the left of 1.5.",
+            "From the standard normal distribution, Φ(1.5)≈0.9332, so P(Z>1.5)=1−0.9332=0.0668.",
+            "The estimated probability is about 6.68%, provided the random-sampling and normal-approximation conditions are reasonable."
+          ],
+          "remediation": [
+            "Use the standard error of the mean, not the population standard deviation, when standardising a sample mean.",
+            "For an upper-tail probability, subtract the cumulative lower-tail area from one.",
+            "The central limit theorem does not correct a biased sample or dependence between observations."
+          ]
+        },
+        {
+          "id": "st-u04-q05",
+          "origin": "curriculum-extension",
+          "topic": "One-sample t statistic and degrees of freedom",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A random sample of 16 independent service times has mean 42 minutes and sample standard deviation 8 minutes. For a one-sample test of a population mean of 40 minutes, calculate the t statistic and degrees of freedom. State an important assumption for exact small-sample inference.",
+          "sourceRefs": [],
+          "answerSummary": "Estimated SE = 2 minutes; t = 1; degrees of freedom = 15.",
+          "solutionSteps": [
+            "Given n=16, sample mean x̄=42, sample standard deviation s=8 and hypothesised mean μ₀=40.",
+            "Because the population standard deviation is unknown, use the one-sample t statistic: t=(x̄−μ₀)/(s/√n).",
+            "Calculate the estimated standard error: s/√n=8/√16=8/4=2 minutes.",
+            "Substitute: t=(42−40)/2=2/2=1.",
+            "Degrees of freedom are n−1=16−1=15. For exact small-sample t inference, the observations should be independent and the population should be approximately normal."
+          ],
+          "remediation": [
+            "Do not substitute the population standard deviation when it is unknown; use the sample standard deviation s.",
+            "Degrees of freedom for this one-sample t procedure are n−1, not n.",
+            "A t statistic of 1 is not itself a p-value or a final significance decision; the tail and reference distribution are still needed."
+          ]
+        },
+        {
+          "id": "st-u04-q06",
+          "origin": "curriculum-extension",
+          "topic": "Chi-square reference distribution for population variance",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A random sample of 20 observations from a normal population has sample variance 25. A variance test uses the null value σ₀²=16. Calculate the chi-square test statistic and its degrees of freedom. Explain why the normal-population assumption matters.",
+          "sourceRefs": [],
+          "answerSummary": "χ² = 29.6875 with 19 degrees of freedom.",
+          "solutionSteps": [
+            "Given n=20, sample variance s²=25 and null variance σ₀²=16.",
+            "For a variance test from a normal population, use χ²=(n−1)s²/σ₀².",
+            "Calculate the numerator: (20−1)×25=19×25=475.",
+            "Divide by the null variance: χ²=475/16=29.6875.",
+            "Degrees of freedom are n−1=19. The chi-square reference distribution for this variance statistic is exact under normal sampling; strong skewness or heavy tails can invalidate the reference probabilities."
+          ],
+          "remediation": [
+            "Use the sample variance s², not the sample standard deviation s, in the numerator.",
+            "Divide by the hypothesised population variance σ₀², not by its standard deviation.",
+            "Do not apply the normal-population variance test automatically to strongly skewed data."
+          ]
+        },
+        {
+          "id": "st-u04-q07",
+          "origin": "curriculum-extension",
+          "topic": "Sampling distribution of a sample proportion",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "In a large customer population, the true proportion using a feature is modelled as p=0.40. A random independent sample of 200 customers is selected. Calculate the expected sample proportion, its variance and its standard error. Check the usual success/failure counts used for a normal approximation.",
+          "sourceRefs": [],
+          "answerSummary": "E(p̂)=0.40; Var(p̂)=0.0012; SE(p̂)≈0.0346; expected successes and failures are 80 and 120.",
+          "solutionSteps": [
+            "Given p=0.40 and n=200. The sample proportion p̂ is the fraction of sampled customers who use the feature.",
+            "For independent Bernoulli observations, E(p̂)=p=0.40.",
+            "Calculate the variance: Var(p̂)=p(1−p)/n=0.40×0.60/200=0.24/200=0.0012.",
+            "Take the square root for the standard error: SE(p̂)=√0.0012≈0.03464.",
+            "Check expected counts: np=200×0.40=80 successes and n(1−p)=200×0.60=120 failures. Both are comfortably above 10, supporting the common normal-approximation check."
+          ],
+          "remediation": [
+            "Use p(1−p)/n for the variance of a sample proportion; the square root gives its standard error.",
+            "Do not confuse the variance 0.0012 with the standard error 0.0346.",
+            "The normal approximation check does not remove the need for random sampling and independence."
           ]
         }
       ]
