@@ -293,3 +293,25 @@ describe("Statistical Techniques Unit 5 estimation question bank", () => {
     expect([0.12 - 1.96 * se, 0.12 + 1.96 * se][1]).toBeCloseTo(0.21930, 4);
   });
 });
+
+
+describe("Statistical Techniques Unit 6 significance-testing question bank", () => {
+  it("provides seven worked questions with honest provenance separation", () => {
+    const unit = bank.units.find((entry) => entry.unit === 6);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(2);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(5);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+  it("checks Unit 6 significance-test arithmetic independently", () => {
+    expect((52 - 50) / (6 / Math.sqrt(36))).toBe(2);
+    expect((112 / 200 - 0.5) / Math.sqrt(0.5 * 0.5 / 200)).toBeCloseTo(1.69705627, 7);
+    expect([18, 22, 20, 16, 24].reduce((sum, observed) => sum + (observed - 20) ** 2 / 20, 0)).toBe(2);
+    expect((84 - 78) / Math.sqrt(10 ** 2 / 25 + 8 ** 2 / 25)).toBeCloseTo(2.343, 3);
+    expect(1 - 0.05).toBeCloseTo(0.95, 12);
+  });
+});
