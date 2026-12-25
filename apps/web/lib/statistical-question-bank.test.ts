@@ -265,3 +265,31 @@ describe("Statistical Techniques Unit 4 sampling-distribution question bank", ()
     expect([200 * 0.4, 200 * 0.6]).toEqual([80, 120]);
   });
 });
+
+describe("Statistical Techniques Unit 5 estimation question bank", () => {
+  it("provides seven worked questions with verified provenance separation", () => {
+    const unit = bank.units.find((entry) => entry.unit === 5);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(2);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(5);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+
+  it("checks Unit 5 interval and sample-size arithmetic independently", () => {
+    expect(224 / 400).toBe(0.56);
+    expect(Math.sqrt(0.56 * 0.44 / 400)).toBeCloseTo(0.0248193473, 9);
+    expect(0.56 - 1.96 * Math.sqrt(0.56 * 0.44 / 400)).toBeCloseTo(0.511354, 6);
+    expect(0.56 + 1.96 * Math.sqrt(0.56 * 0.44 / 400)).toBeCloseTo(0.608646, 6);
+    expect(Math.ceil((1.96 * 12 / 3) ** 2)).toBe(62);
+    expect(10 / Math.sqrt(25)).toBe(2);
+    expect([82 - 2.064 * 2, 82 + 2.064 * 2]).toEqual([77.872, 86.128]);
+    const se = Math.sqrt(0.62 * 0.38 / 200 + 0.5 * 0.5 / 180);
+    expect(se).toBeCloseTo(0.050662, 5);
+    expect([0.12 - 1.96 * se, 0.12 + 1.96 * se][0]).toBeCloseTo(0.02070, 4);
+    expect([0.12 - 1.96 * se, 0.12 + 1.96 * se][1]).toBeCloseTo(0.21930, 4);
+  });
+});
