@@ -198,3 +198,23 @@ describe("Statistical Techniques Unit 13 stratified sampling", () => {
     expect([1200 / 1800, 600 / 1800]).toEqual([2 / 3, 1 / 3]);
   });
 });
+
+
+describe("Statistical Techniques Unit 14 cluster sampling", () => {
+  it("provides seven worked Unit 14 questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 14);
+    expect(unit?.questions).toHaveLength(7);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(3);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+  it("checks cluster expansion, multistage weights and design effect", () => {
+    expect((30 / 6) * (120 + 150 + 90 + 110 + 130 + 100)).toBe(3500);
+    expect(0.4 * 0.5 * 0.2).toBeCloseTo(0.04, 12);
+    expect(1 / 0.04).toBe(25);
+    expect(1 + (16 - 1) * 0.05).toBeCloseTo(1.75, 12);
+    expect(800 / 1.75).toBeCloseTo(457.142857, 6);
+  });
+});
