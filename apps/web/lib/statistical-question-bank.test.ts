@@ -375,3 +375,26 @@ describe("Statistical Techniques Unit 8 one-way ANOVA question bank", () => {
     expect([0.03 < 0.05, 0.004 < 0.05, 0.18 < 0.05]).toEqual([true, true, false]);
   });
 });
+
+
+describe("Statistical Techniques Unit 9 correlation and regression question bank", () => {
+  it("provides seven worked questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 9);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(4);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+  it("checks correlation, regression and determination arithmetic independently", () => {
+    expect(9 / Math.sqrt(10 * 10)).toBeCloseTo(0.9, 12);
+    expect(15 / 10).toBe(1.5);
+    expect(12 - 1.5 * 4).toBe(6);
+    expect(6 + 1.5 * 6).toBe(15);
+    expect((-0.8) ** 2).toBeCloseTo(0.64, 12);
+    expect(1 - 6 * 4 / (6 * (6 ** 2 - 1))).toBeCloseTo(0.8857142857, 9);
+  });
+});
