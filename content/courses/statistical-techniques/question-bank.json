@@ -427,7 +427,8 @@
             "There are C(4,2)=6 equally likely samples.",
             "The pairs and means are (60,70)→65, (60,80)→70, (60,90)→75, (70,80)→75, (70,90)→80 and (80,90)→85.",
             "Average the six sample means: (65+70+75+75+80+85)/6 = 450/6 = 75.",
-            "The population mean is (60+70+80+90)/4 = 75; the two means agree."
+            "The population mean is (60+70+80+90)/4 = 75; the two means agree.",
+            "Because every possible pair was listed, this is the exact sampling distribution for samples of size two from these four values, not an approximation. It also shows that the sample mean is centred on the population mean in this example."
           ],
           "remediation": [
             "Without replacement means combinations, not ordered permutations.",
