@@ -576,6 +576,36 @@
             "Do not confuse the variance 0.0012 with the standard error 0.0346.",
             "The normal approximation check does not remove the need for random sampling and independence."
           ]
+        },
+        {
+          "id": "st-u04-q08",
+          "origin": "pyq-derived",
+          "topic": "Student's t-test: purpose, statistic and assumptions",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Explain when a one-sample Student's t procedure is used, define the quantities in its test statistic, state its degrees of freedom and give the main conditions for reliable inference.",
+          "sourceRefs": [
+            {
+              "paperId": "pyq-2026-jun",
+              "questionNumber": 6
+            }
+          ],
+          "answerSummary": "Use a one-sample t procedure to infer about a population mean when population SD is unknown; t=(x̄−μ₀)/(s/√n), df=n−1, with independent observations and a normal population for exact small-sample inference.",
+          "solutionSteps": [
+            "The procedure addresses a population mean when the population standard deviation σ is unknown and must be estimated from the sample.",
+            "The statistic is t=(x̄−μ₀)/(s/√n). Here x̄ is the observed sample mean, μ₀ is the mean specified by the null hypothesis, s is the sample standard deviation and n is sample size.",
+            "The denominator s/√n estimates the standard error of the sample mean. The numerator x̄−μ₀ measures how far the observed mean is from the null value. Dividing expresses that difference in estimated standard-error units.",
+            "For a one-sample t procedure, degrees of freedom are n−1 because one degree of freedom is used when the sample mean is estimated.",
+            "For exact small-sample inference, observations should be independent and drawn from a normal population. With larger samples, the procedure can be robust to moderate non-normality, but severe outliers, strong skewness or dependence still require care.",
+            "As an illustration, if n=16, x̄=52, s=8 and μ₀=50, then s/√n=8/4=2, t=(52−50)/2=1 and df=15. The statistic is one estimated standard error above the null mean; a p-value or decision also requires the alternative direction and chosen significance level."
+          ],
+          "remediation": [
+            "Use s when σ is unknown; do not insert the sample variance where the sample standard deviation belongs.",
+            "Divide s by √n to estimate the standard error, not by n.",
+            "Degrees of freedom for the one-sample procedure are n−1.",
+            "Choose one- or two-sided tails from the research question before interpreting the statistic.",
+            "A t statistic is not itself a probability and does not prove the null hypothesis true."
+          ]
         }
       ]
     },

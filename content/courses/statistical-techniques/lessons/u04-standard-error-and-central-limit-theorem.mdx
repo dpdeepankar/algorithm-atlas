@@ -1,14 +1,14 @@
 # Standard Error and the Central Limit Theorem
 
-The average response time from 100 requests is usually more stable than the average from 5 requests. Standard error measures that stability. The central limit theorem explains why the distribution of sample means often becomes close to normal under suitable conditions.
+Averages from repeated samples are often more regular than the individual measurements inside those samples. This is why a sample mean can sometimes be analysed with a normal curve even when the original measurements are not normal. The central limit theorem explains the idea, while standard error tells us how much sample means vary.
 
 ## What you will learn
 
-You will distinguish standard deviation from standard error, derive the standard error of a sample mean, calculate how sample size changes precision, and explain what the central limit theorem does and does not guarantee.
+You will distinguish standard deviation from standard error, explain the central limit theorem, standardise a sample mean, judge whether a normal approximation is reasonable, and identify situations where dependence or extreme values make the shortcut unsafe.
 
-## 1. Standard deviation versus standard error
+## 1. Standard deviation and standard error answer different questions
 
-The **standard deviation** describes how individual observations vary around their mean. The **standard error** describes how a statistic, such as a sample mean, varies across repeated samples.
+**Standard deviation** describes how far individual observations typically vary around their mean. **Standard error** describes how much a statistic, such as a sample mean, varies across repeated samples.
 
 For independent observations with population standard deviation σ:
 
@@ -16,102 +16,120 @@ For independent observations with population standard deviation σ:
 SE(\bar X)=\frac{\sigma}{\sqrt n}
 \]
 
-If σ is unknown, estimate it using the sample standard deviation s:
+When σ is unknown, estimate it with:
 
 \[
 \widehat{SE}(\bar X)=\frac{s}{\sqrt n}
 \]
 
-The hat indicates an estimate. The square root is important. If sample size becomes four times larger, standard error becomes half as large.
+The symbol s is the sample standard deviation. If sample size is multiplied by four, the estimated standard error is divided by two. The observations themselves have not become less variable; the average has become more stable.
 
-## 2. Why the formula works
+## 2. The central limit theorem in plain language
 
-Let X₁, X₂, ..., Xₙ be independent observations with the same mean μ and variance σ². The sample mean is:
+The **central limit theorem (CLT)** says that, under suitable conditions, the distribution of a properly standardised sample mean becomes approximately standard normal as the sample size grows.
 
-\[
-\bar X=\frac{X_1+X_2+\cdots+X_n}{n}
-\]
-
-The expected value of the mean is μ because averaging n values with mean μ keeps the centre at μ. For independent observations, variances add. Dividing each observation by n divides its variance by n²:
-
-\[
-Var(\bar X)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}
-\]
-
-Taking the square root gives σ/√n. Independence is part of the derivation. If observations are correlated, the variance of the sum includes covariance terms.
-
-## 3. Central Limit Theorem
-
-The **central limit theorem (CLT)** says that, under suitable conditions, the distribution of the standardised sample mean approaches a standard normal distribution as sample size grows:
+A common form is:
 
 \[
 Z=\frac{\bar X-\mu}{\sigma/\sqrt n}
 \]
 
-A common setting is independent, identically distributed observations with finite variance. How large n must be depends on the population shape. Strong skew, heavy tails, extreme outliers or dependence can require a much larger sample or a different method.
+Here x̄ is the observed sample mean, μ is the population mean, σ/√n is the standard error and Z tells us how many standard errors the sample mean is above or below μ.
 
-The CLT concerns the distribution of the sample mean. It does not say the original data become normal. It does not remove bias, repair a poor sampling frame or make dependent observations independent.
+The theorem concerns the distribution of sample means across repeated samples. It does not say that individual observations become normally distributed. It does not remove bias, measurement error or dependence. It does not make a bad sampling frame representative.
+
+A common introductory condition is that observations are independent and drawn from the same population with finite variance. The sample size needed for a good approximation depends on the population shape. A roughly symmetric population may need fewer observations than a highly skewed population with rare extreme values. Strong dependence can invalidate the usual result.
+
+## 3. Why averages become more regular
+
+Each sample mean combines many observations. Unusually high and low values can partly balance one another. As the number of independent observations grows, the standard error shrinks, and the distribution of the mean often becomes smoother and closer to a bell shape. This is a statement about repeated sample means, not a guarantee about every single sample.
+
+The CLT is not a universal “n at least 30” rule. A sample of 30 may be enough in one setting and inadequate in another. Inspect the data, understand the sampling process and consider skewness, outliers, heavy tails and dependence.
 
 ## 4. Worked examples
 
-### Example 1: A direct standard-error calculation
+### Example 1: Calculate and interpret a standard error
 
-A population has standard deviation σ = 18. Find the standard error of the mean for n = 36 independent observations.
+A population has σ = 12 and an independent sample has n = 36.
 
-1. Formula: SE = σ/√n.
-2. Substitute: SE = 18/√36.
-3. √36 = 6, so SE = 18/6 = 3.
+\[
+SE=\frac{12}{\sqrt{36}}=\frac{12}{6}=2
+\]
 
-**Meaning:** The sampling distribution of the mean has standard deviation 3 under these assumptions. Individual observations still have standard deviation 18.
+**Interpretation:** The sample-mean distribution has standard deviation 2. The population's individual observations still have standard deviation 12.
 
-### Example 2: Sample size and precision
+### Example 2: Compare precision for service latency
 
-A team estimates average page-load time. The sample standard deviation is 20 milliseconds. Compare estimated standard error at n = 25 and n = 100.
+A team measures page-load time. Its sample standard deviation is 24 ms. Compare n = 64 with n = 256.
 
-1. At n = 25: estimated SE = 20/√25 = 20/5 = 4 ms.
-2. At n = 100: estimated SE = 20/√100 = 20/10 = 2 ms.
-3. The sample size quadruples, and estimated standard error halves.
+At n = 64:
 
-**Meaning:** The larger sample gives a more precise estimate in the repeated-sampling sense. It does not guarantee the estimate is unbiased if the sampled requests exclude slow regions or certain users.
+\[
+\widehat{SE}=24/8=3\text{ ms}
+\]
 
-### Example 3: Standardising a sample mean
+At n = 256:
 
-A population has mean 120 and standard deviation 30. A random independent sample of 100 observations has mean 126. Calculate the standardised sample mean.
+\[
+\widehat{SE}=24/16=1.5\text{ ms}
+\]
 
-1. Standard error = 30/√100 = 30/10 = 3.
-2. Difference from population mean = 126 − 120 = 6.
-3. Z = 6/3 = 2.
+The sample size quadruples and estimated standard error halves.
 
-**Meaning:** The observed sample mean is two standard errors above the population mean. Under a suitable CLT approximation, a standard normal model can be used to calculate a tail probability. The approximation depends on the sampling conditions.
+**Interpretation:** The larger sample gives a more stable mean if both samples use comparable, independent selection. If the larger sample includes only daytime traffic, its lower standard error does not make it a valid estimate for all-day latency.
 
-## 5. When the simple formula is unsafe
+### Example 3: Standardise a sample mean
 
-Do not blindly use s/√n for clustered observations, repeated measurements on the same unit, serially correlated data, unequal-probability designs or samples with a substantial finite-population fraction. These designs change the variance. Use a standard error estimator that matches the way observations were selected.
+A population has mean μ = 100 and standard deviation σ = 20. An independent random sample of n = 100 has mean x̄ = 104.
 
-## 6. Common mistakes
+First calculate the standard error:
 
-- Using s as the standard error instead of s/√n.
-- Dividing by n instead of √n.
-- Believing the CLT removes bias or measurement error.
-- Treating a sample size of 30 as a universal guarantee.
-- Applying the independent-observation formula to correlated data.
+\[
+SE=20/\sqrt{100}=20/10=2
+\]
+
+Find the distance between the observed and population means:
+
+\[
+104-100=4
+\]
+
+Standardise:
+
+\[
+Z=4/2=2
+\]
+
+**Interpretation:** The observed sample mean is two standard errors above the population mean. If the normal approximation is justified, the standard normal curve can be used to find the probability of a sample mean at least this high under the specified population model. The value Z = 2 alone is not a complete hypothesis-test decision.
+
+## 5. When the normal approximation is unsafe
+
+Be cautious when the population is extremely skewed, has very heavy tails, contains influential outliers or has infinite variance. Dependence also matters: repeated observations from one unit or time-correlated measurements do not behave like independent draws.
+
+A large sample reduces random variation under suitable conditions. It does not repair non-response bias, under-coverage, inaccurate instruments or a changing process. If the population is small and the sample is a large fraction selected without replacement, account for the finite-population design.
+
+## 6. How to choose and common mistakes
+
+Use a normal approximation for a sample mean when the sampling design and population behaviour support the CLT. Use an exact normal model for the sample mean when the population itself is normal and the usual independent-sampling assumptions hold. If the sample is small and the population is strongly skewed, do not assume the approximation is good simply because a rule-of-thumb sample size has been reached.
+
+Common mistakes include confusing standard deviation with standard error, dividing by n instead of √n, applying the CLT to raw observations, treating n = 30 as a guarantee, and assuming the theorem removes selection bias.
 
 ## 7. Independent practice
 
-1. For σ = 24 and n = 64, calculate the standard error.
-2. If s = 12 and n = 36, calculate the estimated standard error.
-3. If sample size increases from 100 to 400, by what factor does standard error change?
-4. Explain why the CLT does not mean individual observations become normally distributed.
-5. Give two examples of dependence that can make s/√n inappropriate.
+1. For σ = 15 and n = 25, calculate the standard error.
+2. If s = 18 and n = 81, calculate the estimated standard error.
+3. A sample mean is 6 units above μ and its standard error is 3. Calculate Z.
+4. Explain why a right-skewed population may need a larger sample for a useful normal approximation.
+5. A dataset contains 500 consecutive measurements from one machine during a single unstable shift. Explain why a large n alone may not justify the usual CLT calculation.
 
 ### Worked answer checks
 
-1. SE = 24/√64 = 24/8 = 3.
-2. Estimated SE = 12/√36 = 12/6 = 2.
-3. The sample size is multiplied by four, so standard error is divided by √4 = 2.
-4. The theorem describes the distribution of the sample mean across repeated samples, not the distribution of the original observations.
-5. Repeated measurements on the same person and requests from the same server cluster can be correlated. Both violate the independent-observation assumption.
+1. SE = 15/√25 = 15/5 = 3.
+2. Estimated SE = 18/√81 = 18/9 = 2.
+3. Z = (x̄ − μ)/SE = 6/3 = 2.
+4. Strong skew and rare extreme values can influence sample means for longer. More independent observations may be needed before the sampling distribution is close to normal.
+5. Consecutive readings can be serially correlated and the machine conditions may be changing. The observations may not be independent draws from one stable population, so the usual standard error and CLT assumptions need review.
 
 ## Key takeaway
 
-Standard error measures uncertainty in a statistic, not spread among individual observations. The CLT can justify a normal approximation for sample means, but only when the sampling conditions support it.
+The CLT can justify a normal approximation for sample means, not for the original observations. Standard error measures the spread of those means. Both depend on the sampling process and its assumptions.

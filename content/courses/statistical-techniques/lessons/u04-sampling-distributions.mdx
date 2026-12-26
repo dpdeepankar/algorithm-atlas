@@ -1,102 +1,166 @@
-# Sampling Distributions
+# Sampling Distributions and Standard Error
 
-A poll estimates support for a proposal by asking a sample of people. If another sample were selected, the estimated percentage would probably change. Sampling distributions describe this change. They are the bridge between a sample and a statement about a larger population.
+Suppose two teams estimate the same average response time. One team samples 10 requests; the other samples 400. Their averages will usually differ, even though both study the same service. Sampling distributions explain this variation and standard error measures its typical size.
 
 ## What you will learn
 
-You will distinguish a population parameter from a sample statistic, explain what a sampling distribution represents, calculate the standard error of a sample mean, and identify the assumptions behind common reference distributions.
+You will build a sampling distribution from repeated samples, derive the mean and variance of a sample mean, distinguish standard deviation from standard error, calculate the finite-population correction, and recognise when the simple formulas do not match the sampling design.
 
-## 1. Population, sample, parameter and statistic
+## 1. The repeated-sampling picture
 
-A **population** is the complete group we want to understand. A **sample** is the subset we actually observe. A **parameter** is a numerical property of the population, such as its mean μ or variance σ². A **statistic** is calculated from sample data, such as the sample mean x̄ or sample variance s².
+A **sampling distribution** is the distribution of a statistic across all samples that could be selected using the same design and sample size. Imagine selecting a random sample, calculating its mean, putting that mean aside, and repeating the process many times. The collection of means forms the sampling distribution of the sample mean.
 
-The parameter describes the population. The statistic describes the observed sample and is often used to estimate the parameter.
+This is a thought experiment. We normally collect one sample, but the repeated-sampling picture tells us how the statistic would behave if the process were repeated.
 
-## 2. What a sampling distribution means
-
-Imagine repeatedly selecting random samples of the same size using the same design. Calculate the sample mean for every sample. The distribution of those means is the **sampling distribution of the mean**.
-
-It is not the distribution of individual observations. It is the distribution of a statistic across repeated samples. This distinction explains why a sample mean can vary even when the population has not changed.
-
-For independent observations with common population mean μ and variance σ²:
+For independent observations with the same population mean μ and variance σ²:
 
 \[
-E(\bar X)=\mu,\qquad Var(\bar X)=\frac{\sigma^2}{n}
+E(\bar X)=\mu
 \]
-
-The standard error of the sample mean is the standard deviation of this sampling distribution:
 
 \[
-SE(\bar X)=\frac{\sigma}{\sqrt n}
+Var(\bar X)=\frac{\sigma^2}{n},\qquad SE(\bar X)=\frac{\sigma}{\sqrt n}
 \]
 
-When population standard deviation σ is unknown, s/√n is a common estimate under simple random independent sampling.
+The symbol \(\bar X\) means the sample mean, n is sample size, σ is population standard deviation and SE is standard error. Standard error is the standard deviation of the sampling distribution, not the spread of individual observations.
 
-## 3. Worked examples
+When σ is unknown, a common estimated standard error is:
 
-### Example 1: Identify the quantities
+\[
+\widehat{SE}(\bar X)=\frac{s}{\sqrt n}
+\]
 
-A company wants the average battery life of all devices in a production batch. It tests 40 devices and calculates an average life of 9.2 hours.
+Here s is the sample standard deviation. The hat indicates that this is estimated from the observed sample.
 
-1. Population: every device in the batch.
-2. Sample: the 40 tested devices.
-3. Parameter: the true average battery life of the batch, μ.
-4. Statistic: the observed sample average, x̄ = 9.2 hours.
+## 2. Why the square root appears
 
-**Meaning:** 9.2 hours is a sample result, not automatically the exact population mean. A different sample could produce a different average.
+The sample mean is:
 
-### Example 2: Standard error of a sample mean
+\[
+\bar X=\frac{X_1+\cdots+X_n}{n}
+\]
 
-A population has standard deviation σ = 12 units. Independent random samples of size n = 36 are taken. Find the standard error of the sample mean.
+If each observation has variance σ² and observations are independent, the variance of their sum is nσ². Dividing a random quantity by n divides its variance by n². Therefore:
 
-1. Use SE(x̄) = σ/√n.
-2. Substitute: SE = 12/√36.
-3. √36 = 6, so SE = 12/6 = 2 units.
+\[
+Var(\bar X)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}
+\]
 
-**Meaning:** Across repeated samples of 36, the sample means have standard deviation 2 units under the assumptions. This is not the spread of individual observations, which is 12 units.
+Taking the square root gives σ/√n. This is why multiplying sample size by four halves the standard error. To halve standard error, you need four times as many independent observations, not twice as many.
 
-### Example 3: Finite-population correction
+If observations are correlated, variances do not simply add. Covariance terms appear. Repeated measurements from one person, requests from the same machine or observations from the same household may therefore need a design-aware standard error.
 
-A warehouse has N = 100 items. A simple random sample of n = 25 items is drawn without replacement. Suppose the population standard deviation is σ = 10. Calculate the standard error of the sample mean using the finite-population correction.
+## 3. Sampling without replacement from a finite population
 
-1. Without the correction, σ/√n = 10/5 = 2.
-2. The correction factor is √((N − n)/(N − 1)) = √(75/99) ≈ 0.8704.
-3. Corrected SE = 2 × 0.8704 ≈ 1.7408 units.
+When a simple random sample of size n is drawn without replacement from a finite population of size N, a finite-population correction can reduce the standard error:
 
-**Meaning:** Sampling a quarter of this finite population without replacement gives less sampling variability than the infinite-population formula suggests. The correction is not used automatically for every sample; it depends on the sampling design and fraction.
+\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}}
+\]
 
-## 4. Why sampling design matters
+The correction factor is the square root term. It approaches 1 when the sample is a tiny fraction of the population, so the correction is negligible. It becomes smaller when a substantial fraction of the population is observed. Use it only when the sampling design and finite-population definition justify it.
 
-The simple formula assumes independent observations with the stated variance. Sampling without replacement from a finite population creates dependence. Cluster sampling, repeated measurements on the same units, unequal selection probabilities and non-response can also change the variance. A larger sample does not repair a biased selection process.
+## 4. Worked examples
 
-## 5. Where the other reference distributions fit
+### Example 1: A small direct calculation
 
-The t distribution is used for inference about a mean when population standard deviation is unknown under appropriate assumptions. The chi-square distribution is used for inference about a normal population variance and for some categorical-data tests. The F distribution is used for ratios of variance estimates, including analysis of variance. Their detailed conditions and degrees of freedom are developed in the final lesson of this unit.
+A population has standard deviation σ = 10 minutes. Independent samples of size n = 25 are taken.
 
-## 6. Common mistakes
+\[
+SE(\bar X)=\frac{10}{\sqrt{25}}=\frac{10}{5}=2\text{ minutes}
+\]
 
-- Calling the sample statistic a population parameter.
-- Calling the distribution of individual values a sampling distribution.
-- Confusing sample standard deviation with standard error.
-- Assuming a large sample removes selection bias.
-- Using an independent-sample formula for clustered or dependent observations.
+**Interpretation:** Across repeated samples of 25, sample means have a standard deviation of 2 minutes under the assumptions. Individual waiting times still have standard deviation 10 minutes.
 
-## 7. Independent practice
+### Example 2: Compare two operational sample sizes
 
-1. A survey asks 500 voters about a proposal. Identify the population, sample, parameter and one statistic.
-2. If σ = 15 and n = 25, calculate the standard error of the sample mean.
-3. If sample size increases from 25 to 100, what happens to standard error when σ stays fixed?
-4. Explain why a sample mean varies from one random sample to another.
-5. Explain why a larger but biased sample may still give a misleading estimate.
+A monitoring team estimates mean API latency. The observed sample standard deviation is 30 ms. Compare sample sizes 36 and 144.
+
+For n = 36:
+
+\[
+\widehat{SE}=\frac{30}{\sqrt{36}}=\frac{30}{6}=5\text{ ms}
+\]
+
+For n = 144:
+
+\[
+\widehat{SE}=\frac{30}{\sqrt{144}}=\frac{30}{12}=2.5\text{ ms}
+\]
+
+The sample size became four times larger, and estimated standard error halved.
+
+**Interpretation:** The larger sample gives a more stable mean under the same sampling process. It does not fix a monitor that samples only healthy servers or excludes peak traffic.
+
+### Example 3: Apply the finite-population correction
+
+A warehouse contains N = 500 items. A simple random sample of n = 100 is drawn without replacement. The population standard deviation is σ = 12 units.
+
+First calculate the uncorrected standard error:
+
+\[
+12/\sqrt{100}=12/10=1.2
+\]
+
+Then calculate the correction factor:
+
+\[
+\sqrt{\frac{500-100}{500-1}}=\sqrt{\frac{400}{499}}\approx0.8953
+\]
+
+Corrected standard error:
+
+\[
+1.2(0.8953)\approx1.0744
+\]
+
+**Interpretation:** Because one fifth of the finite population is inspected without replacement, the corrected standard error is smaller than the uncorrected value. This does not apply to a sample selected with replacement or to a biased convenience sample.
+
+## 5. What changes when observations are dependent?
+
+For two observations:
+
+\[
+Var(X_1+X_2)=Var(X_1)+Var(X_2)+2Cov(X_1,X_2)
+\]
+
+Covariance measures whether two values tend to move together. Positive covariance increases the variance of the sum; negative covariance decreases it. The independent formula omits covariance because independence implies zero covariance when the variances exist.
+
+Examples of dependence include repeated measurements on the same customer, requests grouped by server, and households selected within the same neighbourhood. In such cases, a cluster-aware or otherwise design-aware variance estimator may be required.
+
+## 6. How to choose the calculation
+
+- Use σ/√n when the population standard deviation is known and observations are independent under the stated sampling design.
+- Use s/√n as an estimate when σ is unknown and the independent-sampling assumptions are defensible.
+- Consider the finite-population correction for simple random sampling without replacement when the sampling fraction is material.
+- Use a design-aware method for clustering, unequal selection probabilities, stratification or repeated measurements.
+- Do not use a standard error formula to hide a biased frame or non-response problem.
+
+## 7. Common mistakes
+
+- Reporting s as the standard error.
+- Dividing by n rather than √n.
+- Believing four times the sample size makes standard error four times smaller.
+- Applying the finite-population correction to every sample.
+- Ignoring covariance or cluster structure.
+- Assuming a smaller standard error proves the sample is representative.
+
+## 8. Independent practice
+
+1. If σ = 18 and n = 81, calculate the standard error.
+2. If s = 14 and n = 49, calculate the estimated standard error.
+3. Sample size increases from 64 to 256. By what factor does standard error change?
+4. A finite population has N = 200, n = 50 and σ = 8. Calculate the corrected standard error.
+5. Explain why 100 requests from one server may contain less independent information than 100 requests spread across many servers.
 
 ### Worked answer checks
 
-1. Population: all voters in the target group. Sample: the 500 respondents. Parameter: true population support proportion. Statistic: the proportion supporting the proposal in the sample.
-2. SE = 15/√25 = 15/5 = 3.
-3. SE at n=25 is σ/5. At n=100 it is σ/10, half as large.
-4. Each sample contains different units and therefore different observed values. The statistic changes with the sample even when the population is fixed.
-5. Bias comes from systematic selection or measurement. More observations can reduce random variation around a biased estimate without removing the bias.
+1. SE = 18/√81 = 18/9 = 2.
+2. Estimated SE = 14/√49 = 14/7 = 2.
+3. Sample size is multiplied by four, so standard error is divided by √4 = 2.
+4. Uncorrected SE = 8/√50 ≈ 1.1314. Correction = √(150/199) ≈ 0.8682. Corrected SE ≈ 1.1314 × 0.8682 ≈ 0.9825.
+5. Requests from one server may share load, hardware and network conditions. Their outcomes can move together, so treating them as independent can understate uncertainty.
 
 ## Key takeaway
 
-A sample statistic is one result from one sample. A sampling distribution describes how that statistic would vary across repeated samples. Its spread depends on sample size, population variability and the sampling design.
+Standard error describes the spread of a statistic across repeated samples. Its formula depends on sample size, population variation and the sampling design. A smaller number is meaningful only when the design assumptions are credible.

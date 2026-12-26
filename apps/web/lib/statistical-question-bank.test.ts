@@ -142,7 +142,6 @@ describe("Statistical Techniques past-paper question bank", () => {
     expect(chiSquare).toBeCloseTo(20.2139037, 6);
     expect([60 * 180 / 300, 60 * 120 / 300]).toEqual([36, 24]);
     expect([Math.round(60 * 360 / 840), Math.round(60 * 480 / 840)]).toEqual([26, 34]);
-
   });
 });
 
@@ -240,10 +239,10 @@ describe("Statistical Techniques Unit 3 verified binomial PYQ", () => {
 
 
 describe("Statistical Techniques Unit 4 sampling-distribution question bank", () => {
-  it("provides seven fully worked questions with honest provenance", () => {
+  it("provides eight fully worked questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 4);
-    expect(unit?.questions).toHaveLength(7);
-    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(2);
+    expect(unit?.questions).toHaveLength(8);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
     expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(5);
     for (const question of unit?.questions ?? []) {
       expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
@@ -265,6 +264,168 @@ describe("Statistical Techniques Unit 4 sampling-distribution question bank", ()
     expect([200 * 0.4, 200 * 0.6]).toEqual([80, 120]);
   });
 });
+
+describe("Statistical Techniques Unit 5 estimation question bank", () => {
+  it("provides seven worked questions with verified provenance separation", () => {
+    const unit = bank.units.find((entry) => entry.unit === 5);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(2);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(5);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+
+  it("checks Unit 5 interval and sample-size arithmetic independently", () => {
+    expect(224 / 400).toBe(0.56);
+    expect(Math.sqrt(0.56 * 0.44 / 400)).toBeCloseTo(0.0248193473, 9);
+    expect(0.56 - 1.96 * Math.sqrt(0.56 * 0.44 / 400)).toBeCloseTo(0.511354, 6);
+    expect(0.56 + 1.96 * Math.sqrt(0.56 * 0.44 / 400)).toBeCloseTo(0.608646, 6);
+    expect(Math.ceil((1.96 * 12 / 3) ** 2)).toBe(62);
+    expect(10 / Math.sqrt(25)).toBe(2);
+    expect([82 - 2.064 * 2, 82 + 2.064 * 2]).toEqual([77.872, 86.128]);
+    const se = Math.sqrt(0.62 * 0.38 / 200 + 0.5 * 0.5 / 180);
+    expect(se).toBeCloseTo(0.050662, 5);
+    expect([0.12 - 1.96 * se, 0.12 + 1.96 * se][0]).toBeCloseTo(0.02070, 4);
+    expect([0.12 - 1.96 * se, 0.12 + 1.96 * se][1]).toBeCloseTo(0.21930, 4);
+  });
+});
+
+
+describe("Statistical Techniques Unit 6 significance-testing question bank", () => {
+  it("provides seven worked questions with honest provenance separation", () => {
+    const unit = bank.units.find((entry) => entry.unit === 6);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(2);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(5);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+  it("checks Unit 6 significance-test arithmetic independently", () => {
+    expect((52 - 50) / (6 / Math.sqrt(36))).toBe(2);
+    expect((112 / 200 - 0.5) / Math.sqrt(0.5 * 0.5 / 200)).toBeCloseTo(1.69705627, 7);
+    expect([18, 22, 20, 16, 24].reduce((sum, observed) => sum + (observed - 20) ** 2 / 20, 0)).toBe(2);
+    expect((84 - 78) / Math.sqrt(10 ** 2 / 25 + 8 ** 2 / 25)).toBeCloseTo(2.343, 3);
+    expect(1 - 0.05).toBeCloseTo(0.95, 12);
+  });
+});
+
+
+describe("Statistical Techniques Unit 7 chi-square question bank", () => {
+  it("provides seven worked questions and preserves honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 7);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(4);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+  it("checks goodness-of-fit, independence and continuity-correction arithmetic independently", () => {
+    const goodness = [18, 22, 20, 16, 24].reduce((sum, observed) => sum + (observed - 20) ** 2 / 20, 0);
+    expect(goodness).toBe(2);
+    const observed = [[30, 20], [20, 30]];
+    const expected = observed.map((row) => row.map(() => 25));
+    const pearson = observed.reduce((sum, row, i) => sum + row.reduce((rowSum, value, j) => rowSum + (value - expected[i][j]) ** 2 / expected[i][j], 0), 0);
+    expect(pearson).toBe(4);
+    const yates = observed.reduce((sum, row, i) => sum + row.reduce((rowSum, value, j) => rowSum + (Math.max(Math.abs(value - expected[i][j]) - 0.5, 0) ** 2) / expected[i][j], 0), 0);
+    expect(yates).toBeCloseTo(3.24, 12);
+    expect([12, 18, 30].reduce((sum, value) => sum + (value - 20) ** 2 / 20, 0)).toBeCloseTo(8.4, 12);
+  });
+});
+
+
+describe("Statistical Techniques Unit 8 one-way ANOVA question bank", () => {
+  it("provides seven worked questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 8);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(4);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+
+  it("checks one-way ANOVA sums of squares, degrees of freedom, F and effect size independently", () => {
+    const groups = [[4, 6, 8], [7, 9, 11], [10, 12, 14]];
+    const means = groups.map((group) => group.reduce((sum, value) => sum + value, 0) / group.length);
+    const all = groups.flat();
+    const grandMean = all.reduce((sum, value) => sum + value, 0) / all.length;
+    const ssBetween = groups.reduce((sum, group, index) => sum + group.length * (means[index] - grandMean) ** 2, 0);
+    const ssWithin = groups.reduce((sum, group, index) => sum + group.reduce((part, value) => part + (value - means[index]) ** 2, 0), 0);
+    expect(means).toEqual([6, 9, 12]);
+    expect(grandMean).toBe(9);
+    expect(ssBetween).toBe(54);
+    expect(ssWithin).toBe(24);
+    expect((ssBetween / (groups.length - 1)) / (ssWithin / (all.length - groups.length))).toBe(6.75);
+    expect(90 / 2).toBe(45);
+    expect(60 / 12).toBe(5);
+    expect(45 / 5).toBe(9);
+    expect(54 / (54 + 24)).toBeCloseTo(0.6923076923, 10);
+    expect([0.03 < 0.05, 0.004 < 0.05, 0.18 < 0.05]).toEqual([true, true, false]);
+  });
+});
+
+
+describe("Statistical Techniques Unit 9 correlation and regression question bank", () => {
+  it("provides seven worked questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 9);
+    expect(unit?.questions).toHaveLength(7);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(4);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+  it("checks correlation, regression and determination arithmetic independently", () => {
+    expect(9 / Math.sqrt(10 * 10)).toBeCloseTo(0.9, 12);
+    expect(15 / 10).toBe(1.5);
+    expect(12 - 1.5 * 4).toBe(6);
+    expect(6 + 1.5 * 6).toBe(15);
+    expect((-0.8) ** 2).toBeCloseTo(0.64, 12);
+    expect(1 - 6 * 4 / (6 * (6 ** 2 - 1))).toBeCloseTo(0.8857142857, 9);
+  });
+});
+
+
+describe("Statistical Techniques Unit 4 sampling-distribution question bank", () => {
+  it("provides eight fully worked questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 4);
+    expect(unit?.questions).toHaveLength(8);
+    expect(unit?.questions.filter((question) => question.origin === "pyq-derived")).toHaveLength(3);
+    expect(unit?.questions.filter((question) => question.origin === "curriculum-extension")).toHaveLength(5);
+    for (const question of unit?.questions ?? []) {
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
+      if (question.origin === "curriculum-extension") expect(question.sourceRefs).toHaveLength(0);
+    }
+  });
+
+  it("checks Unit 4 sampling-distribution arithmetic independently", () => {
+    expect(15 / Math.sqrt(100)).toBe(1.5);
+    expect(1.5 * Math.sqrt(400 / 499)).toBeCloseTo(1.34297, 4);
+    expect(12 / Math.sqrt(36)).toBe(2);
+    expect((53 - 50) / 2).toBe(1.5);
+    expect(1 - 0.9332).toBeCloseTo(0.0668, 12);
+    expect((42 - 40) / (8 / Math.sqrt(16))).toBe(1);
+    expect((20 - 1) * 25 / 16).toBe(29.6875);
+    expect(0.4 * 0.6 / 200).toBe(0.0012);
+    expect(Math.sqrt(0.0012)).toBeCloseTo(0.03464101615, 9);
+    expect([200 * 0.4, 200 * 0.6]).toEqual([80, 120]);
+  });
+});
+
 
 describe("Statistical Techniques Unit 5 estimation question bank", () => {
   it("provides seven worked questions with verified provenance separation", () => {
