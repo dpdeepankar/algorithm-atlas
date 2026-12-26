@@ -1,110 +1,125 @@
 # Population, Samples and Sampling Distributions
 
-A delivery platform wants to estimate the average delivery time across all orders. Measuring every order may be too expensive, so it measures a sample. The key question is not only what the sample average is, but how much that average could vary from sample to sample.
+A delivery platform wants to know the typical delivery time for every order placed this month. Timing every order may be expensive, so the team studies a smaller group. Before calculating an average, it must answer a more basic question: which orders belong to the group it wants to describe, and how were the observed orders chosen? A precise calculation from the wrong group is still a wrong answer.
 
 ## What you will learn
 
-You will define population, sample, parameter and statistic, distinguish raw-data distributions from sampling distributions, derive the expected value and variance of a sample mean, and explain why the sampling design matters.
+You will define a target population, sampling unit, sampling frame, sample, parameter and statistic; distinguish a population distribution, sample distribution and sampling distribution; compare common sampling approaches; and explain how selection and non-response can distort a result.
 
-## 1. Population and sample
+## 1. Start with the population, not the spreadsheet
 
-A **population** is the complete set of units covered by a question. A **sample** is the subset actually observed. A **parameter** is a numerical property of the population, such as its mean μ or variance σ². A **statistic** is calculated from the sample, such as x̄ or s².
+A **population** is the full set of people, objects or events that the question is about. It does not have to mean every person in a country. If a warehouse manager asks about all items in one shipment, that shipment is the population.
 
-A parameter is usually unknown. A statistic can be calculated once sample data are available. The statistic is used to estimate the parameter, but it is not identical to it.
+A **sampling unit** is one unit that can be selected, such as one order, one customer or one device. A **sample** is the subset actually observed. The **sampling frame** is the practical list or process from which the sample is selected. A frame can be incomplete: an order database that excludes cancelled orders cannot represent all orders if cancelled orders are part of the question.
 
-| Population quantity | Sample quantity |
-|---|---|
-| Mean μ | Mean x̄ |
-| Variance σ² | Variance s² |
-| Proportion p | Proportion p̂ |
+A **parameter** is a numerical feature of the population. Examples are the population mean μ, population variance σ² and population proportion p. A **statistic** is calculated from the sample, such as the sample mean x̄, sample variance s² or sample proportion p̂. A statistic is observed; a parameter is usually unknown.
 
-## 2. The sampling distribution
+| Question | Population quantity | Sample quantity |
+|---|---|---|
+| Average delivery time | μ | x̄ |
+| Spread of delivery times | σ² | s² |
+| Share delivered late | p | p̂ |
 
-Imagine selecting many random samples of the same size from the same population, using the same sampling design. Calculate the sample mean for each sample. The distribution of these means is the **sampling distribution of the sample mean**.
+The target population, frame and sample are not automatically the same thing. A result can be internally calculated correctly but still fail to represent the target population if some units had no chance of selection.
 
-Do not confuse three different things:
-- The population distribution describes individual values in the full population.
-- The sample distribution describes individual values in the one sample you observed.
-- The sampling distribution describes a statistic across repeated samples.
+## 2. How a sample is selected
 
-For independent observations with population mean μ and variance σ²:
+In a **simple random sample**, every possible sample of the chosen size has the same chance of selection. Random selection helps prevent the researcher from choosing only convenient or favourable cases.
+
+A **systematic sample** selects units at a fixed interval after a random start. For example, inspect every twentieth item after choosing a random starting position. This is simple to operate, but it can be misleading if the list has a repeating pattern that lines up with the interval.
+
+A **stratified sample** divides the population into meaningful groups, called strata, and samples within each group. A company might sample each region so that smaller regions are not accidentally missed. Estimates must use suitable weights when the sample allocation differs from population shares.
+
+A **cluster sample** selects natural groups, such as schools or branches, and then observes units within selected groups. It can reduce travel or collection cost. However, people in one cluster may be more alike than people from different clusters. Treating all observations as independent can understate uncertainty.
+
+A **convenience sample** uses whoever or whatever is easiest to reach. It may be useful for an early pilot, but it does not automatically support population-wide conclusions. A large convenience sample is still a convenience sample.
+
+## 3. Three distributions that must not be confused
+
+The **population distribution** describes individual values across the full population. The **sample distribution** describes individual values in the one sample collected. The **sampling distribution** describes a statistic, such as the sample mean, across all samples that the stated design could produce.
+
+Imagine drawing many samples of 25 orders and calculating an average delivery time for each sample. The list of those averages forms a sampling distribution of the mean. It is not a list of individual delivery times.
+
+For independent observations with common population mean μ and variance σ²:
 
 \[
 E(\bar X)=\mu,\qquad Var(\bar X)=\frac{\sigma^2}{n}
 \]
 
-The first equation says the sample mean is centred on the population mean. The second says the variance of the sample mean gets smaller as n grows.
+Here E means long-run average, Var means variance, and n is the sample size. The first result says the sample mean is centred on μ under the stated sampling assumptions. The second says its variance decreases as n increases. The standard deviation of this sampling distribution is called the standard error when the statistic is a sample mean.
 
-## 3. Worked examples
+## 4. Worked examples
 
-### Example 1: Identify a parameter and statistic
+### Example 1: Identify the parts of a study
 
-A school has 800 learners. A random sample of 80 learners has an average commute of 32 minutes. Identify the population, sample, parameter and statistic.
+A clinic has 1,200 registered patients. A researcher randomly selects 120 patient records to estimate average waiting time.
 
-1. Population: all 800 learners.
-2. Sample: the 80 selected learners.
-3. Parameter: the true average commute for all 800 learners, μ.
-4. Statistic: the sample average, x̄ = 32 minutes.
+1. Target population: the 1,200 registered patients, assuming the question concerns all of them.
+2. Sampling unit: one patient visit or one patient, depending on how the question defines a record.
+3. Sample: the 120 selected records.
+4. Parameter: the true average waiting time for the target population, μ.
+5. Statistic: the average waiting time calculated from the 120 records, x̄.
 
-**Meaning:** The sample statistic estimates the population parameter. It is not proof that the population average is exactly 32 minutes.
+**Interpretation:** The sample average is an estimate. It is not automatically the exact population average. If repeat visits are included, the unit is a visit, not a unique patient; that choice changes the question.
 
-### Example 2: Derive a sampling standard deviation
+### Example 2: Detect a frame problem
 
-A population has mean 40 and standard deviation 12. Independent samples of size 36 are selected. Find the mean and standard deviation of the sample-mean distribution.
+A retailer wants the average delivery time for all orders, including delayed and cancelled orders. Its frame contains only successfully delivered orders. The frame has 8,000 orders and a random sample of 400 gives an average of 2.4 days.
 
-1. Population variance is σ² = 12² = 144.
-2. Expected sample mean: E(x̄) = μ = 40.
-3. Variance of sample mean = σ²/n = 144/36 = 4.
-4. Standard deviation of sample mean = √4 = 2.
+Random selection within the frame does not fix the missing group. Cancelled orders have zero chance of selection. If cancelled orders are part of the target definition and their delivery time is meaningful, the frame cannot represent the target population.
 
-**Meaning:** Repeated sample means are centred at 40, with standard deviation 2 under the assumptions. This does not mean every sample mean must be between 38 and 42.
+**Interpretation:** The arithmetic mean of 2.4 days may correctly describe delivered orders, but it cannot be claimed as the mean for all orders. The team must redefine the target, build a suitable frame or report the limitation.
 
-### Example 3: Why sample size matters
+### Example 3: Compare stratified allocation and weighting
 
-A population standard deviation is 20. Compare the standard error for samples of size 25 and 100.
+A service has 900 customers in Region A and 100 in Region B. A stratified sample takes 50 customers from each region. The sample mean monthly spend is ₹400 in A and ₹700 in B.
 
-1. At n = 25: SE = 20/√25 = 20/5 = 4.
-2. At n = 100: SE = 20/√100 = 20/10 = 2.
-3. The sample size increased by a factor of four; the standard error was cut in half.
-
-**Meaning:** Larger samples usually make the sample mean more precise, but the improvement follows a square-root relationship. To halve standard error, sample size must be multiplied by four.
-
-## 4. Sampling design and finite populations
-
-The independent-observation formula is not universal. If a simple random sample is drawn without replacement from a finite population of size N, a finite-population correction may be appropriate:
+An unweighted average of the two regional means is:
 
 \[
-SE(\bar X)=\frac{\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}}
+(400+700)/2=550
 \]
 
-The correction factor is below 1 when n is positive. It matters most when the sample is a meaningful fraction of the population. It is not a fix for a biased sample frame or non-random selection.
+But the population shares are 0.9 and 0.1. The population-weighted estimate is:
 
-Cluster sampling and unequal-probability sampling also require variance calculations that reflect their design. Do not use a simple random sample formula just because it is familiar.
+\[
+0.9(400)+0.1(700)=360+70=₹430
+\]
 
-## 5. Common mistakes
+**Interpretation:** ₹550 gives the two sampled regions equal influence even though their population sizes differ ten to one. ₹430 is the appropriately weighted estimate under this stratified design, provided the within-region samples represent their regions.
 
-- Treating the sample mean as the known population mean.
-- Confusing the distribution of raw observations with the sampling distribution.
-- Assuming a larger sample removes bias.
-- Ignoring dependence created by sampling without replacement.
-- Reporting the standard deviation of observations as the standard error of the mean.
+## 5. Assumptions, limits and method choice
 
-## 6. Independent practice
+Use a probability-sampling method when you need defensible population estimates and can define a usable frame. Choose stratification when important subgroups must be represented or when separate subgroup estimates matter. Choose clusters when collecting data across scattered units is costly, but account for within-cluster similarity in the uncertainty calculation.
 
-1. A hospital has 2,000 patients and measures 100. Identify the population and sample.
-2. A sample of 25 is drawn from a population with μ = 75 and σ = 15. Find E(x̄), Var(x̄) and SE(x̄).
-3. Compare SE for n = 25 and n = 100 when σ = 18.
-4. Explain why repeated samples are part of the definition of a sampling distribution even though we usually observe only one sample.
-5. Explain why a larger sample does not correct a sampling frame that excludes a section of the population.
+Do not describe a convenience sample as random. Do not assume stratification automatically removes non-response bias. Do not treat a systematic sample as safe when the list has periodic structure. A larger sample can reduce random error, but it cannot by itself repair under-coverage, non-response or biased measurement.
+
+## 6. Common mistakes
+
+- Calling the sample a population.
+- Treating a sample statistic as a known population parameter.
+- Confusing a sampling frame with the target population.
+- Calling the distribution of raw observations a sampling distribution.
+- Assuming random selection from an incomplete frame represents excluded units.
+- Ignoring weights after disproportionate stratified sampling.
+- Treating observations from the same cluster as automatically independent.
+
+## 7. Independent practice
+
+1. A company has 3,000 active accounts and surveys 150. Identify the population, sample, parameter and one statistic.
+2. A list excludes customers who opted out of email. Explain why an email-only survey may under-cover the target population.
+3. A population has 800 urban and 200 rural households. A sample takes 80 urban and 80 rural households. Why might weights be needed?
+4. Explain the difference between a sample distribution and a sampling distribution.
+5. A researcher selects every tenth record from a list sorted by weekday. State one risk of this systematic design.
 
 ### Worked answer checks
 
-1. Population: all 2,000 patients in scope. Sample: the 100 patients measured.
-2. E(x̄) = 75. Var(x̄) = 15²/25 = 225/25 = 9. SE = √9 = 3.
-3. At n=25, SE = 18/5 = 3.6. At n=100, SE = 18/10 = 1.8. It halves.
-4. A sampling distribution describes the statistic's behaviour over all samples that the design could produce. Repeated sampling is the conceptual experiment used to define its variability.
-5. Excluded units have no chance of selection. Increasing the sample from the same incomplete frame cannot represent the missing group.
+1. Population: the 3,000 active accounts. Sample: the 150 surveyed accounts. Parameter: a population feature such as the true mean spend. Statistic: the sample mean spend or sample proportion satisfied.
+2. People who cannot be reached through the frame have no chance of selection. Their views may differ from reachable customers, creating under-coverage bias.
+3. The sample gives urban and rural groups equal sample sizes, but the population shares are 80% and 20%. A combined estimate should reflect those population shares, not the equal sample allocation.
+4. A sample distribution shows individual observations in one sample. A sampling distribution shows how a statistic would vary across repeated samples generated by the same design.
+5. If the ordering pattern repeats every ten records or is related to weekday, the fixed interval can repeatedly select a non-representative position.
 
 ## Key takeaway
 
-A parameter belongs to the population; a statistic belongs to a sample. A sampling distribution describes the statistic's repeated-sample behaviour, and its accuracy depends on the sample design as well as sample size.
+Define the target population and sampling frame before calculating. A statistic can only support claims about a population when the selection process, coverage, weighting and dependence are understood.
