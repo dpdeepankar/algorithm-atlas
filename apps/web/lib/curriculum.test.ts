@@ -218,17 +218,17 @@ describe("Statistical Techniques Unit 2 probability foundations", () => {
   for (const fileName of lessonFiles) {
     it(`${fileName} explains the foundations with independent worked practice`, () => {
       const source = readFileSync(join(lessonDirectory, fileName), "utf8");
-      expect(source.trim().split(/\\s+/).length, fileName).toBeGreaterThan(1300);
+      expect(source.trim().split(/\s+/).length, fileName).toBeGreaterThan(1300);
       expect(source).toMatch(/^## Why/m);
       expect(source).toMatch(/^## What you will learn/m);
       expect(source).toMatch(/^### Example 1/m);
       expect(source).toMatch(/^### Example 2/m);
       expect(source).toMatch(/^### Example 3/m);
-      expect(source).toMatch(/^## Assumptions and limitations|^## Assumptions and common mistakes/m);
+      expect(source).toMatch(/^## Assumptions and limits/m);
       expect(source).toMatch(/^## Common mistakes|^## Assumptions and common mistakes/m);
       expect(source).toMatch(/^## Independent practice/m);
       expect(source).toMatch(/^### Worked answer checks/m);
-      expect((source.match(/^\\d+\\. /gm) ?? []).length, fileName).toBeGreaterThanOrEqual(5);
+      expect((source.match(/^\d+\. /gm) ?? []).length, fileName).toBeGreaterThanOrEqual(5);
       expect(source).toMatch(/^## Key takeaway/m);
     });
   }
