@@ -1,133 +1,207 @@
 # Conditional Probability and Independence
 
-A support team may know that a request came from a particular service before estimating whether it will fail. That extra information can change the probability. Conditional probability is the mathematics of updating a probability when we learn something.
+## Why new information changes probability
+
+Suppose a service team learns that a request came from a particular system. The team may now estimate a different failure chance because that system has its own history. Probability before learning the system and probability after learning it answer different questions.
+
+Think of a large group of records. When we learn that a condition is true, we narrow our attention to the records that meet that condition. Conditional probability calculates a proportion inside that smaller group. This simple idea prevents a common mistake: using the wrong denominator.
 
 ## What you will learn
 
-You will calculate conditional probabilities, use tree diagrams and the multiplication rule, test independence, and apply total probability and Bayes' rule.
+You will be able to:
 
-## 1. Conditional probability
+- read and calculate conditional probability;
+- use the multiplication rule and tree diagrams;
+- distinguish independent events from dependent events;
+- combine groups with the total probability rule;
+- reverse a conditional probability with Bayes' rule;
+- explain why a rare event can still have many false-positive results.
 
-The notation P(B | A) means “the probability of B, given that A has happened”. The vertical bar means “given”. Once A is known to have happened, outcomes outside A are no longer relevant. We calculate within the smaller reference group A.
+## 1. Conditional probability: change the reference group
+
+The notation P(B | A) means “the probability of B, given that A has happened”. The vertical bar means “given”. Once A is known, outcomes outside A are no longer possible for the question we are answering.
 
 \[
-P(B\mid A)=\frac{P(A\cap B)}{P(A)},\quad P(A)>0
+P(B\mid A)=\frac{P(A\cap B)}{P(A)},\qquad P(A)>0
 \]
 
-P(A ∩ B) is the probability that both events happen. P(A) is the probability of the condition. The denominator must be P(A), not P(B), because we are restricting attention to cases where A happened.
+P(B | A) is the probability we want. P(A ∩ B) is the probability that A and B both happen. P(A) is the probability of the condition. We divide by P(A) because we are now looking only at cases where A happened.
 
-## 2. Multiplication rule and tree diagrams
+The same idea works with counts. If 12 students study mathematics and four of those also study physics, the conditional proportion is 4/12. The denominator is the 12 mathematics students, not the entire class.
+
+## 2. The multiplication rule and trees
 
 Rearranging the conditional formula gives:
 
 \[
-P(A\cap B)=P(A)\times P(B\mid A)
+P(A\cap B)=P(A)P(B\mid A)
 \]
 
-A **tree diagram** shows stages as branches. Write the probability for each branch beside it. Multiply probabilities along one complete path. Add probabilities of separate, non-overlapping paths when several paths satisfy the question.
+This calculates the chance that both events happen: first A occurs, then B occurs among cases where A has occurred.
+
+A **tree diagram** shows a process as branches. Each branch carries the probability of that step. Multiply along one complete path. If several separate paths satisfy the question, add their probabilities. The paths being added must not overlap.
 
 ## 3. Independence
 
-Events A and B are **independent** when learning that A happened does not change the probability of B. When P(A) is positive, this means P(B | A) = P(B). An equivalent test is:
+Events A and B are **independent** when knowing that A happened does not change the probability of B. If P(A) is positive, this means P(B | A) = P(B). Another test is:
 
 \[
 P(A\cap B)=P(A)P(B)
 \]
 
-Do not assume independence just because two events sound unrelated. Check the process or the probability values.
+Independence is a property of the probability model, not a guess based on whether two events sound unrelated. Two component failures may share a power supply and therefore be dependent. Two separate fair coin tosses may be modelled as independent if the tosses do not affect one another.
+
+**Disjoint** events cannot happen together. Independent events do not change each other's chances. If two disjoint events both have positive probability, they cannot be independent: their intersection is zero, while the product of their positive probabilities is greater than zero.
 
 ## 4. Total probability and Bayes' rule
 
-If A₁, A₂, ... are mutually exclusive possibilities that cover the whole sample space, they form a **partition**. If B can occur under each possibility, then:
+A **partition** is a set of non-overlapping groups that together cover every possible case. If A₁, A₂, and so on form a partition, the total probability of B is:
 
 \[
 P(B)=\sum_i P(B\mid A_i)P(A_i)
 \]
 
-This is the total probability rule. Bayes' rule reverses the direction of conditioning:
+This adds the chance of B from each possible group. Bayes' rule reverses the direction of the question:
 
 \[
-P(A_j\mid B)=\frac{P(B\mid A_j)P(A_j)}{P(B)}
+P(A_j\mid B)=
+\frac{P(B\mid A_j)P(A_j)}{P(B)}
 \]
 
-It combines how common Aⱼ was before observing B with how likely B is under Aⱼ. The denominator includes every way B could have occurred.
+The numerator is the chance that Aⱼ and B both occur. The denominator includes every way B could have happened. This is why Bayes' rule does not simply swap the two sides of the vertical bar.
 
-## 5. Worked examples
+## 5. Three fully worked examples
 
-### Example 1: A simple conditional probability
+### Example 1: A small conditional proportion
 
-A class has 12 students who study mathematics, and 4 of those students also study physics. If a student is selected from the mathematics group, what is the probability that the student also studies physics?
+A class has 12 students who study mathematics. Four of those students also study physics. If a student is selected from the mathematics group, what is the probability that the student also studies physics?
 
-1. Let A = studies mathematics; B = studies physics.
-2. The condition restricts the group to 12 mathematics students.
-3. Four of those 12 also study physics.
-4. P(B | A) = 4/12 = 1/3 ≈ 0.333.
+**Identify the condition.** Let A mean “studies mathematics” and B mean “studies physics”. We are told A has happened, so the reference group contains 12 students.
 
-**Meaning:** One third of the mathematics students also study physics. This is not the same as the probability that a physics student studies mathematics.
+**Count the overlap.** Four of those 12 students also study physics.
+
+\[
+P(B\mid A)=\frac{4}{12}=\frac{1}{3}\approx0.333
+\]
+
+**Answer and meaning.** The probability is one third, or about 33.3%. It describes physics study among mathematics students. It does not answer the reverse question, which would need the total number of physics students.
 
 ### Example 2: Two draws without replacement
 
-A box contains 3 red and 2 blue tokens. Two tokens are drawn without replacement. Find the probability of one red and one blue in either order.
+A box contains three red and two blue tokens. Two tokens are drawn without replacement. Find the probability of one red and one blue in either order.
 
-1. Red then blue: P(R₁ and B₂) = (3/5) × (2/4) = 6/20 = 0.30.
-2. Blue then red: P(B₁ and R₂) = (2/5) × (3/4) = 6/20 = 0.30.
-3. These two paths cannot happen together, so add them: 0.30 + 0.30 = 0.60.
+**Draw the two paths.** The required outcomes are red then blue, or blue then red. These paths cannot happen together.
 
-**Meaning:** The probability of one token of each colour is 60%. The second-draw denominator is four because the first token was not returned. The draws are dependent.
+For red then blue:
 
-### Example 3: A diagnostic test and the base rate
+\[
+P(R_1\text{ then }B_2)=\frac{3}{5}\times\frac{2}{4}
+=\frac{6}{20}=0.30
+\]
 
-Suppose 1% of a population has a condition. A test is positive for 90% of people who have it (sensitivity 0.90). It is also positive for 5% of people who do not have it (false-positive rate 0.05). If a person tests positive, estimate the probability they have the condition.
+After a red token is removed, two blue tokens remain among four tokens.
 
-1. Let D mean the person has the condition and + mean a positive test.
-2. P(D) = 0.01, P(not D) = 0.99, P(+ | D) = 0.90 and P(+ | not D) = 0.05.
-3. Total probability of a positive result: P(+) = 0.90 × 0.01 + 0.05 × 0.99.
-4. P(+) = 0.009 + 0.0495 = 0.0585.
-5. Bayes' rule: P(D | +) = (0.90 × 0.01)/0.0585 = 0.009/0.0585 ≈ 0.1538.
+For blue then red:
 
-**Meaning:** The probability is about 15.38%, not 90%. The condition is uncommon, so positive results among people without the condition matter. This is an illustrative model, not medical advice or a substitute for interpreting a real test with a clinician.
+\[
+P(B_1\text{ then }R_2)=\frac{2}{5}\times\frac{3}{4}
+=\frac{6}{20}=0.30
+\]
 
-## 6. Independence is not mutual exclusivity
+Add the two separate paths:
 
-Disjoint events cannot happen together. Independent events do not change each other's probabilities. If two disjoint events both have positive probability, their intersection is zero, but the product P(A)P(B) is positive. They therefore cannot be independent.
+\[
+0.30+0.30=0.60
+\]
 
-For example, on one die roll, “roll a 2” and “roll a 5” are disjoint. Knowing that a 2 occurred makes a 5 impossible, so the events are not independent.
+**Answer and meaning.** The probability is 60%. The second denominator is four, not five, because the first token is not returned. The draws are dependent: the first result changes the composition of the box.
 
-## 7. How to choose the method
+### Example 3: A positive test and a rare condition
 
-- “Given that” signals conditional probability. Identify the condition before choosing the denominator.
-- “Both” or a path through stages signals the multiplication rule.
-- Several possible sources or groups that can produce B signal total probability.
-- A question that asks for the source group after observing B signals Bayes' rule.
-- Independence must be supported by the process or verified with the product rule.
+Suppose 1% of a population has a condition. A test is positive for 90% of people who have it. It is also positive for 5% of people who do not have it. Given a positive result, estimate the probability that the person has the condition.
 
-For draws with replacement, the composition resets after each draw. For draws without replacement, probabilities usually change. A tree diagram makes that change visible.
+Let D mean the condition is present and + mean a positive result.
+
+\[
+P(D)=0.01,\quad P(\neg D)=0.99
+\]
+\[
+P(+\mid D)=0.90,\quad P(+\mid\neg D)=0.05
+\]
+
+First calculate the chance of a positive result from either group:
+
+\[
+P(+)=0.90(0.01)+0.05(0.99)
+\]
+\[
+=0.009+0.0495=0.0585
+\]
+
+Now apply Bayes' rule:
+
+\[
+P(D\mid+)=\frac{0.90(0.01)}{0.0585}
+=\frac{0.009}{0.0585}\approx0.1538
+\]
+
+**Answer and meaning.** The model gives about 15.38%, not 90%. The 90% figure is the chance of a positive result among people who have the condition. The question asks the reverse: among positive results, how many people have it? Because the condition is rare, false positives from the much larger unaffected group matter. This is an illustrative model, not medical advice.
+
+## 6. A natural-frequency check
+
+Imagine 10,000 people under the same test model.
+
+- 1% have the condition: 100 people.
+- 90% of those 100 test positive: 90 true positives.
+- 9,900 do not have it.
+- 5% of 9,900 test positive: 495 false positives.
+- Total positive results: 90 + 495 = 585.
+
+The fraction with the condition among positive results is:
+
+\[
+\frac{90}{585}\approx0.1538=15.38\%
+\]
+
+This table-style count reaches the same answer as Bayes' rule. It is often easier to understand because it makes the large unaffected group visible.
+
+## 7. How to choose the method and check assumptions
+
+- “Given that” means identify the condition and use it as the reference group.
+- “Both” usually needs the multiplication rule.
+- A sequence of changing chances is easier to show with a tree.
+- Several possible source groups call for total probability.
+- Asking which source most likely produced an observed result calls for Bayes' rule.
+- Independence must be justified by the process or checked with the product rule.
+
+With replacement, the composition is restored before the next draw. Without replacement, the available counts change. Tree branches must reflect that change. For a partition, groups must be mutually exclusive and exhaustive. Bayes' rule also requires a non-zero probability for the observed evidence.
 
 ## 8. Common mistakes
 
 - Reversing P(B | A) and P(A | B).
-- Using P(B) as the denominator when the condition is A.
-- Multiplying unconditional probabilities for dependent events.
-- Adding overlapping paths.
-- Confusing test sensitivity with the probability of a condition after a positive test.
-- Calling events independent without evidence.
+- Dividing by P(B) when A is the condition.
+- Multiplying unconditional probabilities when events are dependent.
+- Adding overlapping paths and counting some outcomes twice.
+- Treating disjoint events as independent.
+- Confusing sensitivity with the probability of a condition after a positive result.
+- Forgetting a low base rate when interpreting diagnostic evidence.
 
 ## 9. Independent practice
 
 1. If P(A) = 0.7 and P(A ∩ B) = 0.21, calculate P(B | A).
-2. A bag contains 4 green and 3 yellow balls. Two are drawn without replacement. Find the probability both are green.
+2. A bag contains four green and three yellow balls. Two are drawn without replacement. Find the probability both are green.
 3. If P(A) = 0.4, P(B) = 0.5 and P(A ∩ B) = 0.2, test whether A and B are independent.
-4. A factory produces 60% of items, with a 2% defect rate. Another factory produces 40%, with a 5% defect rate. Find the overall defect probability.
-5. Using the factory information in question 4, find the probability a defective item came from the second factory.
+4. Factory X makes 60% of items and has a 2% defect rate. Factory Y makes 40% and has a 5% defect rate. Find the overall defect probability.
+5. Using question 4, find the probability a defective item came from Factory Y.
 
 ### Worked answer checks
 
-1. P(B | A) = P(A ∩ B)/P(A) = 0.21/0.7 = 0.30.
-2. First green = 4/7. Then 3 green remain among 6 balls. Probability = (4/7)(3/6) = 12/42 = 2/7 ≈ 0.286.
-3. P(A)P(B) = 0.4 × 0.5 = 0.2, equal to the intersection. The events are independent.
-4. P(defect) = 0.60 × 0.02 + 0.40 × 0.05 = 0.012 + 0.020 = 0.032 = 3.2%.
-5. P(second factory | defect) = (0.40 × 0.05)/0.032 = 0.020/0.032 = 0.625 = 62.5%.
+1. P(B | A) = 0.21/0.7 = 0.30. The condition A is the denominator.
+2. First green = 4/7. Then three green remain among six balls: (4/7)(3/6) = 12/42 = 2/7 ≈ 0.286.
+3. P(A)P(B) = 0.4 × 0.5 = 0.2, equal to the intersection. The events are independent under this model.
+4. P(defect) = 0.60(0.02) + 0.40(0.05) = 0.012 + 0.020 = 0.032 = 3.2%.
+5. P(Y | defect) = 0.40(0.05)/0.032 = 0.020/0.032 = 0.625 = 62.5%.
 
 ## Key takeaway
 
-Conditioning changes the reference group. Independence means the condition does not change the probability. Total probability combines possible sources; Bayes' rule uses the observed result to reason back to its likely source.
+Conditioning changes the group being considered. Independence means the condition does not change the probability. Total probability combines possible sources, while Bayes' rule reasons backward from observed evidence to a likely source.
