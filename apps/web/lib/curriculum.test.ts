@@ -264,14 +264,14 @@ describe("Statistical Techniques Unit 2 counting and conditional reasoning", () 
   for (const fileName of lessonFiles) {
     it(`${fileName} explains method choice with three worked examples and five answer checks`, () => {
       const source = readFileSync(join(lessonDirectory, fileName), "utf8");
-      expect(source.trim().split(/\\s+/).length, fileName).toBeGreaterThan(1100);
+      expect(source.trim().split(/\s+/).length, fileName).toBeGreaterThan(1100);
       expect(source).toMatch(/^## Why/m);
       expect(source).toMatch(/^## What you will learn/m);
       expect(source).toMatch(/^### Example 1/m);
       expect(source).toMatch(/^### Example 2/m);
       expect(source).toMatch(/^### Example 3/m);
-      expect(source).toMatch(/^## (?:\\d+\\.\\s+)?Common mistakes/m);
-      expect(source).toMatch(/^## (?:\\d+\\.\\s+)?Independent practice/m);
+      expect(source).toMatch(/^## (?:\d+\.\s+)?Common mistakes/m);
+      expect(source).toMatch(/^## (?:\d+\.\s+)?Independent practice/m);
       expect(source).toMatch(/^### Worked answer checks/m);
       expect(source).toMatch(/^## Key takeaway/m);
     });
