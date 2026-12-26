@@ -1,122 +1,197 @@
 # Counting Techniques for Probability
 
-Some probability questions have too many outcomes to list one by one. Counting techniques let us count them without writing every possibility. The important decision is whether order matters and whether choices can be repeated.
+## Why counting matters
+
+A probability question often asks how likely an outcome is, but the possible outcomes may be too numerous to write down. Imagine choosing a password, forming a project team or drawing cards. Counting gives us a reliable way to find how many outcomes are possible and how many satisfy a condition.
+
+Think of a journey with several choices. If every first choice can be followed by every second choice, each complete route is one outcome. We can count the routes by multiplying the choices at each stage. Other questions ask us to choose a group or assign different roles. Those are different tasks, so they need different counting methods.
 
 ## What you will learn
 
-You will use the multiplication principle, calculate permutations and combinations, handle repeated objects, and build a probability from favourable and total counts.
+By the end, you should be able to:
 
-## 1. The multiplication principle
+- use the multiplication principle for multi-stage choices;
+- decide whether order changes the outcome;
+- calculate permutations and combinations and explain the difference;
+- handle repetition and selection with or without replacement;
+- build a probability from favourable and total counts only when the outcomes are equally likely.
 
-If a process has stages, and each stage has a known number of available choices, multiply the choices along each complete path. If stage two has a different number of choices depending on stage one, use the actual branch counts rather than blindly multiplying one fixed number.
+## 1. Count complete outcomes, not partial choices
 
-For example, 3 shirts and 2 pairs of trousers create 3 × 2 = 6 outfits.
+A **stage** is one decision in a process. The **multiplication principle** says that if stage one has a choices and every choice is followed by b choices at stage two, there are a × b complete outcomes. With more stages, multiply the number of valid choices at each stage.
 
-## 2. Permutations: order matters
+For example, three shirts and two pairs of trousers make 3 × 2 = 6 outfits. The shirt choice does not remove any trouser choice, so every shirt can be paired with both trousers.
 
-A **permutation** is an arrangement where changing the order creates a different result. Assigning a chairperson, secretary and treasurer is a permutation because the roles differ.
+If the number of choices later depends on an earlier choice, draw branches or split the calculation into cases. Do not multiply one fixed number when it does not apply to every path.
 
-For selecting and arranging r distinct objects from n distinct objects:
+## 2. Factorials and ordered arrangements
+
+A **factorial** is the product of all positive whole numbers down to one. It is written with an exclamation mark:
+
+\[
+n! = n(n-1)(n-2)\cdots 2\times1,\qquad 0!=1
+\]
+
+For example, 4! = 4 × 3 × 2 × 1 = 24. Factorials are useful because arranging n distinct objects in n positions gives n choices for the first position, n−1 for the next, and so on.
+
+A **permutation** is an arrangement where changing the order creates a different result. Assigning chairperson, secretary and treasurer is a permutation because the roles are different.
 
 \[
 {}^nP_r=\frac{n!}{(n-r)!}
 \]
 
-The exclamation mark means factorial: n! = n × (n−1) × ... × 2 × 1, and 0! = 1. Here n is the number available and r is the number placed in ordered positions.
+Here n is the number of distinct objects available and r is the number of ordered positions to fill. The formula counts the first position, then the remaining choices, without allowing an object to be used twice.
 
-## 3. Combinations: order does not matter
+## 3. Unordered selections
 
-A **combination** is a selection where the order does not create a new group. A three-person committee is the same committee regardless of the order in which its members are named.
+A **combination** is a selection where order does not create a new result. A committee containing Asha, Ben and Chen is the same committee no matter which name is written first.
 
 \[
 {n\choose r}=\frac{n!}{r!(n-r)!}
 \]
 
-The denominator removes the r! different arrangements of the same selected group. This is why combinations are smaller than permutations when r is greater than one.
+The symbols n and r have the same meanings as above, but now only the selected group matters. The factor r! is removed because each group can be written in r! different orders, all of which represent the same selection.
 
-The relationship is nPᵣ = nCᵣ × r!: choose the group, then arrange its members.
+The relationship is:
 
-## 4. Worked examples
+\[
+{}^nP_r={n\choose r}\,r!
+\]
+
+First choose the group, then arrange its members. This is a useful check when comparing the two methods.
+
+## 4. Three fully worked examples
 
 ### Example 1: A short access code
 
-A code has two positions. Each position can contain any digit from 0 to 9, and repetition is allowed. How many codes exist?
+A two-position code uses digits 0 to 9. Digits may repeat. How many codes are possible?
 
-1. There are 10 choices for the first position.
-2. Repetition is allowed, so there are still 10 choices for the second position.
-3. Total = 10 × 10 = 100 codes.
+**Choose the model.** There are two positions. The order matters because 24 and 42 are different codes. Repetition is allowed.
 
-**Meaning:** There are 100 possible codes, from 00 through 99. If the first position could not be zero, the count would instead be 9 × 10 = 90.
+**Count each stage.** There are 10 choices for the first position. Because repetition is allowed, there are still 10 choices for the second.
+
+**Multiply.**
+
+\[
+10\times10=100
+\]
+
+**Answer and meaning.** There are 100 codes, from 00 through 99. If a rule prohibited a leading zero, there would instead be 9 × 10 = 90. A small wording change changes the sample space.
 
 ### Example 2: Selecting a project team
 
-Choose a four-person team from ten engineers. Roles are not assigned, so order does not matter.
+Choose four people from ten engineers. No roles are assigned.
 
-1. Use a combination with n = 10 and r = 4.
-2. 10C4 = 10! / (4! × 6!).
-3. Cancel 6!: (10 × 9 × 8 × 7) / (4 × 3 × 2 × 1).
-4. Numerator = 5040; denominator = 24.
-5. Total = 5040/24 = 210 teams.
+**Choose the model.** Only membership matters. Listing the same four people in a different order does not create another team, so use a combination with n = 10 and r = 4.
 
-**Meaning:** There are 210 different four-person teams. Listing the same four people in another order does not create a new team.
+\[
+{10\choose4}=\frac{10!}{4!6!}
+\]
 
-### Example 3: A restricted card hand
+Cancel 6! and expand only the terms needed:
 
-A five-card hand is drawn from a standard 52-card deck. Find the probability of exactly two aces.
+\[
+\frac{10\times9\times8\times7}{4\times3\times2\times1}
+=\frac{5040}{24}=210
+\]
 
-1. A hand is unordered, so use combinations.
-2. Choose two of the four aces: 4C2 = (4 × 3)/(2 × 1) = 6.
-3. Choose three of the 48 non-aces: 48C3 = (48 × 47 × 46)/(3 × 2 × 1) = 17,296.
-4. Favourable hands = 6 × 17,296 = 103,776.
-5. Total five-card hands = 52C5 = 2,598,960.
-6. Probability = 103,776/2,598,960 ≈ 0.03993, or about 3.993%.
+**Answer and meaning.** There are 210 different four-person teams. A permutation would count each team 24 times, once for each ordering of its four members, and would answer a different question.
 
-**Meaning:** About 4 in 100 five-card hands contain exactly two aces. This assumes the deck is standard and every five-card hand is equally likely.
+### Example 3: Exactly two aces in a five-card hand
 
-## 5. Repeated objects and restrictions
+A five-card hand is drawn from a standard 52-card deck. Find the probability that it contains exactly two aces.
 
-When objects repeat, dividing by the factorial of each repeat count removes duplicate arrangements. For the word LEVEL, there are five letters, with L repeated twice and E repeated twice. Distinct arrangements = 5!/(2! × 2!) = 120/4 = 30.
+**Choose the model.** A hand is unordered. Every five-card hand is assumed equally likely. We need two of the four aces and three of the 48 non-aces.
 
-For selections without replacement, the number of available choices falls after each selection. For selections with replacement, the same object may be selected again. Read the question carefully; that small phrase changes the count.
+\[
+\text{Favourable hands}={4\choose2}{48\choose3}
+\]
 
-## 6. How to choose the method
+Calculate each part:
 
-Ask these questions in order:
+\[
+{4\choose2}=\frac{4\times3}{2}=6
+\]
 
-1. Is the process made of stages? Multiply the valid choices at each stage.
-2. Does changing order create a different result? If yes, use permutations.
-3. Is only the selected group important? If yes, use combinations.
-4. Can an object be selected more than once? Adjust the choices for replacement.
-5. Are repeated objects indistinguishable? Divide out duplicate arrangements.
-6. Are all outcomes equally likely? Only then can a probability be calculated as favourable count divided by total count.
+\[
+{48\choose3}=\frac{48\times47\times46}{3\times2\times1}
+=\frac{103,776}{6}=17,296
+\]
 
-Counting outcomes is not enough if those outcomes have unequal probabilities. In that case, use a probability model rather than a simple ratio of counts.
+So favourable hands = 6 × 17,296 = 103,776.
 
-## 7. Common mistakes
+The total number of five-card hands is:
 
-- Using a permutation for a committee.
-- Using a combination for distinct job roles.
-- Forgetting whether repetition is allowed.
-- Treating a leading zero as invalid when the question defines a code that permits it.
-- Forgetting to divide for repeated identical objects.
-- Counting favourable outcomes under a different definition from total outcomes.
+\[
+{52\choose5}=2,598,960
+\]
+
+Therefore:
+
+\[
+P(\text{exactly two aces})=
+\frac{103,776}{2,598,960}\approx0.03993
+\]
+
+**Answer and meaning.** The probability is about 3.993%, or roughly 4 in 100 hands. This count assumes a standard deck, a uniformly random draw and no replacement.
+
+## 5. Repetition and replacement
+
+Two ideas are easy to confuse.
+
+- **Replacement** describes whether an item is returned before another selection. With replacement, the same item can be selected again. Without replacement, it cannot.
+- **Repeated identical objects** describes whether swapping two equal-looking objects creates a visibly different arrangement.
+
+For a sequence of k positions with n choices at every position and repetition allowed, the count is n^k. If repetition is not allowed, the count is n × (n−1) × ... × (n−k+1).
+
+When arranging objects with repeated types, divide by the factorial of each repeated count. For LEVEL, there are five letters, with L repeated twice and E repeated twice:
+
+\[
+\frac{5!}{2!2!}=\frac{120}{4}=30
+\]
+
+There are 30 distinct visible arrangements, not 120, because swapping the two Ls or the two Es changes nothing.
+
+## 6. When the simple probability ratio works
+
+If every elementary outcome is equally likely, then:
+
+\[
+P(A)=\frac{\text{number of outcomes in event A}}
+{\text{total number of possible outcomes}}
+\]
+
+The numerator counts outcomes that satisfy the event. The denominator counts every possible outcome under the same experiment. This ratio is unsafe when outcomes have unequal chances. For example, two outcomes from a biased spinner should not automatically receive equal weight.
+
+## 7. How to choose and common mistakes
+
+Ask these questions before calculating:
+
+1. Are there several stages? Use the multiplication principle, checking whether later choices depend on earlier ones.
+2. Does changing order create a different result? Use permutations.
+3. Does only group membership matter? Use combinations.
+4. Can an item be reused? Model replacement explicitly.
+5. Are some objects identical? Remove duplicate arrangements.
+6. Are elementary outcomes equally likely? If not, count alone does not give probability.
+
+Common errors include using permutations for a committee, combinations for distinct job roles, forgetting a leading-zero rule, treating draws without replacement as independent, and counting favourable outcomes under a different definition from the total outcomes. Another trap is assuming that a correct count automatically gives a correct probability. The probability ratio also needs equally likely elementary outcomes.
 
 ## 8. Independent practice
 
-1. A three-character code uses digits 0–9, repetition allowed. How many codes are possible?
-2. Assign first, second and third place among eight runners. How many results are possible?
+1. A three-character code uses digits 0–9 and allows repetition. How many codes are possible?
+2. Eight runners compete for first, second and third place. How many ordered results are possible?
 3. Select three people from eight for a committee. How many committees are possible?
-4. How many distinct arrangements can be made from the letters in BANANA?
-5. A bag contains 5 red and 7 blue balls. How many unordered three-ball selections contain exactly two red balls?
+4. How many distinct arrangements can be made from BANANA?
+5. A bag contains five red and seven blue balls. How many unordered three-ball selections contain exactly two red balls?
 
 ### Worked answer checks
 
-1. 10 × 10 × 10 = 1,000 codes.
-2. Order matters: 8P3 = 8 × 7 × 6 = 336.
+1. There are ten choices at each of three positions: 10 × 10 × 10 = 1,000 codes.
+2. Order matters and no runner can occupy two places: 8P3 = 8 × 7 × 6 = 336.
 3. Order does not matter: 8C3 = (8 × 7 × 6)/(3 × 2 × 1) = 56.
-4. BANANA has six letters: A repeats three times and N repeats twice. Distinct arrangements = 6!/(3! × 2!) = 720/12 = 60.
-5. Choose two of five red and one of seven blue: 5C2 × 7C1 = 10 × 7 = 70 selections.
+4. BANANA has six letters, with A repeated three times and N twice: 6!/(3!2!) = 720/12 = 60.
+5. Choose two red and one blue: 5C2 × 7C1 = 10 × 7 = 70 selections.
 
 ## Key takeaway
 
-Counting is a model of the process, not just a formula choice. Decide what makes two outcomes different, account for replacement and repetition, and keep the favourable and total counts consistent.
+Counting is a model of what makes outcomes different. Decide whether order matters, whether repetition is allowed and whether objects are distinguishable. Only then choose a formula. A probability formed from counts also requires equally likely elementary outcomes.
