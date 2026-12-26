@@ -1,4 +1,4 @@
-# Population, Samples and Sampling Distributions
+# Population, Samples and Sampling Design
 
 A delivery platform wants to know the typical delivery time for every order placed this month. Timing every order may be expensive, so the team studies a smaller group. Before calculating an average, it must answer a more basic question: which orders belong to the group it wants to describe, and how were the observed orders chosen? A precise calculation from the wrong group is still a wrong answer.
 
@@ -34,19 +34,11 @@ A **cluster sample** selects natural groups, such as schools or branches, and th
 
 A **convenience sample** uses whoever or whatever is easiest to reach. It may be useful for an early pilot, but it does not automatically support population-wide conclusions. A large convenience sample is still a convenience sample.
 
-## 3. Three distributions that must not be confused
+## 3. Why the design comes before the calculation
 
-The **population distribution** describes individual values across the full population. The **sample distribution** describes individual values in the one sample collected. The **sampling distribution** describes a statistic, such as the sample mean, across all samples that the stated design could produce.
+The population distribution describes individual values in the full group. The sample distribution describes individual values in the one sample collected. A sampling distribution describes how a statistic would vary over all samples that the stated design could produce. The next lesson develops that repeated-sampling idea and derives the standard error.
 
-Imagine drawing many samples of 25 orders and calculating an average delivery time for each sample. The list of those averages forms a sampling distribution of the mean. It is not a list of individual delivery times.
-
-For independent observations with common population mean μ and variance σ²:
-
-\[
-E(\bar X)=\mu,\qquad Var(\bar X)=\frac{\sigma^2}{n}
-\]
-
-Here E means long-run average, Var means variance, and n is the sample size. The first result says the sample mean is centred on μ under the stated sampling assumptions. The second says its variance decreases as n increases. The standard deviation of this sampling distribution is called the standard error when the statistic is a sample mean.
+For this lesson, the key point is that the design determines which samples are possible and how likely they are. A simple random sample, a stratified sample and a cluster sample can produce different uncertainty even when each contains the same number of observed units. Selection and coverage must therefore be understood before a standard error is calculated.
 
 ## 4. Worked examples
 
