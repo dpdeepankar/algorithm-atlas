@@ -82,7 +82,7 @@ The probability is about 22.40%. The average count is three, but that does not m
 
 ## 4. Poisson model and rate scaling
 
-Write (X\sim Pois(\lambda)). The parameter \(\lambda\) (lambda) is the expected number of events in the interval being studied. The Greek letter \(\lambda\) is read as “lambda”; it names the interval's expected event count, not the event rate per unit of time. If the average rate is (r) events per minute and the interval is (t) minutes, then (lambda=rt). The Poisson mean and variance are both (lambda). Equal mean and variance are a model property; real data need not have it.
+Write (X\\sim Pois(\\lambda)). The parameter λ (lambda), written as \\(\\lambda\\) in equations, is the expected number of events in the interval being studied. The Greek letter λ is read as “lambda”; it names the interval's expected event count, not the event rate per unit of time. If the average rate is (r) events per minute and the interval is (t) minutes, then (lambda=rt). The Poisson mean and variance are both (lambda). Equal mean and variance are a model property; real data need not have it.
 
 The Poisson formula gives an exact count probability under the model. To find “at most two”, add the probabilities for zero, one and two. To find “at least one”, use (1-P(X=0)=1-e^{-\lambda}).
 
