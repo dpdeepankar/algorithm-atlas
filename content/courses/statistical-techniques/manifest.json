@@ -75,7 +75,7 @@
       "domainId": "stat-domain-foundations",
       "slug": "unit-02-probability-concepts",
       "title": "Unit 2: Probability Concepts",
-      "description": "Probability gives a numerical way to describe uncertainty under a stated model. This unit builds the model before asking you to calculate: define the experiment, list its possible outcomes, and describe the event of interest. You will learn how “or”, “and”, “not” and “given that” translate into event operations and probability rules. You will then count outcomes when listing them is impractical, decide whether order and repetition matter, and use conditional probability to update a probability when new information is known. Worked examples use coins, dice, teams, service operations, reliability and diagnostic testing. The unit also explains assumptions such as equally likely outcomes, independence and sampling without replacement, because a correct calculation based on a false assumption is still a wrong answer.",
+      "description": "Probability describes uncertainty only after the experiment and its possible outcomes are defined. Begin by separating a random trial, an outcome, an event, an equally-likely model and an observed sample proportion. Then build a complete sample space and use event operations to translate “or”, “and” and “not” into precise statements. Counting methods handle large outcome sets, while conditional probability updates a chance when new information is known. The lessons deliberately separate the probability model from event algebra so that the same rules are not taught twice. Examples include coins, dice, service operations, teams, reliability and diagnostic testing. Every calculation is tied to its assumptions: equal likelihood, replacement, independence, representativeness and process stability.",
       "sequence": 2,
       "level": "Foundation",
       "topicLabels": [
@@ -350,10 +350,10 @@
       "moduleId": "stat-module-02",
       "slug": "u02-probability-concepts",
       "title": "Probability Concepts",
-      "summary": "Probability quantifies uncertainty under a stated model; it does not guarantee an individual outcome.",
+      "summary": "Define a random experiment and event, distinguish equally-likely probability from an observed proportion, and choose a probability model whose assumptions fit the situation.",
       "sequence": 1,
       "difficulty": "Introductory",
-      "estimatedMinutes": 50,
+      "estimatedMinutes": 55,
       "conceptIds": [
         "stat-u02-c01",
         "stat-u02-c02",
@@ -363,9 +363,7 @@
         "stat-u02-c06",
         "stat-u02-c07"
       ],
-      "prerequisiteLessonIds": [
-        "stat-lesson-u01"
-      ],
+      "prerequisiteLessonIds": [],
       "contentPath": "courses/statistical-techniques/lessons/u02-probability-concepts.mdx",
       "status": "published"
     },
@@ -764,10 +762,10 @@
       "moduleId": "stat-module-02",
       "slug": "u02-sample-spaces-and-event-algebra",
       "title": "Sample Spaces, Events and Probability Axioms",
-      "summary": "Represent random experiments with sample spaces and apply event algebra and probability axioms.",
+      "summary": "Build complete sample spaces, represent events as sets, and derive complement and addition rules from the probability axioms.",
       "sequence": 2,
       "difficulty": "Introductory",
-      "estimatedMinutes": 35,
+      "estimatedMinutes": 50,
       "conceptIds": [
         "stat-u02-sample-space",
         "stat-u02-event-operations",
@@ -786,7 +784,7 @@
       "moduleId": "stat-module-02",
       "slug": "u02-conditional-probability-and-independence",
       "title": "Conditional Probability and Independence",
-      "summary": "Update probabilities with known information, use tree diagrams and Bayes' rule, and test independence.",
+      "summary": "Update a probability within a defined reference group, then use trees, independence, total probability and Bayes' rule.",
       "sequence": 4,
       "difficulty": "Intermediate",
       "estimatedMinutes": 45,
@@ -796,6 +794,7 @@
         "stat-u02-independence"
       ],
       "prerequisiteLessonIds": [
+        "stat-lesson-u02-event-algebra",
         "stat-lesson-u02-counting"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u02-conditional-probability-and-independence.mdx",
@@ -808,7 +807,7 @@
       "moduleId": "stat-module-02",
       "slug": "u02-counting-techniques",
       "title": "Counting Techniques for Probability",
-      "summary": "Count ordered arrangements and unordered selections, account for repetition, and build probabilities from consistent counts.",
+      "summary": "Count staged outcomes, ordered arrangements and unordered selections while checking repetition and equal-likelihood assumptions.",
       "sequence": 3,
       "difficulty": "Intermediate",
       "estimatedMinutes": 35,
@@ -817,6 +816,7 @@
         "stat-u02-combinations"
       ],
       "prerequisiteLessonIds": [
+        "stat-lesson-u02",
         "stat-lesson-u02-event-algebra"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u02-counting-techniques.mdx",
