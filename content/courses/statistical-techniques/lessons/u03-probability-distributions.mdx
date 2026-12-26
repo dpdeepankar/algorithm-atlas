@@ -1,103 +1,147 @@
 # Probability Distributions
 
-A weather app may report a 40% chance of rain. A service team may count the number of failed requests in one minute. These are different kinds of uncertainty. A probability distribution describes the possible numerical values and how likely they are.
+A support team wants to estimate how many requests may fail in the next hour. A delivery team wants to describe parcel weights. Both teams face uncertainty, but they are not asking the same kind of question. One counts separate events; the other measures a quantity on a scale. A probability distribution gives a disciplined description of the possible numerical results and how probability is assigned to them.
 
 ## What you will learn
 
-You will explain what a random variable is, distinguish discrete and continuous variables, read a probability mass function and a density function, and choose a suitable distribution family for a simple problem.
+By the end, you can turn outcomes into a numerical random variable, distinguish discrete counts from continuous measurements, read a probability mass function and a density function, use a cumulative distribution function, and check whether a proposed probability model is valid.
 
-## 1. From outcomes to numbers
+## 1. From an uncertain outcome to a number
 
-A **random variable** is a rule that assigns a number to each outcome of a random experiment. We usually write it as X. For two coin tosses, define X as the number of heads. The outcomes HH, HT, TH and TT become the values 2, 1, 1 and 0.
+A **random experiment** is a process whose result is not known in advance, such as tossing a coin or observing the next request. An **outcome** is one possible result. An **event** is a collection of outcomes that answers a question, such as “at least one head”.
 
-The random variable is the rule. The value observed in one trial is the result of applying that rule. This distinction matters because a distribution describes all possible values, not only the value observed today.
+A **random variable**, usually written (X), is a rule that assigns a number to each outcome. It is not the uncertainty itself and it is not the number observed on one occasion. It is the numerical rule used to describe all possible occasions.
 
-A **probability distribution** tells us which values are possible and how probability is assigned to them. The set of values the variable can take is called its support.
+For two coin tosses, define (X) as the number of heads. The outcomes HH, HT, TH and TT map to 2, 1, 1 and 0. After one pair of tosses, the observed value might be 1. The random variable is still the same rule.
+
+The set of values a random variable can take is its **support**. Here the support is ({0,1,2}). Naming the support first prevents us from assigning probability to impossible values.
 
 ## 2. Discrete and continuous variables
 
-A **discrete variable** has separate countable values, such as 0, 1, 2, 3 failed requests. Its probability mass function (PMF) gives the probability of each value:
+A **discrete variable** has separate values that can be listed, even if the list is infinite. Counts are usually discrete: 0, 1, 2 and so on. A **continuous variable** is measured on a scale and can, in principle, take any value in an interval. Time, distance and mass are common examples. Rounding a measured value for display does not make the underlying quantity discrete.
+
+A discrete variable is described by a **probability mass function (PMF)**:
 
 \[
 p(x)=P(X=x)
 \]
 
-A valid PMF has two properties: every probability is non-negative, and all probabilities add to 1.
+Here (p(x)) is the probability that the variable equals the particular value (x). A valid PMF must satisfy both conditions:
 
-A **continuous variable** can take any value in an interval, such as response time or package weight. It is described by a probability density function (PDF), written f(x). Probability is the area under the density curve over an interval:
+- (p(x)\geq 0) for every possible value.
+- The probabilities over the entire support add to 1.
+
+The second condition says that one of the possible values must occur. If the total is 0.92, some probability is missing; if it is 1.08, too much probability has been assigned. Small discrepancies may result from rounding, but the unrounded model must total 1.
+
+A continuous variable is described by a **probability density function (PDF)**, written (f(x)). Density is not the probability at a point. Probability is the area under the density curve over an interval:
 
 \[
-P(a\le X\le b)=\int_a^b f(x)\,dx
+P(a\leq X\leq b)=\int_a^b f(x)\,dx
 \]
 
-The total area under a valid density is 1. For a continuous variable, the probability of one exact value is zero: P(X = a) = 0. This does not mean the value is impossible. It means an interval is needed to have positive area.
+The density must never be negative, and its total area over all possible values must be 1. A density can be taller than 1 when the variable is measured over a narrow interval. That is not an error: area, not height, is probability.
 
-Density height is not probability. A density can be greater than 1 when the measured interval is narrow, while total area still equals 1.
+For a continuous variable, (P(X=a)=0). A single point has no width and therefore no area. This does not make the value impossible. It means that probability is assigned to intervals. For a continuous distribution, including or excluding one endpoint does not change the interval probability.
 
-## 3. Worked examples
+## 3. The cumulative distribution function
 
-### Example 1: Number of heads
+The **cumulative distribution function (CDF)** answers a particularly useful question: what is the probability that (X) is no greater than (x)?
 
-A fair coin is tossed twice. Let X be the number of heads. Find its distribution.
+\[
+F(x)=P(X\leq x)
+\]
 
-1. The equally likely outcomes are HH, HT, TH and TT.
-2. X = 0 for TT; X = 1 for HT and TH; X = 2 for HH.
-3. P(X=0)=1/4, P(X=1)=2/4 and P(X=2)=1/4.
-4. Check: 1/4 + 2/4 + 1/4 = 1.
+The CDF never decreases, starts at 0 before the support and approaches 1 after the support. For a discrete variable it jumps at possible values. For a continuous variable it accumulates area smoothly when the density is smooth.
 
-**Meaning:** X is discrete because it takes only 0, 1 or 2. The probability of exactly one head is 0.5.
+The CDF makes interval questions easier:
 
-### Example 2: Request duration
+\[
+P(a<X\leq b)=F(b)-F(a)
+\]
 
-A monitoring system records response time in seconds. For a simple illustrative model, suppose the response time is uniformly distributed between 0 and 2 seconds. Find the probability that a request takes between 0.5 and 1.5 seconds.
+For a continuous variable, endpoint choices do not matter. For a discrete variable, pay attention to whether the lower endpoint is included because a point can have positive probability.
 
-1. The interval width is 1.5 − 0.5 = 1 second.
-2. The full support width is 2 − 0 = 2 seconds.
-3. Probability = interval width / full width = 1/2 = 0.5.
+## 4. Worked examples
 
-**Meaning:** Under this uniform model, half of requests take between 0.5 and 1.5 seconds. Real response times are not automatically uniform; the model must be checked against data.
+### Example 1: Build a distribution from two coin tosses
 
-### Example 3: Check a discrete probability model
+A fair coin is tossed twice. Let (X) count heads. Find the PMF and the probability of exactly one head.
 
-A machine produces 0, 1 or 2 defects per batch, with probabilities 0.70, 0.25 and 0.10. Is this a valid distribution?
+**Step 1: List the outcomes.** The equally likely outcomes are HH, HT, TH and TT. Each has probability (1/4).
 
-1. Each value is non-negative, so the first condition passes.
-2. Add the probabilities: 0.70 + 0.25 + 0.10 = 1.05.
-3. A valid distribution must total exactly 1, apart from stated rounding.
-4. Since 1.05 is greater than 1, the model is invalid as written.
+**Step 2: Apply the numerical rule.** HH gives 2 heads; HT and TH each give 1; TT gives 0.
 
-**Meaning:** Do not calculate an expected defect count from an invalid PMF. First check the data or correct the probability assignments.
+**Step 3: Count how many outcomes produce each value.**
 
-## 4. How to choose a model
+| (x) | Outcomes | (p(x)) |
+|---:|---|---:|
+| 0 | TT | (1/4) |
+| 1 | HT, TH | (2/4=1/2) |
+| 2 | HH | (1/4) |
 
-If the variable counts separate events, begin with a discrete model. If it measures a quantity on a continuum, such as time or weight, a continuous model may be appropriate. A binomial distribution counts successes in a fixed number of independent yes/no trials. A Poisson distribution models event counts over an interval under a stable rate. A uniform distribution gives equal density over a bounded interval. A normal distribution models a symmetric, bell-shaped measurement when that shape is defensible.
+**Step 4: Check the model.** (1/4+1/2+1/4=1), and no probability is negative.
 
-These are model families, not labels to attach automatically. A count is not automatically Poisson, and a measurement is not automatically normal.
+**Answer:** (P(X=1)=1/2=0.5).
 
-## 5. Common mistakes
+**Meaning:** In this model, half of all pairs of fair coin tosses contain exactly one head. Notice that the probability is based on the two outcomes that produce one head, not on the number of distinct values of (X).
 
-- Confusing a random variable with one observed value.
-- Forgetting that a PMF must sum to one.
-- Treating PDF height as the probability of an exact value.
-- Assuming a continuous variable cannot equal a particular number because its point probability is zero.
-- Choosing a distribution by appearance of the question rather than checking its assumptions.
+### Example 2: A service-time interval
+
+For a deliberately simple model, suppose a request duration (X), in seconds, is uniformly distributed from 0 to 2. Find (P(0.5\leq X\leq1.5)).
+
+A uniform density on an interval of width 2 has height (1/2), because the full rectangle must have area 1. The required interval has width (1.5-0.5=1).
+
+\[
+P(0.5\leq X\leq1.5)=\text{width}\times\text{height}
+=1\times\frac12=0.5
+\]
+
+**Answer:** The probability is 0.5, or 50%.
+
+**Meaning:** Under this model, half of requests take between half a second and one and a half seconds. This is an illustration of area, not evidence that real service times are uniform. Real data may cluster near short durations and have a long right tail.
+
+### Example 3: Validate a proposed defect-count model
+
+A factory proposes that a batch has 0, 1 or 2 defects with probabilities 0.70, 0.25 and 0.10. Decide whether this is a valid PMF.
+
+First check non-negativity: all three numbers are at least zero. Next check the total:
+
+\[
+0.70+0.25+0.10=1.05
+\]
+
+A valid PMF must total exactly 1 before rounding. Here the total exceeds 1 by 0.05. The values cannot all be correct as stated.
+
+**Answer:** The proposed model is invalid.
+
+**Meaning:** Do not calculate an expected defect count or use this table for planning. Check whether one probability was mistyped, whether categories overlap, or whether an outcome category is missing. Do not silently divide each value by 1.05 unless there is a defensible reason to treat the entries as relative weights rather than already-claimed probabilities.
+
+## 5. How to choose and common mistakes
+
+Start by asking what is recorded. If the answer is a count of separate items, a discrete model is natural. If it is a measurement such as duration or weight, a continuous model may be suitable. Then ask what probability question is being asked: an exact value uses a PMF for discrete data; an interval uses a density or CDF for continuous data.
+
+A binomial model counts successes in a fixed number of independent trials with the same success probability. A Poisson model counts events in an interval under a stable-rate model. A uniform model gives equal density across a bounded interval. A normal model is symmetric and bell-shaped. These are not labels to guess from a word in the question. Check the conditions before using a named distribution.
+
+Common errors include treating PDF height as a probability, assuming a point with zero probability cannot occur, forgetting that a PMF must total 1, and treating rounded observations as proof that the original variable is discrete. Another error is using a familiar distribution without checking its assumptions.
 
 ## 6. Independent practice
 
-1. A fair coin is tossed three times. Let X count heads. What values can X take?
-2. A PMF assigns probabilities 0.2, 0.3 and 0.5. Does it pass the total-probability check?
-3. A PMF assigns 0.2, 0.4 and 0.6. Explain why it is invalid.
-4. Explain why P(X = 5) is zero for a continuous variable with a density.
-5. Choose discrete or continuous for the number of calls in an hour and for the duration of a call. Explain each choice.
+Try each question before reading its answer. The questions move from identifying a variable to checking and interpreting a model.
+
+1. Three fair coins are tossed. Define (X) as the number of heads. List the support of (X).
+2. A discrete model assigns probabilities 0.15, 0.35 and 0.50 to its three possible values. Does it pass the PMF checks? Show both checks.
+3. A second table assigns 0.20, 0.45 and 0.40. Identify the defect and explain why rescaling is not automatically justified.
+4. A continuous measurement has density 0.4 throughout the interval from 2 to 4 and zero elsewhere. Find the total area and explain whether it is a valid PDF.
+5. A CDF gives (F(8)=0.73) and (F(3)=0.21). Find (P(3<X\leq8)), and explain why subtraction is used.
 
 ### Worked answer checks
 
-1. X can be 0, 1, 2 or 3 heads.
-2. Yes. 0.2 + 0.3 + 0.5 = 1, and each value is non-negative.
-3. The total is 1.2, which exceeds 1. A valid PMF cannot assign more than total probability 1.
-4. A single point has zero width, so the area under a continuous density at that point is zero. An interval around 5 can still have positive probability.
-5. Number of calls is discrete because it is counted in whole numbers. Call duration is continuous because it is measured on a time scale and can take fractional values.
+1. (X\in\{0,1,2,3\}). The smallest possible count is no heads and the largest is three heads.
+2. All entries are non-negative and (0.15+0.35+0.50=1). It passes the two PMF checks.
+3. The total is (0.20+0.45+0.40=1.05). The table assigns too much probability. Rescaling changes the stated probabilities, so it is justified only if the original numbers were intended as relative weights and that modelling choice is documented.
+4. The rectangle has width (4-2=2) and height 0.4, so its area is (2(0.4)=0.8). The total area is not 1, so it is not a valid PDF as stated. Some probability mass is missing.
+5. (P(3<X\leq8)=F(8)-F(3)=0.73-0.21=0.52). The CDF at 8 includes all probability up to 8; subtracting the probability already accumulated up to 3 leaves the probability in the requested interval.
 
 ## Key takeaway
 
-A distribution is a complete probability model for a numerical variable. First decide what is being counted or measured, then check the PMF or density rules, and only then calculate.
+A probability distribution is a complete model for the numerical outcomes of an uncertain process. Define the variable and its support, decide whether it is discrete or continuous, and validate the PMF or density before calculating. Use the CDF when the question asks for a cumulative probability or an interval between two cut-offs.

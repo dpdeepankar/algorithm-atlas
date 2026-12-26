@@ -1,117 +1,210 @@
 # Random Variables, Expectation and Variance
 
-A delivery company wants to estimate the average number of damaged parcels per shipment. The average is useful, but it does not show how much shipments differ. Expectation describes the long-run average; variance and standard deviation describe spread.
+A delivery service can have the same average number of damaged parcels on two routes, yet one route may be steady while the other swings between quiet days and very bad days. An average alone cannot show that difference. Expectation describes the centre of a probability model; variance and standard deviation describe how widely its outcomes tend to spread.
 
 ## What you will learn
 
-You will define discrete and continuous random variables, validate a probability mass function, calculate expectation and variance, and explain how a transformation changes a variable's mean and spread.
+You will calculate a probability-weighted average, explain why an expected value need not be an attainable outcome, derive and use variance, interpret standard deviation, transform a variable's mean and spread, and decide when the variances of two variables can be added.
 
-## 1. Probability mass and density
+## 1. The probability table is the input
 
-A random variable X assigns a number to every outcome. For a discrete variable, its probability mass function is p(x) = P(X = x). Every probability must be at least zero, and the probabilities across all possible values must sum to 1.
+This lesson assumes that a random variable and its probability distribution have already been defined. A discrete variable takes separate countable values. Its probability mass function gives (p(x)=P(X=x)). Before calculating a summary, check that each probability is non-negative and that all probabilities add to 1. If that check fails, the summaries do not describe a valid probability model.
 
-For a continuous variable, a density f(x) describes probability through area. The probability of an interval is the integral of f(x) over that interval. A point has zero probability, so do not interpret the height f(x) as P(X = x).
+For a continuous variable, probabilities come from areas under a density curve. The same ideas of centre and spread apply, but sums over possible values are replaced by integrals. This lesson begins with discrete tables because every multiplication and addition can be seen directly.
 
-## 2. Expected value: the probability-weighted average
+## 2. Expected value: a weighted long-run average
 
-For a discrete random variable:
-
-\[
-E(X)=\mu=\sum_x xp(x)
-\]
-
-E(X) means expected value, μ is another name for the mean, x is a possible value, and p(x) is the probability of that value. Multiply each possible value by its probability, then add the products.
-
-Expectation is a long-run average under the model. It does not need to be one of the possible outcomes.
-
-## 3. Variance and standard deviation
-
-Variance measures the average squared distance from the mean:
+The **expected value** of a variable is the average it would approach over many repetitions of the same process, if the probability model stayed valid.
 
 \[
-Var(X)=E[(X-\mu)^2]=E(X^2)-[E(X)]^2
+E(X)=\mu=\sum_x x p(x)
 \]
 
-The shortcut uses E(X²), the expected value of the squared variable. It is not the same as squaring the expected value. Standard deviation is the square root of variance:
+Here (E(X)) means expected value, (mu) is another symbol for the mean, (x) is a possible value and (p(x)) is the probability of that value. Multiply each possible value by its probability, then add the products. The probability acts as the weight: values that occur more often in the model contribute more to the average.
+
+The expected value does not have to be a possible single outcome. If a number of incidents can only be 0, 1 or 2, its expected value might be 0.7. No day has 0.7 incidents. The number describes the long-run average across many days, not a prediction for one particular day.
+
+For a continuous variable with density (f(x)), the corresponding weighted average is an integral:
 
 \[
-SD(X)=\sqrt{Var(X)}
+E(X)=\int_{-\infty}^{\infty}x f(x)\,dx
 \]
 
-Variance is measured in squared units. Standard deviation returns to the original unit, which usually makes it easier to interpret.
+The integral adds contributions across the continuous range, weighted by density. The integral must exist for the expected value to be finite.
+
+## 3. Variance: average squared distance from the mean
+
+A mean does not tell us whether values are tightly grouped or widely spread. **Variance** measures the expected squared distance from the mean:
+
+\[
+Var(X)=E[(X-\mu)^2]
+\]
+
+The expression (X-\mu) is the distance from the mean. Squaring makes negative and positive distances both count as spread and gives larger deviations more weight. We then take the expected value of those squared distances.
+
+For a discrete table, calculate it as:
+
+\[
+Var(X)=\sum_x (x-\mu)^2p(x)
+\]
+
+A useful shortcut is:
+
+\[
+Var(X)=E(X^2)-[E(X)]^2
+\]
+
+Here (E(X^2)) means: square each possible value first, then take its probability-weighted average. It is not the same as squaring the mean. The shortcut follows by expanding the square:
+(E[(X-\mu)^2]=E(X^2-2\mu X+\mu^2)=E(X^2)-2\mu E(X)+\mu^2). Since (E(X)=\mu), this becomes (E(X^2)-\mu^2).
+
+The **standard deviation** is the positive square root of variance:
+
+\[
+SD(X)=\sigma=\sqrt{Var(X)}
+\]
+
+Variance uses squared units, such as seconds squared. Standard deviation returns to the original unit, such as seconds, so it is usually easier to explain to a colleague. A standard deviation is a measure of spread, not a promise that every observation lies within one standard deviation of the mean.
 
 ## 4. Worked examples
 
-### Example 1: A small probability table
+### Example 1: A tiny probability table
 
-X can be 0, 1 or 2, with probabilities 0.2, 0.5 and 0.3. Find E(X).
+A variable (X) takes values 0, 1 and 2 with probabilities 0.2, 0.5 and 0.3. Find its expected value.
 
-1. Check the probabilities: 0.2 + 0.5 + 0.3 = 1.
-2. Multiply each value by its probability: 0 × 0.2 = 0; 1 × 0.5 = 0.5; 2 × 0.3 = 0.6.
-3. Add: E(X) = 0 + 0.5 + 0.6 = 1.1.
+**Step 1: Check the table.** The probabilities are non-negative and (0.2+0.5+0.3=1).
 
-**Meaning:** Over many comparable repetitions, the average value approaches 1.1. A single trial still produces only 0, 1 or 2.
+**Step 2: Multiply each value by its probability.**
+
+\[
+E(X)=0(0.2)+1(0.5)+2(0.3)
+\]
+\[
+=0+0.5+0.6=1.1
+\]
+
+**Answer:** (E(X)=1.1).
+
+**Meaning:** Across many repetitions, the average value approaches 1.1. A single observation can still only be 0, 1 or 2. The expected value is not required to be an attainable value.
 
 ### Example 2: Daily support incidents
 
-A simple model says a team has 0 incidents on 50% of days, 1 incident on 30% of days and 2 incidents on 20% of days. Find the expected incidents per day and the standard deviation.
+A simple planning model assigns probability 0.50 to zero incidents in a day, 0.30 to one incident and 0.20 to two incidents. Find the expected count, variance and standard deviation.
 
-1. Mean: E(X) = 0(0.50) + 1(0.30) + 2(0.20) = 0 + 0.30 + 0.40 = 0.70.
-2. Squared-value expectation: E(X²) = 0²(0.50) + 1²(0.30) + 2²(0.20) = 0 + 0.30 + 0.80 = 1.10.
-3. Variance = 1.10 − (0.70)² = 1.10 − 0.49 = 0.61.
-4. Standard deviation = √0.61 ≈ 0.781 incidents.
+**Step 1: Find the mean.**
 
-**Meaning:** The model's long-run average is 0.7 incidents per day, with a standard deviation of about 0.78 incidents. This model is illustrative; actual incident rates may change over time or be clustered.
+\[
+\mu=0(0.50)+1(0.30)+2(0.20)=0+0.30+0.40=0.70
+\]
 
-### Example 3: Transforming a measurement
+**Step 2: Find the expected squared value.**
 
-A device reports temperature X in degrees Celsius. A conversion is Y = 32 + 1.8X. Suppose E(X) = 20 and Var(X) = 4. Find the mean and variance of Y.
+\[
+E(X^2)=0^2(0.50)+1^2(0.30)+2^2(0.20)
+\]
+\[
+=0+0.30+0.80=1.10
+\]
 
-1. For Y = a + bX, E(Y) = a + bE(X).
-2. E(Y) = 32 + 1.8(20) = 32 + 36 = 68.
-3. For variance, adding a constant does not change spread and multiplying by b scales variance by b²: Var(Y) = b²Var(X).
-4. Var(Y) = 1.8² × 4 = 3.24 × 4 = 12.96.
+**Step 3: Use the variance shortcut.**
 
-**Meaning:** The converted mean is 68 degrees Fahrenheit, and the variance is 12.96 squared Fahrenheit degrees. The standard deviation is √12.96 = 3.6 degrees Fahrenheit.
+\[
+Var(X)=1.10-(0.70)^2=1.10-0.49=0.61
+\]
 
-## 5. Combining random variables
+**Step 4: Take the square root.**
 
-Expected values add: E(X + Y) = E(X) + E(Y), even when X and Y are dependent. Variances need more care:
+\[
+SD(X)=\sqrt{0.61}\approx0.781
+\]
+
+**Answer:** The expected count is 0.70 incidents per day, variance is 0.61 incidents squared, and standard deviation is about 0.78 incidents.
+
+**Meaning:** The model predicts an average below one incident per day, but daily outcomes vary. This is an illustrative model. Real incident data may be clustered, change after releases, or have a changing rate, so the probability table must be checked against the process.
+
+### Example 3: Convert a measurement and its spread
+
+A sensor reports temperature (X) in Celsius. Fahrenheit is (Y=32+1.8X). Suppose (E(X)=20) and (Var(X)=4). Find the mean, variance and standard deviation of (Y).
+
+For a linear transformation (Y=a+bX):
+
+\[
+E(Y)=a+bE(X),\qquad Var(Y)=b^2Var(X)
+\]
+
+Adding (a) shifts every reading by the same amount, so it changes the mean but not the spread. Multiplying by (b) stretches every distance from the mean by (b), so squared distances are multiplied by (b^2).
+
+**Step 1: Transform the mean.**
+
+\[
+E(Y)=32+1.8(20)=32+36=68
+\]
+
+**Step 2: Transform the variance.**
+
+\[
+Var(Y)=1.8^2(4)=3.24(4)=12.96
+\]
+
+**Step 3: Transform the standard deviation.**
+
+\[
+SD(Y)=\sqrt{12.96}=3.6
+\]
+
+**Answer:** Mean 68°F, variance 12.96 °F² and standard deviation 3.6°F.
+
+**Meaning:** The conversion shifts the average and changes the size of the spread. Adding 32 does not create more variation; multiplying by 1.8 scales every deviation by 1.8.
+
+## 5. Combining variables: expectation is not variance
+
+Expected values always add when the expectations exist:
+
+\[
+E(X+Y)=E(X)+E(Y)
+\]
+
+This rule does not require independence. If two teams' daily incident counts are related, their expected total is still the sum of their expected counts.
+
+Variance includes a dependence term:
 
 \[
 Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y)
 \]
 
-Covariance measures how two variables move together. If X and Y are independent and have finite variances, covariance is zero, so their variances add. Without independence or a known covariance, do not simply add variances.
+**Covariance** describes whether two variables tend to be above or below their own means together. Positive covariance means they tend to move in the same direction; negative covariance means one tends to be high when the other is low. If variables are independent and have finite variances, their covariance is zero, and their variances add. Independence is sufficient, but zero covariance can also occur without independence.
 
-## 6. How to choose the calculation
+For a difference:
 
-Use expectation when asked for a long-run average or average cost. Use variance when asked for squared spread, and standard deviation when the question asks for spread in the original unit. Use E(X²) − [E(X)]² when the probability table is simple. For transformed variables, identify the constant a and multiplier b before applying the rules.
+\[
+Var(X-Y)=Var(X)+Var(Y)-2Cov(X,Y)
+\]
 
-## 7. Common mistakes
+Do not add variances blindly. Shared demand, common weather, a shared release or a common measurement process can make two quantities move together.
 
-- Calculating a mean before checking that probabilities sum to one.
-- Confusing E(X²) with [E(X)]².
-- Reporting variance when standard deviation is requested.
-- Forgetting to square the multiplier when transforming variance.
-- Adding variances without checking covariance or independence.
+## 6. How to choose and common mistakes
 
-## 8. Independent practice
+Use expectation when the question asks for a model-based long-run average, expected cost or average count. Use variance when the squared spread is specifically needed. Use standard deviation when you want spread expressed in the original measurement unit. For a small probability table, the direct squared-deviation formula is easy to audit; the shortcut (E(X^2)-[E(X)]^2) is often quicker.
 
-1. X takes 1 and 3 with probabilities 0.25 and 0.75. Find E(X).
-2. X takes 0, 1 and 2 with probabilities 0.4, 0.4 and 0.2. Find E(X), E(X²), variance and standard deviation.
-3. If Y = 10 + 3X, express E(Y) and Var(Y) in terms of E(X) and Var(X).
-4. If E(X) = 5, Var(X) = 9 and Y = 7 − 2X, find E(Y), Var(Y) and SD(Y).
-5. Explain why E(X + Y) can be added without independence, but the simple variance-addition rule needs zero covariance.
+Common errors include using probabilities that do not total 1, confusing (E(X^2)) with ([E(X)]^2), forgetting to square the multiplier in a variance transformation, and reporting variance when the question asks for standard deviation. Another frequent error is adding variances without accounting for covariance.
+
+The variance shortcut can suffer from numerical cancellation when values are extremely large but their spread is tiny. In such cases, a stable calculation based on deviations from a suitable centre may be safer. Also, a finite mean or variance is not guaranteed for every theoretical distribution; check that the relevant expectation exists before using the formula.
+
+## 7. Independent practice
+
+1. (X) takes values 1 and 3 with probabilities 0.25 and 0.75. Find (E(X)).
+2. (X) takes 0, 1 and 2 with probabilities 0.4, 0.4 and 0.2. Find (E(X)), (E(X^2)), variance and standard deviation.
+3. If (Y=10+3X), express (E(Y)) and (Var(Y)) using (E(X)) and (Var(X)).
+4. If (E(X)=5), (Var(X)=9) and (Y=7-2X), find (E(Y)), (Var(Y)) and (SD(Y)).
+5. Explain why expectations can be added without independence but variances generally need a covariance term.
 
 ### Worked answer checks
 
-1. E(X) = 1(0.25) + 3(0.75) = 0.25 + 2.25 = 2.5.
-2. E(X) = 0 + 0.4 + 0.4 = 0.8. E(X²) = 0 + 0.4 + 0.8 = 1.2. Variance = 1.2 − 0.8² = 1.2 − 0.64 = 0.56. SD = √0.56 ≈ 0.748.
-3. E(Y) = 10 + 3E(X); Var(Y) = 3²Var(X) = 9Var(X).
-4. E(Y) = 7 − 2(5) = −3. Var(Y) = (−2)²(9) = 36. SD(Y) = √36 = 6.
-5. Expectation is linear, so E(X+Y) = E(X)+E(Y) regardless of dependence. Variance includes the extra term 2Cov(X,Y), which is zero under independence but not in every situation.
+1. (E(X)=1(0.25)+3(0.75)=0.25+2.25=2.5).
+2. (E(X)=0(0.4)+1(0.4)+2(0.2)=0.8). (E(X^2)=0+0.4+0.8=1.2). Variance (=1.2-0.8^2=1.2-0.64=0.56). Standard deviation (=\sqrt{0.56}\approx0.748).
+3. (E(Y)=10+3E(X)). (Var(Y)=3^2Var(X)=9Var(X)).
+4. (E(Y)=7-2(5)=-3). (Var(Y)=(-2)^2(9)=36). (SD(Y)=\sqrt{36}=6).
+5. Expectation is linear, so its sum rule holds with or without dependence. Variance expands to include (2Cov(X,Y)); omitting that term is valid only when covariance is zero.
 
 ## Key takeaway
 
-Expectation is the probability-weighted average. Variance measures squared spread and standard deviation expresses that spread in the original unit. Always validate the probability model before trusting its summaries.
+Expectation is the probability-weighted centre. Variance measures average squared distance from that centre, while standard deviation expresses spread in the original unit. Validate the probability model first, distinguish (E(X^2)) from ([E(X)]^2), and account for covariance when combining variables.

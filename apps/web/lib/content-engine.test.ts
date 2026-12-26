@@ -216,7 +216,7 @@ describe("Statistical Techniques lesson presentation contract", () => {
       ["u01-measures-of-central-tendency.mdx", "\\(x_1,\\ldots,x_n\\)"],
       ["u02-sample-spaces-and-event-algebra.mdx", "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"],
       ["u02-conditional-probability-and-independence.mdx", "P(B\\mid A)="],
-      ["u03-random-variables-expectation.mdx", "E(X²)"],
+      ["u03-random-variables-expectation.mdx", "E(X^2)"],
       ["u03-binomial-and-poisson-distributions.mdx", "λ (lambda)"],
       ["u03-uniform-and-normal-distributions.mdx", "X ~ N(μ, σ²)"],
     ] as const;
