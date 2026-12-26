@@ -58,3 +58,9 @@ The numerical regression test independently checks these reference values. Mathe
 ## Remaining validation
 
 The PR must still pass lint, typecheck, unit tests, production build and Playwright on its exact head SHA. Rendered equation, responsive layout, route and accessibility checks remain part of the CI and subsequent course-wide audit.
+
+## Question-bank provenance update
+
+The official June 2026 paper was directly opened and inspected. Its Section A, Question 6(i) asks for a short note on the t-test. Unit 4 now contains a paraphrased practice item `st-u04-q08` with provenance `pyq-2026-jun`, question number `6`, a complete explanation, an illustrative calculation and targeted remediation. The changed numerical illustration is instructional scaffolding, not a verbatim reproduction.
+
+The question-bank file was recounted after the addition: 92 questions total, 34 PYQ-derived and 58 curriculum extensions. Unit 4 contains 8 questions. Other questions from the same June 2026 paper map to other units and are intentionally left for those units' own milestones.
