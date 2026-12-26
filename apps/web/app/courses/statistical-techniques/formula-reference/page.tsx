@@ -41,11 +41,19 @@ const sections = [
     ["F ratio", "F = MS₁ / MS₂", "A ratio of independent scaled variance estimates; specify numerator and denominator degrees of freedom."]
   ]},
   { unit: 5, title: "Estimation", formulas: [
-    ["General confidence interval", "estimate ± critical value × standard error", "Identify parameter, estimator, confidence level, assumptions and correct reference distribution."],
-    ["Mean, known σ", "x̄ ± z(α/2) σ/√n", "For suitable random independent sampling; use z critical value."],
-    ["Mean, unknown σ", "x̄ ± t(α/2,n−1) s/√n", "Use t with n−1 df under the normal model or suitable large-sample conditions."],
-    ["Proportion, Wald approximation", "p̂ ± z(α/2) √[p̂(1−p̂)/n]", "Approximation only; for small samples or extreme proportions prefer a score or exact method."],
-    ["Finite population correction", "FPC = √[(N−n)/(N−1)]", "Multiply an SRS-without-replacement standard error by FPC when sampling fraction is not negligible."]
+    ["Estimator bias", "Bias(θ̂) = E(θ̂) − θ", "Expected estimator value minus the fixed target parameter; positive means overestimation on average."],
+    ["Mean squared error", "MSE(θ̂) = Var(θ̂) + Bias(θ̂)²", "Compare estimators under squared-error loss; verify that they target the same parameter."],
+    ["Unbiased sample variance", "s² = Σ(xᵢ−x̄)²/(n−1)", "For independent sample observations with finite variance; n−1 corrects the divisor-n downward bias."],
+    ["General confidence interval", "estimate ± critical value × standard error", "Identify the parameter, estimator, confidence level, assumptions and correct reference distribution."],
+    ["Mean, known σ", "x̄ ± z(α/2) σ/√n", "For suitable independent sampling when population standard deviation σ is genuinely known."],
+    ["Mean, unknown σ", "x̄ ± t(α/2,n−1) s/√n", "Use t with n−1 degrees of freedom; exact small-sample coverage assumes independent normal observations."],
+    ["Sample proportion", "p̂ = x/n", "x is the number with the attribute and n is the sample size."],
+    ["Proportion standard error", "SE(p̂) ≈ √[p̂(1−p̂)/n]", "Simple-random-sampling estimate; clustering, weighting and finite populations need design-aware treatment."],
+    ["Proportion, Wald approximation", "p̂ ± z(α/2) √[p̂(1−p̂)/n]", "Can have poor coverage near 0 or 1 and in small samples; do not use automatically."],
+    ["Wilson centre", "C = [p̂ + z²/(2n)]/[1 + z²/n]", "Score-interval centre; combine with the Wilson half-width in the worked lesson."],
+    ["Wilson half-width", "H = z√[p̂(1−p̂)/n + z²/(4n²)]/[1 + z²/n]", "Wilson interval is C ± H; often safer than Wald for small samples or extreme proportions."],
+    ["Conservative proportion sample size", "n = z²(0.25)/E²", "Use planning proportion 0.5 when no credible prior value exists; always round up and account separately for nonresponse/design effects."],
+    ["Finite population correction", "FPC = √[(N−n)/(N−1)]", "Multiply an SRS-without-replacement standard error by FPC when the sampling fraction is not negligible."]
   ]},
   { unit: 6, title: "Tests of significance", formulas: [
     ["Known-SD mean test", "z = (x̄ − μ₀) / (σ/√n)", "Use when population SD is known and sampling assumptions hold."],
