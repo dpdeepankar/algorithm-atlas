@@ -1,0 +1,70 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const lesson = (name: string) =>
+  readFileSync(resolve(process.cwd(), \`../../content/courses/statistical-techniques/lessons/\${name}\`), "utf8");
+
+describe("Statistical Techniques Unit 4 sampling and reference-distribution teaching contract", () => {
+  const files = [
+    "u04-population-samples-and-sampling-distributions.mdx",
+    "u04-sampling-distributions.mdx",
+    "u04-standard-error-and-central-limit-theorem.mdx",
+    "u04-t-chi-square-and-f-distributions.mdx",
+  ];
+
+  it("keeps all four lessons substantial and beginner-oriented", () => {
+    for (const file of files) {
+      const source = lesson(file);
+      expect(source.trim().split(/\\s+/).length, file).toBeGreaterThan(1000);
+      expect(source, file).toContain("What you will learn");
+      expect(source, file).toContain("Worked examples");
+      expect(source, file).toContain("Independent practice");
+      expect(source, file).toContain("Worked answer checks");
+      expect(source, file).toContain("Key takeaway");
+    }
+  });
+
+  it("provides at least three worked examples and five independent questions in every lesson", () => {
+    for (const file of files) {
+      const source = lesson(file);
+      expect(source.match(/^### Example \\d+:/gm)?.length ?? 0, file).toBeGreaterThanOrEqual(3);
+      const practice = source.split("## 8. Independent practice")[1] ?? source.split("## 7. Independent practice")[1] ?? source.split("## 6. Independent practice")[1];
+      expect(practice, file).toBeTruthy();
+      expect(practice!.split("### Worked answer checks")[0]!.match(/^\\d+\\. /gm)?.length ?? 0, file).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it("separates population and selection concepts from repeated-sample variability", () => {
+    const population = lesson(files[0]);
+    const sampling = lesson(files[1]);
+    for (const phrase of ["sampling frame", "stratified sample", "cluster sample", "convenience sample"]) {
+      expect(population).toContain(phrase);
+    }
+    expect(population).toContain("target population");
+    expect(sampling).toContain("finite-population correction");
+    expect(sampling).toContain("Covariance");
+  });
+
+  it("explains the CLT limits and the three distinct reference-distribution uses", () => {
+    const clt = lesson(files[2]);
+    const references = lesson(files[3]);
+    for (const phrase of ["central limit theorem", "does not remove bias", "heavy tails", "dependent"]) {
+      expect(clt.toLowerCase()).toContain(phrase.toLowerCase());
+    }
+    for (const phrase of ["Student's t", "chi-square", "F distribution", "degrees of freedom", "goodness-of-fit", "ANOVA"]) {
+      expect(references).toContain(phrase);
+    }
+  });
+
+  it("checks independently reproducible Unit 4 reference calculations", () => {
+    expect(12 / Math.sqrt(36)).toBeCloseTo(2, 12);
+    expect(30 / Math.sqrt(256)).toBeCloseTo(1.875, 12);
+    const finiteCorrection = (8 / Math.sqrt(50)) * Math.sqrt(150 / 199);
+    expect(finiteCorrection).toBeCloseTo(0.9825, 3);
+    expect((52 - 50) / (8 / Math.sqrt(16))).toBeCloseTo(1, 12);
+    expect((11 * 25) / 16).toBeCloseTo(17.1875, 12);
+    expect(48 / 12).toBeCloseTo(4, 12);
+    expect(100 / 20 + 0 + 100 / 20).toBeCloseTo(10, 12);
+  });
+});
