@@ -1,113 +1,142 @@
-# Point Estimators and Their Properties
+# Point Estimators: Bias, Variability and Reliability
 
-A sample is only one view of a population. Different rules can turn the same sample into estimates of the same unknown quantity. Estimator properties help us judge whether a rule is centred correctly, becomes more reliable with more data, and has acceptable variability.
+Imagine two thermometers measuring the same room. One is usually close to the true temperature but jumps around. The other gives nearly the same reading every time, but is always two degrees too high. Which is better? The answer depends on both systematic error and random variation. Statistics uses the same idea to compare rules that estimate an unknown population quantity.
 
 ## What you will learn
 
-You will distinguish estimators from estimates, calculate bias and mean squared error, explain consistency and efficiency, and compare sample-mean and sample-variance estimators.
+- Calculate the bias of an estimator.
+- Explain variance, consistency and efficiency.
+- Calculate and compare mean squared error.
+- Explain why the usual sample variance divides by n − 1.
+- Choose a comparison measure that matches the decision.
 
-## 1. Estimator versus estimate
+## 1. Estimator, estimate and bias
 
-An **estimator** is a formula based on random sample data. An **estimate** is the number produced after the data are observed. For a population mean μ, the sample mean is:
+An **estimator** is a rule calculated from random sample data. An **estimate** is the number produced by that rule for one observed sample. The parameter θ (theta) is the unknown population quantity; θ-hat is an estimator of it.
 
-\[
-\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i
-\]
-
-For a population proportion p, the sample proportion is p̂ = X/n, where X counts sampled units with the attribute.
-
-## 2. Bias and unbiasedness
-
-The bias of an estimator θ-hat is:
+The **bias** measures the estimator's average systematic offset over repeated samples:
 
 \[
 Bias(\hat\theta)=E(\hat\theta)-\theta
 \]
 
-If the expected value equals the parameter, bias is zero and the estimator is unbiased. Unbiasedness is a statement about the estimator over repeated samples, not a guarantee about one estimate.
+Here E(θ-hat) is the estimator's long-run average, and θ is the true parameter. Positive bias means overestimation on average; negative bias means underestimation on average. Zero bias is called **unbiasedness**.
 
-The sample mean is unbiased for the population mean under random sampling with finite expectation. The usual sample variance divides the sum of squared deviations by n − 1:
+Unbiased does not mean every sample result is correct. It means positive and negative errors balance in the long run under the model.
 
-\[
-S^2=\frac{\sum_{i=1}^{n}(X_i-\bar X)^2}{n-1}
-\]
+## 2. Variance, consistency and efficiency
 
-Under independent sampling with finite variance, this is unbiased for population variance. Dividing by n instead gives a biased estimator of variance, although it is the maximum-likelihood estimator under normal sampling.
+The **variance of an estimator** measures how widely its results vary across repeated samples. Lower variance means more stable estimates, provided we compare estimators of the same parameter under the same sampling model.
 
-## 3. Consistency
+An estimator is **consistent** if, as the sample size grows, it becomes increasingly likely to be close to the true parameter. Consistency is about what happens as more data are collected. An estimator can be biased for small samples and still be consistent if that bias fades as the sample grows.
 
-An estimator is **consistent** if it converges in probability to the target parameter as sample size grows. Informally, larger samples concentrate the estimate near the true value when the assumptions hold.
+Among comparable unbiased estimators of the same parameter, the one with lower variance is often called more **efficient**. This comparison needs the same target and model. Comparing variances from unrelated problems tells us nothing useful.
 
-Unbiasedness at every sample size does not automatically prove consistency. A biased estimator can be consistent if its bias becomes negligible as sample size grows.
+## 3. Mean squared error combines bias and variance
 
-## 4. Efficiency and mean squared error
-
-Among unbiased estimators of the same parameter under the same model, the estimator with smaller variance is more efficient. But variance alone is not enough when estimators are biased.
+When estimators may be biased, variance alone can be misleading. Mean squared error (MSE) combines random spread and squared systematic offset:
 
 \[
 MSE(\hat\theta)=Var(\hat\theta)+[Bias(\hat\theta)]^2
 \]
 
-MSE combines random spread and squared systematic error. It is useful when comparing estimators under squared-error loss.
+The symbols mean:
+- Var(θ-hat): variance of the estimator across repeated samples.
+- Bias(θ-hat): its average offset from the true parameter.
+- Squared bias: the bias multiplied by itself, so positive and negative offsets both contribute error.
 
-## 5. Worked examples
+MSE is useful when squared error is a reasonable way to measure the cost of mistakes. If overestimation and underestimation have very different consequences, MSE may not be the right decision measure.
+
+## 4. Worked examples
 
 ### Example 1: Calculate bias
 
-An estimator θ-hat has expected value 12.4, while the true parameter is 12. Find its bias.
+An estimator has an expected value of 10.6. The true parameter is 10. Find its bias.
 
-1. Bias = E(θ-hat) − θ.
-2. Substitute: 12.4 − 12 = 0.4.
+1. Use Bias = E(θ-hat) − θ.
+2. Substitute: 10.6 − 10 = 0.6.
+3. The bias is +0.6.
 
-**Meaning:** The estimator overestimates the target by 0.4 on average. Individual estimates can still fall above or below 12.
+**Interpretation:** Across repeated samples, the estimator averages 0.6 above the target. One particular estimate can still be below 10.
 
-### Example 2: Calculate MSE
+### Example 2: Compare two estimators for a business metric
 
-An estimator has variance 3 and bias −0.5. Find its MSE.
+Two estimators target the same average handling time. Both are unbiased under the same sampling model. Estimator A has variance 16 minutes²; estimator B has variance 9 minutes².
 
-1. Square the bias: (−0.5)² = 0.25.
-2. Add variance: MSE = 3 + 0.25 = 3.25.
+1. Since both are unbiased, their squared biases are zero.
+2. MSE(A) = 16 + 0² = 16 minutes².
+3. MSE(B) = 9 + 0² = 9 minutes².
+4. B has lower variance and lower MSE.
 
-**Meaning:** Under squared-error loss, its mean squared error is 3.25. The negative sign of bias disappears after squaring, but the direction still matters in interpretation.
+**Interpretation:** B is more stable under this model. This does not prove B is better if its data collection is more expensive or its assumptions are less credible.
 
-### Example 3: Compare estimators with different bias
+### Example 3: A biased estimator can have lower MSE
 
-Estimator A has variance 5 and zero bias. Estimator B has variance 2 and bias 1. Find both MSE values.
+Estimator A has variance 8 and bias 0. Estimator B has variance 5 and bias 1.2. Compare them using MSE.
 
-1. MSE(A) = 5 + 0² = 5.
-2. MSE(B) = 2 + 1² = 3.
-3. B has the smaller MSE under squared-error loss.
+1. MSE(A) = 8 + 0² = 8.
+2. Square B's bias: 1.2² = 1.44.
+3. MSE(B) = 5 + 1.44 = 6.44.
+4. Since 6.44 is less than 8, B has lower MSE under squared-error loss.
 
-**Meaning:** B has some bias but lower total squared-error risk in this comparison. It is not automatically preferable under every decision problem; systematic overestimation may be more costly than underestimation in some settings.
+**Interpretation:** B is biased upward, but its smaller random variation more than compensates for the squared bias in this example. If overestimation is especially harmful, a decision-maker may still prefer another rule.
 
-## 6. How to compare an estimator
+## 5. Why sample variance uses n − 1
 
-First check that both estimators target the same parameter. Then identify bias, variance and consistency under the sampling model. If both are unbiased, lower variance is a useful efficiency criterion. If one or both are biased, compare MSE only when squared-error loss is appropriate. Also consider robustness, outliers and whether the sampling design supports the formula.
+For observations X₁ through Xₙ, the usual sample variance is:
+
+\[
+S^2=\frac{\sum_{i=1}^{n}(X_i-\bar X)^2}{n-1}
+\]
+
+The sample mean x-bar is first estimated from the same observations. Once the deviations from that sample mean are calculated, they must add to zero. Only n − 1 deviations can vary freely. This is the intuition behind **degrees of freedom**.
+
+Under independent sampling with finite population variance, dividing by n − 1 makes S² unbiased for the population variance. Dividing by n gives a smaller, biased estimate on average. Under a normal model, the divisor-n version is also the maximum-likelihood estimator, so the choice depends on the property or likelihood framework being used.
+
+For data 2, 4 and 6:
+1. Mean = (2 + 4 + 6)/3 = 4.
+2. Squared deviations = 4, 0 and 4; sum = 8.
+3. Sample variance = 8/(3 − 1) = 4.
+4. Sample standard deviation = √4 = 2.
+
+The variance has squared units; the standard deviation returns to the original unit.
+
+## 6. How to compare estimators safely
+
+First confirm that the estimators target the same parameter. Then check whether their sampling assumptions are comparable. If both are unbiased, compare variance. If bias differs, compare MSE when squared-error loss is appropriate. Also ask whether outliers, dependence or a poor sampling frame undermine the calculation.
+
+| Property | Question it answers |
+|---|---|
+| Bias | Is the estimator systematically high or low on average? |
+| Variance | How much does it change across samples? |
+| Consistency | Does it concentrate near the target as sample size grows? |
+| Efficiency | Is its variance low relative to comparable unbiased estimators? |
+| MSE | What is the combined squared-error cost of spread and bias? |
 
 ## 7. Common mistakes
 
-- Confusing the estimator with the observed estimate.
-- Treating an unbiased estimator as exact for every sample.
-- Ignoring bias when comparing variance.
-- Using n rather than n − 1 for the usual unbiased sample variance.
-- Claiming consistency without stating the conditions as sample size grows.
+- Assuming an unbiased estimator gives the true value in every sample.
+- Comparing variance when the estimators target different parameters.
+- Forgetting to square the bias in the MSE formula.
+- Claiming that a biased estimator cannot be consistent.
+- Using n − 1 automatically for every variance calculation without checking whether the data are a sample or a complete population.
 
 ## 8. Independent practice
 
-1. An estimator has expected value 25.7 for a parameter equal to 26. Find its bias.
-2. An estimator has variance 8 and bias 0. Find its MSE.
-3. An estimator has variance 4 and bias 2. Find its MSE.
-4. Compare two unbiased estimators with variances 10 and 6.
-5. Explain why a biased estimator can still be consistent.
+1. An estimator has expected value 48.5 for a parameter equal to 50. Calculate its bias and state the direction.
+2. An unbiased estimator has variance 12. Find its MSE.
+3. An estimator has variance 4 and bias −1.5. Find its MSE.
+4. Estimator A has variance 7 and zero bias. Estimator B has variance 3 and bias 1. Find both MSE values and compare them.
+5. Explain why the sample variance uses n − 1 in the usual unbiased formula.
 
 ### Worked answer checks
 
-1. Bias = 25.7 − 26 = −0.3, so it underestimates by 0.3 on average.
-2. MSE = 8 + 0² = 8.
-3. MSE = 4 + 2² = 8.
-4. The estimator with variance 6 is more efficient under the same model because its variance is lower.
-5. Consistency concerns behaviour as sample size grows. An estimator's bias can shrink toward zero as n increases, so it can converge to the true parameter despite finite-sample bias.
+1. Bias = 48.5 − 50 = −1.5. It underestimates by 1.5 on average.
+2. MSE = 12 + 0² = 12.
+3. MSE = 4 + (−1.5)² = 4 + 2.25 = 6.25.
+4. MSE(A) = 7. MSE(B) = 3 + 1² = 4. B has lower MSE under squared-error loss, although it is biased.
+5. Deviations from the sample mean sum to zero, leaving n − 1 freely varying deviations. Dividing by n − 1 corrects the average downward bias of the divisor-n variance under the stated sampling assumptions.
 
 ## Key takeaway
 
-Estimator quality is about repeated-sample behaviour. Bias measures systematic offset, variance measures random spread, consistency describes large-sample behaviour, and MSE combines bias and variance.
+Estimator quality is not one number. Bias describes systematic offset, variance describes sample-to-sample spread, consistency describes large-sample behaviour, and MSE combines bias and variance when squared error is the right measure.

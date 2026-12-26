@@ -1,112 +1,137 @@
-# Confidence Intervals for Population Proportions
+# Confidence Intervals for a Population Proportion
 
-A survey may find that 120 of 200 customers are satisfied. The sample proportion is 60%, but the true proportion among all customers is unknown. A confidence interval adds a margin that reflects sampling uncertainty.
+A product team asks 200 randomly selected customers whether they would recommend a service. If 120 say yes, the observed proportion is 120/200 = 0.60, or 60%. The team still does not know the exact proportion among all customers. A confidence interval describes the sampling uncertainty around the observed fraction.
 
 ## What you will learn
 
-You will calculate a sample proportion and its estimated standard error, construct and interpret a large-sample confidence interval, check when the normal approximation is weak, and plan a sample size for a target margin of error.
+- Calculate a sample proportion and its standard error.
+- Build and interpret a large-sample interval.
+- Explain why the basic Wald interval can fail.
+- Choose a Wilson or exact interval when appropriate.
+- Plan a sample size for a target margin of error.
 
-## 1. Sample proportion and standard error
+## 1. From yes/no data to a proportion
 
-If x of n sampled units have an attribute, the sample proportion is:
+A **proportion** is the fraction of observations with a particular property. Let x be the number of sampled units with the property and n be the total sample size. The sample proportion is:
 
 \[
 \hat p=\frac{x}{n}
 \]
 
-The estimated standard error is:
+The hat means this is an estimate. The unknown population proportion is p. Each sampled unit either has the property or does not, so the count x can be modelled with a binomial distribution when observations are independent and share the same probability p.
+
+For a simple random sample, the estimated standard error is:
 
 \[
 \widehat{SE}(\hat p)=\sqrt{\frac{\hat p(1-\hat p)}{n}}
 \]
 
-The symbol p-hat is the sample proportion. The value 1 − p-hat is the sample fraction without the attribute. The denominator n is the sample size.
+The expression p-hat times (1 − p-hat) describes the estimated variability of a yes/no outcome. Dividing by n reflects that an average of more independent observations is less variable.
 
-A common large-sample Wald interval is:
+## 2. The basic Wald interval and its limits
+
+A familiar large-sample interval is:
 
 \[
 \hat p\pm z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}
 \]
 
-This approximation can perform poorly for small samples or proportions close to 0 or 1. Wilson or exact binomial intervals are often safer in those cases.
+For 95% confidence, z is approximately 1.96. This is called the Wald interval. It is easy to calculate, but it can have poor coverage when the sample is small or p-hat is close to zero or one. It can even produce an endpoint below zero or above one, which is impossible for a proportion.
 
-## 2. Worked examples
+The **Wilson interval** is often a better default because it accounts for uncertainty in the estimated standard error more effectively. With z as the chosen critical value, its centre and half-width are:
 
-### Example 1: Calculate the sample proportion
+\[
+C=\frac{\hat p+z^2/(2n)}{1+z^2/n}
+\]
 
-In a random sample of 150 customers, 84 report that they are satisfied. Calculate the sample proportion and estimated standard error.
+\[
+H=\frac{z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}
+\]
 
-1. p-hat = 84/150 = 0.56.
-2. 1 − p-hat = 0.44.
-3. Estimated SE = √(0.56 × 0.44 / 150).
-4. Inside the square root: 0.2464/150 ≈ 0.0016427.
-5. SE ≈ √0.0016427 ≈ 0.04053.
+The Wilson interval is C ± H. An exact binomial interval is another option, especially when sample counts are very small. Exact methods can be conservative, meaning their actual coverage may exceed the target.
 
-**Meaning:** The observed satisfaction proportion is 56%, with estimated standard error about 4.05 percentage points under the simple random-sampling model.
+## 3. Worked examples
 
-### Example 2: A 95% interval
+### Example 1: Calculate a sample proportion
 
-A random sample of 200 customers has 120 satisfied customers. Construct a 95% Wald interval using z = 1.96.
+In a random sample of 40 devices, 10 have a particular fault. Find the sample proportion and estimated standard error.
+
+1. x = 10 and n = 40.
+2. p-hat = 10/40 = 0.25.
+3. 1 − p-hat = 0.75.
+4. Estimated SE = √(0.25 × 0.75/40) = √0.0046875.
+5. SE ≈ 0.06847.
+
+**Interpretation:** The observed fault proportion is 25%. The estimated standard error is about 6.85 percentage points under the independent simple-random-sampling model. This is not a guarantee that the estimate is within 6.85 points of the truth.
+
+### Example 2: A 95% Wald interval for a service survey
+
+A random sample of 200 customers has 120 satisfied customers. Build a 95% Wald interval using z = 1.96.
 
 1. p-hat = 120/200 = 0.60.
-2. SE = √(0.60 × 0.40 / 200) = √0.0012 ≈ 0.03464.
+2. Estimated SE = √(0.60 × 0.40/200) = √0.0012 ≈ 0.03464.
 3. Margin = 1.96 × 0.03464 ≈ 0.0679.
 4. Lower endpoint = 0.60 − 0.0679 = 0.5321.
 5. Upper endpoint = 0.60 + 0.0679 = 0.6679.
 
-**Meaning:** The interval is approximately (0.532, 0.668), or 53.2% to 66.8%. The procedure's long-run coverage depends on the random-sampling and approximation assumptions.
+**Interpretation:** The interval is approximately 53.2% to 66.8%. It describes uncertainty in the population satisfaction proportion under the sampling and approximation assumptions. It does not say that 95% of customers are between these percentages.
 
-### Example 3: Plan a sample size
+### Example 3: A conservative sample-size plan
 
-A survey needs a margin of error no greater than 0.05 at 95% confidence. No prior estimate of p is available. Use z = 1.96 and the conservative choice p* = 0.5.
+A survey needs a margin of error no greater than 0.04 at 95% confidence. There is no credible prior estimate of the proportion. Use p* = 0.5 and z = 1.96.
+
+The approximate sample-size formula is:
 
 \[
-n\approx\frac{z^2p^*(1-p^*)}{E^2}
+n=\frac{z^2p^*(1-p^*)}{E^2}
 \]
 
-1. E = 0.05 and p*(1 − p*) = 0.5 × 0.5 = 0.25.
-2. Numerator = 1.96² × 0.25 = 3.8416 × 0.25 = 0.9604.
-3. Denominator = 0.05² = 0.0025.
-4. n ≈ 0.9604/0.0025 = 384.16.
-5. Round up to 385 because the sample must meet or exceed the target.
+Here E is the desired margin of error and p* is the planning value. The value 0.5 is conservative because p*(1 − p*) is largest at 0.5.
 
-**Meaning:** Plan for at least 385 completed observations under this approximation. This does not account for nonresponse, clustering or unequal selection probabilities, which may require a larger target.
+1. z² = 1.96² = 3.8416.
+2. p*(1 − p*) = 0.5 × 0.5 = 0.25.
+3. E² = 0.04² = 0.0016.
+4. n = (3.8416 × 0.25)/0.0016 = 0.9604/0.0016 = 600.25.
+5. Round up to 601 completed responses.
 
-## 3. Checking the normal approximation
+**Interpretation:** Plan for at least 601 usable independent responses under the simple-random-sampling approximation. If some people will not respond, invite more than 601. If the sample is clustered or uses unequal selection probabilities, apply an appropriate design effect rather than trusting this simple formula.
 
-A traditional check examines expected successes n p-hat and expected failures n(1 − p-hat). Some courses use a minimum of 5; others use 10. State which convention is being applied. If either count is small, use a Wilson or exact interval rather than forcing the Wald approximation.
+## 4. How to choose the interval
 
-Even when counts are large, a confidence interval does not correct a biased survey. Coverage problems, nonresponse and measurement errors need separate attention.
+| Data situation | Suggested approach | Why |
+|---|---|---|
+| Large sample, proportion away from 0 and 1 | Wald may be adequate; Wilson is often safer | Normal approximation is more credible |
+| Small sample | Wilson or exact binomial | Wald coverage can be poor |
+| Very few successes or failures | Exact or carefully checked Wilson | The normal approximation is weak |
+| Survey with clustering or weights | Design-based interval | Simple binomial standard error ignores the design |
 
-## 4. How to choose the method
-
-Use the sample proportion to estimate a population proportion. Use the Wald interval only when its approximation is reasonable. For small samples or extreme proportions, prefer Wilson or an exact binomial interval. For planning sample size, use a prior estimate p* when credible; otherwise p* = 0.5 gives the largest required sample size for fixed confidence and margin.
+A common quick check asks whether expected successes and failures are sufficiently large. Some teaching conventions use 5; others use 10. State the rule being used. Passing the check does not prove that the sample is representative.
 
 ## 5. Common mistakes
 
 - Entering 60 instead of 0.60 in a formula.
-- Forgetting the square root around the estimated variance.
-- Rounding the planned sample size down.
-- Ignoring expected failures when checking the approximation.
-- Treating the interval as a range containing most individual yes/no outcomes.
-- Assuming a large sample removes nonresponse or coverage bias.
+- Forgetting the square root around the variance expression.
+- Rounding a required sample size down.
+- Assuming a large sample removes selection or nonresponse bias.
+- Using a Wald interval automatically when p-hat is near zero or one.
+- Forgetting that a proportion must remain between zero and one.
 
 ## 6. Independent practice
 
-1. In a sample of 100, 45 units have the attribute. Calculate p-hat.
+1. In a sample of 80 people, 52 have the stated preference. Find p-hat.
 2. For p-hat = 0.40 and n = 100, calculate the estimated standard error.
 3. Construct a 90% Wald interval for 84 successes in 150 observations using z = 1.645.
-4. Calculate a conservative sample size for 99% confidence, margin 0.04 and z = 2.576.
-5. Explain why the Wald interval may be unreliable when the sample proportion is close to zero.
+4. Find the conservative sample size for 99% confidence, E = 0.03 and z = 2.576.
+5. Explain why a Wilson interval is often safer than a Wald interval for a small sample.
 
 ### Worked answer checks
 
-1. p-hat = 45/100 = 0.45.
-2. SE = √(0.4 × 0.6/100) = √0.0024 ≈ 0.04899.
-3. p-hat = 84/150 = 0.56. SE ≈ 0.04053. Margin = 1.645 × 0.04053 ≈ 0.06667. Interval ≈ (0.4933, 0.6267).
-4. n ≈ 2.576² × 0.25 / 0.04² = 6.635776 × 0.25 / 0.0016 = 1.658944/0.0016 = 1036.84. Round up to 1,037.
-5. When p-hat is near zero, the normal approximation may be poor and the Wald interval can have poor coverage or even impossible endpoints. Wilson or exact methods behave better in that situation.
+1. p-hat = 52/80 = 0.65.
+2. SE = √(0.40 × 0.60/100) = √0.0024 ≈ 0.04899.
+3. p-hat = 84/150 = 0.56. SE = √(0.56 × 0.44/150) ≈ 0.04053. Margin = 1.645 × 0.04053 ≈ 0.06667. Interval ≈ (0.4933, 0.6267).
+4. n = 2.576² × 0.25/0.03² = 6.635776 × 0.25/0.0009 ≈ 1843.27. Round up to 1,844.
+5. The Wald formula plugs p-hat directly into a normal approximation. With few successes or failures, that approximation can be poor and its interval can extend outside 0 to 1. Wilson adjusts the centre and width and generally gives better coverage.
 
 ## Key takeaway
 
-A proportion interval starts with the sample fraction and its estimated standard error. Check expected successes and failures, choose a suitable interval method, and remember that sampling bias is not fixed by a confidence formula.
+A sample proportion is a fraction, but its uncertainty depends on the sampling process. Use a suitable interval method, round planned sample sizes up, and remember that a confidence interval cannot repair a biased survey.
