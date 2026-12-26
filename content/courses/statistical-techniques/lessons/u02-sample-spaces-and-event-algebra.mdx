@@ -1,114 +1,248 @@
 # Sample Spaces, Events and Probability Axioms
 
-Before calculating a probability, we need to be clear about what counts as an outcome. A poorly defined sample space creates incorrect answers even when the arithmetic is perfect.
+## Why a careful sample space matters
+
+A probability calculation can have perfect arithmetic and still be wrong if the possible outcomes were defined badly. Imagine counting the chance of getting exactly one head in two coin tosses. The outcomes HT and TH are different because the order of the tosses is different. If we accidentally merge them, we change the number of possible cases and get the wrong answer.
+
+A **sample space** is like an inventory of every result the experiment can produce. Events are groups picked from that inventory. Once the inventory is complete, set operations let us translate words such as “and”, “or” and “not” into precise calculations.
 
 ## What you will learn
 
-You will build sample spaces, represent events as sets, use union, intersection and complement, and apply the basic rules that every probability assignment must obey.
+You will:
 
-## 1. Build the sample space first
+- build a sample space that matches the question;
+- represent events as sets of outcomes;
+- use union, intersection and complement;
+- apply the three probability axioms;
+- distinguish disjoint events from independent events;
+- use addition and complement rules without counting outcomes twice.
 
-A **sample space** (S) is the complete set of possible outcomes for an experiment. An **event** is a subset of that space. A **trial** is one performance of the experiment.
+## 1. Sample spaces and events
 
-For two ordered coin tosses, S = {HH, HT, TH, TT}. H means heads and T means tails. The order matters: HT means heads first and tails second; TH means tails first and heads second. The event “exactly one head” is {HT, TH}.
+A **trial** is one performance of an experiment. An **outcome** is the result of one trial. The **sample space**, written S, is the complete set of possible outcomes. An **event** is a subset of S: it contains the outcomes that satisfy a condition.
 
-A sample space must describe the experiment at the level relevant to the question. If the question only asks how many heads occur, the outcomes could instead be {0, 1, 2}. Both models can work, but do not mix their counts.
+For two ordered tosses of a coin:
+
+\[
+S=\{HH,HT,TH,TT\}
+\]
+
+H means heads and T means tails. “Exactly one head” is the event A = {HT, TH}. The four elementary outcomes are assumed equally likely when the coin is fair and the tosses are independent.
+
+Sometimes a different representation is more useful. If the question asks only for the number of heads, the possible values are {0, 1, 2}. That is a valid description for that question. Do not count from one representation and divide by the total from another.
 
 ## 2. Event operations
 
-- The **union** A ∪ B contains outcomes in A, in B, or in both.
-- The **intersection** A ∩ B contains outcomes shared by A and B.
-- The **complement** Aᶜ contains outcomes in S that are not in A.
-- Events are **disjoint** when they share no outcome: A ∩ B = ∅.
-- Events are **exhaustive** when their union covers all of S.
+Let A and B be events within the same sample space.
 
-The symbol ∅ means the empty set. These operations are simply precise ways to translate phrases such as “or”, “and”, and “not”.
+- **Union**, A ∪ B: A happens, B happens, or both happen. This matches “A or B” in its inclusive sense.
+- **Intersection**, A ∩ B: both A and B happen in the same trial.
+- **Complement**, Aᶜ: A does not happen. It contains every outcome in S that is not in A.
+- **Empty set**, ∅: a set with no outcomes.
+- **Disjoint events**: events with no shared outcome, so A ∩ B = ∅.
+- **Exhaustive events**: events whose union covers the entire sample space.
 
-## 3. Probability axioms and their consequences
+The word “or” in probability normally includes the possibility that both events happen. If the question means one but not both, it must say so or the event must be defined that way.
 
-A valid probability model obeys three rules:
+## 3. The three probability axioms
 
-1. No event has a negative probability: P(A) ≥ 0.
-2. The entire sample space is certain: P(S) = 1.
-3. Probabilities of disjoint events add. If A and B cannot occur together, P(A ∪ B) = P(A) + P(B).
+A valid probability assignment follows three basic rules.
 
-These rules imply 0 ≤ P(A) ≤ 1, P(∅) = 0, and P(Aᶜ) = 1 − P(A).
+1. **Non-negativity:** P(A) ≥ 0. An event cannot have a negative chance.
+2. **Certainty:** P(S) = 1. Something in the complete sample space must happen.
+3. **Addition for disjoint events:** If A and B cannot happen together, then P(A ∪ B) = P(A) + P(B).
 
-If all elementary outcomes are equally likely, P(A) = |A|/|S|. The bars mean “number of elements in the set”. Equal likelihood is an assumption, not something guaranteed by writing outcomes in a list.
+These rules lead to useful consequences:
 
-## 4. The addition rule
+\[
+P(\varnothing)=0,\qquad 0\leq P(A)\leq1
+\]
 
-For any two events, including overlapping ones:
+and the complement rule:
+
+\[
+P(A^c)=1-P(A)
+\]
+
+The complement rule works because A and “not A” are disjoint and together cover every possible outcome. Their probabilities must therefore add to 1.
+
+## 4. The addition rule for overlapping events
+
+For any two events, even when they overlap:
 
 \[
 P(A\cup B)=P(A)+P(B)-P(A\cap B)
 \]
 
-We subtract the intersection because it was included once in P(A) and again in P(B). If A and B are disjoint, the intersection probability is zero and the formula reduces to simple addition.
+The symbols mean:
 
-## 5. Worked examples
+- P(A ∪ B): chance that A or B or both happen;
+- P(A): chance of A;
+- P(B): chance of B;
+- P(A ∩ B): chance that both happen.
 
-### Example 1: Two coin tosses
+Why subtract the intersection? When we add P(A) and P(B), every outcome in the overlap is counted once in A and again in B. Subtracting the overlap once leaves it counted exactly once.
 
-Find the probability of exactly one head when a fair coin is tossed twice.
+If A and B are disjoint, P(A ∩ B) = 0. The general formula then becomes simple addition.
 
-1. S = {HH, HT, TH, TT}; there are four equally likely outcomes.
-2. A = {HT, TH}; there are two favourable outcomes.
-3. P(A) = 2/4 = 1/2 = 0.5.
+## 5. Fully worked examples
 
-**Meaning:** Exactly one head has probability 50%. This relies on a fair coin and independent tosses.
+### Example 1: Exactly one head in two tosses
+
+**Question.** A fair coin is tossed twice. Find the probability of exactly one head.
+
+**Step 1: Define the sample space.**
+
+\[
+S=\{HH,HT,TH,TT\}
+\]
+
+There are four equally likely ordered outcomes.
+
+**Step 2: Define the event.** Exactly one head occurs in HT and TH:
+
+\[
+A=\{HT,TH\}
+\]
+
+There are two favourable outcomes.
+
+**Step 3: Divide favourable outcomes by all outcomes.**
+
+\[
+P(A)=\frac{2}{4}=\frac{1}{2}=0.5
+\]
+
+**Interpretation.** The probability is 50%. HT and TH both count because the order of the two tosses is part of the experiment.
 
 ### Example 2: Customers using two services
 
-In a survey of 200 customers, 120 use service A, 90 use service B, and 50 use both. Find the number and proportion using at least one service.
+**Question.** A survey includes 200 customers. Of these, 120 use service A, 90 use service B, and 50 use both. Find the number and percentage who use at least one service.
 
-1. “At least one” means the union A ∪ B.
-2. Count using the same overlap correction: 120 + 90 − 50 = 160.
-3. Proportion = 160/200 = 0.80 = 80%.
-4. Neither service = 200 − 160 = 40 customers, or 40/200 = 20%.
+**Step 1: Translate the phrase.** “At least one” means A or B, so we need the union A ∪ B.
 
-**Meaning:** 80% use at least one service, and 20% use neither. The subtraction prevents the 50 shared customers from being counted twice.
+**Step 2: Add the two groups.**
 
-### Example 3: Reliability of two independent components
+\[
+120+90=210
+\]
 
-A system works if at least one of two independent components works. Component 1 fails with probability 0.02; component 2 fails with probability 0.05. Find the probability the system works.
+This total is too large because the 50 customers who use both services were included in each group.
 
-1. It is easier to calculate the complement: the system fails only if both components fail.
-2. Independence allows multiplication: P(both fail) = 0.02 × 0.05 = 0.001.
-3. P(system works) = 1 − 0.001 = 0.999 = 99.9%.
+**Step 3: Subtract the overlap once.**
 
-**Meaning:** Under the independence assumption, system reliability is 99.9%. If a shared power supply can make both components fail together, independence is not defensible and this calculation is too optimistic.
+\[
+|A\cup B|=120+90-50=160
+\]
 
-## 6. How to choose the method
+The vertical bars mean the number of customers in the set.
 
-Write down S before counting. Use a union for “at least one” or “A or B”; use an intersection for “both”; use a complement for “none” or “not”. Use the simple addition rule only when events are disjoint. Use a product for simultaneous independent failures only when independence is justified.
+**Step 4: Convert the count to a proportion.**
 
-For sequential processes, a list of outcomes may become large. A tree diagram or a counting rule can be clearer. For unequal outcome probabilities, add the probabilities of the relevant outcomes rather than counting them as if they were equal.
+\[
+\frac{160}{200}=0.80
+\]
 
-## 7. Common mistakes
+**Step 5: Convert to a percentage.**
 
-- Leaving out an outcome from S.
-- Treating HT and TH as identical when order is part of the experiment.
-- Counting an overlap twice.
-- Assuming disjoint events are independent. If both have positive probability, they are not.
-- Assuming a fair die or coin without the question or evidence supporting it.
+\[
+0.80\times100=80\%
+\]
 
-## 8. Independent practice
+**Interpretation.** 160 customers, or 80%, use at least one service. The remaining 40 customers use neither service, which is 40/200 = 20%.
+
+### Example 3: Reliability of two components
+
+**Question.** A system works if at least one of two components works. Component 1 fails with probability 0.02 and component 2 fails with probability 0.05. Assume the failures are independent. Find the probability that the system works.
+
+**Step 1: Define the event.** The system fails only when both components fail. Let F1 and F2 represent the two failures.
+
+**Step 2: Use independence.** Independent events satisfy:
+
+\[
+P(F_1\cap F_2)=P(F_1)P(F_2)
+\]
+
+Substitute the values:
+
+\[
+0.02\times0.05=0.001
+\]
+
+So the probability that both components fail is 0.001, or 0.1%.
+
+**Step 3: Use the complement.** The system works whenever it is not the case that both components fail:
+
+\[
+P(\text{system works})=1-0.001=0.999
+\]
+
+**Step 4: Convert to a percentage.**
+
+\[
+0.999\times100=99.9\%
+\]
+
+**Interpretation.** Under the independence assumption, the system works with probability 99.9%. If both components share a power supply or network connection, their failures may be linked. In that case, multiplying the two failure probabilities is not justified and the result may overstate reliability.
+
+## 6. How to choose the event operation
+
+| Wording in the question | Event operation | What to check |
+|---|---|---|
+| A or B, at least one | Union A ∪ B | Is there an overlap to subtract? |
+| A and B, both | Intersection A ∩ B | Is a conditional or independence model needed? |
+| Not A, none, outside A | Complement Aᶜ | Is the complement easier to count? |
+| A or B, but not both | Exactly one of A and B | Remove the intersection from the union |
+| One of several non-overlapping categories | Add disjoint-event probabilities | Are the categories truly disjoint? |
+
+For a long sequence of stages, a tree diagram may make the outcomes easier to organise. For a large number of selections, counting methods may be more efficient than listing every outcome.
+
+## 7. Disjoint is not the same as independent
+
+These two ideas are often confused.
+
+**Disjoint** means two events cannot happen together. Their intersection probability is zero.
+
+**Independent** means knowing that one event happened does not change the probability of the other. For events A and B with positive probabilities, this means:
+
+\[
+P(A\cap B)=P(A)P(B)
+\]
+
+If two disjoint events both have positive probability, they cannot be independent. Disjointness makes the intersection zero, while independence would require the intersection to equal a positive product.
+
+For example, on one die roll, A = “roll a 1” and B = “roll a 2” are disjoint. Once A has happened, B cannot happen on that same roll. Learning A changes the chance of B from 1/6 to zero.
+
+## 8. Assumptions and common mistakes
+
+A sample space must be complete and must describe the same experiment used in the event definition. Equal likelihood is needed for the simple ratio of counts, but not for the axioms or the general addition rule.
+
+Watch for these mistakes:
+
+- leaving out a possible outcome;
+- treating HT and TH as the same when order matters;
+- adding overlapping event probabilities without subtracting the overlap;
+- using simple addition for events that can happen together;
+- assuming disjoint events are independent;
+- multiplying probabilities without a justified independence or conditional-probability argument;
+- assuming a coin or die is fair when the problem has not stated or supported that assumption.
+
+## 9. Independent practice
 
 1. Write the ordered sample space for three coin tosses. How many outcomes contain exactly two heads?
-2. If P(A) = 0.55, P(B) = 0.40 and P(A ∩ B) = 0.15, find P(A ∪ B).
-3. If P(A) = 0.72, find P(Aᶜ).
+2. If P(A) = 0.55, P(B) = 0.40 and P(A ∩ B) = 0.15, calculate P(A ∪ B).
+3. If P(A) = 0.72, calculate P(Aᶜ).
 4. Two independent devices fail with probabilities 0.03 and 0.04. Find the probability both fail and the probability at least one fails.
 5. Explain why two disjoint events with positive probabilities cannot be independent.
 
 ### Worked answer checks
 
-1. S = {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}. Exactly two heads: {HHT, HTH, THH}, so there are 3 outcomes.
-2. 0.55 + 0.40 − 0.15 = 0.80.
-3. 1 − 0.72 = 0.28.
-4. Both fail = 0.03 × 0.04 = 0.0012. At least one fails = 1 − P(neither fails) = 1 − (0.97 × 0.96) = 1 − 0.9312 = 0.0688, or 6.88%.
-5. Disjoint events have P(A ∩ B) = 0. Independence would require P(A ∩ B) = P(A)P(B). If both probabilities are positive, their product is positive, which contradicts zero.
+1. The eight ordered outcomes are HHH, HHT, HTH, HTT, THH, THT, TTH and TTT. Exactly two heads occur in HHT, HTH and THH, so there are 3 outcomes. For a fair coin, the probability is 3/8.
+2. Use the general addition rule: 0.55 + 0.40 − 0.15 = 0.80. The overlap is subtracted once.
+3. P(Aᶜ) = 1 − 0.72 = 0.28. The event and its complement must add to 1.
+4. Both fail = 0.03 × 0.04 = 0.0012. Neither fails = 0.97 × 0.96 = 0.9312. At least one fails = 1 − 0.9312 = 0.0688, or 6.88%.
+5. Disjoint events have P(A ∩ B) = 0. Independence requires P(A ∩ B) = P(A)P(B). If both probabilities are positive, the product is positive, so the two conditions cannot both hold.
 
 ## Key takeaway
 
-A correct probability calculation starts with a complete, well-defined sample space. Event operations describe the question; the axioms and addition rule keep the calculation logically consistent.
+Start with a complete sample space. Treat events as groups of outcomes, translate “or”, “and” and “not” into union, intersection and complement, and use the overlap correction whenever events can happen together. Keep disjointness separate from independence: they describe different relationships.
