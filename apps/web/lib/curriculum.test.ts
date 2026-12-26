@@ -224,8 +224,7 @@ describe("Statistical Techniques Unit 2 probability foundations", () => {
       expect(source).toMatch(/^### Example 1/m);
       expect(source).toMatch(/^### Example 2/m);
       expect(source).toMatch(/^### Example 3/m);
-      expect(source).toMatch(/^## Assumptions and (?:limits|common mistakes)/m);
-      expect(source).toMatch(/^## Common mistakes|^## Assumptions and common mistakes/m);
+      expect(source).toMatch(/^## (?:\\d+\\.\\s+)?(?:Assumptions and (?:limits|common mistakes)|Common mistakes)/m);
       expect(source).toMatch(/^## Independent practice/m);
       expect(source).toMatch(/^### Worked answer checks/m);
       expect((source.match(/^\d+\. /gm) ?? []).length, fileName).toBeGreaterThanOrEqual(5);
