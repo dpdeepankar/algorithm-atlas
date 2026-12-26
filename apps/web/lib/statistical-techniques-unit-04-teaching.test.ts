@@ -68,3 +68,14 @@ describe("Statistical Techniques Unit 4 sampling and reference-distribution teac
     expect(100 / 20 + 0 + 100 / 20).toBeCloseTo(10, 12);
   });
 });
+
+
+  it("keeps the newly verified June 2026 t-test question tied to its exact source reference", () => {
+    const bank = JSON.parse(readFileSync(resolve(process.cwd(), "../../content/courses/statistical-techniques/question-bank.json"), "utf8"));
+    const unit = bank.units.find((entry: { unit: number }) => entry.unit === 4);
+    const item = unit.questions.find((entry: { id: string }) => entry.id === "st-u04-q08");
+    expect(item.origin).toBe("pyq-derived");
+    expect(item.sourceRefs).toEqual([{ paperId: "pyq-2026-jun", questionNumber: 6 }]);
+    expect(item.solutionSteps.length).toBeGreaterThanOrEqual(5);
+    expect(item.remediation.length).toBeGreaterThanOrEqual(3);
+  });
