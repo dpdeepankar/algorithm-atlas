@@ -400,9 +400,9 @@
       "domainId": "stat-domain-inference",
       "moduleId": "stat-module-04",
       "slug": "u04-sampling-distributions",
-      "title": "Sampling Distributions",
-      "summary": "A population parameter (μ, σ²) describes the population.",
-      "sequence": 1,
+      "title": "Sampling Distributions and Standard Error",
+      "summary": "Build the repeated-sampling model, derive the mean and variance of the sample mean, and calculate standard error and finite-population correction.",
+      "sequence": 2,
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
       "conceptIds": [
@@ -416,7 +416,7 @@
         "stat-u04-c08"
       ],
       "prerequisiteLessonIds": [
-        "stat-lesson-u03"
+        "stat-lesson-u04-population-sampling"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u04-sampling-distributions.mdx",
       "status": "published"
@@ -778,6 +778,28 @@
       "status": "published"
     },
     {
+      "id": "stat-lesson-u02-counting",
+      "courseId": "statistical-techniques",
+      "domainId": "stat-domain-foundations",
+      "moduleId": "stat-module-02",
+      "slug": "u02-counting-techniques",
+      "title": "Counting Techniques for Probability",
+      "summary": "Count staged outcomes, ordered arrangements and unordered selections while checking repetition and equal-likelihood assumptions.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "stat-u02-permutations",
+        "stat-u02-combinations"
+      ],
+      "prerequisiteLessonIds": [
+        "stat-lesson-u02",
+        "stat-lesson-u02-event-algebra"
+      ],
+      "contentPath": "courses/statistical-techniques/lessons/u02-counting-techniques.mdx",
+      "status": "published"
+    },
+    {
       "id": "stat-lesson-u02-conditional",
       "courseId": "statistical-techniques",
       "domainId": "stat-domain-foundations",
@@ -798,28 +820,6 @@
         "stat-lesson-u02-counting"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u02-conditional-probability-and-independence.mdx",
-      "status": "published"
-    },
-    {
-      "id": "stat-lesson-u02-counting",
-      "courseId": "statistical-techniques",
-      "domainId": "stat-domain-foundations",
-      "moduleId": "stat-module-02",
-      "slug": "u02-counting-techniques",
-      "title": "Counting Techniques for Probability",
-      "summary": "Count staged outcomes, ordered arrangements and unordered selections while checking repetition and equal-likelihood assumptions.",
-      "sequence": 3,
-      "difficulty": "Intermediate",
-      "estimatedMinutes": 35,
-      "conceptIds": [
-        "stat-u02-permutations",
-        "stat-u02-combinations"
-      ],
-      "prerequisiteLessonIds": [
-        "stat-lesson-u02",
-        "stat-lesson-u02-event-algebra"
-      ],
-      "contentPath": "courses/statistical-techniques/lessons/u02-counting-techniques.mdx",
       "status": "published"
     },
     {
@@ -896,7 +896,7 @@
       "slug": "u04-population-samples-and-sampling-distributions",
       "title": "Population, Samples and Sampling Design",
       "summary": "Define the target population, sampling unit and frame; compare probability sampling designs and recognise coverage, weighting and selection risks.",
-      "sequence": 2,
+      "sequence": 1,
       "difficulty": "Introductory",
       "estimatedMinutes": 45,
       "conceptIds": [
@@ -904,7 +904,7 @@
         "stat-u04-c02"
       ],
       "prerequisiteLessonIds": [
-        "stat-lesson-u04"
+        "stat-lesson-u03-uniform-normal"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u04-population-samples-and-sampling-distributions.mdx",
       "status": "published"
@@ -925,7 +925,7 @@
         "stat-u04-c04"
       ],
       "prerequisiteLessonIds": [
-        "stat-lesson-u04-population-sampling"
+        "stat-lesson-u04"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u04-standard-error-and-central-limit-theorem.mdx",
       "status": "published"
