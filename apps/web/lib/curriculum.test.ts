@@ -252,3 +252,36 @@ describe("Statistical Techniques Unit 2 probability foundations", () => {
     expect(1 - 0.02 * 0.05).toBeCloseTo(0.999, 12);
   });
 });
+
+
+describe("Statistical Techniques Unit 2 counting and conditional reasoning", () => {
+  const lessonDirectory = join(process.cwd(), "../../content/courses/statistical-techniques/lessons");
+  const lessonFiles = [
+    "u02-counting-techniques.mdx",
+    "u02-conditional-probability-and-independence.mdx",
+  ];
+
+  for (const fileName of lessonFiles) {
+    it(`${fileName} explains method choice with three worked examples and five answer checks`, () => {
+      const source = readFileSync(join(lessonDirectory, fileName), "utf8");
+      expect(source.trim().split(/\\s+/).length, fileName).toBeGreaterThan(1100);
+      expect(source).toMatch(/^## Why/m);
+      expect(source).toMatch(/^## What you will learn/m);
+      expect(source).toMatch(/^### Example 1/m);
+      expect(source).toMatch(/^### Example 2/m);
+      expect(source).toMatch(/^### Example 3/m);
+      expect(source).toMatch(/^## (?:\\d+\\.\\s+)?Common mistakes/m);
+      expect(source).toMatch(/^## (?:\\d+\\.\\s+)?Independent practice/m);
+      expect(source).toMatch(/^### Worked answer checks/m);
+      expect(source).toMatch(/^## Key takeaway/m);
+    });
+  }
+
+  it("keeps the Unit 2 description aligned with counting and conditional reasoning", () => {
+    const manifest = JSON.parse(readFileSync(join(process.cwd(), "../../content/courses/statistical-techniques/manifest.json"), "utf8"));
+    const unit = manifest.modules.find((item: { id: string }) => item.id === "stat-module-02");
+    expect(unit.description).toContain("whether order matters");
+    expect(unit.description).toContain("Bayes' rule");
+    expect(unit.description).toContain("worked checks");
+  });
+});
