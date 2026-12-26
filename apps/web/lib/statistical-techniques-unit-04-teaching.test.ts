@@ -3,7 +3,10 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const lesson = (name: string) =>
-  readFileSync(resolve(process.cwd(), \`../../content/courses/statistical-techniques/lessons/\${name}\`), "utf8");
+  readFileSync(
+    resolve(process.cwd(), `../../content/courses/statistical-techniques/lessons/${name}`),
+    "utf8",
+  );
 
 describe("Statistical Techniques Unit 4 sampling and reference-distribution teaching contract", () => {
   const files = [
@@ -16,7 +19,7 @@ describe("Statistical Techniques Unit 4 sampling and reference-distribution teac
   it("keeps all four lessons substantial and beginner-oriented", () => {
     for (const file of files) {
       const source = lesson(file);
-      expect(source.trim().split(/\\s+/).length, file).toBeGreaterThan(1000);
+      expect(source.trim().split(/\s+/).length, file).toBeGreaterThan(1000);
       expect(source, file).toContain("What you will learn");
       expect(source, file).toContain("Worked examples");
       expect(source, file).toContain("Independent practice");
@@ -28,10 +31,12 @@ describe("Statistical Techniques Unit 4 sampling and reference-distribution teac
   it("provides at least three worked examples and five independent questions in every lesson", () => {
     for (const file of files) {
       const source = lesson(file);
-      expect(source.match(/^### Example \\d+:/gm)?.length ?? 0, file).toBeGreaterThanOrEqual(3);
-      const practice = source.split("## 8. Independent practice")[1] ?? source.split("## 7. Independent practice")[1] ?? source.split("## 6. Independent practice")[1];
-      expect(practice, file).toBeTruthy();
-      expect(practice!.split("### Worked answer checks")[0]!.match(/^\\d+\\. /gm)?.length ?? 0, file).toBeGreaterThanOrEqual(5);
+      expect(source.match(/^### Example \d+:/gm)?.length ?? 0, file).toBeGreaterThanOrEqual(3);
+      const practiceHeading = source.match(/^## \d+\. Independent practice$/m)?.[0];
+      expect(practiceHeading, file).toBeTruthy();
+      const practice = source.slice(source.indexOf(practiceHeading!));
+      const questions = practice.split("### Worked answer checks")[0] ?? "";
+      expect(questions.match(/^\d+\. /gm)?.length ?? 0, file).toBeGreaterThanOrEqual(5);
     }
   });
 
@@ -59,7 +64,7 @@ describe("Statistical Techniques Unit 4 sampling and reference-distribution teac
 
   it("checks independently reproducible Unit 4 reference calculations", () => {
     expect(12 / Math.sqrt(36)).toBeCloseTo(2, 12);
-    expect(30 / Math.sqrt(256)).toBeCloseTo(1.875, 12);
+    expect(30 / Math.sqrt(144)).toBeCloseTo(2.5, 12);
     const finiteCorrection = (8 / Math.sqrt(50)) * Math.sqrt(150 / 199);
     expect(finiteCorrection).toBeCloseTo(0.9825, 3);
     expect((52 - 50) / (8 / Math.sqrt(16))).toBeCloseTo(1, 12);
@@ -78,7 +83,7 @@ describe("Statistical Techniques Unit 4 sampling and reference-distribution teac
     expect(clt.prerequisiteLessonIds).toContain(sampling.id);
   });
 
-  it("keeps the newly verified June 2026 t-test question tied to its exact source reference", () => {
+  it("keeps the June 2026 t-test question tied to its exact source reference", () => {
     const bank = JSON.parse(readFileSync(resolve(process.cwd(), "../../content/courses/statistical-techniques/question-bank.json"), "utf8"));
     const unit = bank.units.find((entry: { unit: number }) => entry.unit === 4);
     const item = unit.questions.find((entry: { id: string }) => entry.id === "st-u04-q08");
@@ -87,5 +92,4 @@ describe("Statistical Techniques Unit 4 sampling and reference-distribution teac
     expect(item.solutionSteps.length).toBeGreaterThanOrEqual(5);
     expect(item.remediation.length).toBeGreaterThanOrEqual(3);
   });
-
 });
