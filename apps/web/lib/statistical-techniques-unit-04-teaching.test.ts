@@ -67,8 +67,16 @@ describe("Statistical Techniques Unit 4 sampling and reference-distribution teac
     expect(48 / 12).toBeCloseTo(4, 12);
     expect(100 / 20 + 0 + 100 / 20).toBeCloseTo(10, 12);
   });
-});
 
+  it("orders Unit 4 lessons by their real prerequisites", () => {
+    const manifest = JSON.parse(readFileSync(resolve(process.cwd(), "../../content/courses/statistical-techniques/manifest.json"), "utf8"));
+    const population = manifest.lessons.find((entry: { id: string }) => entry.id === "stat-lesson-u04-population-sampling");
+    const sampling = manifest.lessons.find((entry: { id: string }) => entry.id === "stat-lesson-u04");
+    const clt = manifest.lessons.find((entry: { id: string }) => entry.id === "stat-lesson-u04-se-clt");
+    expect(population.sequence).toBeLessThan(sampling.sequence);
+    expect(sampling.prerequisiteLessonIds).toContain(population.id);
+    expect(clt.prerequisiteLessonIds).toContain(sampling.id);
+  });
 
   it("keeps the newly verified June 2026 t-test question tied to its exact source reference", () => {
     const bank = JSON.parse(readFileSync(resolve(process.cwd(), "../../content/courses/statistical-techniques/question-bank.json"), "utf8"));
@@ -79,3 +87,5 @@ describe("Statistical Techniques Unit 4 sampling and reference-distribution teac
     expect(item.solutionSteps.length).toBeGreaterThanOrEqual(5);
     expect(item.remediation.length).toBeGreaterThanOrEqual(3);
   });
+
+});
