@@ -270,7 +270,7 @@ describe("Statistical Techniques Unit 2 counting and conditional reasoning", () 
       expect(source).toMatch(/^### Example 1/m);
       expect(source).toMatch(/^### Example 2/m);
       expect(source).toMatch(/^### Example 3/m);
-      expect(source).toMatch(/^## (?:\d+\.\s+)?Common mistakes/m);
+      expect(source).toMatch(/^## (?:\d+\.\s+)?(?:Common mistakes|How to choose and common mistakes)/m);
       expect(source).toMatch(/^## (?:\d+\.\s+)?Independent practice/m);
       expect(source).toMatch(/^### Worked answer checks/m);
       expect(source).toMatch(/^## Key takeaway/m);
