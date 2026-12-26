@@ -1,110 +1,136 @@
 # Uniform and Normal Distributions
 
-A delivery delay may be spread across a known range. Product measurements may cluster around a target with fewer observations far from the centre. Uniform and normal distributions describe these different patterns.
+Some measurements can take any value within a range. A waiting time might be anywhere between two limits. A machine's fill volume may cluster around a target, with fewer fills far away from it. These patterns need different models. This lesson shows how to calculate areas and how to decide whether the model is believable.
 
 ## What you will learn
 
-You will calculate probabilities under a continuous uniform model, standardise a normal value into a z-score, find left-tail, right-tail and interval probabilities, and recognise when a normal model or approximation is not appropriate.
+You will calculate probabilities for a continuous uniform variable, use a normal model, convert raw measurements to z-scores, find left-tail, right-tail and interval probabilities, and recognise when a normal approximation needs extra care.
 
-## 1. Continuous uniform distribution
+## 1. Continuous values and probability as area
 
-For X ~ U(a, b), values between a and b have the same density. The letters a and b are the lower and upper limits. The density is 1/(b − a). For an interval from c to d inside those limits:
+A *continuous variable* is a measurement that can take any value in a range, including decimal values. Examples include time, length and weight. In a continuous model, the probability of one exact value is zero. Probability is assigned to an interval.
+
+A probability density describes how probability is spread over the number line. Density is not itself the probability at a point. Probability is the area under the density curve across an interval. This distinction prevents a common error: reading a PDF height as a probability.
+
+## 2. Uniform distribution
+
+A continuous uniform model says that equal-length intervals inside a fixed range are equally likely. Write (X\sim U(a,b)), where (a) is the lower limit and (b) is the upper limit. The density is (1/(b-a)), so the total area across the range is one.
 
 \[
 P(c\le X\le d)=\frac{d-c}{b-a}
 \]
 
-The numerator is the length of the interval of interest. The denominator is the full range length. The mean is (a + b)/2 and the variance is (b − a)²/12.
+This formula answers what share of the full range is covered by the requested interval. The numerator is the interval length; the denominator is the full allowed range length. It works because the density is constant, so area is simply rectangle width times height.
 
-The model assigns zero probability outside [a, b]. If a requested interval extends beyond the limits, only its overlap with [a, b] contributes probability.
+The mean is ((a+b)/2), the midpoint. The variance is ((b-a)^2/12), which measures spread around that midpoint. The model assigns no probability outside ([a,b]). If an interval extends beyond the limits, use only the part that overlaps the allowed range.
 
-## 2. Normal distribution and z-scores
+## 3. Worked examples
 
-A normal distribution is symmetric and bell-shaped. It is written X ~ N(μ, σ²), where μ is the mean and σ² is the variance. The standard deviation σ is the square root of variance.
+### Example 1: A small waiting-time model
 
-Convert a raw value x to a standard score:
+Suppose a simplified shuttle model treats waiting time as uniform from 0 to 12 minutes. Find the probability that the wait is between 3 and 8 minutes.
+
+- Full range length: (12-0=12) minutes.
+- Requested length: (8-3=5) minutes.
+- Probability: (5/12=0.4167).
+
+The result is about 41.67%. This is a model assumption, not a claim about every real bus service. If buses arrive in bunches or follow a timetable, equal likelihood across the range may not be reasonable.
+
+### Example 2: Product measurement and a normal model
+
+A filling machine's output is modelled as normal with mean 500 ml and standard deviation 10 ml. Find the probability of a fill at most 520 ml. Use (Phi(2)=0.9772), where (Phi) is the standard normal left-tail table.
+
+First calculate the z-score:
+\[
+z=\frac{x-\mu}{\sigma}=\frac{520-500}{10}=2
+\]
+Here (x) is the measurement, (mu=500) ml is the mean and (sigma=10) ml is the standard deviation. The value is two standard deviations above the mean. The table gives the area to the left, so (P(X\le520)=P(Z\le2)=0.9772).
+
+The model estimates 97.72% of fills at or below 520 ml. This is not automatically the fraction that will meet a product specification; the lower limit and the process model matter too.
+
+### Example 3: An interval on both sides of the mean
+
+Using the same machine, find the chance that a fill is between 490 ml and 515 ml. Given (Phi(-1)=0.1587) and (Phi(1.5)=0.9332).
+
+Convert both limits:
+- Lower score: (z_1=(490-500)/10=-1).
+- Upper score: (z_2=(515-500)/10=1.5).
+
+The required area is the upper cumulative area minus the lower cumulative area:
+\[
+P(490\le X\le515)=\Phi(1.5)-\Phi(-1)
+\]
+\[
+=0.9332-0.1587=0.7745
+\]
+
+The probability is 77.45%. Subtracting the lower tail removes everything below 490 ml, leaving only the requested interval.
+
+## 4. Normal distribution and standard scores
+
+A normal distribution is a symmetric, bell-shaped model. Its usual notation is X ~ N(μ, σ²), read as “X follows a normal distribution with mean μ and variance σ²”. In mathematical notation, write \(X\sim N(\mu,\sigma^2)\). The symbol \(\mu\) is the mean, \(\sigma^2\) is the variance, and \(\sigma\) is the standard deviation. The curve is centred at (mu); its spread is controlled by (sigma).
 
 \[
 z=\frac{x-\mu}{\sigma}
 \]
 
-The z-score tells how many standard deviations the value lies above or below the mean. A positive z-score is above the mean; a negative score is below it.
+A z-score tells how many standard deviations a value lies from the mean. A positive score is above the mean; a negative score is below it. Standardising changes the units into a common scale, so different normal measurements can use the same standard normal table.
 
-The standard normal variable Z has mean 0 and standard deviation 1. A standard normal table often reports Φ(z) = P(Z ≤ z), the area to the left. Always check the table heading because not every table uses the same convention.
+Many tables report (Phi(z)=P(Z\le z)), the area to the left. Always read the table heading. If it gives left-tail area, then:
+- Right tail: (P(Z>z)=1-\Phi(z)).
+- Between two scores (a<b): (P(a<Z<b)=\Phi(b)-\Phi(a)).
+- Symmetry: (Phi(-z)=1-\Phi(z)).
 
-## 3. Worked examples
+## 5. Worked example: a right tail
 
-### Example 1: A uniform waiting time
+A normally modelled response has mean 100 and standard deviation 15. Find the probability it exceeds 130, given (Phi(2)=0.9772).
 
-Suppose a simplified shuttle model treats waiting time as uniform from 0 to 12 minutes. Find the probability that the wait is between 3 and 8 minutes.
+Calculate (z=(130-100)/15=2). The table gives the area below 130, but the question asks for values above it. Therefore:
+(P(X>130)=1-Phi(2)=1-0.9772=0.0228).
 
-1. Full range length = 12 − 0 = 12 minutes.
-2. Requested interval length = 8 − 3 = 5 minutes.
-3. Probability = 5/12 ≈ 0.4167.
+The model estimates a 2.28% chance of exceeding 130. The complement is necessary because the table reports the opposite side.
 
-**Meaning:** Under this model, the chance is about 41.67%. The uniform assumption means every equal-length interval has the same probability; actual transport delays may not behave this way.
+## 6. The 68–95–99.7 rule
 
-### Example 2: A normal product measurement
+For a normal model, roughly 68% of values lie within one standard deviation of the mean, 95% within two, and 99.7% within three. These are useful mental checks, not exact table values. If a calculated result is wildly inconsistent with these proportions, recheck the standardisation and tail arithmetic.
 
-A filling machine produces volumes modelled as normal with mean 500 ml and standard deviation 10 ml. Find the probability a fill is at most 520 ml, given Φ(2) = 0.9772.
+## 7. Normal approximation to a discrete count
 
-1. Identify x = 520, μ = 500 and σ = 10.
-2. Standardise: z = (520 − 500)/10 = 20/10 = 2.
-3. The table gives the left-tail probability Φ(2) = 0.9772.
+A binomial count is discrete: it can be 0, 1, 2 and so on. A normal variable is continuous. When a normal approximation is suitable, a *continuity correction* shifts the boundary by half a count so that the continuous area represents whole-number outcomes more fairly.
 
-**Meaning:** The model estimates that 97.72% of fills are at most 520 ml. This conclusion depends on the normal model fitting the process.
+For example, (P(X\le k)) is approximated by an area up to (k+0.5). For (P(X\ge k)), use a lower boundary of (k-0.5). Check that the binomial distribution is not too skewed and that the expected successes and failures are sufficiently large for the chosen rule. Use the exact binomial calculation when it is easy or when the tail probability matters.
 
-### Example 3: Probability between two normal values
+A large sample does not make every raw dataset normal. The central limit theorem concerns the distribution of suitable sample averages under its conditions; it does not say that any individual observation becomes normally distributed.
 
-Using the same machine, find the probability that a fill is between 490 ml and 515 ml. Given Φ(−1) = 0.1587 and Φ(1.5) = 0.9332.
+## 8. Choosing a model and avoiding mistakes
 
-1. Lower z-score = (490 − 500)/10 = −1.
-2. Upper z-score = (515 − 500)/10 = 1.5.
-3. Area between the values = Φ(1.5) − Φ(−1).
-4. Probability = 0.9332 − 0.1587 = 0.7745 = 77.45%.
+| Situation | Suitable starting point | Check |
+|---|---|---|
+| Equal-length intervals equally likely on a bounded range | Uniform | Is constant density plausible? |
+| Continuous measurements cluster symmetrically around a centre | Normal | Is the bell-shaped model defensible? |
+| Standardise a normal measurement | Z-score | Use standard deviation, not variance |
+| Discrete count approximated by a normal curve | Normal approximation with correction | Check skew and expected counts |
 
-**Meaning:** About 77.45% of fills fall in this interval under the model. Subtract the lower cumulative area from the upper cumulative area.
+Common mistakes include using variance instead of standard deviation in the z-score, reading a left-tail table as a right-tail table, standardising only one endpoint, forgetting to clip a uniform interval to its support, and treating an approximate 68–95–99.7 rule as exact.
 
-## 4. Tail rules and symmetry
+Do not use a normal model blindly for strongly skewed data, heavy tails, a hard lower bound with many observations near it, or a mixture of different populations. A histogram and context help reveal whether the model is plausible.
 
-If Φ(z) is the left-tail area, then the right tail is 1 − Φ(z). The area between two z-scores a and b is Φ(b) − Φ(a), when a is less than b. Symmetry gives Φ(−z) = 1 − Φ(z).
+## 9. Independent practice
 
-For a raw measurement, convert both interval endpoints to z-scores before using the table. Do not subtract raw values from a table that expects z-scores.
-
-The 68–95–99.7 rule is a useful approximation: roughly 68%, 95% and 99.7% of a normal distribution lie within one, two and three standard deviations of the mean. These percentages are approximate, not exact cut-offs.
-
-## 5. When a normal approximation is used
-
-A discrete count, such as a binomial count, is sometimes approximated by a continuous normal distribution when conditions are suitable. A continuity correction moves the boundary by 0.5 because a continuous interval is used to represent discrete integer values. For example, P(X ≤ k) is approximated with a normal area up to k + 0.5. Check the approximation conditions and use an exact calculation when accuracy requires it.
-
-## 6. How to choose the method
-
-Use uniform only when equal-length intervals are reasonably equally likely within a fixed range. Use normal when the variable is continuous and a symmetric bell-shaped model is defensible. Use a z-score to compare a raw value with the model's mean and spread. For a requested tail, identify whether the table gives left-tail or right-tail area before calculating.
-
-## 7. Common mistakes
-
-- Using variance instead of standard deviation in the z-score.
-- Reading a left-tail table as if it gave a right tail.
-- Forgetting to standardise both interval endpoints.
-- Applying the uniform formula outside its support without clipping the interval.
-- Assuming a large sample automatically makes the original data normal.
-
-## 8. Independent practice
-
-1. If X ~ U(2, 14), find P(5 < X < 8).
-2. For X ~ U(4, 16), calculate the mean and variance.
-3. If X ~ N(100, 15²), find the z-score for x = 130.
-4. Given Φ(1.25) = 0.8944, find P(Z > 1.25).
-5. Given Φ(−1) = 0.1587 and Φ(1.5) = 0.9332, find P(−1 < Z < 1.5).
+1. If (X\sim U(2,14)), find (P(5<X<8)).
+2. For (X\sim U(4,16)), calculate its mean and variance.
+3. If (X\sim N(100,15^2)), find the z-score for (x=130).
+4. Given (Phi(1.25)=0.8944), find (P(Z>1.25)).
+5. Given (Phi(-1)=0.1587) and (Phi(1.5)=0.9332), find (P(-1<Z<1.5)).
 
 ### Worked answer checks
 
-1. Interval length = 8 − 5 = 3; full length = 14 − 2 = 12. Probability = 3/12 = 0.25.
-2. Mean = (4 + 16)/2 = 10. Variance = (16 − 4)²/12 = 144/12 = 12.
-3. z = (130 − 100)/15 = 30/15 = 2.
-4. Right tail = 1 − 0.8944 = 0.1056.
-5. Between = 0.9332 − 0.1587 = 0.7745.
+1. Requested length (=8-5=3); full length (=14-2=12). Probability (=3/12=0.25).
+2. Mean (=(4+16)/2=10). Variance (=(16-4)^2/12=144/12=12).
+3. (z=(130-100)/15=30/15=2).
+4. Right tail (=1-0.8944=0.1056), or 10.56%.
+5. Interval area (=0.9332-0.1587=0.7745), or 77.45%.
 
 ## Key takeaway
 
-Uniform probability is based on interval lengths. Normal probability is based on area under a bell-shaped curve after standardising. Read the support, parameters and table convention carefully before calculating.
+Uniform probabilities come from lengths because the density is constant. Normal probabilities come from areas under a bell-shaped curve. Standardise raw values before using a z-table, identify which tail the question asks for, and check that the model fits the measurement process.

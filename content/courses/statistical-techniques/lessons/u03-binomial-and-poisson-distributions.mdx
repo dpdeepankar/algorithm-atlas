@@ -1,111 +1,136 @@
 # Binomial and Poisson Distributions
 
-A release pipeline may run the same test suite many times and count how often a test fails. A monitoring system may count alerts in each five-minute window. Both are counts, but the process behind each count determines which probability model is appropriate.
+A team may ask, “How many of the next ten deployments will fail?” A monitoring engineer may ask, “How many alerts will arrive in the next minute?” Both questions concern counts, but they describe different experiments. Choosing the model starts with understanding how the count is produced, not with spotting a familiar formula.
 
 ## What you will learn
 
-You will identify the conditions for a binomial model, calculate exact and cumulative binomial probabilities, model event counts with a Poisson distribution, scale a Poisson rate across time, and recognise when neither model is suitable.
+By the end, you can decide whether a binomial or Poisson model is suitable, calculate exact and cumulative probabilities, interpret the model's average and spread, scale a rate to a new interval, and explain when the assumptions fail.
 
-## 1. Binomial distribution: successes in a fixed number of trials
+## 1. Begin with the experiment
 
-Use a binomial model when all of these conditions are reasonable:
+A *trial* is one opportunity for an outcome to occur. A *success* is simply the outcome being counted; it does not have to be good. A deployment that fails can be called a success when the question is about counting failures.
 
-1. The number of trials n is fixed.
-2. Each trial has two outcomes, usually called success and failure.
-3. Trials are independent.
-4. The probability of success p is the same on every trial.
+A binomial question has a fixed number of trials. Each trial has two outcomes, the trials are independent, and the chance of success stays the same. Independence means knowing one result does not change the probability of another. These conditions are the model, not optional decoration.
 
-Let X count the number of successes. Then X follows a binomial distribution, written X ~ Bin(n, p).
+A Poisson question counts events in a fixed interval of time, distance, area or volume. It uses an average rate. It is most plausible when the rate is stable, events occur independently, and two events are not forced to arrive together in bursts.
+
+## 2. Binomial distribution
+
+Write (X\sim Bin(n,p)). Here (X) is the number of successes, (n) is the fixed number of trials, and (p) is the success probability on each trial. The failure probability is (1-p).
 
 \[
-P(X=k)={n\choose k}p^k(1-p)^{n-k}
+P(X=k)=\binom nk p^k(1-p)^{n-k}
 \]
 
-Here k is the number of successes requested, n is the total number of trials, p is success probability, and 1 − p is failure probability. The combination n choose k counts which k trials are successes. The powers assign the probability of those successes and failures.
+This answers: “What is the probability of exactly (k) successes?” The combination \(\binom nk=n!/[k!(n-k)!]\) counts how many different sets of (k) trial positions can be successes. The powers give the probability of one such arrangement. Multiplying them counts all arrangements with the requested number of successes.
 
-The mean is np; the variance is np(1 − p); the standard deviation is the square root of the variance.
+The mean is (np). It is the long-run average number of successes over many repetitions of the same experiment. The variance is (np(1-p)), which describes the squared spread around that mean. Standard deviation is its square root and is expressed in the same units as the count.
 
-## 2. Poisson distribution: events in an interval
+For “at most”, add probabilities from zero up to the stated count. For “at least”, it is often easier to use the complement: (P(X\ge k)=1-P(X\le k-1)). “Exactly” means one value only. These phrases are not interchangeable.
 
-Use a Poisson model to count events in a fixed interval of time or space when the average rate is stable and events occur independently under the model.
+## 3. Worked examples
+
+### Example 1: A tiny model
+
+A fair coin is tossed three times. Let a success mean heads. Find the chance of exactly two heads.
+
+- Data: (n=3), (p=0.5), (k=2).
+- Formula: (P(X=k)=\binom nkp^k(1-p)^{n-k}).
+- Substitute: (P(X=2)=\binom32(0.5)^2(0.5)^1).
+- Count the arrangements: \(\binom32=3\).
+- Arithmetic: (3\times0.25\times0.5=0.375).
+
+The answer is 0.375, or 37.5%. There are three possible positions for the single tail, and each arrangement has probability 0.125.
+
+### Example 2: A service operation
+
+Eight services are deployed independently. Each has a 10% chance of failing. Find the probability of at most one failure.
+
+Here (X\sim Bin(8,0.1)). “At most one” means zero or one, so calculate both and add them. The events do not overlap.
+
+\[
+P(X\le1)=P(X=0)+P(X=1)
+\]
+
+\[
+P(X=0)=\binom80(0.1)^0(0.9)^8=0.430467
+\]
+
+\[
+P(X=1)=\binom81(0.1)(0.9)^7
+=8\times0.1\times0.4782969=0.382638
+\]
+
+Add: (0.430467+0.382638=0.813105). The model estimates an 81.31% chance of no more than one failed service. If all services depend on one shared database or network, failures may be related. In that case the independence assumption is doubtful, and this answer may be misleading.
+
+### Example 3: A Poisson alert count
+
+A monitoring system averages two alerts per minute. Find the probability of exactly three alerts in 90 seconds.
+
+First make the time unit consistent. Ninety seconds is 1.5 minutes, so the expected count for this interval is (lambda=rt=2\times1.5=3).
 
 \[
 P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}
 \]
 
-λ (lambda) is the expected event count in the chosen interval, k is the count being asked about, e is the mathematical constant approximately 2.71828, and k! is factorial. For a rate r events per unit of time over an interval of length t, λ = rt. The Poisson mean and variance are both λ.
+Substitute (k=3) and (lambda=3):
+(P(X=3)=e^{-3}\times3^3/3!).
+Since (3^3=27) and (3!=6), this is (4.5e^{-3}).
+Using (e^{-3}\approx0.049787), the result is (4.5\times0.049787=0.22404).
 
-## 3. Worked examples
+The probability is about 22.40%. The average count is three, but that does not mean exactly three alerts must arrive in every 90-second window.
 
-### Example 1: Two successes in three trials
+## 4. Poisson model and rate scaling
 
-A fair coin is tossed three times. Let success mean heads. Find the probability of exactly two heads.
+Write (X\sim Pois(\lambda)). The parameter λ (lambda), written as \(\lambda\) in equations, is the expected number of events in the interval being studied. The Greek letter λ is read as “lambda”; it names the interval's expected event count, not the event rate per unit of time. If the average rate is (r) events per minute and the interval is (t) minutes, then (lambda=rt). The Poisson mean and variance are both (lambda). Equal mean and variance are a model property; real data need not have it.
 
-1. There are n = 3 fixed trials and p = 0.5 on each trial. Tosses are assumed independent.
-2. Set k = 2 in the binomial formula.
-3. P(X=2) = 3C2 × (0.5)² × (0.5)¹.
-4. 3C2 = 3, so P(X=2) = 3 × 0.25 × 0.5 = 0.375.
+The Poisson formula gives an exact count probability under the model. To find “at most two”, add the probabilities for zero, one and two. To find “at least one”, use (1-P(X=0)=1-e^{-\lambda}).
 
-**Meaning:** The probability of exactly two heads is 37.5%. The combination coefficient counts the three possible positions of the one tail.
+## 5. When the models are related
 
-### Example 2: Failed deployments in a release window
+A binomial count can sometimes be approximated by a Poisson count when (n) is large, (p) is small and (lambda=np) is moderate. This replaces many rare independent opportunities with a rate-based count. It is an approximation, not an identity. Calculate the exact binomial result when practical, especially when the probability is important to a safety or service decision.
 
-A team deploys 8 independent services. Each service has a 10% chance of failure. Find the probability that at most one service fails.
+Sampling a small number of items without replacement from a small finite stock usually needs a hypergeometric model. The chance changes after each draw. Counts with bursts or strong clustering may have variance greater than their mean; a simple Poisson model may understate the spread.
 
-1. Let X count failed services. Then n = 8 and p = 0.10.
-2. “At most one” means X = 0 or X = 1.
-3. P(X=0) = 0.9⁸ ≈ 0.430467.
-4. P(X=1) = 8C1 × 0.1 × 0.9⁷ = 8 × 0.1 × 0.478297 ≈ 0.382638.
-5. Add the disjoint outcomes: P(X≤1) ≈ 0.430467 + 0.382638 = 0.813105.
+## 6. Method-selection checklist
 
-**Meaning:** The model gives about an 81.31% chance of no more than one failed deployment. If failures share a common dependency, independence may be false and the result may understate risk.
+| Question structure | Starting model | Key check |
+|---|---|---|
+| Fixed number of yes/no trials | Binomial | Same (p), independence |
+| Events counted in an interval | Poisson | Stable rate, independent arrivals |
+| Draws without replacement | Hypergeometric | Finite population and changing chances |
+| Strong clustering or excess spread | Neither automatically | Inspect the data-generating process |
 
-### Example 3: Alerts in a monitoring window
+Do not choose a model solely because the observations are whole numbers. A count is a data type, not proof of a probability model.
 
-A monitoring service receives an average of 2 alerts per minute. Under a Poisson model, find the probability of exactly 3 alerts in 90 seconds.
+## 7. Common mistakes and edge cases
 
-1. Convert 90 seconds to 1.5 minutes.
-2. Calculate the interval mean: λ = rt = 2 × 1.5 = 3.
-3. P(X=3) = e⁻³ × 3³ / 3!.
-4. 3³ = 27 and 3! = 6, so P(X=3) = 4.5e⁻³ ≈ 4.5 × 0.049787 = 0.22404.
+- Leaving out the combination count in a binomial calculation.
+- Treating “at most two” as exactly two.
+- Using a per-minute rate as (lambda) for a different interval without multiplying by its length.
+- Assuming a Poisson count must have equal sample mean and variance in every finite dataset.
+- Treating correlated failures as independent trials.
+- Using a Poisson approximation when (p) is not small or the approximation error matters.
+- Forgetting that (P(X\ge1)=1-P(X=0)), not (1-P(X=1)).
 
-**Meaning:** The probability is about 22.40%. The rate must be stable over the interval; bursts or correlated alerts may make a simple Poisson model unsuitable.
+The interval must be stated. A rate of two per minute gives (lambda=2) for one minute and (lambda=6) for three minutes. The event definition must also stay consistent: counting failed deployments is different from counting all deployment attempts.
 
-## 4. Poisson approximation to a binomial model
+## 8. Independent practice
 
-When n is large, p is small and λ = np is moderate, a binomial probability may sometimes be approximated by a Poisson probability with mean λ. This is an approximation, not an identity. Use the exact binomial calculation when it is practical or when the approximation error matters.
-
-## 5. How to choose a model
-
-- Fixed number of independent yes/no trials with the same success chance: binomial.
-- Count of events in a fixed time or space interval at a stable rate: Poisson.
-- Sampling without replacement from a small finite population: consider a hypergeometric model because trials are dependent.
-- Counts with clustering or variance much larger than the mean: investigate over-dispersion rather than forcing a Poisson model.
-
-## 6. Common mistakes
-
-- Forgetting the combination coefficient in the binomial formula.
-- Confusing “exactly”, “at most” and “at least”.
-- Using the rate per minute as λ for a 90-second interval without scaling.
-- Assuming every count dataset follows a Poisson distribution.
-- Applying binomial probabilities when p changes between trials or trials are dependent.
-
-## 7. Independent practice
-
-1. For X ~ Bin(5, 0.2), find P(X=0) and the mean.
-2. For X ~ Bin(6, 0.5), find P(X=1).
-3. Events arrive at 4 per hour. Find the probability of exactly 2 events in 30 minutes under a Poisson model.
-4. If a Poisson count has λ = 2.5, find its mean and variance.
-5. Explain why sampling 3 items without replacement from a small box may not satisfy binomial independence.
+1. For (X\sim Bin(5,0.2)), calculate (P(X=0)) and the mean.
+2. For (X\sim Bin(6,0.5)), calculate (P(X=1)).
+3. Events arrive at four per hour. Under a Poisson model, find the chance of exactly two events in 30 minutes.
+4. A Poisson count has (lambda=2.5). State its mean, variance and standard deviation.
+5. Explain why three draws without replacement from a small box are not usually independent binomial trials.
 
 ### Worked answer checks
 
-1. P(X=0) = 0.8⁵ = 0.32768. Mean = np = 5 × 0.2 = 1.
-2. P(X=1) = 6C1 × 0.5 × 0.5⁵ = 6/64 = 0.09375.
-3. λ = 4 × 0.5 = 2. P(X=2) = e⁻² × 2²/2! = 2e⁻² ≈ 0.2707.
-4. Both mean and variance equal λ = 2.5.
-5. After one item is removed, the composition of the box changes. The probability of the next success changes, so the trials are not independent with a constant p.
+1. (P(X=0)=\binom50(0.2)^0(0.8)^5=0.32768). Mean (=np=5\times0.2=1).
+2. (P(X=1)=\binom61(0.5)(0.5)^5=6/64=0.09375).
+3. Thirty minutes is half an hour, so (lambda=4\times0.5=2). Then (P(X=2)=e^{-2}2^2/2!=2e^{-2}\approx0.2707).
+4. Mean (=2.5), variance (=2.5), standard deviation (=\sqrt{2.5}\approx1.581).
+5. Removing an item changes the contents left in the box. The next success probability can change, so the trials are dependent and do not share one fixed (p).
 
 ## Key takeaway
 
-Binomial counts successes across a fixed number of comparable independent trials. Poisson counts events across an interval with a stable rate. The assumptions decide the model; the formula comes second.
+Binomial models count successes in a fixed number of comparable independent trials. Poisson models count events over an interval using an average rate. Check the process, assumptions and interval before using either formula.
