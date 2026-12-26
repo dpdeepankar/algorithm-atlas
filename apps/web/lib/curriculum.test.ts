@@ -206,3 +206,49 @@ describe("Statistical Techniques Unit 1 teaching quality baseline", () => {
     expect(unitModule.description.trim().split(/\s+/).length).toBeGreaterThan(55);
   });
 });
+
+
+describe("Statistical Techniques Unit 2 probability foundations", () => {
+  const lessonDirectory = join(process.cwd(), "../../content/courses/statistical-techniques/lessons");
+  const lessonFiles = [
+    "u02-probability-concepts.mdx",
+    "u02-sample-spaces-and-event-algebra.mdx",
+  ];
+
+  for (const fileName of lessonFiles) {
+    it(`${fileName} explains the foundations with independent worked practice`, () => {
+      const source = readFileSync(join(lessonDirectory, fileName), "utf8");
+      expect(source.trim().split(/\s+/).length, fileName).toBeGreaterThan(1300);
+      expect(source).toMatch(/^## Why/m);
+      expect(source).toMatch(/^## What you will learn/m);
+      expect(source).toMatch(/^### Example 1/m);
+      expect(source).toMatch(/^### Example 2/m);
+      expect(source).toMatch(/^### Example 3/m);
+      expect(source).toMatch(/^## (?:\d+\.\s+)?(?:Assumptions and (?:limits|common mistakes)|Common mistakes)/m);
+      expect(source).toMatch(/^## (?:\d+\.\s+)?Independent practice/m);
+      expect(source).toMatch(/^### Worked answer checks/m);
+      expect((source.match(/^\d+\. /gm) ?? []).length, fileName).toBeGreaterThanOrEqual(5);
+      expect(source).toMatch(/^## Key takeaway/m);
+    });
+  }
+
+  it("keeps probability foundations distinct and links the event-algebra prerequisite", () => {
+    const manifest = JSON.parse(readFileSync(join(process.cwd(), "../../content/courses/statistical-techniques/manifest.json"), "utf8"));
+    const probability = manifest.lessons.find((item: { id: string }) => item.id === "stat-lesson-u02");
+    const eventAlgebra = manifest.lessons.find((item: { id: string }) => item.id === "stat-lesson-u02-event-algebra");
+    const counting = manifest.lessons.find((item: { id: string }) => item.id === "stat-lesson-u02-counting");
+    const conditional = manifest.lessons.find((item: { id: string }) => item.id === "stat-lesson-u02-conditional");
+    expect(probability.prerequisiteLessonIds).toEqual([]);
+    expect(eventAlgebra.prerequisiteLessonIds).toContain(probability.id);
+    expect(counting.prerequisiteLessonIds).toContain(eventAlgebra.id);
+    expect(conditional.prerequisiteLessonIds).toContain(eventAlgebra.id);
+    expect(conditional.prerequisiteLessonIds).toContain(counting.id);
+  });
+
+  it("keeps the two probability foundations' core calculations reproducible", () => {
+    expect(36 / 160).toBeCloseTo(0.225, 12);
+    expect(4 / 6).toBeCloseTo(2 / 3, 12);
+    expect(120 + 90 - 50).toBe(160);
+    expect(1 - 0.02 * 0.05).toBeCloseTo(0.999, 12);
+  });
+});

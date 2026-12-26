@@ -1,101 +1,212 @@
 # Probability Concepts
 
-A support team wants to estimate the chance that the next customer call will need escalation. Probability gives a disciplined way to describe uncertainty. It does not tell us exactly what the next call will do.
+## Why probability matters
+
+A support manager cannot know which ticket will be escalated next. The manager can, however, use past observations and a clear model to describe how often escalation may happen. Probability gives us a careful language for uncertainty. It helps compare risks, plan capacity and make decisions without pretending that an uncertain event is guaranteed.
+
+Think of probability as a map of possible outcomes. The map does not tell us which road will be taken on one particular journey. It tells us how the model distributes chance across the available roads.
 
 ## What you will learn
 
-You will explain probability in plain language, identify a random experiment and its outcomes, calculate simple probabilities, and check whether a probability model is reasonable.
+By the end of this lesson, you should be able to:
 
-## 1. What probability means
+- describe a random experiment, trial, outcome and event;
+- distinguish a model-based probability from an observed proportion;
+- calculate a probability when outcomes are equally likely;
+- explain what a probability does and does not promise;
+- choose a suitable starting method and recognise when the simple counting rule is unsafe.
 
-A **random experiment** is a process whose exact result is not known in advance, even though we know the possible results. One performance is a **trial**. The result of a trial is an **outcome**. The complete set of possible outcomes is the **sample space**, written as S. An **event** is a collection of outcomes we care about.
+## 1. Build the language first
 
-Probability is a number from 0 to 1. Zero means impossible under the model; one means certain under the model. A value such as 0.25 means a 25% chance in the long-run model, not a promise that one event in every four trials must occur.
+A **random experiment** is a process whose exact result is not known in advance, even though its possible results can be described. Rolling a die is an example.
 
-For equally likely outcomes, the classical rule is:
+One performance of the process is a **trial**. The result of that trial is an **outcome**. If a die is rolled once, the outcome might be 4.
+
+The **sample space**, written as S, is the complete set of outcomes that the experiment can produce. For one roll of a standard six-sided die:
 
 \[
-P(A)=\frac{\text{number of outcomes in event A}}{\text{number of outcomes in S}}
+S=\{1,2,3,4,5,6\}
 \]
 
-Here P means probability and A is the event. This shortcut is valid only when the outcomes in S are equally likely.
+An **event** is the outcome or group of outcomes that answers the question. If A means “the roll is even”, then A = {2, 4, 6}.
 
-## 2. Events and their language
+The sample space must match the experiment. If a question asks for the order of two coin tosses, HT and TH are different outcomes. If it asks only for the number of heads, the results may instead be represented as 0, 1 or 2. Choose one representation and use it consistently.
 
-- **A or B**, written A ∪ B, means A happens, B happens, or both happen.
-- **A and B**, written A ∩ B, means both happen in the same trial.
-- **Not A**, written Aᶜ, means A does not happen.
-- **Disjoint events** cannot happen together, so their intersection is empty.
+## 2. What a probability number means
 
-The complement rule is P(Aᶜ) = 1 − P(A). The addition rule is P(A ∪ B) = P(A) + P(B) − P(A ∩ B). We subtract the overlap because it was counted twice.
+A probability is a number from 0 to 1.
 
-## 3. Worked examples
+- 0 means the event cannot happen under the stated model.
+- 1 means the event must happen under the stated model.
+- 0.5 means the model assigns the event a 50% chance.
 
-### Example 1: A tiny fair-coin model
+A probability of 0.3 does **not** promise exactly three successes in the next ten trials. It describes the chance for a trial under the model. Short sequences can vary a lot. Over many comparable trials, the observed proportion often becomes more stable, provided the process and sampling conditions remain reasonably steady.
 
-A fair coin is tossed once. What is the probability of heads?
+The word **model** matters. A probability is always based on assumptions about how the process works.
 
-1. The sample space is S = {heads, tails}.
-2. The event A = {heads} contains one outcome.
-3. Both outcomes are equally likely because the coin is assumed fair.
-4. P(A) = 1/2 = 0.5 = 50%.
+## 3. Three ways probabilities are described
 
-**Meaning:** In this model, heads has probability 50%. One toss can still produce tails. The word fair is an assumption about the coin, not a result of the calculation.
+### Equally likely outcomes
 
-### Example 2: A service desk
+When every elementary outcome has the same chance, count the outcomes that satisfy the event and divide by the total number of outcomes:
 
-Out of 100 recent tickets, 28 were escalated. If these tickets are treated as a representative set of equally weighted observations, what is the observed escalation proportion?
+\[
+P(A)=\frac{\text{number of outcomes in A}}{\text{number of outcomes in S}}
+\]
 
-1. Favourable observations = 28 escalated tickets.
-2. Total observations = 100 tickets.
-3. Observed proportion = 28/100 = 0.28.
-4. Convert to a percentage: 0.28 × 100 = 28%.
+Here P(A) means the probability of event A. The numerator counts favourable outcomes. The denominator counts all possible elementary outcomes. This shortcut works because each outcome contributes the same amount of probability.
 
-**Meaning:** The observed escalation rate in this set is 28%. Using it as the probability for a future ticket assumes the recent tickets are representative and the process has not changed. If the ticket mix changes, this estimate may no longer be useful.
+### Observed proportions
 
-### Example 3: Two events on a die
+When outcomes are observed in data, the sample proportion is:
 
-A fair six-sided die is rolled. Let A mean an even number and B mean a number greater than 3. Find P(A ∪ B).
+\[
+\hat p=\frac{x}{n}
+\]
 
-1. S = {1, 2, 3, 4, 5, 6}; A = {2, 4, 6}; B = {4, 5, 6}.
-2. A ∩ B = {4, 6}, so P(A) = 3/6, P(B) = 3/6 and P(A ∩ B) = 2/6.
-3. Use the addition rule: P(A ∪ B) = 3/6 + 3/6 − 2/6.
-4. Therefore P(A ∪ B) = 4/6 = 2/3 ≈ 0.667.
+Here x is the number of observed cases with the event, n is the total number observed, and the hat indicates an estimate. This is a measured proportion in a sample, not automatically the exact probability for the whole population or the next trial.
 
-**Meaning:** Four of the six possible results satisfy at least one condition. The overlap {4, 6} must not be counted twice.
+### A probability model with unequal chances
 
-## 4. How to choose a probability method
+If outcomes have different probabilities, add the probabilities of the outcomes that make up the event. Do not count them as if they were equally likely. For example, if a machine selects item A with probability 0.7 and item B with probability 0.3, the two outcomes are not equally likely even though there are only two of them.
 
-If every outcome is equally likely and the sample space is manageable, count favourable outcomes and divide by the total. If the question says **not**, check whether the complement is easier. If it says **A or B**, use the addition rule and check for overlap. If it says **A and B**, you will need an intersection or a multiplication rule, developed in the later lesson on conditional probability.
+## 4. Fully worked examples
 
-Do not use the equally-likely shortcut for biased coins, unequal customer groups, or outcomes with different selection chances. In those cases, use the actual probabilities or a model that reflects the selection process.
+### Example 1: One fair coin toss
 
-## 5. Common mistakes
+**Question.** A fair coin is tossed once. Find the probability of heads.
 
-- Treating probability as a guarantee for the next trial.
-- Assuming all outcomes are equally likely because they are listed together.
-- Adding P(A) and P(B) without subtracting their overlap.
-- Confusing an observed sample proportion with a known population probability.
-- Reporting 0.28 as 0.28% instead of 28%.
+**Step 1: State the model.** “Fair” means the two outcomes are assumed to have equal chance.
 
-## 6. Independent practice
+**Step 2: List the sample space.**
 
-Try each question before reading its worked check.
+\[
+S=\{H,T\}
+\]
 
-1. A fair die is rolled. Find the probability of getting a 5.
-2. A fair die is rolled. Find the probability of not getting a 1.
-3. In 80 sampled requests, 12 timed out. Calculate the observed timeout proportion and percentage.
-4. For a fair die, A = {1, 2, 3} and B = {3, 4}. Find P(A ∪ B).
-5. Explain why a 30% probability does not mean that exactly 3 of the next 10 trials must succeed.
+H means heads and T means tails. There are two outcomes.
+
+**Step 3: Identify the event.** The event A = {H} contains one outcome.
+
+**Step 4: Apply the equally-likely rule.**
+
+\[
+P(A)=\frac{1}{2}=0.5=50\%
+\]
+
+**Interpretation.** The model gives heads a 50% chance on this toss. It does not make heads certain, and it does not force one head in every pair of tosses.
+
+### Example 2: A service desk's observed escalation rate
+
+**Question.** A team reviews 160 tickets. Thirty-six were escalated. What proportion of the reviewed tickets were escalated? If the team uses this as a planning estimate for future tickets, what assumption is needed?
+
+**Step 1: Identify the count.** The event is “ticket was escalated”. The observed count is x = 36 and the total is n = 160.
+
+**Step 2: Calculate the observed proportion.**
+
+\[
+\hat p=\frac{x}{n}=\frac{36}{160}=0.225
+\]
+
+**Step 3: Convert to a percentage.**
+
+\[
+0.225\times100=22.5\%
+\]
+
+**Step 4: Interpret the result.** In the reviewed set, 22.5% of tickets were escalated.
+
+**Step 5: State the planning assumption.** Treating 22.5% as a future probability assumes the reviewed tickets are reasonably representative of future tickets and that the service process has not materially changed. A new customer mix, routing rule or escalation policy could make the old rate misleading.
+
+**Interpretation.** The calculation describes the sample exactly. Its use as a forecast depends on representativeness and process stability.
+
+### Example 3: Two overlapping events on a fair die
+
+**Question.** A fair six-sided die is rolled. Event A is “an even number”. Event B is “a number greater than 3”. Find the probability that A or B occurs.
+
+**Step 1: List the complete sample space.**
+
+\[
+S=\{1,2,3,4,5,6\}
+\]
+
+All six results are assumed equally likely.
+
+**Step 2: List each event.**
+
+\[
+A=\{2,4,6\},\quad B=\{4,5,6\}
+\]
+
+Each event has three outcomes.
+
+**Step 3: Find the overlap.** Outcomes 4 and 6 belong to both events:
+
+\[
+A\cap B=\{4,6\}
+\]
+
+The overlap has two outcomes.
+
+**Step 4: Count the union without double-counting.** The outcomes in A or B are {2, 4, 5, 6}. There are four.
+
+**Step 5: Calculate.**
+
+\[
+P(A\cup B)=\frac{4}{6}=\frac{2}{3}\approx0.667
+\]
+
+Equivalently, add 3/6 and 3/6, then subtract the overlap 2/6.
+
+**Interpretation.** Four of the six possible die results satisfy at least one condition. The shared results 4 and 6 must be counted only once.
+
+## 5. How to choose a starting method
+
+| What the question gives you | A sensible starting point | Check before calculating |
+|---|---|---|
+| A small list of equally likely outcomes | Favourable count ÷ total count | Are all elementary outcomes equally likely? |
+| Counts from observed data | Observed proportion x/n | Is the sample representative for the claim being made? |
+| Different probabilities for outcomes | Add the probabilities of relevant outcomes | Do the probabilities cover the whole model? |
+| “Not A” or “none” | Complement, 1 − P(A) | Is the complement easier to describe? |
+| “A or B” | Union/addition rule | Is there an overlap? |
+| “A and B” | Intersection | Is a conditional or independence rule needed? |
+
+The last two rules are developed in the next lesson. The important habit is to translate the words into events before choosing a formula.
+
+## 6. Assumptions and limits
+
+The equally-likely counting rule requires equal chances for the elementary outcomes. A list of outcomes does not make them equally likely. A biased coin, a weighted die and a customer population with unequal selection chances need a different model.
+
+An observed proportion describes the data that were collected. To use it as a forecast, consider how the sample was selected, whether important groups were missed, and whether the process has changed.
+
+Probability does not remove uncertainty. It makes the assumptions and the amount of uncertainty clearer.
+
+## 7. Common mistakes
+
+- **Treating probability as a promise.** A 70% chance can still fail on the next trial.
+- **Assuming equal likelihood without evidence.** Two listed outcomes may have very different chances.
+- **Confusing 0.22 with 0.22%.** The decimal 0.22 is 22%.
+- **Calling a sample proportion the exact population probability.** It is an estimate unless the whole population or a fully specified model is known.
+- **Changing the sample space halfway through.** The numerator and denominator must refer to the same definition of an outcome.
+
+## 8. Independent practice
+
+Try each question before reading the worked answer. Write the event and the model assumptions first.
+
+1. A fair six-sided die is rolled. Find the probability of rolling a 5.
+2. A fair die is rolled. Find the probability of not rolling a 1.
+3. Twelve of 80 sampled requests timed out. Calculate the observed proportion and percentage.
+4. A fair die is rolled. A = {1, 2, 3} and B = {3, 4}. Find the probability of A or B.
+5. A website reports that 40% of visitors clicked a button last month. Give two reasons why this may not be the exact probability for a visitor next month.
 
 ### Worked answer checks
 
-1. One favourable result out of six: P(5) = 1/6 ≈ 0.167.
-2. Five outcomes are not 1: P(not 1) = 5/6 ≈ 0.833. Equivalently, 1 − 1/6 = 5/6.
-3. 12/80 = 0.15. As a percentage, 0.15 × 100 = 15%.
-4. A ∪ B = {1, 2, 3, 4}. Therefore P(A ∪ B) = 4/6 = 2/3. The shared outcome 3 is counted once.
-5. Probability describes uncertainty over repeated comparable trials. It does not force a particular pattern in a small group of ten. The result could be 1, 3, 5 or another number of successes.
+1. There is one favourable outcome out of six equally likely outcomes: P(5) = 1/6 ≈ 0.167, or 16.7%.
+2. Five outcomes are not 1: P(not 1) = 5/6 ≈ 0.833, or 83.3%. The complement calculation is 1 − 1/6 = 5/6.
+3. x = 12 and n = 80. Therefore p-hat = 12/80 = 0.15. Multiplying by 100 gives 15%. This is the observed rate in the sample.
+4. A or B is {1, 2, 3, 4}. Four of six equally likely outcomes qualify, so P(A or B) = 4/6 = 2/3.
+5. The visitor mix may change, and the website design or traffic source may change. The 40% is a historical sample proportion, not a guarantee about next month.
 
 ## Key takeaway
 
-Probability is a number attached to an event under a clearly stated model. Define the outcomes, check the assumptions, choose the rule that matches the wording, and explain what the number means in context.
+Probability is a number attached to an event under a clearly stated model. Define the trial and outcomes, check whether equal likelihood is justified, distinguish observed data from a model, and explain the answer in the situation that produced the question.
