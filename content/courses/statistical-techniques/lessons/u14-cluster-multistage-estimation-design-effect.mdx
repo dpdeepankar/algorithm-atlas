@@ -119,4 +119,68 @@ If (ho=0), the approximation gives (DEFF=1). Positive correlation increases the
 5. **Why is (M/m) unsafe under unequal cluster probabilities?** It assumes equal first-stage chances. Unequal probabilities require weights based on the actual design.
 6. **Does a base weight automatically correct nonresponse?** No. It corrects selection probability only; nonresponse adjustment is separate.
 
-**Takeaway:** Cluster designs change how much independent information a sample contains. Calculate weights from the actual stages and use uncertainty methods that respect clustering.
+
+## A closer look at the design-effect approximation
+
+The design-effect shortcut is useful for planning, but its inputs need careful interpretation. The average cluster size \(b\) is the average number of measured people per selected cluster, not the total number of people in the population. The intracluster correlation \(\rho\) describes the similarity of two people from the same cluster. Under the simplified equal-cluster model,
+
+\[
+DEFF\approx1+(b-1)\rho
+\]
+
+The subtraction of one matters. One observation in a cluster has no other observation in that same cluster with which to share a within-cluster correlation. The remaining \(b-1\) observations contribute the extra similarity effect.
+
+For example, let the average cluster size be 8 and let \(\rho=0.12\). Then:
+
+\[
+DEFF\approx1+(8-1)(0.12)=1+0.84=1.84
+\]
+
+If the nominal sample contains 240 people:
+
+\[
+n_{eff}\approx\frac{240}{1.84}=130.43
+\]
+
+The rough effective sample size is about 130 independent-observation equivalents. This is a planning comparison, not a licence to discard observations or to replace a proper variance estimator.
+
+## Why the number of clusters matters
+
+Suppose a survey measures 240 people in 8 clusters, with 30 people per cluster. A second survey measures 240 people in 24 clusters, with 10 people per cluster. If the within-cluster correlation is positive and similar in both settings, the second design usually has a smaller design effect because each cluster contains fewer people who share the same local conditions.
+
+Using the shortcut with \(\rho=0.05\):
+
+\[
+DEFF_{30}=1+(30-1)(0.05)=2.45
+\]
+
+\[
+DEFF_{10}=1+(10-1)(0.05)=1.45
+\]
+
+For the same nominal sample size of 240:
+
+\[
+n_{eff,30}=240/2.45\approx97.96
+\]
+
+\[
+n_{eff,10}=240/1.45\approx165.52
+\]
+
+The second design has more independent-observation equivalents under this simplified comparison. Real field costs, unequal cluster sizes, weights and the number of available clusters must also be considered before choosing a design.
+
+## Limits that must appear in a report
+
+The approximation \(1+(b-1)\rho\) is not a universal correction. It assumes roughly equal cluster sizes and a simplified common within-cluster correlation. It can be misleading when cluster sizes vary greatly, weights vary, there are very few sampled clusters, or several sampling stages contribute materially to variance. A design-based analysis should use the recorded strata, clusters, selection probabilities and weights.
+
+Do not infer that the design is efficient from the nominal sample size alone. Report the number of sampled primary clusters, the nominal number of observations, the weighting approach and the variance method. If the survey has only a handful of primary clusters, ordinary large-sample standard errors may be unstable even when the person-level sample is large.
+
+## Independent-practice extension
+
+7. **For average cluster size 8 and correlation 0.12, find the approximate design effect.** \(1+(8-1)(0.12)=1.84\). The variance is approximately 1.84 times the corresponding SRS variance.
+
+8. **For 240 observations and design effect 1.84, estimate effective sample size.** \(240/1.84\approx130.43\), or about 130 independent-observation equivalents.
+
+**Takeaway:** More observations inside the same few clusters do not always add as much independent information as spreading observations across more clusters. Treat the design-effect formula as a planning approximation and use design-aware variance estimation for final results.
+
