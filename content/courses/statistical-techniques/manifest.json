@@ -468,8 +468,7 @@
         "stat-u06-c07"
       ],
       "prerequisiteLessonIds": [
-        "stat-lesson-u06-paired-variance",
-        "stat-lesson-u07"
+        "stat-lesson-u06-paired-variance"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u06-tests-of-significance.mdx",
       "status": "published"
