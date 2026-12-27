@@ -14,7 +14,7 @@ describe("Statistical Techniques Unit 11 quality-control teaching contract", () 
   it("keeps both lessons substantive and beginner-oriented", () => {
     for (const name of files) {
       const source = lesson(name);
-      expect(source.trim().split(/\\s+/).length, name).toBeGreaterThan(1100);
+      expect(source.trim().split(/\s+/).length, name).toBeGreaterThan(1100);
       for (const heading of ["Why this matters", "What you will learn", "Worked example", "Independent practice", "Takeaway"]) {
         expect(source.toLowerCase(), name).toContain(heading.toLowerCase());
       }
@@ -26,7 +26,7 @@ describe("Statistical Techniques Unit 11 quality-control teaching contract", () 
       const source = lesson(name);
       expect((source.match(/(?:Worked )?example [1-9]/gi) ?? []).length, name).toBeGreaterThanOrEqual(3);
       const practice = source.split("Independent practice")[1] ?? "";
-      const questions = practice.split("\\n").filter((line) => /^\\*\\*?\\d+[.)]/.test(line.trim()) || /^\\d+[.)] /.test(line.trim()));
+      const questions = practice.split("\n").filter((line) => /^\*\*?\d+[.)]/.test(line.trim()) || /^\d+[.)] /.test(line.trim()));
       expect(questions.length, name).toBeGreaterThanOrEqual(5);
     }
   });
@@ -90,7 +90,7 @@ describe("Statistical Techniques Unit 11 quality-control teaching contract", () 
       if (item.origin === "pyq-derived") {
         expect(item.sourceRefs.length, item.id).toBeGreaterThan(0);
         for (const ref of item.sourceRefs) {
-          expect(ref.paperId).toMatch(/^pyq-\\d{4}-(jun|dec)$/);
+          expect(ref.paperId).toMatch(/^pyq-\d{4}-(jun|dec)$/);
           expect(ref.questionNumber).toBeGreaterThan(0);
         }
       } else {
@@ -101,7 +101,7 @@ describe("Statistical Techniques Unit 11 quality-control teaching contract", () 
   });
 
   it("keeps learner-facing lesson copy free of source identity", () => {
-    const combined = files.map(lesson).join("\\n").toLowerCase();
-    expect(combined).not.toMatch(/\\b(ignou|bca|semester|course code|source syllabus)\\b/);
+    const combined = files.map(lesson).join("\n").toLowerCase();
+    expect(combined).not.toMatch(/\b(ignou|bca|semester|course code|source syllabus)\b/);
   });
 });
