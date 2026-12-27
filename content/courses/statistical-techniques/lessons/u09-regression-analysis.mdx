@@ -39,6 +39,62 @@ Correlation is usually represented by \(r\), which lies between \(-1\) and \(+1\
 
 A value near zero does not rule out a curved relationship. Always inspect a scatter plot.
 
+## Calculate Pearson correlation before fitting a line
+
+The scatter plot gives a picture. **Pearson's correlation coefficient**, written as \(r\), gives one number for the direction and strength of a straight-line pattern. It is unit-free, so it does not change just because one variable is measured in rupees instead of thousands of rupees.
+
+For paired observations, the calculation is:
+
+\[
+r=\frac{\sum (x_i-\bar x)(y_i-\bar y)}
+{\sqrt{\sum (x_i-\bar x)^2\;\sum (y_i-\bar y)^2}}.
+\]
+
+The numerator measures whether high values of one variable tend to occur with high values of the other. The denominator scales that joint movement by the separate spreads of the two variables. This keeps the result between -1 and +1.
+
+- A positive value means the variables tend to move in the same direction.
+- A negative value means one tends to be high when the other is low.
+- A value near zero means little straight-line association, though a curved pattern may still exist.
+
+**Worked example: calculate correlation from summary totals.** A service team records two numerical measures for 10 workdays. The summary totals are:
+
+\[
+n=10,\quad \sum x=30,\quad \sum y=50,
+\]
+\[
+\sum xy=170,\quad \sum x^2=110,\quad \sum y^2=290.
+\]
+
+A convenient equivalent formula is:
+
+\[
+r=\frac{n\sum xy-(\sum x)(\sum y)}
+{\sqrt{[n\sum x^2-(\sum x)^2]
+[n\sum y^2-(\sum y)^2]}}.
+\]
+
+Substitute each total:
+
+\[
+r=\frac{10(170)-(30)(50)}
+{\sqrt{[10(110)-30^2][10(290)-50^2]}}
+\]
+
+\[
+=\frac{1700-1500}{\sqrt{(1100-900)(2900-2500)}}
+=\frac{200}{\sqrt{200\times400}}
+\]
+
+\[
+=\frac{200}{\sqrt{80000}}
+=\frac{200}{282.843}
+\approx0.707.
+\]
+
+The sample shows a moderately strong positive straight-line association. This does not say that one measure causes the other to increase. It also does not tell us the change in the response's original units. That is the job of the regression slope.
+
+Correlation is appropriate for paired numerical observations when a straight-line summary is meaningful. It can be misleading when a curved pattern, a strong outlier, separate clusters or a restricted range dominates the data. Check the scatter plot before interpreting the number. Correlation is symmetric; regression is directional because the analyst chooses which variable is the response.
+
 ## The simple linear regression model
 
 The population model is
