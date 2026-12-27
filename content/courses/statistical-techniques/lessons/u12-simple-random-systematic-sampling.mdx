@@ -1,69 +1,172 @@
 # Simple Random Sampling: From a Population to a Defensible Sample
 
-A company has 1,000 customers but can contact only 50. How can those 50 tell us something useful about all 1,000? The answer depends on how they are selected, not merely on how many are selected.
+A company has 1,000 customers but can contact only 50. How can those 50 tell us something useful about all 1,000? The answer depends on how the customers are selected, not only on the number selected. A large sample chosen in a biased way can be less useful than a smaller sample chosen carefully.
 
-## Learning outcomes
-You will define a population, sample, sampling unit and frame; distinguish random selection from convenience selection; compare sampling with and without replacement; estimate a mean and total; and explain sampling uncertainty.
+## What you will learn
 
-## Build the idea
-The **population** is the complete group we want to understand. A **sample** is the part we measure. A **sampling unit** is what gets selected, such as a household. A **sampling frame** is the actual list used to select units. A frame that omits new customers creates undercoverage. Random selection from an incomplete list does not repair that omission.
+By the end, you can define a population, sample, sampling unit and sampling frame; explain why random selection matters; distinguish sampling with and without replacement; estimate a population mean and total; calculate the uncertainty of a sample mean; and decide when the finite-population correction is appropriate.
 
-A **census** measures every unit. It removes sampling uncertainty, but not mistakes, missing records or poor measurements. A sample is cheaper, but a different random sample would usually give a different result.
+## Build the idea before the formula
 
-## Simple random sampling (SRS)
-In SRS, every possible sample of a fixed size has the same probability of selection. Number the N frame entries and use a genuine random-number method to select n of them. Taking the first n rows is not random.
+The **population** is the complete group we want to understand. It might be all customers, parcels, machines or households in a defined study. A **sample** is the smaller group we actually measure. A **sampling unit** is the thing selected, such as one household. A **sampling frame** is the operational list from which selection happens.
 
-With **replacement**, a selected unit is returned and may appear again. Without replacement, it cannot appear twice. For distinct people or products, sampling without replacement is common.
+These terms describe different things. A population is the target; a frame is the list we can use. If a customer database omits recently joined customers, a random sample from that database still misses them. This is called **undercoverage**. Randomness protects against some forms of selection bias, but it cannot repair a defective frame.
+
+A **census** measures every population unit. It removes sampling uncertainty because no units are left out by sampling. It does not remove every possible error: records can be missing, measurements can be wrong, and people can refuse to respond.
+
+A sample is useful because it costs less and takes less time. But a different random sample would usually produce a slightly different answer. This natural difference is **sampling variation**.
+
+## Simple random sampling
+
+In **simple random sampling (SRS)**, every possible sample of a fixed size has the same chance of selection. If the population has (N) units and we need (n), number the frame entries and use a genuine random selection procedure.
+
+Selecting the first (n) rows is not SRS. Those rows may be ordered by date, region, customer value or some other feature. A reproducible random-number generator or a properly shuffled list is safer.
+
+There are two versions:
+
+- **With replacement:** after selection, the unit is returned and can be selected again. Draws are independent when each draw uses the same population probabilities.
+- **Without replacement:** a selected unit is not returned. The sample contains distinct units. This is common when selecting people, products or machines for one inspection.
 
 The sample mean estimates the population mean:
 
 \[
-\bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i
 \]
 
-Here xᵢ is the measured value for sample unit i, n is sample size and x̄ is the sample average. The population mean μ is unknown. Under SRS, x̄ is unbiased: across repeated random samples, its average equals μ.
+Here (x_i) is the measured value for selected unit (i), (n) is the number of sampled units, and \(\bar{x}\) is the sample average. The population mean \(\mu\) is usually unknown. Under SRS, the sample mean is unbiased: if we repeatedly selected samples in the same way, the average of their sample means would equal the population mean.
 
 The estimated population total is:
 
 \[
-\widehat T=N\bar{x}
+\widehat{T}=N\bar{x}
 \]
 
-N is the population size. The hat means the total is estimated, not known exactly.
+The symbol (N) is the population size. The small hat means the total is estimated. The formula scales the average value per unit to the full population.
 
-## Three worked examples
+## Three fully worked examples
 
-**1. Tiny example.** Three randomly selected parcels take 2, 5 and 8 days. Their sample mean is (2+5+8)/3=15/3=5 days. We estimate the population average as 5 days. Another sample may give another answer.
+### Worked example 1: a tiny sample mean
 
-**2. Business estimate.** A firm has N=800 accounts. A random sample of 40 has mean monthly cost ₹350. Estimated total cost is N×x̄=800×350=₹280,000 per month. This is an estimate, provided the frame covers all accounts and selection was genuinely random.
+Three randomly selected parcels take 2, 5 and 8 days to arrive. Estimate the population's average delivery time.
 
-**3. Sampling uncertainty.** A finite population has N=500 units. An SRS without replacement has n=50 and sample variance s²=25. The estimated variance of the mean is:
+**Data:** (x_1=2), (x_2=5), (x_3=8), and (n=3).
+
+**Method:** Use the sample mean because the question asks for an average and the three parcels were selected randomly.
+
 \[
-\widehat{Var}(\bar{x})=(1-n/N)s^2/n
-=(1-50/500)25/50=0.9\times0.5=0.45
+\bar{x}=\frac{\sum x_i}{n}
 \]
-The standard error is √0.45≈0.671 units. It describes variation of sample means, not variation among individual units.
 
-The factor √(1−n/N) is the **finite-population correction (FPC)**. As the sample takes a larger share of a finite population, less uncertainty remains. At n=N it becomes zero. Use it for SRS without replacement, not independent draws with replacement. Non-sampling errors remain even in a census.
+**Substitute and calculate:**
 
-## Choose carefully
+\[
+\bar{x}=\frac{2+5+8}{3}
+=\frac{15}{3}=5
+\]
 
-| Situation | Design | Main check |
+**Answer:** The estimated average is **5 days**.
+
+**Meaning:** The selected parcels took five days on average. This does not mean every parcel takes five days. Another valid random sample may produce a different estimate. The interpretation assumes the frame represents the parcel population we want to describe.
+
+### Worked example 2: estimate a business total
+
+A firm has (N=800) active accounts. A random sample of (n=40) accounts has an average monthly support cost of ₹350. Estimate the total monthly support cost.
+
+**Data:** (N=800), (n=40), and \(\bar{x}=₹350\).
+
+**Method:** First use the sample average as the estimated cost per account. Then multiply by the number of accounts.
+
+\[
+\widehat{T}=N\bar{x}
+\]
+
+**Substitute:**
+
+\[
+\widehat{T}=800\times350
+\]
+
+\[
+\widehat{T}=280,000
+\]
+
+**Answer:** Estimated monthly support cost is **₹280,000**.
+
+**Meaning:** If the sample is representative and the account frame is complete, the firm can plan around an estimated ₹2.8 lakh per month. This is not an exact bill. It is an estimate whose uncertainty depends on how much account costs vary and how the sample was selected.
+
+### Worked example 3: sampling variance and finite-population correction
+
+A finite population contains (N=500) units. An SRS without replacement selects (n=50). The sample variance is (s^2=25). Estimate the variance and standard error of the sample mean.
+
+**Why this method fits:** Units are sampled without replacement from a known finite population. Sampling a noticeable fraction of the population reduces uncertainty compared with independent draws from an unlimited population.
+
+For SRS without replacement, the estimated variance of the sample mean is:
+
+\[
+\widehat{Var}(\bar{x})=
+\left(1-\frac{n}{N}\right)\frac{s^2}{n}
+\]
+
+The symbols are: (n), sample size; (N), population size; and (s^2), sample variance. The factor \(1-n/N\) is the finite-population adjustment.
+
+**Substitute:**
+
+\[
+\widehat{Var}(\bar{x})=
+\left(1-\frac{50}{500}\right)\frac{25}{50}
+\]
+
+\[
+=(1-0.1)\times0.5
+=0.9\times0.5
+=0.45
+\]
+
+Standard error is the square root of the estimated variance:
+
+\[
+SE(\bar{x})=\sqrt{0.45}\approx0.671
+\]
+
+**Answer:** Estimated variance is **0.45 square units** and standard error is **about 0.671 units**.
+
+**Meaning:** Across repeated SRS samples of this size, sample means vary around the population mean. The standard error describes that variation. It is not the standard deviation of individual units. The calculation assumes SRS without replacement and uses the usual sample-variance estimate.
+
+## Why the finite-population correction works
+
+The finite-population correction (FPC) for a standard error is:
+
+\[
+FPC=\sqrt{1-\frac{n}{N}}
+\]
+
+When the sample is tiny compared with the population, (n/N) is close to zero and the correction is close to one. The reduction is small. When the sample is a large share of the population, the correction is smaller because fewer unobserved units remain. If (n=N), the correction is zero: the census has no sampling uncertainty.
+
+Use this correction for an appropriate without-replacement design. Do not apply it automatically to independent draws with replacement, clustered samples or a complex design. A design-specific variance formula may be needed.
+
+## How to choose and what can go wrong
+
+| Situation | Reasonable choice | Check before calculating |
 |---|---|---|
-| Complete list, distinct units | SRS without replacement | Every fixed-size sample is equally likely |
+| Complete list; distinct units | SRS without replacement | Every fixed-size sample has equal chance |
 | Independent repeated draws | SRS with replacement | Repeats are allowed |
-| Missing or outdated list | Repair frame first | Randomness cannot fix undercoverage |
-| Groups must all be represented | Consider stratification | Sample within each group |
+| Missing or outdated list | Repair the frame first | Randomness cannot fix undercoverage |
+| Every known group needs representation | Consider stratification | Sample within each group |
+| Units are widely spread out | Compare cluster or multistage designs | Travel savings may increase variance |
 
-Common errors: calling the first n records random; confusing standard error with standard deviation; using n instead of N for a population total; applying FPC to the wrong design; assuming a large sample removes bias. SRS is also not automatically cheap when units are geographically spread out.
+Common mistakes are calling the first (n) records random, confusing standard error with standard deviation, multiplying by (n) instead of (N) for a population total, and using the FPC for the wrong design. A large sample does not automatically remove bias. If the frame systematically excludes a group, collecting more observations from the same flawed frame can make a biased estimate look very precise.
+
+SRS is most useful when a reliable list exists and the selection process can genuinely be random. It may be operationally expensive when units are geographically scattered. In that situation, compare it with a stratified or cluster design rather than pretending the designs have the same variance.
 
 ## Independent practice with worked answers
 
-1. **What changes when sampling with replacement?** A unit can be selected again. Without replacement, all selected units are distinct.
-2. **Find the mean of 4, 7 and 10.** (4+7+10)/3=21/3=7.
-3. **N=600 and x̄=₹90. Estimate the total.** 600×90=₹54,000.
-4. **For N=100,n=25 find FPC.** √(1−25/100)=√0.75≈0.866.
-5. **Is selecting the first 20 names SRS?** No. The selection is fixed, so many possible samples have zero chance.
-6. **Does a census eliminate every error?** No. It removes sampling uncertainty but not coverage, nonresponse, recording or measurement error.
+1. **What changes when sampling with replacement?** A selected unit is returned and can be selected again. Without replacement, selected units cannot repeat.
+2. **Find the mean of 4, 7 and 10.** \((4+7+10)/3=21/3=7\).
+3. **A population has 600 accounts and the sample mean is ₹90. Estimate the total.** \(600\times90=₹54,000\).
+4. **For (N=100) and (n=25), find the FPC.** \(\sqrt{1-25/100}=\sqrt{0.75}\approx0.866\).
+5. **Is selecting the first 20 names from an alphabetic list SRS?** No. The selection is fixed; many possible samples have zero chance of selection.
+6. **Does a census eliminate every error?** No. It removes sampling uncertainty, but coverage, nonresponse, recording and measurement errors can remain.
 
-**Takeaway:** A useful sample needs a complete frame and a real random selection process. Match the uncertainty formula to the design.
+## Takeaway
+
+A useful sample needs a clearly defined population, a suitable frame and a real selection process. The sample mean estimates an average, multiplying it by (N) estimates a total, and the uncertainty formula must match the sampling design. Random selection is essential, but it is not a cure for a bad frame.

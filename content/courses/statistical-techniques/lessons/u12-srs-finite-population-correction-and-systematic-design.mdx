@@ -1,49 +1,156 @@
 # Systematic Sampling: Random Starts, Regular Steps and Periodicity
 
-A warehouse wants to inspect 40 items from a list of 800. Inspecting every twentieth item is easy. But if the list repeats a product pattern every twenty positions, the sample can be badly misleading. Systematic sampling is efficient only when the order of the frame is understood.
+A warehouse wants to inspect 40 items from a list of 800. Inspecting every twentieth item is easy to organise. But imagine that the list repeats a product pattern every twenty positions. The sample could then contain only one product type. Systematic sampling is useful because it spreads selections across an ordered list, but the order itself can create a hidden trap.
 
-## Learning outcomes
-You will calculate a sampling interval, select a valid random start, build linear and circular samples, estimate a mean and total, and recognise periodicity.
+## What you will learn
+
+You will calculate a sampling interval, choose a random start, construct a linear and circular sample, handle a non-integer interval, explain periodicity, and decide when systematic sampling is safer than simple random or stratified sampling.
 
 ## How the design works
-Systematic sampling chooses a random starting position, then takes every k-th unit. The interval is:
+
+**Systematic sampling** selects a random starting position and then takes every (k)-th unit in an ordered sampling frame. The interval is:
 
 \[
-k=N/n
+k=\frac{N}{n}
 \]
 
-N is the number of frame units and n is the desired sample size. When k is an integer, choose r randomly from 1 to k, then select r, r+k, r+2k and so on. A fixed start such as position 20 every time is not random sampling.
+Here (N) is the number of units in the frame and (n) is the desired sample size. If (k) is a whole number, choose a start (r) randomly from 1 through (k). Then select:
 
-## Three worked examples
+\[
+r,\ r+k,\ r+2k,\ldots,\ r+(n-1)k
+\]
 
-**1. Small list.** There are 20 books and we need 5. k=20/5=4. A random start r=3 gives 3, 7, 11, 15, 19. Each step adds four. The start is chosen from 1,2,3,4.
+The random start matters. Always selecting position 20 is not a random design. A valid random start gives the first interval a chance to be represented. After that, the regular spacing is fixed.
 
-**2. Service queue.** A queue has N=600 tickets and the review sample is n=30. k=600/30=20. If r=8, inspect positions 8, 28, 48, …, 588. This spreads checks through the queue. Before trusting it, inspect whether ticket types repeat in a cycle aligned with 20.
+Systematic sampling is not identical to SRS. In SRS, every possible fixed-size sample has the same chance. In a single-start systematic design, only a limited set of regularly spaced samples can occur. That difference matters when calculating uncertainty.
 
-**3. Estimate a total.** A frame has N=840 households. A systematic sample of n=70 produces total observed usage of 9,800 units. The sample mean is 9,800/70=140 units per household. The estimated population total is 840×140=117,600 units. This estimate relies on a valid design. Do not automatically use the SRS variance formula for a systematic sample; uncertainty depends on the systematic design and its assumptions.
+## Three fully worked examples
 
-## Linear, circular and non-integer cases
-A **linear** design stops when the next position exceeds N. A **circular** design treats the list as a loop and wraps to the beginning. The wrap rule must be explicit. For N=18,n=4, k=4.5 is not an integer. Silently rounding to 4 changes the design and may not produce the required sample size or equal inclusion probabilities. Use a documented algorithm and verify its selection probabilities.
+### Worked example 1: a small list
 
-## Periodicity and method choice
-**Periodicity** is a repeating pattern in the ordered frame. Suppose products repeat A,B,C,D and k=4. Every selected position has the same phase in the cycle. Depending on r, the sample may contain only A, only B, only C or only D. Random start changes which type is selected; it does not guarantee all types appear.
+There are 20 books and we need a sample of 5. Construct a linear systematic sample when the random start is 3.
 
-| Design | Advantage | Main risk |
-|---|---|---|
-| SRS | Clear equal-probability sample | Operationally cumbersome |
-| Systematic | Spreads units across an ordered list | Periodicity aligned with k |
-| Stratified | Samples every important group | Needs group information and correct weights |
-| Cluster | Can reduce travel/listing cost | Similarity within clusters can increase variance |
+**Data:** (N=20), (n=5), and (r=3).
 
-Use systematic sampling when the frame is reliable, order is useful and harmful periodicity is unlikely. Use stratification when every known group must be represented. A random start does not repair undercoverage or duplicates in a bad frame.
+**Step 1: calculate the interval.**
+
+\[
+k=\frac{N}{n}=\frac{20}{5}=4
+\]
+
+**Step 2: start at 3 and add 4 each time.**
+
+\[
+3,\ 3+4=7,\ 7+4=11,\ 11+4=15,\ 15+4=19
+\]
+
+**Answer:** Select positions **3, 7, 11, 15 and 19**.
+
+**Meaning:** The five selected books are spread across the list. The random start must be chosen from 1, 2, 3 or 4. If the start were fixed in advance, the design would lose this random element.
+
+### Worked example 2: inspect a service queue
+
+A service team has (N=600) completed tickets and wants to review (n=30). A random start of (r=8) is selected. Find the positions.
+
+**Step 1: calculate the interval.**
+
+\[
+k=\frac{600}{30}=20
+\]
+
+**Step 2: list the selections.**
+
+\[
+8,\ 28,\ 48,\ 68,\ldots,\ 588
+\]
+
+There are 30 positions because the first is (8) and each step adds 20. The last is:
+
+\[
+8+(30-1)\times20=8+580=588
+\]
+
+**Answer:** Review positions 8, 28, 48 and so on through 588.
+
+**Meaning:** The design spreads reviews across the ticket list. Before relying on the results, inspect whether tickets are sorted in a way that repeats every 20 positions, or whether a daily or shift pattern aligns with the interval. Spacing alone does not guarantee representativeness.
+
+### Worked example 3: estimate a population total
+
+A frame contains (N=840) households. A systematic sample of (n=70) produces total observed monthly water use of 9,800 litres. Estimate the population mean and total.
+
+**Step 1: calculate the sample mean.**
+
+\[
+\bar{x}=\frac{9,800}{70}=140
+\]
+
+The sample average is 140 litres per household.
+
+**Step 2: estimate the population total.**
+
+\[
+\widehat{T}=N\bar{x}=840\times140
+\]
+
+\[
+\widehat{T}=117,600
+\]
+
+**Answer:** Estimated mean is **140 litres per household** and estimated total is **117,600 litres**.
+
+**Meaning:** The sample suggests that the population uses about 117,600 litres for the stated period. This estimate relies on the systematic design and a suitable frame. Do not automatically attach the SRS variance formula: the variance of a systematic estimator depends on the ordering and the random-start design.
+
+## Linear, circular and non-integer intervals
+
+A **linear design** stops when the next position would exceed (N). A **circular design** treats the list as a loop: after position (N), counting continues from position 1. The rule must be stated because different circular procedures can produce different inclusion probabilities.
+
+When (N/n) is not an integer, the design needs extra care. For (N=18) and (n=4):
+
+\[
+k=\frac{18}{4}=4.5
+\]
+
+Silently rounding 4.5 to 4 is not harmless. It can select the wrong number of units or change selection probabilities. One documented approach uses a fractional interval and a specified rounding rule for each successive position. Another uses a circular systematic design with a carefully defined selection algorithm. In either case, verify the number of selected units and each unit's inclusion probability before claiming equal-probability sampling.
+
+## Periodicity: the main systematic-sampling risk
+
+**Periodicity** means a pattern repeats at regular positions in the ordered frame. Suppose products appear as A, B, C, D, A, B, C, D and so on. The cycle length is four. If the interval is (k=4), every selected position has the same phase in the cycle.
+
+A random start may select all A items, all B items, all C items or all D items. It does not guarantee a mixture. This can make the sample misleading if product type affects the measured outcome.
+
+A useful check is to compare the interval with known cycles in the list. Also inspect sorting by time, location, shift, supplier or category. If every group needs representation, stratified sampling may be safer: define groups first and select within every group.
+
+## Compare the designs
+
+| Design | How selection works | Useful when | Main risk |
+|---|---|---|---|
+| SRS | Randomly choose a fixed-size sample | A reliable list exists | Can be awkward to administer |
+| Systematic | Random start, then every (k)-th unit | An ordered list is available | Periodicity can align with (k) |
+| Stratified | Sample within every defined group | Each group needs representation | Requires group information and correct weights |
+| Cluster | Select some natural groups, then observe within them | Travel or listing cost is high | Similarity within clusters can increase variance |
+
+Use systematic sampling when the frame is reliable, its order is understood and a regular spread is useful. Prefer stratification when small but important groups must be represented. Use a cluster design when operational savings justify the extra variance and design-aware analysis.
+
+## Common mistakes and assumptions
+
+- **Fixed start:** selecting the same start every time removes the random-start protection.
+- **Ignoring order:** a neat interval can lock onto a repeating pattern.
+- **Rounding (k) without a rule:** this can change the sample size or inclusion probabilities.
+- **Using the SRS variance formula automatically:** one systematic sample does not provide the same independent selection structure as SRS.
+- **Confusing spread with randomness:** evenly spaced observations are not automatically representative.
+- **Ignoring frame defects:** a random start cannot repair missing, duplicated or outdated entries.
+
+A systematic sample is easiest to explain when the interval is an integer and the frame is well ordered without harmful cycles. More complex designs need an explicit algorithm and a variance method that matches it.
 
 ## Independent practice with worked answers
 
-1. **N=100,n=10. Find k.** k=100/10=10.
-2. **N=60,n=6,r=4. List the sample.** k=10; positions are 4,14,24,34,44,54.
-3. **Why is a fixed start unsafe?** It removes randomness; other possible starts can never occur.
-4. **A,B,C repeat and k=6. What happens?** Six is two cycles, so selected units retain the same phase and may all be one type.
-5. **N=500 and sample mean ₹800. Estimate total.** 500×800=₹400,000.
-6. **When prefer stratification?** When estimates are required for every region or category. Sample within each group rather than hoping a single interval represents small groups.
+1. **For (N=100) and (n=10), find the interval.** \(k=100/10=10\).
+2. **For (N=60), (n=6), and (r=4), list the sample.** (k=10); select 4, 14, 24, 34, 44 and 54.
+3. **Why is a fixed start unsafe?** Other possible starts can never occur, so the selection mechanism is not random.
+4. **A, B and C repeat, and (k=6). What is the risk?** Six is two full cycles. Each selected position has the same type, so the sample may contain only one type.
+5. **A population has 500 units and estimated mean ₹800. Estimate the total.** \(500\times800=₹400,000\).
+6. **When might stratification be better?** When separate results are needed for every region or category. Sample within each group rather than hoping one interval includes small groups.
 
-**Takeaway:** Systematic sampling combines one random start with regular spacing. Inspect the frame's order, define edge cases and match the variance calculation to the actual design.
+## Takeaway
+
+Systematic sampling combines one random start with regular spacing. Its convenience depends on a reliable frame and an order that does not hide harmful periodicity. Define the linear or circular rule, handle non-integer intervals explicitly, and use an uncertainty calculation that matches the actual design.
