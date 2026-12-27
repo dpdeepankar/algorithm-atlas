@@ -1,108 +1,201 @@
 # One-Sample and Two-Sample Tests for Means
 
-A team may compare average response time with a service target or compare two deployment strategies. The correct test depends on whether one or two groups are involved, whether the population standard deviation is known, and whether observations are paired.
+A team may compare average response time with a service target or compare two versions of an application. The arithmetic is not the first decision. First ask how many groups were measured, whether the observations are independent, and whether the population standard deviation is known. A test chosen for the wrong design can produce a precise-looking but invalid answer.
 
 ## What you will learn
 
-You will calculate one-sample z and t statistics, compare two independent means with Welch's method, recognise when a pooled method is justified, and distinguish paired from independent study designs.
+You will calculate one-sample z and t statistics, compare two independent means with Welch's method, recognise the stronger assumption behind a pooled test, and choose the method from the study design.
 
-## 1. One-sample z and t tests
+## 1. Start with the study design
 
-When population standard deviation σ is known:
+A **one-sample test** compares one population mean with a fixed reference value. A **two-sample test** compares means from two groups. The groups are **independent** when an observation in one group is not naturally paired with a particular observation in the other. They are **paired** when the same person, device or unit is measured twice, or when units are deliberately matched.
 
-\[
-z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}
-\]
+The standard error measures the typical sampling variation of an estimator. It is not the standard deviation of individual observations. A smaller standard error means sample means tend to vary less from sample to sample under the model.
 
-When σ is unknown, use sample standard deviation s:
+## 2. One-sample z test
 
-\[
-t=\frac{\bar x-\mu_0}{s/\sqrt n},\qquad df=n-1
-\]
+When the population standard deviation \\(\\sigma\\) is known, compare the sample mean with the hypothesised mean \\(\\mu_0\\):
 
-Here x̄ is the sample mean, μ₀ is the hypothesised mean, n is sample size, and df means degrees of freedom. The classical exact small-sample t procedure assumes independent observations from a normal population.
+\\[
+z=\\frac{\\bar{x}-\\mu_0}{\\sigma/\\sqrt n}
+\\]
 
-## 2. Two independent samples
+The symbols are: \\(\\bar{x}\\), sample mean in the original measurement units; \\(\\mu_0\\), reference population mean; \\(\\sigma\\), known population standard deviation; and (n), number of independent observations. The denominator is the standard error of the sample mean. The numerator is the observed difference. Dividing expresses that difference in standard-error units.
 
-For two independent groups, compare x̄₁ − x̄₂. If population variances are known, the standard error uses both variances. When variances are unknown, Welch's t test is a common default when equal variances cannot be assumed:
+A z test is also used in some large-sample settings with an estimated standard deviation, but the justification and approximation must be stated. Do not call \\(\\sigma\\) known merely because a sample standard deviation is available.
 
-\[
-t=\frac{(\bar x_1-\bar x_2)-\Delta_0}{\sqrt{s_1^2/n_1+s_2^2/n_2}}
-\]
+## 3. One-sample t test
 
-Δ₀ is the hypothesised difference, usually zero. Welch's degrees of freedom are generally non-integer and should be calculated using the Welch-Satterthwaite formula or statistical software. A pooled t test assumes equal population variances and should not be used automatically.
+Usually the population standard deviation is not known. Estimate it with the sample standard deviation (s):
 
-## 3. Worked examples
+\\[
+t=\\frac{\\bar{x}-\\mu_0}{s/\\sqrt n},\\qquad df=n-1
+\\]
 
-### Example 1: One-sample z test
+The t distribution has heavier tails than the standard normal distribution, especially for small samples. This accounts for the extra uncertainty from estimating the population spread. Degrees of freedom, (df), describe how much independent information remains after estimating a quantity. For the one-sample t test, one degree of freedom is used to estimate the sample mean, leaving (n-1).
 
-A random sample of 100 requests has mean response time 52 ms. The known population standard deviation is 10 ms. Test H₀: μ = 50 against a two-sided alternative.
+For an exact small-sample t procedure, observations should be independent and the population should be approximately normal. With larger samples, the sample mean can often be approximately normal under less restrictive population shapes, but strong skew, extreme outliers or dependence still require attention.
 
-1. Standard error = 10/√100 = 1 ms.
-2. z = (52 − 50)/1 = 2.
-3. The two-sided standard normal p-value is approximately 0.0455.
-4. At α = 0.05, reject H₀.
+## 4. Two independent means: Welch's t test
 
-**Meaning:** The data provide evidence that the population mean differs from 50 ms. The estimated difference is 2 ms; whether it matters operationally is a separate question.
+When two groups are independent and their population variances are unknown, Welch's test is a robust default that does not require equal variances:
 
-### Example 2: One-sample t test
+\\[
+t=\\frac{(\\bar{x}_1-\\bar{x}_2)-\\Delta_0}
+{\\sqrt{s_1^2/n_1+s_2^2/n_2}}
+\\]
 
-A sample of 25 transactions has mean value 104 and sample standard deviation 10. Test H₀: μ = 100.
+Here \\(\\bar{x}_1\\) and \\(\\bar{x}_2\\) are the group sample means; (s_1,s_2) are sample standard deviations; (n_1,n_2) are sample sizes; and \\(\\Delta_0\\) is the hypothesised population mean difference, often zero. The denominator combines the uncertainty from both groups.
 
-1. Estimated standard error = 10/√25 = 10/5 = 2.
-2. t = (104 − 100)/2 = 2.
-3. Degrees of freedom = 25 − 1 = 24.
-4. Compare this statistic with the appropriate t distribution using the preselected tail and α.
+Welch's approximate degrees of freedom are:
 
-**Meaning:** The sample mean is two estimated standard errors above 100. A final decision needs the p-value or critical value and the specified alternative.
+\\[
+df=\\frac{(s_1^2/n_1+s_2^2/n_2)^2}
+{(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}
+\\]
 
-### Example 3: Welch's two-sample test
+This value is generally not an integer. Use it with the t distribution or a trusted statistical implementation. Do not replace it with (n_1+n_2-2); that is the pooled-test degrees-of-freedom formula.
 
-Group A has n₁ = 20, mean 78 and standard deviation 8. Group B has n₂ = 25, mean 72 and standard deviation 10. Test a zero difference.
+## 5. Pooled two-sample t test
 
-1. Standard error = √(8²/20 + 10²/25).
-2. = √(64/20 + 100/25) = √(3.2 + 4) = √7.2 ≈ 2.683.
-3. t = (78 − 72)/2.683 = 6/2.683 ≈ 2.237.
-4. Use Welch-Satterthwaite degrees of freedom, not n₁ + n₂ − 2.
+A pooled test assumes the two populations have the same variance. It combines the sample variances into one estimate:
 
-**Meaning:** The observed difference is 6 units and the test statistic is about 2.237. The decision depends on the correct Welch degrees of freedom, tail and significance level.
+\\[
+s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}
+\\]
 
-## 4. Paired or independent?
+Then:
 
-Use an independent two-sample test when each observation in one group is unrelated to observations in the other. Use a paired test when the same unit is measured twice, or when observations are deliberately matched. Calculate within-pair differences and test their mean. Treating paired measurements as independent discards useful information and gives the wrong standard error.
+\\[
+t=\\frac{(\\bar{x}_1-\\bar{x}_2)-\\Delta_0}
+{s_p\\sqrt{1/n_1+1/n_2}},\\qquad df=n_1+n_2-2
+\\]
 
-## 5. How to choose the method
+Use this only when equal population variances are defensible from the design and subject knowledge. Do not select it simply because a preliminary variance test is non-significant. Welch's test usually avoids the need to make this extra assumption.
 
-- One group, known σ: one-sample z.
-- One group, unknown σ: one-sample t.
-- Two unrelated groups, unequal or unknown variances: Welch's t.
-- Two unrelated groups with a defensible equal-variance assumption: pooled t.
-- Same units before and after, or matched pairs: paired t on differences.
+## 6. Three worked examples
 
-## 6. Common mistakes
+### Example 1: A small one-sample t calculation
 
-- Using z when σ is unknown without justification.
-- Using pooled t without an equal-variance assumption.
-- Treating paired data as independent.
-- Reversing group order and changing the sign of the difference.
-- Reporting a p-value without an effect estimate or uncertainty.
+A sample contains 16 independent readings. Its mean is 31 units and its standard deviation is 4 units. Test the reference mean of 30.
 
-## 7. Independent practice
+The population standard deviation is not supplied, so use t:
 
-1. Calculate a one-sample t statistic for n = 16, x̄ = 31, s = 4 and μ₀ = 30.
-2. Two separate groups of users are tested with different interfaces. Which design family is appropriate?
-3. The same users test both interfaces. Which design family is appropriate?
-4. Calculate the Welch standard error for s₁ = 6, n₁ = 18, s₂ = 9, n₂ = 27.
-5. Explain why a pooled t test needs an equal-variance assumption.
+\\[
+SE=\\frac{s}{\\sqrt n}=\\frac{4}{\\sqrt{16}}=\\frac{4}{4}=1
+\\]
+
+\\[
+t=\\frac{31-30}{1}=1,\\qquad df=16-1=15
+\\]
+
+**Answer and meaning:** The sample mean is one estimated standard error above the reference value. This is the test statistic, not the final decision. The tail and significance level must be specified before deciding whether the result is statistically significant.
+
+### Example 2: Compare two service teams
+
+Team A has (n_1=20), mean 78 minutes and standard deviation 8 minutes. Team B has (n_2=25), mean 72 minutes and standard deviation 10 minutes. Different workers belong to each team, so the groups are independent. Use Welch's test for a zero mean difference.
+
+First calculate the standard error:
+
+\\[
+SE=\\sqrt{\\frac{8^2}{20}+\\frac{10^2}{25}}
+=\\sqrt{\\frac{64}{20}+\\frac{100}{25}}
+=\\sqrt{3.2+4}=\\sqrt{7.2}\\approx2.683
+\\]
+
+The observed difference is (78-72=6) minutes. Therefore:
+
+\\[
+t=\\frac{6}{2.683}\\approx2.237
+\\]
+
+Welch degrees of freedom are:
+
+\\[
+df=\\frac{(3.2+4)^2}{3.2^2/19+4^2/24}
+=\\frac{51.84}{10.24/19+16/24}
+\\]
+
+\\[
+df\\approx\\frac{51.84}{0.5389+0.6667}
+=\\frac{51.84}{1.2056}\\approx43.0
+\\]
+
+For a two-sided 5% test, the critical t value at about 43 degrees of freedom is approximately 2.017. Since (|2.237|>2.017), reject the equal-means null at the 5% level.
+
+**Interpretation:** The sample provides evidence of a difference in mean service time. Team A's observed mean is 6 minutes higher. This does not prove the team assignment caused the difference; workload, shift and case mix may differ.
+
+### Example 3: A pooled test and its assumption
+
+Two independent production lines have (n_1=12), mean 101, standard deviation 4 and (n_2=12), mean 97, standard deviation 4. Assume equal population variances are justified by the process design. Test a zero mean difference.
+
+The pooled variance is:
+
+\\[
+s_p^2=\\frac{(12-1)4^2+(12-1)4^2}{12+12-2}
+=\\frac{11(16)+11(16)}{22}
+=\\frac{352}{22}=16
+\\]
+
+Thus (s_p=4). The standard error is:
+
+\\[
+SE=4\\sqrt{\\frac{1}{12}+\\frac{1}{12}}
+=4\\sqrt{\\frac{1}{6}}
+\\approx1.633
+\\]
+
+The statistic is:
+
+\\[
+t=\\frac{101-97}{1.633}\\approx2.449,\\qquad df=22
+\\]
+
+The two-sided 5% critical value is approximately 2.074. Since (2.449>2.074), reject the equal-means null.
+
+**Interpretation:** The observed difference is 4 units and is statistically significant under the stated equal-variance model. If equal variances were not defensible, use Welch's test instead. The equal sample sizes and equal observed standard deviations do not, by themselves, prove equal population variances.
+
+## 7. How to choose and when not to use these tests
+
+| Data situation | Method |
+|---|---|
+| One sample, known population spread | One-sample z |
+| One sample, unknown population spread | One-sample t |
+| Two unrelated groups, variances unknown | Welch's t |
+| Two unrelated groups, equal variances justified | Pooled t |
+| Same units measured twice | Paired t on differences |
+
+Do not use an independent-groups test for repeated measurements. Do not use a mean test on heavily skewed data with extreme outliers without examining whether a transformation, robust method or suitable non-parametric method is more appropriate. The observations must represent the intended population and the sampling design must support the standard error used.
+
+## 8. Common mistakes
+
+- Confusing the standard deviation of observations with the standard error of the mean.
+- Using the pooled degrees of freedom with Welch's statistic.
+- Treating paired observations as independent.
+- Forgetting to subtract the hypothesised difference \\(\\Delta_0\\).
+- Reporting only a p-value and omitting the estimated difference and its units.
+- Assuming statistical significance proves a causal effect.
+
+## 9. Independent practice
+
+1. For (n=25), \\(\\bar{x}=54\\), (s=10), and \\(\\mu_0=50\\), calculate the one-sample t statistic and degrees of freedom.
+2. A population standard deviation is known to be 12, a sample of 36 has mean 104, and the reference mean is 100. Calculate z.
+3. Two unrelated groups have (s_1=6,n_1=18,s_2=9,n_2=27). Calculate the Welch standard error.
+4. The same 15 customers rate a service before and after a change. Should the analysis use an independent or paired design? Explain.
+5. Why does a pooled test need an equal-variance assumption?
+6. Two samples have means 42 and 39. Explain why the difference alone cannot establish significance.
+7. Name two reasons a mean-based test may be misleading even when its arithmetic is correct.
 
 ### Worked answer checks
 
-1. SE = 4/√16 = 1. t = (31 − 30)/1 = 1; df = 15.
-2. Independent two-sample design, because different users are in each group. Welch's test is a reasonable default if variances are not assumed equal.
-3. Paired design, because the same users contribute both measurements. Calculate each user's difference and test the mean difference.
-4. SE = √(6²/18 + 9²/27) = √(36/18 + 81/27) = √(2 + 3) = √5 ≈ 2.236.
-5. The pooled method combines sample variances into one estimate of a common population variance. If population variances differ, that pooled standard error and reference distribution may be wrong.
+1. (SE=10/5=2). (t=(54-50)/2=2). (df=25-1=24).
+2. (SE=12/\\sqrt{36}=12/6=2). (z=(104-100)/2=2).
+3. (SE=\\sqrt{36/18+81/27}=\\sqrt{2+3}=\\sqrt5\\approx2.236).
+4. Paired. Each customer supplies both measurements, so calculate 15 within-customer differences and analyse their mean.
+5. It combines both sample variances as estimates of one common population variance. If the population variances differ, the pooled standard error and reference distribution may be inappropriate.
+6. The uncertainty depends on sample sizes, variability, dependence and the test direction. A difference of 3 can be precise in a large stable sample or noisy in a small variable sample.
+7. The sample may be biased or non-representative; observations may be dependent; extreme outliers or a strongly skewed population may make the assumed reference distribution unreliable.
 
 ## Key takeaway
 
-The design determines the test. Identify one group, two independent groups or paired measurements first; then choose z, t, Welch or pooled methods based on variance information and assumptions.
+Identify the design before choosing a formula. One group, two independent groups and paired measurements are different problems. Use Welch by default for two independent means unless equal population variances are genuinely justified.
