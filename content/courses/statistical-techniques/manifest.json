@@ -172,7 +172,7 @@
       "domainId": "stat-domain-inference",
       "slug": "unit-07-chi-square-categorical-data",
       "title": "Unit 7: Chi-Square Tests for Categorical Data",
-      "description": "This unit uses chi-square methods to analyse categorical counts. You will compare observed counts with expected counts under a specified model, first for one variable using goodness-of-fit and then for two variables using a test of independence. You will calculate expected counts from probabilities or table margins, derive degrees of freedom, and interpret the test statistic without confusing association with causation. The unit also explains the independence and expected-count conditions behind the approximation and when an exact method is safer.",
+      "description": "This unit develops two distinct chi-square questions. First, goodness-of-fit compares one categorical variable with a specified probability model, including the adjustment needed when model parameters are estimated. Next, independence tests compare two categorical variables through a contingency table and its margins. You will calculate observed and expected counts, cell contributions, degrees of freedom and test decisions; inspect which cells drive a discrepancy; and check independence, sparse-count and sampling-design conditions. A significant result indicates evidence against the stated model or independence, not proof of causation.",
       "sequence": 7,
       "level": "Core",
       "topicLabels": [
@@ -479,11 +479,11 @@
       "domainId": "stat-domain-inference",
       "moduleId": "stat-module-07",
       "slug": "u07-chi-square-categorical-data",
-      "title": "Chi-Square Tests for Categorical Data",
-      "summary": "Chi-square tests compare observed counts O with expected counts E.",
+      "title": "Chi-Square Goodness-of-Fit Tests",
+      "summary": "Compare one categorical variable with specified probabilities, calculate expected counts and degrees of freedom, and assess whether a fitted model is adequate.",
       "sequence": 1,
       "difficulty": "Intermediate",
-      "estimatedMinutes": 50,
+      "estimatedMinutes": 70,
       "conceptIds": [
         "stat-u07-c01",
         "stat-u07-c02",
@@ -1086,19 +1086,18 @@
       "domainId": "stat-domain-inference",
       "moduleId": "stat-module-07",
       "slug": "u07-goodness-of-fit-and-independence",
-      "title": "Goodness-of-Fit and Independence Tests",
-      "summary": "Calculate expected counts, chi-square contributions and degrees of freedom for categorical data.",
+      "title": "Chi-Square Tests of Independence",
+      "summary": "Build expected-count tables from row and column margins, calculate the independence statistic, inspect cell contributions and interpret association without claiming causation.",
       "sequence": 2,
       "difficulty": "Intermediate",
-      "estimatedMinutes": 60,
+      "estimatedMinutes": 75,
       "conceptIds": [
         "stat-u07-c01",
         "stat-u07-c02",
         "stat-u07-c03"
       ],
       "prerequisiteLessonIds": [
-        "stat-lesson-u07",
-        "stat-lesson-u06-paired-variance"
+        "stat-lesson-u07"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u07-goodness-of-fit-and-independence.mdx",
       "status": "published"

@@ -1,50 +1,51 @@
-# Goodness-of-Fit and Independence Tests
+# Chi-Square Tests of Independence: Reading Contingency Tables
 
-A retailer may ask whether customers choose four payment methods in the proportions expected by a business model. It may also ask whether payment preference is related to customer group. Both questions use categorical counts, but they need different chi-square tests.
+A retailer records both customer group and preferred payment method. It wants to know whether payment preference differs by group. This is not the same question as checking whether one variable follows a fixed list of probabilities. A test of independence examines whether two categorical variables are associated.
 
 ## What you will learn
 
-You will calculate goodness-of-fit and independence statistics, build expected-count tables, calculate degrees of freedom, interpret test decisions, and identify when sparse data require a different method.
+You will build and read a contingency table, calculate expected cell counts, calculate a chi-square statistic and degrees of freedom, interpret association without claiming causation, and choose an exact method when a table is sparse.
 
-## 1. Goodness-of-fit: one categorical variable
+## 1. What independence means
 
-Use a goodness-of-fit test when one categorical variable is compared with a specified distribution. The null hypothesis says the category probabilities match the model. If category i has probability pᵢ and there are n observations, expected count Eᵢ = npᵢ.
+Two categorical variables are **independent** when knowing the category of one does not change the probabilities of the categories of the other. For example, if payment preference is independent of customer group, each group should have the same payment proportions in the population.
 
-The statistic is:
+A **contingency table** displays counts for combinations of categories. Rows represent categories of one variable and columns represent categories of the other. Each observation contributes to exactly one cell.
 
-\[
-\chi^2=\sum_{i=1}^{k}\frac{(O_i-E_i)^2}{E_i}
-\]
+The null hypothesis says the two variables are independent. The alternative says they are associated. Association means the category pattern differs; it does not tell us why.
 
-Oᵢ is the observed count and Eᵢ is the expected count. If there are k categories and no parameters are estimated from the sample, df = k − 1. Subtract the number of estimated parameters when the test's model requires it.
+## 2. Expected counts under independence
 
-## 2. Independence: two categorical variables
-
-Use an independence test when two categorical variables are recorded for the same observational units. Put observed counts into an r by c table. Under the null hypothesis of independence:
+Suppose a cell is in row i and column j. If the variables are independent, its expected count is:
 
 \[
 E_{ij}=\frac{(\text{row total}_i)(\text{column total}_j)}{n}
 \]
 
-Degrees of freedom are (r − 1)(c − 1). Calculate every expected cell count from the margins, then sum (O − E)²/E over all cells.
+The row total tells how many observations are in that row. The column total tells how many are in that column. n is the grand total. This formula allocates the row's share across columns according to the overall column proportions.
 
-## 3. Worked examples
+After calculating every expected cell, use:
 
-### Example 1: Goodness-of-fit for a die
+\[
+\chi^2=\sum_{i=1}^{r}\sum_{j=1}^{c}
+\frac{(O_{ij}-E_{ij})^2}{E_{ij}}
+\]
 
-A die is rolled 120 times. Observed counts are 14, 18, 22, 16, 25 and 25. Test the fair-die model by calculating the statistic.
+Here O_ij is the observed cell count, E_ij is its expected count under independence, r is the number of rows and c is the number of columns.
 
-1. Under fairness, each expected count is 120/6 = 20.
-2. Contributions for the six faces are: 36/20 = 1.80; 4/20 = 0.20; 4/20 = 0.20; 16/20 = 0.80; 25/20 = 1.25; 25/20 = 1.25.
-3. Total χ² = 1.80 + 0.20 + 0.20 + 0.80 + 1.25 + 1.25 = 5.50.
-4. Degrees of freedom = 6 − 1 = 5.
-5. At 5% significance, the upper-tail critical value for 5 degrees of freedom is about 11.07. Since 5.50 is smaller, fail to reject the fair-die model.
+Degrees of freedom are:
 
-**Meaning:** The data do not provide sufficient evidence against fairness at the 5% level. This is not proof that the die is fair.
+\[
+df=(r-1)(c-1)
+\]
 
-### Example 2: Independence in a 2 by 2 table
+The row and column totals constrain the table. Once the margins are fixed, only (r−1)(c−1) cell counts can vary freely.
 
-A survey records the following preferences:
+## 3. Three worked examples
+
+### Example 1: A tiny 2 by 2 table
+
+A survey records 100 customers:
 
 | | Prefer A | Prefer B | Total |
 |---|---:|---:|---:|
@@ -52,67 +53,131 @@ A survey records the following preferences:
 | Group 2 | 20 | 30 | 50 |
 | Total | 50 | 50 | 100 |
 
-Calculate the expected counts and chi-square statistic.
+Under independence, the expected count in Group 1 and Prefer A is:
 
-1. Each expected cell = (row total × column total)/grand total = (50 × 50)/100 = 25.
-2. The four contributions are (30 − 25)²/25 = 1; (20 − 25)²/25 = 1; (20 − 25)²/25 = 1; (30 − 25)²/25 = 1.
-3. χ² = 1 + 1 + 1 + 1 = 4.
-4. Degrees of freedom = (2 − 1)(2 − 1) = 1.
-5. The 5% critical value for 1 degree of freedom is about 3.841. Since 4 is greater, reject independence at 5%.
+\[
+E=\frac{50\times50}{100}=25
+\]
 
-**Meaning:** The sample provides evidence of an association between group and preference. It does not show that group membership causes the preference.
+All four expected counts are 25 because every row and column total is 50. Each cell contributes (5²/25)=1, whether the difference is +5 or −5. Therefore χ²=1+1+1+1=4.
 
-### Example 3: Sparse expected counts
+The degrees of freedom are (2−1)(2−1)=1. The 5% critical value is 3.841. Since 4 is greater, reject independence at 5%.
 
-A table has 2 rows and 2 columns. The expected counts are 2, 8, 8 and 2. Is the usual chi-square approximation safe?
+**Meaning:** The sample provides evidence that group and preference are associated. It does not show that group membership causes a preference.
 
-1. The smallest expected count is 2.
-2. A common practical condition for the usual approximation is that expected counts are at least 5.
-3. Two cells fail that condition.
-4. Consider an exact method or combine categories only if the combination is meaningful and was not chosen merely to force significance.
+### Example 2: A business table with unequal margins
 
-**Meaning:** Do not rely blindly on the usual chi-square approximation for sparse data. A different method may be more defensible.
+A company records 100 users across three service tiers and two renewal choices:
 
-## 4. Assumptions and conditions
+| | Renew | Do not renew | Total |
+|---|---:|---:|---:|
+| Basic | 20 | 20 | 40 |
+| Plus | 25 | 10 | 35 |
+| Premium | 5 | 20 | 25 |
+| Total | 50 | 50 | 100 |
 
-Observational units should be independent. Each unit contributes to one category or one table cell. Categories should be mutually exclusive and collectively exhaustive for the question. Expected counts should generally be at least 5 for the usual approximation. Some references allow limited exceptions, but state the rule being applied. Clustered or repeated observations require methods that account for dependence.
+For Basic and Renew:
 
-## 5. Interpreting the result
+\[
+E=\frac{40\times50}{100}=20
+\]
 
-A significant goodness-of-fit test says the observed distribution is inconsistent with the specified category probabilities. It does not identify the cause. A significant independence test says the variables are associated. It does not establish causation. Inspect cell contributions or residuals to understand where discrepancies occur, and be cautious about multiple follow-up comparisons.
+For Plus and Renew:
 
-## 6. How to choose the test
+\[
+E=\frac{35\times50}{100}=17.5
+\]
 
-- One categorical variable versus a stated probability pattern: goodness-of-fit.
-- Two categorical variables measured on the same units: independence.
-- Small expected counts: consider an exact method.
-- Non-independent observations: account for the sampling design rather than applying the basic formula unchanged.
+The expected counts for each row are split equally because both column totals are 50. Thus expected rows are (20,20), (17.5,17.5) and (12.5,12.5).
 
-## 7. Common mistakes
+The six contributions are:
 
-- Using percentages instead of observed counts.
-- Forgetting to calculate each expected cell from margins.
-- Using the wrong degrees of freedom.
-- Claiming causation from an independence test.
-- Combining categories after seeing the result without a substantive reason.
-- Treating failure to reject as proof of a perfect fit or independence.
+- Basic: 0 and 0.
+- Plus: (25−17.5)²/17.5=56.25/17.5≈3.214, and (10−17.5)²/17.5≈3.214.
+- Premium: (5−12.5)²/12.5=56.25/12.5=4.5, and (20−12.5)²/12.5=4.5.
 
-## 8. Independent practice
+So χ²≈15.429. Degrees of freedom are (3−1)(2−1)=2. The 5% critical value is 5.991, so reject independence.
 
-1. A four-category model has probabilities 0.1, 0.2, 0.3 and 0.4 with n = 200. Find expected counts and df.
-2. Explain why estimating one probability parameter changes goodness-of-fit degrees of freedom.
-3. For a 3 by 4 table, calculate degrees of freedom.
-4. A table has row total 40, column total 25 and grand total 100. Find the expected cell count.
-5. Explain why a significant independence test does not establish causation.
+**Meaning:** Renewal choice is associated with service tier in this sample. The table does not prove that tier causes renewal behaviour; customer age, contract type or usage could also matter.
+
+### Example 3: A larger table and cell contributions
+
+A survey records 100 respondents in three regions and three preferred channels:
+
+| | Web | Phone | In person | Total |
+|---|---:|---:|---:|---:|
+| North | 20 | 15 | 5 | 40 |
+| Central | 7 | 18 | 10 | 35 |
+| South | 3 | 7 | 15 | 25 |
+| Total | 30 | 40 | 30 | 100 |
+
+For North and Web:
+
+\[
+E=\frac{40\times30}{100}=12
+\]
+
+The expected table is:
+
+| | Web | Phone | In person |
+|---|---:|---:|---:|
+| North | 12 | 16 | 12 |
+| Central | 10.5 | 14 | 10.5 |
+| South | 7.5 | 10 | 7.5 |
+
+For North-Web, the contribution is (20−12)²/12=64/12≈5.333. For North-Phone it is (15−16)²/16=0.0625. Repeat this for all nine cells and add the results:
+
+\[
+\chi^2\approx22.9125
+\]
+
+Degrees of freedom are (3−1)(3−1)=4. The 5% critical value is about 9.488. Since 22.9125 is larger, reject independence. The p-value is approximately 0.00013.
+
+**Meaning:** The channel distribution differs across regions in this sample. The largest contribution is North-Web, so that cell is a major part of the discrepancy. A follow-up residual analysis can describe which cells differ most, but multiple comparisons need care.
+
+## 4. Assumptions and sparse tables
+
+The basic test assumes independent observational units, mutually exclusive categories and a suitable count-sampling process. A person should not be counted in several cells unless the analysis explicitly handles repeated or multiple responses. Clustered samples, household surveys and repeated measurements need methods that account for their design.
+
+Expected counts should generally be at least five for the standard approximation. If expected counts are sparse, consider Fisher's exact test for a 2 by 2 table or another suitable exact or simulation-based method. Do not combine categories unless the combination makes sense before inspecting the result.
+
+A continuity correction may be used in some 2 by 2 settings, but it is not a universal fix for sparse or dependent data.
+
+## 5. Association is not causation
+
+A significant test says that the observed table is difficult to explain under independence and the assumptions. It does not identify a causal mechanism. A third variable may influence both categories. Selection into the sample may also create an association. To claim causation, the study needs an appropriate design and additional reasoning.
+
+A non-significant test does not prove independence. It may reflect a small sample, noisy counts or a modest association that the study cannot detect.
+
+## 6. Common mistakes
+
+- Using the wrong row or column total in an expected count.
+- Using (r−1)+(c−1) instead of (r−1)(c−1) degrees of freedom.
+- Applying the test to repeated observations as if they were independent.
+- Treating association as proof of causation.
+- Looking only at the total statistic and ignoring which cells contribute.
+- Running many unplanned cell comparisons after a significant result.
+
+## 7. Independent practice
+
+1. A 2 by 3 table is analysed. Calculate degrees of freedom.
+2. A row total is 80, a column total is 30 and the grand total is 120. Find the expected cell count.
+3. In a 2 by 2 table, observed counts are 30, 20, 20 and 30, with all margins equal to 50. Calculate the chi-square statistic.
+4. Explain why a significant independence test does not prove causation.
+5. State a suitable alternative when a 2 by 2 table has very small expected counts.
+6. Explain why each person should normally contribute to one cell in the basic test.
+7. A 3 by 4 table has independent observations. Find its degrees of freedom.
 
 ### Worked answer checks
 
-1. Expected counts are 20, 40, 60 and 80. With no estimated parameters, df = 4 − 1 = 3.
-2. Estimating a parameter from the same data uses information that would otherwise be free to vary. The degrees of freedom are reduced by the number of estimated parameters.
-3. df = (3 − 1)(4 − 1) = 2 × 3 = 6.
-4. Expected count = (40 × 25)/100 = 10.
-5. The test measures association in observed categories. A third variable, selection process or reverse relationship may explain the association; the test alone does not establish cause.
+1. df=(2−1)(3−1)=2.
+2. E=(80×30)/120=20.
+3. Each expected count is 25. Each contribution is 25/25=1, so χ²=4 and df=1.
+4. A third variable, selection or reverse direction may explain the association. The test only evaluates the independence model.
+5. Fisher's exact test is a standard option for a 2 by 2 table; other exact methods may suit larger tables.
+6. The ordinary expected-count calculation assumes a defined set of independent observational units. Repeated contributions violate that simple model.
+7. df=(3−1)(4−1)=6.
 
 ## Key takeaway
 
-Goodness-of-fit checks one categorical distribution. Independence checks the relationship between two categorical variables. Both depend on correct expected counts, suitable degrees of freedom and independent observations.
+An independence test compares a contingency table with the counts expected if two categorical variables were unrelated. Calculate every expected cell from the margins, use (r−1)(c−1) degrees of freedom, and interpret association without claiming causation.

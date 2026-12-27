@@ -1,109 +1,178 @@
-# Chi-Square Tests for Categorical Data
+# Chi-Square Goodness-of-Fit: Comparing Counts with a Model
 
-A support team records each incident as a login issue, network issue or application issue. It wants to know whether the observed mix matches an expected pattern. Chi-square tests compare observed category counts with counts predicted by a model.
+A support team expects half of its incidents to be login problems, three tenths to be network problems and the rest to be application problems. The team records 200 incidents and wants to know whether the observed mix is reasonably consistent with that expectation. A chi-square goodness-of-fit test turns this question into a comparison between observed counts and counts predicted by a model.
 
 ## What you will learn
 
-You will explain the chi-square statistic, distinguish goodness-of-fit from independence tests, calculate expected counts and degrees of freedom, and check when the chi-square approximation is suitable.
+You will explain why the test uses counts, calculate expected frequencies and the chi-square statistic, choose degrees of freedom, interpret a result, and recognise when sparse categories or estimated model parameters change the analysis.
 
-## 1. The chi-square statistic
+## 1. Start with a model of category counts
 
-The chi-square statistic compares an observed count O with an expected count E:
+A **categorical variable** places each observation into a named group, such as payment method or incident type. An **observed count**, written O, is how many observations actually fall in a category. An **expected count**, written E, is how many would be expected on average if the proposed probability model were correct.
 
-\[
-\chi^2=\sum\frac{(O-E)^2}{E}
-\]
+A goodness-of-fit test asks whether one categorical variable follows a specified pattern of probabilities. Its null hypothesis states that the category probabilities match the proposed model. The alternative says that at least one probability differs.
 
-For each category or table cell, subtract expected from observed, square the difference, and divide by expected. Add the contributions. Squaring makes positive and negative differences contribute equally. Dividing by E scales the difference relative to the expected count.
-
-Use counts, not percentages or raw measurements. A large statistic means the observed counts are far from the null model relative to the expected counts.
-
-## 2. Goodness-of-fit
-
-A **goodness-of-fit test** compares one categorical variable with a specified probability distribution. If category i has expected probability pᵢ and the total sample size is n, its expected count is Eᵢ = npᵢ.
-
-If there are k categories and no parameters are estimated from the sample, degrees of freedom are k − 1. If m parameters are estimated from the same data, degrees of freedom are usually k − 1 − m.
-
-## 3. Test of independence
-
-An **independence test** asks whether two categorical variables are associated. Arrange observed counts in an r by c contingency table. Under independence, the expected count in a cell is:
+For category i, if the model assigns probability p_i and there are n independent observations:
 
 \[
-E_{ij}=\frac{(\text{row total})(\text{column total})}{\text{grand total}}
+E_i=np_i
 \]
 
-Degrees of freedom are (r − 1)(c − 1). The expected counts are calculated from the row and column totals, not chosen by guesswork.
+Here n is the total number of observations and p_i is the probability assigned to category i. The expected counts must add to n because the category probabilities add to one.
 
-## 4. Worked examples
+Use counts, not percentages. Percentages can be converted to counts, but the calculation needs the actual number of observations behind them. The ordinary test also assumes each observation contributes to one mutually exclusive category and that observations are independent.
 
-### Example 1: Expected counts for a die
+## 2. Why the chi-square formula works
 
-A fair die is rolled 60 times. Find the expected count for each face and the degrees of freedom.
+The statistic is:
 
-1. There are 6 equally likely faces, each with probability 1/6.
-2. Expected count per face = n × p = 60 × 1/6 = 10.
-3. The expected counts are 10, 10, 10, 10, 10 and 10.
-4. Degrees of freedom = k − 1 = 6 − 1 = 5.
+\[
+\chi^2=\sum_{i=1}^{k}\frac{(O_i-E_i)^2}{E_i}
+\]
 
-**Meaning:** Under the fair-die model, each face is expected to appear 10 times on average over 60 rolls. This is not a guarantee that every observed count will equal 10.
+For each category, subtract the expected count from the observed count. Squaring prevents positive and negative differences from cancelling. Dividing by E scales the discrepancy: a difference of five is more surprising when ten were expected than when one hundred were expected. Add the contributions from all categories.
 
-### Example 2: A small goodness-of-fit calculation
+A large statistic means the observed counts are far from the model relative to the expected counts. Under the null model and suitable conditions, the statistic is compared with a chi-square distribution.
 
-A die is rolled 60 times. Observed counts are 8, 9, 11, 12, 10 and 10. Under fairness, each expected count is 10. Calculate chi-square.
+## 3. Degrees of freedom
 
-1. Contributions are (8 − 10)²/10 = 4/10 = 0.4; (9 − 10)²/10 = 0.1; (11 − 10)²/10 = 0.1.
-2. The remaining contributions are (12 − 10)²/10 = 0.4; (10 − 10)²/10 = 0; (10 − 10)²/10 = 0.
-3. Add: χ² = 0.4 + 0.1 + 0.1 + 0.4 = 1.0.
-4. Degrees of freedom = 5.
+If there are k categories and all probabilities were specified before looking at the sample, the degrees of freedom are:
 
-**Meaning:** The statistic is 1.0. To decide whether the observed pattern is unusual, compare it with the chi-square reference distribution with 5 degrees of freedom at the chosen significance level.
+\[
+df=k-1
+\]
 
-### Example 3: Expected count in a contingency table
+The counts must add to n, so once k−1 counts are known, the last is fixed. If m independent model parameters are estimated from the same sample, the usual goodness-of-fit degrees of freedom become k−1−m. This adjustment is valid for the standard regular setting; the model and estimation method still need to justify the chi-square approximation.
 
-A survey records 60 customers in group A and 40 in group B. There are 50 customers who prefer service X and 50 who prefer service Y. Find the expected count for group A and service X under independence.
+## 4. Three worked examples
 
-1. Row total for group A = 60.
-2. Column total for service X = 50.
-3. Grand total = 100.
-4. Expected count = (60 × 50)/100 = 30.
+### Example 1: A tiny fair-die check
 
-**Meaning:** If group and service preference are independent, 30 customers are expected in this cell. The same calculation is repeated for every cell.
+A fair die is rolled 60 times. The observed counts for faces 1 to 6 are 8, 9, 11, 12, 10 and 10. Calculate the statistic.
 
-## 5. Assumptions and conditions
+A fair die gives each face probability 1/6. Therefore each expected count is:
 
-Observations should be independent. Categories must be mutually exclusive, so one unit belongs to one category or one cell. The categories should cover the possible responses relevant to the question. Expected counts should generally be large enough for the chi-square approximation; a common practical rule is at least 5 in each cell. Sparse tables may need an exact method or a justified category combination.
+\[
+E=60\times\frac16=10
+\]
 
-A significant independence test is evidence of association, not proof of causation. A significant goodness-of-fit test is evidence that the specified distribution does not fit adequately.
+The six contributions are:
 
-## 6. How to choose the test
+\[
+\frac{(8-10)^2}{10}=0.4,\quad
+\frac{(9-10)^2}{10}=0.1,\quad
+\frac{(11-10)^2}{10}=0.1
+\]
 
-Use goodness-of-fit when there is one categorical variable and a specified set of category probabilities. Use independence when two categorical variables are recorded for the same units and the question is whether they are associated. Do not use a chi-square count test for continuous measurements or confuse it with the chi-square test for a normal population variance.
+The remaining contributions are 0.4, 0 and 0. Add them:
 
-## 7. Common mistakes
+\[
+\chi^2=0.4+0.1+0.1+0.4=1.0
+\]
 
-- Using percentages instead of counts.
-- Calculating expected counts from the wrong totals.
-- Using k − 1 degrees of freedom for an independence table.
+There are six specified categories, so df=6−1=5. The 5% upper critical value is about 11.07. Since 1.0 is much smaller, do not reject the fair-die model.
+
+**Meaning:** These counts are not far from the fair-die pattern. The result does not prove the die is fair; it says this sample does not provide strong evidence against fairness.
+
+### Example 2: An everyday service mix
+
+A service team expects 50% login, 30% network and 20% application incidents. In 200 incidents it observes 112, 54 and 34.
+
+Expected counts:
+
+\[
+E_1=200(0.50)=100,\quad E_2=200(0.30)=60,\quad E_3=200(0.20)=40
+\]
+
+Calculate each contribution:
+
+\[
+\frac{(112-100)^2}{100}=\frac{144}{100}=1.44
+\]
+\[
+\frac{(54-60)^2}{60}=\frac{36}{60}=0.60
+\]
+\[
+\frac{(34-40)^2}{40}=\frac{36}{40}=0.90
+\]
+
+Thus:
+
+\[
+\chi^2=1.44+0.60+0.90=2.94
+\]
+
+The model probabilities were specified in advance and there are three categories, so df=2. The 5% critical value is 5.991. Since 2.94 is smaller, fail to reject the proposed mix at 5%.
+
+**Meaning:** The observed incident mix is not sufficiently different from the expected mix under this test. The login count is higher than expected, but one category's difference should not be treated as a separate confirmed finding without a planned follow-up analysis.
+
+### Example 3: A model parameter estimated from data
+
+A team models the number of incidents per time window with a Poisson distribution. It estimates the average rate from the same sample as 1.2 incidents per window. Across 100 windows, the observed counts grouped as 0, 1, 2 and 3 or more are 28, 40, 20 and 12.
+
+For a Poisson model with rate λ=1.2:
+
+\[
+P(X=0)=e^{-1.2}\approx0.3012
+\]
+\[
+P(X=1)=1.2e^{-1.2}\approx0.3614
+\]
+\[
+P(X=2)=\frac{1.2^2e^{-1.2}}{2}\approx0.2169
+\]
+
+The remaining probability is:
+
+\[
+P(X\ge3)=1-(0.3012+0.3614+0.2169)\approx0.1205
+\]
+
+Multiply each probability by 100. Expected counts are approximately 30.12, 36.14, 21.69 and 12.05. The contributions are approximately 0.149, 0.410, 0.132 and 0.0002. Their sum is:
+
+\[
+\chi^2\approx0.692
+\]
+
+There are four grouped categories and one estimated parameter, so df=4−1−1=2. The p-value is approximately 0.707.
+
+**Meaning:** The grouped counts are compatible with this fitted Poisson model. This conclusion relies on the Poisson assumptions and on the rate estimate being obtained in the usual way. Grouping categories must be decided sensibly; do not create groups after seeing which grouping gives the desired answer.
+
+## 5. When the approximation is appropriate
+
+Expected counts should generally be large enough for the chi-square approximation. A common classroom rule is that every expected count should be at least five. Some established procedures permit limited smaller counts, but the rule used must be stated. If expected counts are too small, use a suitable exact or simulation-based method, or combine categories only when the combined category has a real subject-matter meaning.
+
+Do not use this test for raw continuous measurements. Do not confuse goodness-of-fit for category counts with the chi-square test of a normal population variance: the formulas and assumptions are different.
+
+## 6. Common mistakes
+
+- Using observed percentages instead of counts.
+- Forgetting that expected counts are n times the model probabilities.
+- Using k−1 degrees of freedom after estimating model parameters.
 - Ignoring small expected counts.
-- Claiming that association proves causation.
-- Treating a non-significant result as proof of independence.
+- Treating a non-significant result as proof that the model is true.
+- Combining categories only to make expected counts larger.
 
-## 8. Independent practice
+## 7. Independent practice
 
-1. A model has four categories with probabilities 0.1, 0.2, 0.3 and 0.4. If n = 200, find expected counts.
-2. For the four-category fully specified model in question 1, find degrees of freedom.
-3. A 3 by 4 contingency table is analysed. Find degrees of freedom.
-4. A survey has row total 80, column total 30 and grand total 120. Find the expected cell count.
-5. Explain the difference between goodness-of-fit and independence tests.
+1. A four-category model has probabilities 0.1, 0.2, 0.3 and 0.4. For n=200, calculate the expected counts.
+2. A fair coin is tossed 100 times. Find the expected number of heads and tails.
+3. Observed counts are 18 and 32, while expected counts are 25 and 25. Calculate the chi-square statistic.
+4. A fully specified model has six categories. Find its goodness-of-fit degrees of freedom.
+5. A model has five categories and one parameter is estimated from the sample. Find the usual degrees of freedom.
+6. Explain why a large sample does not repair dependent observations.
+7. State one reason to use an exact method instead of the usual chi-square approximation.
 
 ### Worked answer checks
 
-1. Expected counts are 200(0.1) = 20, 200(0.2) = 40, 200(0.3) = 60 and 200(0.4) = 80.
-2. df = k − 1 = 4 − 1 = 3, because no parameters are estimated from the sample.
-3. df = (3 − 1)(4 − 1) = 2 × 3 = 6.
-4. Expected count = (80 × 30)/120 = 2,400/120 = 20.
-5. Goodness-of-fit compares one categorical variable with specified probabilities. Independence tests whether two categorical variables are associated.
+1. 20, 40, 60 and 80, found by multiplying 200 by each probability.
+2. Each probability is 0.5, so each expected count is 100(0.5)=50.
+3. (18−25)²/25+(32−25)²/25=49/25+49/25=3.92.
+4. df=6−1=5.
+5. df=5−1−1=3, assuming the standard fitted-model setting.
+6. Dependence changes the variability of the counts. The reference distribution no longer describes the statistic correctly just because n is large.
+7. One or more expected counts may be too small for the chi-square approximation to be reliable.
 
 ## Key takeaway
 
-Chi-square tests work with observed and expected counts. Decide whether the question concerns one variable's distribution or the relationship between two variables, then calculate expected counts and degrees of freedom from the correct model.
+A goodness-of-fit test compares observed category counts with counts predicted by a probability model. Calculate expected counts first, use the correct degrees of freedom, and check independence and expected-count conditions before interpreting the statistic.
