@@ -58,6 +58,18 @@ describe("Statistical Techniques Unit 7 chi-square teaching contract", () => {
     expect(independenceStatistic).toBeCloseTo(22.9125, 4);
   });
 
+  it("keeps source identity out of learner-facing lessons and preserves verified PYQ provenance", () => {
+    for (const name of files) {
+      const source = readLesson(name);
+      expect(source).not.toMatch(/IGNOU|BCS-040|source syllabus|semester/i);
+    }
+    const bank = JSON.parse(readFileSync(resolve(root, "question-bank.json"), "utf8"));
+    const unit = bank.units.find((entry: { unit: number }) => entry.unit === 7);
+    const juneQuestion = unit.questions.find((entry: { id: string }) => entry.id === "st-u07-q03");
+    expect(juneQuestion.origin).toBe("pyq-derived");
+    expect(juneQuestion.sourceRefs).toContainEqual({ paperId: "pyq-2026-jun", questionNumber: 9 });
+  });
+
   it("preserves published lesson identities and a real prerequisite sequence", () => {
     const manifest = JSON.parse(readFileSync(resolve(root, "manifest.json"), "utf8"));
     const first = manifest.lessons.find((entry: { id: string }) => entry.id === "stat-lesson-u07");
