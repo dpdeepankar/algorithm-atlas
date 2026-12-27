@@ -17,7 +17,7 @@ describe("Statistical Techniques Unit 13 teaching and mathematical contract", ()
       for (const heading of ["Learning outcomes", "Worked example", "Independent practice with worked answers", "Takeaway"]) {
         expect(source.toLowerCase(), name).toContain(heading.toLowerCase());
       }
-      expect((source.match(/Worked example [1-9]/gi) ?? []).length, name).toBeGreaterThanOrEqual(3);
+      expect((source.match(/^###\\s+(?:(?:Worked example)\\s+[1-9]|[1-9]\\.\\s+)/gim) ?? []).length, name).toBeGreaterThanOrEqual(3);
     }
   });
 
