@@ -101,4 +101,62 @@ Do not use (M/m) just because clusters exist. The simple expansion requires equa
 5. **When is (M/m) expansion suitable?** When (m) clusters are selected by equal-probability simple random sampling from (M) clusters and their totals are estimated compatibly.
 6. **If every district is included and households are sampled in each, are districts clusters?** They act as strata because every district contributes a sample.
 
-**Takeaway:** Identify the unit selected at each stage. The design determines the estimator and uncertainty calculation.
+
+## Worked example 4: unequal first-stage probabilities
+
+Suppose a population contains three large service regions. The survey design gives each region a known first-stage inclusion probability, and the estimated customer totals inside the selected regions are available.
+
+| Region | First-stage inclusion probability | Estimated region total |
+|---|---:|---:|
+| A | 0.50 | 100 |
+| B | 0.25 | 80 |
+| C | 0.20 | 120 |
+
+For an unequal-probability design, do not multiply the sum by a single expansion factor. Use the inverse-probability expansion for each selected region:
+
+\[
+\widehat T=\sum_{i\in s}\frac{\widehat t_i}{\pi_i}
+\]
+
+Here \(\widehat t_i\) is the estimated total for selected region \(i\), and \(\pi_i\) is that region's first-stage inclusion probability. Each ratio expands one sampled region according to its own chance of selection.
+
+Substitute the values one at a time:
+
+\[
+\widehat T=\frac{100}{0.50}+\frac{80}{0.25}+\frac{120}{0.20}
+\]
+
+\[
+=200+320+600=1,120
+\]
+
+The estimated population total is 1,120 customers. Region C contributes the largest expansion because its selection probability is smallest. This is an inverse-probability estimator; it is not interchangeable with the equal-probability \(M/m\) shortcut. The calculation assumes the stated probabilities are the correct inclusion probabilities for the units being expanded and that the within-region total estimates are valid under their second-stage designs.
+
+## A practical design checklist
+
+Before calculating an estimate, write down the selection path in order. For example:
+
+\[
+\text{regions}\rightarrow\text{branches}\rightarrow\text{customers}
+\]
+
+For each arrow, record the population list, the selection method, the number selected and the conditional inclusion probability. Then multiply conditional probabilities along the path for a sampled customer. Only after that should the base weight be calculated.
+
+A useful audit table is:
+
+| Stage | Unit selected | Probability to record |
+|---|---|---|
+| 1 | Region | Probability region is selected |
+| 2 | Branch within selected region | Conditional probability given the region |
+| 3 | Customer within selected branch | Conditional probability given the branch |
+
+If a stage is selected with certainty, its conditional probability is 1 and does not change the product. If the design uses sampling with replacement, be careful: the probability of at least one selection and the expected number of selections are different quantities. Use the probability definition required by the estimator rather than copying a without-replacement formula.
+
+## Independent-practice extension
+
+7. **Three selected clusters have estimated totals 90, 120 and 150. Their inclusion probabilities are 0.5, 0.4 and 0.25. Find the inverse-probability total estimate.** Calculate \(90/0.5+120/0.4+150/0.25=180+300+600=1,080\). The estimate is 1,080. Do not use one common expansion factor because the probabilities differ.
+
+8. **A stage is certain once the previous unit is selected. What probability enters the product?** Use 1 for that conditional stage. Multiplying by 1 leaves the earlier probability unchanged.
+
+**Takeaway:** The estimator must follow the actual selection design. Equal-probability cluster expansion uses one common factor; unequal probabilities require unit-specific inverse-probability expansion.
+
