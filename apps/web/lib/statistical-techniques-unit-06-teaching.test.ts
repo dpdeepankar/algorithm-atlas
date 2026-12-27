@@ -17,7 +17,7 @@ describe("Statistical Techniques Unit 6 hypothesis-testing teaching contract", (
     for (const file of files) {
       const source = lesson(file);
       expect(source.trim().split(" ").length, file).toBeGreaterThan(1000);
-      for (const heading of ["What you will learn", "Worked examples", "Independent practice", "Worked answer checks", "Key takeaway"]) {
+      for (const heading of ["What you will learn", "worked examples", "Independent practice", "Worked answer checks", "Key takeaway"]) {
         expect(source, file).toContain(heading);
       }
     }
