@@ -137,6 +137,39 @@ For the next quarter, the centred time value is 5:
 
 The model estimates 18 units. This is a trend estimate, not a seasonal forecast: no seasonal adjustment has been applied.
 
+## Worked example 4: calculate seasonal indices and adjust a value
+
+A service records demand in four seasons over three years. The seasonal averages are 90, 110, 130 and 110 units. The overall average of these four seasonal averages is:
+
+\[
+\bar Y=\frac{90+110+130+110}{4}=\frac{440}{4}=110.
+\]
+
+A simple seasonal index divides each seasonal average by the overall average:
+
+\[
+S_j=\frac{\text{average for season }j}{\text{overall average}}.
+\]
+
+The indices are:
+
+| Season | Seasonal average | Calculation | Index |
+|---|---:|---:|---:|
+| 1 | 90 | 90/110 | 0.818 |
+| 2 | 110 | 110/110 | 1.000 |
+| 3 | 130 | 130/110 | 1.182 |
+| 4 | 110 | 110/110 | 1.000 |
+
+The indices average approximately 1. A value above 1 indicates a season that is usually above the overall level; a value below 1 indicates a season usually below it.
+
+Suppose the underlying trend estimate for Season 3 is 150 units. The seasonally adjusted forecast is:
+
+\[
+150\times1.182=177.3\text{ units (approximately)}.
+\]
+
+This ratio method is a teaching illustration for a stable seasonal pattern. In a series with a changing trend, estimate seasonal effects using a suitable decomposition procedure, such as ratios to centred moving averages, rather than treating raw seasonal averages as if the trend were absent.
+
 ## Trend is not destiny: model checks and limitations
 
 Before extrapolating, plot the series and fitted trend. Look for curvature, abrupt level changes, changing seasonal amplitude and long runs of residuals on one side of the trend. A straight line can summarise a local pattern while being a poor long-range forecast.
