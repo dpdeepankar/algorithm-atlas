@@ -1,102 +1,131 @@
-# Tests of Significance
+# Choosing, Checking and Reporting Significance Tests
 
-A factory wants to know whether a new process has changed the average fill volume. A sample cannot prove the answer with certainty, but a significance test gives a controlled way to judge how surprising the sample would be under a reference claim.
+A statistical test is useful only when it matches the question and the way the data were collected. A mean comparison, a paired change and a comparison of categories are not interchangeable. This lesson is the decision guide: it connects the tests in this unit, checks their assumptions and shows how to report a result without claiming more than the data support.
 
 ## What you will learn
 
-You will explain the null and alternative hypotheses, choose a significance level and test direction, interpret a p-value, distinguish statistical from practical importance, and report a defensible conclusion.
+You will choose a test from the outcome and study design, check assumptions before trusting a p-value, connect tests with confidence intervals, distinguish effect size from statistical significance, and write a complete conclusion.
 
-## 1. The two hypotheses
+## 1. Start with the outcome and design
 
-The **null hypothesis** H₀ is the reference claim used to calculate what results would look like if there were no effect or difference of interest. The **alternative hypothesis** H₁ describes the departure we want to investigate.
+First identify what is measured.
 
-For a population mean μ and reference value μ₀:
-- Two-sided: H₀: μ = μ₀; H₁: μ ≠ μ₀.
-- Right-sided: H₀: μ ≤ μ₀; H₁: μ > μ₀.
-- Left-sided: H₀: μ ≥ μ₀; H₁: μ < μ₀.
+- A **quantitative outcome** is a number such as time, weight or cost. Questions about its average may use a mean test.
+- A **categorical outcome** places each unit into a group such as pass/fail or defect/no defect. Questions about counts or proportions need categorical methods, often covered by chi-square or proportion procedures.
+- **Independent groups** contain unrelated units. **Paired data** contain linked measurements from the same unit or matched units.
 
-Choose the direction from the research question before looking at the sample result. Changing the direction after seeing the data makes the false-positive risk larger than the stated level.
+Then identify the population quantity: a mean, proportion, variance or relationship. Only after that choose a test statistic and its reference distribution.
 
-## 2. Significance level and p-value
+## 2. A practical selection map
 
-The **significance level** α is chosen before the test. It is the maximum long-run probability of a Type I error under the model. Common choices include 0.05 and 0.01.
+| Question and design | Starting method | Main caution |
+|---|---|---|
+| One mean versus a target, population spread known | One-sample z | Known \\(\\sigma\\), independent observations |
+| One mean versus a target, spread estimated | One-sample t | Small-sample normality and outliers |
+| Two independent means, spread unknown | Welch t | Independent groups and suitable mean model |
+| Two independent means, equal variances justified | Pooled t | Equal population variance is required |
+| Before/after or matched mean change | Paired t | Analyse within-pair differences |
+| One normal population variance | Chi-square variance test | Strong normality assumption |
+| Two normal population variances | F test | Independent normal populations; outlier sensitivity |
+| Categorical counts | Chi-square methods or suitable proportion test | Expected counts, independence and sampling design |
 
-The **p-value** is the probability, assuming H₀ and the statistical model are correct, of getting a test statistic at least as extreme as the observed one in the direction or directions specified by H₁.
+This table is a starting point, not a substitute for checking assumptions. A large sample does not repair a biased sample, a missing group or repeated measurements treated as independent.
 
-Decision rule: reject H₀ when p ≤ α. Otherwise, fail to reject H₀. Failing to reject is not proof that H₀ is true.
+## 3. Three worked examples
 
-A p-value is not the probability that H₀ is true, not the probability that the result happened “by chance”, and not a measure of effect size.
+### Example 1: Select the design
 
-## 3. Worked examples
+A clinic records each patient's waiting time before and after introducing an appointment system. The outcome is numerical and each patient has two measurements.
 
-### Example 1: A basic decision
+1. The target is the average change in waiting time.
+2. The measurements are paired because the same patient is measured twice.
+3. Calculate each patient's after-minus-before difference.
+4. Use a paired t procedure if the differences and sampling assumptions are suitable.
 
-A test reports p = 0.032. The team selected α = 0.05 before collecting data. What is the decision?
+**Answer:** A paired mean test, not an independent two-sample test. The pairing accounts for stable differences between patients.
 
-1. Compare the p-value with α: 0.032 < 0.05.
-2. The p-value is at or below the threshold.
-3. Reject H₀ at the 5% significance level.
+### Example 2: A practical significance question
 
-**Meaning:** The data provide statistically significant evidence against the null model at the 5% level. This does not tell us whether the effect is large or useful.
+A service change reduces average handling time by 0.2 seconds in a very large sample. The test reports (p<0.001).
 
-### Example 2: A result that is not significant
+1. The p-value indicates that such a result would be very unusual under the null model and assumptions.
+2. The estimated effect is 0.2 seconds.
+3. Ask whether 0.2 seconds changes capacity, cost, user experience or risk.
+4. Consider the confidence interval to see the range of effects compatible with the data and method.
 
-A second test reports p = 0.08 with α = 0.05.
+**Answer:** The result is statistically significant, but practical importance is not established by the p-value. A tiny effect can be estimated very precisely in a huge sample.
 
-1. Compare: 0.08 > 0.05.
-2. The result does not cross the preselected rejection threshold.
-3. The correct decision is to fail to reject H₀.
+### Example 3: Confidence interval and test connection
 
-**Meaning:** The sample does not provide enough evidence to reject the null at the 5% level. It does not prove that the null is true or that the effect is zero.
+A two-sided test of a mean difference uses a 5% significance level. A compatible 95% confidence interval for the population difference is (1.2, 5.8) units.
 
-### Example 3: Statistical versus practical importance
+1. The null difference is zero.
+2. Zero is not inside the interval.
+3. For the matching two-sided procedure and assumptions, the 5% test rejects a zero difference.
+4. The interval also shows the estimated direction and plausible magnitude: the first population mean is higher by values between about 1.2 and 5.8 units under the method.
 
-A very large survey estimates that a new page layout reduces average load time by 0.02 seconds, with p = 0.001.
+**Answer:** The interval and test tell a consistent story. This equivalence applies when the interval and test use the same model, assumptions and two-sided confidence/significance levels. It does not imply that every value in the interval is equally likely.
 
-1. Since p = 0.001 is below α = 0.05, the result is statistically significant.
-2. The estimated reduction is only 0.02 seconds.
-3. The team must compare that change with user experience, operational cost and measurement uncertainty.
+## 4. Check assumptions before trusting the result
 
-**Meaning:** A small p-value can accompany a tiny effect. Statistical evidence and practical value are separate questions.
+An **assumption** is a condition the probability calculation relies on. Common checks include:
 
-## 4. Type I and Type II errors
+1. **Independence:** Are observations or sampling units independent in the way the model requires? Repeated measures and clusters can break this.
+2. **Sampling and selection:** Does the sample represent the target population? A test cannot remove selection bias simply by producing a small p-value.
+3. **Distribution shape:** For small-sample t procedures, inspect the outcome or paired differences for severe skew and outliers. Classical variance tests need normal populations.
+4. **Equal variance:** Only the pooled two-sample t test requires equal population variances. Welch's method does not.
+5. **Measurement quality:** Are units, timing and instruments comparable between groups? A systematic measurement change can look like a population effect.
 
-A Type I error occurs when we reject a true H₀. Its probability is controlled by α under the model. A Type II error occurs when we fail to reject a false H₀; its probability is β. **Power** is 1 − β, the probability of detecting a specified real effect under the assumptions.
+Use plots and subject knowledge as well as formal checks. A normality test with low power cannot certify normality, and a non-significant assumption test does not prove an assumption true.
 
-Power depends on effect size, sample size, variability, significance level and study design. Reducing α usually makes rejection harder and can reduce power if everything else stays the same.
+## 5. Effect size, uncertainty and significance
 
-## 5. One-tailed and two-tailed tests
+An **effect size** describes the magnitude of a difference or relationship. For a mean comparison, the raw difference in original units is often the clearest first measure. A standardised effect, such as a difference divided by a standard deviation, can help compare studies measured on different scales, but it is less directly meaningful to an operational audience.
 
-A one-tailed test investigates a difference in one preselected direction. A two-tailed test investigates a difference in either direction. Choose the tail from the real question, not from the sign of the observed result.
+A **confidence interval** communicates estimation uncertainty. If a 95% interval for a mean difference is (1.2, 5.8), the method would produce intervals covering the fixed true parameter in about 95% of repeated samples under its assumptions. It is not correct in the ordinary frequentist interpretation to say that this particular interval has a 95% probability of containing the fixed parameter.
 
-## 6. How to report a test
+Statistical significance asks whether the data are sufficiently inconsistent with a null model at a selected threshold. Practical significance asks whether the estimated magnitude matters in context. Report both.
 
-State the parameter and hypotheses, significance level, tail, test statistic, degrees of freedom if relevant, p-value or critical comparison, estimated effect and a contextual conclusion. Mention assumptions and limitations. Do not report only “significant” or “not significant”.
+## 6. How to write a defensible conclusion
 
-## 7. Common mistakes
+A complete report states:
 
-- Choosing a one-tailed test after seeing the data.
-- Treating p as the probability H₀ is true.
-- Saying “accept H₀” when the test is not significant.
-- Treating statistical significance as practical importance or proof of causation.
-- Omitting the effect estimate and assumptions.
+- The population parameter and hypotheses.
+- The study design and why the selected test matches it.
+- The significance level and whether the test is one- or two-sided.
+- The test statistic and degrees of freedom when relevant.
+- The p-value and decision.
+- The estimated effect in original units and a confidence interval where available.
+- Important assumptions, limitations and practical meaning.
+
+Prefer “the data provide evidence of a difference” to “the treatment definitely works.” Prefer “fail to reject the null” to “accept the null.” A test is not a proof machine.
+
+## 7. Common mistakes and when not to use a simple test
+
+Do not run many tests and report only the smallest p-value without addressing multiple comparisons. Do not treat a convenience sample as representative merely because its sample size is large. Do not use a mean test for a categorical count outcome. Do not use an independent test for paired data. Do not infer causation from an observational association without a credible causal design.
+
+If assumptions are badly violated, consider a transformation, robust or permutation method, a non-parametric alternative, a model for the outcome type, or a design-aware analysis. The alternative must still answer the original question and must be explained.
 
 ## 8. Independent practice
 
-1. Write two-sided hypotheses for a population mean claimed to be 100.
-2. A test gives p = 0.07 and α = 0.05. State the decision.
-3. A test gives p = 0.004 and α = 0.01. State the decision.
-4. Explain Type I and Type II errors in a quality-inspection process.
-5. Explain why a small p-value does not prove that an effect is important.
+1. The same 20 devices are measured before and after a firmware update. Which mean-test design fits?
+2. Two unrelated customer groups use two different interfaces. Which mean test is a reasonable default when population variances are unknown?
+3. A test has (p=0.004) at \\(\\alpha=0.01\\). State the decision without overstating it.
+4. A 95% confidence interval for a two-sided mean difference is ((-0.5,3.1)). Is zero excluded? What does that imply for the matching 5% test?
+5. A huge sample finds a statistically significant average gain of 0.01 seconds. Name two practical questions to ask.
+6. Explain why a non-significant normality test does not prove that the population is normal.
+7. Give four items that belong in a complete test report.
 
 ### Worked answer checks
 
-1. H₀: μ = 100; H₁: μ ≠ 100.
-2. Since 0.07 > 0.05, fail to reject H₀.
-3. Since 0.004 < 0.01, reject H₀ at the 1% level.
-4. Type I: reject the claim that the process meets the standard when it actually does. Type II: fail to detect a process that actually misses the standard.
-5. The p-value measures how incompatible the data are with the null model, not the size or value of the effect. A tiny effect can be detected with a very large sample.
+1. Paired t on the 20 within-device differences, if the difference distribution and design assumptions are suitable.
+2. Welch's independent two-sample t test. It does not require equal population variances.
+3. Since (0.004<0.01), reject the null at the 1% level. Report the effect and assumptions; do not claim the alternative is certainly true.
+4. Zero lies inside the interval. For the matching two-sided 5% test, the null difference is not rejected.
+5. Ask whether 0.01 seconds affects capacity or cost, and whether the improvement exceeds the cost or risk of implementation. Also inspect the confidence interval.
+6. A normality test may have too little power to detect departures, especially in a small sample. Use plots, context and the method's robustness.
+7. State the hypotheses, test and design, statistic and degrees of freedom, p-value, effect estimate, confidence interval, decision and assumptions. Any four of these are a start, but a defensible report should include the full set relevant to the method.
 
 ## Key takeaway
 
-A significance test compares data with a preselected null model. The p-value is conditional on that model, and the decision must be reported with effect size, assumptions and context.
+Choose the test from the outcome and study design, check the assumptions that create its reference distribution, and report effect size and uncertainty alongside the p-value. A correct calculation cannot rescue a poorly designed study.
