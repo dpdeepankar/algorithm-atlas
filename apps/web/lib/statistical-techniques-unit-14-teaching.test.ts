@@ -26,7 +26,7 @@ describe("Statistical Techniques Unit 14 teaching and mathematical contract", ()
   it("checks conditional stage probabilities and reciprocal base weights", () => {
     const probability = 0.4 * 0.5 * 0.2;
     expect(probability).toBeCloseTo(0.04, 12);
-    expect(1 / probability).toBe(25);
+    expect(1 / probability).toBeCloseTo(25, 12);
   });
 
   it("checks equal-probability cluster expansion and unequal-probability expansion", () => {
