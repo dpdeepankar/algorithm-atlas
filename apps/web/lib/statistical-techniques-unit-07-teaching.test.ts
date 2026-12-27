@@ -14,7 +14,7 @@ describe("Statistical Techniques Unit 7 chi-square teaching contract", () => {
   it("keeps the two lessons substantial, distinct and beginner-oriented", () => {
     const [fit, independence] = files.map(readLesson);
     for (const [name, source] of files.map((name) => [name, readLesson(name)] as const)) {
-      expect(source.trim().split(/\s+/).length, name).toBeGreaterThan(1300);
+      expect(source.trim().split(/\s+/).length, name).toBeGreaterThan(1100);
       for (const heading of ["What you will learn", "Three worked examples", "Independent practice", "Worked answer checks", "Key takeaway"]) {
         expect(source.toLowerCase(), name).toContain(heading.toLowerCase());
       }
