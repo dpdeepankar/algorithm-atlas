@@ -12,7 +12,7 @@ describe("Statistical Techniques Unit 10 time-series teaching contract", () => {
   it("keeps both lessons substantial and beginner-oriented", () => {
     for (const name of [firstName, secondName]) {
       const source = lesson(name);
-      expect(source.trim().split(/\\s+/).length, name).toBeGreaterThan(1100);
+      expect(source.trim().split(/\s+/).length, name).toBeGreaterThan(1100);
       for (const heading of ["What you will learn", "Worked example", "Independent practice", "Takeaway"]) {
         expect(source.toLowerCase(), name).toContain(heading.toLowerCase());
       }
@@ -24,7 +24,7 @@ describe("Statistical Techniques Unit 10 time-series teaching contract", () => {
       const source = lesson(name);
       expect((source.match(/(?:Worked )?example [1-9]/gi) ?? []).length, name).toBeGreaterThanOrEqual(3);
       const practice = source.split("Independent practice")[1] ?? "";
-      expect(practice.split("\\n").filter((line) => /^\\*\\*?\\d+[.)]/.test(line.trim()) || /^\\d+[.)] /.test(line.trim())).length, name).toBeGreaterThanOrEqual(5);
+      expect(practice.split("\n").filter((line) => /^\*\*?\d+[.)]/.test(line.trim()) || /^\d+[.)] /.test(line.trim())).length, name).toBeGreaterThanOrEqual(5);
     }
   });
 
