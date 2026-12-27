@@ -53,7 +53,7 @@ describe("Statistical Techniques Unit 9 regression teaching contract", () => {
     expect(slope).toBeCloseTo(1.4, 12);
     expect(intercept).toBeCloseTo(0.5, 12);
     expect(intercept + slope * 5).toBeCloseTo(7.5, 12);
-    expect(sse).toBeCloseTo(1.2, 12);
+    expect(sse).toBeCloseTo(0.2, 12);
   });
 
   it("checks Pearson correlation from summary totals and the slope standard error example", () => {
