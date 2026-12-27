@@ -1,108 +1,197 @@
-# Analysis of Variance: One-Way Classification
+# One-Way ANOVA: Comparing Several Population Means
 
-A company compares three training programmes by measuring each participant's productivity after training. It wants to know whether the population average productivity is the same across all programmes. One-way analysis of variance (ANOVA) tests this overall question.
+A service organisation compares the average time needed to complete a task under four training methods. Each method is used by a different group of people. The organisation needs one overall answer: do the population mean completion times all look equal, or is at least one different? One-way analysis of variance, usually called one-way ANOVA, is designed for this question.
+
+A **population** is the full group we want to understand. A **sample** is the smaller set of observations we collect. A **mean** is the arithmetic average. A **factor** is the group-defining category, such as training method, and a **level** is one category of that factor. In this example, the factor is training method and it has four levels.
 
 ## What you will learn
 
-You will explain the purpose of one-way ANOVA, state its hypotheses, separate between-group and within-group variation, calculate mean squares and an F statistic, and understand what a significant result does and does not tell you.
+You will be able to state the ANOVA hypotheses, explain the two sources of variation, understand why an F ratio is used, distinguish the omnibus test from pairwise comparisons, check the classical assumptions, and decide when a different method is safer.
 
-## 1. Why not run many t tests?
+## 1. Why not run every possible t test?
 
-A t test compares two means. If we compare many groups by running every possible pair of t tests, the chance of making at least one false-positive decision increases. ANOVA first asks one overall question: are all population means equal?
+A t test compares two population means. With four groups, there are six possible pairs. If we run many separate tests at the same 5% threshold, the chance of making at least one false-positive claim across the whole set can become greater than 5%. ANOVA first asks one overall question and controls that initial comparison as a single test.
 
-The null hypothesis is H₀: μ₁ = μ₂ = ... = μₖ. The alternative is that at least one population mean differs. A significant result does not mean every group differs from every other group.
+For k population means, the hypotheses are:
 
-## 2. Between-group and within-group variation
+\[
+H_0:\mu_1=\mu_2=\cdots=\mu_k
+\]
 
-The **grand mean** is the mean of all observations combined. **Between-group variation** measures how far group means are from the grand mean. **Within-group variation** measures how far individual observations are from their own group mean.
+\[
+H_1:\text{at least one population mean differs}
+\]
 
-Total variation is split into two parts:
+Here \(\mu_i\) is the true mean in group i and k is the number of groups. The alternative does **not** say that every mean differs. It says that the all-equal statement is not true.
+
+## 2. The mental model: signal between groups and noise inside groups
+
+Imagine each group as a small cluster of measurements.
+
+- **Between-group variation** asks how far the group averages sit from the overall average.
+- **Within-group variation** asks how spread out people or items are around their own group average.
+- **Total variation** is the spread of all observations around the overall average.
+
+If group averages are far apart while observations inside each group are tightly clustered, the evidence for different population means becomes stronger. If the group averages are close compared with the spread inside the groups, the differences may be ordinary sample noise.
+
+The sums of squares split total variation into two parts:
 
 \[
 SST=SSB+SSW
 \]
 
-SST is total sum of squares, SSB is between-group sum of squares, and SSW is within-group sum of squares. The mean squares divide sums of squares by their degrees of freedom:
+SST is the total sum of squares, SSB is the between-group sum of squares, and SSW is the within-group sum of squares. A **sum of squares** adds squared distances from a chosen average. Squaring prevents positive and negative deviations from cancelling and gives larger deviations more weight.
+
+The mean squares are:
 
 \[
-MSB=\frac{SSB}{k-1},\qquad MSW=\frac{SSW}{N-k}
+MSB=\frac{SSB}{k-1},\qquad
+MSW=\frac{SSW}{N-k}
 \]
 
-Here k is the number of groups and N is the total number of observations. The F statistic is:
+N is the total number of observations across all groups. The denominators are the corresponding degrees of freedom, which count how many independent pieces of information remain after the group or overall mean constraints are applied.
+
+The test statistic is:
 
 \[
 F=\frac{MSB}{MSW}
 \]
 
-A larger F means between-group variation is large relative to within-group variation.
+Under the classical null model, both mean squares estimate the same population error variance. Their ratio should therefore usually be near one. A much larger ratio is evidence against equal population means. The F distribution is used because the ratio of these two scaled variance estimates follows that reference distribution under the model assumptions.
 
-## 3. Worked examples
+## 3. Three worked examples
 
-### Example 1: State the hypotheses
+### Example 1: A tiny hypothesis question
 
-A study compares average battery life for four brands. State the hypotheses.
+A shop compares the mean checkout time for three queue layouts. Let the population means be \(\mu_A,\mu_B,\mu_C\).
 
-1. Let μ₁, μ₂, μ₃ and μ₄ be the four population mean battery lives.
-2. Null: H₀: μ₁ = μ₂ = μ₃ = μ₄.
-3. Alternative: H₁: at least one population mean differs.
+1. The question asks whether the average times are all equal.
+2. Write the null hypothesis: \(H_0:\mu_A=\mu_B=\mu_C\).
+3. Write the alternative: \(H_1:\) at least one of these means differs.
+4. This is one-way ANOVA because there is one categorical factor, queue layout, and one numerical outcome, checkout time.
 
-**Meaning:** The alternative does not say all four means differ. It says the all-equal claim is not true.
+**Interpretation:** ANOVA will first test the overall equality claim. It will not automatically tell us which two layouts differ. The observations must come from a suitable independent design.
 
-### Example 2: Calculate degrees of freedom
+### Example 2: A business comparison of variation
 
-A study compares k = 4 groups and has N = 28 observations. Find the between, within and total degrees of freedom.
+Three independent teams complete the same task. Their sample means are 18, 20 and 24 minutes. Each team has five observations. The within-group sum of squares is 60.
 
-1. Between-group df = k − 1 = 4 − 1 = 3.
-2. Within-group df = N − k = 28 − 4 = 24.
-3. Total df = N − 1 = 28 − 1 = 27.
-4. Check: 3 + 24 = 27.
+First find the grand mean. Equal group sizes make it the simple average:
 
-**Meaning:** The degrees of freedom reconcile. This is a useful check before completing an ANOVA table.
+\[
+\bar{x}=\frac{18+20+24}{3}=\frac{62}{3}=20.667
+\]
 
-### Example 3: Interpret an F statistic
+The between-group sum of squares is:
 
-An ANOVA produces MSB = 18 and MSW = 3. Calculate F and explain its meaning.
+\[
+SSB=\sum n_i(\bar{x}_i-\bar{x})^2
+\]
 
-1. F = MSB/MSW = 18/3 = 6.
-2. The between-group mean square is six times the within-group mean square.
-3. Compare F = 6 with the upper-tail F distribution using the correct degrees of freedom and preselected α.
+Each group has \(n_i=5\), so:
 
-**Meaning:** The statistic suggests that group means vary more than expected from within-group noise alone, but the decision requires the reference distribution. A significant F does not identify which groups differ.
+\[
+SSB=5[(18-20.667)^2+(20-20.667)^2+(24-20.667)^2]
+\]
 
-## 4. Assumptions
+\[
+=5[7.111+0.444+11.111]\approx93.333
+\]
 
-Classical one-way ANOVA assumes independent observations, approximately normal errors within each group, and equal population variances. The response should be quantitative and the factor categorical. Strong dependence, severe outliers or unequal variances can make the classical F test unreliable.
+There are k=3 groups and N=15 observations:
 
-For unequal variances, Welch ANOVA may be more appropriate. For severe non-normality or ordinal outcomes, a rank-based method may be considered, but it answers a different question.
+\[
+df_B=3-1=2,\qquad df_W=15-3=12
+\]
 
-## 5. What happens after a significant result?
+\[
+MSB=93.333/2=46.667,\qquad MSW=60/12=5
+\]
 
-The omnibus F test says at least one mean differs. To find which groups differ, use planned contrasts or a suitable multiple-comparison method such as Tukey's procedure. Avoid running many unadjusted pairwise t tests because they inflate the family-wise false-positive risk.
+\[
+F=46.667/5\approx9.333
+\]
+
+**Interpretation:** The estimated between-team variation is about 9.33 times the within-team variation. To make a formal decision, compare this value with the upper-tail F distribution with 2 and 12 degrees of freedom, using a significance level selected before looking at the result. A large F does not prove that the team caused the difference; the groups may differ in experience or workload.
+
+### Example 3: Unequal group sizes change the grand mean
+
+A training study has two groups. Group A has 5 people and a mean score of 10. Group B has 15 people and a mean score of 14.
+
+Do not average 10 and 14 directly. The groups contain different numbers of people.
+
+\[
+\text{Total}_A=5(10)=50
+\]
+
+\[
+\text{Total}_B=15(14)=210
+\]
+
+\[
+\bar{x}=\frac{50+210}{5+15}=\frac{260}{20}=13
+\]
+
+The simple average of the two group means would be 12, which is wrong for the combined sample because it gives the small group the same weight as the large group.
+
+**Interpretation:** The grand mean is a weighted average. In an unbalanced design, group size must be included when calculating between-group variation. This example also shows why a table of group means alone is not enough to reconstruct a complete ANOVA.
+
+## 4. Assumptions and when the classical F test is appropriate
+
+The classical one-way ANOVA relies on three main conditions.
+
+1. **Independence:** One observation should not determine another. Repeated measurements on the same person are not independent group observations. Clustered samples also need a design that accounts for clustering.
+2. **Approximately normal errors within each group:** This matters more when groups are small. Look for severe skew and influential outliers rather than treating a non-significant normality test as proof of normality.
+3. **Equal population variances:** The groups should have similar underlying spreads. Very unequal spreads, especially with unequal group sizes, can distort the classical F test.
+
+The response should be numerical and the factor should define independent groups. If variances are unequal, Welch's ANOVA is often safer. If observations are repeated on the same people, use a repeated-measures method or a model that represents the pairing. For strongly non-normal or ordinal outcomes, a rank-based method may be considered, but its target and assumptions differ.
+
+## 5. What a significant ANOVA does and does not say
+
+A significant omnibus F test provides evidence that not all population means are equal. It does not identify the differing pair. Use a planned contrast when a small number of comparisons were specified in advance, or a suitable multiple-comparison procedure such as Tukey's method when comparing all pairs.
+
+Repeated unadjusted t tests inflate the family-wise false-positive risk. A follow-up method controls that risk for the chosen family of comparisons.
+
+Also report an effect size. In a simple one-way ANOVA, eta squared is:
+
+\[
+\eta^2=\frac{SSB}{SST}
+\]
+
+It describes the share of observed total variation associated with group membership in this sample. It is not proof of causation and is not a substitute for a confidence interval or a significance test.
 
 ## 6. Common mistakes
 
-- Claiming that every group differs after a significant F.
-- Using N − k for between-group degrees of freedom.
-- Forgetting to divide sums of squares by degrees of freedom.
-- Ignoring unequal variances or dependence.
-- Treating statistical significance as practical importance.
+- Saying every pair differs after a significant overall F test.
+- Treating the alternative as “all means differ”.
+- Using the simple average of group means when group sizes differ.
+- Ignoring dependence, outliers or unequal variances.
+- Running many unadjusted pairwise tests.
+- Calling a statistically significant result practically important without considering its size and context.
+- Treating a non-significant result as proof that all population means are identical.
 
 ## 7. Independent practice
 
-1. State the null and alternative hypotheses for five groups.
-2. For k = 3 and N = 24, calculate all three degrees of freedom.
-3. If SSB = 40, SSW = 60, k = 3 and N = 18, calculate MSB, MSW and F.
-4. Explain why a significant omnibus F does not identify the differing pair.
-5. Name the three main assumptions of classical one-way ANOVA.
+Try each question before reading the answer checks.
+
+1. A study compares five population means. Write the null and alternative hypotheses.
+2. A study has k=4 groups and N=28 observations. Find between, within and total degrees of freedom.
+3. Explain why the F ratio compares between-group variation with within-group variation.
+4. Two groups have sizes 4 and 12 and means 8 and 14. Calculate the combined grand mean.
+5. A significant omnibus F is found for four groups. What additional analysis is needed to identify the differing pairs?
+6. Name the three classical one-way ANOVA assumptions.
+7. Explain why repeated measurements from the same person should not be treated as independent groups.
 
 ### Worked answer checks
 
-1. H₀: μ₁ = μ₂ = μ₃ = μ₄ = μ₅. H₁: at least one population mean differs.
-2. Between df = 3 − 1 = 2. Within df = 24 − 3 = 21. Total df = 24 − 1 = 23. Check: 2 + 21 = 23.
-3. MSB = 40/(3 − 1) = 20. MSW = 60/(18 − 3) = 60/15 = 4. F = 20/4 = 5.
-4. The F test compares all group means together. It detects evidence that not all are equal but does not specify which pair differs. A controlled follow-up procedure is needed.
-5. Independent observations, approximately normal errors within groups, and equal population variances.
+1. \(H_0:\mu_1=\mu_2=\mu_3=\mu_4=\mu_5\). \(H_1:\) at least one population mean differs.
+2. Between df = 4−1 = 3. Within df = 28−4 = 24. Total df = 28−1 = 27. Check: 3+24=27.
+3. Under the null, both mean squares estimate the same error variance. A much larger between-group mean square suggests group means are separated beyond ordinary within-group noise.
+4. Combined total = 4(8)+12(14)=32+168=200. Total n=16. Grand mean = 200/16 = 12.5.
+5. Use planned contrasts or a suitable multiplicity-adjusted post-hoc procedure, such as Tukey's method.
+6. Independent observations, approximately normal errors within groups, and equal population variances.
+7. Measurements from the same person are related. Ignoring that relationship can underestimate uncertainty and give an unreliable test.
 
 ## Key takeaway
 
-One-way ANOVA compares between-group variation with within-group variation. It tests the overall equality of means; follow-up comparisons are needed to identify specific differences.
+One-way ANOVA asks whether several population means are all equal by comparing between-group variation with within-group variation. The F ratio answers the overall question. Assumptions, effect size and controlled follow-up comparisons are needed for a defensible conclusion.

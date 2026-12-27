@@ -1,124 +1,302 @@
-# One-Way ANOVA: Model, Assumptions and Complete Calculation
+# One-Way ANOVA: Complete Calculations and Interpretation
 
-ANOVA compares several population means by asking whether the differences between group averages are large relative to the variation inside each group. This lesson builds the calculation from the raw observations so every part of the F statistic has a clear meaning.
+A one-way ANOVA table can look like a wall of abbreviations. It becomes manageable when every entry is tied to a simple question: how far are group averages from the grand average, how spread out are observations inside each group, and how large is the first amount compared with the second?
+
+This lesson works through the full calculation from raw observations and summary values. It also explains the checks that catch common arithmetic mistakes.
 
 ## What you will learn
 
-You will calculate the grand mean, between-group and within-group sums of squares, degrees of freedom, mean squares and F statistic. You will also check assumptions and choose an appropriate follow-up comparison.
+You will calculate group means, the weighted grand mean, between-group and within-group sums of squares, degrees of freedom, mean squares, the F statistic and eta squared. You will interpret the omnibus result and choose a suitable follow-up comparison.
 
-## 1. The model and hypotheses
+## 1. The model and notation
 
-A one-way ANOVA compares a quantitative response across groups defined by one categorical factor. The null hypothesis is H₀: μ₁ = μ₂ = ... = μₖ. The alternative is that at least one mean differs.
+Suppose there are k independent groups and N observations in total. Let \(x_{ij}\) be observation j in group i, \(n_i\) the size of group i, \(\bar{x}_i\) its mean, and \(\bar{x}\) the grand mean across all observations.
 
-A common model is:
-
-\[
-Y_{ij}=\mu+\tau_i+\epsilon_{ij}
-\]
-
-Yᵢⱼ is observation j in group i, μ is the overall mean, τᵢ is the effect of group i, and εᵢⱼ is the random error. The classical model assumes independent errors with mean zero and a common variance.
-
-## 2. Sums of squares
-
-Let nᵢ be the size of group i, x̄ᵢ its mean and x̄ the grand mean. Then:
+The grand mean is:
 
 \[
-SSB=\sum_i n_i(\bar x_i-\bar x)^2
+\bar{x}=\frac{\sum_i n_i\bar{x}_i}{N}
 \]
+
+The group sizes are weights. If every group has the same size, this reduces to the simple average of the group means.
+
+The between-group sum of squares is:
 
 \[
-SSW=\sum_i\sum_j(x_{ij}-\bar x_i)^2
+SSB=\sum_i n_i(\bar{x}_i-\bar{x})^2
 \]
 
-SST = SSB + SSW. Between-group sum of squares measures how far group means are from the grand mean. Within-group sum of squares measures the spread of observations around their own group means.
+The within-group sum of squares is:
 
-Degrees of freedom are k − 1 between groups, N − k within groups and N − 1 total. Divide each sum of squares by its degrees of freedom to obtain mean squares. F = MSB/MSW.
+\[
+SSW=\sum_i\sum_j(x_{ij}-\bar{x}_i)^2
+\]
 
-## 3. Worked examples
+The total sum of squares is:
 
-### Example 1: Complete calculation from three small groups
+\[
+SST=\sum_i\sum_j(x_{ij}-\bar{x})^2=SSB+SSW
+\]
 
-Three independent groups have observations:
+The identity is an important arithmetic check. Each observation's distance from the grand mean can be separated into its group's distance from the grand mean and its distance from its own group mean. When the squared distances are added, the cross-terms cancel.
+
+Degrees of freedom are:
+
+\[
+df_B=k-1,\quad df_W=N-k,\quad df_T=N-1
+\]
+
+Mean squares and the F statistic are:
+
+\[
+MSB=\frac{SSB}{k-1},\quad MSW=\frac{SSW}{N-k},\quad F=\frac{MSB}{MSW}
+\]
+
+## 2. Three worked examples
+
+### Example 1: A tiny complete calculation
+
+Three groups have observations:
+
 - A: 4, 5, 6
 - B: 5, 6, 7
 - C: 8, 9, 10
 
-Calculate the ANOVA components.
+**Step 1: Calculate group means.**
 
-1. Group means are A = 5, B = 6 and C = 9. Total of all observations is 60, so grand mean = 60/9 = 6.667.
-2. SSB = 3[(5 − 6.667)² + (6 − 6.667)² + (9 − 6.667)²].
-3. SSB = 3[2.778 + 0.444 + 5.444] ≈ 3 × 8.666 = 26.
-4. Within each group, squared deviations from its group mean are 1 + 0 + 1 = 2. Across three groups, SSW = 2 + 2 + 2 = 6.
-5. SST = SSB + SSW = 26 + 6 = 32.
-6. k = 3 and N = 9. Between df = 2; within df = 6; total df = 8.
-7. MSB = 26/2 = 13. MSW = 6/6 = 1. F = 13/1 = 13.
+\[
+\bar{x}_A=15/3=5,\quad \bar{x}_B=18/3=6,\quad \bar{x}_C=27/3=9
+\]
 
-**Meaning:** The between-group variation estimate is 13 times the within-group estimate. Compare F = 13 with the upper-tail F distribution with (2, 6) degrees of freedom at the selected significance level. A significant result means at least one mean differs, not that all pairs differ.
+The combined total is 60 and N=9:
 
-### Example 2: Complete an ANOVA table from summary values
+\[
+\bar{x}=60/9=6.667
+\]
 
-A study has k = 4 groups and N = 28 observations. SSB = 90 and SSW = 120. Complete the key table entries.
+**Step 2: Calculate between-group variation.**
 
-1. Between df = k − 1 = 3.
-2. Within df = N − k = 24.
-3. Total SS = 90 + 120 = 210; total df = 27.
-4. MSB = 90/3 = 30.
-5. MSW = 120/24 = 5.
-6. F = 30/5 = 6.
+\[
+SSB=3[(5-6.667)^2+(6-6.667)^2+(9-6.667)^2]
+\]
 
-**Meaning:** The ANOVA table reconciles: total sum of squares is 210 and total degrees of freedom are 27. The F statistic is 6; its p-value depends on F(3, 24).
+\[
+=3[2.778+0.444+5.444]\approx26
+\]
 
-### Example 3: Why group sizes matter
+**Step 3: Calculate within-group variation.**
 
-Two groups have means 10 and 14. Group A has 5 observations and group B has 15. Find the grand mean from these group summaries.
+Each group has deviations −1, 0 and 1 from its own mean. Its squared deviations add to 2. Therefore:
 
-1. Total for A = 5 × 10 = 50.
-2. Total for B = 15 × 14 = 210.
-3. Combined total = 50 + 210 = 260.
-4. Total sample size = 5 + 15 = 20.
-5. Grand mean = 260/20 = 13.
+\[
+SSW=2+2+2=6
+\]
 
-**Meaning:** The grand mean is a weighted average, not the simple average (10 + 14)/2 = 12. Unequal group sizes must be respected when calculating between-group variation.
+**Step 4: Reconcile the total.**
 
-## 4. Assumptions and diagnostics
+\[
+SST=SSB+SSW=26+6=32
+\]
 
-The classical one-way ANOVA assumes:
-1. Independent observations, including independence between groups.
-2. Approximately normal errors within each group, especially important for small samples.
-3. Equal population variances across groups.
+**Step 5: Calculate degrees of freedom and mean squares.**
 
-Inspect residual plots and group spreads. Strong heteroscedasticity may call for Welch ANOVA. Severe non-normality or ordinal responses may motivate a rank-based alternative with a different interpretation. A large sample does not automatically fix dependence or a biased design.
+\[
+df_B=3-1=2,\quad df_W=9-3=6,\quad df_T=9-1=8
+\]
 
-## 5. Follow-up comparisons
+\[
+MSB=26/2=13,\quad MSW=6/6=1
+\]
 
-A significant omnibus F says at least one population mean differs. It does not show which pair differs. Use a planned contrast or a multiple-comparison method such as Tukey's procedure. Do not run many unadjusted pairwise t tests because the family-wise false-positive risk increases.
+**Step 6: Calculate F.**
 
-Report group summaries, F statistic, numerator and denominator degrees of freedom, p-value, effect size and follow-up method.
+\[
+F=13/1=13
+\]
 
-## 6. Common mistakes
+**Interpretation:** Between-group variation is 13 times the within-group variation estimate. A formal decision still requires the F reference distribution with 2 and 6 degrees of freedom and a chosen significance level. Do not infer the result from the size of F alone.
 
-- Treating a significant F as proof that every group differs.
-- Dividing SSB or SSW by the wrong degrees of freedom.
-- Using an unweighted average when group sizes differ.
-- Ignoring unequal variances or dependence.
-- Forgetting to verify SST = SSB + SSW and total df = N − 1.
+### Example 2: An everyday production comparison
+
+Three production lines have the following cycle times, in minutes:
+
+- A: 4, 6, 8
+- B: 7, 9, 11
+- C: 10, 12, 14
+
+Each group has three observations.
+
+Group means are:
+
+\[
+\bar{x}_A=18/3=6,\quad \bar{x}_B=27/3=9,\quad \bar{x}_C=36/3=12
+\]
+
+The grand mean is:
+
+\[
+\bar{x}=(18+27+36)/9=81/9=9
+\]
+
+Between-group sum of squares:
+
+\[
+SSB=3[(6-9)^2+(9-9)^2+(12-9)^2]
+\]
+
+\[
+=3[9+0+9]=54
+\]
+
+Within-group squared deviations are 4+0+4=8 for each line, so:
+
+\[
+SSW=8+8+8=24
+\]
+
+\[
+SST=54+24=78
+\]
+
+With k=3 and N=9:
+
+\[
+df_B=2,\quad df_W=6,\quad df_T=8
+\]
+
+\[
+MSB=54/2=27,\quad MSW=24/6=4
+\]
+
+\[
+F=27/4=6.75
+\]
+
+The descriptive effect size is:
+
+\[
+\eta^2=SSB/SST=54/78\approx0.6923
+\]
+
+**Interpretation:** About 69.23% of the observed total variation is between the line means in this sample. That is a descriptive effect-size statement, not proof that the production line caused the difference. A formal test decision needs the F distribution and assumptions; practical interpretation also needs the time units and operational consequences.
+
+### Example 3: Unequal group sizes and a complete ANOVA table
+
+A study compares three training methods. Group A has 4 people with mean 8, group B has 6 people with mean 10, and group C has 10 people with mean 13. The within-group sum of squares is 90.
+
+**Step 1: Find the grand mean using group totals.**
+
+\[
+\text{Total}=4(8)+6(10)+10(13)=32+60+130=222
+\]
+
+\[
+N=4+6+10=20,\quad \bar{x}=222/20=11.1
+\]
+
+**Step 2: Calculate SSB.**
+
+\[
+SSB=4(8-11.1)^2+6(10-11.1)^2+10(13-11.1)^2
+\]
+
+\[
+=4(9.61)+6(1.21)+10(3.61)
+\]
+
+\[
+=38.44+7.26+36.10=81.80
+\]
+
+**Step 3: Find the total sum of squares.**
+
+\[
+SST=81.80+90=171.80
+\]
+
+**Step 4: Calculate degrees of freedom.**
+
+\[
+df_B=3-1=2,\quad df_W=20-3=17,\quad df_T=20-1=19
+\]
+
+Check: 2+17=19.
+
+**Step 5: Calculate mean squares and F.**
+
+\[
+MSB=81.80/2=40.90
+\]
+
+\[
+MSW=90/17\approx5.2941
+\]
+
+\[
+F=40.90/5.2941\approx7.725
+\]
+
+**Interpretation:** The between-group mean square is about 7.73 times the within-group mean square. The correct reference distribution has 2 and 17 degrees of freedom. The unequal group sizes were handled in the weighted grand mean and in SSB. Replacing the grand mean with the simple average of 8, 10 and 13 would produce the wrong decomposition.
+
+## 3. Reading the ANOVA table
+
+| Source | Sum of squares | Degrees of freedom | Mean square | F |
+|---|---:|---:|---:|---:|
+| Between groups | SSB | k−1 | SSB/(k−1) | MSB/MSW |
+| Within groups | SSW | N−k | SSW/(N−k) | — |
+| Total | SST | N−1 | — | — |
+
+The F test uses an upper-tail probability because large values of F indicate that between-group variation is unusually large relative to within-group variation. Report the numerator and denominator degrees of freedom with the statistic.
+
+## 4. Assumptions and diagnostic choices
+
+The classical test assumes independent observations, approximately normal errors within each group and equal population variances. Inspect group plots and residuals for skew, outliers and unequal spread. A formal normality test cannot prove normality, especially with a small sample.
+
+If variances differ substantially, particularly when group sizes are unequal, consider Welch's ANOVA. If measurements are repeated on the same people, use a repeated-measures or mixed model rather than pretending the observations are independent. If the outcome is ordinal or the distribution is severely unsuitable, a rank-based method may be considered, but it does not test exactly the same mean model.
+
+## 5. Follow-up comparisons and effect size
+
+The omnibus F test answers whether all population means can reasonably be treated as equal under the model. It does not identify the pair responsible. Planned contrasts answer specific questions chosen in advance. Tukey's method is a common choice when all pairwise comparisons are of interest. Adjusting for multiple comparisons matters because a long list of unadjusted tests increases the chance of at least one false positive.
+
+Eta squared is:
+
+\[
+\eta^2=\frac{SSB}{SST}
+\]
+
+It is the proportion of observed total variation associated with group membership in a one-way sample. It does not establish causation and can be optimistic in small samples. Interpret it alongside the estimated group means, uncertainty and study design.
+
+## 6. Common calculation errors
+
+- Using an unweighted average of group means when group sizes differ.
+- Calculating within-group deviations from the grand mean instead of each group's own mean.
+- Dividing SSB by N−k or SSW by k−1.
+- Forgetting the check \(SST=SSB+SSW\).
+- Forgetting the check \(df_B+df_W=df_T\).
+- Reporting F without both degrees of freedom.
+- Claiming all pairs differ from a significant omnibus test.
+- Treating a large eta squared as proof of a causal effect.
 
 ## 7. Independent practice
 
-1. Three groups have means 10, 12 and 14, each with size 5. Find the grand mean.
-2. For k = 4 and N = 28, find between, within and total degrees of freedom.
-3. If SSB = 36, SSW = 72, k = 3 and N = 15, calculate MSB, MSW and F.
-4. Explain why group means alone are not enough to calculate the F statistic.
-5. Explain why post-hoc comparisons need multiplicity control.
+1. Three groups have means 6, 8 and 10, with equal sizes of four. Find the grand mean.
+2. A study has k=5 groups and N=35 observations. Find all three degrees of freedom.
+3. If SSB=48, SSW=96, k=4 and N=28, calculate MSB, MSW and F.
+4. Two groups have sizes 5 and 15 and means 10 and 14. Find the weighted grand mean.
+5. If SSB=30 and SSW=70, calculate eta squared.
+6. Explain why group means alone cannot determine the F statistic.
+7. A significant omnibus F is followed by six pairwise tests. Explain why adjustment is needed.
 
 ### Worked answer checks
 
-1. Equal group sizes mean the grand mean is (10 + 12 + 14)/3 = 12.
-2. Between df = 3; within df = 24; total df = 27. Check: 3 + 24 = 27.
-3. MSB = 36/(3 − 1) = 18. MSW = 72/(15 − 3) = 6. F = 18/6 = 3.
-4. F needs within-group variation as well as between-group variation. Group means alone do not show how spread out observations are within each group.
-5. Many pairwise tests increase the chance of at least one false-positive result. A method such as Tukey adjusts for the family of comparisons.
+1. Equal sizes give grand mean (6+8+10)/3=8.
+2. Between df=5−1=4; within df=35−5=30; total df=35−1=34. Check 4+30=34.
+3. MSB=48/3=16. MSW=96/24=4. F=16/4=4.
+4. Total=5(10)+15(14)=260; N=20; grand mean=13.
+5. SST=30+70=100. Eta squared=30/100=0.30, or 30%.
+6. F also needs within-group variation. The same group means can occur with very tight or very spread-out observations, producing very different F values.
+7. Repeated unadjusted comparisons increase the chance of at least one false-positive result. Use a method suited to the planned family of comparisons, such as Tukey's procedure.
 
 ## Key takeaway
 
-ANOVA's F ratio is a comparison of between-group signal with within-group noise. Calculate the weighted grand mean, reconcile sums of squares and degrees of freedom, check assumptions, and use controlled follow-up comparisons.
+The ANOVA calculation is a chain: weighted grand mean, between and within sums of squares, degrees of freedom, mean squares and F. Reconcile both sums of squares and degrees of freedom before interpreting the statistic. Then check assumptions and use controlled follow-up comparisons.
