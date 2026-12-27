@@ -203,10 +203,6 @@
             {
               "paperId": "pyq-2024-dec",
               "questionNumber": 3
-            },
-            {
-              "paperId": "pyq-2025-dec",
-              "questionNumber": 1
             }
           ],
           "answerSummary": "P(X=2) = 0.2048.",
@@ -233,18 +229,6 @@
             {
               "paperId": "pyq-2023-jun",
               "questionNumber": 3
-            },
-            {
-              "paperId": "pyq-2024-jun",
-              "questionNumber": 10
-            },
-            {
-              "paperId": "pyq-2025-jun",
-              "questionNumber": 1
-            },
-            {
-              "paperId": "pyq-2025-dec",
-              "questionNumber": 1
             }
           ],
           "answerSummary": "P(X≤1)=4e^(−3)≈0.1991.",
@@ -447,10 +431,6 @@
             {
               "paperId": "pyq-2025-jun",
               "questionNumber": 3
-            },
-            {
-              "paperId": "pyq-2022-jun",
-              "questionNumber": 1
             }
           ],
           "answerSummary": "Uncorrected SE ≈ 3.111; FPC-adjusted SE ≈ 2.701.",
@@ -972,10 +952,6 @@
             {
               "paperId": "pyq-2023-jun",
               "questionNumber": 6
-            },
-            {
-              "paperId": "pyq-2024-jun",
-              "questionNumber": 10
             }
           ],
           "answerSummary": "χ²=2.00; fail to reject H₀.",
@@ -1003,14 +979,6 @@
             {
               "paperId": "pyq-2022-jun",
               "questionNumber": 8
-            },
-            {
-              "paperId": "pyq-2025-jun",
-              "questionNumber": 7
-            },
-            {
-              "paperId": "pyq-2025-dec",
-              "questionNumber": 6
             }
           ],
           "answerSummary": "χ²≈16.667 with 1 df; reject independence.",
@@ -1192,10 +1160,6 @@
             {
               "paperId": "pyq-2025-jun",
               "questionNumber": 2
-            },
-            {
-              "paperId": "pyq-2022-jun",
-              "questionNumber": 9
             }
           ],
           "answerSummary": "dfB=3, dfW=16, dfT=19; MSB=16, MSW=4; F=4.",
@@ -1566,10 +1530,6 @@
             {
               "paperId": "pyq-2023-jun",
               "questionNumber": 2
-            },
-            {
-              "paperId": "pyq-2025-dec",
-              "questionNumber": 8
             }
           ],
           "answerSummary": "Trend ŷ=11+1.4x; period-5 estimate = 18.",
@@ -1881,10 +1841,6 @@
             {
               "paperId": "pyq-2024-jun",
               "questionNumber": 9
-            },
-            {
-              "paperId": "pyq-2025-dec",
-              "questionNumber": 5
             }
           ],
           "answerSummary": "Select units 7,17,27,…,117; sample mean ≈20.17.",
@@ -1911,10 +1867,6 @@
             {
               "paperId": "pyq-2022-jun",
               "questionNumber": 4
-            },
-            {
-              "paperId": "pyq-2025-jun",
-              "questionNumber": 6
             }
           ],
           "answerSummary": "SRSWOR gives equal probability to each fixed-size sample; systematic sampling selects a random start and then every k-th unit.",
@@ -2068,21 +2020,12 @@
         },
         {
           "id": "st-u13-q02",
-          "origin": "pyq-derived",
+          "origin": "curriculum-extension",
           "topic": "Weighted stratified mean",
           "marks": 5,
           "difficulty": "Intermediate",
           "prompt": "A population has three strata with sizes 600, 300 and 100. Their estimated means are 70, 80 and 90. Calculate the stratified estimate of the population mean.",
-          "sourceRefs": [
-            {
-              "paperId": "pyq-2023-jun",
-              "questionNumber": 7
-            },
-            {
-              "paperId": "pyq-2024-jun",
-              "questionNumber": 6
-            }
-          ],
+          "sourceRefs": [],
           "answerSummary": "Estimated population mean = 75.",
           "solutionSteps": [
             "Compute weights W_h=N_h/N: 0.6, 0.3 and 0.1.",
