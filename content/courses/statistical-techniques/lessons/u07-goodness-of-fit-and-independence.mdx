@@ -18,26 +18,26 @@ The null hypothesis says the two variables are independent. The alternative says
 
 Suppose a cell is in row i and column j. If the variables are independent, its expected count is:
 
-\\[
-E_{ij}=\\frac{(\\text{row total}_i)(\\text{column total}_j)}{n}
-\\]
+\[
+E_{ij}=\frac{(\text{row total}_i)(\text{column total}_j)}{n}
+\]
 
 The row total tells how many observations are in that row. The column total tells how many are in that column. n is the grand total. This formula allocates the row's share across columns according to the overall column proportions.
 
 After calculating every expected cell, use:
 
-\\[
-\\chi^2=\\sum_{i=1}^{r}\\sum_{j=1}^{c}
-\\frac{(O_{ij}-E_{ij})^2}{E_{ij}}
-\\]
+\[
+\chi^2=\sum_{i=1}^{r}\sum_{j=1}^{c}
+\frac{(O_{ij}-E_{ij})^2}{E_{ij}}
+\]
 
 Here O_ij is the observed cell count, E_ij is its expected count under independence, r is the number of rows and c is the number of columns.
 
 Degrees of freedom are:
 
-\\[
+\[
 df=(r-1)(c-1)
-\\]
+\]
 
 The row and column totals constrain the table. Once the margins are fixed, only (r−1)(c−1) cell counts can vary freely.
 
@@ -55,9 +55,9 @@ A survey records 100 customers:
 
 Under independence, the expected count in Group 1 and Prefer A is:
 
-\\[
-E=\\frac{50\\times50}{100}=25
-\\]
+\[
+E=\frac{50\times50}{100}=25
+\]
 
 All four expected counts are 25 because every row and column total is 50. Each cell contributes (5²/25)=1, whether the difference is +5 or −5. Therefore χ²=1+1+1+1=4.
 
@@ -78,15 +78,15 @@ A company records 100 users across three service tiers and two renewal choices:
 
 For Basic and Renew:
 
-\\[
-E=\\frac{40\\times50}{100}=20
-\\]
+\[
+E=\frac{40\times50}{100}=20
+\]
 
 For Plus and Renew:
 
-\\[
-E=\\frac{35\\times50}{100}=17.5
-\\]
+\[
+E=\frac{35\times50}{100}=17.5
+\]
 
 The expected counts for each row are split equally because both column totals are 50. Thus expected rows are (20,20), (17.5,17.5) and (12.5,12.5).
 
@@ -113,9 +113,9 @@ A survey records 100 respondents in three regions and three preferred channels:
 
 For North and Web:
 
-\\[
-E=\\frac{40\\times30}{100}=12
-\\]
+\[
+E=\frac{40\times30}{100}=12
+\]
 
 The expected table is:
 
@@ -127,9 +127,9 @@ The expected table is:
 
 For North-Web, the contribution is (20−12)²/12=64/12≈5.333. For North-Phone it is (15−16)²/16=0.0625. Repeat this for all nine cells and add the results:
 
-\\[
-\\chi^2\\approx22.9125
-\\]
+\[
+\chi^2\approx22.9125
+\]
 
 Degrees of freedom are (3−1)(3−1)=4. The 5% critical value is about 9.488. Since 22.9125 is larger, reject independence. The p-value is approximately 0.00013.
 
