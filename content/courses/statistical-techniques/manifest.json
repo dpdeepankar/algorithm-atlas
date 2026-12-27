@@ -153,7 +153,7 @@
       "domainId": "stat-domain-inference",
       "slug": "unit-06-tests-of-significance",
       "title": "Unit 6: Tests of Significance",
-      "description": "This unit develops significance testing as a structured decision process. You will formulate null and alternative hypotheses, choose a significance level and test direction before looking at results, and interpret p-values without treating them as probabilities that hypotheses are true. You will examine Type I and Type II errors, statistical power and practical importance. Then you will select and calculate one-sample, two-sample, Welch, pooled, paired and variance tests according to the study design and assumptions. Worked examples show the statistic, degrees of freedom, decision logic and contextual interpretation.",
+      "description": "This unit teaches a complete path from a research question to a defensible statistical conclusion. First define the population parameter, null and alternative hypotheses, and test direction before examining results; then interpret significance levels, p-values, Type I and Type II errors, and power without treating a p-value as the probability that a hypothesis is true. Next choose one-sample z or t, Welch or pooled independent-mean tests, paired t, and classical chi-square or F variance tests from the actual study design and assumptions. The final lesson connects method selection, assumption checks, confidence intervals, effect size and practical importance. The four lessons have distinct responsibilities: hypothesis and error foundations; one- and two-sample means; paired and variance procedures; and defensible method selection and reporting. Each includes beginner-first reasoning, three worked calculations, at least five independent questions with worked checks, assumptions, limitations and common mistakes.",
       "sequence": 6,
       "level": "Core",
       "topicLabels": [
@@ -453,11 +453,11 @@
       "domainId": "stat-domain-inference",
       "moduleId": "stat-module-06",
       "slug": "u06-tests-of-significance",
-      "title": "Tests of Significance",
-      "summary": "A significance test evaluates whether sample evidence is inconsistent with a null hypothesis H₀.",
-      "sequence": 1,
+      "title": "Choosing, Checking and Reporting Significance Tests",
+      "summary": "Select a test from the outcome and design, check assumptions, connect matching tests with confidence intervals, and report effect size and uncertainty without overstating evidence.",
+      "sequence": 4,
       "difficulty": "Intermediate",
-      "estimatedMinutes": 50,
+      "estimatedMinutes": 65,
       "conceptIds": [
         "stat-u06-c01",
         "stat-u06-c02",
@@ -468,8 +468,7 @@
         "stat-u06-c07"
       ],
       "prerequisiteLessonIds": [
-        "stat-lesson-u04",
-        "stat-lesson-u05"
+        "stat-lesson-u06-paired-variance"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u06-tests-of-significance.mdx",
       "status": "published"
@@ -1021,17 +1020,18 @@
       "moduleId": "stat-module-06",
       "slug": "u06-hypotheses-p-values-and-errors",
       "title": "Hypotheses, P-Values and Decision Errors",
-      "summary": "Form hypotheses, choose tails and interpret significance, p-values, Type I and Type II errors.",
-      "sequence": 2,
+      "summary": "Build null and alternative hypotheses, select tails before observing data, calculate and interpret p-values, and explain decision errors and power.",
+      "sequence": 1,
       "difficulty": "Introductory",
-      "estimatedMinutes": 50,
+      "estimatedMinutes": 65,
       "conceptIds": [
         "stat-u06-c01",
         "stat-u06-c02",
         "stat-u06-c03"
       ],
       "prerequisiteLessonIds": [
-        "stat-lesson-u06"
+        "stat-lesson-u04",
+        "stat-lesson-u05"
       ],
       "contentPath": "courses/statistical-techniques/lessons/u06-hypotheses-p-values-and-errors.mdx",
       "status": "published"
@@ -1043,10 +1043,10 @@
       "moduleId": "stat-module-06",
       "slug": "u06-one-sample-and-two-sample-mean-tests",
       "title": "One-Sample and Two-Sample Tests for Means",
-      "summary": "Select and calculate one-sample, Welch, pooled and paired mean tests from study design.",
-      "sequence": 3,
+      "summary": "Choose one-sample z or t and independent Welch or pooled tests from variance information, group structure and assumptions.",
+      "sequence": 2,
       "difficulty": "Intermediate",
-      "estimatedMinutes": 60,
+      "estimatedMinutes": 70,
       "conceptIds": [
         "stat-u06-c04",
         "stat-u06-c05"
@@ -1065,10 +1065,10 @@
       "moduleId": "stat-module-06",
       "slug": "u06-paired-tests-and-variance-tests",
       "title": "Paired Tests and Tests for a Population Variance",
-      "summary": "Calculate paired t and classical chi-square/F variance tests while checking assumptions.",
-      "sequence": 4,
+      "summary": "Calculate paired differences and paired t statistics, then test one or two population variances with chi-square and F procedures while checking normality and independence.",
+      "sequence": 3,
       "difficulty": "Intermediate",
-      "estimatedMinutes": 50,
+      "estimatedMinutes": 70,
       "conceptIds": [
         "stat-u06-c06",
         "stat-u06-c07"

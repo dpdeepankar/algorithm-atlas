@@ -1,100 +1,146 @@
 # Hypotheses, P-Values and Decision Errors
 
-A security team may test whether a new alert rule changes the average number of false alarms. Before collecting data, the team must define what change matters and what evidence would count against the current process. Hypothesis testing makes those choices explicit.
+A monitoring team changes an alert rule and wants to know whether the average number of false alarms has changed. Looking only at the new average is not enough: ordinary random variation can move a sample average even when the underlying process has not changed. A significance test gives the team a disciplined way to compare the observed result with a clearly stated reference model.
 
 ## What you will learn
 
-You will formulate null and alternative hypotheses, choose one- or two-sided tests, interpret p-values and significance levels, explain Type I and Type II errors, and understand statistical power.
+By the end, you can define a parameter and hypotheses, choose a test direction before seeing results, calculate and interpret a p-value, distinguish statistical evidence from practical importance, and explain false-positive, false-negative and power trade-offs.
 
-## 1. Null and alternative hypotheses
+## 1. Build the question before calculating
 
-The **null hypothesis** H₀ is the reference statement used to derive the test statistic's distribution. The **alternative hypothesis** H₁ is the difference or direction the study is designed to detect.
+A **population** is the full group we want to understand. A **sample** is the smaller group we actually observe. A **parameter** is a number describing the population, such as its mean \\(\\mu\\). A sample statistic, such as the sample mean \\(\\bar{x}\\), is calculated from the observations and is used to learn about the parameter.
 
-For a population mean μ and reference value μ₀:
-- Two-sided: H₀: μ = μ₀; H₁: μ ≠ μ₀.
-- Right-sided: H₀: μ ≤ μ₀; H₁: μ > μ₀.
-- Left-sided: H₀: μ ≥ μ₀; H₁: μ < μ₀.
+A **hypothesis** is a precise statement about a population parameter. The **null hypothesis**, written \\(H_0\\), is the reference statement used to build the probability model for the test. The **alternative hypothesis**, written \\(H_1\\) or \\(H_a\\), describes the departure the study is designed to detect.
 
-The test statistic is usually calculated using the boundary value μ = μ₀. Choose the alternative from the research question before examining the sample result.
+For a population mean \\(\\mu\\) and reference value \\(\\mu_0\\):
 
-## 2. Significance level and p-value
+| Research question | Null hypothesis | Alternative | Direction |
+|---|---|---|---|
+| Has the mean changed? | \\(\\mu=\\mu_0\\) | \\(\\mu\\ne\\mu_0\\) | Two-sided |
+| Is the mean higher? | \\(\\mu\\leq\\mu_0\\) | \\(\\mu>\\mu_0\\) | Right-sided |
+| Is the mean lower? | \\(\\mu\\geq\\mu_0\\) | \\(\\mu<\\mu_0\\) | Left-sided |
 
-The **significance level** α is selected before the test. Under the null model, it controls the long-run probability of rejecting a true null hypothesis.
+The calculation uses the boundary value \\(\\mu=\\mu_0\\) to obtain the null distribution. Choose the direction from the question and consequences before examining the sample. Choosing a one-sided test after seeing a favourable result makes the reported false-positive rate misleading.
 
-The **p-value** is the probability, assuming H₀ and the model, of observing a test statistic at least as extreme as the one obtained. “Extreme” is defined by the alternative hypothesis and the test direction.
+## 2. What the p-value actually measures
 
-Reject H₀ if p ≤ α. Otherwise, fail to reject H₀. A p-value does not tell us the probability that H₀ is true. It also does not measure effect size or practical importance.
+Imagine the null model as a machine that can generate many samples. Each sample produces a test statistic. The **test statistic** measures how far the observed result is from the null value, in units of its estimated or known standard error. The **null distribution** describes the values this statistic would produce if the null model and its assumptions were correct.
 
-## 3. Type I error, Type II error and power
+The **p-value** is the probability, assuming the null hypothesis and the model, of obtaining a statistic at least as extreme as the observed statistic. “At least as extreme” is defined by the alternative: both tails for a two-sided test, the upper tail for a right-sided test, and the lower tail for a left-sided test.
 
-A Type I error rejects a true H₀. Its probability is controlled by α. A Type II error fails to reject a false H₀; its probability is β. Power is 1 − β: the chance that the test rejects H₀ for a specified alternative effect.
+For a standard normal statistic (Z), a two-sided p-value is:
 
-Power rises when the effect is larger, the sample is larger, variability is lower, or the design is more efficient. A lower α usually makes rejection harder, so power can fall unless other factors change.
+\\[
+p=2P(Z\\geq |z_{obs}|)
+\\]
 
-## 4. Worked examples
+Here (P) means probability, (Z) is the random statistic under the null model, and (z_{obs}) is the value calculated from the sample. The absolute value makes the two-sided calculation count equally extreme departures in either direction.
 
-### Example 1: Form the correct hypotheses
+The **significance level** \\(\\alpha\\) is a decision threshold selected before the data are examined. If (p\\leq\\alpha), reject \\(H_0\\). If (p>\\alpha), fail to reject \\(H_0\\). Failing to reject is not proof that the null is true; the sample may be too small or noisy to reveal a real difference.
 
-A team wants to test whether average processing time has changed from 10 seconds. The question allows either an increase or a decrease.
+## 3. Three worked examples
 
-1. Parameter: μ, the population mean processing time.
-2. Reference claim: μ = 10.
-3. Because either direction matters, use H₀: μ = 10 and H₁: μ ≠ 10.
+### Example 1: A tiny decision
 
-**Meaning:** This is a two-sided test. Do not switch to a one-sided test just because the observed sample mean is above 10.
+A test has p-value 0.03 and the preselected significance level is 0.05.
 
-### Example 2: Interpret a p-value
+1. The p-value is the observed evidence measure: 0.03.
+2. The decision threshold is 0.05.
+3. Compare: (0.03<0.05).
+4. Reject the null hypothesis at the 5% significance level.
 
-A two-sided test gives p = 0.018. The preselected significance level is α = 0.05.
+**Interpretation:** The result would be relatively unusual under the null model, so the data provide evidence against that model. This does not say that the null has a 3% chance of being true.
 
-1. Compare p with α: 0.018 < 0.05.
-2. Reject H₀ at the 5% level.
-3. Report evidence against the null model, together with the estimated difference and uncertainty.
+### Example 2: A service team checks a target
 
-**Meaning:** If H₀ and the model were true, a result at least this extreme would occur with probability 1.8%. It does not mean there is a 1.8% chance H₀ is true.
+A service team historically expects a mean response time of 50 ms. A random sample of 100 independent requests has mean 52 ms. The population standard deviation is known to be 10 ms. The team asks whether the mean has changed, in either direction. Use a 5% significance level.
 
-### Example 3: Understand the two errors
+The hypotheses are (H_0:\\mu=50) and (H_1:\\mu\\ne50). A two-sided z test is suitable because the population standard deviation is known and the sample is large.
 
-An inspection process tests whether a production line's defect rate exceeds its limit.
+The standard error is:
 
-1. Type I error: conclude the defect rate exceeds the limit when it actually does not.
-2. Type II error: fail to detect that the defect rate exceeds the limit.
-3. Power is the probability of detecting a specified exceedance when it is real.
+\\[
+SE=\\frac{\\sigma}{\\sqrt n}=\\frac{10}{\\sqrt{100}}=\\frac{10}{10}=1\\text{ ms}
+\\]
 
-**Meaning:** The consequences differ. A Type I error may cause unnecessary shutdown; a Type II error may allow defective products to continue. The acceptable balance should be chosen with those costs in mind.
+The z statistic is:
 
-## 5. One-tailed versus two-tailed tests
+\\[
+z=\\frac{\\bar{x}-\\mu_0}{SE}=\\frac{52-50}{1}=2
+\\]
 
-A right-tailed test investigates an increase; a left-tailed test investigates a decrease; a two-tailed test investigates either direction. The choice must come from the question and practical consequences before data are examined.
+For a standard normal distribution, the upper-tail probability beyond 2 is approximately 0.02275. Count both tails:
 
-## 6. How to write a conclusion
+\\[
+p=2(0.02275)=0.0455
+\\]
 
-Include the hypotheses, α, tail, test statistic, degrees of freedom where relevant, p-value, decision, estimated effect and contextual meaning. “Fail to reject” is more accurate than “accept” because the test may simply lack power to detect a real effect.
+Since (0.0455<0.05), reject (H_0).
 
-## 7. Common mistakes
+**Interpretation:** The sample provides evidence that the population mean response time differs from 50 ms. The estimated change is 2 ms. The team must still decide whether 2 ms matters operationally. This calculation assumes independent observations and a valid known value of \\(\\sigma\\).
 
-- Choosing the tail after observing the sample.
-- Confusing α with the p-value.
-- Treating a non-significant result as proof of no effect.
-- Ignoring effect size and practical consequences.
-- Reporting statistical significance as proof of causation.
+### Example 3: A more involved decision and its limits
 
-## 8. Independent practice
+A factory tests whether its mean fill volume differs from 500 ml. A random sample of 25 containers has mean 504 ml and sample standard deviation 10 ml. Assume the observations are independent and the population is approximately normal. Use a two-sided 5% test.
 
-1. Write left-tailed hypotheses for a claim that mean wait time is below 5 minutes.
-2. A p-value is 0.07 at α = 0.05. State the decision.
-3. A p-value is 0.002 at α = 0.01. State the decision.
-4. Explain Type I and Type II errors for a smoke detector.
-5. Name three factors that can increase power.
+Because the population standard deviation is unknown, use a one-sample t statistic:
+
+\\[
+t=\\frac{\\bar{x}-\\mu_0}{s/\\sqrt n}
+\\]
+
+Here \\(\\bar{x}=504\\) ml, \\(\\mu_0=500\\) ml, (s=10) ml and (n=25). The estimated standard error is:
+
+\\[
+SE=\\frac{10}{\\sqrt{25}}=\\frac{10}{5}=2\\text{ ml}
+\\]
+
+Substitute:
+
+\\[
+t=\\frac{504-500}{2}=2
+\\]
+
+The degrees of freedom are (df=n-1=24). For (t=2) with 24 degrees of freedom, the two-sided p-value is approximately 0.057. Since (0.057>0.05), fail to reject (H_0).
+
+**Interpretation:** The sample mean is 4 ml above the target, but this sample does not provide sufficient evidence at the chosen 5% threshold to declare a difference. It is incorrect to say the process is proven to average exactly 500 ml. The confidence interval and the practical tolerance should also be considered.
+
+## 4. Type I error, Type II error and power
+
+A **Type I error** is rejecting a true null hypothesis. Its long-run probability is controlled by \\(\\alpha\\) when the test assumptions hold. A **Type II error** is failing to reject a false null hypothesis. Its probability is \\(\\beta\\) for a particular alternative value. **Power**, (1-\\beta), is the probability of detecting that specified departure when it is real.
+
+Think of a smoke alarm. A Type I error is an alarm when there is no fire. A Type II error is no alarm when there is a fire. Lowering the alarm threshold may catch more fires but can cause more false alarms. Statistical tests face a similar trade-off.
+
+Power generally increases with a larger sample, a larger true effect, lower measurement variation, or a more efficient design. Lowering \\(\\alpha\\) usually makes rejection harder and can reduce power unless the sample or design changes. Power is not one fixed property of a test: it depends on the effect size being considered.
+
+## 5. When to use this method and common mistakes
+
+Use a significance test when the research question, population parameter, sampling design and assumptions can be stated clearly. Do not use a p-value to repair biased sampling, dependent observations, poor measurement or a badly chosen model. A very large sample can make a tiny, unimportant difference statistically significant.
+
+Common mistakes include choosing the tail after looking at the data, confusing \\(\\alpha\\) with the p-value, treating a non-significant result as proof of no effect, and reporting significance without an effect estimate. Statistical significance is not the same as practical importance, and association is not proof of causation.
+
+## 6. Independent practice
+
+Try each question before reading its answer.
+
+1. A researcher asks whether mean battery life differs from 8 hours. Write the hypotheses and identify the tail.
+2. A left-sided test gives (p=0.012) at \\(\\alpha=0.01\\). State the decision.
+3. A two-sided test gives (p=0.048) at \\(\\alpha=0.05\\). State the decision and one limitation of that conclusion.
+4. Explain Type I and Type II errors for a medical screening test.
+5. Name three changes that can increase power and explain why.
+6. A test gives (p=0.20). Does this prove the null hypothesis? Explain.
+7. A result is statistically significant but the estimated improvement is 0.1 seconds. What additional question should a manager ask?
 
 ### Worked answer checks
 
-1. H₀: μ ≥ 5; H₁: μ < 5. The test is left-tailed.
-2. Since 0.07 > 0.05, fail to reject H₀.
-3. Since 0.002 < 0.01, reject H₀.
-4. Type I: alarm when there is no smoke. Type II: fail to alarm when smoke is present.
-5. Increase sample size, reduce measurement variability through better design, or study a larger effect. Power also depends on α and the test method.
+1. (H_0:\\mu=8), (H_1:\\mu\\ne8). It is two-sided because either an increase or decrease matters.
+2. Since (0.012>0.01), fail to reject the null at the 1% level. The evidence does not cross the chosen threshold.
+3. Since (0.048<0.05), reject the null at 5%. This does not establish a large or useful effect and does not prove the alternative is true.
+4. Type I: classify a healthy person as having the condition. Type II: fail to identify a person who has it. The consequences and acceptable trade-off should be considered before setting a threshold.
+5. Increase sample size, reduce measurement noise through a better design, or target a larger specified effect. Each makes a real departure easier to distinguish from random variation.
+6. No. It means the observed statistic is not unusual enough under the null model to cross the selected threshold. A small sample may have low power.
+7. Ask whether 0.1 seconds improves the service enough to justify the cost or change. Statistical evidence and operational value are separate questions.
 
 ## Key takeaway
 
-Hypotheses and test direction must be set before looking at results. A p-value is conditional on H₀, while α, β and power describe the decision procedure's error behaviour.
+A p-value is calculated under the null model; it is not the probability that the null is true. Set hypotheses and direction before seeing the data, state the assumptions, and report the estimated effect alongside the decision.
