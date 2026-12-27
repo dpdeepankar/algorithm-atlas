@@ -131,6 +131,53 @@ It can improve alignment when the sample's group composition differs from the po
 - Keep population weights \(W_h\) separate from sample allocation shares \(n_h/n\).
 - Check that weights add to one and allocations add to the required sample size.
 
+## Why the variance formula has this shape
+
+The variance formula is not an arbitrary collection of correction factors. It follows from two ideas.
+
+First, the overall estimate is a weighted sum of stratum sample means:
+
+\[
+\bar y_{st}=W_1\bar y_1+W_2\bar y_2+\cdots+W_L\bar y_L.
+\]
+
+Second, when samples are selected independently inside different strata, the sampling errors from different strata do not move together. The variance of a sum of independent quantities is the sum of their variances, with each weight squared. That is why the contribution from stratum \(h\) contains \(W_h^2\), not just \(W_h\).
+
+For an SRS without replacement inside stratum \(h\), the variance of its sample mean is:
+
+\[
+\operatorname{Var}(\bar y_h)=\left(1-\frac{n_h}{N_h}\right)\frac{S_h^2}{n_h}.
+\]
+
+Multiplying by \(W_h^2\) and adding across strata gives the estimator shown earlier. The term \(1-n_h/N_h\) reduces uncertainty because sampling a larger fraction of a finite group leaves fewer unobserved units. If every unit in a stratum is measured, its sampling contribution becomes zero.
+
+## A fourth worked example: why allocation changes precision
+
+Suppose two equally large strata each represent half the population. Both have the same population size, but the second stratum has four times the sample variance of the first. With equal sampling costs, an equal split may waste some effort in the quieter group.
+
+Neyman allocation uses \(N_hS_h\). Since the population sizes are equal, the standard deviations alone determine the relative allocation. If the standard deviations are 2 and 4, the allocation weights are 2 and 4. For a total sample of 60:
+
+\[
+n_1=60\frac{2}{2+4}=20,\qquad
+n_2=60\frac{4}{2+4}=40.
+\]
+
+The more variable stratum receives twice as many observations. This is not a claim that it is more important; it is a precision decision under the equal-cost assumptions.
+
+## Keep three kinds of error separate
+
+Sampling variance describes the random variation caused by selecting one probability sample rather than another. It does not measure every way a survey can be wrong.
+
+- **Coverage error:** the frame leaves out eligible units or includes ineligible ones.
+- **Nonresponse error:** selected units do not provide data, and their answers differ systematically from respondents.
+- **Measurement error:** the recorded value differs from the value the survey intended to measure.
+
+A smaller standard error cannot repair these errors. A very large sample drawn from a badly incomplete list can produce a precise estimate of the wrong population. Check the frame and response process before celebrating a small standard error.
+
+## When the usual variance estimate is unavailable
+
+If a stratum contains only one sampled unit, its sample variance cannot be estimated from that stratum alone. A value of zero would falsely say that the stratum has no variation. Plan at least two observations where possible, combine strata only when the grouping is defensible, or use a variance procedure justified by the actual design. Do not silently substitute a convenient number.
+
 ## Independent practice with worked answers
 
 1. **Weights for strata of 500 and 300 in a population of 800?** \(W_1=500/800=0.625\), \(W_2=300/800=0.375\). They add to one.
