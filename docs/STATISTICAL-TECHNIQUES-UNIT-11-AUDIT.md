@@ -13,7 +13,7 @@ Reviewed both published Unit 11 lessons, the Unit 11 module description, manifes
 - Lesson 2 covers X-bar/R, p/np/c/u chart selection, Cp/Cpk, and single acceptance plans. It contains four worked examples and six independent questions.
 - The module description accurately distinguishes process stability, capability and lot acceptance.
 - The prerequisite graph is ordered: Unit 11 foundations precede the applied chart/capability lesson. Both lessons depend on dispersion and distribution foundations.
-- The question bank contains seven items: two PYQ-derived records and five curriculum extensions. Every record has worked solution steps and targeted remediation. The two PYQ-derived records retain their exact paper/session references.
+- The question bank contains seven items: one PYQ-derived record and six curriculum extensions. Every record has worked solution steps and targeted remediation. The two PYQ-derived records retain their exact paper/session references.
 - No learner-facing institutional or source-syllabus identity was found in either lesson.
 
 ## Mathematical spot checks
