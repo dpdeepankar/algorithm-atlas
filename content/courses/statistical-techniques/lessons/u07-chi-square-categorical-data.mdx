@@ -14,9 +14,9 @@ A goodness-of-fit test asks whether one categorical variable follows a specified
 
 For category i, if the model assigns probability p_i and there are n independent observations:
 
-\\[
+\[
 E_i=np_i
-\\]
+\]
 
 Here n is the total number of observations and p_i is the probability assigned to category i. The expected counts must add to n because the category probabilities add to one.
 
@@ -26,9 +26,9 @@ Use counts, not percentages. Percentages can be converted to counts, but the cal
 
 The statistic is:
 
-\\[
-\\chi^2=\\sum_{i=1}^{k}\\frac{(O_i-E_i)^2}{E_i}
-\\]
+\[
+\chi^2=\sum_{i=1}^{k}\frac{(O_i-E_i)^2}{E_i}
+\]
 
 For each category, subtract the expected count from the observed count. Squaring prevents positive and negative differences from cancelling. Dividing by E scales the discrepancy: a difference of five is more surprising when ten were expected than when one hundred were expected. Add the contributions from all categories.
 
@@ -38,9 +38,9 @@ A large statistic means the observed counts are far from the model relative to t
 
 If there are k categories and all probabilities were specified before looking at the sample, the degrees of freedom are:
 
-\\[
+\[
 df=k-1
-\\]
+\]
 
 The counts must add to n, so once k−1 counts are known, the last is fixed. If m independent model parameters are estimated from the same sample, the usual goodness-of-fit degrees of freedom become k−1−m. This adjustment is valid for the standard regular setting; the model and estimation method still need to justify the chi-square approximation.
 
@@ -52,23 +52,23 @@ A fair die is rolled 60 times. The observed counts for faces 1 to 6 are 8, 9, 11
 
 A fair die gives each face probability 1/6. Therefore each expected count is:
 
-\\[
-E=60\\times\\frac16=10
-\\]
+\[
+E=60\times\frac16=10
+\]
 
 The six contributions are:
 
-\\[
-\\frac{(8-10)^2}{10}=0.4,\\quad
-\\frac{(9-10)^2}{10}=0.1,\\quad
-\\frac{(11-10)^2}{10}=0.1
-\\]
+\[
+\frac{(8-10)^2}{10}=0.4,\quad
+\frac{(9-10)^2}{10}=0.1,\quad
+\frac{(11-10)^2}{10}=0.1
+\]
 
 The remaining contributions are 0.4, 0 and 0. Add them:
 
-\\[
-\\chi^2=0.4+0.1+0.1+0.4=1.0
-\\]
+\[
+\chi^2=0.4+0.1+0.1+0.4=1.0
+\]
 
 There are six specified categories, so df=6−1=5. The 5% upper critical value is about 11.07. Since 1.0 is much smaller, do not reject the fair-die model.
 
@@ -80,27 +80,27 @@ A service team expects 50% login, 30% network and 20% application incidents. In 
 
 Expected counts:
 
-\\[
-E_1=200(0.50)=100,\\quad E_2=200(0.30)=60,\\quad E_3=200(0.20)=40
-\\]
+\[
+E_1=200(0.50)=100,\quad E_2=200(0.30)=60,\quad E_3=200(0.20)=40
+\]
 
 Calculate each contribution:
 
-\\[
-\\frac{(112-100)^2}{100}=\\frac{144}{100}=1.44
-\\]
-\\[
-\\frac{(54-60)^2}{60}=\\frac{36}{60}=0.60
-\\]
-\\[
-\\frac{(34-40)^2}{40}=\\frac{36}{40}=0.90
-\\]
+\[
+\frac{(112-100)^2}{100}=\frac{144}{100}=1.44
+\]
+\[
+\frac{(54-60)^2}{60}=\frac{36}{60}=0.60
+\]
+\[
+\frac{(34-40)^2}{40}=\frac{36}{40}=0.90
+\]
 
 Thus:
 
-\\[
-\\chi^2=1.44+0.60+0.90=2.94
-\\]
+\[
+\chi^2=1.44+0.60+0.90=2.94
+\]
 
 The model probabilities were specified in advance and there are three categories, so df=2. The 5% critical value is 5.991. Since 2.94 is smaller, fail to reject the proposed mix at 5%.
 
@@ -112,27 +112,27 @@ A team models the number of incidents per time window with a Poisson distributio
 
 For a Poisson model with rate λ=1.2:
 
-\\[
-P(X=0)=e^{-1.2}\\approx0.3012
-\\]
-\\[
-P(X=1)=1.2e^{-1.2}\\approx0.3614
-\\]
-\\[
-P(X=2)=\\frac{1.2^2e^{-1.2}}{2}\\approx0.2169
-\\]
+\[
+P(X=0)=e^{-1.2}\approx0.3012
+\]
+\[
+P(X=1)=1.2e^{-1.2}\approx0.3614
+\]
+\[
+P(X=2)=\frac{1.2^2e^{-1.2}}{2}\approx0.2169
+\]
 
 The remaining probability is:
 
-\\[
-P(X\\ge3)=1-(0.3012+0.3614+0.2169)\\approx0.1205
-\\]
+\[
+P(X\ge3)=1-(0.3012+0.3614+0.2169)\approx0.1205
+\]
 
 Multiply each probability by 100. Expected counts are approximately 30.12, 36.14, 21.69 and 12.05. The contributions are approximately 0.149, 0.410, 0.132 and 0.0002. Their sum is:
 
-\\[
-\\chi^2\\approx0.692
-\\]
+\[
+\chi^2\approx0.692
+\]
 
 There are four grouped categories and one estimated parameter, so df=4−1−1=2. The p-value is approximately 0.707.
 
