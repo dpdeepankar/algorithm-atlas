@@ -2099,29 +2099,30 @@
         {
           "id": "st-u13-q03",
           "origin": "pyq-derived",
-          "topic": "Proportional and Neyman allocation",
+          "topic": "Proportional and cost-optimal stratified allocation",
           "marks": 5,
-          "difficulty": "Intermediate",
-          "prompt": "Two towns contain 180 and 120 households. A stratified sample of 60 households is required. Previous variability estimates are S₁=2 and S₂=4. Find integer sample allocations using proportional allocation and Neyman allocation with equal unit costs.",
+          "difficulty": "Advanced",
+          "prompt": "A region has two towns, A and B, with 155 and 145 households. A stratified random sample of 50 households is required to estimate weekly television viewing. Previous within-town standard deviations are 3 hours for A and 5 hours for B. Calculate the sample sizes under (i) proportional allocation and (ii) optimum allocation when per-household sampling costs are equal. Show the weights, unrounded allocations and a final integer allocation that preserves the total sample size.",
           "sourceRefs": [
             {
               "paperId": "pyq-2026-jun",
               "questionNumber": 5
             }
           ],
-          "answerSummary": "Proportional allocation: 36 and 24. Neyman allocation: 30 and 30.",
+          "answerSummary": "Proportional allocation: A ≈ 25.83 and B ≈ 24.17, giving 26 and 24. Equal-cost Neyman allocation: A ≈ 19.54 and B ≈ 30.46, giving 20 and 30.",
           "solutionSteps": [
-            "Total population N=180+120=300 and total sample size n=60.",
-            "Proportional allocation uses nₕ=nNₕ/N. Town 1: 60×180/300=36; town 2: 60×120/300=24.",
-            "For equal costs, Neyman allocation weights each stratum by NₕSₕ. The weights are 180×2=360 and 120×4=480; total weight=840.",
-            "Town 1 receives 60×360/840≈25.714; town 2 receives 60×480/840≈34.286.",
-            "Round while preserving the total: 26 and 34. The larger variability in town 2 gives it a larger share under Neyman allocation.",
-            "The proportional result reflects population size only; Neyman allocation also reflects within-stratum variability."
+            "Total population N=155+145=300 and required sample size n=50.",
+            "Proportional allocation uses n_h=n(N_h/N). Town A: 50(155/300)=25.8333. Town B: 50(145/300)=24.1667. A total-preserving integer allocation is 26 and 24.",
+            "For equal-cost optimum (Neyman) allocation, calculate N_h S_h. Town A: 155×3=465. Town B: 145×5=725. Total weight=465+725=1,190.",
+            "Town A receives 50(465/1,190)=19.5378. Town B receives 50(725/1,190)=30.4622. A total-preserving integer allocation is 20 and 30.",
+            "Compare the designs: proportional allocation reflects population size only. Neyman allocation also reflects within-town spread, so Town B receives more observations because its viewing times vary more.",
+            "Rounding is a practical integer step. Always check that the rounded stratum counts add to 50; for larger designs, use a stated largest-remainder or other controlled rounding rule."
           ],
           "remediation": [
-            "Proportional allocation uses Nₕ only; Neyman allocation uses NₕSₕ when costs are equal.",
-            "Check that rounded allocations add exactly to the required sample size.",
-            "If sampling costs differ, the equal-cost Neyman formula is not the appropriate optimum allocation."
+            "Use N_h only for proportional allocation; do not include S_h in that formula.",
+            "Use N_h S_h for equal-cost Neyman allocation. If costs differ, the cost-adjusted weight is N_h S_h divided by the square root of per-unit cost.",
+            "Do not round each stratum independently without checking the total sample size.",
+            "Keep allocation shares distinct from population weights used later to combine stratum means."
           ]
         },
         {
