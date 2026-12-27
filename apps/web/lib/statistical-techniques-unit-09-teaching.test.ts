@@ -14,7 +14,7 @@ describe("Statistical Techniques Unit 9 regression teaching contract", () => {
   it("keeps both lessons substantial and beginner-oriented", () => {
     for (const name of files) {
       const source = readLesson(name);
-      expect(source.trim().split(/\\s+/).length, name).toBeGreaterThan(1200);
+      expect(source.trim().split(/\s+/).length, name).toBeGreaterThan(1200);
       for (const heading of ["Why", "What you will learn", "Worked example", "Independent practice", "Takeaway"]) {
         expect(source.toLowerCase(), name).toContain(heading.toLowerCase());
       }
@@ -24,16 +24,16 @@ describe("Statistical Techniques Unit 9 regression teaching contract", () => {
   it("includes at least three worked examples and five independent questions per lesson", () => {
     for (const name of files) {
       const source = readLesson(name);
-      expect((source.match(/## Worked example \\d+/g) ?? []).length, name).toBeGreaterThanOrEqual(3);
+      expect((source.match(/## Worked example \d+/g) ?? []).length, name).toBeGreaterThanOrEqual(3);
       const practice = source.split("## Independent practice")[1] ?? "";
-      expect(practice.split("\\n").filter((line) => /^\\*\\*\\d+[.] /.test(line)).length, name).toBeGreaterThanOrEqual(5);
+      expect(practice.split("\n").filter((line) => /^\*\*\d+[.] /.test(line)).length, name).toBeGreaterThanOrEqual(5);
     }
   });
 
   it("teaches correlation separately from directional regression", () => {
     const source = readLesson(files[0]);
     expect(source).toContain("Pearson's correlation coefficient");
-    expect(source).toContain("r\\\\frac");
+    expect(source).toContain("r=\\frac");
     expect(source).toContain("0.707");
     expect(source).toContain("Correlation is symmetric; regression is directional");
   });
