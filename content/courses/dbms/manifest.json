@@ -63,7 +63,7 @@
       "title": "Unit 3: ER Model",
       "description": "Model real-world entities and relationships, specify cardinality and participation, extend ER designs with inheritance, and map conceptual models into relational tables.",
       "sequence": 3,
-      "level": "Intermediate",
+      "level": "Core",
       "topicLabels": [
         "Entity types, attributes, keys and relationship sets",
         "Cardinality, participation, weak entities and relationship attributes",
