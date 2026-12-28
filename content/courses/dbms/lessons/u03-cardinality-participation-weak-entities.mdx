@@ -1,0 +1,133 @@
+## Start with a relationship that may or may not exist
+
+A database model must answer two separate questions about a relationship. First, how many instances on one side can be associated with an instance on the other side? Second, must an entity participate at all? These are cardinality and participation constraints. Mixing them produces diagrams that look plausible but allow invalid business states.
+
+Consider a company with departments and employees. A department may employ many employees. Each employee belongs to exactly one department. A newly created department might temporarily have no employees. These statements describe both maximum counts and minimum participation, and both must be written down.
+
+## What you will learn
+
+You will distinguish one-to-one, one-to-many and many-to-many relationships; express minimum and maximum participation; identify total and partial participation; recognise weak entities and partial keys; and explain how an identifying relationship gives a weak entity its identity.
+
+## Cardinality: the maximum allowed association
+
+For a binary relationship between A and B, cardinality describes the maximum number of B instances that can be related to one A instance, and vice versa.
+
+| Pattern | From A to B | From B to A | Example |
+|---|---|---|---|
+| One-to-one (1:1) | At most one | At most one | PERSON has one current PASSPORT |
+| One-to-many (1:N) | Many | At most one | DEPARTMENT employs EMPLOYEE |
+| Many-to-many (M:N) | Many | Many | STUDENT enrols in COURSE |
+
+The phrase “at most” matters. A one-to-one relationship does not automatically mean every A has a B. Cardinality describes the maximum, not the minimum.
+
+## Participation: the minimum allowed association
+
+Participation states whether every entity instance must take part in a relationship.
+
+- **Total participation:** every entity instance must participate at least once.
+- **Partial participation:** participation is optional for some instances.
+
+A common notation uses a double line for total participation and a single line for partial participation, but notation varies. Always state the notation used.
+
+A more precise model records minimum and maximum values, such as (0, N) or (1, 1). This avoids vague phrases like “one-to-many” when optionality matters.
+
+For the department example:
+- DEPARTMENT to EMPLOYEE may be (0, N): a department can have zero or many employees.
+- EMPLOYEE to DEPARTMENT is (1, 1): every employee must belong to exactly one department.
+
+The two ends must be read independently. Do not assume that “one-to-many” tells you whether participation is mandatory.
+
+## Worked example 1: derive constraints from sentences
+
+Scenario:
+1. Every order is placed by exactly one customer.
+2. A customer may place zero or many orders.
+
+Translate each sentence separately.
+
+- “Every order” gives the minimum on the ORDER side: an order must participate.
+- “Exactly one customer” gives the maximum and minimum from ORDER to CUSTOMER: (1, 1).
+- “A customer may place zero” means customer participation can be absent: minimum 0.
+- “Many orders” means there is no single-order maximum: (0, N) from CUSTOMER to ORDER.
+
+The relationship is one-to-many from CUSTOMER to ORDER. The complete rule is stronger than the label 1:N because it also states optionality.
+
+## Weak entities and identifying relationships
+
+A weak entity cannot be uniquely identified using only its own attributes. It depends on an owner entity and an identifying relationship. A weak entity commonly has:
+- an owner entity type with its own key;
+- a partial key that distinguishes weak entities belonging to the same owner;
+- total participation in the identifying relationship, because a weak entity cannot exist without its owner.
+
+Example: an ORDER has OrderId. Each order contains line items identified by LineNumber within that order. LineNumber alone is not globally unique. The weak entity ORDER_LINE can use the combination (OrderId, LineNumber) as its full identifier. LineNumber is its partial key; OrderId comes from the owner ORDER.
+
+A weak entity is often drawn with a double rectangle, and its identifying relationship with a double diamond. The partial key is marked according to the chosen notation. The exact symbols vary, so include a legend.
+
+## Worked example 2: identify a weak entity
+
+A building has BuildingId. Each building contains rooms numbered 1, 2, 3 and so on. RoomNumber is unique only within a building.
+
+1. BUILDING is a strong entity identified by BuildingId.
+2. ROOM is weak because RoomNumber alone can repeat in different buildings.
+3. CONTAINS is the identifying relationship.
+4. RoomNumber is the partial key.
+5. The full identifier for a room is (BuildingId, RoomNumber).
+6. Every ROOM must belong to one BUILDING, so ROOM has total participation in CONTAINS.
+
+If the organisation later decides that every room receives a globally unique RoomId, ROOM may be modelled as a strong entity. The classification depends on the identity rules, not on the word “room”.
+
+## Worked example 3: avoid a false one-to-one assumption
+
+A person can hold several historical driving licences, but at most one can be active at a time. A simplistic PERSON–LICENCE relationship labelled 1:1 would lose valid history.
+
+Model the association as one PERSON to many LICENCE records, then represent the “at most one active licence” rule as an additional constraint. Depending on the required history and implementation, a status attribute plus a uniqueness rule for active records may enforce it. The ER cardinality captures the broad relationship; additional constraints capture time-dependent rules.
+
+This illustrates an important limit: cardinality alone cannot express every business condition.
+
+## Assumptions and limitations
+
+Cardinality and participation must be derived from explicit business rules, not guessed from a small sample. Time-dependent rules, conditional participation and constraints involving several relationships may require additional notation or textual constraints. Different ER notations use different endpoint symbols; consistency and a legend are essential.
+
+## Common mistakes
+
+- Reading 1:N as “every A has at least one B”.
+- Treating maximum cardinality and minimum participation as the same rule.
+- Assuming a weak entity is simply an entity with a nullable key.
+- Forgetting the owner key when identifying a weak entity.
+- Treating a partial key as globally unique.
+- Using a simple 1:1 label when history permits several related records.
+- Drawing a diagram without documenting assumptions.
+
+## Exam answer structure
+
+For a scenario, underline words such as “exactly one”, “at most one”, “may have none” and “every”. Convert each phrase into a minimum-maximum pair at the correct endpoint. Identify total or partial participation and justify it. For a weak entity, state its owner, partial key, identifying relationship, total participation and complete key.
+
+## Quick recap
+
+Cardinality is about maximum counts; participation is about whether association is mandatory. A weak entity needs an owner and a partial key. The full weak-entity identifier combines the owner's key with the partial key.
+
+## Independent practice with worked answers
+
+**1.** Each invoice belongs to one customer; a customer may have many invoices or none. State the constraints.
+
+**Answer:** CUSTOMER to INVOICE is (0, N); INVOICE to CUSTOMER is (1, 1). The relationship is 1:N from customer to invoice. Invoice participation is total; customer participation is partial.
+
+**2.** Every employee must have one office, but an office can be unused or shared by many employees. State the relationship.
+
+**Answer:** OFFICE to EMPLOYEE is (0, N); EMPLOYEE to OFFICE is (1, 1). It is 1:N from office to employee. Employee participation is total and office participation is partial.
+
+**3.** A chapter number is unique only within a book. Is CHAPTER weak?
+
+**Answer:** It is weak if no independent chapter identifier exists and chapter identity depends on its book. BookId plus ChapterNumber forms the full key; ChapterNumber is the partial key.
+
+**4.** A person may have zero or one current parking permit, and each permit belongs to one person. State the maximum and minimum constraints.
+
+**Answer:** PERSON to current PERMIT is (0, 1); PERMIT to PERSON is (1, 1). Person participation is partial and permit participation is total. Historical permits would require a different model.
+
+**5.** Does a one-to-one relationship guarantee that every entity on both sides participates?
+
+**Answer:** No. One-to-one gives maximum one on each side. Minimum participation must be specified separately, for example (0, 1) versus (1, 1).
+
+## Takeaway
+
+Translate every relationship rule into a minimum and a maximum at each end. If an entity cannot be identified without another entity, model the owner dependency explicitly.
