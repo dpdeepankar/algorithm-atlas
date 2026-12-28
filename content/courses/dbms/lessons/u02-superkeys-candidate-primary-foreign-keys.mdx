@@ -1,0 +1,95 @@
+## Start with the question every database designer must answer
+
+If a table contains 50,000 customers, how can the DBMS identify exactly one customer when an application asks for customer 812? A key provides the uniqueness rule that makes identification reliable.
+
+Use CUSTOMER(CustomerId, Email, FullName, City). Suppose CustomerId is unique and every customer has a unique non-null email address.
+
+## 1. Superkey
+
+A **superkey** is any set of one or more attributes whose values uniquely identify every tuple in every valid relation instance.
+
+In this example, each of these is a superkey:
+- {CustomerId}
+- {Email}
+- {CustomerId, FullName}
+- {CustomerId, Email, City}
+
+The last two contain unnecessary attributes, but they still identify rows uniquely because they include a unique attribute.
+
+A superkey is about guaranteed uniqueness under the business rules, not a coincidence in today's sample data.
+
+## 2. Candidate key
+
+A **candidate key** is a minimal superkey. Minimal means no proper subset is itself a superkey.
+
+If CustomerId and Email are each independently unique:
+- {CustomerId} is a candidate key.
+- {Email} is a candidate key.
+- {CustomerId, FullName} is not a candidate key because CustomerId alone already identifies a tuple.
+
+A relation can have more than one candidate key. Do not assume there is only one.
+
+## 3. Primary key and alternate keys
+
+The designer chooses one candidate key as the **primary key**. The remaining candidate keys are **alternate keys**.
+
+A primary key must be unique and not NULL. It should be stable, minimal and practical. A generated CustomerId is often a better primary key than Email because email addresses can change. This is a design choice, not a universal law: natural keys can be appropriate when they are stable and meaningful.
+
+## 4. Foreign keys
+
+A **foreign key** is an attribute set in one relation whose values must match a candidate key (commonly the primary key) in a referenced relation, subject to the chosen NULL and referential actions.
+
+Example:
+
+CUSTOMER(CustomerId, FullName)
+ORDER(OrderId, CustomerId, OrderDate)
+
+ORDER.CustomerId references CUSTOMER.CustomerId.
+
+The foreign key says an order cannot refer to a customer that does not exist. It does not say that every customer must have an order. That second rule concerns participation/cardinality at the business-model level.
+
+## 5. Worked candidate-key derivation
+
+Suppose relation R(A, B, C, D) follows these functional dependencies:
+
+A → B
+B → C
+C → D
+
+Find the candidate keys.
+
+1. Compute A+: start with {A}.
+2. A → B adds B, so A+ = {A, B}.
+3. B → C adds C, so A+ = {A, B, C}.
+4. C → D adds D, so A+ = {A, B, C, D}.
+5. A determines every attribute, so A is a superkey.
+6. A has no proper non-empty subset, so A is minimal and is a candidate key.
+
+Now notice that A never appears on the right side of any dependency. No combination of B, C and D can derive A. Therefore every candidate key must contain A. Since A alone is already a key, the only candidate key is {A}.
+
+## 6. Key-finding method
+
+For a relation with functional dependencies:
+1. List attributes that never appear on any right-hand side. They must occur in every candidate key.
+2. Start with that mandatory set and compute its closure.
+3. If closure does not contain all attributes, add attributes carefully and recompute.
+4. Remove any attribute whose removal still leaves a superkey.
+5. Repeat to find all minimal keys.
+
+The closure X+ is the set of attributes functionally determined by X. Show each dependency application in an exam answer. A final key without reasoning earns less and is hard to verify.
+
+## 7. Common mistakes
+
+- Calling every unique-looking column a candidate key without a business rule.
+- Calling a composite superkey a candidate key without checking minimality.
+- Assuming a foreign key must be unique. Many orders may reference one customer.
+- Assuming a foreign key always forbids NULL. Optional relationships may permit NULL unless NOT NULL is added.
+- Confusing a primary key with a foreign key. One identifies rows locally; the other enforces a reference to another relation.
+
+## Exam answer structure
+
+Define superkey, candidate key and primary key in order. Give a small example with two candidate keys and one non-minimal superkey. For a closure problem, show the initial set, every dependency applied, final closure and minimality check. Explain foreign keys separately with a parent-child example.
+
+## Practice
+
+For R(A,B,C) with A → B and B → C, find all candidate keys. Answer: A+ = ABC, so {A} is a candidate key. A must be present in every key because it never appears on a right-hand side. No other minimal key exists.
