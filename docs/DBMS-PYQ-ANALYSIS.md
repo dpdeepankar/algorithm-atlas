@@ -62,12 +62,7 @@ Three-level architecture, physical DBMS components, database manager and logical
 Query-processing stages, query optimization and the role of relational algebra appear in the later predecessor/current papers. Cover expression transformation, cost measures, statistics and plan choice.
 
 **Advanced models (Units 13–16)**  
-The current paper era explicitly tests object-oriented models, data warehousing, ETL, star schema, data mining, NoSQL/document databases and emerging data types. This is not optional enrichment: these are prescribed current units and must be taught.
-
-**Current-paper extension that must be covered**
-
-**Distributed database fragmentation and replication (Unit 16 extension)**  
-The December 2025 MCS-207 paper explicitly asks for a short note on data fragmentation and replication in distributed databases. These are not named as separate units in the programme guide, so teach them as an exam-evidence extension within Unit 16 while preserving the full prescribed emerging-model coverage.
+The official eGyanKosh materials expand these units into object-relational systems, complex data types, SQL type inheritance, ODL/OQL, warehouse architecture and ETL, multidimensional schemas, KNN/decision-tree classification, clustering, association rules, four NoSQL families, distributed databases, fragmentation/replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application integration. Current MCS-207 papers test several of these topics directly.
 
 ### Medium priority but mandatory
 
@@ -82,7 +77,7 @@ Security versus integrity, authorization and audit trails appear in the predeces
 
 ## 4. Historical topics that must not distort the current course
 
-Older MCS-023 papers frequently ask about distributed DBMS replication and fragmentation. The December 2025 MCS-207 paper also explicitly asks about data fragmentation and replication. These are not named as standalone units in the current MCS-207 syllabus, but should be taught as a Unit 16 exam-evidence extension. Do not let this extension displace prescribed coverage of object-oriented, warehousing/mining, NoSQL, multimedia, spatial, temporal and knowledge databases.
+MCS-023 papers contain predecessor-syllabus material that is not necessarily part of MCS-207. However, distributed databases, fragmentation and replication are also present in the official MCS-207 Unit 16 study material and the December 2025 MCS-207 paper. They therefore belong in current Unit 16 coverage, not merely in a legacy appendix.
 
 Do not assume every question in an MCS-023 paper maps to a current MCS-207 unit. Each bank item requires an explicit current-unit mapping or a legacy-extension tag.
 
