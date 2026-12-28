@@ -42,14 +42,20 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Merge SHA: `a3973cdcb7732f0b6f3e5ae2500a40788c9d4cda`.
 - No post-merge push workflow run was returned for the merge SHA; do not claim post-merge CI green.
 
-### Unit 2 — merged\n\n- PR #145 merged on 28 December 2026 after exact-head validation.\n- Six lessons and eight original curriculum-practice questions.\n- Total published inventory after merge: ten lessons and sixteen worked questions.\n- No PYQ-derived questions are claimed without exact question-level source verification.\n\n### Unit 3 — implementation branch\n\n- Branch: `feat/dbms-unit-03-er-eer-model`.\n- Five lessons cover entity/attribute/relationship modelling, cardinality and participation, weak entities, ER notation, EER inheritance and mapping into relations.\n- Eight original curriculum-practice questions with worked solutions and remediation.\n- Manifest, course overview, route/prerequisite tests and progress ledger updated for fifteen lessons and twenty-four questions.\n- Exact-head CI and final merge are pending.\n\n### Historical Unit 2 implementation details (superseded)
+### Unit 2 — merged
 
-- Branch: `feat/dbms-unit-02-relational-model`.
-- Six lessons and eight curriculum-practice questions implemented.
-- Manifest and landing page updated; tests extended for Unit 2.
-- Initial exact-head CI run `52263496063` failed at lint: a literal `\\n` sequence was inserted into `apps/web/app/courses/dbms/page.tsx`, causing an ESLint parsing error at line 15. All later gates were skipped.
-- Corrected the source newline in commit `0a8a26585d91d7c2b1030d00a00ca339e24cf053`. A fresh workflow run for that exact SHA had not yet appeared at the latest check; do not merge until all required gates pass.
-- PYQ-derived questions remain zero in Units 1–2 because question-level mapping has not yet been independently verified.
+- PR #145 merged on 28 December 2026 after exact-head validation.
+- Six lessons and eight original curriculum-practice questions.
+- Total published inventory after merge: ten lessons and sixteen worked questions.
+- No PYQ-derived questions are claimed without exact question-level source verification.
+
+### Unit 3 — implementation branch
+
+- Branch: `feat/dbms-unit-03-er-eer-model`.
+- Five lessons cover entity/attribute/relationship modelling, cardinality and participation, weak entities, ER notation, EER inheritance and mapping into relations.
+- Eight original curriculum-practice questions with worked solutions and remediation.
+- Manifest, course overview, route/prerequisite tests and progress ledger updated for fifteen lessons and twenty-four questions.
+- Exact-head CI and final merge are pending.
 
 ## Outstanding scope
 
