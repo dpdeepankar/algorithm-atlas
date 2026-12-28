@@ -9,11 +9,10 @@
 - Physical records, slotted pages, fixed/variable-length records, blocking factor, page-count estimates, buffer-pool behaviour and write-ahead logging context.
 - Heap and sequential file organisation, search/insert/delete trade-offs, range scans, overflow handling and the distinction between physical order and SQL result order.
 
-Both drafts include worked calculations or workload traces, assumptions, limitations, common mistakes and independent practice with worked answers. They are not registered in the learner-facing manifest.
+All three drafts include worked calculations or workload traces, assumptions, limitations, common mistakes and independent practice with worked answers. They are not registered in the learner-facing manifest.
 
 ## Remaining Unit 4 scope
 
-- Indexed and indexed-sequential organisation.
 - Hash file organisation, bucket overflow and collision handling.
 - Primary, clustering and secondary indexes; tree indexes, multi-key files and workload-based selection.
 - At least eight complete unit questions, manifest/route integration, regression tests and quality checks.
