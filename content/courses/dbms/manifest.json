@@ -71,6 +71,23 @@
         "EER specialization, generalization, inheritance and constraints",
         "Mapping ER/EER models into relational tables"
       ]
+    },
+    {
+      "id": "dbms-module-04",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-04-file-organization-in-dbms",
+      "title": "Unit 4: File Organisation in DBMS",
+      "description": "Understand how database records occupy pages, compare heap and sequential files, use indexed and hashed access paths, and evaluate tree and multi-key indexes.",
+      "sequence": 4,
+      "level": "Core",
+      "topicLabels": [
+        "Physical database storage, records, blocks and pages",
+        "Heap and sequential file organisation",
+        "Indexed and indexed-sequential organisation",
+        "Hash file organisation, collisions and dynamic hashing",
+        "Primary, clustering and secondary indexes; tree indexes and multi-key files"
+      ]
     }
   ],
   "lessons": [
@@ -360,6 +377,96 @@
         "dbms-lesson-u03-eer"
       ],
       "contentPath": "courses/dbms/lessons/u03-mapping-er-eer-models-to-relations.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u04-storage",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-04",
+      "slug": "physical-records-blocks-and-storage",
+      "title": "Physical Records, Blocks and Database Storage",
+      "summary": "Understand physical records, pages, blocking factor, buffer management and storage I/O.",
+      "sequence": 16,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u03-mapping"
+      ],
+      "contentPath": "courses/dbms/lessons/u04-physical-records-blocks-and-storage.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u04-heap-sequential",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-04",
+      "slug": "sequential-and-heap-file-organization",
+      "title": "Sequential and Heap File Organisation",
+      "summary": "Compare unordered heap storage and ordered sequential files across inserts, scans, equality searches and range workloads.",
+      "sequence": 17,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u04-storage"
+      ],
+      "contentPath": "courses/dbms/lessons/u04-sequential-and-heap-file-organization.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u04-indexed",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-04",
+      "slug": "indexed-and-indexed-sequential-organization",
+      "title": "Indexed and Indexed-Sequential Organisation",
+      "summary": "Explain dense and sparse indexes, primary/clustering/secondary access paths, overflow areas and reorganisation.",
+      "sequence": 18,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u04-heap-sequential"
+      ],
+      "contentPath": "courses/dbms/lessons/u04-indexed-and-indexed-sequential-organization.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u04-hashing",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-04",
+      "slug": "hash-file-organization-and-collisions",
+      "title": "Hash File Organisation and Collision Handling",
+      "summary": "Calculate bucket addresses, reason about collisions and overflow, and compare static and dynamic hashing.",
+      "sequence": 19,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u04-indexed"
+      ],
+      "contentPath": "courses/dbms/lessons/u04-hash-file-organization-and-collisions.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u04-tree-multikey",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-04",
+      "slug": "index-types-tree-structures-and-multikey-files",
+      "title": "Index Types, Tree Structures and Multi-Key Files",
+      "summary": "Compare index classifications, B-tree/B+ tree access, composite keys and multi-key access paths with maintenance trade-offs.",
+      "sequence": 20,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u04-hashing"
+      ],
+      "contentPath": "courses/dbms/lessons/u04-index-types-tree-structures-and-multikey-files.mdx",
       "status": "published"
     }
   ],
