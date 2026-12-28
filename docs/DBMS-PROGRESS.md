@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–4 merged. Unit 5 has six unpublished lesson drafts.
+**Status:** In progress; Units 1–4 merged. Unit 5 theory, question bank and manifest are implemented on the release branch; publication is pending review and CI.
 
 ## Frozen boundaries
 
@@ -17,8 +17,8 @@
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
 | Official units | 16 | 4 published | In progress |
-| Lessons | 77 | 20 published; 6 Unit 5 drafts | In progress |
-| Unit-wise questions | At least 128 | 32 published | In progress |
+| Lessons | 77 | 20 published; 6 Unit 5 release candidates | In progress |
+| Unit-wise questions | At least 128 | 32 published; 8 Unit 5 release-candidate questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -58,13 +58,16 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Merge SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
 - No post-merge push workflow run was returned.
 
-### Unit 5 — lesson drafting complete; assessment/integration pending
+### Unit 5 — implementation complete; PR/validation pending
 - Branch: feat/dbms-unit-05-integrity-normalization.
 - Base main SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
 - Six unpublished lesson drafts cover integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF/2NF; 3NF/BCNF; lossless join and dependency preservation.
 - Latest lesson commit: d91eb05fe7e72ce2fb95065171bc65af12f1e634; implementation-record updates follow it.
 - No PR exists and no CI run is associated with the draft head.
-- Still required: at least eight complete unit questions, manifest/course integration, tests, terminology/provenance checks, responsive/accessibility evidence and exact-head CI.
+- Eight complete original curriculum-practice questions added; no PYQ provenance claimed.
+- Six lesson records and sequential prerequisites added to the branch manifest; course overview reflects 26 lessons and 40 questions after merge.
+- Unit 5 regression coverage added for six lesson routes/prerequisites/depth and eight question records.
+- Still required: exact branch comparison, local/CI validation, learner-facing prohibited-term scan, responsive/accessibility evidence and exact-head CI.
 
 ## Outstanding scope
 
