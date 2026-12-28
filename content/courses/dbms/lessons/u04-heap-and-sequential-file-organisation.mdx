@@ -1,0 +1,145 @@
+## Start with a real question
+
+Suppose a table receives thousands of new events every minute. Most reports read every event in time order. Another workload frequently asks for one row by its identifier. Should both workloads store records in the same physical order? File organisation is the answer to how records are placed and how the DBMS finds them.
+
+## What you will learn
+
+You will compare heap and sequential file organisation, trace insert/search/delete behaviour, understand ordered-file maintenance, and choose a layout based on the dominant workload.
+
+## 1. Heap file organisation
+
+A **heap file** stores records wherever the DBMS finds suitable free space. The term heap here means unordered storage; it does not mean the priority-queue data structure.
+
+A heap file is simple:
+- New records can often be appended to a page with free space.
+- If the last page is full, the DBMS finds another page or allocates one.
+- A search without a suitable index may scan pages until it finds the matching record.
+- Deletion may mark a slot as free or leave a tombstone until cleanup.
+
+The main advantage is inexpensive insertion when free space is available. The main disadvantage is that the file does not provide useful order for a search predicate. A scan may inspect every page.
+
+A heap is a sensible choice when inserts are frequent, rows are often read in broad scans, and other access paths such as indexes handle selective lookups. It is not automatically bad because it is unordered. Many production tables use heap-like storage with indexes.
+
+## 2. Sequential file organisation
+
+A **sequential file** stores records in a defined order, usually according to a search key. If records are ordered by EventTime, a range scan for events from 10:00 to 11:00 can read a contiguous region rather than searching every page.
+
+Ordering helps:
+- Sequential processing and ordered reports.
+- Range retrieval when the search key matches the physical order.
+- Merge-style processing of two similarly ordered files.
+
+Ordering has a maintenance cost. Inserting a record in the middle may require shifting records, creating an overflow area, or reorganising pages. Deleting records can leave gaps. The exact strategy varies by implementation.
+
+A sequential file is useful when ordered processing dominates and updates are limited or batched. It is less attractive when random inserts arrive continuously across the key range.
+
+## 3. Search and update behaviour
+
+Suppose a file has 1,000 pages.
+
+- An unordered search with no index may inspect up to 1,000 pages.
+- An ordered file can use a binary search over page boundaries if the page directory and ordering assumptions support it.
+- Once the target page is found, the DBMS still needs to locate the record inside that page.
+- A range query can then continue through adjacent pages until the upper boundary is passed.
+
+Do not confuse binary search on an ordered file with a B-tree index. A B-tree is a separate multi-level structure designed to find key ranges while the data pages may be stored elsewhere.
+
+An insertion into a heap may use a free page quickly. An insertion into a sequential file must preserve order, so the DBMS may pay for page movement, overflow handling or periodic reorganisation.
+
+## Worked example 1: Heap scan cost
+
+A heap file occupies 240 data pages. A query asks for the row with CustomerId = 845, and there is no index.
+
+1. The DBMS starts at a page and examines records.
+2. If the row is near the end, most pages are read.
+3. If the row is absent, every page must be checked.
+4. Worst-case data-page reads are about 240 when none are cached.
+5. An index could reduce the search work, but it introduces storage and write-maintenance cost.
+
+The key is that an equality predicate alone does not guarantee fast lookup. The access path matters.
+
+## Worked example 2: Ordered range scan
+
+An event file is sorted by EventTime and occupies 500 pages. A report requests one continuous hour of events.
+
+1. Use the ordering to locate the first page whose key range may contain 10:00.
+2. Read records in order and continue into the next pages.
+3. Stop when the first key greater than 11:00 is reached.
+4. If the hour spans 12 pages, the data scan may touch roughly those 12 pages plus the initial search work.
+5. If events are spread across the whole file because the physical order is unrelated to EventTime, the same predicate may require a much broader scan.
+
+The benefit comes from correlation between the predicate and physical order.
+
+## Worked example 3: Insert into the middle
+
+A sequential file is ordered by InvoiceNumber. A new invoice belongs between 5000 and 5001, but the target page is full.
+
+1. The DBMS identifies the page where the key belongs.
+2. There is no free slot in that page.
+3. It may place the row in an overflow page and link it into the sequence, or split/reorganise pages.
+4. Overflow chains can make later sequential scans less efficient.
+5. Periodic reorganisation restores a denser ordered layout but consumes I/O and maintenance time.
+
+The right strategy depends on insert frequency, latency requirements and whether maintenance windows exist.
+
+## 4. Choosing between heap and sequential
+
+| Workload characteristic | Heap tendency | Sequential tendency |
+|---|---|---|
+| Frequent inserts | Usually simpler | May require order maintenance |
+| Full-table scan | Reads all pages | Reads all pages, but in key order |
+| Equality lookup without index | Often a scan | Can search ordered page ranges |
+| Range query on ordering key | No inherent benefit | Often efficient |
+| Random updates | Usually flexible | May cause overflow or reorganisation |
+| Ordered output | Requires sorting or another access path | May be available from storage order |
+
+These are tendencies, not guarantees. A DBMS may maintain indexes, use caching, compress pages or choose a different physical layout.
+
+## Assumptions and limitations
+
+The simplified page counts ignore index pages, cache hits, concurrent writes, overflow chains and storage-level read-ahead. A sequential file's search cost depends on how page boundaries are navigable. Some systems use an index or directory to locate the correct page rather than binary-searching the entire file.
+
+Physical ordering can also be temporary. A table's insertion order is not a promise that a SQL query returns rows in that order. SQL results are unordered unless the query specifies ORDER BY.
+
+## Common mistakes
+
+- Assuming a heap file is the same as a heap tree.
+- Assuming insertion order is guaranteed query order.
+- Claiming every search on a sequential file is automatically logarithmic without stating the page-navigation structure.
+- Ignoring overflow pages and reorganisation cost.
+- Choosing sequential storage for a workload dominated by random inserts.
+- Treating a physical file order as a substitute for SQL ORDER BY.
+
+## Independent practice with worked answers
+
+**1. A table receives many inserts and occasional full scans. Which organisation is a reasonable starting point?**
+
+A heap is reasonable because inserts can use available free space without preserving a key order. A suitable index can be added for selective lookup patterns.
+
+**2. Why can a sequential file help a date-range report?**
+
+If records are physically ordered by date, the DBMS can locate the start of the range and read adjacent pages until the end boundary, avoiding unrelated pages.
+
+**3. A heap file has 75 pages and no index. What is the worst-case page scan for a missing key?**
+
+All 75 pages may need to be examined if none are cached and no other access path exists.
+
+**4. Does a sequential file guarantee that SELECT without ORDER BY returns sorted rows?**
+
+No. SQL does not guarantee result order without ORDER BY, regardless of physical storage layout.
+
+**5. Name one cost of maintaining a sequential file under frequent random inserts.**
+
+The DBMS may need overflow pages, page splits or periodic reorganisation to preserve or recover the desired ordering.
+
+## Quick recap
+
+- Heap files are unordered and often insert-friendly.
+- Sequential files preserve a search-key order and can support efficient range processing.
+- Ordered storage has maintenance costs when inserts and deletes disrupt the order.
+- Indexes are separate access structures; do not confuse them with file organisation.
+- SQL result order requires ORDER BY.
+
+## Takeaway
+
+Choose physical organisation from the workload, not from a slogan. Heap storage favours flexible insertion; sequential storage favours ordered processing. The trade-off is between write simplicity, search paths and the cost of preserving order.
