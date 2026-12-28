@@ -204,7 +204,7 @@ describe("DBMS Unit 1 curriculum", () => {
       expect(dbmsRegistry.getLessonRoute(lesson.id)).toContain("/learn/dbms/");
       for (const prerequisiteId of lesson.prerequisiteLessonIds) expect(dbmsRegistry.getLesson(prerequisiteId)).toBeDefined();
       const source = readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8");
-      expect(source.trim().split(/\\s+/).length, lesson.id).toBeGreaterThan(350);
+      expect(source.trim().split(/\s+/).length, lesson.id).toBeGreaterThan(350);
       expect(source).toMatch(/^## Start with/m);
       expect(source).toMatch(/^## Worked example 1/m);
       expect(source).toMatch(/^## Assumptions and limitations/m);
