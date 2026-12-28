@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–4 merged. Unit 5 PR #148 is open; exact-head CI failed on manifest metadata and the defect was corrected in a follow-up commit. A new exact-head workflow result is not yet available.
+**Status:** In progress; Units 1–5 merged. Unit 6 is the active development milestone.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 4 published | In progress |
-| Lessons | 77 | 20 published; 6 Unit 5 release candidates | In progress |
-| Unit-wise questions | At least 128 | 32 published; 8 Unit 5 release-candidate questions | In progress |
+| Official units | 16 | 5 published | In progress |
+| Lessons | 77 | 26 published; Unit 6 draft started | In progress |
+| Unit-wise questions | At least 128 | 40 published | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -51,30 +51,32 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 
 ### Unit 4 — merged
 - PR #147 merged on 28 December 2026.
-- Exact-head commit: e326a3c37820eac84d77ea8eb96e97a00b201550.
-- Exact-head pull_request workflow run #612 (52298027642) completed successfully.
+- Exact-head pull_request workflow run #612 passed.
 - Five lessons and eight original curriculum-practice questions.
-- Published inventory after merge: twenty lessons and thirty-two worked questions.
 - Merge SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
 - No post-merge push workflow run was returned.
 
-### Unit 5 — implementation complete; PR/validation pending
-- Branch: feat/dbms-unit-05-integrity-normalization.
-- Base main SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
-- Six unpublished lesson drafts cover integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF/2NF; 3NF/BCNF; lossless join and dependency preservation.
-- Latest lesson commit: d91eb05fe7e72ce2fb95065171bc65af12f1e634; implementation-record updates follow it.
-- PR #148 is open: https://github.com/dpdeepankar/algorithm-atlas/pull/148.
-- Exact-head workflow run #613 (52323054797) failed in Unit tests: `modules[4]` lacked required `slug` and `level` fields. Lint and typecheck passed; build and Playwright were skipped after the test failure.
-- Corrected the Unit 5 module metadata (`slug: unit-05-integrity-functional-dependencies-and-normalization`, `level: Core`) in commit d8f6bbf898058c880e9fd4343b4c7bc681bcdaf2.
-- The new head has not yet returned a pull_request workflow run; publication remains blocked pending a fresh exact-head green result.
-- Eight complete original curriculum-practice questions added; no PYQ provenance claimed.
-- Six lesson records and sequential prerequisites added to the branch manifest; course overview reflects 26 lessons and 40 questions after merge.
-- Unit 5 regression coverage added for six lesson routes/prerequisites/depth and eight question records.
-- Still required: fresh exact-head CI, exact branch comparison, learner-facing prohibited-term scan, responsive/accessibility evidence and review of all required gates.
+### Unit 5 — merged
+- PR #148 merged on 28 December 2026.
+- Six complete lessons: integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF/2NF; 3NF/BCNF; lossless join and dependency preservation.
+- Eight original curriculum-practice questions with worked solutions; no unsupported PYQ provenance claimed.
+- Initial exact-head run #613 failed because the Unit 5 module lacked required slug and level metadata. The metadata was corrected without weakening tests.
+- Corrected exact-head commit: 2ac2c8668784cbe00313e741db612b3c2ce0a8fc.
+- Exact-head pull_request workflow run #615 (52333592565) passed lint, typecheck, unit tests, production build and Playwright browser E2E.
+- Squash merge SHA: 52dbe5392337f4f432dce07bce20813fc480a054.
+- No post-merge push workflow run was returned.
+- Published inventory after merge: 26 lessons and 40 worked questions.
+
+### Unit 6 — active implementation
+- Branch: feat/dbms-unit-06-higher-normal-forms.
+- Base main SHA: 52dbe5392337f4f432dce07bce20813fc480a054.
+- First unpublished draft covers multivalued dependencies and independent multivalued facts.
+- Planned sequence: multivalued dependencies; 4NF decomposition; join dependencies and 5NF; other normal forms and their scope.
+- No Unit 6 lesson is registered in the learner-facing manifest yet. Publish only after all four lessons, at least eight worked questions, tests and integration are complete.
 
 ## Outstanding scope
 
-- Units 5–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
+- Units 6–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
 - At least eight complete worked questions per remaining unit.
 - Four block assessments and three current-format 3-hour/100-mark practice papers, with complete solutions and marking guidance.
 - Formula/reference material, ER and schema practice, relational algebra/normalization/SQL tools where useful and testable, revision sheets and exam-answer strategy.
