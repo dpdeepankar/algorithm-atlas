@@ -51,7 +51,40 @@ describe("DBMS Unit 1 curriculum", () => {
     }
   });
 
-  it("maps all six Unit 2 topics to six complete lessons with valid prerequisites", () => {\n    const unitTwo = manifest.modules.find((module) => module.id === "dbms-module-02");\n    const lessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-02");\n    expect(unitTwo?.topicLabels).toHaveLength(6);\n    expect(lessons).toHaveLength(6);\n    expect(lessons.map((lesson) => lesson.sequence)).toEqual([5, 6, 7, 8, 9, 10]);\n    for (const lesson of lessons) {\n      expect(lesson.status).toBe("published");\n      expect(dbmsRegistry.getLessonRoute(lesson.id)).toContain("/learn/dbms/");\n      for (const prerequisiteId of lesson.prerequisiteLessonIds) expect(dbmsRegistry.getLesson(prerequisiteId)).toBeDefined();\n      const source = readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8");\n      expect(source.trim().split(/\\s+/).length, lesson.id).toBeGreaterThan(350);\n      expect(source).toMatch(/^## Start with/m);\n      expect(source).toMatch(/^## Worked example 2/m);\n      expect(source).toMatch(/^## Worked example 3/m);\n      expect(source).toMatch(/^## Assumptions and limitations/m);\n      expect(source).toMatch(/^## Common mistakes/m);\n      expect(source).toMatch(/^## Independent practice with worked answers/m);\n      expect(source).toMatch(/^## Takeaway/m);\n    }\n  });\n\n  it("provides eight complete Unit 2 questions with honest provenance", () => {\n    const unit = bank.units.find((entry) => entry.unit === 2);\n    expect(unit?.questions).toHaveLength(8);\n    for (const question of unit?.questions ?? []) {\n      expect(question.origin).toBe("curriculum-practice");\n      expect(question.sourceRefs).toHaveLength(0);\n      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);\n      expect(question.remediation.length).toBeGreaterThanOrEqual(2);\n    }\n  });\n\n  it("provides eight complete Unit 1 questions with honest provenance", () => {
+  it("maps all six Unit 2 topics to six complete lessons with valid prerequisites", () => {
+    const unitTwo = manifest.modules.find((module) => module.id === "dbms-module-02");
+    const lessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-02");
+    expect(unitTwo?.topicLabels).toHaveLength(6);
+    expect(lessons).toHaveLength(6);
+    expect(lessons.map((lesson) => lesson.sequence)).toEqual([5, 6, 7, 8, 9, 10]);
+    for (const lesson of lessons) {
+      expect(lesson.status).toBe("published");
+      expect(dbmsRegistry.getLessonRoute(lesson.id)).toContain("/learn/dbms/");
+      for (const prerequisiteId of lesson.prerequisiteLessonIds) expect(dbmsRegistry.getLesson(prerequisiteId)).toBeDefined();
+      const source = readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8");
+      expect(source.trim().split(/\s+/).length, lesson.id).toBeGreaterThan(350);
+      expect(source).toMatch(/^## Start with/m);
+      expect(source).toMatch(/^## Worked example 2/m);
+      expect(source).toMatch(/^## Worked example 3/m);
+      expect(source).toMatch(/^## Assumptions and limitations/m);
+      expect(source).toMatch(/^## Common mistakes/m);
+      expect(source).toMatch(/^## Independent practice with worked answers/m);
+      expect(source).toMatch(/^## Takeaway/m);
+    }
+  });
+
+  it("provides eight complete Unit 2 questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 2);
+    expect(unit?.questions).toHaveLength(8);
+    for (const question of unit?.questions ?? []) {
+      expect(question.origin).toBe("curriculum-practice");
+      expect(question.sourceRefs).toHaveLength(0);
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("provides eight complete Unit 1 questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 1);
     expect(unit?.questions).toHaveLength(8);
     const ids = unit?.questions.map((question) => question.id) ?? [];
