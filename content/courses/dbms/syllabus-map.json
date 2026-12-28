@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "courseId": "dbms",
+  "courseCode": "MCS-207",
+  "courseTitle": "Database Management Systems",
+  "programme": "BCA_NEW",
+  "semester": 3,
+  "credits": 4,
+  "officialSyllabusSource": "https://www.ignou.ac.in/viewFile/SOCIS/programmeguide/BCA_NEW_July_2024.pdf",
+  "officialCourseOutcomes": [
+    "Explain features of a DBMS and various database models",
+    "Create conceptual database models such as ER models and create relational database designs",
+    "Write relational algebra and SQL queries including static and dynamic SQL",
+    "Normalize a database design",
+    "Explain transactions, recovery, concurrency and security in DBMS"
+  ],
+  "blocks": [
+    {
+      "block": 1,
+      "title": "Introduction to DBMS",
+      "units": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "block": 2,
+      "title": "Normalisation and Database Queries",
+      "units": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "block": 3,
+      "title": "Database Transactions, Recovery and Security",
+      "units": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "block": 4,
+      "title": "Introduction to Advanced Database Models",
+      "units": [
+        13,
+        14,
+        15,
+        16
+      ]
+    }
+  ],
+  "units": [
+    {
+      "unit": 1,
+      "title": "Database Management System – An Introduction",
+      "block": 1,
+      "topics": [
+        "Need for a Database Management System",
+        "Logical DBMS architecture: three-level architecture",
+        "Mappings between levels and data independence",
+        "Physical DBMS structure: DML precompiler, DDL compiler, file manager, database manager, query processor and DBA",
+        "Data files, indexes and data dictionary",
+        "Different data models and current trends"
+      ],
+      "plannedLessons": [
+        "Why databases exist: file-system limitations and the DBMS approach",
+        "Three-schema architecture, mappings and logical/physical data independence",
+        "Physical DBMS architecture and the role of each component",
+        "Database models, database roles and current trends"
+      ],
+      "priority": "high"
+    },
+    {
+      "unit": 2,
+      "title": "Relational Database",
+      "block": 1,
+      "topics": [
+        "Relational model: domains, attributes, tuples and relations",
+        "Super keys, candidate keys and primary keys",
+        "Relational constraints: domain, key and integrity constraints",
+        "Update operations and constraint violations",
+        "Relational algebra: basic set operations, Cartesian product and relational operations",
+        "Worked relational algebra queries"
+      ],
+      "plannedLessons": [
+        "Relations, schemas, domains, tuples and attributes",
+        "Superkeys, candidate keys, primary keys and foreign keys",
+        "Entity, referential, domain and key constraints",
+        "Union, intersection, difference and Cartesian product",
+        "Selection, projection, joins and division",
+        "Translate a request into relational algebra"
+      ],
+      "priority": "very-high"
+    },
+    {
+      "unit": 3,
+      "title": "ER Model",
+      "block": 1,
+      "topics": [
+        "Entity Relationship model: entities, attributes and relationships",
+        "ER diagrams",
+        "Enhanced ER: subclasses, superclasses and inheritance",
+        "Specialization and generalization",
+        "Constraints and characteristics of specialization/generalization",
+        "Converting ER and EER diagrams to tables"
+      ],
+      "plannedLessons": [
+        "Entities, attributes, keys and relationship sets",
+        "Cardinality, participation and weak entities",
+        "ER diagram notation and scenario modelling",
+        "EER specialization, generalization, inheritance and constraints",
+        "Mapping ER/EER models into relational tables"
+      ],
+      "priority": "very-high"
+    },
+    {
+      "unit": 4,
+      "title": "File Organisation in DBMS",
+      "block": 1,
+      "topics": [
+        "Physical database and storage on hard disks",
+        "File organization and its types",
+        "Sequential, indexed and hashed file organization",
+        "Types of indexes and index/tree structures",
+        "Multi-key files and importance of file organization"
+      ],
+      "plannedLessons": [
+        "Physical records, blocks and database storage",
+        "Sequential and heap file organization",
+        "Indexed and indexed-sequential organization",
+        "Hash file organization and collision considerations",
+        "Primary, clustering and secondary indexes; tree indexes and multi-key files"
+      ],
+      "priority": "high"
+    },
+    {
+      "unit": 5,
+      "title": "Integrity, Functional Dependence and Normalization",
+      "block": 2,
+      "topics": [
+        "Relational database integrity: keys, referential integrity and entity integrity",
+        "Redundancy and associated problems",
+        "Functional dependencies",
+        "1NF, 2NF, 3NF and BCNF",
+        "Desirable properties of decomposition with examples"
+      ],
+      "plannedLessons": [
+        "Integrity constraints and key design",
+        "Insertion, deletion and update anomalies",
+        "Functional dependencies, attribute closure and candidate keys",
+        "1NF and 2NF: atomicity and partial dependencies",
+        "3NF and BCNF: transitive dependencies and determinant rules",
+        "Lossless-join and dependency-preserving decomposition"
+      ],
+      "priority": "very-high"
+    },
+    {
+      "unit": 6,
+      "title": "Higher Normal Forms",
+      "block": 2,
+      "topics": [
+        "Multivalued dependency",
+        "Fourth Normal Form (4NF)",
+        "Join dependency",
+        "Fifth Normal Form (5NF)",
+        "Introduction to other normal forms"
+      ],
+      "plannedLessons": [
+        "Multivalued dependencies and independent multi-valued facts",
+        "Decomposition into 4NF with worked examples",
+        "Join dependencies and 5NF",
+        "Other normal forms: scope, purpose and when they matter"
+      ],
+      "priority": "medium"
+    },
+    {
+      "unit": 7,
+      "title": "Structured Query Language",
+      "block": 2,
+      "topics": [
+        "Data Definition Language",
+        "Data Manipulation Language",
+        "Data Control Language",
+        "SQL introduction",
+        "Aggregate functions, GROUP BY and HAVING"
+      ],
+      "plannedLessons": [
+        "SQL environment, schemas, tables and data types",
+        "DDL: CREATE, ALTER, DROP and constraints",
+        "DML: INSERT, UPDATE, DELETE and SELECT",
+        "DCL and access privileges",
+        "Aggregate functions, GROUP BY, HAVING and WHERE"
+      ],
+      "priority": "very-high"
+    },
+    {
+      "unit": 8,
+      "title": "Complex Queries",
+      "block": 2,
+      "topics": [
+        "Joins: equi join, self join and outer joins",
+        "Subqueries and correlated subqueries",
+        "Views, sequences, indexes and synonyms",
+        "Nested queries"
+      ],
+      "plannedLessons": [
+        "Join fundamentals and equi/theta/natural joins",
+        "Self joins and outer joins",
+        "Nested and correlated subqueries",
+        "Views, updatability, sequences, indexes and synonyms"
+      ],
+      "priority": "high"
+    },
+    {
+      "unit": 9,
+      "title": "Advanced SQL",
+      "block": 2,
+      "topics": [
+        "Assertions and views",
+        "Cursors, triggers and stored procedures",
+        "Embedded SQL",
+        "Dynamic SQL",
+        "Advanced features of SQL"
+      ],
+      "plannedLessons": [
+        "Assertions, constraints and advanced views",
+        "Cursors and row-by-row processing",
+        "Triggers and stored procedures",
+        "Embedded SQL and dynamic SQL"
+      ],
+      "priority": "medium"
+    },
+    {
+      "unit": 10,
+      "title": "Transaction Management",
+      "block": 3,
+      "topics": [
+        "Transactions and their properties",
+        "Concurrent transactions and associated problems",
+        "Locking protocol, serializable schedules and locks",
+        "Two-phase locking (2PL)",
+        "Deadlocks and prevention/handling",
+        "Optimistic concurrency control",
+        "Timestamp-based protocol",
+        "Multi-version schemes",
+        "Weak levels of consistency",
+        "SQL commands for transactions"
+      ],
+      "plannedLessons": [
+        "Transactions, states and ACID properties",
+        "Schedules, lost updates, dirty reads and other anomalies",
+        "Serial and serializable schedules; precedence graphs",
+        "Locks, lock compatibility and two-phase locking",
+        "Deadlock detection, prevention and wait-die/wound-wait",
+        "Optimistic concurrency control and timestamp ordering",
+        "MVCC, isolation levels and SQL transaction control"
+      ],
+      "priority": "very-high"
+    },
+    {
+      "unit": 11,
+      "title": "Database Recovery and Security",
+      "block": 3,
+      "topics": [
+        "Recovery and atomicity",
+        "Recovery with concurrent transactions",
+        "Checkpointing",
+        "Buffer management",
+        "Levels of database security",
+        "Access control",
+        "Audit trails in databases",
+        "Relationship between security and integrity",
+        "SQL support for recovery and security"
+      ],
+      "plannedLessons": [
+        "Failure models, atomicity and recovery objectives",
+        "Log-based undo/redo recovery and concurrent transactions",
+        "Checkpoints, buffer management and recovery walkthroughs",
+        "Database security levels, access control, audit trails and integrity"
+      ],
+      "priority": "high"
+    },
+    {
+      "unit": 12,
+      "title": "Query Evaluation",
+      "block": 3,
+      "topics": [
+        "Measures of query cost: selection, sorting, joins and other operations",
+        "Evaluation of expressions",
+        "Transformation of relational expressions",
+        "Role of relational algebra in query optimization",
+        "Estimating statistics of expressions",
+        "Choice of evaluation plans",
+        "Views and query processing",
+        "Storage and query optimization"
+      ],
+      "plannedLessons": [
+        "Query-processing pipeline and cost model",
+        "Selection, sorting and join evaluation costs",
+        "Relational algebra equivalence and query rewrites",
+        "Statistics, cardinality estimation, plan choice and view processing"
+      ],
+      "priority": "high"
+    },
+    {
+      "unit": 13,
+      "title": "Object Oriented Database",
+      "block": 4,
+      "topics": [
+        "Object-oriented database concepts and model"
+      ],
+      "plannedLessons": [
+        "Object identity, complex objects, types and encapsulation in databases",
+        "Inheritance, references and object-oriented versus relational models"
+      ],
+      "priority": "medium"
+    },
+    {
+      "unit": 14,
+      "title": "Data Mining and Data Warehousing",
+      "block": 4,
+      "topics": [
+        "Data warehousing concepts and architecture",
+        "Data mining concepts and process"
+      ],
+      "plannedLessons": [
+        "Operational databases versus analytical warehouses",
+        "Warehouse architecture, ETL, fact/dimension tables and star/snowflake schemas",
+        "Data mining, knowledge discovery and organisational use cases"
+      ],
+      "priority": "high"
+    },
+    {
+      "unit": 15,
+      "title": "NoSQL Databases",
+      "block": 4,
+      "topics": [
+        "NoSQL database concepts and models"
+      ],
+      "plannedLessons": [
+        "Why NoSQL: data shape, scale and consistency trade-offs",
+        "Key-value and document databases",
+        "Column-family and graph databases; model selection"
+      ],
+      "priority": "high"
+    },
+    {
+      "unit": 16,
+      "title": "Emerging Database Models",
+      "block": 4,
+      "topics": [
+        "Emerging database models"
+      ],
+      "plannedLessons": [
+        "Multimedia databases and their design challenges",
+        "Spatial/GIS and temporal databases",
+        "Knowledge databases and emerging model selection"
+      ],
+      "priority": "medium"
+    }
+  ],
+  "boundaryNotes": [
+    "BCSL-135 is a separate 2-credit practical course combining 10 DBMS lab sessions and 10 C++ lab sessions. This MCS-207 theory course must not claim to replace the C++ lab component.",
+    "Do not silently add distributed DBMS replication/fragmentation as core MCS-207 syllabus content merely because these recur in older MCS-023 papers. Label them historical/extension material unless current official course material explicitly includes them.",
+    "The four official blocks and all 16 unit titles must remain intact. Additional lesson granularity may expand learning but must not omit or rename official outcomes."
+  ]
+}
