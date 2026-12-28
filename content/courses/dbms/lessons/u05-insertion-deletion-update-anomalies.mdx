@@ -1,0 +1,94 @@
+## Start with a real question
+
+Imagine one table stores StudentId, StudentName, CourseId, CourseName and InstructorName for every enrolment. A student taking five courses repeats the student name five times. If an instructor changes office, many rows may need updates. If one row is missed, the database contradicts itself. The design has coupled facts that change for different reasons.
+
+## What you will learn
+
+You will identify insertion, update and deletion anomalies; distinguish redundancy from harmless repetition; derive anomalies from a relation's functional dependencies; and explain why decomposition can reduce inconsistency without losing information.
+
+## 1. A mental model: facts have different owners
+
+A database row should represent a coherent fact. In the enrolment example, student facts belong to Student, course facts belong to Course, and the fact that a student enrols in a course belongs to Enrolment. Storing all three in one wide relation repeats facts whose natural owners differ.
+
+Consider ENROL(StudentId, StudentName, CourseId, CourseName, Instructor). Assume:
+- StudentId -> StudentName
+- CourseId -> CourseName, Instructor
+- (StudentId, CourseId) identifies an enrolment
+
+The arrow means the left side functionally determines the right side: once the left-side value is known, the right-side value is fixed in every valid database state.
+
+## 2. Three classic anomalies
+
+**Update anomaly:** Course C10 changes instructor. If C10 appears in 80 enrolment rows, all 80 copies must be updated. Missing one creates contradictory facts. The problem is not merely extra storage; it is a multi-row consistency burden.
+
+**Insertion anomaly:** A new course cannot be stored until at least one student enrols, because the only available row requires both student and course details. Alternatively, inventing a dummy student creates false data. A course fact is being blocked by an unrelated enrolment fact.
+
+**Deletion anomaly:** Deleting the last enrolment for course C10 also deletes the only stored copy of its name and instructor. Removing an enrolment accidentally removes course information.
+
+These anomalies are symptoms of mixing facts with different determinants in one relation.
+
+## 3. Redundancy is not automatically wrong
+
+Some repetition is intentional. A denormalized reporting table may repeat a customer segment to make analytical queries cheaper. That choice is defensible only when the system has a controlled refresh or update strategy and accepts the consistency trade-off.
+
+Normalization aims to reduce undesirable dependency-driven redundancy in transactional designs. It is not a rule that every repeated value must be removed at any cost.
+
+## Worked example 1: count the repeated fact
+
+Suppose 12 students enrol in course C10. The course title and instructor are stored in every enrolment row. If the instructor changes, 12 copies must be updated. If 11 are changed and one remains old, the same CourseId now appears with two instructors. Under the stated dependency CourseId -> Instructor, that state is invalid. A separate Course relation stores the instructor once, and Enrolment stores only the relationship.
+
+## Worked example 2: show an insertion anomaly
+
+A new course C20 is approved, but nobody has enrolled yet. In ENROL, a row needs StudentId and CourseId. There is no truthful StudentId to place beside C20. The schema cannot represent the course fact independently. Decompose into COURSE(CourseId, CourseName, Instructor) and ENROLMENT(StudentId, CourseId). Now C20 can be inserted into COURSE before any enrolment exists.
+
+## Worked example 3: show a deletion anomaly
+
+Student 55 is the only enrolment in C30. Deleting that enrolment removes the only row containing C30's title and instructor. With separate COURSE and ENROLMENT relations, deleting the enrolment does not delete the course. The two facts have independent lifecycles.
+
+## 4. How to diagnose the design
+
+1. List the attributes and state what one row represents.
+2. Write the business rules as functional dependencies.
+3. Identify candidate keys.
+4. Ask whether a non-key fact is repeated because its determinant is only part of, or unrelated to, the row identifier.
+5. Construct one insert, update and delete scenario that exposes the consequences.
+6. Propose a decomposition, then test whether it is lossless and whether important dependencies remain enforceable.
+
+Do not jump from a visible duplicate to a decomposition without stating the functional dependency. Two students can share a name; therefore StudentName does not necessarily determine StudentId. The business rule, not the sample rows, establishes the dependency.
+
+## Assumptions and limitations
+
+The examples assume CourseId uniquely determines the course title and instructor at the relevant time. If instructors change over time and historical teaching assignments must be preserved, the model needs a term or effective-date attribute. A simple CourseId -> Instructor dependency would then be too strong. Functional dependencies describe rules of the domain, not coincidences in one sample dataset.
+
+## Common mistakes
+
+- Treating every duplicate value as an anomaly.
+- Inferring a functional dependency from a small sample.
+- Saying normalization always improves every query or workload.
+- Deleting a row without checking whether it stores the only copy of another fact.
+- Claiming a decomposition is correct without checking lossless join and dependency preservation.
+
+## Exam answer structure
+
+Name the anomaly, show the relation and the relevant repeated fact, describe the exact operation, and explain the inconsistency or information loss. For a remedy, state the proposed relations and their keys. If asked to validate decomposition, separately discuss lossless join and dependency preservation.
+
+## Independent practice with worked answers
+
+**1.** A department name is repeated in every employee row. Changing it requires many updates. Identify the anomaly.  
+**Answer:** Update anomaly. One department fact is stored in many rows, so partial updates can create contradictions.
+
+**2.** A new supplier cannot be stored until it supplies a product. Identify the anomaly.  
+**Answer:** Insertion anomaly. Supplier facts are coupled to product-supply facts and cannot be represented independently.
+
+**3.** Removing the last product supplied by a supplier also removes the supplier's address. Identify the anomaly.  
+**Answer:** Deletion anomaly. Deleting a relationship unintentionally removes the only copy of supplier information.
+
+**4.** Does seeing that every row with DeptId 7 has the same DeptName prove DeptId -> DeptName?  
+**Answer:** Not by itself. The dependency must follow from the business rule; a finite sample may omit counterexamples.
+
+**5.** Why can a denormalized reporting table still be a valid design?  
+**Answer:** It may trade extra storage and controlled redundancy for faster reads, provided refresh and consistency mechanisms are explicit.
+
+## Takeaway
+
+Anomalies arise when one relation mixes facts with different determinants and lifecycles. Functional dependencies explain the underlying coupling; decomposition is the remedy, but its correctness must be proved rather than assumed.
