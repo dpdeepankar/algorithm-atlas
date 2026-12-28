@@ -1,0 +1,92 @@
+## Why constraints are part of the model
+
+A database that accepts impossible facts is not reliable merely because its SQL statements run successfully. Constraints encode rules that every valid database state must satisfy.
+
+Consider CUSTOMER(CustomerId, Email, Age) and ORDER(OrderId, CustomerId, Amount). The model should prevent duplicate customer identifiers, invalid ages, and orders that point to non-existent customers.
+
+## 1. Domain constraints
+
+A domain constraint restricts an attribute to valid values. Examples:
+- Age is an integer in an allowed range.
+- Amount is a non-negative decimal.
+- Status belongs to a defined set such as pending, paid or cancelled.
+
+A SQL implementation may use a data type plus NOT NULL, CHECK, a reference table or application validation. A data type alone may be too broad. DECIMAL(10,2) permits negative values unless another rule prohibits them.
+
+## 2. Key constraints
+
+A key constraint says that no two distinct tuples may share the same candidate-key value. A primary key is both unique and non-null. A UNIQUE constraint commonly enforces alternate-key uniqueness, but NULL handling varies by SQL implementation. State the DBMS dialect when that detail matters.
+
+Example:
+
+```sql
+CREATE TABLE Customer (
+  CustomerId INTEGER PRIMARY KEY,
+  Email VARCHAR(254) NOT NULL UNIQUE,
+  Age INTEGER CHECK (Age BETWEEN 0 AND 120)
+);
+```
+
+This definition expresses three distinct rules. CustomerId identifies each row; Email is unique and present; Age must fall within the chosen range. The age boundary is a business assumption, not a universal truth.
+
+## 3. Entity integrity
+
+Entity integrity requires that a primary-key attribute cannot be NULL. A row must be identifiable. If CustomerId is the primary key, a customer without a CustomerId is not a valid stored customer row.
+
+## 4. Referential integrity
+
+Referential integrity requires a foreign-key value to match an existing referenced key, unless the foreign-key value is NULL and NULL is allowed by the design.
+
+```sql
+CREATE TABLE Orders (
+  OrderId INTEGER PRIMARY KEY,
+  CustomerId INTEGER NOT NULL,
+  Amount DECIMAL(10,2) NOT NULL CHECK (Amount >= 0),
+  FOREIGN KEY (CustomerId) REFERENCES Customer(CustomerId)
+);
+```
+
+The referenced table is the parent; Orders is the child. A parent row cannot be deleted while dependent child rows exist unless the declared referential action permits it.
+
+Common actions include:
+- RESTRICT or NO ACTION: reject an operation that would break the reference (timing details vary).
+- CASCADE: propagate a parent delete or key update to child rows.
+- SET NULL: clear the child reference, which requires the column to allow NULL.
+- SET DEFAULT: use the declared default, which must itself satisfy the reference rule.
+
+Choose actions from business semantics. CASCADE is not a magic cleanup switch; it can delete large amounts of dependent data.
+
+## 5. Constraint checking during updates
+
+Suppose CUSTOMER contains CustomerId 10 and ORDER contains (OrderId 90, CustomerId 10).
+
+- Insert order with CustomerId 99: reject because no parent 99 exists.
+- Delete customer 10 under RESTRICT: reject while order 90 exists.
+- Update order 90 to CustomerId 20: accept only if customer 20 exists.
+- Update CustomerId 10 to 11: reject or cascade depending on the declared rule.
+
+A DBMS checks the resulting state, not just whether the SQL syntax is valid.
+
+## 6. Worked violation classification
+
+A row has CustomerId = NULL, Email duplicated, Age = -4, and CustomerId in an order references no customer.
+
+Classify separately:
+1. CustomerId NULL violates entity integrity if it is the primary key.
+2. Duplicate Email violates its UNIQUE/key constraint.
+3. Age -4 violates the stated domain/CHECK constraint.
+4. The orphan order violates referential integrity.
+
+Do not label all four as referential-integrity failures. Name the exact rule and offending value.
+
+## 7. SQL three-valued logic warning
+
+CHECK constraints and NULL semantics need careful treatment. In SQL, a CHECK condition that evaluates UNKNOWN may be accepted by many SQL systems; therefore add NOT NULL when missing values are forbidden. For example, CHECK (Age >= 0) alone may not reject NULL. Use Age INTEGER NOT NULL CHECK (Age >= 0) when age is mandatory.
+
+## Exam structure
+
+For a 5-mark question, define domain, key, entity and referential integrity with one example each. For a scenario question, list each invalid row/change, identify the exact constraint, and state whether the operation is rejected or altered by a declared referential action.
+
+## Recap
+
+Constraints turn business rules into enforceable invariants. Domain rules validate values, key rules prevent duplicate identifiers, entity integrity protects primary keys, and referential integrity protects relationships.
