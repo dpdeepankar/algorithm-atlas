@@ -76,7 +76,7 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Lesson commits: c469af1b3b420a046e67d24e6591f284903dfd8d, d62f7ca6a5ac2598fc71b27106338050c62f8439 and 6420b11522bd5d300fd30b98303e5cc3990b567c. Question-bank, manifest and overview commits are also on the branch.
 - Added dedicated Unit 6 Vitest coverage for lesson/route/prerequisite completeness, topic coverage through 6NF/DKNF, eight-question solution structure and institution-neutrality. Updated the existing DBMS registry inventory assertion and course overview totals.
 - Remaining: exact-head CI, inspect any failures, verify accessibility/responsive evidence and merge.
-- No Unit 6 lesson is registered in the learner-facing manifest yet. Publish only after all four lessons, at least eight worked questions, tests and integration are complete.
+- Unit 6 is registered in the PR branch manifest but remains unpublished on `main` until PR #149 passes exact-head CI and is merged.
 
 ## Outstanding scope
 
