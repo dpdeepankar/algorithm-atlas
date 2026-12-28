@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–2 implemented, Unit 2 exact-head validation pending after a lint fix.
+**Status:** In progress; Units 1–3 implemented, Unit 3 exact-head validation pending.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 2 | In progress |
-| Lessons | 77 | 10 | In progress |
-| Unit-wise questions | At least 128 | 16 | In progress |
+| Official units | 16 | 3 | In progress |
+| Lessons | 77 | 15 | In progress |
+| Unit-wise questions | At least 128 | 24 | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -42,7 +42,7 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Merge SHA: `a3973cdcb7732f0b6f3e5ae2500a40788c9d4cda`.
 - No post-merge push workflow run was returned for the merge SHA; do not claim post-merge CI green.
 
-### Unit 2 — implementation branch
+### Unit 2 — merged\n\n- PR #145 merged on 28 December 2026 after exact-head validation.\n- Six lessons and eight original curriculum-practice questions.\n- Total published inventory after merge: ten lessons and sixteen worked questions.\n- No PYQ-derived questions are claimed without exact question-level source verification.\n\n### Unit 3 — implementation branch\n\n- Branch: `feat/dbms-unit-03-er-eer-model`.\n- Five lessons cover entity/attribute/relationship modelling, cardinality and participation, weak entities, ER notation, EER inheritance and mapping into relations.\n- Eight original curriculum-practice questions with worked solutions and remediation.\n- Manifest, course overview, route/prerequisite tests and progress ledger updated for fifteen lessons and twenty-four questions.\n- Exact-head CI and final merge are pending.\n\n### Historical Unit 2 implementation details (superseded)
 
 - Branch: `feat/dbms-unit-02-relational-model`.
 - Six lessons and eight curriculum-practice questions implemented.
@@ -53,7 +53,7 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 
 ## Outstanding scope
 
-- Units 3–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
+- Units 4–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
 - At least eight complete worked questions per remaining unit.
 - Four block assessments and three current-format 3-hour/100-mark practice papers, with complete solutions and marking guidance.
 - Formula/reference material, ER and schema practice, relational algebra/normalization/SQL tools where useful and testable, revision sheets and exam-answer strategy.
