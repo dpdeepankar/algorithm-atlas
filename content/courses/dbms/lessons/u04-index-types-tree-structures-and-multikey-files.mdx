@@ -1,0 +1,94 @@
+## Start with a real question
+
+A table is frequently searched by CustomerId, City and SignupDate. One physical ordering cannot efficiently serve every search. Indexes provide multiple access paths, while tree structures keep keys ordered and multi-key files support searches on more than one attribute.
+
+## What you will learn
+
+You will distinguish primary, clustering and secondary indexes; understand composite and multi-key access paths; explain B-tree and B+ tree properties; and evaluate the read/write/storage trade-offs of maintaining indexes.
+
+## 1. Index classification
+
+Index types can be classified along separate dimensions.
+
+**By relationship to file ordering:**
+- Primary index: commonly built on the ordering key of an ordered data file.
+- Clustering index: built on an ordering non-key attribute, grouping records with equal values.
+- Secondary index: provides an access path on an attribute that does not determine the file's physical order.
+
+**By entry coverage:**
+- Dense index: entries represent every search-key occurrence or record.
+- Sparse index: entries represent selected keys, commonly page-level separators in ordered data.
+
+**By number of attributes:**
+- Single-column index: one attribute is the search key.
+- Composite index: an ordered tuple of attributes, such as (City, SignupDate).
+- Multi-key access: a file or index arrangement supports lookup by several keys, potentially using multiple indexes or a combined key.
+
+These labels describe different properties. A composite index can be dense or sparse depending on implementation and can be secondary relative to the base file's ordering.
+
+## 2. Tree indexes
+
+A tree index keeps search keys in an ordered structure. Balanced trees keep the path from root to leaf reasonably short as entries are inserted and deleted.
+
+A **B-tree** stores keys and record references in internal and/or leaf nodes. A **B+ tree** stores search keys and child pointers in internal nodes, while leaf nodes contain the data pointers or records. B+ tree leaves are commonly linked in key order, making range scans efficient.
+
+A B+ tree of high fan-out can hold many child pointers per page. Its height therefore grows slowly as the index grows. The root-to-leaf path identifies the page containing a key; a range query then follows linked leaves and fetches matching records.
+
+Do not memorise one universal order formula without defining the convention. In one common definition, order m is the maximum number of children in an internal node, so it can contain at most m−1 keys. Minimum occupancy rules depend on root exceptions and the textbook's exact definition.
+
+## 3. Composite and multi-key indexes
+
+A composite index on (City, SignupDate) is ordered lexicographically: first by City, then by SignupDate within a city. It naturally supports predicates beginning with City, and often City plus a date range. It may not efficiently support a predicate on SignupDate alone because the leading key is missing.
+
+A database can also maintain separate indexes on City and SignupDate. The optimizer may use one, combine them through an index intersection, or choose a table scan. The choice depends on selectivity, statistics and cost.
+
+## 4. Index maintenance and selection
+
+Every index costs storage and must be maintained on inserts, deletes and updates to indexed values. Too many indexes slow write-heavy workloads and can increase backup, cache and maintenance costs. An index is most valuable when it meaningfully reduces pages read for common queries.
+
+A clustered index determines or closely controls the physical ordering of data in systems that support that concept. A table generally cannot have multiple independent physical orderings at once, though it can have many secondary indexes. Product-specific implementations differ; avoid assuming every DBMS uses the same clustering semantics.
+
+## Worked example 1: B+ tree lookup
+
+Suppose a B+ tree root directs keys below 50 to its left child and keys 50 or greater to its right child. To find key 72, start at the root, follow the right pointer, and continue through internal nodes until the leaf containing 72 is reached. The leaf entry supplies a record pointer or row location. The number of page accesses is related to tree height plus any data-page fetches.
+
+## Worked example 2: Range scan
+
+A report needs CustomerIds from 7000 through 7099. A B+ tree lookup locates the first qualifying leaf entry. The DBMS follows the linked leaf pages until the key exceeds 7099. This ordered leaf sequence is why B+ trees are useful for range queries, not just equality lookups.
+
+## Worked example 3: Composite index prefix
+
+An index on (City, SignupDate) can efficiently narrow rows for City = 'Pune' and SignupDate after a chosen date because City is the leading key. A query only on SignupDate may not be able to seek directly to one contiguous key range in this index. A separate SignupDate index may be needed if that query is important.
+
+## Assumptions and limitations
+
+Tree node occupancy and order notation vary across textbooks. Product implementations may use B+ tree variants, page compression, prefix compression and concurrency control. A multi-key file can refer to different textbook structures; in practice, clarify whether the question means a composite index or multiple independent access paths.
+
+## Common mistakes
+
+- Confusing index density with primary/secondary classification.
+- Assuming a composite index on (A,B) is equally useful for B-only searches.
+- Saying a B+ tree stores all data records in internal nodes.
+- Assuming a table can have multiple independent clustered physical orders.
+- Ignoring index maintenance cost on writes.
+
+## Independent practice with worked answers
+
+**1.** What is the main advantage of a B+ tree for range queries?  
+**Answer:** Its ordered leaf entries, commonly linked, allow the DBMS to scan consecutive key ranges efficiently.
+
+**2.** What does a composite index on (A,B) mean?  
+**Answer:** Entries are ordered first by A and then by B within equal A values.
+
+**3.** Why may an index on (A,B) not help a query filtering only on B?  
+**Answer:** The leading A key is absent, so matching B values may be scattered across the index order.
+
+**4.** Where are data pointers commonly stored in a B+ tree?  
+**Answer:** In leaf entries; internal nodes guide traversal using separator keys and child pointers.
+
+**5.** Give one cost of adding an index.  
+**Answer:** Inserts, deletes and updates must maintain it, increasing write work and storage.
+
+## Takeaway
+
+Choose indexes from real query patterns. B+ trees support ordered and range access; composite indexes depend on leading-key order; every extra index adds write and storage cost.
