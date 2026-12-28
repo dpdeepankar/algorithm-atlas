@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–3 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified.",
   "units": [
     {
       "unit": 1,
@@ -529,6 +529,180 @@
           "remediation": [
             "Do not claim ordinary foreign keys enforce total subtype coverage.",
             "State the enforcement gap and choose a strategy supported by the target DBMS."
+          ],
+          "sourceRefs": []
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "File Organisation in DBMS",
+      "questions": [
+        {
+          "id": "dbms-u04-q01",
+          "origin": "curriculum-practice",
+          "topic": "Physical records, pages and blocking factor",
+          "marks": 8,
+          "difficulty": "Beginner",
+          "prompt": "A database page has 8,192 usable bytes and each fixed-length record occupies 320 bytes. Calculate the unspanned blocking factor and estimate the number of pages needed for 10,000 records. State the assumptions.",
+          "answerSummary": "Blocking factor = floor(8192/320) = 25 records/page. Pages = ceil(10,000/25) = 400, ignoring page metadata and other overhead.",
+          "solutionSteps": [
+            "Use the usable page size B = 8,192 bytes and record size R = 320 bytes.",
+            "For unspanned fixed-length records, blocking factor is floor(B/R).",
+            "floor(8192/320) = floor(25.6) = 25 records per page.",
+            "Divide the record count by the blocking factor: 10,000/25 = 400 pages.",
+            "State that this estimate assumes all 8,192 bytes are available for records and ignores headers, slot directories, alignment and free-space reservations."
+          ],
+          "remediation": [
+            "Use floor for the number of complete records that fit on one page.",
+            "Use ceiling for the number of pages needed when the final page is partially filled."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u04-q02",
+          "origin": "curriculum-practice",
+          "topic": "Heap versus sequential file organisation",
+          "marks": 8,
+          "difficulty": "Beginner",
+          "prompt": "A table receives frequent random inserts and occasional full scans. A separate reporting file is loaded in batches and repeatedly read in key order. Recommend a file organisation for each and justify the trade-offs.",
+          "answerSummary": "Heap organisation suits frequent unordered inserts; sequential organisation suits ordered batch processing and range scans, with extra insert/overflow/reorganisation costs.",
+          "solutionSteps": [
+            "For the frequently inserted table, choose heap organisation because records can be placed in available space without maintaining key order.",
+            "A heap file is suitable for full scans, but an unindexed equality search may inspect every page.",
+            "For the reporting file, choose sequential organisation because records are stored in key order and can be processed in sorted sequence.",
+            "Sequential order supports ordered reports and range retrieval, but inserting into the middle can require overflow handling or reorganisation.",
+            "Explain that the recommendation depends on workload: if the reporting file changes frequently, the maintenance cost may outweigh its ordered-read benefit."
+          ],
+          "remediation": [
+            "Do not confuse heap file organisation with a heap data structure.",
+            "Compare both read and write workloads before recommending a layout."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u04-q03",
+          "origin": "curriculum-practice",
+          "topic": "Dense and sparse index structures",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "An ordered data file contains 24,000 records across 600 data pages. Compare a dense record-level index with a sparse index containing one separator entry per page. Explain the storage and lookup trade-off.",
+          "answerSummary": "A dense index may have about 24,000 entries; a sparse page-level index about 600. Sparse uses less space but requires a search within the located data page and relies on ordered data.",
+          "solutionSteps": [
+            "A dense index maintains an entry for every search-key occurrence or record, so the simplified count is approximately 24,000 entries.",
+            "A sparse index with one entry per data page has approximately 600 entries.",
+            "The sparse index is much smaller and usually needs less storage and maintenance.",
+            "After locating a page, the DBMS searches within that page to find the exact record; the dense index can identify a record more directly.",
+            "A sparse index relies on the data file being ordered by the indexed search key so page separators correctly guide the search."
+          ],
+          "remediation": [
+            "Do not confuse entry coverage with primary/secondary classification.",
+            "A sparse index over an unordered heap file cannot safely skip arbitrary pages."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u04-q04",
+          "origin": "curriculum-practice",
+          "topic": "Indexed-sequential organisation and overflow",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A record with key 438 must be inserted into a full indexed-sequential data block whose key range is 400–449. Explain how overflow handling works and why periodic reorganisation may be required.",
+          "answerSummary": "The new record can be placed in an overflow page linked to the home block. Long overflow chains slow retrieval; reorganisation merges records into key order and updates indexes.",
+          "solutionSteps": [
+            "Use the index to locate the home data block for the key range 400–449.",
+            "Because the home block is full, place the record in an available overflow page rather than immediately shifting all later records.",
+            "Maintain a pointer or chain from the home block to the overflow record so searches can find it.",
+            "As more insertions occur, overflow chains may grow and increase the number of page reads for lookups and range scans.",
+            "Periodically merge main and overflow records in key order, rebuild or adjust index entries, and reclaim overflow space."
+          ],
+          "remediation": [
+            "Overflow is a mechanism for preserving ordered-file updates, not a second independent index.",
+            "Explain the performance degradation that motivates reorganisation."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u04-q05",
+          "origin": "curriculum-practice",
+          "topic": "Hashing and collision calculations",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A static hash file uses h(k) = k mod 11. Calculate the buckets for keys 27, 38 and 49. Explain the collision and give one disk-oriented resolution method.",
+          "answerSummary": "All three keys map to bucket 5. This is a collision; the bucket must retain every record, for example using linked overflow pages.",
+          "solutionSteps": [
+            "Calculate 27 mod 11 = 5.",
+            "Calculate 38 mod 11 = 5 and 49 mod 11 = 5.",
+            "All three keys map to bucket 5, so the bucket experiences a collision.",
+            "A disk-oriented solution is to keep records that do not fit in the primary bucket in one or more linked overflow pages.",
+            "A lookup calculates bucket 5, checks the primary page and follows overflow links as needed; the chain increases lookup I/O."
+          ],
+          "remediation": [
+            "A hash function does not guarantee unique bucket numbers.",
+            "Never overwrite an existing record when a collision occurs."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u04-q06",
+          "origin": "curriculum-practice",
+          "topic": "Hashing versus ordered indexing",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A workload contains frequent lookups by exact AccountId and frequent reports for AccountId ranges. Compare a hash file with a B+ tree index and recommend an access strategy.",
+          "answerSummary": "Hashing is suited to equality lookup; B+ trees preserve order and support range scans. A B+ tree is the more suitable shared access path for both query types, or maintain separate paths if measured workload justifies it.",
+          "solutionSteps": [
+            "Hashing maps AccountId to a bucket and can make equality lookup efficient when the hash distribution and overflow behaviour are good.",
+            "Hashing does not preserve AccountId order, so a range may span many unrelated buckets and require a broad scan.",
+            "A B+ tree keeps keys ordered and supports both point lookup and ordered range traversal.",
+            "For a mixed equality-and-range workload, a B+ tree is a strong default access path because it supports both patterns.",
+            "If equality lookups dominate and range queries are rare, a separate hash structure may be considered, but its storage and write-maintenance cost must be measured."
+          ],
+          "remediation": [
+            "Match the access structure to query predicates, not just the most frequent single operation.",
+            "State that indexes add write and storage overhead."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u04-q07",
+          "origin": "curriculum-practice",
+          "topic": "B+ tree lookup and range scanning",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Describe how a B+ tree locates a key and then processes a range query. Explain the roles of internal nodes, leaf nodes and leaf links.",
+          "answerSummary": "Internal nodes route the search using separator keys and child pointers. Leaf nodes hold ordered key entries and record pointers; linked leaves support sequential range traversal.",
+          "solutionSteps": [
+            "Start at the root page and compare the search key with separator keys in the internal node.",
+            "Follow the child pointer for the interval containing the key, repeating until a leaf page is reached.",
+            "Search the leaf entries for the key; the entry supplies a record pointer or row locator.",
+            "For a range query, locate the first qualifying key in a leaf and then follow leaf links in key order.",
+            "Stop when the upper range bound is exceeded; this avoids restarting from the root for each successive key."
+          ],
+          "remediation": [
+            "In a B+ tree, internal nodes guide traversal; leaf nodes contain the data entries or record pointers.",
+            "Do not describe a B+ tree range scan as independent root-to-leaf lookups for every key."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u04-q08",
+          "origin": "curriculum-practice",
+          "topic": "Composite and multi-key indexes",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A table has a composite B+ tree index on (Region, SignupDate). For each predicate, explain whether the index is naturally useful: (a) Region='West'; (b) Region='West' and SignupDate after a date; (c) SignupDate after a date only.",
+          "answerSummary": "(a) yes, leading key; (b) yes, leading key plus range on second key; (c) generally not an efficient direct seek because the leading Region key is absent.",
+          "solutionSteps": [
+            "The index orders entries lexicographically by Region first and SignupDate within each Region.",
+            "Predicate (a) can seek to the Region='West' range because it constrains the leading key.",
+            "Predicate (b) can seek to the West region and scan only the qualifying SignupDate range within that region.",
+            "Predicate (c) constrains only the second key; dates are distributed within each Region segment, so matching values are not necessarily one contiguous range.",
+            "A separate SignupDate index or another access path may be appropriate if predicate (c) is important and selectivity justifies its maintenance cost."
+          ],
+          "remediation": [
+            "Remember the leftmost-prefix principle for composite B-tree indexes.",
+            "Do not assume a composite index is equally useful for every subset of its columns."
           ],
           "sourceRefs": []
         }
