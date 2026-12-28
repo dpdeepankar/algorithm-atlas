@@ -75,7 +75,9 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Manifest now registers Unit 6 and four sequential lesson routes (planned sequence 27–30). The course overview on the branch reflects 30 lessons and 48 questions.
 - Lesson commits: c469af1b3b420a046e67d24e6591f284903dfd8d, d62f7ca6a5ac2598fc71b27106338050c62f8439 and 6420b11522bd5d300fd30b98303e5cc3990b567c. Question-bank, manifest and overview commits are also on the branch.
 - Added dedicated Unit 6 Vitest coverage for lesson/route/prerequisite completeness, topic coverage through 6NF/DKNF, eight-question solution structure and institution-neutrality. Updated the existing DBMS registry inventory assertion and course overview totals.
-- Remaining: exact-head CI, inspect any failures, verify accessibility/responsive evidence and merge.
+- Exact-head pull_request workflow run #618 (52355411786) failed at lint before later gates ran. Root cause: Next.js ESLint rule `@next/next/no-assign-module-variable` rejected a test-local variable named `module` in `apps/web/lib/dbms-unit-06.test.ts` (line 13). Renamed it to `unitModule`; no test was removed or weakened.
+- Corrective commit: 410b90d5ad3fc75b36d83860e68a737c6e17c624. A fresh exact-head run is required; typecheck, tests, build and Playwright did not run in #618.
+- Remaining: fresh exact-head CI, inspect any failures, verify accessibility/responsive evidence and merge.
 - Unit 6 is registered in the PR branch manifest but remains unpublished on `main` until PR #149 passes exact-head CI and is merged.
 
 ## Outstanding scope
