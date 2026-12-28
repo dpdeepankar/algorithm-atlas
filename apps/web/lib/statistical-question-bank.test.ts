@@ -559,3 +559,52 @@ describe("Statistical Techniques Unit 9 correlation and regression question bank
     expect(1 - 6 * 4 / (6 * (6 ** 2 - 1))).toBeCloseTo(0.8857142857, 9);
   });
 });
+
+
+describe("Statistical Techniques provenance corrections", () => {
+  const refsFor = (unitNumber: number, questionId: string) => {
+    const unit = bank.units.find((entry) => entry.unit === unitNumber);
+    const question = unit?.questions.find((entry) => entry.id === questionId);
+    return { origin: question?.origin, sourceRefs: question?.sourceRefs };
+  };
+
+  it("keeps only paper questions that match the worked question's assessed skill", () => {
+    expect(refsFor(3, "st-u03-q01")).toEqual({
+      origin: "pyq-derived",
+      sourceRefs: [{ paperId: "pyq-2024-dec", questionNumber: 3 }],
+    });
+    expect(refsFor(3, "st-u03-q02")).toEqual({
+      origin: "pyq-derived",
+      sourceRefs: [{ paperId: "pyq-2023-jun", questionNumber: 3 }],
+    });
+    expect(refsFor(4, "st-u04-q02").sourceRefs).toEqual([
+      { paperId: "pyq-2025-jun", questionNumber: 3 },
+    ]);
+    expect(refsFor(7, "st-u07-q01").sourceRefs).toEqual([
+      { paperId: "pyq-2023-jun", questionNumber: 6 },
+    ]);
+    expect(refsFor(7, "st-u07-q02").sourceRefs).toEqual([
+      { paperId: "pyq-2022-jun", questionNumber: 8 },
+    ]);
+    expect(refsFor(8, "st-u08-q02").sourceRefs).toEqual([
+      { paperId: "pyq-2025-jun", questionNumber: 2 },
+    ]);
+    expect(refsFor(10, "st-u10-q02").sourceRefs).toEqual([
+      { paperId: "pyq-2023-jun", questionNumber: 2 },
+    ]);
+    expect(refsFor(12, "st-u12-q01").sourceRefs).toEqual([
+      { paperId: "pyq-2021-dec", questionNumber: 5 },
+      { paperId: "pyq-2024-jun", questionNumber: 9 },
+    ]);
+    expect(refsFor(12, "st-u12-q02").sourceRefs).toEqual([
+      { paperId: "pyq-2022-jun", questionNumber: 4 },
+    ]);
+  });
+
+  it("labels the weighted-stratified-mean extension honestly", () => {
+    expect(refsFor(13, "st-u13-q02")).toEqual({
+      origin: "curriculum-extension",
+      sourceRefs: [],
+    });
+  });
+});
