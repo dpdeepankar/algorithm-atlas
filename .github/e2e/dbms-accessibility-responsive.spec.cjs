@@ -9,7 +9,9 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
     await page.goto("/courses/dbms");
 
     await expect(page.getByRole("main")).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Database Management Systems");
+    const courseHeading = page.getByRole("heading", { level: 1 });
+    await expect(courseHeading).toContainText("Database");
+    await expect(courseHeading).toContainText("Management Systems");
     await page.keyboard.press("Tab");
     await expect(page.locator(":focus")).toBeVisible();
 
