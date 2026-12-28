@@ -273,5 +273,31 @@
       "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf",
       "notes": "Official MCS-207 paper shared across PGDCA-NEW and MSCDSA. Use only question topics that map to the BCA_NEW MCS-207 syllabus."
     }
+  ],
+  "officialStudyMaterialSources": [
+    {
+      "unit": 13,
+      "title": "Unit-13 Object-Oriented Database",
+      "repository": "eGyanKosh",
+      "officialUrl": "https://egyankosh.ac.in/handle/123456789/121546"
+    },
+    {
+      "unit": 14,
+      "title": "Unit-14 Data Warehousing and Data Mining",
+      "repository": "eGyanKosh",
+      "officialUrl": "https://egyankosh.ac.in/handle/123456789/121547"
+    },
+    {
+      "unit": 15,
+      "title": "Unit-15 NoSQL Database",
+      "repository": "eGyanKosh",
+      "officialUrl": "https://egyankosh.ac.in/handle/123456789/121549"
+    },
+    {
+      "unit": 16,
+      "title": "Unit-16 Emerging Database Models",
+      "repository": "eGyanKosh",
+      "officialUrl": "https://egyankosh.ac.in/handle/123456789/121548"
+    }
   ]
 }
