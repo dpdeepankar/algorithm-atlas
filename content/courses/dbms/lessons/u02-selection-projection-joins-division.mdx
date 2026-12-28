@@ -79,3 +79,43 @@ If two students share a name, projecting Name alone loses their distinction. Pro
 ## Exam method
 
 Underline the requested rows, requested columns, and relationship conditions. Apply restrictive selections early, join on explicit matching keys, and project the final attributes last unless an earlier projection is proven safe. For division, identify the “for every” phrase and state the divisor set clearly.
+
+
+## Worked example 2: join output cardinality
+
+Suppose STUDENT has 30 tuples and ENROLMENT has 90 tuples. A Cartesian product has 2,700 tuple pairs. A join on StudentId retains only matching pairs. If every enrolment references exactly one existing student, each enrolment matches one student, so the join has 90 tuples. If referential integrity is absent, unmatched enrolments may disappear in an inner join. Never assume join cardinality without stating key and reference assumptions.
+
+## Worked example 3: why division is not a normal join
+
+Suppose REQUIRED contains courses A and B. A join can show which student-course pairs exist, but it does not by itself answer which students have both courses. Division groups the requirement across every divisor value. An equivalent SQL approach often uses GROUP BY and HAVING COUNT(DISTINCT CourseId) = 2, provided the required set is exactly those two courses. If the required set is dynamic, compare counts against that set rather than hard-coding 2.
+
+## Assumptions and limitations
+
+Natural join depends on all common attribute names. Division assumes a clearly defined divisor schema and a meaningful “for every” requirement. SQL's bag semantics and NULL behaviour can make a direct translation require DISTINCT and explicit NULL handling.
+
+## Common mistakes
+
+- Confusing selection with projection.
+- Joining on names instead of stable identifiers.
+- Assuming join always reduces row count.
+- Using division without identifying the required set.
+
+## Exam answer structure
+
+Define the operator, show the expression, state its output schema and evaluate at least one intermediate relation. For division, explicitly test every candidate against every required value.
+
+## Independent practice with worked answers
+
+**1.** Which operator filters rows? **Answer:** selection.
+
+**2.** Which operator chooses attributes? **Answer:** projection.
+
+**3.** What is a theta join? **Answer:** a product restricted by a general comparison predicate.
+
+**4.** What is a natural-join risk? **Answer:** unintended matching on every same-named attribute.
+
+**5.** What phrase often signals division? **Answer:** “all” or “every” item in a specified set.
+
+## Takeaway
+
+Selection filters tuples, projection chooses attributes, joins combine related facts, and division expresses universal coverage.
