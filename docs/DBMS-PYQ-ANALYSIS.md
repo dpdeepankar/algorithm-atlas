@@ -64,6 +64,11 @@ Query-processing stages, query optimization and the role of relational algebra a
 **Advanced models (Units 13–16)**  
 The current paper era explicitly tests object-oriented models, data warehousing, ETL, star schema, data mining, NoSQL/document databases and emerging data types. This is not optional enrichment: these are prescribed current units and must be taught.
 
+**Current-paper extension that must be covered**
+
+**Distributed database fragmentation and replication (Unit 16 extension)**  
+The December 2025 MCS-207 paper explicitly asks for a short note on data fragmentation and replication in distributed databases. These are not named as separate units in the programme guide, so teach them as an exam-evidence extension within Unit 16 while preserving the full prescribed emerging-model coverage.
+
 ### Medium priority but mandatory
 
 **Higher normal forms (Unit 6)**  
@@ -77,9 +82,9 @@ Security versus integrity, authorization and audit trails appear in the predeces
 
 ## 4. Historical topics that must not distort the current course
 
-Older MCS-023 papers frequently ask about distributed DBMS replication and fragmentation. Those are not named as units in the current MCS-207 BCA_NEW syllabus. They may be offered in a clearly labelled historical-extension note if useful, but must not displace current prescribed topics such as NoSQL, warehousing/mining and emerging database models.
+Older MCS-023 papers frequently ask about distributed DBMS replication and fragmentation. The December 2025 MCS-207 paper also explicitly asks about data fragmentation and replication. These are not named as standalone units in the current MCS-207 syllabus, but should be taught as a Unit 16 exam-evidence extension. Do not let this extension displace prescribed coverage of object-oriented, warehousing/mining, NoSQL, multimedia, spatial, temporal and knowledge databases.
 
-Similarly, do not assume every question in an MCS-023 paper maps to a current MCS-207 unit. Each bank item requires an explicit current-unit mapping or a legacy-extension tag.
+Do not assume every question in an MCS-023 paper maps to a current MCS-207 unit. Each bank item requires an explicit current-unit mapping or a legacy-extension tag.
 
 ## 5. Course design implications
 
