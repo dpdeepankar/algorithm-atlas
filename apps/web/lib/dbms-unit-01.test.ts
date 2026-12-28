@@ -10,8 +10,8 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("publishes four complete lessons with valid prerequisite and route mappings", () => {
     expect(dbmsRegistry.course.slug).toBe("dbms");
-    expect(dbmsRegistry.modules).toHaveLength(5);
-    expect(dbmsRegistry.lessons).toHaveLength(26);
+    expect(dbmsRegistry.modules).toHaveLength(6);
+    expect(dbmsRegistry.lessons).toHaveLength(30);
     expect(dbmsRegistry.lessons.every((lesson) => lesson.status === "published")).toBe(true);
     for (const lesson of dbmsRegistry.lessons) {
       for (const prerequisiteId of lesson.prerequisiteLessonIds) {
