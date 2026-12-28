@@ -15,14 +15,19 @@
 
 ## Current implementation slice
 
-- Drafted the first substantive lesson on integrity constraints and key design.
-- Covers domain, key, entity, referential and business constraints; composite candidate keys; referential actions; SQL DDL; failure cases and worked practice.
-- The lesson is intentionally not in the published manifest. Unit 5 remains unpublished until all six lessons and at least eight complete unit questions are ready.
+Four substantive lesson drafts are committed but intentionally unpublished:
+- Integrity constraints, key design, referential actions and SQL DDL.
+- Insertion, update and deletion anomalies, with functional dependencies explaining the redundancy.
+- Functional dependencies, iterative attribute-closure calculation, superkeys, candidate keys and prime attributes.
+- 1NF atomicity, 2NF's full-functional-dependency rule, partial dependencies and a worked decomposition.
+
+Each lesson includes worked examples, assumptions/limitations, common mistakes, exam answer guidance and independent practice with answers. Unit 5 remains unpublished until all six lessons and at least eight complete unit questions are ready.
 
 ## Technical acceptance focus
 
 - Attribute closure and candidate-key derivations must be independently checked.
 - Normal-form tests must use formal definitions and distinguish prime from non-prime attributes.
+- 3NF and BCNF examples must enumerate candidate keys and determinants rather than rely on intuition.
 - Decompositions must be checked for lossless join and dependency preservation separately.
 - Every example must state functional dependencies and relation schemas explicitly.
 - No unsupported PYQ provenance; original practice remains labelled curriculum practice.
