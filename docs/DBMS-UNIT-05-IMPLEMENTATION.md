@@ -15,11 +15,12 @@
 
 ## Current implementation slice
 
-Four substantive lesson drafts are committed but intentionally unpublished:
+Five substantive lesson drafts are committed but intentionally unpublished:
 - Integrity constraints, key design, referential actions and SQL DDL.
 - Insertion, update and deletion anomalies, with functional dependencies explaining the redundancy.
 - Functional dependencies, iterative attribute-closure calculation, superkeys, candidate keys and prime attributes.
 - 1NF atomicity, 2NF's full-functional-dependency rule, partial dependencies and a worked decomposition.
+- Formal 3NF and BCNF tests, candidate-key/prime-attribute reasoning, a 3NF-but-not-BCNF example, and decomposition trade-offs.
 
 Each lesson includes worked examples, assumptions/limitations, common mistakes, exam answer guidance and independent practice with answers. Unit 5 remains unpublished until all six lessons and at least eight complete unit questions are ready.
 
