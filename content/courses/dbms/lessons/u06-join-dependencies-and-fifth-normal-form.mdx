@@ -1,0 +1,145 @@
+## The limit of functional and multivalued dependencies
+
+A relation can satisfy BCNF and 4NF and still contain redundancy that appears only when a fact can be reconstructed by joining three or more projections. Fifth Normal Form (5NF), also called Project-Join Normal Form (PJNF), addresses this case through **join dependencies**.
+
+This is a specialised topic. The important skill is not memorising a label; it is deciding whether a proposed multiway decomposition is guaranteed to reconstruct exactly the legal tuples.
+
+Prerequisites: relational projection and join, candidate keys, lossless decomposition, functional dependencies, MVDs and 4NF.
+
+## 1. What is a join dependency?
+
+Let R be a relation schema and let R1, R2, …, Rn be projections whose union covers the attributes of R. A join dependency, written *(R1, R2, …, Rn)*, holds when every legal instance r of R is exactly the join of its projections:
+
+r = πR1(r) ⋈ πR2(r) ⋈ … ⋈ πRn(r)
+
+The word **exactly** matters. The join must neither lose valid tuples nor create spurious tuples.
+
+Every relation trivially has the join dependency *(R)*. A join dependency is non-trivial when none of its component schemas is simply the whole R. A non-trivial join dependency may describe a real rule that is not captured by a single FD or MVD.
+
+## 2. Mental model: pairwise facts versus a three-way fact
+
+Imagine an organisation that approves combinations of supplier, part and project. A row in SPJ(Supplier, Part, Project) means that a particular supplier supplies a particular part for a particular project.
+
+A proposed decomposition is:
+
+- SP(Supplier, Part)
+- SJ(Supplier, Project)
+- PJ(Part, Project)
+
+Joining these three projections can reconstruct SPJ without spurious tuples only if the business semantics guarantee the corresponding join dependency.
+
+Pairwise membership alone does not normally prove that a triple is approved. If supplier S1 supplies part P1 somewhere, is assigned to project J1, and P1 is used in J1, those three pairwise facts do not automatically establish that S1 supplies P1 for J1.
+
+The join dependency is therefore a business constraint, not a convenient assumption.
+
+## 3. Fifth Normal Form
+
+A relation is in **Fifth Normal Form** (5NF/PJNF) if every non-trivial join dependency that holds in the relation is implied by its candidate keys.
+
+In practical terms, a decomposition is required when a valid join dependency creates redundancy that cannot be explained by key constraints alone. 5NF is stronger than 4NF. Most ordinary schemas do not need a separate 5NF decomposition, but a design involving several independent relationship facts can.
+
+Do not claim that every ternary relationship should be split into three binary relationships. That is a common modelling error. A ternary relationship may carry information that no combination of its binary projections can preserve.
+
+## Worked example 1: demonstrate a spurious tuple
+
+Suppose the original relation contains these approved triples:
+
+| Supplier | Part | Project |
+|---|---|---|
+| S1 | P1 | J1 |
+| S1 | P2 | J2 |
+| S2 | P1 | J2 |
+
+Its projections are:
+
+**SP**
+
+| Supplier | Part |
+|---|---|
+| S1 | P1 |
+| S1 | P2 |
+| S2 | P1 |
+
+**SJ**
+
+| Supplier | Project |
+|---|---|
+| S1 | J1 |
+| S1 | J2 |
+| S2 | J2 |
+
+**PJ**
+
+| Part | Project |
+|---|---|
+| P1 | J1 |
+| P2 | J2 |
+| P1 | J2 |
+
+Joining SP, SJ and PJ can produce (S1, P1, J2): S1–P1 occurs in SP, S1–J2 occurs in SJ, and P1–J2 occurs in PJ. But that triple was not in the original relation.
+
+Therefore the proposed decomposition is lossy for this instance: it introduces a spurious tuple. Pairwise projections are not sufficient to preserve the original three-way fact.
+
+## 4. When a three-way decomposition is valid
+
+A three-way decomposition is valid only when the domain rule establishes the join dependency for every legal instance. For example, a domain might explicitly define an approved supplier-part-project triple as valid exactly when all three pairwise approvals exist independently. That rule is strong and must be stated; it cannot be inferred from one sample table.
+
+If the rule is valid, the projections can be stored separately and their join reconstructs the relation. If the rule is not valid, retain the ternary relation or use another design that preserves the association.
+
+## Worked example 2: test a claimed join dependency
+
+A design proposes R(A,B,C) with projections AB, AC and BC.
+
+1. Write the proposed join dependency *(AB, AC, BC)*.
+2. Project the original relation into the three pairwise relations.
+3. Compute the natural join of those projections.
+4. Compare the joined result with the original relation.
+5. If the join contains a tuple absent from the original, the dependency does not hold for that instance.
+6. If the results match for one instance, the instance is consistent with the dependency; the business rule must still justify it for all legal instances.
+
+This is a useful counterexample technique. One spurious tuple is enough to disprove a claimed lossless decomposition.
+
+## 5. How 4NF and 5NF differ
+
+| Normal form | Dependency examined | Typical redundancy |
+|---|---|---|
+| BCNF | Non-trivial functional dependencies | A determinant that is not a superkey |
+| 4NF | Non-trivial multivalued dependencies | Independent multi-valued facts |
+| 5NF | Non-trivial join dependencies | Redundancy requiring a multiway join dependency |
+
+Because every FD implies an MVD, and MVDs are special cases of join dependencies, the normal forms form an increasingly restrictive hierarchy. A relation in 5NF is also in 4NF, BCNF and the lower normal forms under the classical relational definitions.
+
+Do not reverse the implications: being in BCNF does not imply 4NF, and being in 4NF does not imply 5NF.
+
+## Worked example 3: decide whether to split a ternary relation
+
+A hospital records which clinician performs which procedure for which patient. The triple (Clinician, Procedure, Patient) is meaningful: the fact that a clinician performs a procedure and that the patient receives that procedure does not necessarily mean that the clinician performed it for that patient.
+
+Splitting into Clinician–Procedure, Clinician–Patient and Procedure–Patient relations can create false combinations. Unless the business rules prove the join dependency, keep the ternary relationship. The relationship itself carries information.
+
+This is a key design lesson: decomposition must preserve meaning, not merely reduce the number of repeated values.
+
+## Assumptions, edge cases and trade-offs
+
+- Classical 5NF reasoning uses set-based relations and exact projections and joins.
+- A sample instance can disprove a proposed join dependency, but matching one sample does not prove a permanent constraint.
+- A candidate key may imply a join dependency; 5NF is concerned with non-trivial join dependencies not already implied by keys.
+- Multiway decompositions are harder to reason about than binary FD or MVD decompositions. Use a chase/tableau method when a formal proof is required by the problem.
+- More tables can increase join cost and complicate writes. Do not decompose a ternary relationship without a semantic and losslessness proof.
+
+## Common mistakes
+
+- Assuming pairwise relationships always determine a ternary relationship.
+- Calling a decomposition lossless because every original tuple appears in every projection.
+- Ignoring spurious tuples produced by recombination.
+- Treating 5NF as a routine target for every table.
+- Claiming a sample that happens to reconstruct proves a join dependency for all legal states.
+- Confusing a join dependency with a SQL JOIN operation. The dependency is a constraint; JOIN is an operator.
+
+## Exam answer structure
+
+Define the join dependency and 5NF. State the proposed component schemas. Explain the business rule that is supposed to justify the decomposition. Show the projections and their join, or provide a counterexample tuple. Conclude whether the decomposition is lossless and whether the non-trivial join dependency is implied by candidate keys.
+
+## Recap
+
+5NF handles redundancy caused by genuine multiway join dependencies. A decomposition is correct only when the join reconstructs exactly the original legal relation. Pairwise facts do not automatically justify a ternary fact; prove the dependency from domain semantics before splitting the relationship.
