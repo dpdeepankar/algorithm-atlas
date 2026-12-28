@@ -1,0 +1,151 @@
+## Start with the facts a business must remember
+
+Imagine a clinic that needs to record patients, doctors and appointments. A spreadsheet can show names and dates, but it does not clearly express what a patient is, what a doctor is, or how an appointment connects them. If the same patient visits ten times, copying the patient's address into ten appointment rows creates repeated facts and update problems.
+
+An Entity–Relationship (ER) model gives us a conceptual map before we choose tables. It describes the important things, the facts about those things, and the relationships between them. The goal is not to draw attractive boxes. The goal is to make the rules of the real-world problem explicit enough that a relational schema can be designed correctly.
+
+## What you will learn
+
+By the end, you should be able to identify entity types, distinguish entity instances from entity sets, classify attributes, select candidate identifiers, model relationship sets, recognise relationship attributes and explain the assumptions behind a conceptual model.
+
+## The mental model: nouns, facts and verbs
+
+Start by reading a scenario and separating three kinds of information:
+
+- **Entity type:** a class of distinguishable real-world objects, such as PATIENT or DOCTOR.
+- **Entity instance:** one particular object, such as the patient whose PatientId is 204.
+- **Attribute:** a property describing an entity, such as DateOfBirth.
+- **Relationship type:** an association among entity types, such as DOCTOR treats PATIENT.
+- **Relationship instance:** one particular association, such as doctor 12 treating patient 204 during a consultation.
+
+A useful first pass is: nouns often suggest entity types, descriptive phrases suggest attributes, and verbs often suggest relationships. This is a discovery technique, not a mechanical rule. “Address” may be an attribute in one system and a separate entity in another if addresses have independent identity, history or reuse rules.
+
+## Entity types and entity sets
+
+An entity type defines the common structure of a class. PATIENT(PatientId, Name, DateOfBirth) is an entity type. The entity set is the collection of patient instances currently represented by the model.
+
+An entity must be distinguishable from other entities of the same type. A person's name is usually not enough because two people can share it and one person can change it. A stable identifier such as PatientId is a better candidate.
+
+Entity types may be:
+
+- **Strong entities:** have their own identifier and can be identified independently.
+- **Weak entities:** cannot be uniquely identified by their own attributes alone; they depend on an owner entity and a partial key. Weak entities are covered in more detail with participation and cardinality in the next lesson.
+
+Do not confuse an entity type with a table implementation. ER modelling is conceptual. A later mapping step decides how entities and relationships become relational tables.
+
+## Attributes and their structure
+
+Attributes describe entity or relationship properties. Common categories are:
+
+| Attribute kind | Meaning | Example |
+|---|---|---|
+| Simple | Treated as indivisible in the model | BloodGroup |
+| Composite | Can be broken into meaningful components | Address → Street, City, PostalCode |
+| Single-valued | One value for each entity at a time | DateOfBirth |
+| Multivalued | Several values may belong to one entity | ContactNumber |
+| Derived | Computed from other stored facts | Age derived from DateOfBirth |
+| Key attribute | Participates in identifying an entity | PatientId |
+
+The categories answer different questions. Composite versus simple concerns structure; single-valued versus multivalued concerns how many values are associated; stored versus derived concerns whether the value is kept or calculated.
+
+A multivalued attribute should not be forced into a comma-separated string merely to keep a diagram compact. In a relational design it normally becomes a separate relation. A derived attribute should not be stored without a reason: storing both DateOfBirth and Age creates a value that becomes stale as time passes.
+
+## Worked example 1: extract a first ER model
+
+Scenario: A training company stores each learner's LearnerId, name and email. Each course has CourseId, title and duration. A learner can enrol in several courses, and each course can have many learners.
+
+Step 1: identify entity types: LEARNER and COURSE. Each has an identity independent of the other.
+
+Step 2: assign attributes:
+- LEARNER(LearnerId, Name, Email)
+- COURSE(CourseId, Title, Duration)
+
+Step 3: choose identifier candidates. LearnerId identifies a learner; CourseId identifies a course. Email might also be unique, but that is a business rule that must be confirmed rather than guessed.
+
+Step 4: identify the relationship: ENROLMENT connects LEARNER and COURSE. It is many-to-many because a learner can take multiple courses and a course can have multiple learners.
+
+Step 5: ask whether the relationship has its own facts. EnrolmentDate and FinalGrade describe a particular learner-course enrolment, not the learner alone or the course alone. They therefore belong to the relationship.
+
+The model now captures the business meaning without repeating course titles in every learner record.
+
+## Relationship types, roles and relationship attributes
+
+A relationship type connects entity types. Its degree is the number of participating entity types:
+
+- Unary (recursive): one entity type participates in different roles, such as EMPLOYEE supervises EMPLOYEE.
+- Binary: two entity types participate, such as CUSTOMER places ORDER.
+- Ternary: three entity types participate, such as SUPPLIER supplies PART to PROJECT.
+
+Role names remove ambiguity in recursive relationships. In EMPLOYEE supervises EMPLOYEE, the roles are supervisor and subordinate. Without role names, the diagram does not say which employee is doing what.
+
+Relationship attributes belong to an association. For example, AssignedHours may belong to the relationship between EMPLOYEE and PROJECT because the value can differ for each employee-project pair. Putting AssignedHours only on EMPLOYEE would incorrectly imply that an employee has one project-independent value.
+
+## Worked example 2: choose where an attribute belongs
+
+A consultant works on multiple client projects. The company records the number of hours the consultant spends on each project each week.
+
+1. CONSULTANT is an entity type; PROJECT is another.
+2. WORKS_ON connects a consultant and a project.
+3. HoursPerWeek depends on both the consultant and the project.
+4. Therefore HoursPerWeek is an attribute of WORKS_ON, not a single-valued attribute of CONSULTANT or PROJECT.
+5. If weekly history is required, WeekStartDate may also be part of the relationship's identifying details. The model must state whether only one current assignment per pair is allowed or whether multiple weekly records are stored.
+
+This is a dependency test: ask which participating entity or combination determines the value.
+
+## Worked example 3: model a recursive relationship
+
+An organisation records reporting lines. Every employee has an EmployeeId and Name. An employee may supervise several employees, while each employee has at most one direct supervisor.
+
+Use one EMPLOYEE entity type with a recursive SUPERVISES relationship. Label its roles supervisor and report. The relationship is one-to-many from supervisor to report under the stated rule. A top-level employee may have no supervisor, so participation on the report role is not necessarily total. The exact minimum and maximum participation will be formalised in the next lesson.
+
+Do not create separate SUPERVISOR and EMPLOYEE entity types unless the business domain genuinely distinguishes two kinds of objects. The same employee can occupy either role.
+
+## Assumptions and limitations
+
+An ER model is only as correct as its business rules. Sample records cannot prove that an attribute is unique, that a relationship is one-to-many, or that every entity must participate. Confirm these rules with the people who own the process.
+
+The basic ER model also does not decide every physical detail: indexes, storage pages, SQL data types and transaction isolation belong to later design stages. Different notations use different symbols, so a diagram must include a legend or follow one named notation consistently.
+
+## Common mistakes
+
+- Treating every noun as an entity. Some nouns are attributes or events.
+- Using a person's name as a key without proving uniqueness and stability.
+- Placing an attribute on an entity when it depends on a relationship instance.
+- Treating a multivalued attribute as a comma-separated text field.
+- Omitting role names from recursive relationships.
+- Assuming a diagram communicates optionality or cardinality without explicit notation.
+- Treating an ER diagram as the final SQL schema.
+
+## Exam answer structure
+
+For a short question, define entity, entity set, attribute and relationship, then give one precise example of each. For a scenario question, list entity types and their identifiers first, list attributes with categories, identify relationships and their roles, then justify relationship attributes. State any assumptions explicitly. A diagram without a written explanation of the business rules is incomplete.
+
+## Quick recap
+
+Entities represent distinguishable things; attributes describe them; relationships connect them. Keys identify entity instances. Relationship attributes describe an association rather than one participant alone. Read a scenario for nouns, facts and verbs, but validate every modelling decision against business rules.
+
+## Independent practice with worked answers
+
+**1.** A library records books and publishers. A book has one ISBN and a title; a publisher has PublisherId and Name. Identify two entity types and candidate identifiers.
+
+**Answer:** BOOK and PUBLISHER are entity types. ISBN is a candidate identifier for BOOK if the system's ISBN policy guarantees uniqueness for the represented edition. PublisherId identifies PUBLISHER. A title is not a reliable key because titles can repeat and change.
+
+**2.** A student has several email addresses. Should Email be a simple single-valued attribute?
+
+**Answer:** Not under that rule. Email is multivalued for STUDENT. In a relational mapping it will normally become a separate relation such as STUDENT_EMAIL(StudentId, Email), with a key and uniqueness rules chosen to match the business policy.
+
+**3.** A worker can be assigned to many projects, and a project can have many workers. Where should AssignmentDate be stored?
+
+**Answer:** On the ASSIGNED_TO relationship because the date describes a particular worker-project assignment. If assignment history is retained, the model must include enough information to distinguish repeated assignments.
+
+**4.** A manager supervises employees, and managers are also employees. How many entity types are needed?
+
+**Answer:** One EMPLOYEE entity type with a recursive SUPERVISES relationship and role names such as supervisor and report. A second entity type is unnecessary unless managers have a separate identity or independent attributes.
+
+**5.** A person's age is required in a report. Should Age always be stored?
+
+**Answer:** No. If DateOfBirth is available and the required age is calculated relative to a specified date, Age is derived. Store it only when there is a justified historical or performance requirement, and define how it is kept consistent.
+
+## Takeaway
+
+A sound ER model records the business facts once, gives each entity a defensible identity, and places every attribute on the thing or association that actually determines it.
