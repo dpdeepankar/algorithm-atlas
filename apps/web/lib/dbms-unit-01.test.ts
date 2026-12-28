@@ -10,8 +10,8 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("publishes four complete lessons with valid prerequisite and route mappings", () => {
     expect(dbmsRegistry.course.slug).toBe("dbms");
-    expect(dbmsRegistry.modules).toHaveLength(2);
-    expect(dbmsRegistry.lessons).toHaveLength(10);
+    expect(dbmsRegistry.modules).toHaveLength(3);
+    expect(dbmsRegistry.lessons).toHaveLength(15);
     expect(dbmsRegistry.lessons.every((lesson) => lesson.status === "published")).toBe(true);
     for (const lesson of dbmsRegistry.lessons) {
       for (const prerequisiteId of lesson.prerequisiteLessonIds) {
@@ -71,6 +71,47 @@ describe("DBMS Unit 1 curriculum", () => {
       expect(source).toMatch(/^## Common mistakes/m);
       expect(source).toMatch(/^## Independent practice with worked answers/m);
       expect(source).toMatch(/^## Takeaway/m);
+    }
+  });
+
+
+  it("maps all five Unit 3 ER/EER topics to complete lessons with valid routes and prerequisites", () => {
+    const unitThree = manifest.modules.find((module) => module.id === "dbms-module-03");
+    const lessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-03");
+    expect(unitThree?.topicLabels).toHaveLength(5);
+    expect(lessons).toHaveLength(5);
+    expect(lessons.map((lesson) => lesson.sequence)).toEqual([11, 12, 13, 14, 15]);
+    for (const lesson of lessons) {
+      expect(lesson.status).toBe("published");
+      expect(dbmsRegistry.getLessonRoute(lesson.id)).toContain("/learn/dbms/");
+      for (const prerequisiteId of lesson.prerequisiteLessonIds) expect(dbmsRegistry.getLesson(prerequisiteId)).toBeDefined();
+      const source = readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8");
+      expect(source.trim().split(/\\s+/).length, lesson.id).toBeGreaterThan(350);
+      expect(source).toMatch(/^## Start with a real question/m);
+      expect(source).toMatch(/^## What you will learn/m);
+      expect(source).toMatch(/^## Worked example 1/m);
+      expect(source).toMatch(/^## Worked example 2/m);
+      expect(source).toMatch(/^## Worked example 3/m);
+      expect(source).toMatch(/^## Assumptions and limitations/m);
+      expect(source).toMatch(/^## Common mistakes/m);
+      expect(source).toMatch(/^## Independent practice with worked answers/m);
+      expect(source).toMatch(/^## Takeaway/m);
+    }
+  });
+
+  it("provides eight complete Unit 3 questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 3);
+    expect(unit?.questions).toHaveLength(8);
+    const ids = unit?.questions.map((question) => question.id) ?? [];
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const question of unit?.questions ?? []) {
+      expect(question.origin).toBe("curriculum-practice");
+      expect(question.sourceRefs).toHaveLength(0);
+      expect(question.marks).toBeGreaterThan(0);
+      expect(question.prompt.length).toBeGreaterThan(40);
+      expect(question.answerSummary.length).toBeGreaterThan(0);
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(2);
     }
   });
 
