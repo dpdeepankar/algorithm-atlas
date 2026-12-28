@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–5 merged. Unit 6 is the active development milestone.
+**Status:** In progress; Units 1–6 merged. Unit 7 is the active development milestone.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 5 published | In progress |
-| Lessons | 77 | 26 published; Unit 6 draft started | In progress |
-| Unit-wise questions | At least 128 | 40 published | In progress |
+| Official units | 16 | 6 published | In progress |
+| Lessons | 77 | 30 published; Unit 7 first lesson drafted | In progress |
+| Unit-wise questions | At least 128 | 48 published | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -67,7 +67,7 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - No post-merge push workflow run was returned.
 - Published inventory after merge: 26 lessons and 40 worked questions.
 
-### Unit 6 — active implementation
+### Unit 6 — merged
 - Branch: feat/dbms-unit-06-higher-normal-forms.
 - Base main SHA: 52dbe5392337f4f432dce07bce20813fc480a054.
 - Four complete lesson drafts are committed: multivalued dependencies; 4NF decomposition; join dependencies and 5NF; 6NF and DKNF scope. Each contains three worked examples, assumptions, common mistakes and an exam-answer structure.
@@ -80,12 +80,21 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Added `.github/e2e/dbms-accessibility-responsive.spec.cjs` with semantic-main/heading and keyboard-focus smoke checks plus 390px viewport overflow checks for the DBMS course and Unit 6 lesson routes (commit `215bed485fec16fbd5014d55773237ca184111d2`).
 - Exact-head pull_request workflow run #621 (52376025809) ran on the merge ref for branch commit d28e178192583dec6e47fa1a3ac56f51ee8d93cd. Lint, typecheck, unit tests and production build passed; Playwright reported 128 passed and one failure in the new DBMS smoke spec. Root cause was a heading text assertion expecting a space between adjacent inline text nodes (`DatabaseManagement Systems` was rendered without that whitespace), not an application navigation or layout failure.
 - Fixed the assertion to check the two stable heading text fragments independently. Correction commit: 91a2e4f418fe557efa80296149563bed875c0263. This preserves the heading check and does not relax the semantic landmark, keyboard focus or mobile overflow assertions.
-- Remaining: obtain exact-head CI for the corrected spec, review all results, then merge. The accessibility/responsive checks are targeted smoke tests, not a claim of a complete WCAG audit.
-- Unit 6 is registered in the PR branch manifest but remains unpublished on `main` until PR #149 passes exact-head CI and is merged.
+- Exact-head pull_request workflow run #622 (52386170288) passed on head `b0909f7fd762d2e6ed9f327df8f11dff03dc9448`. The job completed lint, typecheck, unit tests, production build and Playwright E2E successfully; the Playwright suite included the new DBMS semantic-landmark, keyboard-focus and 390px responsive overflow smoke tests.
+- PR #149 was squash-merged on 29 December 2026. Verified merge SHA and new main SHA: `c70d8478902e0d68a9778757626197335e25b7e2`.
+- No post-merge push workflow run was returned for the merge SHA. The responsive/accessibility checks are targeted smoke tests, not a complete WCAG audit.
+- Published inventory after merge: 30 lessons and 48 worked questions.
+
+### Unit 7 — active implementation
+- Branch: `feat/dbms-unit-07-sql-fundamentals`, created from main at `c70d8478902e0d68a9778757626197335e25b7e2`.
+- First unpublished lesson draft committed: `u07-sql-environment-schemas-tables-data-types.mdx` (commit `c3d9966c472f490726bbf83340ad6d4bf798b166`). It explains database/schema/table/view namespaces, SQL data types, precision and scale, NULL three-valued logic, defaults, qualified names, portability and a worked CREATE TABLE/INSERT example.
+- Unit 7's planned sequence remains five lessons: SQL environment/schemas/tables/types; DDL and constraints; DML and SELECT; DCL and privileges; aggregates, GROUP BY, HAVING and WHERE.
+- The lesson is a development draft only: not in the manifest, not published and not yet covered by CI. Complete the remaining lessons and eight-question bank before opening one Unit 7 PR.
+
 
 ## Outstanding scope
 
-- Units 6–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
+- Units 7–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
 - At least eight complete worked questions per remaining unit.
 - Four block assessments and three current-format 3-hour/100-mark practice papers, with complete solutions and marking guidance.
 - Formula/reference material, ER and schema practice, relational algebra/normalization/SQL tools where useful and testable, revision sheets and exam-answer strategy.
