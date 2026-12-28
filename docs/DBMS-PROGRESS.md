@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–4 merged. Unit 5 has five unpublished lesson drafts.
+**Status:** In progress; Units 1–4 merged. Unit 5 has six unpublished lesson drafts.
 
 ## Frozen boundaries
 
@@ -17,7 +17,7 @@
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
 | Official units | 16 | 4 published | In progress |
-| Lessons | 77 | 20 published; 5 Unit 5 drafts | In progress |
+| Lessons | 77 | 20 published; 6 Unit 5 drafts | In progress |
 | Unit-wise questions | At least 128 | 32 published | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
@@ -29,14 +29,12 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 ## Milestones
 
 ### Foundation — merged
-- PR #143 merged.
-- Establishes the 16-unit/four-block map, 77-lesson plan, 21-paper source catalogue, provenance rules, PYQ topic map and blueprint.
+- PR #143 merged; establishes the 16-unit/four-block map, 77-lesson plan, 21-paper source catalogue, provenance rules, PYQ topic map and blueprint.
 - Merge SHA: 3aaef89be7f42dda7ea3debee9348b4b328d4c16.
 
 ### Unit 1 — merged
 - PR #144 merged after exact-head CI run 52262406127 succeeded.
-- Four lessons and eight curriculum-practice questions.
-- DBMS registry, routes, search, dropdown, landing page and question-bank page added.
+- Four lessons and eight curriculum-practice questions; DBMS registry, routes, search, dropdown, landing page and question-bank page added.
 - Merge SHA: a3973cdcb7732f0b6f3e5ae2500a40788c9d4cda.
 - No post-merge push workflow was returned for the merge SHA.
 
@@ -60,14 +58,13 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Merge SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
 - No post-merge push workflow run was returned.
 
-### Unit 5 — implementation in progress
+### Unit 5 — lesson drafting complete; assessment/integration pending
 - Branch: feat/dbms-unit-05-integrity-normalization.
 - Base main SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
-- Five unpublished lesson drafts cover integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF and 2NF; 3NF and BCNF.
-- Latest verified lesson commit: 2d07b87de3341177afebf93d26fa654cc3297518; later commits update implementation records.
-- No PR exists yet and no CI run is associated with the draft head.
-- Remaining lesson: lossless-join and dependency-preserving decomposition.
-- Eight complete unit questions, manifest integration, tests and exact-head CI remain outstanding.
+- Six unpublished lesson drafts cover integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF/2NF; 3NF/BCNF; lossless join and dependency preservation.
+- Latest lesson commit: d91eb05fe7e72ce2fb95065171bc65af12f1e634; implementation-record updates follow it.
+- No PR exists and no CI run is associated with the draft head.
+- Still required: at least eight complete unit questions, manifest/course integration, tests, terminology/provenance checks, responsive/accessibility evidence and exact-head CI.
 
 ## Outstanding scope
 
