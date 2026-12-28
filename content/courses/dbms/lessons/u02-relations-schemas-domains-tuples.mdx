@@ -97,3 +97,49 @@ For a 5-mark answer, define relation, tuple, attribute and domain; show one smal
 4. Why is ORDER BY required when a report needs alphabetical output?
 
 **Answers:** 1. Degree 6, cardinality 120. 2. It is an identifier, not a quantity; formatting and leading zeroes may matter. 3. No. Uniqueness must be guaranteed by the intended constraints for all valid states. 4. Relational results have no inherent order; the query must request one.
+
+
+## Worked example 2: test whether a displayed table is a valid relation
+
+A SHIPPING table contains OrderId, ProductId, Quantity and ShipDate. One row contains Quantity = -3. The table may have the correct shape, but the row violates the intended Quantity domain if quantities must be positive. A relation is not defined only by column headings: valid states must also obey the declared domains and constraints.
+
+A second row repeats exactly the same four values as an earlier row. Under mathematical set semantics, the duplicate tuple is not a second member of the relation. A SQL table can still contain duplicate rows if no key or uniqueness constraint prevents them. This is one reason to distinguish the relational model from a particular SQL implementation.
+
+## Worked example 3: schema versus instance
+
+At 09:00, COURSE(CourseId, Title) contains two tuples. At 10:00, an administrator inserts a third course. The relation schema remains COURSE(CourseId, Title); the instance changes from two tuples to three. If the administrator adds Credits as a new attribute, the schema changes as well. This distinction matters when describing database evolution and data independence.
+
+## Assumptions and limitations
+
+The examples use the classical relational model with atomic attribute values and set semantics. SQL adds implementation details such as bag results, NULL, types and dialect-specific constraints. A table-shaped screen is not proof that its underlying data satisfies relational rules.
+
+## Common mistakes
+
+- Counting a heading as a tuple.
+- Calling a relation's number of columns its cardinality.
+- Treating a SQL result without ORDER BY as sorted.
+- Assuming all numeric columns share the same business meaning.
+
+## Exam answer structure
+
+Define relation, tuple, attribute and domain. Then distinguish schema from instance and calculate degree/cardinality from a small example. Mention the SQL distinction only after the mathematical definition is clear.
+
+## Quick recap
+
+A relation schema defines attributes and their domains; an instance is a set of tuples. Degree counts attributes and cardinality counts tuples. Relational order is not meaningful unless a presentation layer requests it.
+
+## Independent practice with worked answers
+
+**1.** A relation has five attributes and 42 tuples. **Answer:** degree 5, cardinality 42.
+
+**2.** Why is a date better represented by a date domain than arbitrary text? **Answer:** date values support valid calendar checks, comparison and date arithmetic without ambiguous formatting.
+
+**3.** Does adding a row change degree? **Answer:** no; it changes cardinality only.
+
+**4.** Why can a SQL query return duplicates? **Answer:** SQL commonly uses bag semantics; SELECT DISTINCT is needed when duplicate elimination is required.
+
+**5.** What does NULL mean? **Answer:** missing or unknown information, not zero or an ordinary value; use IS NULL to test it.
+
+## Takeaway
+
+Reason from meaning and constraints, not just the table's appearance.
