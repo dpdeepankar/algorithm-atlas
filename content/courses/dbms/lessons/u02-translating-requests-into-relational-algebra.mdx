@@ -85,3 +85,43 @@ For an 8-mark translation, state the relation roles, show the expression, explai
 ## Final check
 
 Ask: Did I return the correct entities? Did I use the correct join key? Did I preserve enough attributes to identify the result? Does “every” require division rather than a simple join? Can another learner reproduce each intermediate step?
+
+
+## Worked example 2: employees who do not manage a project
+
+Request: find employee IDs with no project assignment. Let ALL_EMP(Eid) = π Eid(EMPLOYEE) and ASSIGNED(Eid) = π Eid(WORKS_ON). Then ALL_EMP − ASSIGNED returns employees without any assignment. Both relations must have the same single-attribute schema. This is a useful pattern for “those in A but not in B”.
+
+## Worked example 3: employees assigned to all projects in a department
+
+Assume REQUIRED(ProjectId) contains every project in department D. First construct the required project relation by selecting DepartmentId='D' from PROJECT and projecting ProjectId. Then divide WORKS_ON(Eid, ProjectId) by REQUIRED(ProjectId). The result contains employees assigned to every project in D. If the requirement instead says “at least one project”, use selection and join, not division.
+
+## Assumptions and limitations
+
+Expressions assume relation and attribute names are unambiguous. A projection can remove duplicates, which matters when using difference or division. If the output needs a human-readable name, join the final identifiers to EMPLOYEE only after the set of qualifying identifiers has been computed.
+
+## Common mistakes
+
+- Projecting away an attribute before it is needed for a later join.
+- Omitting a join condition and accidentally creating a product.
+- Using “every” logic for a request that says “at least one”.
+- Returning a name where a unique identifier is required.
+
+## Exam answer structure
+
+Translate the English request into a list of row predicates, joins, universal/existential conditions and output columns. Write the algebra expression, then explain it from the innermost operation outward.
+
+## Independent practice with worked answers
+
+**1.** “Employees in Pune” requires which operator? **Answer:** selection on the department city, after joining if city is stored in DEPARTMENT.
+
+**2.** “Show only names” requires which operator? **Answer:** projection.
+
+**3.** “Registered but unpaid” suggests which operation? **Answer:** set difference between registered and paid identifiers.
+
+**4.** “Has at least one required skill” suggests what? **Answer:** selection/join or existential matching, not division.
+
+**5.** “Has every required skill” suggests what? **Answer:** division over the employee-skill relation by the required-skill relation.
+
+## Takeaway
+
+Translate the meaning first, then choose operators. A correct expression preserves the requested entities, relationships and quantifiers.
