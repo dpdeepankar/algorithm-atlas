@@ -10,8 +10,8 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("publishes four complete lessons with valid prerequisite and route mappings", () => {
     expect(dbmsRegistry.course.slug).toBe("dbms");
-    expect(dbmsRegistry.modules).toHaveLength(4);
-    expect(dbmsRegistry.lessons).toHaveLength(20);
+    expect(dbmsRegistry.modules).toHaveLength(5);
+    expect(dbmsRegistry.lessons).toHaveLength(26);
     expect(dbmsRegistry.lessons.every((lesson) => lesson.status === "published")).toBe(true);
     for (const lesson of dbmsRegistry.lessons) {
       for (const prerequisiteId of lesson.prerequisiteLessonIds) {
@@ -192,4 +192,38 @@ describe("DBMS Unit 1 curriculum", () => {
     ])).join(" ");
     expect(lessonText + questionText).not.toMatch(/\b(?:IGNOU|BCA|MCS-207|MCS-023|semester|university|board)\b/i);
   });
+
+  it("maps all six Unit 5 normalization topics to complete lessons with valid prerequisites", () => {
+    const unitFive = manifest.modules.find((module) => module.id === "dbms-module-05");
+    const lessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-05");
+    expect(unitFive?.topicLabels).toHaveLength(6);
+    expect(lessons).toHaveLength(6);
+    expect(lessons.map((lesson) => lesson.sequence)).toEqual([21, 22, 23, 24, 25, 26]);
+    for (const lesson of lessons) {
+      expect(lesson.status).toBe("published");
+      expect(dbmsRegistry.getLessonRoute(lesson.id)).toContain("/learn/dbms/");
+      for (const prerequisiteId of lesson.prerequisiteLessonIds) expect(dbmsRegistry.getLesson(prerequisiteId)).toBeDefined();
+      const source = readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8");
+      expect(source.trim().split(/\\s+/).length, lesson.id).toBeGreaterThan(350);
+      expect(source).toMatch(/^## Start with/m);
+      expect(source).toMatch(/^## Worked example 1/m);
+      expect(source).toMatch(/^## Assumptions and limitations/m);
+      expect(source).toMatch(/^## Common mistakes/m);
+      expect(source).toMatch(/^## Independent practice with worked answers/m);
+      expect(source).toMatch(/^## Takeaway/m);
+    }
+  });
+
+  it("provides eight complete Unit 5 normalization questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 5);
+    expect(unit?.questions).toHaveLength(8);
+    for (const question of unit?.questions ?? []) {
+      expect(question.origin).toBe("curriculum-practice");
+      expect(question.sourceRefs).toHaveLength(0);
+      expect(question.marks).toBeGreaterThan(0);
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
 });
