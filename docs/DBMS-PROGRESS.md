@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–4 merged. Unit 5 implementation started.
+**Status:** In progress; Units 1–4 merged. Unit 5 has four unpublished lesson drafts.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 4 | In progress |
-| Lessons | 77 | 20 | In progress |
-| Unit-wise questions | At least 128 | 32 | In progress |
+| Official units | 16 | 4 published | In progress |
+| Lessons | 77 | 20 published; 4 Unit 5 drafts | In progress |
+| Unit-wise questions | At least 128 | 32 published | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -60,11 +60,14 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Merge SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
 - No post-merge push workflow run was returned.
 
-### Unit 5 — implementation started
+### Unit 5 — implementation in progress
 - Branch: feat/dbms-unit-05-integrity-normalization.
 - Base main SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
-- First lesson draft covers integrity constraints, key selection, referential actions and SQL DDL.
-- Lesson is not published; the six-lesson unit and eight-question practice milestone must be completed before manifest registration.
+- Four unpublished lesson drafts cover integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF and 2NF.
+- Current branch head after these lesson/document commits: 704911f1ac0e9bfc8aa8ff4ee4be3f0daa85eff2.
+- Four commits ahead of main at initial inspection; no behind commits. No PR exists yet and no CI run is associated with the draft head.
+- Remaining lessons: 3NF/BCNF and lossless/dependency-preserving decomposition.
+- Eight complete unit questions, manifest integration, tests and exact-head CI remain outstanding.
 
 ## Outstanding scope
 
