@@ -87,9 +87,9 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 
 ### Unit 7 — active implementation
 - Branch: `feat/dbms-unit-07-sql-fundamentals`, created from main at `c70d8478902e0d68a9778757626197335e25b7e2`.
-- First unpublished lesson draft committed: `u07-sql-environment-schemas-tables-data-types.mdx` (commit `c3d9966c472f490726bbf83340ad6d4bf798b166`). It explains database/schema/table/view namespaces, SQL data types, precision and scale, NULL three-valued logic, defaults, qualified names, portability and a worked CREATE TABLE/INSERT example.
+- Two unpublished lesson drafts committed: `u07-sql-environment-schemas-tables-data-types.mdx` (commit `c3d9966c472f490726bbf83340ad6d4bf798b166`) and `u07-ddl-table-definition-and-constraints.mdx` (commit `12049d344837e668307a0517ac36879c207e7dc6`). Lesson 1 explains database/schema/table/view namespaces, SQL data types, precision and scale, NULL three-valued logic, defaults, qualified names, portability and a worked CREATE TABLE/INSERT example. Lesson 2 covers CREATE/ALTER/DROP/TRUNCATE distinctions, keys, CHECK/NOT NULL/UNIQUE/foreign keys, referential actions, staged migrations and destructive-operation risks.
 - Unit 7's planned sequence remains five lessons: SQL environment/schemas/tables/types; DDL and constraints; DML and SELECT; DCL and privileges; aggregates, GROUP BY, HAVING and WHERE.
-- The lesson is a development draft only: not in the manifest, not published and not yet covered by CI. Complete the remaining lessons and eight-question bank before opening one Unit 7 PR.
+- Both lessons are development drafts only: not in the manifest, not published and not yet covered by CI. The second lesson includes three worked examples and six independent practice prompts. Complete the remaining lessons and the eight-question bank before opening one Unit 7 PR.
 
 
 ## Outstanding scope
