@@ -1,0 +1,158 @@
+## Start with a real question
+
+Imagine a small online shop. The sales team keeps customer addresses in one spreadsheet. The warehouse keeps another copy. The support team has a third copy. A customer moves house and updates the address with support, but nobody tells the warehouse. The next parcel goes to the old address.
+
+The problem is not that the employees are careless. The system makes the same fact live in several independent places. A database management system, usually shortened to **DBMS**, is designed to manage shared data so that applications do not each invent their own storage rules.
+
+## What you will learn
+
+By the end, you should be able to define a database and a DBMS, explain why ordinary file-based storage becomes difficult as information is shared, identify the main services a DBMS provides, and discuss the costs of using one.
+
+## 1. Data, database and DBMS
+
+**Data** are recorded facts: a customer number, a product price, an order date or a payment status. A **database** is an organised collection of related data that is stored so it can be accessed and maintained. A **DBMS** is the software that defines, stores, retrieves, updates and controls access to that database.
+
+Think of a database as a well-organised library collection and the DBMS as the library's operating system. The collection contains the information. The DBMS maintains the catalogue, decides who may use which material, finds requested items and protects the collection while people work with it.
+
+A database is not the same thing as a spreadsheet, a file, or the DBMS product. A spreadsheet can store data. A DBMS provides a controlled system for many applications and users to share data while enforcing rules.
+
+A **database schema** is the design or blueprint: what tables or structures exist, what fields they contain and what rules apply. A **database instance** is the actual data stored at a particular moment. The schema may stay stable while the instance changes every time an order is inserted or updated.
+
+## 2. Why independent files become a problem
+
+File-based applications often begin sensibly. One program owns one file. The difficulty appears when multiple programs need the same facts.
+
+### Redundancy and inconsistency
+
+**Redundancy** means storing the same fact more than once. Duplication wastes space, but the more serious risk is inconsistency: two copies disagree. If an address is updated in one file but not another, the organisation no longer has one trustworthy answer.
+
+### Data isolation
+
+Different teams may store information in different formats. One application uses a date such as `28-12-2026`; another stores `2026/12/28`; a third stores separate day, month and year fields. Combining the files requires custom code and assumptions.
+
+### Difficult access
+
+A new question often requires a new program. If a manager wants all orders above a value placed by customers in one region, an application may need to be changed just to extract the data. A DBMS provides query facilities so many questions can be expressed without writing a new file-processing program each time.
+
+### Integrity problems
+
+**Integrity** means that data obey defined rules. For example, an order must refer to an existing customer, a quantity must be positive, and a product price must not be negative. In a collection of unrelated files, every application must remember to enforce every rule. One forgotten check can corrupt the data.
+
+### Atomicity and partial updates
+
+Suppose a bank transfer subtracts ₹500 from account A and adds ₹500 to account B. If the system crashes after subtracting the money but before adding it, the records disagree with the intended operation. A DBMS supports transactions so a group of related changes can be treated as one unit: all succeed, or the system restores a safe state.
+
+### Concurrent access
+
+Two people may update the same record at nearly the same time. Without coordination, one update can overwrite another. A DBMS manages concurrent work and applies rules that control which changes are visible.
+
+### Security and recovery
+
+Applications need different permissions. A support agent may view a customer's contact details but should not change salary records. A DBMS can centralise access control and maintain logs or backups that help recover after failures.
+
+## 3. The services a DBMS provides
+
+A DBMS commonly provides:
+
+- **Data definition:** create or change structures such as tables, columns and constraints.
+- **Data manipulation:** insert, retrieve, update and delete records.
+- **Query processing:** interpret a request and choose a way to obtain its result.
+- **Integrity enforcement:** reject changes that violate defined rules.
+- **Security and authorisation:** control which users and applications can perform which actions.
+- **Concurrency control:** coordinate simultaneous transactions.
+- **Transaction management:** group changes and preserve their required properties.
+- **Recovery:** restore a consistent database after a crash or other failure.
+- **Metadata management:** maintain information about the database design, constraints and objects.
+
+These are capabilities, not a promise that every product implements them in exactly the same way. The DBMS is responsible for coordinating them.
+
+## Worked example 1: One customer address
+
+A shop stores a customer's address in three separate files. The customer changes the address.
+
+1. The support file is updated.
+2. The sales file is not updated.
+3. The delivery file is not updated.
+4. The next order uses the delivery file and selects the old address.
+
+The root cause is duplicated ownership of one fact. A shared database can store one customer record and let the sales, support and delivery applications refer to it. This reduces the chance that the same fact silently diverges.
+
+## Worked example 2: A transfer that must be all-or-nothing
+
+Account A has ₹2,000 and account B has ₹1,000. A transfer of ₹500 is requested.
+
+1. The intended new balance for A is ₹2,000 − ₹500 = ₹1,500.
+2. The intended new balance for B is ₹1,000 + ₹500 = ₹1,500.
+3. The combined balance should remain ₹3,000.
+4. If only the first update is saved, the combined balance becomes ₹2,500. That is not the requested transfer.
+5. A transaction groups both updates. If either cannot complete, the DBMS can roll back the transaction so the transfer does not leave a half-finished result.
+
+The important idea is not the arithmetic. It is that a business operation may contain several writes that must succeed together.
+
+## Worked example 3: Two users edit one stock item
+
+A product has 10 units. Two sales requests each attempt to sell 7 units.
+
+1. User A reads the value 10.
+2. User B also reads the value 10.
+3. A subtracts 7 and writes 3.
+4. B subtracts 7 from the old value 10 and writes 3.
+5. The database now says 3 units remain, even though 14 units were sold.
+
+This is a lost-update style concurrency failure. A DBMS coordinates concurrent transactions and can enforce a rule that stock must never become negative. The exact mechanism is studied later with transaction management.
+
+## 4. When a DBMS is useful, and what it costs
+
+A DBMS is especially useful when data is shared by multiple applications or users, rules must be enforced consistently, queries change over time, access must be controlled, or failures must not leave partial updates.
+
+It also has costs. A DBMS consumes memory, CPU, storage and operational attention. It needs installation, configuration, monitoring, backups, upgrades and security maintenance. For a tiny one-user tool with disposable data, a plain file may be simpler. Choosing a DBMS is an engineering decision, not a ritual.
+
+Do not confuse centralisation with a single physical server. A database may be distributed across several machines while still presenting a managed logical database to applications.
+
+## Assumptions and limitations
+
+A DBMS reduces application-level duplication and centralises important controls, but it does not automatically make bad data correct. If users enter the wrong address, the database can store the wrong address perfectly. Constraints can reject certain errors, but business rules must be designed carefully.
+
+Backups are not a substitute for tested recovery. Permissions are not useful if every application connects as an all-powerful administrator. A database also cannot guarantee availability if its infrastructure, network or operational process is unreliable.
+
+## Common mistakes
+
+- Calling the DBMS itself the database. The DBMS is the software; the database is the organised data.
+- Saying redundancy is always forbidden. Some systems intentionally duplicate data for performance or availability, but then need a consistency strategy.
+- Assuming a DBMS automatically prevents every invalid value. Only defined and enforced rules are protected.
+- Treating backup, recovery and high availability as identical. They solve related but different failure problems.
+- Claiming every small program needs a DBMS. Simplicity and operational cost matter.
+
+## Independent practice with worked answers
+
+**1. A college stores student phone numbers separately in admission, library and hostel files. What two risks arise?**
+
+The same number is duplicated, so updates may not reach every file. The files may also use different formats, making combined reports difficult. A shared database can provide one managed record and common validation rules.
+
+**2. Explain the difference between a database and a DBMS.**
+
+A database is the organised collection of related data. A DBMS is the software that defines, stores, retrieves, updates and controls access to that data.
+
+**3. A payment operation debits one wallet and credits another. Why should it be a transaction?**
+
+The two updates represent one business operation. If only one is saved, money is lost or created. Transaction management supports all-or-nothing execution.
+
+**4. Why does storing a fact in three files create more than a storage problem?**
+
+It creates multiple copies that can disagree. Applications must coordinate updates, and reports may return different answers depending on which file they read.
+
+**5. Give one situation where a plain file may be preferable to a DBMS.**
+
+A small local utility that stores one user's temporary preferences may not need concurrent access, complex queries or recovery guarantees. A simple file can be cheaper to operate.
+
+## Quick recap
+
+- A database stores organised related data; a DBMS manages it.
+- Independent files create duplication, isolation and inconsistent updates.
+- DBMS services include querying, integrity, security, concurrency, transactions and recovery.
+- A DBMS reduces risks but introduces infrastructure and operational costs.
+- Choose storage based on data sharing, correctness needs, scale and operational complexity.
+
+## Takeaway
+
+The central reason databases exist is shared, controlled ownership of data. Once several applications depend on the same facts, independent files turn consistency into a coordination problem. A DBMS provides a common place to define and enforce the rules.

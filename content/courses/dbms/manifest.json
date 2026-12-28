@@ -1,0 +1,134 @@
+{
+  "course": {
+    "id": "dbms",
+    "slug": "dbms",
+    "title": "Database Management Systems",
+    "description": "Learn how database systems organise, protect, query and manage information through clear theory, worked examples and deliberate practice.",
+    "version": 1,
+    "domainIds": [
+      "dbms-domain-foundations"
+    ]
+  },
+  "domains": [
+    {
+      "id": "dbms-domain-foundations",
+      "courseId": "dbms",
+      "slug": "database-foundations",
+      "title": "Database Foundations",
+      "description": "Understand why database systems exist, how their architecture separates concerns, and how database components and models work together.",
+      "sequence": 1,
+      "level": "Foundation"
+    }
+  ],
+  "modules": [
+    {
+      "id": "dbms-module-01",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-01-database-management-system-introduction",
+      "title": "Unit 1: Database Management System – An Introduction",
+      "description": "Start with the limits of ordinary files, then learn the three-schema architecture and data independence, trace how a DBMS processes definitions and queries, and compare data models and database roles. The four lessons build one coherent mental model from the user-facing view down to physical storage.",
+      "sequence": 1,
+      "level": "Foundation",
+      "topicLabels": [
+        "Need for a DBMS and file-system limitations",
+        "Three-schema architecture and data independence",
+        "Physical DBMS components and data dictionary",
+        "Data models, database roles and current trends"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "dbms-lesson-u01-file-systems",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-01",
+      "slug": "why-databases-exist",
+      "title": "Why Databases Exist: From File Systems to a DBMS",
+      "summary": "Understand why independent application files create duplication, inconsistent updates, weak sharing and fragile recovery, and how a DBMS addresses those problems.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "dbms-u01-dbms-need",
+        "dbms-u01-file-system-limitations",
+        "dbms-u01-data-independence"
+      ],
+      "prerequisiteLessonIds": [],
+      "contentPath": "courses/dbms/lessons/u01-why-databases-exist.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u01-three-schema",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-01",
+      "slug": "three-schema-architecture-and-data-independence",
+      "title": "Three-Schema Architecture, Mappings and Data Independence",
+      "summary": "Separate external, conceptual and internal descriptions of data, then reason about logical and physical data independence.",
+      "sequence": 2,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "dbms-u01-three-schema",
+        "dbms-u01-mappings",
+        "dbms-u01-logical-independence",
+        "dbms-u01-physical-independence"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u01-file-systems"
+      ],
+      "contentPath": "courses/dbms/lessons/u01-three-schema-architecture.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u01-physical-architecture",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-01",
+      "slug": "physical-dbms-architecture",
+      "title": "Physical DBMS Architecture: Components and Query Flow",
+      "summary": "Trace DDL and DML through the compilers, query processor, database manager and file manager, and understand the DBA, files, indexes and catalogue.",
+      "sequence": 3,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "dbms-u01-dml-precompiler",
+        "dbms-u01-ddl-compiler",
+        "dbms-u01-query-processor",
+        "dbms-u01-file-manager",
+        "dbms-u01-database-manager",
+        "dbms-u01-dba",
+        "dbms-u01-catalogue"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u01-three-schema"
+      ],
+      "contentPath": "courses/dbms/lessons/u01-physical-dbms-architecture.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u01-data-models",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-01",
+      "slug": "data-models-roles-and-trends",
+      "title": "Database Models, Roles and Current Trends",
+      "summary": "Compare major data models, identify the responsibilities of database users and administrators, and evaluate modern database deployment patterns.",
+      "sequence": 4,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "dbms-u01-data-models",
+        "dbms-u01-database-roles",
+        "dbms-u01-current-trends"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u01-physical-architecture"
+      ],
+      "contentPath": "courses/dbms/lessons/u01-data-models-roles-and-trends.mdx",
+      "status": "published"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+## Start with a real question
+
+You submit this request: “Show the balance of account 8124.” The DBMS must do much more than open a file. It must understand the request, check that the object and column exist, verify permission, choose an access path, read the required pages and return the result.
+
+A DBMS is a collection of cooperating components. Each component has a responsibility. Understanding the path from a SQL statement to stored data makes the system easier to reason about and makes architecture diagrams meaningful rather than decorative.
+
+## What you will learn
+
+You will identify the data-definition and data-manipulation paths, explain the DDL compiler, DML precompiler, query processor, database manager and file manager, describe the DBA's role, and distinguish data files, indexes and the data dictionary.
+
+## 1. Two kinds of database language
+
+A database system needs a way to describe structures and a way to work with records.
+
+**Data Definition Language (DDL)** describes database structures. Typical examples are creating a table, changing a column definition or defining a constraint. SQL examples include `CREATE TABLE`, `ALTER TABLE` and `DROP TABLE`.
+
+**Data Manipulation Language (DML)** retrieves or changes data. Examples include `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
+
+The distinction is about the intent of the statement. Creating a table changes the database definition. Inserting a row changes the stored data.
+
+## 2. The DDL compiler
+
+The **DDL compiler** processes schema definitions. It checks the definition's syntax and meaning, then records the resulting metadata in the data dictionary or system catalogue.
+
+For example, when a table is created with a primary key, the DBMS must record the table's columns, data types and key constraint. It may also create internal structures needed to enforce that key.
+
+The data dictionary is not normally the business data itself. It is metadata: information about the database, such as object names, column types, constraints, indexes, privileges and sometimes statistics.
+
+## 3. The DML precompiler and query processor
+
+Some systems support embedded SQL inside a host programming language such as C. A **DML precompiler** identifies embedded database statements and separates them from the host-language code so that the database statements can be processed by the DBMS tooling.
+
+For interactive SQL, a **query processor** handles the request. Its work commonly includes parsing, validation, rewriting and choosing an execution plan. A parser checks whether the statement follows the language grammar. Semantic validation checks whether referenced tables and columns exist and whether the caller is allowed to use them. The optimizer compares possible ways to execute the request. The execution engine runs the selected plan.
+
+Not every DBMS uses the exact same component names or boundaries. The functions still exist in some form.
+
+## 4. Database manager and file manager
+
+The **database manager** coordinates access to the database and enforces important controls. Depending on the product architecture, its responsibilities include transaction coordination, concurrency control, authorisation, integrity enforcement, buffer management and recovery.
+
+The **file manager** handles lower-level storage operations. It manages files, pages or blocks and provides the storage access required by higher-level components. It may allocate space, locate records and move data between storage and memory.
+
+A useful separation is this: the query processor decides what operation should happen; the database manager coordinates safe database access; the file manager performs the lower-level storage work. Real products may combine or divide these functions differently.
+
+## 5. Data files, indexes and the catalogue
+
+**Data files** contain the stored records or pages that hold the database's business information.
+
+An **index** is an auxiliary structure that helps locate records without scanning every record. Think of the index at the back of a textbook: it points you toward the page where a topic appears. A database index stores search keys and references to rows or pages. Indexes can speed up reads, but they consume storage and add work to inserts, updates and deletes.
+
+The **data dictionary**, also called the **system catalogue**, stores metadata about database objects and rules. It may record table definitions, columns, constraints, indexes, users, privileges and optimizer statistics.
+
+Do not confuse the three:
+- Data files contain the business records.
+- Indexes provide access paths to those records.
+- The catalogue describes the database objects and their metadata.
+
+## 6. The database administrator
+
+A **Database Administrator (DBA)** is responsible for operating and governing the database environment. Depending on the organisation, responsibilities can include installation and configuration, user and privilege management, backup and recovery, capacity planning, performance tuning, patching, availability, auditing and data lifecycle management.
+
+The DBA does not necessarily write every application query or design every business process. The role works with application developers, data architects, security teams and operations teams. In managed cloud databases, the provider may handle some infrastructure tasks, but the customer still owns important responsibilities such as access policy, data classification, query design, retention and recovery objectives.
+
+## Worked example 1: Creating a table
+
+A developer submits:
+
+```sql
+CREATE TABLE Customer (
+  CustomerId INTEGER PRIMARY KEY,
+  Name VARCHAR(100) NOT NULL
+);
+```
+
+1. The DDL compiler or DDL processing path parses the statement.
+2. The DBMS checks that the object definition is valid and that the caller has permission.
+3. It records the table, columns, data types and constraints in the system catalogue.
+4. It creates or prepares the storage structures needed for the table and its primary-key enforcement.
+5. Later queries can discover the table definition from the catalogue.
+
+The statement defines a structure. It does not insert a customer row.
+
+## Worked example 2: Reading a row through an index
+
+Assume an index exists on CustomerId and the request is:
+
+```sql
+SELECT Name
+FROM Customer
+WHERE CustomerId = 42;
+```
+
+1. The query processor parses the SQL and validates the table and column names.
+2. It checks permissions and resolves the query against catalogue metadata.
+3. The optimizer estimates whether an index lookup is cheaper than scanning the table.
+4. If the index is selected, the execution engine follows the index to the relevant row or page.
+5. The storage layer reads the required page into memory if it is not already cached.
+6. The requested Name value is returned.
+
+The index is an access path. It is not a second authoritative copy of the entire table.
+
+## Worked example 3: Why an index is not free
+
+Suppose a table has 100,000 rows and a frequently used query filters by CustomerId.
+
+1. Without a useful index, the DBMS may inspect many rows to find a match.
+2. With an index, it can navigate a smaller search structure and fetch the matching row.
+3. A new row must also update the index.
+4. Changing an indexed key may require removing an old index entry and adding a new one.
+5. The index occupies disk and memory, and it may slow write-heavy workloads.
+
+The correct decision depends on query frequency, selectivity, write rate, storage cost and the optimizer's estimates. “Add an index to everything” is not a tuning strategy.
+
+## 7. A compact end-to-end view
+
+```text
+DDL statement
+    |
+    v
+DDL processing ------> System catalogue
+                           ^
+                           |
+Application / SQL --> Query processor
+                           |
+                    Validate + optimise
+                           |
+                    Execution plan
+                           |
+                    Database manager
+                           |
+                      File manager
+                           |
+                 Data files and indexes
+                           |
+                        Result
+```
+
+This is a teaching model, not a claim that every product uses these exact boxes in this exact sequence. Its purpose is to show the separation between language processing, metadata, safe coordination and physical storage.
+
+## Assumptions and limitations
+
+An index does not guarantee a faster query. If a query returns most of a table, a sequential scan may be cheaper. The catalogue may contain estimates that become stale. The optimizer uses statistics and cost assumptions, so poor statistics or misleading data distribution can lead to a poor plan.
+
+The DBA's exact responsibilities vary with product and deployment model. A fully managed service may automate backups or patching, but it does not remove the need to validate recovery, configure access, control costs and monitor workload behaviour.
+
+## Common mistakes
+
+- Saying the DDL compiler processes ordinary row updates. DDL describes structures; DML manipulates data.
+- Treating the data dictionary as the same thing as the business data.
+- Claiming the index stores the authoritative table definition.
+- Assuming the optimizer always chooses the fastest plan. It chooses based on estimates and available information.
+- Treating the DBA role as only backup administration.
+- Assuming every database product exposes identical internal component names.
+
+## Independent practice with worked answers
+
+**1. Which component processes a table definition and records its metadata?**
+
+The DDL processing path, commonly described as the DDL compiler, validates the definition and records metadata in the system catalogue.
+
+**2. Why does a query processor need catalogue information?**
+
+It must resolve table and column names, understand data types and constraints, check permissions, and obtain statistics that help plan selection.
+
+**3. Distinguish a data file from an index.**
+
+The data file contains stored rows or pages. The index is an auxiliary access structure that helps locate rows efficiently and must be maintained as data changes.
+
+**4. A query returns 80% of a table. Should an index always be used?**
+
+No. An index lookup may require many random page reads. A sequential scan can be cheaper when most rows are needed. The optimizer compares estimated costs.
+
+**5. Name two DBA responsibilities that remain important in a managed database service.**
+
+Managing access and validating backup/recovery are still customer responsibilities. Monitoring performance, cost and data retention also remain important even when the provider manages infrastructure.
+
+## Quick recap
+
+- DDL defines structures; DML retrieves or changes records.
+- DDL processing records definitions in the system catalogue.
+- The query processor parses, validates, optimizes and executes requests.
+- Database and file managers coordinate safe access and lower-level storage.
+- Data files, indexes and the catalogue serve different purposes.
+- DBAs manage reliability, security, performance and operational governance.
+
+## Takeaway
+
+A DBMS is not one magic box. It is a set of cooperating responsibilities. The query processor turns a request into a plan; managers coordinate safe access; storage structures hold and locate data; metadata describes the system; and the DBA keeps the environment trustworthy.

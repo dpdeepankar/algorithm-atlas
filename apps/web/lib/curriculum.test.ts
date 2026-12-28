@@ -8,8 +8,8 @@ import labManifest from "../../../content/courses/dsa/lab-manifest.json";
 import { curriculumRegistries, dsaModules, dsaRegistry, statisticalTechniquesRegistry, getCurriculumRegistry, getLegacyLessonRoute } from "./curriculum";
 
 describe("unified DSA curriculum", () => {
-  it("exposes exactly one course registry", () => {
-    expect(curriculumRegistries).toHaveLength(2);
+  it("exposes the DSA registry and active course registries", () => {
+    expect(curriculumRegistries).toHaveLength(3);
     expect(dsaRegistry.course.slug).toBe("dsa");
     expect(getCurriculumRegistry("dsa")).toBe(dsaRegistry);
     expect(getCurriculumRegistry("ignou-mcs-208")).toBe(dsaRegistry);

@@ -8,6 +8,7 @@ import { useTheme } from "@/components/theme-provider";
 const courses = [
   { href: "/courses/dsa", title: "Data Structures & Algorithms", description: "Theory, practicals, and algorithmic patterns" },
   { href: "/courses/statistical-techniques", title: "Statistical Techniques", description: "Statistics, probability, inference, and sampling" },
+  { href: "/courses/dbms", title: "Database Management Systems", description: "Database architecture, data models, SQL and design" },
 ];
 
 export function SiteHeader() {

@@ -22,7 +22,7 @@ describe("unified curriculum search", () => {
     expect(searchCurriculum(dsaRegistry, catalog, "indexed sequential files").some((item) => item.title === "Indexed-Sequential Files")).toBe(true);
   });
   it("indexes a single course and excludes unpublished lessons", () => {
-    expect(curriculumRegistries).toHaveLength(2);
+    expect(curriculumRegistries).toHaveLength(3);
     const withDraft = { ...dsaRegistry, lessons: [...dsaRegistry.lessons, { ...dsaRegistry.lessons[0], id: "draft-only", title: "Secret draft lesson", status: "draft" as const }] };
     expect(buildSearchDocuments(withDraft, catalog).some((item) => item.id === "draft-only")).toBe(false);
   });

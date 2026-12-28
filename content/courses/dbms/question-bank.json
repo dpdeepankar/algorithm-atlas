@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "courseId": "dbms",
+  "title": "Unit-wise worked practice",
+  "methodology": "All Unit 1 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and mapping has been independently verified.",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Database Management System – An Introduction",
+      "questions": [
+        {
+          "id": "dbms-u01-q01",
+          "origin": "curriculum-practice",
+          "topic": "Database, DBMS and database instance",
+          "marks": 5,
+          "difficulty": "Beginner",
+          "prompt": "A retail company stores product, supplier and order information in a managed relational system. Define the database and DBMS in this situation, and distinguish the database schema from its current instance.",
+          "sourceRefs": [],
+          "answerSummary": "The database is the organised product, supplier and order data; the DBMS is the software managing it. Schema is the design; instance is the data at a particular time.",
+          "solutionSteps": [
+            "Identify the database as the related collection of stored facts about products, suppliers and orders.",
+            "Identify the DBMS as the software that defines structures, processes queries, changes records and controls access.",
+            "Describe the schema as table definitions, attributes, relationships and constraints.",
+            "Describe the instance as the actual rows and values present at the time of observation.",
+            "Explain that inserting an order changes the instance; changing a column definition changes the schema."
+          ],
+          "remediation": [
+            "Do not call the DBMS the stored data. It is the management software.",
+            "Use a concrete example to separate a stable table definition from changing rows."
+          ]
+        },
+        {
+          "id": "dbms-u01-q02",
+          "origin": "curriculum-practice",
+          "topic": "File-system limitations and redundancy",
+          "marks": 5,
+          "difficulty": "Beginner",
+          "prompt": "A company stores employee addresses in HR, payroll and facilities files. An employee changes address, but only the HR file is updated. Explain the failure and give two other limitations of independent file systems.",
+          "sourceRefs": [],
+          "answerSummary": "The copies become inconsistent because the same fact has multiple owners. Other limitations include data isolation, difficult ad-hoc access, weak integrity enforcement, concurrency conflicts and fragile recovery.",
+          "solutionSteps": [
+            "The address is redundant because it is stored in several independent files.",
+            "Only one copy is updated, so the organisation now has conflicting values for the same student.",
+            "A report may return different addresses depending on which file it reads.",
+            "Independent formats create data isolation and make cross-file queries difficult.",
+            "Every application must separately enforce rules, and concurrent updates or crashes can leave inconsistent data."
+          ],
+          "remediation": [
+            "Distinguish redundancy (duplicate copies) from inconsistency (copies disagree).",
+            "Give a separate example for each limitation rather than repeating the address scenario."
+          ]
+        },
+        {
+          "id": "dbms-u01-q03",
+          "origin": "curriculum-practice",
+          "topic": "Transaction atomicity",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A wallet transfer moves ₹750 from wallet A to wallet B. Explain why the debit and credit must be treated as one transaction and what could go wrong if the system crashes between them.",
+          "sourceRefs": [],
+          "answerSummary": "Both updates form one business operation. Atomicity requires all changes to commit or none to remain; otherwise money may disappear or be created.",
+          "solutionSteps": [
+            "Suppose A has ₹2,000 and B has ₹1,000; the intended final balances are ₹1,250 and ₹1,750.",
+            "The total before and after should remain ₹3,000.",
+            "If the debit is saved but the credit is not, the stored total becomes ₹2,250.",
+            "If the credit is saved but the debit is not, the stored total becomes ₹3,750.",
+            "A transaction groups the two updates so the DBMS commits both or rolls back the incomplete operation."
+          ],
+          "remediation": [
+            "Write the expected invariant, such as total balance, before reasoning about the failure.",
+            "Do not confuse atomicity with durability. Atomicity is all-or-nothing; durability concerns committed changes surviving failures."
+          ]
+        },
+        {
+          "id": "dbms-u01-q04",
+          "origin": "curriculum-practice",
+          "topic": "Three-schema architecture",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A customer application displays only account number and available balance, while the database stores customer identity, account status, transaction history and physical index structures. Identify the external, conceptual and internal levels.",
+          "sourceRefs": [],
+          "answerSummary": "The application display is an external view; the full logical banking design is conceptual; the physical records, pages and indexes are internal.",
+          "solutionSteps": [
+            "External level: the restricted view containing account number and available balance.",
+            "Conceptual level: the overall logical schema describing customers, accounts, transactions, relationships and constraints.",
+            "Internal level: the physical representation such as records, pages, files and indexes.",
+            "The external-conceptual mapping relates the application view to the logical design.",
+            "The conceptual-internal mapping relates logical objects to physical storage."
+          ],
+          "remediation": [
+            "External means user/application view, not external storage.",
+            "Conceptual means complete logical design, not physical tablespaces or disk pages."
+          ]
+        },
+        {
+          "id": "dbms-u01-q05",
+          "origin": "curriculum-practice",
+          "topic": "Physical data independence",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A DBA adds a B-tree index to speed up account-number lookups. The table definition and application SQL remain unchanged. Name and explain the type of data independence demonstrated.",
+          "sourceRefs": [],
+          "answerSummary": "Physical data independence: an internal storage/access-path change is hidden from the conceptual schema and external applications.",
+          "solutionSteps": [
+            "The change is adding an index, which is a physical access structure.",
+            "The logical table and its attributes have not changed.",
+            "The application continues to issue the same query.",
+            "The DBMS updates the internal representation and mapping while preserving higher-level views.",
+            "Therefore the example demonstrates physical data independence."
+          ],
+          "remediation": [
+            "If the change is to storage, files or indexes, think physical independence.",
+            "Logical data independence concerns changes to the conceptual design while preserving external views."
+          ]
+        },
+        {
+          "id": "dbms-u01-q06",
+          "origin": "curriculum-practice",
+          "topic": "Logical data independence",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A database adds a new optional attribute PreferredLanguage to CUSTOMER. An existing application view continues to expose only CustomerId and Name without code changes. Explain the data-independence principle.",
+          "sourceRefs": [],
+          "answerSummary": "Logical data independence: the conceptual schema changes while an existing external view remains compatible.",
+          "solutionSteps": [
+            "Adding PreferredLanguage changes the conceptual schema.",
+            "The existing external view still exposes CustomerId and Name.",
+            "The external-conceptual mapping preserves the old view over the updated logical design.",
+            "Applications using only the old view need not change.",
+            "This is logical data independence, which is generally harder than physical independence because logical changes can affect meanings and relationships."
+          ],
+          "remediation": [
+            "State which level changed and which higher level was protected.",
+            "Do not call every schema change physical. A new logical attribute is a conceptual-level change."
+          ]
+        },
+        {
+          "id": "dbms-u01-q07",
+          "origin": "curriculum-practice",
+          "topic": "DBMS physical components",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "Describe the responsibilities of the DDL compiler, DML precompiler, query processor, database manager, file manager and data dictionary. Use a SELECT query to explain how these components cooperate.",
+          "sourceRefs": [],
+          "answerSummary": "DDL processing records definitions; the DML precompiler handles embedded SQL; the query processor parses, validates, optimizes and executes queries; database/file managers coordinate safe access and storage; the dictionary stores metadata.",
+          "solutionSteps": [
+            "The DDL compiler validates CREATE/ALTER definitions and records the resulting metadata.",
+            "The DML precompiler identifies embedded SQL in a host-language program where that facility is used.",
+            "The query processor parses the SELECT, resolves names, checks permissions and creates an execution plan.",
+            "The database manager coordinates transaction, integrity, authorisation and concurrency responsibilities.",
+            "The file manager locates and reads the required files/pages; data files hold records and indexes provide access paths.",
+            "The data dictionary supplies table, column, constraint, privilege and index metadata needed during validation and planning."
+          ],
+          "remediation": [
+            "Do not assign row storage to the data dictionary; it stores metadata.",
+            "Do not claim every interactive SELECT passes through an embedded-SQL precompiler."
+          ]
+        },
+        {
+          "id": "dbms-u01-q08",
+          "origin": "curriculum-practice",
+          "topic": "Data model selection",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A social platform frequently finds users connected by two or three relationship hops. A finance platform stores accounts, payments and balances with strict integrity rules. Recommend a suitable data-model family for each workload and justify the trade-offs.",
+          "sourceRefs": [],
+          "answerSummary": "A graph model is a natural candidate for multi-hop relationship traversal; a relational model is a strong default for structured financial records and integrity constraints. Validate workload and operational trade-offs before final selection.",
+          "solutionSteps": [
+            "Represent people as nodes and relationships as edges; multi-hop traversal is central to the social platform's workload.",
+            "A graph database represents nodes and edges directly, making relationship traversal natural.",
+            "Represent accounts, payments and customers as related tables with keys and constraints in the finance workload.",
+            "A relational DBMS provides mature integrity and transaction facilities for these structured updates.",
+            "Neither recommendation is automatic: test query patterns, scale, consistency needs, tooling, security and operational cost."
+          ],
+          "remediation": [
+            "Do not recommend a model solely because it is fashionable or described as scalable.",
+            "Tie each recommendation to the workload's data shape, access pattern and correctness requirements."
+          ]
+        }
+      ]
+    }
+  ]
+}
