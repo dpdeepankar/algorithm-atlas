@@ -1,0 +1,84 @@
+## Start with a real question
+
+A requirements document says: customers place orders; orders contain products; each order line records quantity and agreed price; products belong to categories. How do you turn those sentences into a diagram another engineer can review without guessing? Use a disciplined modelling sequence and consistent ER notation.
+
+## What you will learn
+
+You will identify nouns and associations from requirements, assign identifiers and attributes, choose relationship cardinalities and participation, represent weak entities and relationship attributes, and validate a diagram against business scenarios.
+
+## 1. Read requirements as rules, not as a list of nouns
+
+Nouns are candidates for entity types, but not every noun deserves a table. Verbs often reveal relationships. Adjectives and phrases such as “at least one”, “may have several”, “must belong to” and “only one” reveal constraints.
+
+For each candidate entity, ask:
+1. Does the system need to remember multiple distinguishable instances?
+2. Does it have properties of its own?
+3. Can it be identified?
+4. Does it have a lifecycle or rules independent of another entity?
+
+For each relationship, ask which participants are involved, how many can participate, whether participation is optional, and whether the association has attributes.
+
+## 2. ER notation
+
+In common Chen notation, entity types are rectangles, relationship types are diamonds, and attributes are ovals. Key attributes are underlined. Weak entities use a double rectangle, identifying relationships a double diamond, and multivalued attributes a double oval. Derived attributes are often shown with a dashed oval.
+
+Crow's-foot notation uses entity boxes and line endings to show one, many and optional participation. The notation differs, but the semantics do not. A diagram is only useful if its legend and constraints are unambiguous.
+
+## 3. A repeatable modelling workflow
+
+1. Extract candidate entities and define their scope.
+2. Assign candidate identifiers and record assumptions.
+3. Add attributes with domains and classify composite, multivalued and derived facts.
+4. Identify relationships from business verbs.
+5. State each relationship's maximum and minimum cardinalities in words.
+6. Add relationship attributes where facts depend on the association.
+7. Identify weak entities and their owners.
+8. Test the model against normal, boundary and invalid scenarios.
+9. Review whether every requirement is represented and whether any rule was invented.
+
+Do not start by drawing boxes. Start by writing the rules that the boxes and lines must preserve.
+
+## Worked example 1: Requirements to entities
+
+Requirement: a customer can place multiple orders; each order belongs to one customer. Candidate entities are CUSTOMER(CustomerId, Name, Email) and ORDER(OrderId, OrderDate, Status). PLACES is 1:N. Each order has total participation and exactly one customer; a customer may have zero orders. The relational mapping will place CustomerId in ORDER as a mandatory foreign key.
+
+## Worked example 2: A many-to-many association
+
+Requirement: an order contains products, and each product can appear in many orders. Create ORDER and PRODUCT entities, then model CONTAINS as M:N. Quantity and UnitPriceAtPurchase are attributes of CONTAINS. If a product's current catalogue price changes, historical order lines must retain the agreed price. This scenario demonstrates why the price belongs to the association, not only to PRODUCT.
+
+## Worked example 3: Validate the diagram with counterexamples
+
+Suppose the model says every customer must have an order. Ask whether a newly registered customer with no purchases is valid. If yes, the model's minimum participation is wrong. Suppose ORDER_LINE is identified only by LineNo. Ask whether two different orders can each have a line numbered 1. If yes, the key is incomplete. Counterexamples expose modelling errors before tables and data make them expensive.
+
+## Assumptions and limitations
+
+ER notation has several conventions. A diagram should state which convention is used and should not mix symbols without a legend. Some detailed business rules, such as “at least five employees per department”, may not be expressible with ordinary binary cardinality notation and may need textual constraints or later enforcement logic.
+
+## Common mistakes
+
+- Treating every noun in a requirement as an entity.
+- Drawing relationships without writing minimum and maximum rules.
+- Putting relationship attributes on an arbitrary entity.
+- Omitting keys or leaving identifiers ambiguous.
+- Treating the diagram as correct merely because every requirement noun appears somewhere.
+
+## Independent practice with worked answers
+
+**1.** In “each invoice is issued to one customer; a customer may receive many invoices”, identify the relationship.  
+**Answer:** CUSTOMER-ISSUED-INVOICE is 1:N, with each invoice participating totally and each customer optionally.
+
+**2.** Where should an agreed hourly rate for an employee assigned to a project be stored?  
+**Answer:** On the assignment relationship, because the rate can vary by employee-project pair.
+
+**3.** What does an underlined attribute indicate in Chen notation?  
+**Answer:** A key attribute that identifies an entity instance under the model's rules.
+
+**4.** Why test a model with a customer who has no orders?  
+**Answer:** It checks whether minimum participation is correctly represented and catches an accidental mandatory-order rule.
+
+**5.** Why is a diagram legend useful?  
+**Answer:** It identifies the notation convention and makes optionality, cardinality and special symbols interpretable consistently.
+
+## Takeaway
+
+Translate requirements into explicit rules first, then draw the ER model. Validate it with realistic and counterexample scenarios before mapping it into tables.
