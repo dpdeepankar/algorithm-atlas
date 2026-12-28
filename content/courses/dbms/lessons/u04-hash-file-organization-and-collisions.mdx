@@ -1,0 +1,82 @@
+## Start with a real question
+
+An application frequently asks for a record by an exact identifier. Instead of scanning an ordered file, the DBMS can calculate a bucket address from the search key and go directly to a candidate location. Hash file organisation is designed primarily for equality lookups.
+
+## What you will learn
+
+You will explain hash functions, buckets, static hashing, collision resolution, overflow chains, load factor and dynamic hashing; calculate simple bucket addresses; and identify why hashing is not a natural solution for range queries.
+
+## 1. Hashing mental model
+
+A **hash function** maps a search-key value to a bucket number. For example, with h(k) = k mod 10, key 123 maps to bucket 3. The bucket contains records or pointers for keys assigned to it.
+
+A bucket may occupy one page or a group of pages. If multiple keys map to the same bucket, a **collision** occurs. A correct hash structure must preserve all records despite collisions; it cannot simply overwrite the existing record.
+
+Hashing is attractive for equality search such as CustomerId = 123. It does not preserve key order, so a range query such as CustomerId between 100 and 200 cannot usually jump to a contiguous set of buckets.
+
+## 2. Static hashing and overflow
+
+In static hashing, the number of primary buckets is fixed. When a bucket fills, the DBMS may use overflow pages or another collision-resolution method. A long overflow chain increases the number of page accesses for lookups.
+
+A simple load factor is α = number of stored records / total primary-bucket capacity. As the load factor rises, collisions and overflow become more likely. The actual behaviour also depends on the hash function's distribution and bucket capacity.
+
+## 3. Collision handling
+
+Common strategies include:
+
+- **Separate chaining:** each bucket points to an overflow chain or collection.
+- **Open addressing:** the structure probes alternative slots when the target slot is occupied. This is common in in-memory hash tables; disk-based file organisations often use bucket overflow pages.
+- **Overflow area:** records that do not fit in the target bucket are stored in overflow pages and linked to the home bucket.
+
+A good hash function distributes likely key values evenly. A poor function creates skew, making some buckets hot and others mostly empty.
+
+## 4. Dynamic hashing
+
+When a static file grows, repeated overflow pages can degrade performance. Dynamic hashing schemes adapt the number or mapping of buckets.
+
+**Extendible hashing** uses a directory indexed by leading or trailing hash bits. Buckets split when they overflow; directory depth may increase when necessary. **Linear hashing** splits buckets gradually according to a split pointer and level, often avoiding a full directory doubling. Both aim to grow incrementally, but they add metadata and split complexity.
+
+## Worked example 1: Calculate bucket numbers
+
+Let h(k) = k mod 7. Keys 10, 17 and 24 all map to bucket 3 because each leaves remainder 3 when divided by 7. They collide. The DBMS must store all three, perhaps in the primary bucket and overflow page(s). Hashing does not mean each key gets a unique bucket.
+
+## Worked example 2: Load factor
+
+A hash file has 20 primary buckets, each able to hold 5 records. It stores 80 records. Primary capacity is 100 records, so α = 80/100 = 0.8. This is an average occupancy measure. It does not reveal skew: one bucket could be full while another is nearly empty.
+
+## Worked example 3: Equality versus range
+
+For CustomerId = 78102, a hash function can calculate one bucket and inspect its contents. For CustomerId between 78000 and 79000, the matching values may be spread across many unrelated buckets. The DBMS may need to scan the whole hash file. An ordered index is generally more suitable for range access.
+
+## Assumptions and limitations
+
+Hash function calculations in exercises often ignore bucket page size and overflow policy. Real implementations must handle duplicates, deletes, growth, skew and crash recovery. Dynamic hashing improves growth behaviour but does not remove all collision or maintenance costs.
+
+## Common mistakes
+
+- Treating a collision as a data loss condition rather than a normal event to resolve.
+- Assuming a hash function creates a unique bucket for each key.
+- Using hashing as the preferred structure for ordered range queries.
+- Interpreting load factor as a complete measure of distribution quality.
+- Forgetting overflow handling and dynamic growth.
+
+## Independent practice with worked answers
+
+**1.** Calculate 123 mod 10.  
+**Answer:** 3, so key 123 maps to bucket 3 under that hash function.
+
+**2.** With h(k) = k mod 5, where do 12 and 22 map?  
+**Answer:** Both map to bucket 2, so a collision occurs.
+
+**3.** What does a load factor of 0.75 mean?  
+**Answer:** The stored record count is 75% of the stated primary-bucket capacity on average.
+
+**4.** Which access pattern best suits hashing?  
+**Answer:** Equality lookup on the hash search key.
+
+**5.** Why is hashing weak for range queries?  
+**Answer:** Hashing does not preserve key order, so a numeric range is not mapped to a contiguous bucket range.
+
+## Takeaway
+
+Hashing maps equality-search keys to buckets. Collisions are expected, overflow must be handled, and range queries usually need an ordered access structure.
