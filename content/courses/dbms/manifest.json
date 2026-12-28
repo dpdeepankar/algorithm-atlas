@@ -54,6 +54,23 @@
         "Selection, projection, joins and division",
         "Translate a request into relational algebra"
       ]
+    },
+    {
+      "id": "dbms-module-03",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-03-er-model",
+      "title": "Unit 3: ER Model",
+      "description": "Model real-world entities and relationships, specify cardinality and participation, extend ER designs with inheritance, and map conceptual models into relational tables.",
+      "sequence": 3,
+      "level": "Intermediate",
+      "topicLabels": [
+        "Entity types, attributes, keys and relationship sets",
+        "Cardinality, participation, weak entities and relationship attributes",
+        "ER notation and scenario modelling",
+        "EER specialization, generalization, inheritance and constraints",
+        "Mapping ER/EER models into relational tables"
+      ]
     }
   ],
   "lessons": [
@@ -255,6 +272,94 @@
         "dbms-lesson-u02-relational-operators"
       ],
       "contentPath": "courses/dbms/lessons/u02-translating-requests-into-relational-algebra.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u03-entities",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-03",
+      "slug": "entities-attributes-and-relationships",
+      "title": "Entities, Attributes, Keys and Relationship Sets",
+      "summary": "Identify entity types and instances, classify attributes, select identifiers and model relationships with their own facts.",
+      "sequence": 11,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [],
+      "contentPath": "courses/dbms/lessons/u03-entities-attributes-relationships.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u03-cardinality",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-03",
+      "slug": "cardinality-participation-and-weak-entities",
+      "title": "Cardinality, Participation and Weak Entities",
+      "summary": "Specify maximum cardinality and minimum participation separately, then model existence-dependent weak entities.",
+      "sequence": 12,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u03-entities"
+      ],
+      "contentPath": "courses/dbms/lessons/u03-cardinality-participation-weak-entities.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u03-diagrams",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-03",
+      "slug": "er-diagram-notation-and-scenario-modelling",
+      "title": "ER Diagram Notation and Scenario Modelling",
+      "summary": "Translate requirements into a consistent ER diagram and validate it with boundary and counterexample scenarios.",
+      "sequence": 13,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u03-cardinality"
+      ],
+      "contentPath": "courses/dbms/lessons/u03-er-diagram-notation-and-scenario-modelling.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u03-eer",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-03",
+      "slug": "eer-specialization-generalization-and-inheritance",
+      "title": "EER Specialization, Generalization and Inheritance",
+      "summary": "Model superclasses and subclasses, inheritance, disjointness, overlap and completeness constraints.",
+      "sequence": 14,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u03-diagrams"
+      ],
+      "contentPath": "courses/dbms/lessons/u03-eer-specialization-generalization-inheritance.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u03-mapping",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-03",
+      "slug": "mapping-er-eer-models-to-relations",
+      "title": "Mapping ER/EER Models into Relational Tables",
+      "summary": "Convert strong and weak entities, relationships and subtype hierarchies into relational schemas with defensible keys and constraints.",
+      "sequence": 15,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u03-eer"
+      ],
+      "contentPath": "courses/dbms/lessons/u03-mapping-er-eer-models-to-relations.mdx",
       "status": "published"
     }
   ],
