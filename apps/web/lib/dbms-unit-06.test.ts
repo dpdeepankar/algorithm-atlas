@@ -10,8 +10,8 @@ describe("DBMS Unit 6 higher normal forms", () => {
   const lessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-06");
 
   it("maps all four higher-normal-form topics to complete published lessons", () => {
-    const module = manifest.modules.find((entry) => entry.id === "dbms-module-06");
-    expect(module?.topicLabels).toHaveLength(4);
+    const unitModule = manifest.modules.find((entry) => entry.id === "dbms-module-06");
+    expect(unitModule?.topicLabels).toHaveLength(4);
     expect(lessons).toHaveLength(4);
     expect(lessons.map((lesson) => lesson.sequence)).toEqual([27, 28, 29, 30]);
     expect(dbmsRegistry.modules).toHaveLength(6);
