@@ -16,7 +16,7 @@ describe("DBMS syllabus and PYQ foundation", () => {
     const mappedUnits = syllabus.blocks.flatMap((block) => block.units).sort((a, b) => a - b);
     expect(mappedUnits).toEqual(Array.from({ length: 16 }, (_, index) => index + 1));
     expect(syllabus.units.every((unit) => unit.topics.length > 0 && unit.plannedLessons.length > 0)).toBe(true);
-    expect(syllabus.units.reduce((total, unit) => total + unit.plannedLessons.length, 0)).toBe(69);
+    expect(syllabus.units.reduce((total, unit) => total + unit.plannedLessons.length, 0)).toBe(77);
   });
 
   it("catalogues twenty-one official papers with stable unique provenance IDs", () => {
@@ -43,18 +43,19 @@ describe("DBMS syllabus and PYQ foundation", () => {
 
   it("resolves every PYQ topic-map source reference to the source catalogue", () => {
     for (const theme of topicMap.themes) {
-      for (const paperId of theme.legacyEvidence) expect(paperIds.has(paperId)).toBe(true);
+      for (const paperId of theme.evidencePaperIds) expect(paperIds.has(paperId)).toBe(true);
       for (const unit of theme.currentSyllabusUnits) expect(unit).toBeGreaterThanOrEqual(1);
       for (const unit of theme.currentSyllabusUnits) expect(unit).toBeLessThanOrEqual(16);
     }
   });
 
   it("maps distributed database fragmentation and replication as a Unit 16 exam-evidence extension", () => {
-    const theme = topicMap.themes.find((item) => item.id === "dbms-pyq-distributed-extension");
-    expect(theme?.priority).toBe("current-paper-extension");
+    const theme = topicMap.themes.find((item) => item.id === "dbms-pyq-distributed-databases");
+    expect(theme?.priority).toBe("high");
     expect(theme?.currentSyllabusUnits).toContain(16);
-    expect(theme?.legacyEvidence).toContain("mcs207-2025-dec");
+    expect(theme?.evidencePaperIds).toContain("mcs207-2025-dec");
     const unit = syllabus.units.find((item) => item.unit === 16);
-    expect(unit?.examEvidenceExtensions?.[0]?.topic).toContain("fragmentation and replication");
+    expect(unit?.topics.some((topic) => topic.includes("fragmentation and replication"))).toBe(true);
+    expect(unit?.topics.some((topic) => topic.includes("Blockchain"))).toBe(true);
   });
 });
