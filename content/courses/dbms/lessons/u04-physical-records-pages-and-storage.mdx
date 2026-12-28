@@ -1,0 +1,162 @@
+## Start with a real question
+
+A database table may contain millions of rows, but a storage device does not understand a table. It reads and writes blocks of bytes. The DBMS must decide how records are laid out, how blocks are found, and how much work is needed to retrieve or change a row. That physical layer explains why two logically identical tables can have very different performance.
+
+## What you will learn
+
+You will distinguish logical rows from physical records, explain pages and blocks, trace a record through a file, estimate simple I/O cost, and understand why buffering and record layout matter.
+
+## 1. From a relation to bytes on storage
+
+A **relation** is the logical table described by a schema. A **tuple** is one logical row. Neither term tells us where the bytes live.
+
+A DBMS stores table data in one or more **files**. A file is divided into fixed-size or variable-size **pages** (often also called blocks). The storage device transfers data in units of blocks or pages rather than fetching an arbitrary field directly from a disk platter or flash device.
+
+A **record** is the physical representation of a row or part of a row inside a page. A record may contain values, null indicators, offsets, a row identifier and internal metadata. The exact representation depends on the DBMS and storage format.
+
+The useful mental model is a warehouse:
+- A relation is the catalogue of items.
+- A record is one packed item label and its data.
+- A page is one crate that can be moved as a unit.
+- A file is the collection of crates assigned to the table.
+- An index is a separate lookup structure that helps locate a crate or record.
+
+The analogy has limits: a DBMS also handles concurrent access, logging, caching and recovery. Still, it helps explain why physical I/O happens page by page.
+
+## 2. Page layout and record placement
+
+Assume a page is 8 KiB (8,192 bytes). Suppose a fixed-length record occupies 200 bytes and the page header plus slot directory consumes 192 bytes.
+
+Available record space is:
+
+8,192 − 192 = 8,000 bytes.
+
+The maximum number of 200-byte records that fit is:
+
+floor(8,000 / 200) = 40 records.
+
+There are 0 bytes of remaining record space in this simplified calculation. Real layouts may reserve free space for updates, alignment, checksums or page-management structures, so the usable capacity may be lower.
+
+Many DBMSs use a **slotted-page** layout. The page has a header and a slot directory. Each slot points to a record location. This allows a record to move within the page while its slot identifier remains stable. It also supports variable-length records and deletion markers.
+
+A row identifier may identify a page and slot, but it is not necessarily a permanent application key. Updates, page splits, compaction and storage maintenance can change physical placement. Applications should use declared keys, not guessed physical addresses.
+
+## 3. Fixed-length and variable-length records
+
+A fixed-length record uses the same allocated width for every record. It is simple to calculate and navigate, but short values may waste space and schema changes can be awkward.
+
+A variable-length record stores values whose sizes differ. It can save space for names, descriptions and optional fields, but locating a field may require offsets or a directory. Updates can make a record larger than its current free space, forcing relocation or page reorganisation.
+
+Consider a record with:
+- CustomerId: 8 bytes
+- Status: 1 byte
+- DisplayName: up to 80 bytes
+- Notes: up to 2,000 bytes
+
+Allocating the maximum size to every record may waste substantial space if Notes is usually empty. Variable-length storage can reduce that waste, but the DBMS must track actual lengths and handle growth.
+
+## 4. Blocking factor and simple I/O estimates
+
+The **blocking factor** is the number of records that fit in one block under stated assumptions. For fixed-length records:
+
+blocking factor = floor(usable block bytes / record bytes).
+
+If a file has 10,000 records and 40 records fit per page, the file needs:
+
+ceil(10,000 / 40) = 250 pages.
+
+A full sequential scan must read approximately 250 data pages if none are already cached. This is an I/O estimate, not a wall-clock prediction. Real time also depends on cache hits, storage latency, read-ahead, concurrency, compression and device throughput.
+
+If an operation reads one page at a time, the number of page reads matters more than the number of logical rows inspected. This is why physical organisation and access paths matter.
+
+## Worked example 1: Calculate page capacity
+
+A page has 16,384 bytes. Its header and slot directory use 384 bytes. Each fixed-length record occupies 320 bytes.
+
+1. Usable bytes = 16,384 − 384 = 16,000.
+2. Records per page = floor(16,000 / 320).
+3. 320 × 50 = 16,000.
+4. Therefore the blocking factor is 50 records per page.
+5. A file containing 12,001 records needs ceil(12,001 / 50) = 241 pages.
+
+The final page is only partly filled. Do not round down the page count: a partial page still consumes a page.
+
+## Worked example 2: Estimate a scan
+
+A file contains 18,500 fixed-length records. Each page holds 100 records.
+
+1. Pages required = ceil(18,500 / 100) = 185.
+2. A full scan reads about 185 pages when the pages are not cached.
+3. A query returning 20 rows may still read all 185 pages if no useful index or ordering exists.
+4. The result size is not the same as the amount of data read.
+
+The important distinction is between rows returned and pages examined.
+
+## Worked example 3: Why free space matters
+
+A page has 500 bytes free. An update increases one record by 700 bytes.
+
+1. The record cannot grow in place because 700 > 500.
+2. The DBMS may move the record to another page or use an indirection mechanism.
+3. Moving it can create a forwarding reference or require index/row-location maintenance, depending on the engine.
+4. Repeated growth and deletion can fragment pages and reduce scan efficiency.
+5. A fill factor or reserved free-space policy can reduce page splits, but it also increases storage use.
+
+A fill factor is a deliberate trade-off, not a universal tuning value.
+
+## 5. Buffering and physical I/O
+
+A **buffer pool** is memory used to cache database pages. When a query requests a page, the DBMS first checks whether the page is already in memory. A cache hit avoids a storage read. A cache miss requires the page to be fetched from storage.
+
+A page modified in memory becomes **dirty** until its changes are safely written according to the DBMS's logging and write policies. The DBMS must coordinate dirty-page flushing with recovery rules. Do not assume that a successful SQL commit means every changed data page was immediately written; write-ahead logging allows the log to make committed changes recoverable before data pages are flushed.
+
+Sequential access can benefit from read-ahead because adjacent pages are likely to be needed next. Random access may cause more scattered reads. The same number of pages can therefore have different latency depending on access pattern.
+
+## Assumptions and limitations
+
+The calculations above assume known page size, fixed record width and a simplified page overhead. Real systems may use compression, variable-length columns, overflow pages, checksums, alignment and different page formats. Storage devices also differ: the cost model for a rotating disk is not identical to that for an SSD or remote block storage.
+
+A page-count estimate is useful for comparing plans and understanding capacity. It is not a substitute for measurement on the target DBMS with representative data and cache conditions.
+
+## Common mistakes
+
+- Treating a logical row as if it were always stored contiguously in one fixed-size slot.
+- Dividing by the full page size while ignoring headers and slot directories.
+- Rounding a partial final page down to zero.
+- Assuming a query returning a few rows reads only a few rows from storage.
+- Treating a row identifier as a stable business key.
+- Assuming committed data pages must already be written to their final data files.
+
+## Independent practice with worked answers
+
+**1. A 4 KiB page has 128 bytes of overhead. Records are 160 bytes each. How many fit?**
+
+Usable space is 4,096 − 128 = 3,968 bytes. floor(3,968 / 160) = 24 records because 25 records need 4,000 bytes.
+
+**2. A file has 9,501 records and 50 records fit per page. How many pages are required?**
+
+ceil(9,501 / 50) = 191 pages. The last page is partially filled.
+
+**3. Why can a query returning five rows read hundreds of pages?**
+
+Without a selective index or suitable physical ordering, the DBMS may scan many or all pages to discover which five rows satisfy the predicate.
+
+**4. What is the purpose of a slotted-page directory?**
+
+It tracks record locations within a page, allowing records to move or vary in size while slot references can remain stable within the page's management scheme.
+
+**5. Why can reserving free space improve update behaviour?**
+
+It gives growing records room to expand in place and can reduce page splits or relocation, at the cost of lower initial page density and more storage.
+
+## Quick recap
+
+- Tables and tuples are logical; files, records and pages describe physical storage.
+- DBMS I/O normally transfers pages, not individual SQL columns.
+- Blocking factor estimates records per page; page count rounds up.
+- Buffer pools turn repeated page access into memory hits.
+- Record growth, free space and access patterns influence physical cost.
+
+## Takeaway
+
+A database query is logical, but its cost is physical. Count pages, understand record layout and distinguish rows returned from pages read. Those ideas are the foundation for comparing heap, sequential, indexed and hashed file organisations.
