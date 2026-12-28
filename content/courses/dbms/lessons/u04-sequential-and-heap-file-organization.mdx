@@ -1,0 +1,74 @@
+## Start with a real question
+
+A table receives frequent inserts, and applications often retrieve every row. Another table is queried mostly by an ordered customer number. Should both files store records in the same way? Heap and sequential organisation make different trade-offs between insert cost, search cost and ordered access.
+
+## What you will learn
+
+You will describe heap and sequential files, compare equality and range search, understand insertion and deletion behaviour, and choose an organisation based on workload rather than habit.
+
+## 1. Heap file organisation
+
+A **heap file** stores records without maintaining an order on a search key. New records are placed where space is available, often in a free-space page or at the end of the file. The word heap here means unordered file storage, not the priority-queue data structure.
+
+Heap organisation is attractive when inserts are frequent and full scans are common. Inserting a row can be inexpensive because the DBMS does not need to preserve key order. Searching for a particular value without an index may require scanning every page.
+
+Deletion may mark a slot as free or create reusable space. The DBMS may maintain a free-space map to find pages with enough room for future inserts. Physical compaction can be deferred because moving rows may affect references or require additional work.
+
+## 2. Sequential file organisation
+
+A **sequential file** stores records in sorted order according to a search key. If records are sorted by EmployeeId, a full scan can process them in key order. This is useful for ordered reports, batch processing and range retrieval.
+
+The cost is update complexity. Inserting a new record in the middle may require shifting records or using overflow pages. Deletions may leave gaps. Periodic reorganisation can restore the main file's order and reclaim overflow space.
+
+Sequential organisation supports efficient ordered processing, but it does not mean every lookup is automatically fast. Without an index or suitable access path, a search may still need to inspect many records. Binary search is possible only when the physical layout and page access method support it; disk-page access changes the practical cost.
+
+## 3. Comparing workloads
+
+For an equality search on a non-indexed key, a heap file may require O(N) record comparisons. A sequential file can use an ordered search strategy, but page I/O and index availability matter. For a range query, sorted storage can make it efficient to locate the first matching key and read consecutive records.
+
+For insert-heavy workloads, heap organisation avoids maintaining sorted order. For bulk loads followed by ordered scans, sequential organisation may be a good fit. Real DBMSs often combine heap-like table storage with separate indexes rather than physically sorting the base table.
+
+## Worked example 1: Insert cost
+
+A heap file has free space on page 18. A new record arrives. The file manager can place it in that page and update its slot directory, without shifting records in other pages. In a sequential file sorted by key, the same record may belong between two existing records. If the target page is full, the system may need an overflow page or a reorganisation. The heap insert is typically simpler.
+
+## Worked example 2: Range retrieval
+
+A payroll report needs employees with IDs between 4000 and 4500 in key order. A sequential file ordered by EmployeeId can locate the start and read forward until the upper bound is passed. A heap file must inspect all pages unless a suitable index exists. The advantage depends on how often the report runs and how much update overhead the ordered layout creates.
+
+## Worked example 3: Choose by workload
+
+A logging table receives continuous inserts and is often scanned by time windows. A pure heap may be suitable for ingest, but time-based partitioning or an index on timestamp may be more useful for bounded ranges. A small static reference file that is loaded once and read in order may suit sequential organisation. The correct design follows access patterns and update rates.
+
+## Assumptions and limitations
+
+Big-O comparison counts record-level work and hides page I/O, caching and concurrency. A sequential file can use overflow areas and periodic merges, so insertion cost is not always a full-file rewrite. Modern DBMSs may use different physical structures, including clustered indexes, append-only storage or log-structured layouts.
+
+## Common mistakes
+
+- Confusing heap file organisation with a binary heap data structure.
+- Assuming a heap file is always slow for every workload.
+- Assuming a sequential file makes inserts cheap.
+- Treating sequential order as a guarantee of constant-time lookup.
+- Ignoring overflow pages and periodic reorganisation.
+
+## Independent practice with worked answers
+
+**1.** Which organisation is usually simpler for frequent unordered inserts?  
+**Answer:** Heap organisation, because it does not preserve a sort order.
+
+**2.** Which organisation naturally supports ordered full-file processing?  
+**Answer:** Sequential organisation, because records are maintained in key order.
+
+**3.** Why can insertion be expensive in a sequential file?  
+**Answer:** The record must be placed in key order; a full target page can require overflow handling or reorganisation.
+
+**4.** What is a heap-file search cost without an index?  
+**Answer:** In the worst case, the DBMS scans all pages or records, giving linear work in file size.
+
+**5.** Does sorted storage guarantee fast equality lookup?  
+**Answer:** No. It provides order, but actual lookup cost depends on the search method, page layout and whether an index exists.
+
+## Takeaway
+
+Heap files optimise flexible insertion; sequential files optimise ordered processing and range access. Neither dominates every workload.

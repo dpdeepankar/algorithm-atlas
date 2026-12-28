@@ -1,0 +1,80 @@
+## Start with a real question
+
+A customer table has millions of rows. Reading every page to find CustomerId 78102 is wasteful when the database could maintain a smaller structure that points toward the right data page. An index is an additional access path, much like the index at the back of a textbook.
+
+## What you will learn
+
+You will explain indexed file organisation, distinguish dense and sparse indexes, understand primary and clustering index terminology, describe indexed-sequential access and overflow handling, and reason about index maintenance.
+
+## 1. What an index stores
+
+An index is an auxiliary structure containing search-key values and references to records or data pages. A search-key value need not be unique. For example, many customers may share a City value. The index entry must therefore identify one or more matching records or a bucket/page containing them.
+
+An index lookup typically has two stages: search the index to locate a data page or record pointer, then fetch the data. The index consumes storage and must be updated when indexed values or record locations change.
+
+## 2. Dense and sparse indexes
+
+A **dense index** has an entry for every search-key value occurrence or every record, depending on the implementation. It can locate a matching record directly, but it uses more space and requires more maintenance.
+
+A **sparse index** has entries for only some search-key values, commonly one entry per data block. It is most straightforward when the data file is ordered by the indexed search key. The index directs the search to a range or block, then the DBMS searches within that block.
+
+Do not assume a sparse index can be applied to an arbitrarily unordered heap file and still locate every value. Its correctness depends on the ordering and the way page boundaries are represented.
+
+## 3. Primary, clustering and secondary index terminology
+
+Textbooks use these terms with some variation, so state the convention used in an answer.
+
+A **primary index** is commonly built on the ordering key of a data file, often the primary key. A **clustering index** is built on an ordering non-key attribute, so records with the same value are stored together. A **secondary index** provides an additional access path on an attribute that does not determine the physical order of the data file.
+
+A primary index on a unique ordering key may have one entry per data block in a sparse design. A clustering index may have one entry per distinct value or group. A secondary index is often dense because the data is not ordered by its search key. Modern DBMS products may use different names and implementations, so distinguish the conceptual rule from product-specific terminology.
+
+## 4. Indexed-sequential organisation
+
+An **indexed-sequential** file combines an ordered data file with an index. The index helps locate the starting block; records within the main file remain ordered. New records that do not fit in their target block may be placed in overflow areas and linked to the main block.
+
+Overflow chains make insertion possible without immediately rewriting the entire file, but long chains slow retrieval. Periodic reorganisation merges overflow records back into the ordered file and rebuilds or adjusts the index.
+
+## Worked example 1: Dense versus sparse
+
+A sorted data file contains 1,000 records across 50 pages. A dense index might maintain up to 1,000 record-level entries. A sparse index with one entry per page might maintain about 50 entries. The sparse index is smaller, but after finding the correct page, the DBMS must search inside it. The exact number of entries depends on whether duplicates and page separators are represented.
+
+## Worked example 2: Primary and secondary paths
+
+EMPLOYEE is physically ordered by EmployeeId. A primary sparse index on EmployeeId can point to the first key in each page. An additional secondary index on DepartmentId can locate employees in a department. Because the file is not ordered by DepartmentId, a department may have matching records across many pages; the secondary index needs to represent all matching records or page references.
+
+## Worked example 3: Overflow and reorganisation
+
+Suppose an indexed-sequential file's page for keys 200–299 is full when key 245 is inserted. The DBMS may place the new record in an overflow page and link it to the home page. Repeated inserts can create a chain. A reorganisation reads the main and overflow records, writes them in key order and updates index entries. This trades periodic maintenance for cheaper immediate inserts.
+
+## Assumptions and limitations
+
+Index terminology differs among database texts and products. Dense/sparse describes index entry coverage; primary/clustering/secondary describes the relationship between the index key and file ordering. They are different classification dimensions. A sparse index relies on ordered data. Index performance depends on selectivity, clustering, cache state and update cost.
+
+## Common mistakes
+
+- Treating dense and primary as mutually exclusive categories.
+- Assuming sparse indexes work on arbitrary unordered data.
+- Forgetting that an index adds write and storage overhead.
+- Confusing a primary index with the primary key constraint itself.
+- Ignoring overflow chains in indexed-sequential files.
+
+## Independent practice with worked answers
+
+**1.** What is the key difference between dense and sparse indexes?  
+**Answer:** Dense indexes have entries for every key occurrence/record; sparse indexes contain entries for only selected keys or blocks.
+
+**2.** Why is a sparse index normally associated with ordered data?  
+**Answer:** The index can direct the search to a range or page only when key order makes page boundaries meaningful.
+
+**3.** What is a secondary index?  
+**Answer:** An additional access path on a search key that does not define the physical ordering of the data file.
+
+**4.** Why do overflow chains hurt indexed-sequential retrieval?  
+**Answer:** The DBMS may need to follow extra linked pages after locating the home block.
+
+**5.** Why is a primary index not the same thing as a primary-key constraint?  
+**Answer:** The constraint enforces logical uniqueness and non-null identity; the index is a physical access structure that may or may not implement that constraint.
+
+## Takeaway
+
+Indexes accelerate selected access paths but consume space and add maintenance work. Understand index density, data ordering and overflow behaviour before choosing an index.

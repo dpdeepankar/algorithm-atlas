@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function DbmsCoursePage() {
   const publishedLessons = registry.lessons.filter((lesson) => lesson.status === "published");
-  const publishedQuestions = 24;
+  const publishedQuestions = 32;
   return (
     <>
       <SiteHeader />
@@ -37,7 +37,7 @@ export default function DbmsCoursePage() {
             <div>
               <Eyebrow>Learning approach</Eyebrow>
               <h2 className="principle-title">Understand the system. Trace the reasoning. Practise the answer.</h2>
-              <p className="principle-description">The course is being released in complete unit-sized milestones. Units 1–3 are published with fifteen detailed lessons and twenty-four fully worked practice questions. Later units will appear only when their theory and aligned practice are complete.</p>
+              <p className="principle-description">The course is being released in complete unit-sized milestones. Units 1–4 are published with twenty detailed lessons and thirty-two fully worked practice questions. Later units will appear only when their theory and aligned practice are complete.</p>
               <p className="principle-description"><Link href="/courses/dbms/question-bank">Unit-wise worked practice</Link></p>
             </div>
             <Database aria-hidden="true" size={30} color="var(--color-accent)" />
@@ -72,8 +72,8 @@ export default function DbmsCoursePage() {
           <SurfaceCard className="principle-card">
             <div>
               <Eyebrow>Practice</Eyebrow>
-              <h2 className="principle-title">Twenty-four questions. Complete reasoning.</h2>
-              <p className="principle-description">Attempt each question before revealing the solution. All twenty-four items currently published are original curriculum practice, not labelled as past-paper questions.</p>
+              <h2 className="principle-title">Thirty-two questions. Complete reasoning.</h2>
+              <p className="principle-description">Attempt each question before revealing the solution. All thirty-two items currently published are original curriculum practice, not labelled as past-paper questions.</p>
               <ButtonLink href="/courses/dbms/question-bank" variant="secondary">Open worked question bank</ButtonLink>
             </div>
             <FileQuestion aria-hidden="true" size={30} color="var(--color-accent)" />

@@ -1,0 +1,84 @@
+## Start with a real question
+
+A database table contains ten million customer records. A query needs one customer by identifier. The database does not normally ask the disk for one logical row at a time. It moves pages or blocks between storage and memory, then locates records inside those pages. Understanding this physical layer explains why file organisation matters.
+
+## What you will learn
+
+You will distinguish files, records, blocks and pages; understand the storage hierarchy and disk access components; reason about blocking factor and transfer cost; and explain why physical layout changes query performance without changing the logical relation.
+
+## 1. Logical rows versus physical records
+
+A **logical record** is the collection of fields representing one tuple, such as CustomerId, Name and City. A **physical record** is the stored representation of that tuple, including any format metadata. A database file is organised into storage units called **blocks** or **pages**. A page may contain several records, depending on record size and page layout.
+
+The relation defines what data means. The file organisation defines how records are arranged and located. Two databases can expose the same table and return the same rows while using very different physical layouts.
+
+## 2. Storage hierarchy and disk access
+
+A simplified hierarchy is CPU registers and caches, main memory, SSD or magnetic disk, and archival storage. Main memory is much faster than persistent storage, but is volatile. DBMS buffer managers keep frequently used pages in memory to avoid repeated I/O.
+
+For a magnetic disk, access time is often described using seek time, rotational latency and transfer time. SSDs do not have mechanical seek or rotational delay, but page reads, write amplification, queue depth and access patterns still matter. The exact cost model depends on the storage device and DBMS.
+
+A useful mental model is that a query's cost is often driven more by how many pages it must read than by how many CPU instructions it executes. This is why a sequential scan can outperform thousands of random lookups even when it reads more bytes.
+
+## 3. Blocking factor
+
+Suppose a page has B bytes available for records and each fixed-length record occupies R bytes. Ignoring slot directories and page headers, the blocking factor is:
+
+`bfr = floor(B / R)`
+
+This estimates the number of records per page. If a file contains n records and uses unspanned records, the number of data pages is approximately:
+
+`ceil(n / bfr)`
+
+Example: a 4,096-byte page stores fixed 200-byte records. The simplified blocking factor is floor(4096/200) = 20. For 10,000 records, approximately ceil(10,000/20) = 500 pages are needed. Real systems reserve space for page metadata, free-space management and row headers, so the usable value may be lower.
+
+## 4. Spanned and unspanned records
+
+With **unspanned** storage, a record must fit entirely within one page. This simplifies retrieval but can waste tail space. With **spanned** storage, a record may continue on another page, improving space use for large variable-length records but potentially requiring extra page accesses and more complex management.
+
+Variable-length records introduce another issue: updates can change record size. Slotted pages commonly store row data in a page area and maintain a slot directory that maps stable slot identifiers to record locations. This helps move records within a page without changing every reference to them.
+
+## Worked example 1: Estimate page count
+
+A file has 12,000 fixed-length records. Each page has 8,192 usable bytes and each record occupies 256 bytes. Blocking factor = floor(8192/256) = 32 records/page. Page count = ceil(12,000/32) = 375 pages. This is a lower-level storage estimate, not a promise that the DBMS will allocate exactly 375 physical sectors.
+
+## Worked example 2: Why a scan can win
+
+Assume a file has 2,000 pages and a query needs 1,000 scattered records. A heap scan reads about 2,000 pages sequentially. An unclustered index lookup might touch close to 1,000 different data pages, plus index pages, causing many random accesses. Depending on cache, clustering and device behaviour, the scan may be cheaper. Index usage is not automatically faster.
+
+## Worked example 3: Page size trade-off
+
+Larger pages can reduce the number of page reads for sequential scans and may improve throughput. They can also increase wasted space for small records, cache pollution and the amount of data moved for a small lookup. Page size is a system design trade-off, not a universal “bigger is faster” rule.
+
+## Assumptions and limitations
+
+The blocking-factor formulas assume fixed-length records and ignore page headers, slot directories, alignment, free space and compression. Cost estimates should distinguish page I/O from CPU and memory costs. SSD and cloud storage systems have different latency and queueing characteristics from rotating disks.
+
+## Common mistakes
+
+- Treating a logical tuple as if it were necessarily one disk operation.
+- Forgetting that the page header and slot directory reduce usable record space.
+- Assuming SSDs make access patterns irrelevant.
+- Claiming an index is always faster than a scan.
+- Applying fixed-record blocking formulas unchanged to variable-length rows.
+
+## Independent practice with worked answers
+
+**1.** A 4,000-byte page stores 250-byte fixed records. Estimate the blocking factor.  
+**Answer:** floor(4000/250) = 16 records per page, ignoring metadata.
+
+**2.** How many pages are needed for 1,000 records at 16 records per page?  
+**Answer:** ceil(1000/16) = 63 pages.
+
+**3.** What is the role of a buffer manager?  
+**Answer:** It caches database pages in memory and manages their loading, replacement and flushing to reduce persistent-storage I/O.
+
+**4.** Why might an unspanned record waste space?  
+**Answer:** The unused tail of a page cannot hold the part of a record that does not fit.
+
+**5.** Why might a sequential scan beat an index?  
+**Answer:** A scan performs ordered page reads, while an unclustered index can trigger many scattered data-page accesses.
+
+## Takeaway
+
+DBMS storage works in pages, not abstract rows. Record size, page layout, blocking factor, buffering and access patterns determine the physical I/O needed by a query.
