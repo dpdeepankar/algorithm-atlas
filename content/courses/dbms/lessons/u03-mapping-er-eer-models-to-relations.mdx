@@ -1,0 +1,95 @@
+## Start with a real question
+
+A conceptual ER model has CUSTOMER places ORDER, ORDER contains PRODUCT, and ORDER_LINE is identified within an order. The application team now needs tables, primary keys and foreign keys. Mapping is the process of converting the conceptual model into a relational schema without losing its meaning.
+
+## What you will learn
+
+You will map strong and weak entities, composite and multivalued attributes, 1:1, 1:N and M:N relationships, relationship attributes, and common EER subtype strategies into relational tables.
+
+## 1. Map strong entity types
+
+For each strong entity type, create a relation containing its simple attributes. Replace a composite attribute with its components when those components need independent storage or access. Choose the entity key as the relation's primary key.
+
+Example: CUSTOMER(CustomerId, GivenName, FamilyName, Email). CustomerId is the primary key. Do not create a column for a composite Name if the application must independently search or validate its parts; preserve the components.
+
+## 2. Map weak entity types
+
+Create a relation for the weak entity. Include its own simple attributes, the owner's primary key as a foreign key, and the weak entity's partial key. The primary key is usually the combination of owner key and partial key.
+
+ORDER_LINE(OrderId, LineNo, ProductId, Quantity, UnitPriceAtPurchase) uses (OrderId, LineNo) as primary key. OrderId references ORDER. ProductId references PRODUCT. The owner key is both part of the weak entity's identifier and a foreign key.
+
+## 3. Map multivalued attributes
+
+Create a separate relation containing the owner's primary key and one value of the multivalued attribute per row. The combined key commonly consists of owner key plus attribute value, if duplicates are not allowed.
+
+For CUSTOMER_PHONE(CustomerId, PhoneNumber), CustomerId references CUSTOMER. A primary key of (CustomerId, PhoneNumber) prevents duplicate numbers for one customer. If the same number can appear more than once with different labels or validity periods, include a separate identifier or additional key attributes according to the rules.
+
+## 4. Map binary relationships
+
+For a **1:N** relationship, place the primary key of the 1-side as a foreign key in the N-side relation. Put relationship attributes on the N-side when each N-side row participates in at most one such relationship.
+
+For CUSTOMER places ORDER, add CustomerId to ORDER. If every order must have a customer, make the foreign key NOT NULL.
+
+For a **1:1** relationship, place one side's key as a foreign key in the other. Prefer the side with total participation when that reduces NULLs; add UNIQUE to preserve the one-to-one rule. If both sides have total participation and the same lifecycle, merging the relations may be considered, but it is not automatic.
+
+For an **M:N** relationship, create a new relation. Include the primary keys of both participating entities as foreign keys and normally combine them into the new relation's primary key. Add relationship attributes to this relation. ORDER contains PRODUCT becomes ORDER_LINE(OrderId, ProductId, Quantity, UnitPriceAtPurchase), with a line identifier if the same product can appear more than once in an order.
+
+## 5. Map n-ary relationships
+
+For a relationship among three or more entity types, create a separate relation containing the primary keys of all participating entity types as foreign keys plus relationship attributes. Choose a primary key that follows the actual cardinality constraints. Do not automatically assume all foreign keys together are the only possible key, and do not decompose the relationship into binaries without proving equivalence.
+
+## 6. Map EER specialization
+
+Three common strategies are:
+
+1. **Superclass plus subclass relations:** create one relation for the superclass and one for each subclass. The subclass primary key is also a foreign key to the superclass. This preserves shared attributes once and supports overlapping subtypes, but retrieving a complete subtype may require joins.
+2. **Subclass-only relations:** create a relation for each subclass and repeat inherited attributes. This can work for total specialization, especially disjoint subtypes, but shared data is duplicated and changes must remain consistent.
+3. **Single relation with one type attribute:** store superclass and subtype attributes in one relation with a discriminator. This is simple for queries but may create many NULLs and requires constraints to ensure the correct columns are populated.
+
+A fourth practical variation uses one relation per concrete subtype while retaining a shared identity strategy. State the chosen assumptions and trade-offs rather than claiming one mapping is universally best.
+
+## Worked example 1: Map 1:N and M:N relationships
+
+Create CUSTOMER(CustomerId, Name), ORDER(OrderId, OrderDate, CustomerId), PRODUCT(ProductId, Description), and ORDER_LINE(OrderId, LineNo, ProductId, Quantity, UnitPriceAtPurchase). CustomerId in ORDER is a foreign key to CUSTOMER. ORDER_LINE uses (OrderId, LineNo) as primary key, OrderId references ORDER and ProductId references PRODUCT. The 1:N relationship is represented by a foreign key on the many side; the M:N relationship is represented by an associative relation.
+
+## Worked example 2: Map a weak entity and a multivalued attribute
+
+DEPENDENT is weak under EMPLOYEE and uses DependentName as a partial key. Create EMPLOYEE(EmployeeId, Name) and DEPENDENT(EmployeeId, DependentName, BirthDate), with composite primary key (EmployeeId, DependentName) and EmployeeId as a foreign key. If EMPLOYEE has multiple phone numbers, create EMPLOYEE_PHONE(EmployeeId, PhoneNumber) with a composite key. One owner can now have several dependents and phone numbers without repeating employee facts.
+
+## Worked example 3: Map a total disjoint subtype
+
+For CUSTOMER specialized totally and disjointly into INDIVIDUAL and ORGANISATION, create CUSTOMER(CustomerId, ContactEmail), INDIVIDUAL(CustomerId, DateOfBirth), and ORGANISATION(CustomerId, RegistrationNo). Each subtype CustomerId is both primary key and foreign key to CUSTOMER. This mapping preserves shared attributes once. However, foreign keys do not guarantee that every CUSTOMER has exactly one subtype row. Add an appropriate enforcement strategy, such as a deferred constraint/trigger or transactional application rule, and test it.
+
+## Assumptions and limitations
+
+Mapping rules depend on cardinality, participation, key constraints and DBMS capabilities. A conceptual total-participation rule may require more than NOT NULL and foreign keys after mapping. SQL dialects differ in support for assertions, deferred constraints and triggers. Document the chosen enforcement mechanism and test concurrent writes if the rule is important.
+
+## Common mistakes
+
+- Placing the foreign key on the 1-side of a 1:N relationship.
+- Representing M:N with a single foreign key and losing associations.
+- Omitting relationship attributes from the associative relation.
+- Forgetting the owner key in a weak entity's primary key.
+- Assuming a foreign key enforces total subtype coverage.
+- Selecting an EER mapping without considering NULLs, joins, duplication and integrity.
+
+## Independent practice with worked answers
+
+**1.** How is a 1:N relationship normally mapped?  
+**Answer:** Put the primary key of the one-side into the many-side relation as a foreign key.
+
+**2.** How is an M:N relationship mapped?  
+**Answer:** Create an associative relation with both entity keys as foreign keys and include relationship attributes.
+
+**3.** What is the primary key of a weak entity with owner key EmployeeId and partial key DependentName?  
+**Answer:** (EmployeeId, DependentName), assuming the partial key is unique within one owner.
+
+**4.** Why add UNIQUE to a foreign key in a 1:1 mapping?  
+**Answer:** A foreign key alone allows many rows to reference the same parent. UNIQUE restricts the referencing value to at most one row.
+
+**5.** What is the main trade-off of a single-table subtype mapping?  
+**Answer:** It simplifies reads but may create many NULL subtype columns and requires constraints tying the discriminator to valid subtype attributes.
+
+## Takeaway
+
+Map entities and relationships by following their keys and cardinalities. The relational schema must preserve the conceptual model's identifiers, associations, optionality and subtype rules, not merely resemble its diagram.

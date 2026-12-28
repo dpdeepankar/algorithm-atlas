@@ -1,0 +1,86 @@
+## Start with a real question
+
+Can one customer place many orders? Can an order exist without a customer? Can a department have employees but no manager? These are not drawing preferences. They are business constraints. Cardinality and participation make them explicit.
+
+## What you will learn
+
+You will interpret 1:1, 1:N and M:N relationships, distinguish maximum cardinality from minimum participation, read total and partial participation, model weak entities, and identify when a relationship has its own attributes.
+
+## 1. Cardinality ratios
+
+The **cardinality ratio** states the maximum number of relationship instances in which an entity on one side may participate relative to an entity on the other side.
+
+- **One-to-one (1:1):** each entity on either side is associated with at most one entity on the other side.
+- **One-to-many (1:N):** one entity on the first side may relate to many on the second, while each entity on the second side relates to at most one on the first.
+- **Many-to-many (M:N):** entities on both sides may relate to many entities on the other side.
+
+For CUSTOMER places ORDER, the usual rule is 1:N: one customer may place many orders, and each order belongs to one customer. For STUDENT registers COURSE, the usual rule is M:N: a student can register for many courses and a course can have many students.
+
+Maximum cardinality is not the same as minimum participation. A 1:N relationship does not tell you whether every customer must place an order.
+
+## 2. Minimum participation: total and partial
+
+**Total participation** means every entity instance must participate in at least one relationship instance. **Partial participation** means participation is optional for some entity instances.
+
+Suppose every ORDER must be placed by exactly one CUSTOMER. ORDER has total participation in PLACES, and its maximum is one customer. CUSTOMER may have partial participation because a newly registered customer may not have placed an order.
+
+A useful way to reason is to express each side as a minimum-maximum pair. For example, CUSTOMER to ORDER may be (0,N), while ORDER to CUSTOMER is (1,1). This notation avoids the common mistake of treating a maximum ratio as a complete business rule.
+
+## 3. Weak entities and identifying relationships
+
+A **weak entity type** cannot be uniquely identified by its own attributes alone. It depends on an owner entity and an identifying relationship. It has a **partial key** that distinguishes weak entities belonging to the same owner.
+
+Example: ORDER_LINE may use LineNo as a partial key. Line 1 can occur in many orders, so LineNo alone is not globally unique. The full identifier is (OrderId, LineNo). ORDER_LINE has total participation in the identifying relationship with ORDER: a line cannot exist without its owning order.
+
+Weakness is about identification and existence dependence, not about the entity being unimportant. A weak entity still has its own attributes and lifecycle rules.
+
+## 4. Relationship degree and attributes
+
+A binary relationship connects two entity types. A recursive relationship connects an entity type to itself, such as EMPLOYEE supervises EMPLOYEE. A ternary relationship connects three entity types, such as SUPPLIER supplies PART to PROJECT. Do not split a ternary relationship unless the business meaning is preserved.
+
+Relationship attributes describe the association. For example, AssignedHours belongs to EMPLOYEE assigned to PROJECT. It is not a property of an employee independent of the project.
+
+## Worked example 1: Customer and order constraints
+
+Business rules: a customer may place zero or many orders; every order must be placed by exactly one customer. The CUSTOMER participation is partial with (0,N). ORDER participation is total with (1,1). The maximum ratio is 1:N. In a relational mapping, CUSTOMER.CustomerId becomes a foreign key in ORDER and should be NOT NULL because each order requires a customer.
+
+## Worked example 2: Weak order lines
+
+An order contains one or more lines. Each line has LineNo, ProductId and Quantity. LineNo is unique only within one order. ORDER_LINE is weak with owner ORDER, partial key LineNo, and full key (OrderId, LineNo). The ORDER_LINE table uses a composite primary key and a foreign key to ORDER. Deleting an order must address its lines through a deliberate cascade/restrict policy.
+
+## Worked example 3: Distinguishing maximum from minimum
+
+A training system allows a course to have no students before registration opens, but every registration must refer to one student and one course. COURSE-to-REGISTRATION has (0,N); STUDENT-to-REGISTRATION may also be (0,N); each REGISTRATION has exactly one STUDENT and one COURSE. The overall STUDENT-COURSE association is M:N, implemented through REGISTRATION. The fact that a course currently has zero registrations does not violate the model.
+
+## Assumptions and limitations
+
+Cardinality labels are relative to a stated direction. Always write the actual rule in words before drawing the symbol. Optionality can vary across systems and business processes. A database may enforce minimum participation using NOT NULL and foreign keys for some cases, but enforcing a minimum number of child rows often requires additional transactional logic, assertions or application rules.
+
+## Common mistakes
+
+- Reading 1:N as “one customer must have at least one order.”
+- Confusing total participation with a maximum of many.
+- Giving a weak entity's partial key global uniqueness.
+- Forgetting that a weak entity's owner key participates in its full key.
+- Assuming every business minimum can be enforced by one simple foreign-key constraint.
+
+## Independent practice with worked answers
+
+**1.** A department can employ zero or many people; each employee belongs to exactly one department. State the pairs.  
+**Answer:** Department side (0,N); Employee side (1,1). The maximum ratio is 1:N and employee participation is total.
+
+**2.** A dependent is identified by EmployeeId and DependentName. What is the weak entity key?  
+**Answer:** (EmployeeId, DependentName), assuming DependentName is unique within one employee's dependents.
+
+**3.** Does M:N imply that every student must take a course?  
+**Answer:** No. M:N states maximum cardinality. Minimum participation must be specified separately.
+
+**4.** Why should ORDER_LINE have a composite key?  
+**Answer:** LineNo repeats across orders. Combining OrderId with LineNo identifies one line within its owner.
+
+**5.** Can a foreign key alone enforce that every department has at least five employees?  
+**Answer:** No. A foreign key ensures each employee's department reference is valid; it does not enforce a minimum child count.
+
+## Takeaway
+
+State maximum cardinality and minimum participation separately. Weak entities require an owner key plus a partial key, and relationship attributes belong to the association they describe.

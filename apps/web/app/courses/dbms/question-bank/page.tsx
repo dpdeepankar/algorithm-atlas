@@ -6,8 +6,8 @@ import { Eyebrow, SurfaceCard } from "@/components/ui/primitives";
 import bank from "../../../../../../content/courses/dbms/question-bank.json";
 
 export const metadata: Metadata = {
-  title: "Unit 1 Worked Practice | Database Management Systems",
-  description: "Eight original database foundations questions with complete worked solutions and targeted remediation.",
+  title: "DBMS Unit-wise Worked Practice | Database Management Systems",
+  description: "Unit-wise database questions with complete worked solutions and targeted remediation.",
 };
 
 const questionCount = bank.units.reduce((total, unit) => total + unit.questions.length, 0);
@@ -20,11 +20,11 @@ export default function DbmsQuestionBankPage() {
         <div className="container course-page">
           <Link href="/courses/dbms" className="course-back-link"><ArrowLeft aria-hidden="true" size={14} /> Back to Database Management Systems</Link>
           <section className="course-hero">
-            <Eyebrow>Worked practice / Unit 1</Eyebrow>
+            <Eyebrow>Worked practice / Unit-wise question bank</Eyebrow>
             <h1 className="course-title">Question<br />Bank</h1>
             <p className="course-description">Attempt each question before opening its solution. The worked steps explain not only the answer, but also how to recognise the concept and avoid common mistakes.</p>
             <div className="course-meta">
-              <span><BookOpenCheck aria-hidden="true" size={14} /> {bank.units.length} unit published</span>
+              <span><BookOpenCheck aria-hidden="true" size={14} /> {bank.units.length} units published</span>
               <span><FileQuestion aria-hidden="true" size={14} /> {questionCount} questions</span>
               <span>All items labelled as original curriculum practice</span>
             </div>

@@ -1,0 +1,82 @@
+## Start with a real question
+
+A payment platform stores CUSTOMER records. Some customers are INDIVIDUALs with DateOfBirth; others are ORGANISATIONs with RegistrationNo. Both share CustomerId and ContactEmail. Should every possible attribute live in one wide table, or should the model express the shared type and its subtypes? Enhanced ER (EER) modelling handles this structure.
+
+## What you will learn
+
+You will explain superclasses, subclasses, inheritance, specialization, generalization, disjoint and overlapping constraints, total and partial completeness, and the practical implications of mapping subtype hierarchies.
+
+## 1. Superclass, subclass and inheritance
+
+A **superclass** represents a general entity type with shared attributes and relationships. A **subclass** represents a more specific subset of the superclass instances. A subclass inherits the superclass identifier, attributes and applicable relationships, and adds subtype-specific properties.
+
+For CUSTOMER, INDIVIDUAL and ORGANISATION may be subclasses. CustomerId and ContactEmail are inherited. DateOfBirth belongs to INDIVIDUAL; RegistrationNo belongs to ORGANISATION. A subclass membership is not a second unrelated entity; each subtype instance is also a CUSTOMER instance.
+
+## 2. Specialization and generalization
+
+**Specialization** is a top-down process: start with a superclass and define subclasses based on distinguishing characteristics. CUSTOMER can be specialized into INDIVIDUAL and ORGANISATION.
+
+**Generalization** is a bottom-up process: identify common attributes and relationships across entity types and factor them into a shared superclass. For example, CAR and TRUCK may be generalized into VEHICLE with shared RegistrationNo and Manufacturer.
+
+Both processes produce a superclass/subclass structure. The direction describes how the model was derived, not a different inheritance mechanism.
+
+## 3. Disjoint and overlapping constraints
+
+A **disjoint** specialization means one superclass instance can belong to at most one subclass in that specialization. An **overlapping** specialization allows membership in multiple subclasses.
+
+If the business says a customer is either an individual or an organisation, the subclasses are disjoint. If a PERSON may be both an EMPLOYEE and a STUDENT, those subclasses overlap.
+
+Do not infer disjointness from the names. The business rule determines it.
+
+## 4. Total and partial completeness
+
+A **total** specialization means every superclass instance must belong to at least one of the defined subclasses. A **partial** specialization permits superclass instances that belong to none of them.
+
+If every CUSTOMER must be either INDIVIDUAL or ORGANISATION, the specialization is total. If the model currently defines only premium and standard customers while other categories may exist, it may be partial.
+
+Disjoint/overlapping and total/partial are independent dimensions. A specialization can be total and disjoint, total and overlapping, partial and disjoint, or partial and overlapping, subject to meaningful business rules.
+
+## Worked example 1: Total and disjoint customer subtypes
+
+Assume every customer is either an individual or an organisation, never both. CUSTOMER is the superclass; INDIVIDUAL and ORGANISATION are subclasses. The specialization is total and disjoint. The model must ensure every CUSTOMER has exactly one subtype membership. A relational implementation using separate subtype tables needs additional enforcement if the DBMS cannot express the cross-table completeness rule declaratively.
+
+## Worked example 2: Overlapping employee roles
+
+A person can be both a STUDENT and an EMPLOYEE. PERSON is the superclass. STUDENT adds Programme; EMPLOYEE adds PayrollId. The specialization is overlapping because one person may belong to both subclasses. It may be partial if some people are neither students nor employees. Do not duplicate shared person attributes in each subtype table.
+
+## Worked example 3: Generalize vehicle types
+
+CAR has RegistrationNo, Manufacturer, PassengerCapacity and BootVolume. TRUCK has RegistrationNo, Manufacturer, PayloadLimit and AxleCount. Generalize them into VEHICLE(RegistrationNo, Manufacturer), with CAR and TRUCK as subclasses. Shared facts move to the superclass; subtype-specific facts remain in the corresponding subclass. Decide whether a vehicle may be both types and whether every vehicle must be one of the listed subtypes.
+
+## Assumptions and limitations
+
+EER constraints describe conceptual rules. A relational DBMS may need triggers, assertions, carefully designed constraints or application transaction logic to enforce total subtype coverage and disjointness across multiple tables. A single-table design can encode a discriminator but may introduce nullable subtype columns. Choose a mapping based on integrity, query patterns and update complexity.
+
+## Common mistakes
+
+- Treating a subclass as an unrelated entity with a duplicated key.
+- Confusing specialization with generalization.
+- Treating disjoint/overlapping as the same dimension as total/partial.
+- Assuming SQL foreign keys alone enforce every subtype completeness rule.
+- Duplicating superclass attributes in each subtype table without a reason.
+
+## Independent practice with worked answers
+
+**1.** Define inheritance in EER modelling.  
+**Answer:** A subclass inherits the identifier, attributes and applicable relationships of its superclass and adds its own specialised properties.
+
+**2.** Can a specialization be total and overlapping?  
+**Answer:** Yes. Every superclass instance must belong to one or more subclasses, and some may belong to multiple subclasses.
+
+**3.** A person may be a student and an employee. Which constraint applies?  
+**Answer:** The specialization is overlapping. Whether it is total or partial depends on whether every person must have at least one of those roles.
+
+**4.** What is generalization?  
+**Answer:** A bottom-up process that identifies common properties across entity types and creates a shared superclass.
+
+**5.** Why can subtype constraints be difficult to enforce in relational tables?  
+**Answer:** Foreign keys validate references but do not automatically guarantee that every superclass row has a subtype row or that disjoint subtypes are mutually exclusive.
+
+## Takeaway
+
+EER adds inheritance and subtype constraints to ER modelling. Always state specialization direction, disjointness/overlap and total/partial completeness separately.

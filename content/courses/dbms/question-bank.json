@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and mapping has been independently verified.",
+  "methodology": "All Unit 1–3 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified.",
   "units": [
     {
       "unit": 1,
@@ -357,6 +357,180 @@
             "List the required divisor values before checking each student.",
             "Having extra courses does not disqualify a student; the requirement is to include all required courses."
           ]
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "ER Model",
+      "questions": [
+        {
+          "id": "dbms-u03-q01",
+          "origin": "curriculum-practice",
+          "topic": "Entity types, attributes and domains",
+          "marks": 8,
+          "difficulty": "Beginner",
+          "prompt": "A clinic stores information about patients, doctors and appointments. Identify three entity types, give suitable key attributes, and classify AppointmentDate, PatientName (given and family names), and PatientPhone when a patient may have several numbers.",
+          "answerSummary": "PATIENT, DOCTOR and APPOINTMENT are entity types with stable identifiers. PatientName can be composite; PatientPhone is multivalued when several values are allowed; AppointmentDate is an attribute of APPOINTMENT.",
+          "solutionSteps": [
+            "Identify PATIENT, DOCTOR and APPOINTMENT as distinguishable entity types because the system stores multiple instances of each.",
+            "Choose PatientId, DoctorId and AppointmentId as stable identifiers under the stated business rules.",
+            "Treat PatientName as composite if applications need GivenName and FamilyName independently.",
+            "Treat PatientPhone as multivalued if a patient can have multiple phone numbers; it should normally map to a separate relation.",
+            "Store AppointmentDate on APPOINTMENT because it describes a particular scheduled appointment, not a patient or doctor globally."
+          ],
+          "remediation": [
+            "Do not classify every noun as an entity without checking whether it has independent identity and lifecycle.",
+            "Place a fact on the entity or relationship it actually describes."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u03-q02",
+          "origin": "curriculum-practice",
+          "topic": "Relationship attributes and many-to-many associations",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A consultant can work on many client projects, and each project can have many consultants. The agreed hourly rate and assigned hours vary by consultant-project pair. Model the entities, relationship and attributes.",
+          "answerSummary": "CONSULTANT and PROJECT form an M:N relationship such as ASSIGNMENT. HourlyRate and AssignedHours belong to ASSIGNMENT because they depend on the pair.",
+          "solutionSteps": [
+            "Create CONSULTANT(ConsultantId, Name) and PROJECT(ProjectId, ProjectName) as entity types.",
+            "Create ASSIGNMENT between CONSULTANT and PROJECT because each consultant may work on many projects and each project may have many consultants.",
+            "Set maximum cardinality to M:N; minimum participation must be specified separately from the given requirements.",
+            "Place HourlyRate and AssignedHours on ASSIGNMENT because either value may differ for the same consultant on different projects.",
+            "When mapped, create ASSIGNMENT(ConsultantId, ProjectId, HourlyRate, AssignedHours) with both identifiers as foreign keys and usually a composite primary key."
+          ],
+          "remediation": [
+            "Do not store a project-specific rate on CONSULTANT; it would imply one rate across all projects.",
+            "M:N relationships require an associative relation in the relational mapping."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u03-q03",
+          "origin": "curriculum-practice",
+          "topic": "Cardinality and participation constraints",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A company allows a department to have zero or many employees, while every employee must belong to exactly one department. State the min-max participation on both sides, the maximum ratio and the likely relational foreign-key placement.",
+          "answerSummary": "DEPARTMENT has (0,N), EMPLOYEE has (1,1); the relationship is 1:N and DepartmentId belongs as a NOT NULL foreign key in EMPLOYEE.",
+          "solutionSteps": [
+            "A department may have no employees, so its minimum is zero; it may have many, so its maximum is N.",
+            "Every employee must belong to a department, so the employee-side pair is (1,1).",
+            "The maximum ratio is one department to many employees, or 1:N.",
+            "Map the relationship by placing DepartmentId, the key of the one-side, in EMPLOYEE, the many-side.",
+            "Because employee participation is mandatory, make the foreign key NOT NULL; the referenced department must exist."
+          ],
+          "remediation": [
+            "State min-max values in words before assigning the 1:N label.",
+            "A foreign key in the child relation enforces existence of the parent, while NOT NULL enforces a mandatory reference."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u03-q04",
+          "origin": "curriculum-practice",
+          "topic": "Weak entities and partial keys",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "An insurance policy has multiple insured assets. AssetNumber is unique only within one policy. Each insured asset cannot exist without its policy. Identify the weak entity, owner, partial key, full key and relational mapping.",
+          "answerSummary": "INSURED_ASSET is weak under POLICY. AssetNumber is its partial key; (PolicyId, AssetNumber) is the full primary key and PolicyId is also a foreign key.",
+          "solutionSteps": [
+            "Identify POLICY as the owner entity because an insured asset cannot exist independently of its policy.",
+            "Identify INSURED_ASSET as a weak entity because AssetNumber alone is not globally unique.",
+            "Treat AssetNumber as the partial key because it distinguishes assets only within one policy.",
+            "Construct the full key as (PolicyId, AssetNumber), combining the owner key and partial key.",
+            "Map INSURED_ASSET(PolicyId, AssetNumber, Description, Value), with the composite primary key and PolicyId referencing POLICY."
+          ],
+          "remediation": [
+            "A partial key is not a globally unique identifier.",
+            "The owner key participates in both identification and referential integrity."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u03-q05",
+          "origin": "curriculum-practice",
+          "topic": "ER diagram scenario validation",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A requirement states that a new customer may register before placing an order, but every order must belong to one customer. A draft ER diagram makes both sides mandatory. Identify the modelling error and correct the constraints.",
+          "answerSummary": "The customer side is optional (0,N); the order side is mandatory (1,1). The draft incorrectly requires every customer to place an order.",
+          "solutionSteps": [
+            "Translate the first sentence: a customer may exist without an order, so CUSTOMER participation is partial with minimum zero.",
+            "Translate the second sentence: every order has one customer, so ORDER participation is total with minimum one and maximum one.",
+            "A customer may place many orders, so its maximum is N.",
+            "State CUSTOMER-to-ORDER as (0,N) and ORDER-to-CUSTOMER as (1,1), giving a 1:N relationship.",
+            "Revise the diagram and test it with a newly registered customer who has no orders; that valid scenario must be representable."
+          ],
+          "remediation": [
+            "Minimum participation and maximum cardinality are separate constraints.",
+            "Use boundary scenarios to test the meaning of a diagram, not just whether the symbols look familiar."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u03-q06",
+          "origin": "curriculum-practice",
+          "topic": "Specialization and generalization constraints",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A PERSON may be an EMPLOYEE, a STUDENT, both, or neither. Explain the superclass/subclass structure and classify the specialization by overlap and completeness.",
+          "answerSummary": "PERSON is the superclass; EMPLOYEE and STUDENT are subclasses. The specialization is overlapping and partial.",
+          "solutionSteps": [
+            "Create PERSON as the superclass for shared identity and common attributes.",
+            "Create EMPLOYEE and STUDENT as subclasses that inherit the PERSON identifier and shared attributes.",
+            "Because a person may be both an employee and a student, the subclasses overlap.",
+            "Because a person may be neither, not every PERSON must belong to a listed subclass; the specialization is partial.",
+            "Keep Employee-specific and Student-specific attributes in their respective subclasses and state the business constraints explicitly."
+          ],
+          "remediation": [
+            "Disjointness/overlap and total/partial are independent dimensions.",
+            "Subclass membership does not create a second unrelated person identity."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u03-q07",
+          "origin": "curriculum-practice",
+          "topic": "Mapping 1:N and M:N relationships",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Map CUSTOMER places ORDER (one customer may place many orders; every order has one customer) and ORDER contains PRODUCT (many-to-many, with Quantity) into relations. Identify primary and foreign keys.",
+          "answerSummary": "CUSTOMER(CustomerId, ...), ORDER(OrderId, CustomerId, ...), PRODUCT(ProductId, ...), and ORDER_LINE(OrderId, ProductId, Quantity). CustomerId is a mandatory FK in ORDER; ORDER_LINE represents M:N.",
+          "solutionSteps": [
+            "Create CUSTOMER with CustomerId as primary key and PRODUCT with ProductId as primary key.",
+            "Create ORDER with OrderId as primary key and CustomerId as a NOT NULL foreign key to CUSTOMER because each order has exactly one customer.",
+            "Do not put ProductId directly in ORDER because an order can contain many products and a product can occur in many orders.",
+            "Create ORDER_LINE(OrderId, ProductId, Quantity) with both identifiers as foreign keys and (OrderId, ProductId) as a composite primary key if a product appears at most once per order.",
+            "If duplicate product lines are allowed within one order, add LineNo and use (OrderId, LineNo) as the primary key instead."
+          ],
+          "remediation": [
+            "For 1:N, put the one-side key on the many-side.",
+            "For M:N, create an associative relation and place relationship attributes there."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u03-q08",
+          "origin": "curriculum-practice",
+          "topic": "Mapping EER subtype hierarchies",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "CUSTOMER is specialized totally and disjointly into INDIVIDUAL and ORGANISATION. Propose a superclass-plus-subclass relational mapping and explain which constraints need additional enforcement.",
+          "answerSummary": "Use CUSTOMER(CustomerId, ContactEmail), INDIVIDUAL(CustomerId, DateOfBirth), ORGANISATION(CustomerId, RegistrationNo). Subtype keys are also FKs; total coverage and disjointness need additional enforcement.",
+          "solutionSteps": [
+            "Create CUSTOMER(CustomerId, ContactEmail) with CustomerId as the primary key.",
+            "Create INDIVIDUAL(CustomerId, DateOfBirth) where CustomerId is both primary key and foreign key to CUSTOMER.",
+            "Create ORGANISATION(CustomerId, RegistrationNo) with the same primary-key/foreign-key pattern.",
+            "The foreign keys ensure each subtype row refers to a valid CUSTOMER, but they do not ensure every CUSTOMER has a subtype row.",
+            "Because the specialization is total and disjoint, enforce exactly one subtype membership per customer using a suitable trigger, deferred constraint or transactional application rule, and test insert/update/delete paths."
+          ],
+          "remediation": [
+            "Do not claim ordinary foreign keys enforce total subtype coverage.",
+            "State the enforcement gap and choose a strategy supported by the target DBMS."
+          ],
+          "sourceRefs": []
         }
       ]
     }
