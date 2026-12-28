@@ -18,14 +18,14 @@ BCSL-135 is a separate two-credit lab with ten DBMS sessions and ten C++ session
 
 ## 2. Curriculum shape
 
-Preserve all 16 official unit titles and four blocks. Use approximately 69 focused lessons:
+Preserve all 16 official unit titles and four blocks. Use approximately 77 focused lessons:
 
 | Block | Units | Lessons planned | Teaching focus |
 |---|---:|---:|---|
 | 1. Introduction to DBMS | 1–4 | 20 | Architecture, relational model, relational algebra, ER/EER, storage and indexes |
 | 2. Normalisation and Database Queries | 5–9 | 23 | FDs, keys, normalization, SQL, complex queries and procedural SQL |
 | 3. Transactions, Recovery and Security | 10–12 | 15 | ACID, concurrency, recovery, security, query evaluation and optimization |
-| 4. Advanced Database Models | 13–16 | 11 | Object-oriented, warehousing/mining, NoSQL and emerging models |
+| 4. Advanced Database Models | 13–16 | 19 | Object-oriented, warehousing/mining, NoSQL and emerging models |
 
 The unit-level lesson names and prescribed topic coverage are maintained in `content/courses/dbms/syllabus-map.json`. Lesson counts are planning estimates; split or combine lessons only when this improves learning without weakening syllabus coverage.
 
@@ -56,7 +56,7 @@ The official paper catalogue contains 21 verified official PDFs from June 2016 t
 - official PDF URL,
 - verification notes.
 
-MCS-023 and MCS-207 must never be treated as interchangeable syllabi. The current core bank should prioritise MCS-207 papers and use MCS-023 questions only where a current-unit mapping is explicit. Distributed database replication/fragmentation is mapped as a Unit 16 exam-evidence extension: it is not a named syllabus subtopic, but the December 2025 MCS-207 paper explicitly tests it.
+MCS-023 and MCS-207 must never be treated as interchangeable syllabi. The current core bank should prioritise MCS-207 papers and use MCS-023 questions only where a current-unit mapping is explicit. Unit 16 includes distributed databases, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web applications, as detailed in the official 2024 eGyanKosh unit material.
 
 Learner-facing questions must be paraphrased and should change scenario details or values. Do not copy long passages from the question papers. Each derived item must retain one or more exact source references, including paper ID and question number. A source reference is not enough on its own: the question must be inspected and its syllabus mapping validated.
 
