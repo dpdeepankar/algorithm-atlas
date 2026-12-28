@@ -1,0 +1,85 @@
+## Start with a real question
+
+A registration relation may use (StudentId, CourseId) as its key. If StudentName depends only on StudentId, why should the same name be repeated for every course? First Normal Form removes repeating groups and non-atomic values from the relational design; Second Normal Form then addresses dependencies on only part of a composite candidate key.
+
+## What you will learn
+
+You will identify violations of 1NF, explain atomicity in context, test 2NF using candidate keys and functional dependencies, recognise partial dependencies, and decompose a relation while preserving the facts represented by its attributes.
+
+## 1. First Normal Form
+
+A relation is in 1NF when each attribute position contains one value from its domain and there are no repeating groups or nested relation-valued cells in the classical relational model. Atomicity is relative to the operations and meaning of the domain. A phone number stored as one string can be atomic if the application treats it as one value; storing a comma-separated list of independent phone numbers in one cell is not atomic for a design that must search, validate or update each number separately.
+
+Consider CUSTOMER(CustomerId, Name, Phones) where Phones contains values such as "555-0101, 555-0102". A 1NF design represents each phone as a separate tuple in CUSTOMER_PHONE(CustomerId, Phone), with a suitable key such as (CustomerId, Phone), or uses a separate PhoneId if duplicate numbers or history must be represented.
+
+1NF does not mean every value must be a single character or indivisible at every imaginable level. It means values are represented according to the chosen attribute domain and relational operations.
+
+## 2. Second Normal Form
+
+A relation is in 2NF if it is in 1NF and every non-prime attribute is fully functionally dependent on every candidate key. In plain language, no non-key attribute may depend on just a proper subset of a candidate key.
+
+A **partial dependency** occurs when part of a composite candidate key determines a non-prime attribute. 2NF is relevant when a candidate key has multiple attributes. A relation whose every candidate key is a single attribute cannot have a partial dependency on a proper subset of that key.
+
+## Worked example 1: remove a repeating group
+
+ORDER(OrderId, OrderDate, Items) stores several item codes in one Items cell. This makes it difficult to enforce one product reference per item or calculate item-level quantities. Replace it with ORDER(OrderId, OrderDate) and ORDER_LINE(OrderId, ProductId, Quantity). The line relation has one product per row. Its candidate key may be (OrderId, ProductId) if a product appears at most once per order; otherwise include LineNo.
+
+The decomposition preserves the order fact separately from its repeating line facts. State the business rule before choosing the key.
+
+## Worked example 2: identify a partial dependency
+
+Consider ENROLMENT(StudentId, CourseId, StudentName, CourseTitle, Grade) with candidate key (StudentId, CourseId) and dependencies:
+- StudentId -> StudentName
+- CourseId -> CourseTitle
+- (StudentId, CourseId) -> Grade
+
+StudentName depends on only StudentId, and CourseTitle depends on only CourseId. Both are proper subsets of the composite key and determine non-prime attributes. The relation is not in 2NF.
+
+Decompose into STUDENT(StudentId, StudentName), COURSE(CourseId, CourseTitle), and ENROLMENT(StudentId, CourseId, Grade). The first two relations store facts determined by their own identifiers; the third stores the relationship and its Grade.
+
+## Worked example 3: verify a 2NF design
+
+Suppose RESULT(StudentId, ExamId, Score, AttemptDate) has candidate key (StudentId, ExamId), and the only non-trivial dependency is (StudentId, ExamId) -> Score, AttemptDate. Neither StudentId nor ExamId alone determines Score or AttemptDate. The non-prime attributes depend on the whole key, so this relation satisfies 2NF, assuming it is already in 1NF and no other candidate key or dependency has been omitted.
+
+Do not conclude 2NF from a sample. The dependency set and all candidate keys matter.
+
+## 3. What 2NF does not guarantee
+
+A relation can be in 2NF and still contain transitive dependencies. For example, if EmployeeId -> DeptId and DeptId -> DeptName, then EmployeeId -> DeptName transitively. 3NF addresses a different class of dependency. Do not label every redundancy a 2NF violation.
+
+## Assumptions and limitations
+
+Normal forms are defined relative to functional dependencies and candidate keys. If the business rules are incomplete, the normal-form conclusion may be wrong. Decomposition should be checked for lossless join and dependency preservation; reaching 2NF alone does not prove either property for an arbitrary decomposition.
+
+## Common mistakes
+
+- Treating a string as non-atomic merely because it contains punctuation.
+- Treating a composite primary key as the only candidate key without checking alternatives.
+- Calling a dependency partial when its determinant is not a proper subset of a candidate key.
+- Forgetting that the dependent attribute must be non-prime for a 2NF violation.
+- Assuming a 2NF relation must also be in 3NF.
+
+## Exam answer structure
+
+State the relation, candidate keys and FDs. Check 1NF first. Identify each non-prime attribute and test whether a proper subset of any candidate key determines it. Show the violating dependency, then write the decomposed schemas with primary and foreign keys. Mention lossless join and dependency preservation as separate checks.
+
+## Independent practice with worked answers
+
+**1.** A column stores three email addresses separated by semicolons, and each address must be independently searched. What is the design issue?
+**Answer:** The column represents a repeating group rather than one atomic value for the required operations. Use a related email relation with one address per tuple.
+
+**2.** R(A,B,C) has candidate key AB and FD A -> C. Is R in 2NF if C is non-prime?
+**Answer:** No. A is a proper subset of AB and determines non-prime C, so C is partially dependent on the key.
+
+**3.** R(A,B,C) has the only candidate key A and FD A -> B,C. Can it violate 2NF through a partial dependency?
+**Answer:** No proper subset of the single-attribute key A exists, so a partial dependency on part of A is impossible.
+
+**4.** ENROL(StudentId, CourseId, Grade) has key (StudentId, CourseId) and only the dependency (StudentId, CourseId) -> Grade. Does it violate 2NF?
+**Answer:** No, assuming 1NF and no omitted dependencies. Grade depends on the whole candidate key.
+
+**5.** Does satisfying 2NF prove that a decomposition is lossless?
+**Answer:** No. Losslessness is a separate property that must be established for the proposed decomposition.
+
+## Takeaway
+
+1NF gives each attribute position one domain value. 2NF removes partial dependencies of non-prime attributes on composite candidate keys. Always identify candidate keys and functional dependencies before making a normal-form claim.
