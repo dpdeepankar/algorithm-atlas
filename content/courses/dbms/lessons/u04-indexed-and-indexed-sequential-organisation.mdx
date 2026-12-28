@@ -1,0 +1,152 @@
+## Start with a real question
+
+A customer-support query asks for the order with OrderId 740281. The table contains millions of rows. Scanning every page is wasteful when the DBMS can follow a compact lookup structure to the right data page. An **index** is an additional structure that helps find records without examining the entire data file.
+
+## What you will learn
+
+You will distinguish an index from the data file, compare dense and sparse indexes, explain primary and secondary indexes, understand indexed-sequential organisation and evaluate the read/write/storage trade-offs.
+
+## 1. What an index stores
+
+An index is an ordered or otherwise searchable structure containing search-key values and references to records or pages. The **search key** is the attribute or attribute combination used to locate rows. It does not have to be the table's primary key.
+
+For example, an index on CUSTOMER(CustomerId) may contain entries like:
+
+| CustomerId | Record or page reference |
+|---|---|
+| 1042 | Page 18, slot 3 |
+| 1043 | Page 18, slot 4 |
+| 1044 | Page 21, slot 1 |
+
+The reference is conceptual. Real DBMSs use engine-specific row identifiers, page identifiers or key values that lead to the row.
+
+An index does not normally replace the table's data. It is another structure that must be stored, cached, updated and recovered. A query may use it to locate candidate rows, then fetch the required data pages.
+
+## 2. Dense and sparse indexes
+
+A **dense index** has an index entry for every search-key value or every record, depending on the index definition. It can find an individual key precisely, but it uses more space and requires more maintenance as rows change.
+
+A **sparse index** has entries for only some search-key values, often one entry per data page or key range. It uses less space, but it relies on the data file being ordered by the search key. After finding the nearest lower index entry, the DBMS scans the relevant data page or range to locate the target.
+
+Example: if a file is sorted by EmployeeId and each page holds 100 records, a sparse index might store the first EmployeeId from each page. To find EmployeeId 5270, the index identifies the page whose key range contains 5270, then the DBMS searches within that page.
+
+A sparse index cannot safely locate arbitrary records in an unordered heap file using only one entry per page. The ordering assumption is essential.
+
+## 3. Primary, clustering and secondary indexes
+
+Terminology varies between database texts and products, so state the convention used in an answer.
+
+A **primary index** is commonly described as an index on the ordering key of a sequentially organised data file. The ordering key determines the physical sequence. In some systems, the phrase is used more broadly for an index on a primary key; do not assume those definitions are identical.
+
+A **clustering index** is built on a non-unique ordering field. Records with the same value are stored together or in adjacent ranges. For example, employees may be physically grouped by DepartmentId. One index entry can identify the start of a department's group.
+
+A **secondary index** is an additional access path on a field that does not determine the physical order of the data file. It may be built on a unique or non-unique attribute. It is often dense because the data is not ordered by that search key.
+
+If a table is physically ordered by EmployeeId, an index on DepartmentId is secondary. It can find employees in a department, but matching rows may be spread across many data pages.
+
+## 4. Indexed-sequential organisation
+
+An **indexed-sequential file** combines records stored in search-key order with an index that locates the correct page or range. It supports both sequential processing and direct access by key.
+
+The main path is:
+1. Search the index for the key or key range.
+2. Follow the page reference to the ordered data file.
+3. Search within the page.
+4. For a range query, continue through adjacent pages until the upper boundary is passed.
+
+Inserts can disrupt the dense ordered layout. A DBMS may use overflow pages for records that belong in a full data page. Too many overflow records make scans slower, so periodic reorganisation may be required.
+
+An indexed-sequential design is useful when the workload needs both ordered scans and key-based retrieval. It is less attractive when updates are highly random and constant reorganisation becomes expensive.
+
+## Worked example 1: Dense versus sparse index size
+
+A data file has 12,000 records and 120 data pages, with 100 records per page.
+
+1. A dense index with one entry per record has approximately 12,000 entries.
+2. A sparse index with one entry per data page has approximately 120 entries.
+3. The sparse index has far fewer entries, so it generally uses less space.
+4. The sparse index depends on the data pages being ordered by the indexed key.
+5. A lookup uses the sparse entry to identify a page range, then searches within that page.
+
+The entry counts are simplified. Actual index size also includes keys, pointers, page headers, fill space and possibly multiple levels.
+
+## Worked example 2: Estimate a two-stage lookup
+
+A table occupies 800 data pages. A single-level index occupies 8 pages and is itself ordered. Assume a binary search over the index pages and one data-page read after the target index entry is found.
+
+1. The index page search takes about ceil(log2(8)) = 3 comparisons at the page level under this simplified model.
+2. The target index page is read, then the relevant data page is read.
+3. The lookup may therefore need roughly two page reads if the index page is already located/cached, or more if the search crosses uncached index pages.
+4. A full scan would inspect up to 800 data pages.
+5. This comparison ignores cache state, tree levels, duplicate keys and additional row lookups.
+
+The purpose is to compare access paths, not to claim every index lookup has exactly two I/Os.
+
+## Worked example 3: Choosing a secondary index
+
+An EMPLOYEE file is ordered by EmployeeId. A report frequently requests all employees in DepartmentId 12.
+
+1. EmployeeId ordering does not group employees by DepartmentId.
+2. Without another access path, the DBMS may scan the entire file.
+3. A secondary index on DepartmentId can identify record references for value 12.
+4. If many employees match, fetching scattered data pages may still be expensive.
+5. If this query is common, a clustering or alternative physical design may help, but it may conflict with the EmployeeId ordering requirement.
+
+An index is not automatically useful for every query. Selectivity, page locality and maintenance cost matter.
+
+## 5. Index maintenance and trade-offs
+
+Indexes speed up some reads but make writes more expensive. An insert may need to add entries to every applicable index. An update to an indexed column may require removing an old entry and inserting a new one. A delete must remove or invalidate index references safely.
+
+Indexes also consume storage and buffer-pool memory. Too many indexes can slow writes, increase backup size and complicate maintenance. A query optimizer chooses whether an index is useful based on estimated cost; it may correctly choose a table scan when a large fraction of rows is required.
+
+A unique index can enforce uniqueness. A non-unique index can support repeated values. Composite indexes store a sequence of key columns, and their usefulness depends on the order of those columns and the predicates in queries. Detailed tree structures and multi-key indexing are covered in the next lesson.
+
+## Assumptions and limitations
+
+Dense/sparse and primary/clustering/secondary are textbook classifications. Commercial DBMSs may use B-trees, hash indexes, bitmap indexes, inverted indexes or engine-specific structures with different implementation details. Some systems do not expose the physical ordering assumptions implied by classic indexed-sequential files.
+
+A declared SQL primary key does not guarantee that the table is physically stored in primary-key order. A SQL index also does not guarantee that a query uses it. Inspect actual execution plans and measure representative workloads.
+
+## Common mistakes
+
+- Treating an index as the table itself rather than an additional access structure.
+- Claiming a sparse index works on unordered data without another navigation mechanism.
+- Confusing a SQL primary key constraint with a textbook primary index on an ordered file.
+- Assuming a secondary index always avoids expensive data-page reads.
+- Ignoring index maintenance during inserts, updates and deletes.
+- Assuming the optimizer must use an index whenever one exists.
+
+## Independent practice with worked answers
+
+**1. A file is ordered by RollNo and has an index on RollNo. Which classic index type is appropriate?**
+
+A primary index is the classic term for an index on the ordering key. State the textbook convention because product terminology may differ.
+
+**2. A file is ordered by EmployeeId but queried frequently by DepartmentId. What index type is DepartmentId's index?**
+
+It is a secondary index because DepartmentId does not define the file's physical ordering.
+
+**3. Why does a sparse index require an ordered data file?**
+
+Each sparse entry represents a key boundary or page range. The DBMS can find the target range only because records within the file follow the same search-key order.
+
+**4. A file has 600 pages and 60,000 records, with 100 records per page. How many entries would a one-entry-per-page sparse index contain?**
+
+Approximately 600 entries, compared with approximately 60,000 entries for a one-entry-per-record dense index.
+
+**5. Why might a query optimizer ignore an available secondary index?**
+
+If the query returns a large fraction of the table, scattered index lookups and data-page reads may cost more than a sequential scan. The optimizer compares estimated total costs.
+
+## Quick recap
+
+- An index maps search-key values to record or page references.
+- Dense indexes have many entries; sparse indexes rely on ordered data ranges.
+- Primary, clustering and secondary indexes describe different relationships between the index key and data-file order.
+- Indexed-sequential organisation combines ordered records with an index.
+- Indexes improve selected reads but add storage and write-maintenance cost.
+
+## Takeaway
+
+An index is an access path, not free speed. Understand what is ordered, how entries point to data, whether the query is selective and how much write work the index adds. That reasoning is more useful than memorising index names alone.
