@@ -70,9 +70,9 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 ### Unit 6 — active implementation
 - Branch: feat/dbms-unit-06-higher-normal-forms.
 - Base main SHA: 52dbe5392337f4f432dce07bce20813fc480a054.
-- Three unpublished lesson drafts are committed: (1) multivalued dependencies and independent multivalued facts; (2) the 4NF test, lossless MVD-based decomposition, repeated decomposition workflow and unsafe-split counterexample; (3) join dependencies, 5NF/PJNF and a spurious-tuple counterexample for an unsafe ternary split.
-- Lesson commits: c469af1b3b420a046e67d24e6591f284903dfd8d and d62f7ca6a5ac2598fc71b27106338050c62f8439.
-- Remaining sequence: other normal forms and their scope; then at least eight integrated worked questions, tests and manifest integration.
+- Four unpublished lesson drafts are committed: (1) multivalued dependencies and independent multi-valued facts; (2) 4NF and lossless MVD-based decomposition; (3) join dependencies and 5NF/PJNF with a spurious-tuple counterexample; (4) 6NF temporal fact decomposition and DKNF scope/limitations.
+- Lesson commits: c469af1b3b420a046e67d24e6591f284903dfd8d, d62f7ca6a5ac2598fc71b27106338050c62f8439 and 6420b11522bd5d300fd30b98303e5cc3990b567c.
+- Remaining: at least eight integrated worked questions, tests, manifest/module integration and content/provenance validation.
 - No Unit 6 lesson is registered in the learner-facing manifest yet. Publish only after all four lessons, at least eight worked questions, tests and integration are complete.
 
 ## Outstanding scope
