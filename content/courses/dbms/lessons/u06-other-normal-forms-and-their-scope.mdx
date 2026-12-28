@@ -1,0 +1,124 @@
+## Why there are normal forms beyond 5NF
+
+The normal forms studied so far address different sources of redundancy: functional dependencies, multivalued dependencies and join dependencies. Database theory also describes Sixth Normal Form (6NF) and Domain-Key Normal Form (DKNF). These forms are useful for understanding the limits and purpose of normalization, but they are not routine targets for every transactional schema.
+
+This lesson places the additional forms in context. The goal is to know what each definition is trying to prevent, recognise an appropriate use case, and avoid claiming that a higher normal-form label automatically makes a design better.
+
+Prerequisites: candidate keys, FDs, MVDs, join dependencies, BCNF, 4NF and 5NF.
+
+## 1. Normalization is about constraints, not table count
+
+A normal form is defined by the kinds of dependencies allowed in a relation. Decomposition is a design response when a dependency causes redundancy and can be represented safely in smaller relations.
+
+A design with many small tables is not automatically well normalized. If the decomposition loses a real association, it is incorrect. If it creates expensive joins without solving a real anomaly, it may be operationally unhelpful.
+
+Keep three questions separate:
+
+1. What dependencies hold because of the business rules?
+2. What normal form do those dependencies permit?
+3. Does a proposed decomposition preserve the legal information and the constraints that matter?
+
+## 2. Sixth Normal Form
+
+A relation is in **Sixth Normal Form (6NF)** when it has no non-trivial join dependencies; equivalently, under the classical definition, it cannot be further non-losslessly decomposed into smaller projections.
+
+6NF is especially associated with temporal database designs. A temporal relation may combine facts that change at different times. For example, an employee's department, salary and office location may each have different validity periods. If stored as one wide temporal row, a change to one fact can force the representation to split or repeat time intervals for unrelated facts.
+
+A temporal design may therefore store separate relations such as:
+
+- EMPLOYEE_DEPARTMENT(EmployeeId, DepartmentId, ValidFrom, ValidTo)
+- EMPLOYEE_SALARY(EmployeeId, Salary, ValidFrom, ValidTo)
+- EMPLOYEE_LOCATION(EmployeeId, LocationId, ValidFrom, ValidTo)
+
+Each relation records one fact with its own time interval. A query that needs a combined historical view joins them using the relevant temporal-overlap rules.
+
+Do not assume these three tables are always a correct decomposition. Their keys, interval semantics, non-overlap constraints and treatment of gaps must be specified. A join may need to align intervals rather than merely match EmployeeId.
+
+## Worked example 1: facts change at different times
+
+Suppose employee E9 has:
+
+- Department D1 from January through June, then D2 from July onward.
+- Salary 50,000 from January through March, then 55,000 from April onward.
+
+The department and salary facts have different change boundaries. A single combined temporal table may need four rows to represent the combinations of intervals:
+
+| Employee | Department | Salary | Valid interval |
+|---|---|---:|---|
+| E9 | D1 | 50,000 | Jan–Mar |
+| E9 | D1 | 55,000 | Apr–Jun |
+| E9 | D2 | 55,000 | Jul onward |
+
+The table is not necessarily wrong, but unrelated facts are repeated across interval boundaries. Separate temporal relations can store the two histories independently. Reconstructing the combined view requires interval-aware joins.
+
+The example illustrates why 6NF can be useful in temporal systems. It does not mean every ordinary employee table should be split into one fact per relation.
+
+## 3. Domain-Key Normal Form
+
+**Domain-Key Normal Form (DKNF)** is a stronger design goal: all constraints on a relation should be enforceable using only domain constraints and key constraints.
+
+A domain constraint restricts the allowed values of an attribute, such as Salary being non-negative. A key constraint requires a chosen set of attributes to uniquely identify tuples.
+
+If a relation has a business rule that cannot be expressed through domains and keys alone, it is not in DKNF under the intended constraint set. For example, a rule that a customer may have at most three active reservations is a cross-row cardinality constraint; it is not simply a domain restriction or a key.
+
+DKNF is an ideal rather than a routine normalization algorithm. Real systems often need foreign keys, checks, assertions, triggers, exclusion constraints, transaction logic or application-level enforcement. The exact enforcement mechanism depends on the database engine and the rule.
+
+## Worked example 2: classify a constraint
+
+Consider RESERVATION(CustomerId, ReservationId, Status).
+
+- ReservationId is a key: it uniquely identifies a reservation.
+- Status has a domain such as {active, cancelled, completed}.
+- The rule “a customer may have at most three active reservations” depends on counting multiple rows for one customer.
+
+The first two constraints are expressible using a key and a domain. The third is not. It requires a cross-row assertion or another concurrency-safe enforcement mechanism. A naive application check can race: two concurrent transactions may both see two active reservations and each insert a third, leaving four.
+
+This is why DKNF is difficult to achieve in practical schemas. Even a rule that looks simple may require transaction-aware enforcement beyond domains and keys.
+
+## 4. Compare the higher normal forms
+
+| Form | Main dependency or constraint focus | Typical use |
+|---|---|---|
+| 4NF | Non-trivial MVDs | Independent multi-valued facts |
+| 5NF / PJNF | Non-trivial join dependencies | Correct multiway decomposition |
+| 6NF | No non-trivial join dependencies | Fine-grained temporal facts |
+| DKNF | All constraints reducible to domains and keys | Theoretical ideal for constraint enforcement |
+
+These forms are not a ladder of automatic performance improvements. A 6NF design can require many joins. A DKNF goal may be impractical when business rules are inherently cross-row or cross-table. Select a design by correctness first, then evaluate workload and operational cost.
+
+## Worked example 3: choose the appropriate level
+
+A system stores independent employee skills and languages. The redundancy is caused by an MVD, so 4NF is the relevant test.
+
+A supplier-part-project relation is decomposable only when a specific join dependency is guaranteed by the business rules, so 5NF is relevant.
+
+A temporal history stores facts whose validity periods change independently, so 6NF may be useful.
+
+A reservation system has a cross-row maximum-active-reservations rule that cannot be represented by domains and keys alone, so DKNF is not achieved by the simple schema constraints.
+
+The correct answer names the dependency or constraint first. Do not choose a normal form merely because its number is larger.
+
+## Assumptions, edge cases and trade-offs
+
+- 6NF is commonly discussed in temporal database design, but temporal correctness also requires precise interval and transaction-time semantics.
+- A temporal join may require interval intersection and coalescing, not just an equality join on an entity identifier.
+- DKNF depends on the complete set of intended constraints. Omitting a business rule can make a schema appear to satisfy it incorrectly.
+- A database engine may support additional constraint mechanisms, but that does not change the theoretical definition of DKNF.
+- More decomposition can increase join cost, query complexity and operational coordination. Normalize to remove proven anomalies, not to maximize the number of tables.
+
+## Common mistakes
+
+- Claiming 6NF is simply “more normalized than 5NF” without explaining join dependencies.
+- Treating every temporal table as automatically requiring 6NF.
+- Joining temporal facts only on an entity key while ignoring overlapping validity intervals.
+- Assuming CHECK constraints can enforce arbitrary cross-row rules.
+- Treating DKNF as a practical step-by-step decomposition algorithm.
+- Choosing a normal form based on its number instead of the dependency and workload.
+
+## Exam answer structure
+
+Define the requested normal form. Identify the dependency or constraint class it addresses. Give a small schema example and explain the redundancy or enforcement problem. State the decomposition or constraint strategy and its assumptions. Finish with one practical trade-off and distinguish the form from the preceding normal forms.
+
+## Recap
+
+6NF removes non-trivial join dependencies and is especially useful for fact-granular temporal designs. DKNF requires all constraints to follow from domains and keys, an attractive but often impractical ideal. Higher normal forms are tools for specific dependency structures, not a contest to produce the largest number of tables.
