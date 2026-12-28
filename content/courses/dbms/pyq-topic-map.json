@@ -230,19 +230,22 @@
       "pattern": "Integrity constraints, security versus integrity, authorization and audit trails."
     },
     {
-      "id": "dbms-pyq-distributed-legacy",
-      "title": "Distributed DBMS replication and fragmentation",
-      "priority": "legacy-extension",
-      "currentSyllabusUnits": [],
+      "id": "dbms-pyq-distributed-extension",
+      "title": "Distributed DBMS fragmentation and replication",
+      "priority": "current-paper-extension",
+      "currentSyllabusUnits": [
+        16
+      ],
       "legacyEvidence": [
         "mcs023-2016-dec",
         "mcs023-2018-jun",
         "mcs023-2018-dec",
         "mcs023-2019-jun",
         "mcs023-2020-jun",
-        "mcs023-2023-jun"
+        "mcs023-2023-jun",
+        "mcs207-2025-dec"
       ],
-      "pattern": "Replication and fragmentation appeared in predecessor-code papers but are not explicit named units in the current 16-unit MCS-207 BCA_NEW syllabus. Keep as optional historical extension, not core assessed coverage."
+      "pattern": "Replication and fragmentation recur in predecessor-code papers and are explicitly asked in the December 2025 MCS-207 paper. Teach as a Unit 16 exam-evidence extension because they are not named as standalone syllabus units."
     }
   ]
 }
