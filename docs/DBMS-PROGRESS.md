@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–4 merged. Unit 5 has four unpublished lesson drafts.
+**Status:** In progress; Units 1–4 merged. Unit 5 has five unpublished lesson drafts.
 
 ## Frozen boundaries
 
@@ -17,7 +17,7 @@
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
 | Official units | 16 | 4 published | In progress |
-| Lessons | 77 | 20 published; 4 Unit 5 drafts | In progress |
+| Lessons | 77 | 20 published; 5 Unit 5 drafts | In progress |
 | Unit-wise questions | At least 128 | 32 published | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
@@ -63,10 +63,10 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 ### Unit 5 — implementation in progress
 - Branch: feat/dbms-unit-05-integrity-normalization.
 - Base main SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
-- Four unpublished lesson drafts cover integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF and 2NF.
-- Current branch head after these lesson/document commits: 704911f1ac0e9bfc8aa8ff4ee4be3f0daa85eff2.
-- Four commits ahead of main at initial inspection; no behind commits. No PR exists yet and no CI run is associated with the draft head.
-- Remaining lessons: 3NF/BCNF and lossless/dependency-preserving decomposition.
+- Five unpublished lesson drafts cover integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF and 2NF; 3NF and BCNF.
+- Latest verified lesson commit: 2d07b87de3341177afebf93d26fa654cc3297518; later commits update implementation records.
+- No PR exists yet and no CI run is associated with the draft head.
+- Remaining lesson: lossless-join and dependency-preserving decomposition.
 - Eight complete unit questions, manifest integration, tests and exact-head CI remain outstanding.
 
 ## Outstanding scope
