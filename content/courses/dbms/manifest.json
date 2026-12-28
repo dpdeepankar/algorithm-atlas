@@ -4,7 +4,7 @@
     "slug": "dbms",
     "title": "Database Management Systems",
     "description": "Learn how database systems organise, protect, query and manage information through clear theory, worked examples and deliberate practice.",
-    "version": 1,
+    "version": 2,
     "domainIds": [
       "dbms-domain-foundations"
     ]
@@ -35,6 +35,24 @@
         "Three-schema architecture and data independence",
         "Physical DBMS components and data dictionary",
         "Data models, database roles and current trends"
+      ]
+    },
+    {
+      "id": "dbms-module-02",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-02-relational-database",
+      "title": "Unit 2: Relational Database",
+      "description": "Build the relational model from domains, attributes and tuples; derive keys; enforce integrity; and solve relational algebra queries from English requirements.",
+      "sequence": 2,
+      "level": "Foundation",
+      "topicLabels": [
+        "Relations, schemas, domains, tuples and attributes",
+        "Superkeys, candidate keys, primary keys and foreign keys",
+        "Domain, key, entity and referential constraints",
+        "Union, intersection, difference and Cartesian product",
+        "Selection, projection, joins and division",
+        "Translate a request into relational algebra"
       ]
     }
   ],
@@ -129,6 +147,116 @@
       ],
       "contentPath": "courses/dbms/lessons/u01-data-models-roles-and-trends.mdx",
       "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u02-relations",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-02",
+      "slug": "relations-schemas-domains-tuples",
+      "title": "Relations, Schemas, Domains, Tuples and Attributes",
+      "summary": "Understand the mathematical relational model, relation schemas and instances, domains, tuples, degree and cardinality.",
+      "sequence": 5,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u01-data-models"
+      ],
+      "contentPath": "courses/dbms/lessons/u02-relations-schemas-domains-tuples.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u02-keys",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-02",
+      "slug": "superkeys-candidate-primary-and-foreign-keys",
+      "title": "Superkeys, Candidate Keys, Primary Keys and Foreign Keys",
+      "summary": "Derive minimal keys using uniqueness and attribute closure, then distinguish identifiers from references.",
+      "sequence": 6,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u02-relations"
+      ],
+      "contentPath": "courses/dbms/lessons/u02-superkeys-candidate-primary-foreign-keys.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u02-constraints",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-02",
+      "slug": "relational-constraints-and-violations",
+      "title": "Relational Constraints and Constraint Violations",
+      "summary": "Apply domain, key, entity and referential integrity rules to valid states and update operations.",
+      "sequence": 7,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u02-keys"
+      ],
+      "contentPath": "courses/dbms/lessons/u02-relational-constraints-and-violations.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u02-set-operations",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-02",
+      "slug": "set-operations-and-cartesian-product",
+      "title": "Union, Intersection, Difference and Cartesian Product",
+      "summary": "Compute relational set operations, test union compatibility and reason about product degree and cardinality.",
+      "sequence": 8,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u02-relations"
+      ],
+      "contentPath": "courses/dbms/lessons/u02-set-operations-and-cartesian-product.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u02-relational-operators",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-02",
+      "slug": "selection-projection-joins-and-division",
+      "title": "Selection, Projection, Joins and Division",
+      "summary": "Use core relational operators to filter tuples, select attributes, combine relations and answer universal-coverage queries.",
+      "sequence": 9,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u02-set-operations",
+        "dbms-lesson-u02-constraints"
+      ],
+      "contentPath": "courses/dbms/lessons/u02-selection-projection-joins-division.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u02-translation",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-02",
+      "slug": "translate-requests-into-relational-algebra",
+      "title": "Translate Requests into Relational Algebra",
+      "summary": "Translate English requirements into valid relational algebra expressions and verify intermediate and final schemas.",
+      "sequence": 10,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u02-relational-operators"
+      ],
+      "contentPath": "courses/dbms/lessons/u02-translating-requests-into-relational-algebra.mdx",
+      "status": "published"
     }
-  ]
+  ],
+  "version": 2
 }
