@@ -37,7 +37,7 @@ export default function DbmsCoursePage() {
             <div>
               <Eyebrow>Learning approach</Eyebrow>
               <h2 className="principle-title">Understand the system. Trace the reasoning. Practise the answer.</h2>
-              <p className="principle-description">The course is being released in complete unit-sized milestones. Units 1–4 are published with twenty detailed lessons and thirty-two fully worked practice questions. Later units will appear only when their theory and aligned practice are complete.</p>
+              <p className="principle-description">The course is being released in complete unit-sized milestones. Units 1–5 are published with twenty-six detailed lessons and forty fully worked practice questions. Later units will appear only when their theory and aligned practice are complete.</p>
               <p className="principle-description"><Link href="/courses/dbms/question-bank">Unit-wise worked practice</Link></p>
             </div>
             <Database aria-hidden="true" size={30} color="var(--color-accent)" />
