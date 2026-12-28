@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–3 implemented, Unit 3 exact-head validation pending.
+**Status:** In progress; Units 1–3 merged. Unit 4 has three unregistered lesson drafts in progress.
 
 ## Frozen boundaries
 
@@ -24,7 +24,7 @@
 | DBMS practical sessions | 10 | 0 | Not started |
 | Final audit | 1 | 0 | Not started |
 
-Counts describe repository content, not learner mastery or guaranteed exam performance.
+Counts describe repository content, not learner mastery or guaranteed exam performance. Unit 4 drafts are not published and are excluded from the lesson count.
 
 ## Milestones
 
@@ -40,22 +40,29 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Four lessons and eight curriculum-practice questions.
 - DBMS course registry, routes, search, dropdown, landing page and question-bank page added.
 - Merge SHA: `a3973cdcb7732f0b6f3e5ae2500a40788c9d4cda`.
-- No post-merge push workflow run was returned for the merge SHA; do not claim post-merge CI green.
+- No post-merge push workflow run was returned for the merge SHA.
 
 ### Unit 2 — merged
 
-- PR #145 merged on 28 December 2026 after exact-head validation.
+- PR #145 merged on 28 December 2026 after exact-head CI passed.
 - Six lessons and eight original curriculum-practice questions.
 - Total published inventory after merge: ten lessons and sixteen worked questions.
 - No PYQ-derived questions are claimed without exact question-level source verification.
 
-### Unit 3 — implementation branch
+### Unit 3 — merged
 
-- Branch: `feat/dbms-unit-03-er-eer-model`.
-- Five lessons cover entity/attribute/relationship modelling, cardinality and participation, weak entities, ER notation, EER inheritance and mapping into relations.
-- Eight original curriculum-practice questions with worked solutions and remediation.
-- Manifest, course overview, route/prerequisite tests and progress ledger updated for fifteen lessons and twenty-four questions.
-- Exact-head CI and final merge are pending.
+- PR #146 merged on 28 December 2026 after exact-head CI run `52288140751` succeeded on head `d167c8a6576b453a43db12479c495b362df5cd26`.
+- Five lessons and eight original curriculum-practice questions.
+- Exact-head gates: lint, typecheck, unit tests, production build and Playwright browser E2E all passed.
+- Merge SHA: `538d611fe312c5878efa56807b2fc1ba5fcb9670`. No push-triggered workflow run was returned for the merge SHA.
+- No PYQ-derived questions are claimed without exact question-level source verification.
+
+### Unit 4 — implementation branch
+
+- Branch: `feat/dbms-unit-04-file-organisation`, based on `538d611fe312c5878efa56807b2fc1ba5fcb9670`.
+- Three unregistered drafts cover physical records/pages/storage; heap and sequential organisation; indexed and indexed-sequential organisation.
+- Remaining lessons: hash file organisation; primary, clustering and secondary indexes, tree indexes and multi-key files.
+- Drafts are not published in the manifest and do not change course stats.
 
 ## Outstanding scope
 
