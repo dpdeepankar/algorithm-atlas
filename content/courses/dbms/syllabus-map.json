@@ -363,12 +363,28 @@
         "Spatial/GIS and temporal databases",
         "Knowledge databases and emerging model selection"
       ],
-      "priority": "medium"
+      "priority": "medium",
+      "examEvidenceExtensions": [
+        {
+          "topic": "Distributed database fragmentation and replication",
+          "sourcePaperIds": [
+            "mcs207-2025-dec",
+            "mcs023-2016-dec",
+            "mcs023-2018-jun",
+            "mcs023-2018-dec",
+            "mcs023-2019-jun",
+            "mcs023-2020-jun",
+            "mcs023-2023-jun"
+          ],
+          "classification": "current-paper extension",
+          "note": "Not named as a standalone subtopic in the official unit outline; included because the December 2025 MCS-207 paper explicitly tests it."
+        }
+      ]
     }
   ],
   "boundaryNotes": [
     "BCSL-135 is a separate 2-credit practical course combining 10 DBMS lab sessions and 10 C++ lab sessions. This MCS-207 theory course must not claim to replace the C++ lab component.",
-    "Do not silently add distributed DBMS replication/fragmentation as core MCS-207 syllabus content merely because these recur in older MCS-023 papers. Label them historical/extension material unless current official course material explicitly includes them.",
+    "Distributed DBMS replication and fragmentation are not named as standalone units in the official 16-unit map, but the December 2025 MCS-207 paper explicitly tests them. Teach them as a clearly labelled Unit 16 exam-evidence extension; do not create a seventeenth unit or displace the prescribed emerging database models.",
     "The four official blocks and all 16 unit titles must remain intact. Additional lesson granularity may expand learning but must not omit or rename official outcomes."
   ]
 }
