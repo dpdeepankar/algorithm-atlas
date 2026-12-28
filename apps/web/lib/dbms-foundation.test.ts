@@ -49,7 +49,7 @@ describe("DBMS syllabus and PYQ foundation", () => {
     }
   });
 
-  it("maps distributed database fragmentation and replication as a Unit 16 exam-evidence extension", () => {
+  it("maps distributed database fragmentation and replication to the official Unit 16 content", () => {
     const theme = topicMap.themes.find((item) => item.id === "dbms-pyq-distributed-databases");
     expect(theme?.priority).toBe("high");
     expect(theme?.currentSyllabusUnits).toContain(16);
