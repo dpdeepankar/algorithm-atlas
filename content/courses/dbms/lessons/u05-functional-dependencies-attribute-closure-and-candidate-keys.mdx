@@ -1,0 +1,108 @@
+## Start with a real question
+
+Suppose a relation stores StudentId, StudentName, DepartmentId and DepartmentName. If StudentId identifies a student and each department identifier names exactly one department, which attributes can we determine after learning StudentId? How can we prove that a proposed key is minimal? Functional dependencies and attribute closure turn those questions into a repeatable calculation.
+
+## What you will learn
+
+You will read functional dependencies, compute the closure of an attribute set, test whether a set is a superkey, identify candidate keys, and distinguish a candidate key from a minimal-looking guess. You will also learn why sample rows cannot establish a dependency.
+
+## 1. Functional dependencies as rules
+
+For a relation R, X -> Y means that in every legal instance of R, any two tuples agreeing on all attributes in X must also agree on all attributes in Y. X is the determinant; Y is functionally determined. The rule comes from the meaning of the data, not from an accidental pattern in a small sample.
+
+Example: in STUDENT(StudentId, Name, DeptId, DeptName), assume:
+- StudentId -> Name, DeptId
+- DeptId -> DeptName
+
+Then StudentId also determines DeptName by following the second rule after deriving DeptId.
+
+A dependency can have several attributes on its left side. For example, in ENROL(StudentId, CourseId, Term, Grade), (StudentId, CourseId, Term) -> Grade may hold even though no one component determines Grade alone.
+
+## 2. Attribute closure: the mental model
+
+The closure X+ is the set of every attribute that can be derived from X using a given set F of functional dependencies. Think of it as repeatedly applying rules until no new attribute can be added.
+
+A reliable algorithm is:
+1. Start with X+ = X.
+2. Find any dependency A -> B whose entire left side A is already inside X+.
+3. Add every attribute in B to X+.
+4. Repeat until a full pass adds nothing.
+5. The result is complete when no remaining dependency can expand it.
+
+Order does not change the final closure. Do not apply a dependency when only part of its left side is present.
+
+## Worked example 1: compute a closure
+
+Let R(A, B, C, D, E) and F = { A -> BC, C -> D, BD -> E }. Find A+.
+
+- Start: A+ = {A}.
+- A -> BC applies, so A+ = {A, B, C}.
+- C -> D applies, so A+ = {A, B, C, D}.
+- BD -> E now applies because both B and D are present.
+- Final: A+ = {A, B, C, D, E}.
+
+A+ contains every attribute of R, so A is a superkey.
+
+## Worked example 2: test a composite determinant
+
+Using the same F, find (B,C)+.
+
+- Start with {B,C}.
+- C -> D adds D.
+- BD -> E cannot apply because B and D are present, so it does apply and adds E.
+- No rule adds A.
+- Final: (BC)+ = {B,C,D,E}.
+
+BC is not a superkey because A is missing. This is why guessing from the number of attributes is unreliable.
+
+## Worked example 3: prove a candidate key
+
+Let R(A,B,C) with F = { A -> B, B -> A }. Attribute C never appears on a right-hand side, so every key must include C. Test AC:
+- (AC)+ starts as {A,C}.
+- A -> B adds B.
+- Closure is {A,B,C}; therefore AC is a superkey.
+- A alone cannot determine C, and C alone cannot determine A or B. Removing either attribute makes the set cease to be a superkey.
+Thus AC is a candidate key. By symmetry, BC is also a candidate key. Both are minimal superkeys.
+
+## 3. Superkey versus candidate key
+
+A **superkey** determines all attributes in the relation. A **candidate key** is a superkey with no removable attribute. Every candidate key is a superkey, but a superkey may contain unnecessary attributes. If AC is a key, then ACD is also a superkey, but it is not minimal.
+
+An attribute is **prime** if it belongs to at least one candidate key. It is non-prime otherwise. This distinction becomes essential when testing 2NF, 3NF and BCNF.
+
+## Assumptions and limitations
+
+The closure algorithm assumes the supplied dependency set captures the business rules. It does not infer truth from sample data. For large schemas, candidate-key enumeration can be exponential because many attribute subsets may need testing. Use attributes absent from all right-hand sides to narrow the search: each such attribute must occur in every candidate key.
+
+## Common mistakes
+
+- Applying X -> Y when only part of X is known.
+- Stopping after one pass even though a newly added attribute enables another dependency.
+- Calling every superkey a candidate key.
+- Inferring dependencies from a handful of rows.
+- Forgetting that an attribute absent from every RHS must be included in every key.
+
+## Exam answer structure
+
+Write the given FDs first. Show the initial closure, each dependency applied and each new attribute added. State the final closure explicitly. To prove a candidate key, show that it determines all attributes and test minimality by removing each component or using the necessary-attribute argument.
+
+## Independent practice with worked answers
+
+**1.** R(A,B,C,D), F = {A -> B, B -> C, C -> D}. Find A+.
+**Answer:** Start {A}; A -> B gives {A,B}; B -> C gives {A,B,C}; C -> D gives {A,B,C,D}. A is a superkey.
+
+**2.** R(A,B,C), F = {AB -> C}. Find A+.
+**Answer:** A+ = {A}. AB -> C cannot apply because B is missing.
+
+**3.** If X+ contains every attribute of R, what can be concluded?
+**Answer:** X is a superkey. It is a candidate key only if no proper subset of X is also a superkey.
+
+**4.** R(A,B,C), F = {A -> B, B -> A}. List candidate keys.
+**Answer:** C must be included because it is not functionally determined by any RHS. AC+ and BC+ both equal ABC. Candidate keys are AC and BC.
+
+**5.** Why does a sample table with one row per department not prove DeptId -> DeptName?
+**Answer:** A sample only shows observed values. The dependency must be guaranteed by the domain rule for all valid database states.
+
+## Takeaway
+
+Attribute closure is a proof tool. Use it to test superkeys, establish candidate keys and identify prime attributes. Show every inference; a key claim without a closure and minimality argument is only a guess.
