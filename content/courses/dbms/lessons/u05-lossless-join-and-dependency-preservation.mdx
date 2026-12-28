@@ -1,0 +1,92 @@
+## Start with a real question
+
+Splitting one relation into smaller relations can reduce redundancy, but how do we know that joining the pieces will reconstruct exactly the original information? And how do we know that important functional dependencies can still be checked without joining every table? These are two different correctness questions: lossless join and dependency preservation.
+
+## What you will learn
+
+You will test a binary decomposition for losslessness using the common-attribute criterion, distinguish losslessness from dependency preservation, understand the projection of dependencies onto decomposed schemas, and compare the goals of BCNF decomposition with 3NF synthesis.
+
+## 1. Lossless join: no information invented or lost
+
+A decomposition of R into R1 and R2 is lossless with respect to F when, for every legal relation instance satisfying F, joining the projections on their common attributes reconstructs exactly the original relation. A lossy decomposition can create spurious tuples: rows that appear after the join even though they were not present in the original relation.
+
+For a binary decomposition of R into R1 and R2, the standard FD test is:
+- Let X = R1 ∩ R2, the attributes shared by both relations.
+- The decomposition is lossless if F logically implies X -> R1, or X -> R2.
+In closure terms, compute X+ under F. If X+ contains all attributes of R1 or all attributes of R2, the decomposition is lossless.
+
+This criterion is for a binary decomposition. For decompositions into more than two relations, do not apply it independently to arbitrary pairs and assume the whole decomposition is lossless; use a valid sequence of binary lossless decompositions or a chase test.
+
+## Worked example 1: a lossless decomposition
+
+Let R(A,B,C) with F = { A -> B }. Decompose into R1(A,B) and R2(A,C).
+- Common attributes X = {A}.
+- A+ under F is {A,B}.
+- A+ contains all of R1.
+Therefore the binary decomposition is lossless. Intuitively, A identifies the B value that belongs with each A,C combination, so joining on A does not mix unrelated B values.
+
+## Worked example 2: a lossy decomposition
+
+Let R(A,B,C) have no non-trivial FDs. Decompose into R1(A,B) and R2(B,C). The common attribute is B. Since B determines neither AB nor BC, the lossless criterion fails.
+
+Consider original tuples (a1,b1,c1) and (a2,b1,c2). The projections contain (a1,b1), (a2,b1), (b1,c1), and (b1,c2). Joining on B produces four combinations, including spurious tuples (a1,b1,c2) and (a2,b1,c1). The join has invented pairings that were never present.
+
+## 2. Dependency preservation
+
+A decomposition is dependency-preserving when the original FDs can be enforced by checking the decomposed relations locally, without joining them. Formally, project F onto each component schema and take the union of those projected dependencies. The decomposition preserves dependencies when that union implies the original F.
+
+Lossless join asks whether data can be reconstructed correctly. Dependency preservation asks whether constraints can be enforced locally. A decomposition can satisfy one property and fail the other.
+
+## Worked example 3: a lossless but not dependency-preserving split
+
+Let R(A,B,C) with F = { A -> B, B -> C }. Decompose into R1(A,B) and R2(A,C).
+- The common attribute is A.
+- A+ = ABC, so the decomposition is lossless.
+- The projection onto R1 retains A -> B.
+- The projection onto R2 retains A -> C, but does not retain B -> C because B and C are not both in R2.
+The union of local projected dependencies does not imply B -> C. Enforcing that rule may require joining the relations. Thus the decomposition is lossless but not dependency-preserving.
+
+## 3. Choosing a decomposition strategy
+
+A BCNF decomposition repeatedly chooses a violating FD X -> Y where X is not a superkey and splits the relation, commonly into X ∪ Y and the remaining attributes plus X. This produces lossless binary steps under the decomposition rule, but dependency preservation is not guaranteed.
+
+A 3NF synthesis starts from a minimal cover, creates a relation for each dependency's determinant and dependent attributes, removes contained schemas, and ensures a candidate key is represented. It is designed to provide a lossless, dependency-preserving 3NF result. It may retain some redundancy that BCNF would remove.
+
+Do not claim that either method is automatically best for every workload. Consider which constraints must be enforced locally, update patterns, query joins and the cost of controlled redundancy.
+
+## Assumptions and limitations
+
+The binary lossless criterion assumes the stated functional dependencies are the constraints of interest. Multivalued dependencies require additional theory, especially for 4NF. A decomposition that is mathematically correct can still need indexes, constraints or application changes to perform well operationally.
+
+## Common mistakes
+
+- Treating lossless join and dependency preservation as synonyms.
+- Joining on any common attribute and assuming the result is lossless.
+- Applying the binary criterion directly to an arbitrary multiway decomposition.
+- Assuming a dependency remains locally enforceable just because its attributes still exist somewhere.
+- Claiming BCNF always preserves dependencies.
+
+## Exam answer structure
+
+Write R, F, R1 and R2. Find the common attributes X. Compute X+ and compare it with each component to prove or reject losslessness. Then project relevant dependencies onto each component and check whether their union implies every original FD. State the two conclusions separately.
+
+## Independent practice with worked answers
+
+**1.** R(A,B,C), F = {A -> B}. Decompose into AB and AC. Is it lossless?
+**Answer:** Yes. The common attribute is A and A+ contains AB, so the binary criterion is satisfied.
+
+**2.** R(A,B,C) has no non-trivial FDs. Decompose into AB and BC. Is the decomposition guaranteed lossless?
+**Answer:** No. The common attribute B determines neither component. Tuples sharing B can cross-combine and create spurious tuples.
+
+**3.** What does dependency preservation guarantee?
+**Answer:** The original FDs can be implied by the union of dependencies projected onto the component schemas, so they can be enforced locally without joining the components.
+
+**4.** Can a decomposition be lossless but fail dependency preservation?
+**Answer:** Yes. The A->B, B->C example decomposed into AB and AC is lossless because A determines AB, but B->C is not locally preserved.
+
+**5.** Why might a designer choose 3NF over BCNF?
+**Answer:** 3NF synthesis can preserve dependencies while producing a lossless decomposition. BCNF may remove more redundancy but can make some dependencies require joins to enforce.
+
+## Takeaway
+
+Prove two things separately: lossless join prevents spurious tuples and information loss; dependency preservation keeps constraints locally enforceable. A normal-form label alone proves neither property for every proposed decomposition.
