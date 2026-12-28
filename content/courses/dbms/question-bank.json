@@ -178,6 +178,187 @@
           ]
         }
       ]
+    },
+    {
+      "unit": 2,
+      "title": "Relational Database",
+      "questions": [
+        {
+          "id": "dbms-u02-q01",
+          "origin": "curriculum-practice",
+          "topic": "Relation degree and cardinality",
+          "marks": 5,
+          "difficulty": "Beginner",
+          "prompt": "A relation ENROLMENT has attributes StudentId, CourseId, Term and Grade, and currently stores 240 tuples. State its degree and cardinality, and explain whether sorting the rows changes either measure.",
+          "sourceRefs": [],
+          "answerSummary": "Degree is 4 and cardinality is 240. Sorting changes neither because tuple order is not part of the relational model.",
+          "solutionSteps": [
+            "Count the attributes: StudentId, CourseId, Term and Grade, so degree is 4.",
+            "Count the tuples in the current instance: 240, so cardinality is 240.",
+            "Degree describes the schema's number of attributes; cardinality describes the instance's number of tuples.",
+            "Relational tuples have no inherent order.",
+            "Sorting changes only the display order, not the schema or set of tuples."
+          ],
+          "remediation": [
+            "Do not swap degree and cardinality.",
+            "Distinguish a relational instance from a user-interface sort order."
+          ]
+        },
+        {
+          "id": "dbms-u02-q02",
+          "origin": "curriculum-practice",
+          "topic": "Candidate key derivation by closure",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "For R(A,B,C,D), the functional dependencies are A → B, B → C and C → D. Find every candidate key and show the closure reasoning.",
+          "sourceRefs": [],
+          "answerSummary": "A+ = ABCD, and A must be present in every key because it never appears on a dependency's right side. The only candidate key is A.",
+          "solutionSteps": [
+            "A does not appear on the right side of any listed dependency, so no other attributes can derive A; every key must contain A.",
+            "Start A+ = {A}.",
+            "Apply A → B to obtain {A,B}.",
+            "Apply B → C to obtain {A,B,C}.",
+            "Apply C → D to obtain {A,B,C,D}; therefore A is a superkey.",
+            "A has no proper non-empty subset, so it is minimal and is a candidate key.",
+            "Any superset containing A is a superkey but is not minimal.",
+            "Therefore the only candidate key is {A}."
+          ],
+          "remediation": [
+            "Show the closure one dependency at a time.",
+            "Use the right-hand-side test to justify attributes that must occur in every candidate key."
+          ]
+        },
+        {
+          "id": "dbms-u02-q03",
+          "origin": "curriculum-practice",
+          "topic": "Superkey versus candidate key",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "In CUSTOMER(CustomerId, Email, Name), assume CustomerId and Email are each guaranteed unique. Classify {CustomerId}, {Email}, and {CustomerId, Name}.",
+          "sourceRefs": [],
+          "answerSummary": "CustomerId and Email are candidate keys. CustomerId plus Name is a superkey but not minimal, so it is not a candidate key.",
+          "solutionSteps": [
+            "CustomerId uniquely identifies each customer by the stated rule, so {CustomerId} is a superkey.",
+            "Its only proper subset is the empty set, which cannot identify a customer; therefore it is minimal.",
+            "Email is also guaranteed unique, so {Email} is a second candidate key.",
+            "{CustomerId, Name} is unique because it contains CustomerId.",
+            "It is not minimal because removing Name leaves the superkey {CustomerId}."
+          ],
+          "remediation": [
+            "Candidate key means minimal superkey, not simply unique.",
+            "Use the stated business rule rather than sample values."
+          ]
+        },
+        {
+          "id": "dbms-u02-q04",
+          "origin": "curriculum-practice",
+          "topic": "Referential integrity and update violations",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "CUSTOMER has keys 10 and 20. ORDER contains (501,10) and (502,20), where ORDER.CustomerId references CUSTOMER.CustomerId. Classify the result of inserting (503,30), deleting customer 10 under RESTRICT, and changing order 502 to customer 30.",
+          "sourceRefs": [],
+          "answerSummary": "The insert and update to customer 30 violate referential integrity; deleting customer 10 is rejected under RESTRICT because order 501 still references it.",
+          "solutionSteps": [
+            "The referenced key values currently available are 10 and 20.",
+            "Inserting order 503 with CustomerId 30 creates a reference to a non-existent parent and must be rejected.",
+            "Deleting customer 10 would leave order 501 orphaned.",
+            "RESTRICT prevents that parent deletion while a referencing child exists.",
+            "Updating order 502 to CustomerId 30 also creates an invalid reference and must be rejected.",
+            "If customer 30 were inserted first, the order reference could then be valid."
+          ],
+          "remediation": [
+            "Name the parent and child relations before evaluating the operation.",
+            "Do not confuse a primary-key uniqueness failure with a foreign-key reference failure."
+          ]
+        },
+        {
+          "id": "dbms-u02-q05",
+          "origin": "curriculum-practice",
+          "topic": "Set operations and union compatibility",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "R contains tuples (1,'A') and (2,'B'); S contains (2,'B') and (3,'C'). Compute R ∪ S, R ∩ S and R − S. State the compatibility condition.",
+          "sourceRefs": [],
+          "answerSummary": "Union has three tuples, intersection has (2,'B'), and R − S has (1,'A'). Corresponding attributes must have compatible domains and matching degree.",
+          "solutionSteps": [
+            "R and S each have degree 2, and their corresponding attribute domains are compatible, so the operations are valid.",
+            "Union combines tuples from both sets and removes duplicates: {(1,'A'),(2,'B'),(3,'C')}.",
+            "Intersection keeps tuples present in both: {(2,'B')}.",
+            "Difference R − S keeps tuples in R that are absent from S: {(1,'A')}.",
+            "Difference is directional; S − R would instead contain {(3,'C')}."
+          ],
+          "remediation": [
+            "Check union compatibility before computing the result.",
+            "Do not include the shared tuple twice in a set-theoretic union."
+          ]
+        },
+        {
+          "id": "dbms-u02-q06",
+          "origin": "curriculum-practice",
+          "topic": "Cartesian product size",
+          "marks": 5,
+          "difficulty": "Beginner",
+          "prompt": "Relation A has 12 tuples and degree 2. Relation B has 5 tuples and degree 3. Find the degree and cardinality of A × B, assuming distinct attribute names and no duplicate resulting tuples.",
+          "sourceRefs": [],
+          "answerSummary": "The product has degree 5 and cardinality 60.",
+          "solutionSteps": [
+            "Cartesian product pairs every tuple of A with every tuple of B.",
+            "Each output tuple contains all attributes from both inputs, so degree is 2 + 3 = 5.",
+            "For each of the 12 tuples in A, five pairings are produced.",
+            "Cardinality is 12 × 5 = 60.",
+            "The stated no-duplicate assumption makes the set cardinality exactly 60."
+          ],
+          "remediation": [
+            "Add degrees and multiply cardinalities.",
+            "If attribute names overlap, rename attributes to avoid ambiguity."
+          ]
+        },
+        {
+          "id": "dbms-u02-q07",
+          "origin": "curriculum-practice",
+          "topic": "Relational algebra query",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Given EMPLOYEE(Eid, Name, DeptId, Salary) and DEPARTMENT(DeptId, DeptName, City), write relational algebra to return names of employees earning more than 60000 who work in Pune departments. Explain the operation order.",
+          "sourceRefs": [],
+          "answerSummary": "Project Name after joining employees with Pune departments and selecting Salary > 60000; the join uses DeptId.",
+          "solutionSteps": [
+            "Select departments in Pune: σ City='Pune'(DEPARTMENT).",
+            "Select employees earning more than 60000: σ Salary>60000(EMPLOYEE).",
+            "Join the two selected relations on equal DeptId values.",
+            "The explicit join predicate prevents unrelated employee-department pairings.",
+            "Project Name from the joined result.",
+            "If employee names are not unique, include Eid in the projection to preserve identity.",
+            "The output degree is one when only Name is projected."
+          ],
+          "remediation": [
+            "Write the join predicate explicitly.",
+            "Project only after preserving the attributes needed for joins and filtering."
+          ]
+        },
+        {
+          "id": "dbms-u02-q08",
+          "origin": "curriculum-practice",
+          "topic": "Relational division",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "TAKES(StudentId, CourseId) contains (1,A),(1,B),(2,A),(3,A),(3,B),(3,C). REQUIRED(CourseId) contains A and B. Compute TAKES ÷ REQUIRED and explain the meaning.",
+          "sourceRefs": [],
+          "answerSummary": "The result is StudentId {1,3}, because students 1 and 3 have every course in REQUIRED.",
+          "solutionSteps": [
+            "Read division as finding StudentId values paired with every CourseId in REQUIRED.",
+            "Student 1 has A and B, so it satisfies the universal condition.",
+            "Student 2 has A but lacks B, so it does not qualify.",
+            "Student 3 has A and B (and also C), so it qualifies.",
+            "The result schema contains the dividend attributes not present in the divisor: StudentId.",
+            "Therefore TAKES ÷ REQUIRED = {(1),(3)}."
+          ],
+          "remediation": [
+            "List the required divisor values before checking each student.",
+            "Having extra courses does not disqualify a student; the requirement is to include all required courses."
+          ]
+        }
+      ]
     }
   ]
 }
