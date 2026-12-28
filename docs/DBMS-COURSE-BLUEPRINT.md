@@ -56,7 +56,7 @@ The official paper catalogue contains 21 verified official PDFs from June 2016 t
 - official PDF URL,
 - verification notes.
 
-MCS-023 and MCS-207 must never be treated as interchangeable syllabi. The current core bank should prioritise MCS-207 papers and use MCS-023 questions only where a current-unit mapping is explicit. Distributed database replication/fragmentation is tagged as legacy extension because it is not a named unit in the current MCS-207 syllabus.
+MCS-023 and MCS-207 must never be treated as interchangeable syllabi. The current core bank should prioritise MCS-207 papers and use MCS-023 questions only where a current-unit mapping is explicit. Distributed database replication/fragmentation is mapped as a Unit 16 exam-evidence extension: it is not a named syllabus subtopic, but the December 2025 MCS-207 paper explicitly tests it.
 
 Learner-facing questions must be paraphrased and should change scenario details or values. Do not copy long passages from the question papers. Each derived item must retain one or more exact source references, including paper ID and question number. A source reference is not enough on its own: the question must be inspected and its syllabus mapping validated.
 
