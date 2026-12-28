@@ -26,11 +26,12 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("maps all Unit 1 planned topics to the four published lessons", () => {
     expect(manifest.modules[0].topicLabels).toHaveLength(4);
-    expect(manifest.lessons.map((lesson) => lesson.sequence)).toEqual([1, 2, 3, 4]);
-    expect(manifest.lessons[0].prerequisiteLessonIds).toEqual([]);
-    expect(manifest.lessons[1].prerequisiteLessonIds).toContain(manifest.lessons[0].id);
-    expect(manifest.lessons[2].prerequisiteLessonIds).toContain(manifest.lessons[1].id);
-    expect(manifest.lessons[3].prerequisiteLessonIds).toContain(manifest.lessons[2].id);
+    const unitOneLessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-01");
+    expect(unitOneLessons.map((lesson) => lesson.sequence)).toEqual([1, 2, 3, 4]);
+    expect(unitOneLessons[0].prerequisiteLessonIds).toEqual([]);
+    expect(unitOneLessons[1].prerequisiteLessonIds).toContain(unitOneLessons[0].id);
+    expect(unitOneLessons[2].prerequisiteLessonIds).toContain(unitOneLessons[1].id);
+    expect(unitOneLessons[3].prerequisiteLessonIds).toContain(unitOneLessons[2].id);
   });
 
   it("requires beginner-first teaching, three worked examples and five solved practice checks", () => {
