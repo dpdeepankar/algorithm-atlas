@@ -18,12 +18,12 @@ BCSL-135 is a separate two-credit lab with ten DBMS sessions and ten C++ session
 
 ## 2. Curriculum shape
 
-Preserve all 16 official unit titles and four blocks. Use approximately 59 focused lessons:
+Preserve all 16 official unit titles and four blocks. Use approximately 69 focused lessons:
 
 | Block | Units | Lessons planned | Teaching focus |
 |---|---:|---:|---|
-| 1. Introduction to DBMS | 1–4 | 18 | Architecture, relational model, relational algebra, ER/EER, storage and indexes |
-| 2. Normalisation and Database Queries | 5–9 | 22 | FDs, keys, normalization, SQL, complex queries and procedural SQL |
+| 1. Introduction to DBMS | 1–4 | 20 | Architecture, relational model, relational algebra, ER/EER, storage and indexes |
+| 2. Normalisation and Database Queries | 5–9 | 23 | FDs, keys, normalization, SQL, complex queries and procedural SQL |
 | 3. Transactions, Recovery and Security | 10–12 | 15 | ACID, concurrency, recovery, security, query evaluation and optimization |
 | 4. Advanced Database Models | 13–16 | 11 | Object-oriented, warehousing/mining, NoSQL and emerging models |
 
