@@ -77,8 +77,9 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Added dedicated Unit 6 Vitest coverage for lesson/route/prerequisite completeness, topic coverage through 6NF/DKNF, eight-question solution structure and institution-neutrality. Updated the existing DBMS registry inventory assertion and course overview totals.
 - Exact-head pull_request workflow run #618 (52355411786) failed at lint before later gates ran. Root cause: Next.js ESLint rule `@next/next/no-assign-module-variable` rejected a test-local variable named `module` in `apps/web/lib/dbms-unit-06.test.ts` (line 13). Renamed it to `unitModule`; no test was removed or weakened.
 - Corrective commit: 410b90d5ad3fc75b36d83860e68a737c6e17c624. The follow-up exact-head pull_request workflow run #619 (52365483116), associated with branch commit `fffdc49d37894f119635ec1ca846133acc63fc74`, passed lint, typecheck, unit tests, production build and Playwright browser E2E.
-- Run #619 did not include dedicated automated accessibility or responsive viewport checks; those acceptance items remain outstanding and must not be inferred from desktop Chromium E2E.
-- Remaining: obtain explicit accessibility and responsive validation evidence for the DBMS course routes, then merge.
+- Added `.github/e2e/dbms-accessibility-responsive.spec.cjs` with semantic-main/heading and keyboard-focus smoke checks plus 390px viewport overflow checks for the DBMS course and Unit 6 lesson routes (commit `215bed485fec16fbd5014d55773237ca184111d2`).
+- The new accessibility/responsive spec still requires exact-head CI execution; these are targeted smoke checks, not a claim of a complete WCAG audit.
+- Remaining: obtain exact-head CI for the new spec, review any failures, then merge.
 - Unit 6 is registered in the PR branch manifest but remains unpublished on `main` until PR #149 passes exact-head CI and is merged.
 
 ## Outstanding scope
