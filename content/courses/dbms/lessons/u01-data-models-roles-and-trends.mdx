@@ -1,0 +1,208 @@
+## Start with a real question
+
+A library, a social network, a bank and a product catalogue all store information. But their information is shaped differently. A bank needs strong relationships and controlled transactions. A social network needs to represent connections between people. A product catalogue may contain documents with different attributes for different product types.
+
+A **data model** is a way to describe how data is structured, related and constrained. Choosing a model is choosing how the system represents the facts it needs to manage.
+
+## What you will learn
+
+You will compare the hierarchical, network, relational, object-oriented, object-relational and non-relational families; identify the responsibilities of common database roles; and explain current trends without assuming that newer always means better.
+
+## 1. What a data model describes
+
+A data model gives a language for describing:
+- the kinds of things stored;
+- the properties of those things;
+- the relationships between them;
+- the rules that valid data must follow;
+- and, in some models, the operations used to access the data.
+
+A model is not the same as a specific product. The relational model is a set of ideas about relations, tuples, attributes and constraints. PostgreSQL, Oracle Database and MySQL are products that implement relational capabilities, with different features and behaviours.
+
+## 2. Major data model families
+
+### Hierarchical model
+
+The hierarchical model organises records in a tree. A parent can have multiple children, while each child typically has one parent in the basic model. It works naturally for strict hierarchies, such as an organisation chart or a parts structure. It becomes awkward when a record needs several independent parents or relationships that do not fit a tree.
+
+### Network model
+
+The network model represents records connected through more general links. It can represent many-to-many relationships more directly than a simple tree, but applications often navigate through explicit access paths. This can make data access tightly coupled to the structure and navigation logic.
+
+### Relational model
+
+The relational model organises data into relations, commonly represented as tables. A relation has attributes (columns) and tuples (rows). Keys identify rows, and constraints express rules. SQL is the dominant language used with relational DBMS products.
+
+The relational model separates the logical request from the physical access path. An application can ask for rows that satisfy a condition without specifying the exact disk location of each row.
+
+### Object-oriented and object-relational models
+
+An object-oriented database stores objects and may support object identity, complex types, methods and inheritance. It can be useful when applications work heavily with complex object structures, but it can introduce coupling between application object design and database representation.
+
+An object-relational DBMS extends a relational foundation with selected object-oriented features such as complex types, structured values or references. It aims to combine relational querying with richer data structures.
+
+### Non-relational families
+
+“ NoSQL” is an umbrella term for several data-model families rather than one single model.
+
+- **Key-value:** stores a value under a key. Useful for simple lookups, caching and session data.
+- **Document:** stores flexible documents, often JSON-like. Useful when records have varying attributes and are commonly retrieved as whole documents.
+- **Column-family:** groups data by row keys and column families. Useful for large distributed workloads with known access patterns.
+- **Graph:** represents nodes and relationships explicitly. Useful for traversing connected data such as social, network or recommendation relationships.
+
+These models trade different forms of flexibility, query power, consistency, operational complexity and scalability. Later units study them in depth.
+
+## 3. Compare models by workload
+
+| Model | Natural structure | Example fit | Main caution |
+|---|---|---|---|
+| Hierarchical | Tree | Strict parent-child records | Awkward for many-to-many links |
+| Network | Linked records | Highly connected navigational data | Access paths can couple applications to structure |
+| Relational | Tables and constraints | Orders, finance, inventory | Complex joins and distributed scaling need careful design |
+| Object-oriented | Persistent objects | Complex object-rich applications | Object model and storage can become tightly coupled |
+| Key-value | Key to value | Cache, session lookup | Limited query by value unless extra structures exist |
+| Document | Self-contained documents | Variable product profiles | Duplication and cross-document consistency need design |
+| Column-family | Rows and column groups | Large distributed access patterns | Query design is driven by known access patterns |
+| Graph | Nodes and edges | Relationship traversal | Not every analytical query is best expressed as graph traversal |
+
+The right question is not “Which model is most modern?” It is “Which model fits the data, access patterns, correctness rules, scale and operational skills?”
+
+## Worked example 1: A strict organisation chart
+
+A company stores each employee under one manager, and each manager can supervise many employees.
+
+1. The relationship is naturally parent-to-children.
+2. A hierarchical model can represent the reporting tree directly.
+3. If employees can report to several managers for different projects, the basic tree becomes awkward.
+4. A relational model can represent the relationship in an Employee table with manager references, or in a separate reporting relation.
+
+The model should reflect the actual relationship rules, not just the first diagram someone draws.
+
+## Worked example 2: A shopping catalogue
+
+A store sells books, phones and clothing. Books have authors and page counts; phones have memory and screen size; clothing has size and fabric.
+
+1. A rigid table with every possible attribute may contain many irrelevant or empty columns.
+2. A document model can store each product as a structured document with attributes relevant to that product.
+3. A relational model can also represent the catalogue using common Product data and separate subtype tables.
+4. If the store needs strict foreign keys and many cross-category reports, the relational design may be more suitable.
+5. If product documents are retrieved as whole records and attributes vary frequently, document storage may be attractive.
+
+Flexibility does not eliminate design. The team must still validate required fields and prevent incompatible values.
+
+## Worked example 3: A social connection query
+
+A platform needs to find friends-of-friends for a user.
+
+1. Each person is a node.
+2. A friendship is an edge connecting two nodes.
+3. Finding people two connections away is a graph traversal.
+4. A graph database represents nodes and edges directly, which can make this kind of traversal natural.
+5. A relational design can also store users and friendships in tables, but repeated multi-hop traversal may require more complex joins.
+
+A graph model is compelling when relationship traversal is central. It is not automatically the best choice for ordinary account balances or simple product lookups.
+
+## 4. People and responsibilities around a database
+
+A database environment involves several roles.
+
+**Database Administrator (DBA):** operates the database, controls privileges, plans backups and recovery, monitors performance and manages capacity, availability and maintenance.
+
+**Data architect or database designer:** translates business requirements into entities, relationships, keys, constraints and a logical model. The designer asks what the data means and what rules must always hold.
+
+**Application developer:** writes application code and queries that read or change data. Developers should use safe parameterised queries, respect transaction boundaries and avoid bypassing integrity rules.
+
+**Database operator or platform engineer:** manages the infrastructure around database services, such as deployment automation, monitoring, networking, patch orchestration and service reliability. In some organisations these responsibilities overlap with the DBA.
+
+**End user:** uses an application or reporting interface to perform business tasks. Users may be operational, analytical or specialised.
+
+**Data analyst or scientist:** queries and analyses data to answer questions. They need to understand data definitions, quality, lineage and limitations.
+
+One person may perform several roles in a small organisation. In a large organisation, responsibilities are separated to improve control and accountability.
+
+## 5. Current database trends
+
+### Managed cloud databases
+
+A managed database service automates some operational tasks such as provisioning, patching, backups or failover. It reduces undifferentiated infrastructure work, but customers still need to configure identity, networking, retention, workload limits, monitoring and recovery objectives.
+
+### Distributed databases
+
+A distributed database stores or replicates data across multiple machines or locations. This can improve scale and availability, but introduces network delay, partial failure, replication lag and consistency choices. Distributed does not mean failure-proof.
+
+### In-memory and analytical systems
+
+In-memory databases keep important data in memory to reduce access latency. Analytical systems optimise for scans and aggregations over large datasets, often using columnar storage. They may complement rather than replace an operational database.
+
+### Streaming and event-driven data
+
+Some systems process continuous streams of events rather than only querying stored records. The database may be combined with a message broker, stream processor and analytical store. Event time, ordering, replay and duplicate handling become important.
+
+### Multi-model and specialised databases
+
+Some products support more than one data representation. Specialised systems focus on graph traversal, time-series measurements, geospatial queries or vector similarity. Specialisation can help when the workload genuinely needs it, but every additional data system adds operational and integration cost.
+
+## 6. How to choose responsibly
+
+Use a short decision sequence:
+
+1. Identify the data and its relationships.
+2. List the most important read and write patterns.
+3. State correctness and consistency requirements.
+4. Estimate data size, growth, latency and availability needs.
+5. Check which queries must be supported.
+6. Evaluate operational skills, security controls and cost.
+7. Test the design with realistic data and failure scenarios.
+
+Do not choose a database because a conference talk called it the future. A familiar relational database is often the simplest and strongest option for structured business transactions. A specialised database earns its place when a measured workload benefits from it.
+
+## Assumptions and limitations
+
+Model labels are broad. Products often combine features from multiple families, and vendor terminology can differ. A product described as multi-model may still have limitations in transactions, query semantics or indexing across models.
+
+A data model also does not determine the whole architecture. Deployment topology, replication, backup, identity, network design and application behaviour matter just as much.
+
+## Common mistakes
+
+- Assuming NoSQL means “no structure” or “no SQL language.”
+- Treating all NoSQL databases as interchangeable.
+- Choosing a model based only on scalability claims.
+- Assuming a managed database removes customer responsibility.
+- Confusing a database product with the underlying data model.
+- Believing one person or team always owns every database responsibility.
+
+## Independent practice with worked answers
+
+**1. Which model naturally represents a strict parent-child tree?**
+
+The hierarchical model. Each child normally has one parent in the basic tree structure.
+
+**2. Why is a relational model a natural fit for order and payment records?**
+
+It provides structured relations, keys, constraints and mature transaction support. These help represent business entities and protect consistency across related updates.
+
+**3. A system frequently traverses multi-hop relationships between people. Which model may fit well?**
+
+A graph model, because it represents nodes and edges directly and supports relationship traversal. A relational design may still work, but the query and performance trade-offs should be tested.
+
+**4. Does a document database remove the need for validation?**
+
+No. Flexible structure does not guarantee correct data. Applications or database constraints must validate required fields, types and business rules.
+
+**5. Name two customer responsibilities that remain when using a managed cloud database.**
+
+The customer still configures identity and access, and must validate backup/recovery requirements. Monitoring workload performance, network controls and data retention also remain important.
+
+## Quick recap
+
+- A data model describes structure, relationships and constraints.
+- Hierarchical and network models use navigational structures.
+- Relational databases organise data into relations and constraints.
+- Object-oriented and object-relational models support richer structures.
+- NoSQL includes key-value, document, column-family and graph families.
+- Database roles include DBA, designer, developer, operator and user.
+- Cloud, distributed, in-memory and specialised systems solve different problems.
+
+## Takeaway
+
+There is no universally best database model. Start from the facts, relationships, queries, correctness rules and operational constraints. Then select the simplest model that satisfies them.
