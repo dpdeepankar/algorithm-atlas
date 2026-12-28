@@ -70,9 +70,11 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 ### Unit 6 — active implementation
 - Branch: feat/dbms-unit-06-higher-normal-forms.
 - Base main SHA: 52dbe5392337f4f432dce07bce20813fc480a054.
-- Four unpublished lesson drafts are committed: (1) multivalued dependencies and independent multi-valued facts; (2) 4NF and lossless MVD-based decomposition; (3) join dependencies and 5NF/PJNF with a spurious-tuple counterexample; (4) 6NF temporal fact decomposition and DKNF scope/limitations.
-- Lesson commits: c469af1b3b420a046e67d24e6591f284903dfd8d, d62f7ca6a5ac2598fc71b27106338050c62f8439 and 6420b11522bd5d300fd30b98303e5cc3990b567c.
-- Remaining: at least eight integrated worked questions, tests, manifest/module integration and content/provenance validation.
+- Four complete lesson drafts are committed: multivalued dependencies; 4NF decomposition; join dependencies and 5NF; 6NF and DKNF scope. Each contains three worked examples, assumptions, common mistakes and an exam-answer structure.
+- Eight original curriculum-practice questions with worked solutions and remediation are added to the question bank; no PYQ provenance is claimed.
+- Manifest now registers Unit 6 and four sequential lesson routes (planned sequence 27–30). The course overview on the branch reflects 30 lessons and 48 questions.
+- Lesson commits: c469af1b3b420a046e67d24e6591f284903dfd8d, d62f7ca6a5ac2598fc71b27106338050c62f8439 and 6420b11522bd5d300fd30b98303e5cc3990b567c. Question-bank, manifest and overview commits are also on the branch.
+- Remaining: dedicated Unit 6 regression tests, full content/provenance validation, exact-head CI and merge.
 - No Unit 6 lesson is registered in the learner-facing manifest yet. Publish only after all four lessons, at least eight worked questions, tests and integration are complete.
 
 ## Outstanding scope
