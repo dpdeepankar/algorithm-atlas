@@ -90,3 +90,43 @@ For a 5-mark question, define domain, key, entity and referential integrity with
 ## Recap
 
 Constraints turn business rules into enforceable invariants. Domain rules validate values, key rules prevent duplicate identifiers, entity integrity protects primary keys, and referential integrity protects relationships.
+
+
+## Worked example 2: choose a safe delete action
+
+A department has employees, and EMPLOYEE.DeptId references DEPARTMENT.DeptId. If deleting a department must never delete employee records, RESTRICT is appropriate. If the business rule says employees cannot exist without a department but a department closure must reassign them, the application should perform a controlled reassignment before deletion. CASCADE would delete employees and is therefore dangerous for this requirement.
+
+## Worked example 3: NULL and CHECK
+
+Suppose Quantity is mandatory and must be positive. CHECK (Quantity > 0) expresses the range rule, but NULL is not an ordinary false comparison in SQL. Define Quantity INTEGER NOT NULL CHECK (Quantity > 0). The NOT NULL constraint closes the gap left by three-valued logic.
+
+## Assumptions and limitations
+
+Exact timing of constraint checks and NULL behaviour for UNIQUE constraints can vary by SQL dialect and deferrability settings. For an exam answer, explain the conceptual rule first and state implementation-specific details only when the question names an engine.
+
+## Common mistakes
+
+- Using CASCADE without considering downstream data loss.
+- Assuming CHECK alone rejects NULL.
+- Assuming every foreign key must be unique.
+- Confusing entity integrity with referential integrity.
+
+## Exam answer structure
+
+Classify each constraint, state the invariant, show the offending value or reference, then describe the expected DBMS response. Include a parent-child example for referential integrity.
+
+## Independent practice with worked answers
+
+**1.** Duplicate primary key? **Answer:** key constraint violation.
+
+**2.** NULL primary key? **Answer:** entity-integrity violation.
+
+**3.** Order references missing customer? **Answer:** referential-integrity violation.
+
+**4.** Negative amount when Amount >= 0 is required? **Answer:** domain/CHECK violation.
+
+**5.** What does SET NULL require? **Answer:** the child foreign-key column must permit NULL and the resulting state must satisfy all other constraints.
+
+## Takeaway
+
+A valid database state is one in which every declared invariant holds after the operation.
