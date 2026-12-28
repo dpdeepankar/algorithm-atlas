@@ -76,3 +76,43 @@ Both SELECT statements must return the same number of columns with compatible ty
 ## Exam answer method
 
 For each operation, state the definition, input compatibility requirement, and a small computed result. For a product, show the complete row-pairing table and calculate degree and cardinality. For a compound expression, label each intermediate relation before moving to the next operator.
+
+
+## Worked example 2: compute a product and then filter it
+
+Let ROOM(RoomId, Capacity) contain (R1,20) and (R2,40), and EVENT(EventId, RequiredSeats) contain (E1,15),(E2,30),(E3,50). ROOM × EVENT has 2×3 = 6 tuples and degree 4. Selecting Capacity >= RequiredSeats keeps (R1,E1), (R2,E1) and (R2,E2). The product creates all possible pairs; selection removes pairs that do not satisfy the condition.
+
+## Worked example 3: difference is directional
+
+Let REGISTERED = {A,B,C,D} and PAID = {A,C}. REGISTERED − PAID = {B,D}, the people registered but unpaid. PAID − REGISTERED is empty if PAID is a subset of REGISTERED. Reversing the operands changes the business question, so write the intended direction in words before applying the symbol.
+
+## Assumptions and limitations
+
+Set operations require compatible relation schemas. SQL may require explicit casts when corresponding result columns have different but convertible types. The mathematical product can grow rapidly; in a real query, avoid producing a large Cartesian product when a join predicate is intended.
+
+## Common mistakes
+
+- Multiplying degrees instead of adding them.
+- Adding cardinalities instead of multiplying them for a product.
+- Treating difference as commutative.
+- Ignoring duplicate elimination under set semantics.
+
+## Exam answer structure
+
+State compatibility, compute the tuples, and report degree/cardinality. For a product, show the pairings. For difference, state which operand supplies the retained tuples.
+
+## Independent practice with worked answers
+
+**1.** Degree 3 and 4, cardinalities 7 and 9: product degree? **Answer:** 7.
+
+**2.** Product cardinality? **Answer:** 63, assuming no duplicate pair tuples.
+
+**3.** Is R − S equal to S − R? **Answer:** not generally.
+
+**4.** What must match for union? **Answer:** degree and compatible corresponding domains.
+
+**5.** Why does UNION differ from UNION ALL? **Answer:** UNION removes duplicate result tuples; UNION ALL retains them.
+
+## Takeaway
+
+Set operations combine compatible relations; Cartesian product enumerates every pair and should be filtered when a relationship is intended.
