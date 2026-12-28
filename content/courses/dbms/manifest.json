@@ -103,7 +103,9 @@
         "1NF, partial dependencies and 2NF",
         "3NF, BCNF and prime attributes",
         "Lossless join and dependency preservation"
-      ]
+      ],
+      "slug": "unit-05-integrity-functional-dependencies-and-normalization",
+      "level": "Core"
     }
   ],
   "lessons": [
