@@ -93,3 +93,43 @@ Define superkey, candidate key and primary key in order. Give a small example wi
 ## Practice
 
 For R(A,B,C) with A → B and B → C, find all candidate keys. Answer: A+ = ABC, so {A} is a candidate key. A must be present in every key because it never appears on a right-hand side. No other minimal key exists.
+
+
+## Worked example 2: two candidate keys
+
+Suppose PERSON(NationalId, PassportNo, FullName, BirthDate) has business rules that NationalId is unique and PassportNo is unique for every stored person. Both singleton sets are candidate keys. {NationalId, FullName} is a superkey but not minimal because NationalId alone is enough. The designer chooses NationalId as the primary key and PassportNo becomes an alternate key. The choice should consider stability, privacy, width and integration needs, not just uniqueness.
+
+## Worked example 3: a composite candidate key
+
+For REGISTRATION(StudentId, CourseId, Term, Grade), suppose a student may register for the same course once per term. The set {StudentId, CourseId, Term} is a candidate key if no proper subset is guaranteed unique. StudentId alone is not unique because a student takes multiple courses; StudentId plus CourseId is not unique across terms; CourseId plus Term is not unique because many students take the same course.
+
+## Assumptions and limitations
+
+Key claims depend on business rules. A small sample that happens to contain unique email addresses does not establish a key. If email can be shared by family members or is optional, it may not be a valid candidate key. Functional dependencies express guaranteed relationships, not patterns observed in current rows.
+
+## Common mistakes
+
+- Failing to test minimality.
+- Listing only one candidate key when several exist.
+- Treating a foreign key as necessarily unique.
+- Forgetting that a composite key is a set of attributes, not a concatenated string by default.
+
+## Exam answer structure
+
+Define superkey and candidate key, demonstrate minimality, identify the chosen primary key and explain alternate keys. For closure problems, show the closure trace and explain why omitted attributes cannot be derived.
+
+## Independent practice with worked answers
+
+**1.** If AB is a superkey and A is also a superkey, is AB a candidate key? **Answer:** no, because it is not minimal.
+
+**2.** Can a relation have two candidate keys? **Answer:** yes; the designer selects one as primary.
+
+**3.** Can many orders reference one customer? **Answer:** yes; a foreign key need not be unique on the child side.
+
+**4.** What must be true of a primary key? **Answer:** unique and non-null for every tuple.
+
+**5.** Why is a sample insufficient to prove a key? **Answer:** uniqueness must hold for every valid future state under the business rules.
+
+## Takeaway
+
+Candidate keys are minimal guaranteed identifiers; foreign keys preserve valid references between relations.
