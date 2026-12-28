@@ -11,7 +11,8 @@
         3,
         2
       ],
-      "legacyEvidence": [
+      "pattern": "Scenario to entities, attributes, relationships, cardinality, keys, ER diagram and relational tables.",
+      "evidencePaperIds": [
         "mcs023-2016-jun",
         "mcs023-2016-dec",
         "mcs023-2017-jun",
@@ -21,8 +22,7 @@
         "mcs207-2024-jun",
         "mcs207-2024-dec",
         "mcs207-2025-jun"
-      ],
-      "pattern": "Scenario to entities, attributes, relationships, cardinality, keys, ER diagram and relational tables."
+      ]
     },
     {
       "id": "dbms-pyq-relational-algebra",
@@ -31,15 +31,15 @@
       "currentSyllabusUnits": [
         2
       ],
-      "legacyEvidence": [
+      "pattern": "Definitions, key identification, integrity violations, set operations, selection, projection, product, joins and division.",
+      "evidencePaperIds": [
         "mcs023-2016-dec",
         "mcs023-2017-jun",
         "mcs023-2020-dec",
         "mcs023-2022-jun",
         "mcs207-2025-jun",
         "mcs207-2026-jun"
-      ],
-      "pattern": "Definitions, key identification, integrity violations, set operations, selection, projection, product, joins and division."
+      ]
     },
     {
       "id": "dbms-pyq-normalization",
@@ -49,7 +49,8 @@
         5,
         6
       ],
-      "legacyEvidence": [
+      "pattern": "FD validation and closure, candidate keys, 1NF/2NF/3NF/BCNF, MVD/4NF, decomposition and anomalies.",
+      "evidencePaperIds": [
         "mcs023-2016-dec",
         "mcs023-2017-jun",
         "mcs023-2017-dec",
@@ -68,8 +69,7 @@
         "mcs207-2025-jun",
         "mcs207-2025-dec",
         "mcs207-2026-jun"
-      ],
-      "pattern": "FD validation and closure, candidate keys, 1NF/2NF/3NF/BCNF, MVD/4NF, decomposition and anomalies."
+      ]
     },
     {
       "id": "dbms-pyq-sql",
@@ -80,7 +80,8 @@
         8,
         9
       ],
-      "legacyEvidence": [
+      "pattern": "Write queries from schemas and English requirements; explain SQL commands, joins, grouping, views and procedural features.",
+      "evidencePaperIds": [
         "mcs023-2016-jun",
         "mcs023-2017-jun",
         "mcs023-2019-jun",
@@ -90,8 +91,7 @@
         "mcs207-2024-dec",
         "mcs207-2025-jun",
         "mcs207-2025-dec"
-      ],
-      "pattern": "Write queries from schemas and English requirements; explain SQL commands, joins, grouping, views and procedural features."
+      ]
     },
     {
       "id": "dbms-pyq-transactions",
@@ -100,7 +100,8 @@
       "currentSyllabusUnits": [
         10
       ],
-      "legacyEvidence": [
+      "pattern": "ACID, concurrent anomalies, schedule traces, precedence graphs, locks, 2PL, deadlocks and concurrency-control methods.",
+      "evidencePaperIds": [
         "mcs023-2016-jun",
         "mcs023-2017-dec",
         "mcs023-2019-jun",
@@ -114,8 +115,7 @@
         "mcs207-2024-jun",
         "mcs207-2025-jun",
         "mcs207-2026-jun"
-      ],
-      "pattern": "ACID, concurrent anomalies, schedule traces, precedence graphs, locks, 2PL, deadlocks and concurrency-control methods."
+      ]
     },
     {
       "id": "dbms-pyq-recovery",
@@ -124,7 +124,8 @@
       "currentSyllabusUnits": [
         11
       ],
-      "legacyEvidence": [
+      "pattern": "Log records, undo/redo, backward/forward recovery, checkpoints and concurrent recovery.",
+      "evidencePaperIds": [
         "mcs023-2016-jun",
         "mcs023-2017-dec",
         "mcs023-2018-jun",
@@ -134,8 +135,7 @@
         "mcs207-2025-jun",
         "mcs207-2025-dec",
         "mcs207-2026-jun"
-      ],
-      "pattern": "Log records, undo/redo, backward/forward recovery, checkpoints and concurrent recovery."
+      ]
     },
     {
       "id": "dbms-pyq-file-index",
@@ -144,7 +144,8 @@
       "currentSyllabusUnits": [
         4
       ],
-      "legacyEvidence": [
+      "pattern": "Sequential, indexed, hashed and heap files; primary, clustering and secondary indexes; B-tree versus BST.",
+      "evidencePaperIds": [
         "mcs023-2016-dec",
         "mcs023-2018-dec",
         "mcs023-2019-dec",
@@ -156,8 +157,7 @@
         "mcs207-2024-jun",
         "mcs207-2025-jun",
         "mcs207-2026-jun"
-      ],
-      "pattern": "Sequential, indexed, hashed and heap files; primary, clustering and secondary indexes; B-tree versus BST."
+      ]
     },
     {
       "id": "dbms-pyq-architecture",
@@ -166,7 +166,8 @@
       "currentSyllabusUnits": [
         1
       ],
-      "legacyEvidence": [
+      "pattern": "Three-schema architecture, logical/physical data independence, database manager and physical DBMS components.",
+      "evidencePaperIds": [
         "mcs023-2018-jun",
         "mcs023-2020-jun",
         "mcs023-2021-jun",
@@ -175,8 +176,7 @@
         "mcs207-2024-jun",
         "mcs207-2025-dec",
         "mcs207-2026-jun"
-      ],
-      "pattern": "Three-schema architecture, logical/physical data independence, database manager and physical DBMS components."
+      ]
     },
     {
       "id": "dbms-pyq-query-processing",
@@ -185,12 +185,12 @@
       "currentSyllabusUnits": [
         12
       ],
-      "legacyEvidence": [
+      "pattern": "Processing stages, relational algebra rewrites, query cost and plan selection.",
+      "evidencePaperIds": [
         "mcs023-2018-jun",
         "mcs023-2023-jun",
         "mcs207-2024-jun"
-      ],
-      "pattern": "Processing stages, relational algebra rewrites, query cost and plan selection."
+      ]
     },
     {
       "id": "dbms-pyq-advanced-models",
@@ -202,15 +202,15 @@
         15,
         16
       ],
-      "legacyEvidence": [
+      "pattern": "Object-based versus record-based models, warehouse schemas and ETL, data mining/KDD, document NoSQL, multimedia/GIS/knowledge models.",
+      "evidencePaperIds": [
         "mcs023-2023-dec",
         "mcs207-2024-jun",
         "mcs207-2024-dec",
         "mcs207-2025-jun",
         "mcs207-2025-dec",
         "mcs207-2026-jun"
-      ],
-      "pattern": "Object-based versus record-based models, warehouse schemas and ETL, data mining/KDD, document NoSQL, multimedia/GIS/knowledge models."
+      ]
     },
     {
       "id": "dbms-pyq-security",
@@ -220,23 +220,23 @@
         5,
         11
       ],
-      "legacyEvidence": [
+      "pattern": "Integrity constraints, security versus integrity, authorization and audit trails.",
+      "evidencePaperIds": [
         "mcs023-2018-dec",
         "mcs023-2020-jun",
         "mcs023-2021-jun",
         "mcs023-2022-dec",
         "mcs023-2023-dec"
-      ],
-      "pattern": "Integrity constraints, security versus integrity, authorization and audit trails."
+      ]
     },
     {
-      "id": "dbms-pyq-distributed-extension",
-      "title": "Distributed DBMS fragmentation and replication",
-      "priority": "current-paper-extension",
+      "id": "dbms-pyq-distributed-databases",
+      "title": "Distributed databases, fragmentation and replication",
+      "priority": "high",
       "currentSyllabusUnits": [
         16
       ],
-      "legacyEvidence": [
+      "evidencePaperIds": [
         "mcs023-2016-dec",
         "mcs023-2018-jun",
         "mcs023-2018-dec",
@@ -245,7 +245,7 @@
         "mcs023-2023-jun",
         "mcs207-2025-dec"
       ],
-      "pattern": "Replication and fragmentation recur in predecessor-code papers and are explicitly asked in the December 2025 MCS-207 paper. Teach as a Unit 16 exam-evidence extension because they are not named as standalone syllabus units."
+      "pattern": "The official Unit 16 study material includes distributed DBMS, fragmentation, replication and distributed query processing. December 2025 MCS-207 explicitly asks about fragmentation and replication."
     }
   ]
 }
