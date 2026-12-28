@@ -1,0 +1,145 @@
+## Start with a precise picture
+
+A relational database stores information in relations. A relation is commonly displayed as a table, but the mathematical idea is more precise than a spreadsheet: each row represents a tuple, each column represents an attribute, and every attribute draws values from a defined domain.
+
+Consider a small library:
+
+| MemberId | MemberName | City |
+|---:|---|---|
+| 17 | Asha | Pune |
+| 24 | Kabir | Jaipur |
+| 31 | Mira | Pune |
+
+This display is useful, but the relational model adds rules about meaning, valid values, keys and relationships.
+
+## Vocabulary before notation
+
+- **Domain:** the permitted set of values for an attribute, such as positive integers for MemberId.
+- **Attribute:** a named property, such as City.
+- **Tuple:** one record, such as (17, Asha, Pune).
+- **Relation:** a set of tuples sharing the same attributes.
+- **Relation schema:** the relation name and its attribute definitions, such as MEMBER(MemberId, MemberName, City).
+- **Relation instance:** the tuples present at a particular moment.
+- **Degree:** number of attributes. MEMBER has degree 3.
+- **Cardinality:** number of tuples. The displayed instance has cardinality 3.
+
+A schema describes structure. An instance is the current data. Inserting a member changes cardinality, not degree.
+
+## 1. Domains and attributes
+
+A domain is not merely a SQL data type. It expresses the values that make sense for an attribute. A database may use INTEGER for both Age and AccountBalance, but their business domains differ: age may be constrained to a realistic non-negative range, while balance may permit negative values for an overdraft account.
+
+For every attribute, ask:
+1. What does the value mean?
+2. Which values are valid?
+3. Is the value atomic for the operations this model supports?
+4. Can two different real-world facts accidentally be stored in the same field?
+
+A phone-number domain is usually text, not an integer: leading zeroes and a plus sign are meaningful, and arithmetic on phone numbers makes no sense.
+
+## 2. Relation schemas and instances
+
+Write a schema as R(A1, A2, ..., An). The relation name is R and the attributes are A1 through An. Each attribute has a domain. A tuple assigns exactly one value to each attribute, subject to the model's null and constraint rules.
+
+The classical relational model treats a relation as a set:
+- duplicate tuples are not allowed;
+- tuple order has no meaning;
+- attribute order has no logical meaning;
+- each tuple has one value per attribute under the basic first-normal-form model.
+
+SQL tables often differ from this mathematical ideal because SQL commonly permits duplicate rows unless constraints prevent them, and SQL query results have no guaranteed order without ORDER BY.
+
+**Exam trap:** never claim that a SQL query returns rows in insertion order. Relational results are unordered unless an explicit ordering is requested.
+
+## 3. Worked example: read the structure
+
+Given ENROLMENT(StudentId, CourseCode, Grade):
+
+| StudentId | CourseCode | Grade |
+|---:|---|---|
+| 17 | DB1 | A |
+| 17 | OS1 | B |
+| 24 | DB1 | A |
+
+- Degree = 3 attributes.
+- Cardinality = 3 tuples.
+- StudentId has the student-identifier domain.
+- CourseCode has the course-code domain.
+- Grade has a controlled grade domain.
+- (17, DB1, A) is one tuple.
+
+StudentId alone cannot identify a row because student 17 appears twice. The pair (StudentId, CourseCode) is a plausible identifier, but we must justify it from the business rule: a student may enrol in a course only once.
+
+## 4. Why null needs care
+
+A missing or unknown value is not automatically zero, an empty string or false. SQL NULL represents missing/unknown information and interacts with three-valued logic. For example, City = NULL is not the correct test; use IS NULL. Comparisons involving NULL generally evaluate to UNKNOWN, not TRUE or FALSE.
+
+Avoid NULL when a clear domain value or separate relation expresses the fact better. Too many nullable columns can hide several different meanings: unknown, not applicable, not yet supplied, or deliberately withheld.
+
+## 5. Common mistakes and edge cases
+
+- Confusing degree with cardinality.
+- Treating a relation as an ordered list.
+- Assuming a data type fully captures a business domain.
+- Assuming every SQL table automatically behaves as a mathematical set.
+- Treating NULL as an ordinary value.
+- Assuming a column is a key merely because current sample values happen to be unique.
+
+## 6. Exam answer structure
+
+For a 5-mark answer, define relation, tuple, attribute and domain; show one small schema; distinguish degree and cardinality with values. For an 8-mark answer, add schema versus instance, relational properties and the SQL-versus-relational-model distinction.
+
+## Check your understanding
+
+1. A table has six columns and 120 rows. State its degree and cardinality.
+2. Why should an ISBN-like identifier normally be stored as text?
+3. Does the current uniqueness of Email in ten sample rows prove Email is a candidate key?
+4. Why is ORDER BY required when a report needs alphabetical output?
+
+**Answers:** 1. Degree 6, cardinality 120. 2. It is an identifier, not a quantity; formatting and leading zeroes may matter. 3. No. Uniqueness must be guaranteed by the intended constraints for all valid states. 4. Relational results have no inherent order; the query must request one.
+
+
+## Worked example 2: test whether a displayed table is a valid relation
+
+A SHIPPING table contains OrderId, ProductId, Quantity and ShipDate. One row contains Quantity = -3. The table may have the correct shape, but the row violates the intended Quantity domain if quantities must be positive. A relation is not defined only by column headings: valid states must also obey the declared domains and constraints.
+
+A second row repeats exactly the same four values as an earlier row. Under mathematical set semantics, the duplicate tuple is not a second member of the relation. A SQL table can still contain duplicate rows if no key or uniqueness constraint prevents them. This is one reason to distinguish the relational model from a particular SQL implementation.
+
+## Worked example 3: schema versus instance
+
+At 09:00, COURSE(CourseId, Title) contains two tuples. At 10:00, an administrator inserts a third course. The relation schema remains COURSE(CourseId, Title); the instance changes from two tuples to three. If the administrator adds Credits as a new attribute, the schema changes as well. This distinction matters when describing database evolution and data independence.
+
+## Assumptions and limitations
+
+The examples use the classical relational model with atomic attribute values and set semantics. SQL adds implementation details such as bag results, NULL, types and dialect-specific constraints. A table-shaped screen is not proof that its underlying data satisfies relational rules.
+
+## Common mistakes
+
+- Counting a heading as a tuple.
+- Calling a relation's number of columns its cardinality.
+- Treating a SQL result without ORDER BY as sorted.
+- Assuming all numeric columns share the same business meaning.
+
+## Exam answer structure
+
+Define relation, tuple, attribute and domain. Then distinguish schema from instance and calculate degree/cardinality from a small example. Mention the SQL distinction only after the mathematical definition is clear.
+
+## Quick recap
+
+A relation schema defines attributes and their domains; an instance is a set of tuples. Degree counts attributes and cardinality counts tuples. Relational order is not meaningful unless a presentation layer requests it.
+
+## Independent practice with worked answers
+
+**1.** A relation has five attributes and 42 tuples. **Answer:** degree 5, cardinality 42.
+
+**2.** Why is a date better represented by a date domain than arbitrary text? **Answer:** date values support valid calendar checks, comparison and date arithmetic without ambiguous formatting.
+
+**3.** Does adding a row change degree? **Answer:** no; it changes cardinality only.
+
+**4.** Why can a SQL query return duplicates? **Answer:** SQL commonly uses bag semantics; SELECT DISTINCT is needed when duplicate elimination is required.
+
+**5.** What does NULL mean? **Answer:** missing or unknown information, not zero or an ordinary value; use IS NULL to test it.
+
+## Takeaway
+
+Reason from meaning and constraints, not just the table's appearance.

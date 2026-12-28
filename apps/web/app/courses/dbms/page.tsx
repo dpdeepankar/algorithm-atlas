@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 export default function DbmsCoursePage() {
   const publishedLessons = registry.lessons.filter((lesson) => lesson.status === "published");
+  const publishedQuestions = 16;
   return (
     <>
       <SiteHeader />
@@ -26,7 +27,7 @@ export default function DbmsCoursePage() {
             <div className="course-meta">
               <span><Database aria-hidden="true" size={14} /> 16-unit curriculum</span>
               <span><BookOpen aria-hidden="true" size={14} /> {publishedLessons.length} lessons published</span>
-              <span><FileQuestion aria-hidden="true" size={14} /> 8 worked Unit 1 questions</span>
+              <span><FileQuestion aria-hidden="true" size={14} /> {publishedQuestions} worked questions</span>
             </div>
           </section>
 
@@ -36,7 +37,7 @@ export default function DbmsCoursePage() {
             <div>
               <Eyebrow>Learning approach</Eyebrow>
               <h2 className="principle-title">Understand the system. Trace the reasoning. Practise the answer.</h2>
-              <p className="principle-description">The course is being released in complete unit-sized milestones. The currently published material covers Unit 1 with four detailed lessons and eight fully worked practice questions. Later units will appear only when their theory and aligned practice are complete.</p>
+              <p className="principle-description">The course is being released in complete unit-sized milestones. Units 1 and 2 are published with ten detailed lessons and sixteen fully worked practice questions. Later units will appear only when their theory and aligned practice are complete.</p>
               <p className="principle-description"><Link href="/courses/dbms/question-bank">Unit-wise worked practice</Link></p>
             </div>
             <Database aria-hidden="true" size={30} color="var(--color-accent)" />
@@ -44,8 +45,8 @@ export default function DbmsCoursePage() {
 
           <section className="course-curriculum" aria-labelledby="curriculum-title">
             <Eyebrow>Published curriculum</Eyebrow>
-            <h2 id="curriculum-title" className="course-section-title">Unit 1: Database Management System – An Introduction</h2>
-            <p className="course-description">Start with the need for managed data, then move from the three-schema architecture to the internal DBMS components and the data-model choices used in real systems.</p>
+            <h2 id="curriculum-title" className="course-section-title">Published units</h2>
+            <p className="course-description">Follow the published units in sequence. Each module links its completed lessons and topic coverage.</p>
             <div className="module-list">
               {registry.modules.map((module, index) => (
                 <SurfaceCard className="module-card" key={module.id}>
@@ -71,9 +72,9 @@ export default function DbmsCoursePage() {
           <SurfaceCard className="principle-card">
             <div>
               <Eyebrow>Practice</Eyebrow>
-              <h2 className="principle-title">Eight questions. Complete reasoning.</h2>
-              <p className="principle-description">Attempt each question before revealing the solution. Every item in this first release is original curriculum practice, not labelled as a past-paper question.</p>
-              <ButtonLink href="/courses/dbms/question-bank" variant="secondary">Open Unit 1 question bank</ButtonLink>
+              <h2 className="principle-title">Sixteen questions. Complete reasoning.</h2>
+              <p className="principle-description">Attempt each question before revealing the solution. All sixteen items currently published are original curriculum practice, not labelled as past-paper questions.</p>
+              <ButtonLink href="/courses/dbms/question-bank" variant="secondary">Open worked question bank</ButtonLink>
             </div>
             <FileQuestion aria-hidden="true" size={30} color="var(--color-accent)" />
           </SurfaceCard>

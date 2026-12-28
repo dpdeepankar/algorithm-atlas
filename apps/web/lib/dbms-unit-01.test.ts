@@ -10,8 +10,8 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("publishes four complete lessons with valid prerequisite and route mappings", () => {
     expect(dbmsRegistry.course.slug).toBe("dbms");
-    expect(dbmsRegistry.modules).toHaveLength(1);
-    expect(dbmsRegistry.lessons).toHaveLength(4);
+    expect(dbmsRegistry.modules).toHaveLength(2);
+    expect(dbmsRegistry.lessons).toHaveLength(10);
     expect(dbmsRegistry.lessons.every((lesson) => lesson.status === "published")).toBe(true);
     for (const lesson of dbmsRegistry.lessons) {
       for (const prerequisiteId of lesson.prerequisiteLessonIds) {
@@ -26,15 +26,16 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("maps all Unit 1 planned topics to the four published lessons", () => {
     expect(manifest.modules[0].topicLabels).toHaveLength(4);
-    expect(manifest.lessons.map((lesson) => lesson.sequence)).toEqual([1, 2, 3, 4]);
-    expect(manifest.lessons[0].prerequisiteLessonIds).toEqual([]);
-    expect(manifest.lessons[1].prerequisiteLessonIds).toContain(manifest.lessons[0].id);
-    expect(manifest.lessons[2].prerequisiteLessonIds).toContain(manifest.lessons[1].id);
-    expect(manifest.lessons[3].prerequisiteLessonIds).toContain(manifest.lessons[2].id);
+    const unitOneLessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-01");
+    expect(unitOneLessons.map((lesson) => lesson.sequence)).toEqual([1, 2, 3, 4]);
+    expect(unitOneLessons[0].prerequisiteLessonIds).toEqual([]);
+    expect(unitOneLessons[1].prerequisiteLessonIds).toContain(unitOneLessons[0].id);
+    expect(unitOneLessons[2].prerequisiteLessonIds).toContain(unitOneLessons[1].id);
+    expect(unitOneLessons[3].prerequisiteLessonIds).toContain(unitOneLessons[2].id);
   });
 
   it("requires beginner-first teaching, three worked examples and five solved practice checks", () => {
-    for (const lesson of manifest.lessons) {
+    for (const lesson of manifest.lessons.filter((entry) => entry.moduleId === "dbms-module-01")) {
       const source = readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8");
       expect(source.trim().split(/\s+/).length, lesson.id).toBeGreaterThan(1200);
       expect(source).toMatch(/^## Start with a real question/m);
@@ -48,6 +49,39 @@ describe("DBMS Unit 1 curriculum", () => {
       expect(source).toMatch(/^## Quick recap/m);
       expect(source).toMatch(/^## Takeaway/m);
       expect((source.match(/^\*\*[1-5]\./gm) ?? []).length).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it("maps all six Unit 2 topics to six complete lessons with valid prerequisites", () => {
+    const unitTwo = manifest.modules.find((module) => module.id === "dbms-module-02");
+    const lessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-02");
+    expect(unitTwo?.topicLabels).toHaveLength(6);
+    expect(lessons).toHaveLength(6);
+    expect(lessons.map((lesson) => lesson.sequence)).toEqual([5, 6, 7, 8, 9, 10]);
+    for (const lesson of lessons) {
+      expect(lesson.status).toBe("published");
+      expect(dbmsRegistry.getLessonRoute(lesson.id)).toContain("/learn/dbms/");
+      for (const prerequisiteId of lesson.prerequisiteLessonIds) expect(dbmsRegistry.getLesson(prerequisiteId)).toBeDefined();
+      const source = readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8");
+      expect(source.trim().split(/\s+/).length, lesson.id).toBeGreaterThan(350);
+      expect(source).toMatch(/^## Start with/m);
+      expect(source).toMatch(/^## Worked example 2/m);
+      expect(source).toMatch(/^## Worked example 3/m);
+      expect(source).toMatch(/^## Assumptions and limitations/m);
+      expect(source).toMatch(/^## Common mistakes/m);
+      expect(source).toMatch(/^## Independent practice with worked answers/m);
+      expect(source).toMatch(/^## Takeaway/m);
+    }
+  });
+
+  it("provides eight complete Unit 2 questions with honest provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 2);
+    expect(unit?.questions).toHaveLength(8);
+    for (const question of unit?.questions ?? []) {
+      expect(question.origin).toBe("curriculum-practice");
+      expect(question.sourceRefs).toHaveLength(0);
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(2);
     }
   });
 

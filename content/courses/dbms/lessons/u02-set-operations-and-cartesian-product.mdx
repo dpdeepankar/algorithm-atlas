@@ -1,0 +1,118 @@
+## Start with two groups of records
+
+Relational algebra describes how to derive a new relation from existing relations. It is procedural in the mathematical sense: an expression states operations and their composition. Each operation has a defined input and output, so intermediate results can be checked.
+
+Assume relations STUDENT(StudentId, Name, City) and ENROLLED(StudentId, CourseId). Relational algebra uses set semantics: duplicate tuples are removed.
+
+## 1. Union
+
+R ∪ S contains tuples that occur in R or S or both. R and S must be union-compatible: same number of attributes and corresponding domains compatible.
+
+Example:
+- CLUB_A = {Asha, Bilal}
+- CLUB_B = {Bilal, Chen}
+- CLUB_A ∪ CLUB_B = {Asha, Bilal, Chen}
+
+The shared tuple Bilal appears once.
+
+## 2. Intersection
+
+R ∩ S contains tuples common to both union-compatible relations.
+
+Using the same sets, CLUB_A ∩ CLUB_B = {Bilal}.
+
+Intersection can be expressed as R − (R − S), but it is still useful to recognise directly.
+
+## 3. Set difference
+
+R − S contains tuples in R that are not in S. Difference is not commutative: R − S is generally different from S − R.
+
+CLUB_A − CLUB_B = {Asha}; CLUB_B − CLUB_A = {Chen}.
+
+## 4. Cartesian product
+
+R × S pairs every tuple of R with every tuple of S. If R has m tuples and S has n tuples, the result has m×n tuples before duplicate-set considerations. Its degree is the sum of the degrees, assuming attribute names are disambiguated.
+
+Let A = {1,2} and B = {X,Y,Z}. Then A × B contains:
+(1,X), (1,Y), (1,Z), (2,X), (2,Y), (2,Z).
+Cardinality = 2×3 = 6.
+
+If both relations contain an attribute named Id, rename one attribute before interpreting the product. Ambiguous names make later expressions unclear.
+
+## 5. Why union compatibility matters
+
+Suppose ACTIVE_STUDENTS(StudentId, Name) and GRADUATED_STUDENTS(StudentId, Name) have corresponding domains. Their union is meaningful. But STUDENTS(StudentId, Name) ∪ COURSES(CourseId, Title) is not meaningful merely because both tables have two columns. The columns describe different kinds of facts.
+
+## 6. Worked query: students in either of two clubs
+
+Let CLUB_MEMBER(Club, StudentId). The request is “find student IDs that belong to club A or club B.”
+
+1. Select rows for club A: σ Club='A'(CLUB_MEMBER).
+2. Project StudentId: π StudentId(σ Club='A'(CLUB_MEMBER)).
+3. Repeat for club B.
+4. Union the two projected relations.
+5. The result contains each qualifying StudentId once under set semantics.
+
+This sequence demonstrates that algebra operations compose: output of one operation becomes input to the next.
+
+## 7. Common mistakes
+
+- Applying union to relations with incompatible attributes.
+- Reversing set difference.
+- Assuming Cartesian product matches rows by equal values. It pairs every row with every row.
+- Forgetting that SQL UNION removes duplicates but UNION ALL preserves them.
+- Ignoring duplicate attribute names after a product.
+
+## SQL connection
+
+```sql
+SELECT StudentId FROM ClubA
+UNION
+SELECT StudentId FROM ClubB;
+```
+
+Both SELECT statements must return the same number of columns with compatible types. UNION removes duplicates. UNION ALL does not.
+
+## Exam answer method
+
+For each operation, state the definition, input compatibility requirement, and a small computed result. For a product, show the complete row-pairing table and calculate degree and cardinality. For a compound expression, label each intermediate relation before moving to the next operator.
+
+
+## Worked example 2: compute a product and then filter it
+
+Let ROOM(RoomId, Capacity) contain (R1,20) and (R2,40), and EVENT(EventId, RequiredSeats) contain (E1,15),(E2,30),(E3,50). ROOM × EVENT has 2×3 = 6 tuples and degree 4. Selecting Capacity >= RequiredSeats keeps (R1,E1), (R2,E1) and (R2,E2). The product creates all possible pairs; selection removes pairs that do not satisfy the condition.
+
+## Worked example 3: difference is directional
+
+Let REGISTERED = {A,B,C,D} and PAID = {A,C}. REGISTERED − PAID = {B,D}, the people registered but unpaid. PAID − REGISTERED is empty if PAID is a subset of REGISTERED. Reversing the operands changes the business question, so write the intended direction in words before applying the symbol.
+
+## Assumptions and limitations
+
+Set operations require compatible relation schemas. SQL may require explicit casts when corresponding result columns have different but convertible types. The mathematical product can grow rapidly; in a real query, avoid producing a large Cartesian product when a join predicate is intended.
+
+## Common mistakes
+
+- Multiplying degrees instead of adding them.
+- Adding cardinalities instead of multiplying them for a product.
+- Treating difference as commutative.
+- Ignoring duplicate elimination under set semantics.
+
+## Exam answer structure
+
+State compatibility, compute the tuples, and report degree/cardinality. For a product, show the pairings. For difference, state which operand supplies the retained tuples.
+
+## Independent practice with worked answers
+
+**1.** Degree 3 and 4, cardinalities 7 and 9: product degree? **Answer:** 7.
+
+**2.** Product cardinality? **Answer:** 63, assuming no duplicate pair tuples.
+
+**3.** Is R − S equal to S − R? **Answer:** not generally.
+
+**4.** What must match for union? **Answer:** degree and compatible corresponding domains.
+
+**5.** Why does UNION differ from UNION ALL? **Answer:** UNION removes duplicate result tuples; UNION ALL retains them.
+
+## Takeaway
+
+Set operations combine compatible relations; Cartesian product enumerates every pair and should be filtered when a relationship is intended.
