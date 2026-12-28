@@ -1,0 +1,95 @@
+## Start with a real question
+
+Suppose EmployeeId determines DeptId, and DeptId determines DeptName. EmployeeId therefore determines DeptName, but the department name describes the department rather than an individual employee. A relation can have no partial dependencies and still repeat facts through a transitive dependency. Third Normal Form and Boyce-Codd Normal Form (BCNF) formalise when those determinants belong in the same relation.
+
+## What you will learn
+
+You will test 3NF and BCNF using candidate keys, prime attributes and functional dependencies; distinguish their rules; identify a BCNF violation that 3NF permits; and understand why BCNF decomposition can sacrifice dependency preservation.
+
+## 1. The formal rules
+
+For every non-trivial functional dependency X -> A:
+- **3NF:** X is a superkey, or A is prime (belongs to at least one candidate key).
+- **BCNF:** X must be a superkey.
+
+A dependency is trivial when A is already contained in X. Trivial dependencies do not violate either form. BCNF is stricter: every BCNF relation is in 3NF, but a 3NF relation need not be in BCNF.
+
+Do not use the shortcut "3NF removes transitive dependencies" as the full test. The determinant/prime-attribute rule is precise and handles multiple candidate keys correctly.
+
+## 2. Mental model
+
+A determinant is the attribute set on the left of an FD. Ask: does it identify a complete tuple? If not, 3NF tolerates the dependency only when the right-hand attribute is prime. BCNF does not grant that exception.
+
+First derive all candidate keys. Without them, you cannot reliably classify prime attributes or test 3NF.
+
+## Worked example 1: a transitive dependency
+
+Consider EMPLOYEE(EmployeeId, DeptId, DeptName) with:
+- EmployeeId -> DeptId
+- DeptId -> DeptName
+
+Assume EmployeeId is the only candidate key. DeptId and DeptName are non-prime. EmployeeId -> DeptId is valid because EmployeeId is a key. DeptId -> DeptName violates 3NF because DeptId is not a superkey and DeptName is non-prime. It also violates BCNF.
+
+Decompose into EMPLOYEE(EmployeeId, DeptId) and DEPARTMENT(DeptId, DeptName). The department fact is now stored with its determinant.
+
+## Worked example 2: 3NF but not BCNF
+
+Let R(Student, Course, Instructor) with FDs:
+- (Student, Course) -> Instructor
+- Instructor -> Course
+
+Assume each instructor teaches exactly one course, while a course may have multiple instructors. Candidate keys:
+- (Student, Course)+ determines Instructor, so (Student, Course) is a key.
+- (Student, Instructor)+ obtains Course through Instructor -> Course, so (Student, Instructor) is also a key.
+
+All three attributes are prime because each belongs to at least one candidate key. For Instructor -> Course, Instructor is not a superkey: it determines only Course, not Student. Thus BCNF is violated. But Course is prime, so the dependency satisfies 3NF.
+
+This example is the key distinction: 3NF permits a non-superkey determinant when the dependent attribute is prime; BCNF does not.
+
+## Worked example 3: test a proposed key and normal form
+
+Let R(A,B,C) with F = { AB -> C, C -> B }. Candidate keys are AB and AC:
+- AB+ = ABC.
+- AC+ starts with AC; C -> B adds B, giving ABC.
+All attributes are prime. The FD C -> B has a non-superkey determinant C, so BCNF is violated. Since B is prime, the dependency does not violate 3NF. The relation is in 3NF but not BCNF, assuming these are the complete non-trivial dependencies.
+
+## 3. Decomposition trade-offs
+
+A BCNF decomposition can remove more redundancy, but a decomposition may fail to preserve every original dependency as a constraint enforceable within one resulting relation. Lossless join and dependency preservation are separate properties. A practical design may prefer a 3NF synthesis when preserving dependencies is essential and the resulting redundancy is acceptable.
+
+## Assumptions and limitations
+
+The examples depend on the exact FD set. A changed business rule can change candidate keys and normal-form status. A dependency that appears true in sample rows is not enough. Also, normalisation does not automatically improve every query: decomposed relations may require joins, and physical indexes/materialized views may be needed for performance.
+
+## Common mistakes
+
+- Testing 3NF before identifying every candidate key.
+- Calling an attribute prime because it appears in the chosen primary key only; it is prime if it appears in any candidate key.
+- Assuming 3NF and BCNF are equivalent.
+- Calling every non-key determinant a 3NF violation even when the RHS is prime.
+- Claiming BCNF decomposition always preserves dependencies.
+
+## Exam answer structure
+
+List the FDs, compute candidate keys, mark prime attributes, then test every non-trivial FD. For 3NF, state which alternative holds: superkey determinant or prime RHS. For BCNF, require a superkey determinant. If decomposing, state the resulting schemas and separately discuss losslessness and dependency preservation.
+
+## Independent practice with worked answers
+
+**1.** R(A,B,C) has key A and FDs A -> B, B -> C. Is it in 3NF?
+**Answer:** No. B is not a superkey and C is non-prime, so B -> C violates 3NF and BCNF.
+
+**2.** What is the BCNF test for a non-trivial FD X -> Y?
+**Answer:** X must be a superkey. There is no prime-attribute exception.
+
+**3.** Can a relation be in 3NF but not BCNF?
+**Answer:** Yes. In the Student-Course-Instructor example, Instructor -> Course has a non-superkey determinant but a prime RHS.
+
+**4.** Why must candidate keys be derived before prime attributes?
+**Answer:** Prime status depends on membership in any candidate key. Missing a candidate key can misclassify an attribute and produce a wrong 3NF result.
+
+**5.** Does BCNF automatically guarantee dependency preservation after decomposition?
+**Answer:** No. Dependency preservation must be checked separately; some BCNF decompositions lose local enforceability of an original FD.
+
+## Takeaway
+
+3NF allows a non-superkey determinant only when the dependent attribute is prime. BCNF requires every determinant of a non-trivial dependency to be a superkey. Candidate keys come first; normal-form labels come after the proof.
