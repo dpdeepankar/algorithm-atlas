@@ -1,0 +1,89 @@
+## Start with a real question
+
+An online marketplace needs to store customers, products, orders and the products inside each order. Before creating tables, ask a more basic question: what kinds of things exist in this business, what facts describe them, and how are they connected? The Entity-Relationship (ER) model answers those questions at the conceptual level.
+
+## What you will learn
+
+You will identify entity types, entity instances, attributes, domains, keys, relationship types and relationship instances. You will distinguish a relationship from an attribute and decide when a fact belongs to an entity or to the association between entities.
+
+## 1. Entity types and entity instances
+
+An **entity** is a distinguishable real-world object or concept about which the system stores information. A **entity type** describes a class of similar entities; an **entity instance** is one particular member.
+
+For example, CUSTOMER is an entity type. Customer 1042, whose name is Asha Rao, is one instance. PRODUCT is another entity type; a particular product with SKU P-81 is an instance. Entity identity must be meaningful to the business and stable enough for the system to refer to it.
+
+An entity set is the collection of instances of an entity type at a particular time. Do not confuse the type with the set or with one instance.
+
+## 2. Attributes and domains
+
+An **attribute** describes a property of an entity or relationship. CUSTOMER might have CustomerId, Name, Email and CreatedAt. A **domain** is the set of permitted values for an attribute, including its data type and relevant business restrictions.
+
+Attributes can be classified in several useful ways:
+
+- **Simple:** treated as one indivisible value for the model, such as DateOfBirth.
+- **Composite:** can be decomposed into meaningful components, such as Address into Street, City and PostalCode.
+- **Single-valued:** one value per entity, such as a customer's registration date.
+- **Multivalued:** several values may belong to one entity, such as multiple contact numbers.
+- **Derived:** calculated from other stored facts, such as Age derived from DateOfBirth and the current date.
+- **Stored:** physically recorded rather than calculated on demand.
+
+A derived attribute can become stale if it is stored without a reliable update strategy. A multivalued attribute is a modelling signal: a relational implementation will normally represent its values in a separate relation rather than placing an arbitrary comma-separated list in one cell.
+
+## 3. Keys and identifying attributes
+
+An entity type needs an identifier. A **key attribute** uniquely identifies an entity instance under the business rules. CUSTOMER.CustomerId is a likely identifier. Email may be unique today but may change or be shared, so it should not be selected without checking the actual rules.
+
+A composite key uses more than one attribute. In an associative entity such as ORDER_LINE, (OrderId, LineNo) may identify a line. A partial key identifies a weak entity only when combined with the owner entity's key; that idea is developed in the next lesson.
+
+## 4. Relationship types and relationship instances
+
+A **relationship type** describes an association among entity types. PLACES can relate CUSTOMER to ORDER. CONTAINS can relate ORDER to PRODUCT. A **relationship instance** is one actual association, such as customer 1042 placing order 9007.
+
+A relationship can have attributes of its own. Consider ENROLs between STUDENT and COURSE. The date of enrolment and final grade describe the association, not the student alone or the course alone. This is a strong clue that the relationship needs its own representation when mapped to tables.
+
+Relationships may be unary (an entity type relates to itself), binary (two entity types), or ternary (three entity types). A ternary relationship is not always equivalent to three binary relationships: decomposing it may lose which three participants were associated together.
+
+## Worked example 1: A marketplace model
+
+Identify CUSTOMER, ORDER and PRODUCT as entity types. Give each a stable identifier: CustomerId, OrderId and ProductId. A customer may place many orders, while each order is placed by one customer. An order contains products, and a product can appear in many orders. The CONTAINS association needs Quantity and UnitPriceAtPurchase because these facts belong to a product's occurrence in a particular order, not to the product globally.
+
+## Worked example 2: Composite and multivalued attributes
+
+Suppose an employee has a name, postal address and several phone numbers. Name may be modelled as GivenName and FamilyName if applications need those components separately. Address may be composite. PhoneNumber is multivalued if an employee can have several active numbers. In a relational design, EMPLOYEE stores employee-level facts and EMPLOYEE_PHONE stores one phone value per row, linked by EmployeeId.
+
+## Worked example 3: A relationship attribute
+
+A student registers for a course in a particular term. STUDENT and COURSE are entity types. REGISTRATION is their many-to-many association. Term and RegistrationDate describe a student's registration for that course, so they belong to REGISTRATION. If the same student can repeat a course in a later term, (StudentId, CourseId) alone is not a sufficient identifier; include Term or a separate RegistrationId according to the business rule.
+
+## Assumptions and limitations
+
+Conceptual models are not implementation schemas. They express business meaning and constraints before storage decisions. Whether an attribute is simple, composite, derived or multivalued depends on the requirements and how applications use it. A key is guaranteed by a business rule, not merely by a sample dataset that happens to contain distinct values.
+
+## Common mistakes
+
+- Treating an entity type and one entity instance as the same thing.
+- Modelling a relationship attribute on one participant when it depends on the association.
+- Assuming every unique-looking attribute is a stable key.
+- Storing a multivalued fact as comma-separated text without considering querying and integrity.
+- Replacing a ternary relationship with binary relationships without checking whether the original association can be reconstructed.
+
+## Independent practice with worked answers
+
+**1.** In a library, identify an entity type and an instance.  
+**Answer:** BOOK is an entity type; the particular copy or title with BookId 510 is an instance, depending on whether the system tracks titles or physical copies. State the modelling choice.
+
+**2.** Is an employee's phone number necessarily single-valued?  
+**Answer:** No. If multiple numbers are permitted, model it as multivalued conceptually and normally store one number per related row in the relational design.
+
+**3.** Where should Quantity belong when an order contains a product?  
+**Answer:** On the ORDER-PRODUCT association, because quantity depends on a particular product in a particular order.
+
+**4.** Why is a current sample insufficient to prove Email is a key?  
+**Answer:** A key must be unique in every valid future state under the business rules. Existing rows cannot prove that rule.
+
+**5.** What is the risk of decomposing a ternary relationship into three binary relationships?  
+**Answer:** The binary associations may not preserve which exact triple participated together, creating spurious combinations.
+
+## Takeaway
+
+ER modelling begins with business meaning: identify entity types, describe them with attributes, choose defensible identifiers, and model associations explicitly. Keep facts attached to the thing or relationship they actually describe.
