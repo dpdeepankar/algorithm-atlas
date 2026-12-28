@@ -1,0 +1,175 @@
+## Start with a real question
+
+A customer opens a banking app and sees an account balance. The bank's reporting team sees transactions and customer details. The database engine stores pages, records and indexes on storage devices. All three views describe the same underlying information, but they do not need to expose the same details.
+
+The **three-schema architecture** separates these concerns. It allows users and applications to see useful views without knowing every detail of the organisation-wide design or physical storage.
+
+## What you will learn
+
+You will distinguish the external, conceptual and internal levels; explain the mappings between them; separate schema from instance; and describe logical and physical data independence with examples and limitations.
+
+## 1. Why separate database descriptions?
+
+If every application had to know the exact disk layout, changing storage would break application code. If every user had to understand the entire organisation-wide database, simple tasks would become unnecessarily difficult. The architecture separates what a user needs to see from the overall logical design and from the physical implementation.
+
+A **schema** is a description of structure. It defines objects, fields, relationships and rules. An **instance** is the data present at a particular moment. Changing a customer's balance changes the instance, not necessarily the schema.
+
+The three levels are different descriptions of one database, not three separate databases.
+
+## 2. External level: the user's view
+
+The **external level** describes the part of the database that a particular user or application needs. It is sometimes called the view level.
+
+A customer may see account number, available balance and recent transactions. A bank auditor may see account identifiers, transaction dates and audit details. A teller may see customer identity and permitted account operations. Each external view hides irrelevant or restricted information.
+
+External views help with simplicity and security. They do not mean that a user receives a separate physical copy of every field. A view is a controlled representation of underlying data.
+
+## 3. Conceptual level: the organisation-wide logical design
+
+The **conceptual level** describes the overall logical structure of the database. It identifies entities or tables, attributes, relationships and constraints without describing how bytes are stored on a disk.
+
+For a banking system, the conceptual schema might describe:
+
+- CUSTOMER(CustomerId, Name, Address)
+- ACCOUNT(AccountNo, CustomerId, Balance)
+- TRANSACTION(TransactionId, AccountNo, Amount, Date)
+
+It also describes rules such as each account belonging to a valid customer and each transaction referring to an existing account.
+
+The conceptual level gives the organisation one coherent model. Application views can be derived from it. It is independent of the exact file organisation, page size or index structure.
+
+## 4. Internal level: how data is stored
+
+The **internal level** describes physical representation. It includes storage records, pages or blocks, file organisation, indexes, record placement and access paths.
+
+For example, the DBMS may store account records in pages and maintain a B-tree index on AccountNo. The application does not need to know the page number containing a particular account. The DBMS uses the internal description to find it.
+
+The internal level is about how the system stores and accesses data, not what the data means to the business.
+
+## 5. Mappings connect the levels
+
+A **mapping** explains how one level corresponds to the next.
+
+- The external-conceptual mapping connects a user's view to the relevant part of the overall logical schema.
+- The conceptual-internal mapping connects logical tables and attributes to physical records, files and indexes.
+
+A query issued through an external view can be translated through these mappings into operations on the conceptual data and then into physical access operations. The DBMS handles the translation.
+
+A useful mental model is a building. A visitor sees the room they are allowed to enter. The architect works with the building's complete floor plan. The construction team works with materials, wiring and structural details. These are different descriptions of one building, connected by design documents.
+
+## Worked example 1: A customer balance view
+
+Suppose a customer application needs only AccountNo and Balance.
+
+1. The external schema defines a view containing those two attributes.
+2. The conceptual schema contains the full ACCOUNT relation, including CustomerId and other business attributes.
+3. The internal schema describes the records and indexes used to store ACCOUNT.
+4. The external-conceptual mapping identifies which conceptual attributes supply the view.
+5. The conceptual-internal mapping identifies how the DBMS locates the underlying records.
+
+The customer sees a simple view. The application does not need to understand disk pages or index nodes.
+
+## Worked example 2: A reporting view changes
+
+An auditor's report originally displays account number and balance. A new requirement adds the account-opening date.
+
+1. The conceptual schema already contains OpenDate, or it is extended to include it.
+2. The auditor's external view is updated to expose OpenDate.
+3. The internal storage may remain unchanged if OpenDate was already stored.
+4. Other external views that do not use OpenDate need not change.
+
+This example shows why external views are useful: one user's requirements can change without forcing every user to adopt the same representation.
+
+## Worked example 3: An index is added
+
+A database stores one million account records. Searching by AccountNo is slow.
+
+1. The logical meaning of ACCOUNT remains the same.
+2. The DBA adds an index on AccountNo.
+3. The internal schema now includes an additional access structure.
+4. Queries can use the index to locate matching records faster.
+5. The application still requests an account by AccountNo; it does not need to know which index was selected.
+
+This is the foundation of physical data independence.
+
+## 6. Data independence
+
+**Data independence** is the ability to change a schema at one level without requiring changes at the next higher level, provided the relevant mappings and views can still be maintained.
+
+### Physical data independence
+
+Physical data independence means changes to the internal schema should not require changes to the conceptual schema or application views.
+
+Examples include adding or removing an index, changing file organisation, moving data to a different storage device, or changing record placement. The logical meaning and structure remain stable.
+
+It is generally easier to achieve physical independence because applications usually do not describe physical storage details.
+
+### Logical data independence
+
+Logical data independence means changes to the conceptual schema should not force every external view or application to change.
+
+Examples include adding a new attribute, splitting a logical table while preserving a compatible view, or adding a new relation without changing existing user views.
+
+Logical independence is harder. A conceptual change may alter relationships, keys or meanings that an application depends on. The DBMS cannot preserve a view if the underlying information or semantics have been removed.
+
+## 7. Compare the two forms
+
+| Point | Physical data independence | Logical data independence |
+|---|---|---|
+| Change occurs at | Internal level | Conceptual level |
+| Higher level protected | Conceptual and external | External |
+| Example | Add an index | Add a column while preserving old views |
+| Relative difficulty | Usually easier | Usually harder |
+| Main concern | Storage implementation | Logical structure and meaning |
+
+Do not mix up the direction. Physical changes are lower-level changes. Logical changes affect the organisation-wide design.
+
+## Assumptions and limitations
+
+The three-schema architecture is a conceptual framework. A commercial DBMS may not expose three separate files or three literal schema layers. The important idea is separation of descriptions and mappings.
+
+Data independence is not absolute. If a column is renamed or removed, applications that use it may break. If a physical change invalidates an assumption made by a specialised application, the application may need adjustment. The architecture reduces unnecessary coupling; it does not remove all dependencies.
+
+## Common mistakes
+
+- Describing the three levels as three separate databases.
+- Saying the external level is the physical disk layout.
+- Saying the conceptual level describes indexes and blocks.
+- Confusing a schema with the current records stored in it.
+- Reversing physical and logical data independence.
+- Claiming logical data independence is always easy.
+
+## Independent practice with worked answers
+
+**1. A user sees only Name and AccountNo. Which level describes this view?**
+
+The external level describes it because it is the representation needed by that user or application.
+
+**2. The DBA changes a heap file to an indexed file. Which form of independence is involved?**
+
+Physical data independence. The internal storage changes while the conceptual structure should remain stable.
+
+**3. A new column is added to CUSTOMER, while an existing application view remains unchanged. Which form is demonstrated?**
+
+Logical data independence. The conceptual schema changes while the existing external view is preserved.
+
+**4. Where are relationships and organisation-wide constraints described?**
+
+At the conceptual level, because it describes the overall logical structure rather than a user's restricted view or physical storage.
+
+**5. Why is logical data independence harder than physical data independence?**
+
+Logical changes can alter the meaning, structure or relationships used by applications. Physical changes usually remain hidden behind the DBMS storage layer.
+
+## Quick recap
+
+- External: a particular user's or application's view.
+- Conceptual: the complete logical design and constraints.
+- Internal: physical records, files, pages and indexes.
+- Mappings connect the levels.
+- Physical independence protects logical structure from storage changes.
+- Logical independence protects user views from logical design changes.
+
+## Takeaway
+
+The three-schema architecture reduces coupling. Users work with the information they need, designers maintain one logical model, and the DBMS manages physical storage. Data independence is the benefit of keeping those descriptions separate.
