@@ -106,6 +106,22 @@
       ],
       "slug": "unit-05-integrity-functional-dependencies-and-normalization",
       "level": "Core"
+    },
+    {
+      "id": "dbms-module-06",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "title": "Higher Normal Forms",
+      "description": "Extend normalization beyond BCNF by analysing multivalued dependencies, lossless 4NF decomposition, join dependencies and 5NF, then place 6NF and DKNF in their proper scope.",
+      "sequence": 6,
+      "slug": "unit-06-higher-normal-forms",
+      "level": "Advanced",
+      "topicLabels": [
+        "Multivalued dependencies and independent multi-valued facts",
+        "Fourth Normal Form and lossless decomposition",
+        "Join dependencies and Fifth Normal Form",
+        "Sixth Normal Form, temporal facts and Domain-Key Normal Form"
+      ]
     }
   ],
   "lessons": [
@@ -593,6 +609,78 @@
         "dbms-lesson-u05-3nf-bcnf"
       ],
       "contentPath": "courses/dbms/lessons/u05-lossless-join-and-dependency-preservation.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u06-mvd",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-06",
+      "slug": "multivalued-dependencies-and-independent-multivalued-facts",
+      "title": "Multivalued Dependencies and Independent Multi-Valued Facts",
+      "summary": "Distinguish FDs from MVDs, apply tuple swapping and identify cross-product redundancy caused by independent facts.",
+      "sequence": 27,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u05-decomposition"
+      ],
+      "contentPath": "courses/dbms/lessons/u06-multivalued-dependencies-and-independent-multivalued-facts.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u06-4nf",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-06",
+      "slug": "fourth-normal-form-decomposition",
+      "title": "Fourth Normal Form and Lossless Decomposition",
+      "summary": "Test non-trivial MVDs, determine 4NF violations and decompose only when the independence rule justifies a lossless join.",
+      "sequence": 28,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u06-mvd"
+      ],
+      "contentPath": "courses/dbms/lessons/u06-fourth-normal-form-decomposition.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u06-5nf",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-06",
+      "slug": "join-dependencies-and-fifth-normal-form",
+      "title": "Join Dependencies and Fifth Normal Form",
+      "summary": "Reason about multiway join dependencies, 5NF and spurious tuples in proposed ternary decompositions.",
+      "sequence": 29,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u06-4nf"
+      ],
+      "contentPath": "courses/dbms/lessons/u06-join-dependencies-and-fifth-normal-form.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u06-other",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-06",
+      "slug": "other-normal-forms-and-their-scope",
+      "title": "Other Normal Forms: 6NF and DKNF",
+      "summary": "Explain fact-granular temporal decomposition in 6NF and the domain/key constraint ideal of DKNF, including practical limits.",
+      "sequence": 30,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u06-5nf"
+      ],
+      "contentPath": "courses/dbms/lessons/u06-other-normal-forms-and-their-scope.mdx",
       "status": "published"
     }
   ],
