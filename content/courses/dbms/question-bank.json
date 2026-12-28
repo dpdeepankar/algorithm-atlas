@@ -35,7 +35,7 @@
           "topic": "File-system limitations and redundancy",
           "marks": 5,
           "difficulty": "Beginner",
-          "prompt": "A university stores student addresses in admissions, library and hostel files. A student changes address, but only the admissions file is updated. Explain the failure and give two other limitations of independent file systems.",
+          "prompt": "A company stores employee addresses in HR, payroll and facilities files. An employee changes address, but only the HR file is updated. Explain the failure and give two other limitations of independent file systems.",
           "sourceRefs": [],
           "answerSummary": "The copies become inconsistent because the same fact has multiple owners. Other limitations include data isolation, difficult ad-hoc access, weak integrity enforcement, concurrency conflicts and fragile recovery.",
           "solutionSteps": [
