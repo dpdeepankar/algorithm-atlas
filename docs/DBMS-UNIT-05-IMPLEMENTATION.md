@@ -13,7 +13,7 @@
 5. Third Normal Form and BCNF: transitive dependencies and determinant rules — drafted.
 6. Lossless-join and dependency-preserving decomposition — drafted.
 
-All six lessons are committed but intentionally unpublished. Each includes worked examples, assumptions/limitations, common mistakes, exam answer guidance and independent practice with answers. The separate unit question bank still needs at least eight complete questions with complete solutions and honest provenance.
+All six lessons are committed but intentionally unpublished. Each includes worked examples, assumptions/limitations, common mistakes, exam answer guidance and independent practice with answers. The unit bank now contains eight complete original curriculum-practice questions with worked steps and remediation; no unsupported PYQ provenance is claimed.
 
 ## Technical acceptance focus
 
@@ -25,6 +25,13 @@ All six lessons are committed but intentionally unpublished. Each includes worke
 - Every example must state functional dependencies and relation schemas explicitly.
 - No unsupported PYQ provenance; original practice remains labelled curriculum practice.
 - Learner-facing content must remain institution-neutral.
+
+## Implementation completed on branch
+
+- Added six lesson records (sequences 21–26) with a linear prerequisite chain after Unit 4.
+- Added eight Unit 5 questions covering closure, candidate keys, 1NF/2NF, 3NF/BCNF, lossless join, dependency preservation and design trade-offs.
+- Extended DBMS regression tests for lesson inventory, route/prerequisite integrity, lesson structure and question provenance/completeness.
+- Updated the course overview inventory to 26 lessons and 40 worked questions for the post-merge state.
 
 ## Publication gate
 
