@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–3 implemented, Unit 3 exact-head validation pending.
+**Status:** In progress; Units 1–3 merged, Unit 4 implementation and validation in progress.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 3 | In progress |
-| Lessons | 77 | 15 | In progress |
-| Unit-wise questions | At least 128 | 24 | In progress |
+| Official units | 16 | 4 | In progress |
+| Lessons | 77 | 20 | In progress |
+| Unit-wise questions | At least 128 | 32 | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -49,17 +49,24 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Total published inventory after merge: ten lessons and sixteen worked questions.
 - No PYQ-derived questions are claimed without exact question-level source verification.
 
-### Unit 3 — implementation branch
+### Unit 3 — merged
 
-- Branch: `feat/dbms-unit-03-er-eer-model`.
-- Five lessons cover entity/attribute/relationship modelling, cardinality and participation, weak entities, ER notation, EER inheritance and mapping into relations.
-- Eight original curriculum-practice questions with worked solutions and remediation.
-- Manifest, course overview, route/prerequisite tests and progress ledger updated for fifteen lessons and twenty-four questions.
-- Exact-head CI and final merge are pending.
+- PR #146 merged on 28 December 2026 after exact-head CI run #611 passed, including Playwright E2E.
+- Five lessons and eight original curriculum-practice questions.
+- Merge SHA: `538d611fe312c5878efa56807b2fc1ba5fcb9670`.
+- Published inventory after merge: fifteen lessons and twenty-four worked questions.
+
+### Unit 4 — implementation branch
+
+- Branch: `feat/dbms-unit-04-file-organization`.
+- Five lessons cover physical records/pages and blocking factor; heap and sequential organisation; indexed and indexed-sequential organisation; hashing and collision handling; index types, B/B+ tree structures and multi-key access paths.
+- Eight original curriculum-practice questions with worked calculations and explanations.
+- Manifest, course overview, question-bank totals, route/prerequisite tests and progress ledger updated for twenty lessons and thirty-two questions.
+- Exact-head CI and merge are pending.
 
 ## Outstanding scope
 
-- Units 4–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
+- Units 5–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
 - At least eight complete worked questions per remaining unit.
 - Four block assessments and three current-format 3-hour/100-mark practice papers, with complete solutions and marking guidance.
 - Formula/reference material, ER and schema practice, relational algebra/normalization/SQL tools where useful and testable, revision sheets and exam-answer strategy.
