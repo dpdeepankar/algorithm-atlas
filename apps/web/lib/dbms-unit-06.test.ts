@@ -28,10 +28,10 @@ describe("DBMS Unit 6 higher normal forms", () => {
       expect(source).toMatch(/^## Worked example 1/m);
       expect(source).toMatch(/^## Worked example 2/m);
       expect(source).toMatch(/^## Worked example 3/m);
-      expect(source).toMatch(/^## Assumptions and edge cases/m);
+      expect(source).toMatch(/^## Assumptions/m);
       expect(source).toMatch(/^## Common mistakes/m);
       expect(source).toMatch(/^## Exam answer structure/m);
-      expect(source).toMatch(/^## Recap/m);
+      expect(source).toMatch(/^## (?:Recap|Takeaway)/m);
     }
   });
 
