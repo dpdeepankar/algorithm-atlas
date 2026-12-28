@@ -1,0 +1,103 @@
+## Start with a real question
+
+A registration system stores students, courses and registrations. What should happen if a registration refers to a student who does not exist? What if two students receive the same identifier? What if credits is stored as an impossible value? These are not cosmetic data-quality problems. They can make reports, billing and application decisions wrong. Integrity rules define which database states are valid and which updates must be rejected.
+
+## What you will learn
+
+You will distinguish domain, key, entity-integrity, referential-integrity and business constraints; choose candidate and foreign keys for a small design; explain how constraints are checked during insert, update and delete; and recognise why database enforcement is stronger than application-only validation.
+
+## 1. Mental model: a database state must satisfy rules
+
+A relation is not merely a bag of values. Its tuples must obey declared rules. Think of constraints as guardrails around every permitted state transition. An INSERT, UPDATE or DELETE is valid only if the resulting database state satisfies all applicable constraints.
+
+Consider these relations:
+
+- Student(StudentId, Name, Email)
+- Course(CourseId, Title, Credits)
+- Registration(StudentId, CourseId, Term, Grade)
+
+StudentId and CourseId identify parent rows. Registration refers to both. Its composite key might be (StudentId, CourseId, Term), if the business rule allows one registration per student, course and term.
+
+## 2. Constraint families
+
+**Domain constraint:** each attribute value must belong to its declared domain. Credits might be an integer from 1 to 6; Grade might be one of a defined set. A SQL type alone may be too broad, so CHECK constraints can narrow it.
+
+**Key constraint:** a candidate key uniquely identifies each tuple. If StudentId is the chosen primary key, no two student rows may have the same StudentId.
+
+**Entity integrity:** a primary-key attribute cannot be NULL. A row without its identifier cannot be reliably identified.
+
+**Referential integrity:** a non-NULL foreign-key value must match a referenced candidate or primary key in the parent relation, subject to the declared constraint and action. A Registration row cannot point to a nonexistent Student.
+
+**Business constraint:** rules such as TermEnd >= TermStart or Credits between 1 and 6. Some rules span multiple rows or tables and may need a suitable schema design, trigger or transaction-level enforcement where a simple CHECK cannot express them.
+
+## 3. Why the database should enforce important rules
+
+If only the web application checks that StudentId exists, a batch import, admin script or second application may bypass that check. A foreign key puts the rule at the shared data boundary. Application validation still matters for helpful error messages and early feedback, but it should not be the only protection for core invariants.
+
+Constraints have costs. Validation consumes work, and a poorly designed cross-table trigger can create contention or surprising side effects. Prefer declarative constraints when they express the rule clearly.
+
+## Worked example 1: choose a key
+
+Suppose Registration contains StudentId, CourseId, Term and Grade. A student can take several courses in one term, and a course can be taken by many students. StudentId alone is not unique; CourseId alone is not unique; (StudentId, CourseId) may repeat across terms. Under the stated rule, (StudentId, CourseId, Term) is a candidate key. If a learner can repeat the same course more than once in a term, the design needs another discriminator such as AttemptNo.
+
+## Worked example 2: trace a foreign-key violation
+
+Assume Student contains identifiers 101 and 102. Inserting a registration with StudentId 999 violates the StudentId foreign key because 999 is absent. The database rejects the statement unless the design explicitly permits a deferred constraint and the parent row is created before the transaction commits. The invariant concerns the committed state, not merely the order in which statements are typed.
+
+## Worked example 3: reason about deletion
+
+If Student 101 has registrations, deleting Student 101 may be rejected by restrictive behaviour. ON DELETE CASCADE would delete dependent registrations too; SET NULL would require the foreign-key column to allow NULL and may destroy required meaning. Choose the action from the business lifecycle, not convenience. Cascading deletion is dangerous when child rows are records that must be retained for audit or history.
+
+## Practical SQL sketch
+
+    CREATE TABLE Course (
+      CourseId VARCHAR(12) PRIMARY KEY,
+      Title VARCHAR(160) NOT NULL,
+      Credits INTEGER NOT NULL CHECK (Credits BETWEEN 1 AND 6)
+    );
+
+    CREATE TABLE Registration (
+      StudentId INTEGER NOT NULL,
+      CourseId VARCHAR(12) NOT NULL REFERENCES Course(CourseId),
+      Term VARCHAR(20) NOT NULL,
+      PRIMARY KEY (StudentId, CourseId, Term)
+    );
+
+The example assumes the DBMS supports these standard constraint forms. Exact syntax and deferrability options vary by product.
+
+## Assumptions and limitations
+
+A constraint is only as correct as the business rule it encodes. A UNIQUE constraint on Email may be inappropriate if missing email addresses or case-folding rules are handled differently. SQL NULL semantics also require care: UNIQUE and CHECK behaviour around NULL varies in details across products. State assumed semantics when solving a product-specific problem.
+
+## Common mistakes
+
+- Calling every unique attribute a primary key; a relation may have several candidate keys but one selected primary key.
+- Assuming a foreign key must always be non-NULL; optional relationships may allow NULL unless NOT NULL is declared.
+- Treating ON DELETE CASCADE as harmless cleanup.
+- Putting a cross-row rule in a row-level CHECK when the DBMS does not support that scope.
+- Validating only in one application and leaving other write paths unprotected.
+
+## Exam answer structure
+
+Define the constraint, identify the relation and attribute(s), state the invariant, give a small valid or invalid example, and explain which operation is rejected or what referential action occurs. For schema design, show primary and foreign keys explicitly and justify optionality.
+
+## Independent practice with worked answers
+
+**1.** A table has AccountId as its primary key. Can AccountId be NULL?  
+**Answer:** No. Entity integrity requires every primary-key component to be non-NULL.
+
+**2.** Orders(CustomerId, OrderId) references Customer(CustomerId). What happens if an order uses CustomerId 700 and no such customer exists?  
+**Answer:** The insert violates referential integrity and is rejected when the constraint is checked.
+
+**3.** Why might (StudentId, CourseId) fail to identify a registration?  
+**Answer:** If the same course can be taken in multiple terms, the pair can repeat. Add Term or another business-required discriminator.
+
+**4.** Give one reason not to use ON DELETE CASCADE for historical invoices.  
+**Answer:** Deleting a customer could erase financial history that must be retained. Restrict deletion or use a lifecycle/soft-delete design instead.
+
+**5.** Why enforce a core foreign key in the database as well as in the application?  
+**Answer:** Every writer, including scripts and other services, then encounters the same integrity rule.
+
+## Takeaway
+
+Integrity constraints define valid database states. Keys identify rows, domains restrict values, entity integrity protects identifiers, and foreign keys preserve relationships. Design the rule first, then choose the narrowest reliable database mechanism that enforces it.

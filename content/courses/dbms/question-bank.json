@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed.",
   "units": [
     {
       "unit": 1,
@@ -704,6 +704,187 @@
             "Remember the leftmost-prefix principle for composite B-tree indexes.",
             "Do not assume a composite index is equally useful for every subset of its columns."
           ],
+          "sourceRefs": []
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Integrity, Functional Dependence and Normalization",
+      "questions": [
+        {
+          "topic": "Attribute closure and implied dependencies",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "For R(A,B,C,D,E) with F={A→BC, C→D, D→E}, calculate A+ and determine whether A→E is implied. Show each closure expansion.",
+          "answerSummary": "A+={A,B,C,D,E}; therefore A→E is implied by F.",
+          "solutionSteps": [
+            "Start with A+={A}.",
+            "Apply A→BC: A+={A,B,C}.",
+            "Apply C→D: A+={A,B,C,D}.",
+            "Apply D→E: A+={A,B,C,D,E}.",
+            "Because E is in A+, F logically implies A→E."
+          ],
+          "remediation": [
+            "Write the current closure after every dependency application.",
+            "A dependency is implied when its right-hand attributes are contained in the determinant's closure."
+          ],
+          "id": "dbms-u05-q01",
+          "origin": "curriculum-practice",
+          "sourceRefs": []
+        },
+        {
+          "topic": "Candidate keys and attributes that must occur in every key",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "For R(A,B,C,D,E) with F={A→B, BC→D, D→E, E→C}, find all candidate keys. Prove minimality and completeness.",
+          "answerSummary": "A and C never occur on a right-hand side, so both must be in every key. (AC)+=ABCDE; neither A nor C alone is a superkey. AC is the only candidate key.",
+          "solutionSteps": [
+            "Inspect right-hand sides: A and C never appear, so every key must contain A and C.",
+            "Compute (AC)+ starting with {A,C}.",
+            "A→B adds B; BC→D adds D; D→E adds E.",
+            "The closure is ABCDE, so AC is a superkey.",
+            "A+={A,B} and C+={C}; neither alone determines all attributes.",
+            "Every key must contain AC, and AC is already minimal; therefore it is the only candidate key."
+          ],
+          "remediation": [
+            "Attributes absent from all right-hand sides are mandatory in every key.",
+            "To prove all keys, combine the mandatory-attribute argument with a closure and minimality check."
+          ],
+          "id": "dbms-u05-q02",
+          "origin": "curriculum-practice",
+          "sourceRefs": []
+        },
+        {
+          "topic": "First Normal Form and atomic values",
+          "marks": 6,
+          "difficulty": "Beginner",
+          "prompt": "A CUSTOMER row stores PhoneNumbers as the string '9811, 9822, 9833'. Explain why this violates the intended 1NF design and show a suitable relational redesign.",
+          "answerSummary": "The field encodes a repeating collection rather than one value from a defined domain. Move phone values to a separate relation keyed by customer and phone.",
+          "solutionSteps": [
+            "Identify that PhoneNumbers represents several independently meaningful phone values in one field.",
+            "Define CUSTOMER(CustomerId, Name) with CustomerId as its key.",
+            "Define CUSTOMER_PHONE(CustomerId, PhoneNumber) with a composite key and CustomerId as a foreign key.",
+            "Store one phone number per CUSTOMER_PHONE tuple.",
+            "This supports searching, validation and adding/removing one phone without parsing a delimited string."
+          ],
+          "remediation": [
+            "Atomicity is relative to the domain and required operations, not a universal ban on every structured type.",
+            "Do not duplicate customer name in every phone row unless a deliberate design requires it."
+          ],
+          "id": "dbms-u05-q03",
+          "origin": "curriculum-practice",
+          "sourceRefs": []
+        },
+        {
+          "topic": "Second Normal Form and partial dependency",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "ENROLMENT(StudentId, CourseId, StudentName, CourseTitle, Grade) has key (StudentId,CourseId), with StudentId→StudentName and CourseId→CourseTitle. Identify the 2NF violations and decompose the relation.",
+          "answerSummary": "StudentName and CourseTitle depend on proper subsets of the composite key. Decompose into STUDENT, COURSE and ENROLMENT.",
+          "solutionSteps": [
+            "The candidate key is (StudentId,CourseId).",
+            "StudentId→StudentName is a partial dependency on part of the key.",
+            "CourseId→CourseTitle is another partial dependency.",
+            "Create STUDENT(StudentId,StudentName) and COURSE(CourseId,CourseTitle).",
+            "Keep ENROLMENT(StudentId,CourseId,Grade) with the composite key and foreign keys.",
+            "The descriptive attributes now depend on the key of their own relation, not a proper subset of the enrolment key."
+          ],
+          "remediation": [
+            "2NF concerns non-prime attributes depending on a proper subset of a candidate key.",
+            "State all candidate keys before classifying partial dependencies."
+          ],
+          "id": "dbms-u05-q04",
+          "origin": "curriculum-practice",
+          "sourceRefs": []
+        },
+        {
+          "topic": "Third Normal Form versus BCNF",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "For R(Student,Course,Instructor) with FDs (Student,Course)→Instructor and Instructor→Course, identify candidate keys and determine whether R is in 3NF and BCNF.",
+          "answerSummary": "Candidate keys are (Student,Course) and (Student,Instructor). Instructor→Course violates BCNF because Instructor is not a superkey, but satisfies 3NF because Course is prime.",
+          "solutionSteps": [
+            "Compute (Student,Course)+ to obtain all attributes; it is a candidate key.",
+            "Compute (Student,Instructor)+: Instructor→Course gives all attributes; it is a second candidate key.",
+            "Prime attributes are Student, Course and Instructor because each appears in a candidate key.",
+            "For Instructor→Course, Instructor is not a superkey, so BCNF is violated.",
+            "The right-hand attribute Course is prime, so the FD satisfies the 3NF condition.",
+            "Therefore R is in 3NF but not BCNF."
+          ],
+          "remediation": [
+            "3NF permits a non-superkey determinant when the dependent attribute is prime.",
+            "BCNF requires every non-trivial determinant to be a superkey."
+          ],
+          "id": "dbms-u05-q05",
+          "origin": "curriculum-practice",
+          "sourceRefs": []
+        },
+        {
+          "topic": "Lossless binary decomposition using attribute closure",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "R(A,B,C,D) has F={A→B, B→C}. Decompose into R1(A,B,C) and R2(A,D). Prove whether the decomposition is lossless.",
+          "answerSummary": "The common attributes are A. Since A+ contains ABC, the binary decomposition is lossless.",
+          "solutionSteps": [
+            "Find R1∩R2={A}.",
+            "Compute A+ under F: begin with {A}.",
+            "A→B adds B; B→C adds C, so A+={A,B,C}.",
+            "The closure contains every attribute of R1.",
+            "For a binary decomposition, the common attributes determining either component is sufficient for losslessness.",
+            "Therefore the decomposition is lossless."
+          ],
+          "remediation": [
+            "Use the binary criterion only for a two-component decomposition.",
+            "Show the closure explicitly and compare it with a complete component schema."
+          ],
+          "id": "dbms-u05-q06",
+          "origin": "curriculum-practice",
+          "sourceRefs": []
+        },
+        {
+          "topic": "Dependency preservation after decomposition",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "R(A,B,C) has F={A→B, B→C}. Decompose into AB and AC. Determine losslessness and dependency preservation separately.",
+          "answerSummary": "The decomposition is lossless because A determines AB. It is not dependency-preserving because B→C cannot be derived from the projected dependencies on AB and AC.",
+          "solutionSteps": [
+            "The common attributes are A.",
+            "A+={A,B,C}, so it contains AB and the decomposition is lossless.",
+            "The projection onto AB contains A→B.",
+            "The projection onto AC contains A→C.",
+            "The union of these local dependencies does not imply B→C.",
+            "Thus the decomposition is not dependency-preserving even though it is lossless."
+          ],
+          "remediation": [
+            "Do not infer dependency preservation from a lossless-join proof.",
+            "Check every original FD against the union of projected dependencies."
+          ],
+          "id": "dbms-u05-q07",
+          "origin": "curriculum-practice",
+          "sourceRefs": []
+        },
+        {
+          "topic": "Normalization design decision and decomposition trade-offs",
+          "marks": 12,
+          "difficulty": "Advanced",
+          "prompt": "A relation has a lossless BCNF decomposition, but one original business dependency can only be checked by joining two decomposed tables. Explain the design trade-off and when a 3NF synthesis may be preferable.",
+          "answerSummary": "BCNF reduces redundancy more aggressively but may lose dependency preservation. A lossless 3NF synthesis can preserve dependencies, making local constraint enforcement easier, at the cost of possible residual redundancy.",
+          "solutionSteps": [
+            "State that lossless join ensures reconstruction without spurious tuples.",
+            "State separately that dependency preservation allows original FDs to be enforced using local projected constraints.",
+            "BCNF decomposition guarantees losslessness for each valid binary decomposition step but does not guarantee dependency preservation.",
+            "If a critical FD is not preserved, enforcement may require joins, triggers or application coordination.",
+            "A 3NF synthesis from a minimal cover is designed to be lossless and dependency-preserving.",
+            "Compare update anomalies, join cost, constraint enforcement complexity and workload before choosing.",
+            "Do not select a normal form by label alone; document the correctness properties and operational consequences."
+          ],
+          "remediation": [
+            "Name both properties and test them independently.",
+            "Do not claim 3NF has no redundancy or that BCNF is always the operationally superior choice."
+          ],
+          "id": "dbms-u05-q08",
+          "origin": "curriculum-practice",
           "sourceRefs": []
         }
       ]

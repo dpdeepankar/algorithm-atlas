@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–3 merged, Unit 4 implementation and validation in progress.
+**Status:** In progress; Units 1–4 merged. Unit 5 PR #148 is open; exact-head CI failed on manifest metadata and the defect was corrected in a follow-up commit. A new exact-head workflow result is not yet available.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 4 | In progress |
-| Lessons | 77 | 20 | In progress |
-| Unit-wise questions | At least 128 | 32 | In progress |
+| Official units | 16 | 4 published | In progress |
+| Lessons | 77 | 20 published; 6 Unit 5 release candidates | In progress |
+| Unit-wise questions | At least 128 | 32 published; 8 Unit 5 release-candidate questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -29,40 +29,48 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 ## Milestones
 
 ### Foundation — merged
-
-- PR #143 merged.
-- Establishes the 16-unit/four-block map, 77-lesson plan, 21-paper source catalogue, provenance rules, PYQ topic map and blueprint.
-- Merge SHA: `3aaef89be7f42dda7ea3debee9348b4b328d4c16`.
+- PR #143 merged; establishes the 16-unit/four-block map, 77-lesson plan, 21-paper source catalogue, provenance rules, PYQ topic map and blueprint.
+- Merge SHA: 3aaef89be7f42dda7ea3debee9348b4b328d4c16.
 
 ### Unit 1 — merged
-
-- PR #144 merged after exact-head CI run `52262406127` succeeded.
-- Four lessons and eight curriculum-practice questions.
-- DBMS course registry, routes, search, dropdown, landing page and question-bank page added.
-- Merge SHA: `a3973cdcb7732f0b6f3e5ae2500a40788c9d4cda`.
-- No post-merge push workflow run was returned for the merge SHA; do not claim post-merge CI green.
+- PR #144 merged after exact-head CI run 52262406127 succeeded.
+- Four lessons and eight curriculum-practice questions; DBMS registry, routes, search, dropdown, landing page and question-bank page added.
+- Merge SHA: a3973cdcb7732f0b6f3e5ae2500a40788c9d4cda.
+- No post-merge push workflow was returned for the merge SHA.
 
 ### Unit 2 — merged
-
-- PR #145 merged on 28 December 2026 after exact-head validation.
+- PR #145 merged after exact-head validation.
 - Six lessons and eight original curriculum-practice questions.
-- Total published inventory after merge: ten lessons and sixteen worked questions.
-- No PYQ-derived questions are claimed without exact question-level source verification.
+- Published inventory after merge: ten lessons and sixteen worked questions.
 
 ### Unit 3 — merged
-
-- PR #146 merged on 28 December 2026 after exact-head CI run #611 passed, including Playwright E2E.
+- PR #146 merged after exact-head CI run #611 passed, including Playwright E2E.
 - Five lessons and eight original curriculum-practice questions.
-- Merge SHA: `538d611fe312c5878efa56807b2fc1ba5fcb9670`.
+- Merge SHA: 538d611fe312c5878efa56807b2fc1ba5fcb9670.
 - Published inventory after merge: fifteen lessons and twenty-four worked questions.
 
-### Unit 4 — implementation branch
+### Unit 4 — merged
+- PR #147 merged on 28 December 2026.
+- Exact-head commit: e326a3c37820eac84d77ea8eb96e97a00b201550.
+- Exact-head pull_request workflow run #612 (52298027642) completed successfully.
+- Five lessons and eight original curriculum-practice questions.
+- Published inventory after merge: twenty lessons and thirty-two worked questions.
+- Merge SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
+- No post-merge push workflow run was returned.
 
-- Branch: `feat/dbms-unit-04-file-organization`.
-- Five lessons cover physical records/pages and blocking factor; heap and sequential organisation; indexed and indexed-sequential organisation; hashing and collision handling; index types, B/B+ tree structures and multi-key access paths.
-- Eight original curriculum-practice questions with worked calculations and explanations.
-- Manifest, course overview, question-bank totals, route/prerequisite tests and progress ledger updated for twenty lessons and thirty-two questions.
-- Exact-head CI and merge are pending.
+### Unit 5 — implementation complete; PR/validation pending
+- Branch: feat/dbms-unit-05-integrity-normalization.
+- Base main SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
+- Six unpublished lesson drafts cover integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF/2NF; 3NF/BCNF; lossless join and dependency preservation.
+- Latest lesson commit: d91eb05fe7e72ce2fb95065171bc65af12f1e634; implementation-record updates follow it.
+- PR #148 is open: https://github.com/dpdeepankar/algorithm-atlas/pull/148.
+- Exact-head workflow run #613 (52323054797) failed in Unit tests: `modules[4]` lacked required `slug` and `level` fields. Lint and typecheck passed; build and Playwright were skipped after the test failure.
+- Corrected the Unit 5 module metadata (`slug: unit-05-integrity-functional-dependencies-and-normalization`, `level: Core`) in commit d8f6bbf898058c880e9fd4343b4c7bc681bcdaf2.
+- The new head has not yet returned a pull_request workflow run; publication remains blocked pending a fresh exact-head green result.
+- Eight complete original curriculum-practice questions added; no PYQ provenance claimed.
+- Six lesson records and sequential prerequisites added to the branch manifest; course overview reflects 26 lessons and 40 questions after merge.
+- Unit 5 regression coverage added for six lesson routes/prerequisites/depth and eight question records.
+- Still required: fresh exact-head CI, exact branch comparison, learner-facing prohibited-term scan, responsive/accessibility evidence and review of all required gates.
 
 ## Outstanding scope
 

@@ -88,6 +88,24 @@
         "Hash file organisation, collisions and dynamic hashing",
         "Primary, clustering and secondary indexes; tree indexes and multi-key files"
       ]
+    },
+    {
+      "id": "dbms-module-05",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "title": "Integrity, Functional Dependence and Normalization",
+      "description": "Move from integrity rules and functional dependencies to rigorous normal-form classification and correct decomposition.",
+      "sequence": 5,
+      "topicLabels": [
+        "Integrity constraints, candidate keys and referential actions",
+        "Redundancy and modification anomalies",
+        "Functional dependencies, closure and candidate keys",
+        "1NF, partial dependencies and 2NF",
+        "3NF, BCNF and prime attributes",
+        "Lossless join and dependency preservation"
+      ],
+      "slug": "unit-05-integrity-functional-dependencies-and-normalization",
+      "level": "Core"
     }
   ],
   "lessons": [
@@ -467,6 +485,114 @@
         "dbms-lesson-u04-hashing"
       ],
       "contentPath": "courses/dbms/lessons/u04-index-types-tree-structures-and-multikey-files.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u05-integrity",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-05",
+      "slug": "integrity-constraints-and-key-design",
+      "title": "Integrity Constraints and Key Design",
+      "summary": "Define domain, entity, key and referential constraints and reason about valid key design.",
+      "sequence": 21,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u04-tree-multikey"
+      ],
+      "contentPath": "courses/dbms/lessons/u05-integrity-constraints-and-key-design.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u05-anomalies",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-05",
+      "slug": "insertion-deletion-update-anomalies",
+      "title": "Insertion, Deletion and Update Anomalies",
+      "summary": "Explain how duplicated facts create modification anomalies and motivate normalization.",
+      "sequence": 22,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u05-integrity"
+      ],
+      "contentPath": "courses/dbms/lessons/u05-insertion-deletion-update-anomalies.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u05-fds",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-05",
+      "slug": "functional-dependencies-attribute-closure-and-candidate-keys",
+      "title": "Functional Dependencies, Attribute Closure and Candidate Keys",
+      "summary": "Derive implied dependencies and candidate keys using attribute closure.",
+      "sequence": 23,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u05-anomalies"
+      ],
+      "contentPath": "courses/dbms/lessons/u05-functional-dependencies-attribute-closure-and-candidate-keys.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u05-1nf-2nf",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-05",
+      "slug": "first-and-second-normal-forms",
+      "title": "First and Second Normal Forms",
+      "summary": "Apply 1NF and identify and remove partial dependencies to reach 2NF.",
+      "sequence": 24,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u05-fds"
+      ],
+      "contentPath": "courses/dbms/lessons/u05-first-and-second-normal-forms.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u05-3nf-bcnf",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-05",
+      "slug": "third-normal-form-and-bcnf",
+      "title": "Third Normal Form and BCNF",
+      "summary": "Classify 3NF and BCNF using candidate keys, prime attributes and determinants.",
+      "sequence": 25,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u05-1nf-2nf"
+      ],
+      "contentPath": "courses/dbms/lessons/u05-third-normal-form-and-bcnf.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u05-decomposition",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-05",
+      "slug": "lossless-join-and-dependency-preservation",
+      "title": "Lossless Join and Dependency Preservation",
+      "summary": "Prove lossless decomposition and independently test dependency preservation.",
+      "sequence": 26,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u05-3nf-bcnf"
+      ],
+      "contentPath": "courses/dbms/lessons/u05-lossless-join-and-dependency-preservation.mdx",
       "status": "published"
     }
   ],
