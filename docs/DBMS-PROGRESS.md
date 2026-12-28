@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–2 implemented, Unit 2 exact-head validation pending after a lint fix.
+**Status:** In progress; Units 1–2 merged, Unit 3 lesson development underway.
 
 ## Frozen boundaries
 
@@ -17,7 +17,7 @@
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
 | Official units | 16 | 2 | In progress |
-| Lessons | 77 | 10 | In progress |
+| Lessons | 77 | 10 published; 1 Unit 3 draft on an unmerged branch | In progress |
 | Unit-wise questions | At least 128 | 16 | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
@@ -42,14 +42,20 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Merge SHA: `a3973cdcb7732f0b6f3e5ae2500a40788c9d4cda`.
 - No post-merge push workflow run was returned for the merge SHA; do not claim post-merge CI green.
 
-### Unit 2 — implementation branch
+### Unit 2 — merged
 
-- Branch: `feat/dbms-unit-02-relational-model`.
-- Six lessons and eight curriculum-practice questions implemented.
-- Manifest and landing page updated; tests extended for Unit 2.
-- Initial exact-head CI run `52263496063` failed at lint: a literal `\\n` sequence was inserted into `apps/web/app/courses/dbms/page.tsx`, causing an ESLint parsing error at line 15. All later gates were skipped.
-- Corrected the source newline in commit `0a8a26585d91d7c2b1030d00a00ca339e24cf053`. A fresh workflow run for that exact SHA had not yet appeared at the latest check; do not merge until all required gates pass.
-- PYQ-derived questions remain zero in Units 1–2 because question-level mapping has not yet been independently verified.
+- PR #145 merged after exact-head CI run #607 (`52277798920`) passed lint, typecheck, unit tests, production build and Playwright browser E2E.
+- Six lessons and eight curriculum-practice questions published; all questions retain honest curriculum-practice provenance.
+- Merge SHA: `90f0329fa208c92f25185bb9f26c3a8fe5661958`.
+- Main was verified at the merge SHA. No `push` workflow run was returned for that SHA; post-merge CI is not claimed.
+- The earlier lint regression was a literal escaped newline in the course page and was corrected before the successful exact-head run.
+
+### Unit 3 — in progress
+
+- Branch: `feat/dbms-unit-03-er-model`, based on verified main after PR #145.
+- First lesson draft committed at `ac08a6587edf512b5e42bdec255a4dd30ad9b9fc`: entities, attributes, identifiers, relationship types and relationship attributes.
+- The draft is not in the manifest and is not published. Complete the remaining four planned lessons and eight aligned questions, then update manifest, tests, course page and implementation record in one coherent PR.
+- No PYQ provenance is claimed until exact question-level source mapping is verified.
 
 ## Outstanding scope
 
