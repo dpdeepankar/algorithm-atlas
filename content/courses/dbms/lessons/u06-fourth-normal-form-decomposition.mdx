@@ -1,0 +1,142 @@
+## Why 4NF needs its own test
+
+Boyce–Codd Normal Form (BCNF) removes redundancy caused by non-trivial functional dependencies. It does not remove every kind of redundancy. A relation can have no problematic functional dependency and still repeat independent sets of facts. Fourth Normal Form (4NF) addresses that remaining problem by testing multivalued dependencies (MVDs).
+
+This lesson turns the 4NF definition into a repeatable decomposition procedure. You will learn to identify a genuine MVD, test whether it violates 4NF, decompose the schema, and explain why the decomposition is lossless.
+
+Prerequisites: functional dependencies, superkeys, BCNF, MVD tuple swapping and the meaning of a legal database instance.
+
+## 1. The 4NF condition
+
+A relation schema R is in 4NF if, for every non-trivial MVD X ↠ Y that holds in R, X is a superkey of R.
+
+Read this carefully:
+
+- The dependency must actually hold as a constraint on every legal instance.
+- It must be non-trivial. An MVD is trivial if Y ⊆ X or X ∪ Y = R.
+- Its determinant X must be a superkey.
+
+A violation therefore has three ingredients: a non-trivial MVD, a determinant that is not a superkey, and a schema in which that MVD holds.
+
+Do not declare a violation just because two columns contain repeated values. Repetition is a clue, not a proof of independence.
+
+## 2. A mental model: remove a Cartesian-product representation
+
+Suppose a consultant can hold several certifications and serve several regions. The two lists are maintained independently. Let:
+
+CONSULTANT(ConsultantId, Certification, Region)
+
+For consultant C7, assume certifications {Cloud, Security} and regions {North, West, South}. The combined relation contains six pairs:
+
+| ConsultantId | Certification | Region |
+|---|---|---|
+| C7 | Cloud | North |
+| C7 | Cloud | West |
+| C7 | Cloud | South |
+| C7 | Security | North |
+| C7 | Security | West |
+| C7 | Security | South |
+
+The MVD ConsultantId ↠ Certification holds because certification values are independent of region values for a consultant. ConsultantId is not a superkey of the three-attribute relation: it identifies six tuples, not one. The MVD is non-trivial, so the schema violates 4NF.
+
+The decomposition is:
+
+- CONSULTANT_CERTIFICATION(ConsultantId, Certification)
+- CONSULTANT_REGION(ConsultantId, Region)
+
+The first table stores two certification facts. The second stores three region facts. The join recreates the six combinations when a query needs them.
+
+## 3. Why the decomposition is lossless
+
+For a binary decomposition of R into R1 and R2, a standard lossless-join condition is that the common attributes functionally determine all attributes of at least one component under the projected closure. For the MVD-based decomposition R(X,Y,Z) into XY and XZ, the MVD X ↠ Y is precisely the condition that makes the decomposition lossless.
+
+The reason is the tuple-swapping property. If two tuples share X but differ in Y and Z, the MVD requires the crossed combinations. Joining the XY and XZ projections therefore reconstructs combinations that are already legal, rather than inventing forbidden pairings.
+
+This is not a licence to split any two columns that happen to look like lists. If Certification and Region are paired by contract, the cross-product combinations may be invalid. In that case the original relation represents a real association and the proposed split can lose information about which certification applies to which region.
+
+## Worked example 1: identify the violation
+
+Consider R(Employee, Skill, Language). The business rules say each employee's skills and spoken languages are independent lists.
+
+1. The MVD is Employee ↠ Skill.
+2. It is non-trivial because Skill is neither contained in Employee nor the whole schema.
+3. Employee is not a superkey because an employee may have multiple skills and languages.
+4. Therefore R violates 4NF.
+5. Decompose into EMPLOYEE_SKILL(Employee, Skill) and EMPLOYEE_LANGUAGE(Employee, Language).
+
+The same reasoning applies to the complementary MVD Employee ↠ Language.
+
+## 4. Apply decomposition repeatedly
+
+A relation may contain more than one 4NF violation. Decompose one violation, then inspect each resulting relation for the dependencies that project onto it. Repeat until every resulting relation satisfies 4NF.
+
+A practical workflow:
+
+1. Write the complete relation schema.
+2. List the business rules that justify FDs and MVDs.
+3. Identify a non-trivial MVD X ↠ Y.
+4. Compute or otherwise establish whether X is a superkey of the current relation.
+5. If X is not a superkey, replace R with XY and X(R − (X ∪ Y)).
+6. Carry forward the relevant projected dependencies and repeat on each component.
+7. State the final schemas, their keys, and the dependency assumptions used.
+
+The procedure must be applied to the current component, not blindly to the original schema after every split. A determinant that was not a key in the original relation may become a key in a smaller component.
+
+## Worked example 2: two independent facts
+
+A project member has several approved roles and several time zones in which they can work. Assume the lists are independent.
+
+PROJECT_MEMBER(MemberId, Role, TimeZone)
+
+For member M4, there are three roles and two time zones. The combined relation has 3 × 2 = 6 rows. The MVD MemberId ↠ Role is non-trivial, and MemberId is not a superkey of the combined relation.
+
+Decompose into:
+
+- MEMBER_ROLE(MemberId, Role)
+- MEMBER_TIME_ZONE(MemberId, TimeZone)
+
+Each component now represents one independent fact. MemberId is a key of each component only if the business rules say a member has at most one role or one time zone, which they do not. The candidate keys are therefore (MemberId, Role) and (MemberId, TimeZone), respectively. This illustrates why decomposition does not magically make the determinant a key: it is the pair that identifies each fact.
+
+## 5. What 4NF guarantees, and what it does not
+
+A valid MVD-based 4NF decomposition is lossless under the stated dependency. It removes the cross-product storage of independent facts. However:
+
+- 4NF does not promise that every original dependency is locally enforceable after decomposition.
+- A join may be needed to answer questions that combine the two independent lists.
+- The decomposition is only as correct as the business rule that justifies independence.
+- 4NF does not eliminate every possible join dependency; fifth normal form examines join dependencies more generally.
+
+Keep the properties separate: lossless reconstruction, dependency preservation, and normal-form compliance answer different questions.
+
+## Worked example 3: reject an unsafe split
+
+A delivery table records Shipment(ShipmentId, Product, Destination). The business rule says a shipment contains a particular product for a particular destination; the product-destination pairing is meaningful.
+
+It would be unsafe to assume ShipmentId ↠ Product and split into SHIPMENT_PRODUCT and SHIPMENT_DESTINATION merely because a shipment has several products and destinations. If only Product A goes to North and Product B goes to South, the split and join would also produce Product A–South and Product B–North. Those are spurious combinations.
+
+The correct design must preserve the actual product-destination association, perhaps as ShipmentLine(ShipmentId, ProductId, DestinationId), with keys and constraints that reflect the business rule.
+
+## Assumptions and edge cases
+
+- MVDs are semantic constraints, not patterns inferred from a small sample.
+- Empty sets and NULL values need explicit domain semantics; classical MVD reasoning assumes ordinary relation values and should not treat NULL as a normal list member.
+- A relation with only two attribute sets may make an MVD trivial. Check the definition before decomposing.
+- If a component contains no non-trivial MVD with a non-superkey determinant, it satisfies 4NF even if it still has ordinary business complexity.
+- More decomposition can mean more joins and more complicated application queries. Normalize the stored facts first; consider views or carefully justified derived structures for read performance.
+
+## Common mistakes
+
+- Treating every repeated attribute as an MVD.
+- Forgetting to test whether the MVD is trivial.
+- Calling X a key without checking whether it identifies one tuple in the current relation.
+- Claiming a split is lossless without stating the MVD or other valid lossless condition.
+- Assuming 4NF guarantees dependency preservation.
+- Splitting values that are actually paired facts and then creating spurious combinations.
+
+## Exam answer structure
+
+For a 4NF decomposition question, write the schema and the business rule first. State the non-trivial MVD, explain why its determinant is not a superkey, and show the two component schemas. Then justify losslessness using the MVD tuple-swapping condition. Finally state the keys of the components and mention any dependency-preservation or join-cost trade-off that the question asks about.
+
+## Recap
+
+4NF removes redundancy caused by independent multi-valued facts. A non-trivial MVD violates 4NF when its determinant is not a superkey. Decompose R(X,Y,Z) into XY and XZ only when the MVD is genuinely valid; the MVD is what justifies lossless reconstruction.
