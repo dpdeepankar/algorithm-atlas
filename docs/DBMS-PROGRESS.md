@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–4 merged. Unit 5 theory, question bank and manifest are implemented on the release branch; publication is pending review and CI.
+**Status:** In progress; Units 1–4 merged. Unit 5 PR #148 is open; exact-head CI failed on manifest metadata and the defect was corrected in a follow-up commit. A new exact-head workflow result is not yet available.
 
 ## Frozen boundaries
 
@@ -63,11 +63,14 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Base main SHA: e95c30eda5c2f10423116c1eba516f9006313f53.
 - Six unpublished lesson drafts cover integrity/key design; anomalies; functional dependencies, attribute closure and candidate keys; 1NF/2NF; 3NF/BCNF; lossless join and dependency preservation.
 - Latest lesson commit: d91eb05fe7e72ce2fb95065171bc65af12f1e634; implementation-record updates follow it.
-- No PR exists and no CI run is associated with the draft head.
+- PR #148 is open: https://github.com/dpdeepankar/algorithm-atlas/pull/148.
+- Exact-head workflow run #613 (52323054797) failed in Unit tests: `modules[4]` lacked required `slug` and `level` fields. Lint and typecheck passed; build and Playwright were skipped after the test failure.
+- Corrected the Unit 5 module metadata (`slug: unit-05-integrity-functional-dependencies-and-normalization`, `level: Core`) in commit d8f6bbf898058c880e9fd4343b4c7bc681bcdaf2.
+- The new head has not yet returned a pull_request workflow run; publication remains blocked pending a fresh exact-head green result.
 - Eight complete original curriculum-practice questions added; no PYQ provenance claimed.
 - Six lesson records and sequential prerequisites added to the branch manifest; course overview reflects 26 lessons and 40 questions after merge.
 - Unit 5 regression coverage added for six lesson routes/prerequisites/depth and eight question records.
-- Still required: exact branch comparison, local/CI validation, learner-facing prohibited-term scan, responsive/accessibility evidence and exact-head CI.
+- Still required: fresh exact-head CI, exact branch comparison, learner-facing prohibited-term scan, responsive/accessibility evidence and review of all required gates.
 
 ## Outstanding scope
 
