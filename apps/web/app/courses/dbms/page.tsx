@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function DbmsCoursePage() {
-  const publishedLessons = registry.lessons.filter((lesson) => lesson.status === "published");\n  const publishedQuestions = 16;
+  const publishedLessons = registry.lessons.filter((lesson) => lesson.status === "published");
+  const publishedQuestions = 16;
   return (
     <>
       <SiteHeader />
