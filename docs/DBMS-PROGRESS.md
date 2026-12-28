@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–2 implemented, Unit 2 PR validation pending.
+**Status:** In progress; Units 1–2 implemented, Unit 2 exact-head validation pending after a lint fix.
 
 ## Frozen boundaries
 
@@ -47,7 +47,8 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Branch: `feat/dbms-unit-02-relational-model`.
 - Six lessons and eight curriculum-practice questions implemented.
 - Manifest and landing page updated; tests extended for Unit 2.
-- Current validation state must be read from exact branch-head CI before merge.
+- Initial exact-head CI run `52263496063` failed at lint: a literal `\\n` sequence was inserted into `apps/web/app/courses/dbms/page.tsx`, causing an ESLint parsing error at line 15. All later gates were skipped.
+- Corrected the source newline in commit `0a8a26585d91d7c2b1030d00a00ca339e24cf053`. A fresh workflow run for that exact SHA had not yet appeared at the latest check; do not merge until all required gates pass.
 - PYQ-derived questions remain zero in Units 1–2 because question-level mapping has not yet been independently verified.
 
 ## Outstanding scope
