@@ -24,7 +24,7 @@ describe("DBMS Unit 6 higher normal forms", () => {
         expect(dbmsRegistry.getLesson(prerequisiteId)).toBeDefined();
       }
       const source = readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8");
-      expect(source.trim().split(/\\s+/).length, lesson.id).toBeGreaterThan(350);
+      expect(source.trim().split(/\s+/).length, lesson.id).toBeGreaterThan(350);
       expect(source).toMatch(/^## Worked example 1/m);
       expect(source).toMatch(/^## Worked example 2/m);
       expect(source).toMatch(/^## Worked example 3/m);
@@ -38,7 +38,7 @@ describe("DBMS Unit 6 higher normal forms", () => {
   it("teaches the full dependency chain from MVD through 4NF, 5NF, 6NF and DKNF", () => {
     const text = lessons.map((lesson) =>
       readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8"),
-    ).join("\\n");
+    ).join("\n");
     expect(text).toMatch(/tuple-swapping/i);
     expect(text).toMatch(/Fourth Normal Form/);
     expect(text).toMatch(/join dependenc/i);
