@@ -73,6 +73,6 @@ describe("DBMS Unit 6 higher normal forms", () => {
     const questionText = (unit?.questions ?? []).flatMap((question) => [
       question.topic, question.prompt, question.answerSummary, ...question.solutionSteps, ...question.remediation,
     ]).join(" ");
-    expect(lessonText + questionText).not.toMatch(/\\b(?:IGNOU|BCA|MCS-207|MCS-023|semester|university|board)\\b/i);
+    expect(lessonText + questionText).not.toMatch(/\b(?:IGNOU|BCA|MCS-207|MCS-023|semester|university|board)\b/i);
   });
 });
