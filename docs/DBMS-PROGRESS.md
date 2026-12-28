@@ -74,7 +74,8 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Eight original curriculum-practice questions with worked solutions and remediation are added to the question bank; no PYQ provenance is claimed.
 - Manifest now registers Unit 6 and four sequential lesson routes (planned sequence 27–30). The course overview on the branch reflects 30 lessons and 48 questions.
 - Lesson commits: c469af1b3b420a046e67d24e6591f284903dfd8d, d62f7ca6a5ac2598fc71b27106338050c62f8439 and 6420b11522bd5d300fd30b98303e5cc3990b567c. Question-bank, manifest and overview commits are also on the branch.
-- Remaining: dedicated Unit 6 regression tests, full content/provenance validation, exact-head CI and merge.
+- Added dedicated Unit 6 Vitest coverage for lesson/route/prerequisite completeness, topic coverage through 6NF/DKNF, eight-question solution structure and institution-neutrality. Updated the existing DBMS registry inventory assertion and course overview totals.
+- Remaining: exact-head CI, inspect any failures, verify accessibility/responsive evidence and merge.
 - No Unit 6 lesson is registered in the learner-facing manifest yet. Publish only after all four lessons, at least eight worked questions, tests and integration are complete.
 
 ## Outstanding scope
