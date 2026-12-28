@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed.",
   "units": [
     {
       "unit": 1,
@@ -886,6 +886,184 @@
           "id": "dbms-u05-q08",
           "origin": "curriculum-practice",
           "sourceRefs": []
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Higher Normal Forms",
+      "questions": [
+        {
+          "id": "dbms-u06-q01",
+          "origin": "curriculum-practice",
+          "topic": "MVD meaning and tuple-swapping rule",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "R(A,B,C) has tuples (a,b1,c1) and (a,b2,c2). If A ↠ B is a valid MVD, identify the additional tuples required and explain why the dependency is not a functional dependency.",
+          "answerSummary": "The tuples (a,b1,c2) and (a,b2,c1) are required. A may be associated with multiple B values; the MVD requires B and C values to combine independently rather than requiring one B per A.",
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Fix the common determinant value A=a in both given tuples.",
+            "Read A ↠ B as independence of B from the remaining attribute C for each fixed A.",
+            "Apply tuple swapping: combine b1 with c2 and b2 with c1 while keeping A=a.",
+            "The required tuples are (a,b1,c2) and (a,b2,c1).",
+            "A → B would instead require all tuples with A=a to have the same B value, which is not what the MVD says."
+          ],
+          "remediation": [
+            "Write the remaining attribute set as R − (A ∪ B) before applying tuple swapping.",
+            "Do not use the word determines for an MVD unless explaining the distinction from an FD."
+          ]
+        },
+        {
+          "id": "dbms-u06-q02",
+          "origin": "curriculum-practice",
+          "topic": "Trivial and non-trivial MVD classification",
+          "marks": 6,
+          "difficulty": "Intermediate",
+          "prompt": "For R(A,B,C,D), classify each MVD as trivial or non-trivial: (A ↠ B), (AB ↠ C), and (A ↠ BCD). State the rule used.",
+          "answerSummary": "A ↠ B is non-trivial; AB ↠ C is non-trivial because AB∪C is not the whole schema; A ↠ BCD is trivial because the right side contains all attributes outside A.",
+          "sourceRefs": [],
+          "solutionSteps": [
+            "An MVD X ↠ Y is trivial if Y ⊆ X or X ∪ Y = R.",
+            "For A ↠ B, B is not contained in A and A∪B is not all of ABCD, so it is non-trivial.",
+            "For AB ↠ C, C is not contained in AB and AB∪C=ABC, which omits D, so it is non-trivial.",
+            "For A ↠ BCD, A∪BCD=ABCD, so it is trivial.",
+            "Only a non-trivial MVD with a determinant that is not a superkey can violate 4NF."
+          ],
+          "remediation": [
+            "Check both triviality conditions; satisfying either one is enough.",
+            "Compare the union with the complete relation schema, not just the attributes mentioned in the determinant."
+          ]
+        },
+        {
+          "id": "dbms-u06-q03",
+          "origin": "curriculum-practice",
+          "topic": "4NF classification",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "R(Student, Hobby, Language) has independent hobbies and languages for each student. A student can have several of each. Identify a non-trivial MVD, test 4NF and give a decomposition.",
+          "answerSummary": "Student ↠ Hobby is non-trivial and Student is not a superkey, so R violates 4NF. Decompose into STUDENT_HOBBY(Student,Hobby) and STUDENT_LANGUAGE(Student,Language).",
+          "sourceRefs": [],
+          "solutionSteps": [
+            "State the semantic rule: each student's hobby set is independent of their language set.",
+            "Write Student ↠ Hobby; by complementation Student ↠ Language also holds.",
+            "The MVD is non-trivial because Hobby is neither contained in Student nor the whole relation outside Student.",
+            "Student is not a superkey because multiple hobbies and languages produce multiple tuples for one student.",
+            "Decompose into STUDENT_HOBBY(Student,Hobby) and STUDENT_LANGUAGE(Student,Language).",
+            "The MVD justifies the lossless join: joining the independent sets recreates exactly the permitted combinations."
+          ],
+          "remediation": [
+            "Do not infer independence from a sample table; it must be a business rule.",
+            "State the lossless-join justification and the superkey test separately."
+          ]
+        },
+        {
+          "id": "dbms-u06-q04",
+          "origin": "curriculum-practice",
+          "topic": "Cardinality and redundancy caused by independent facts",
+          "marks": 6,
+          "difficulty": "Intermediate",
+          "prompt": "A supplier has 5 independent certifications and 4 independent delivery regions. How many tuples are stored in a combined Supplier-Certification-Region relation for that supplier? How many independent facts are represented?",
+          "answerSummary": "The combined relation has 5×4=20 tuples but represents 9 independent facts: five certifications and four regions.",
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Let the certification set have size 5 and the region set have size 4.",
+            "Independence means every certification combines with every region.",
+            "The combined relation therefore has 5×4=20 tuples.",
+            "The underlying facts are five supplier-certification memberships plus four supplier-region memberships.",
+            "Thus 20 combined tuples encode 9 independent memberships, illustrating cross-product redundancy."
+          ],
+          "remediation": [
+            "Multiply set sizes for the Cartesian combinations.",
+            "Add the independent membership counts when counting facts; do not confuse rows with facts."
+          ]
+        },
+        {
+          "id": "dbms-u06-q05",
+          "origin": "curriculum-practice",
+          "topic": "Join dependency and spurious tuples",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "R(A,B,C) contains (a1,b1,c1), (a1,b2,c2), and (a2,b1,c2). Decompose into AB, AC and BC. Show one spurious tuple produced by joining the projections and decide whether the proposed join dependency holds.",
+          "answerSummary": "The join produces (a1,b1,c2), which is absent from R. The decomposition is lossy and the proposed join dependency does not hold for this instance.",
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Project R onto AB: (a1,b1), (a1,b2), (a2,b1).",
+            "Project R onto AC: (a1,c1), (a1,c2), (a2,c2).",
+            "Project R onto BC: (b1,c1), (b2,c2), (b1,c2).",
+            "The triple (a1,b1,c2) is supported by AB pair (a1,b1), AC pair (a1,c2), and BC pair (b1,c2).",
+            "That triple was not in the original R, so the join creates a spurious tuple.",
+            "Therefore the proposed join dependency is false for this instance and the decomposition is lossy."
+          ],
+          "remediation": [
+            "A single spurious tuple disproves losslessness.",
+            "Check membership in all projections, not only whether every original tuple survives."
+          ]
+        },
+        {
+          "id": "dbms-u06-q06",
+          "origin": "curriculum-practice",
+          "topic": "5NF and ternary relationship semantics",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A relation records which supplier supplies which part for which project. Explain why decomposing it into Supplier-Part, Supplier-Project and Part-Project tables is not automatically valid. State what must be true for the decomposition to be lossless.",
+          "answerSummary": "Pairwise facts do not automatically imply an approved triple. The join dependency must be a genuine business constraint holding for every legal instance; otherwise the join can create spurious supplier-part-project combinations.",
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Interpret each original tuple as one meaningful three-way supplier-part-project fact.",
+            "Project the relation into the three pairwise schemas.",
+            "Explain that a triple can appear in the join when all three pairwise pairs exist even though the triple itself was never approved.",
+            "The decomposition is lossless only if the join dependency (SP,SJ,PJ) holds for every legal database state.",
+            "If the business rule does not guarantee that condition, retain the ternary relation or model the association in another lossless way."
+          ],
+          "remediation": [
+            "Do not assume every ternary relationship is the join of its binary projections.",
+            "State the semantic join dependency before claiming a lossless decomposition."
+          ]
+        },
+        {
+          "id": "dbms-u06-q07",
+          "origin": "curriculum-practice",
+          "topic": "6NF temporal decomposition",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "An employee's department and salary have different validity periods. Explain why separate temporal relations may reduce redundancy and identify two temporal rules needed to make reconstruction correct.",
+          "answerSummary": "Separate employee-department and employee-salary histories can store independent changes without repeating unrelated facts. Reconstruction must respect interval overlap and constraints such as non-overlapping periods per fact type and explicit gap semantics.",
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Recognise that department and salary are separate facts whose change boundaries may differ.",
+            "A combined temporal relation can repeat a department value across salary intervals and vice versa.",
+            "Separate EMPLOYEE_DEPARTMENT(EmployeeId,DepartmentId,ValidFrom,ValidTo) and EMPLOYEE_SALARY(EmployeeId,Salary,ValidFrom,ValidTo).",
+            "A combined historical view must join rows whose validity intervals overlap, not merely rows with equal EmployeeId.",
+            "Define whether intervals are closed/open at boundaries and whether gaps or overlapping periods are allowed for each fact type.",
+            "Explain that 6NF can be useful for fact-granular temporal storage but is not automatically required for every table."
+          ],
+          "remediation": [
+            "Temporal joins require interval semantics, not only an entity-key equality join.",
+            "State the key and non-overlap assumptions for each temporal fact relation."
+          ]
+        },
+        {
+          "id": "dbms-u06-q08",
+          "origin": "curriculum-practice",
+          "topic": "DKNF and cross-row constraints",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "RESERVATION(CustomerId, ReservationId, Status) has ReservationId as a key and Status restricted to active, cancelled or completed. A rule permits at most three active reservations per customer. Explain why the rule prevents the relation from being in DKNF under the stated constraints.",
+          "answerSummary": "The maximum-three-active rule is a cross-row count constraint, not a domain or key constraint. DKNF requires all constraints to be expressible through domains and keys, so the stated rule is outside that form.",
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Identify ReservationId as the key that uniquely identifies each reservation.",
+            "Identify Status as a domain constraint restricting allowed status values.",
+            "The maximum-three-active rule counts rows sharing CustomerId and Status=active.",
+            "That rule cannot be expressed by the Status domain or the ReservationId key alone.",
+            "Therefore not all constraints are reducible to domain and key constraints, so the relation does not satisfy DKNF under the stated rules.",
+            "Mention that enforcement needs a concurrency-safe assertion, trigger, exclusion/aggregate mechanism or transactional application logic supported by the chosen DBMS."
+          ],
+          "remediation": [
+            "Separate single-row domain/key rules from cross-row aggregate rules.",
+            "A naive application-side count can race; mention transaction-safe enforcement."
+          ]
         }
       ]
     }
