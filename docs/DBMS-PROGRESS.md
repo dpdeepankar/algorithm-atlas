@@ -92,6 +92,8 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 
 - Exact-head pull_request workflow run #623 (52423034579) failed in Unit 7 validation after lint and typecheck passed. Four suites failed during curriculum registry initialization because lessons[30]–[32] used unsupported difficulty `Core`; supported lesson difficulty values are Introductory, Intermediate and Advanced. No lesson content or assertions were implicated. Corrected those three manifest entries to Intermediate in commit 5f3e06016940850b1db70380d6b581df852b44dd. Await a fresh exact-head run; build and Playwright were skipped after unit-test failure.
 
+- Exact-head pull_request workflow run #624 (52430877816) ran on the PR merge ref after the difficulty correction. Lint and typecheck passed; unit tests exposed two stale DBMS registry assertions expecting six modules although Unit 7 correctly adds the seventh module. The failures were in `apps/web/lib/dbms-unit-01.test.ts` and `apps/web/lib/dbms-unit-06.test.ts`; published lesson count remains 30 because Unit 7 lessons are release-candidate only. Updated both assertions to expect seven modules, preserving all lesson-count and publication assertions. Fix commits: 0562d5abf127ae49e45e1cc1c83fd60296618fbf and c1caf5eb254e0f5cca2a1d87d6699f9b09a94d6b. Await fresh exact-head CI; no merge until full pipeline and responsive/accessibility evidence pass.
+
 ## Outstanding scope
 
 - Units 8–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
