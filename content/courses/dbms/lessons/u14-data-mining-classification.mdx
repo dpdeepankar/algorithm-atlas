@@ -1,0 +1,123 @@
+# Data Mining Foundations and Classification
+
+## From stored data to a useful pattern
+
+Data mining searches data for patterns that are useful, non-obvious and sufficiently reliable to support a decision. It draws on database systems, statistics, machine learning and domain knowledge. A warehouse can provide integrated historical data, but data mining is not the same thing as warehousing: the warehouse stores and organises data; mining analyses it.
+
+A typical knowledge-discovery process is iterative: understand the business question; select data; clean, integrate and transform it; choose a mining task and algorithm; train or discover a pattern; evaluate against held-out evidence and domain constraints; then present, deploy and monitor the result.
+
+A technically accurate model can still be useless if the target is poorly defined, the sample is biased or the decision cost is ignored.
+
+## Classification: supervised learning
+
+Classification predicts a **predefined categorical label**. Examples include transaction fraud/not-fraud, support ticket category, or churn/no-churn. Training examples contain features and known labels. The algorithm learns a model, which is evaluated on examples not used to fit it.
+
+Do not confuse classification with clustering. Classification learns from known labels; clustering discovers groups without predefined labels.
+
+## K-nearest neighbours (KNN)
+
+KNN is an instance-based method. To classify a new point: choose features and a distance metric; scale numeric features when their units differ; choose k; compute distances; select the k closest points; predict the majority class, optionally using distance-weighted votes.
+
+For two numeric features, Euclidean distance is:
+
+[
+d(x,y)=sqrt{(x_1-y_1)^2+(x_2-y_2)^2}
+]
+
+Manhattan distance is:
+
+[
+d_1(x,y)=|x_1-y_1|+|x_2-y_2|
+]
+
+The choice of metric and scaling affects which points are considered close. A feature measured in rupees may dominate a feature measured from 0 to 1 unless scaling is considered.
+
+## Worked example 1: KNN by hand
+
+Training points:
+
+| Point | (x, y) | Class |
+|---|---|---|
+| A | (1, 1) | Red |
+| B | (2, 1) | Red |
+| C | (4, 3) | Blue |
+| D | (5, 4) | Blue |
+
+Classify Q=(3,2) using Euclidean distance and k=3.
+
+- d(Q,A)=√((2)^2+(1)^2)=√5≈2.236
+- d(Q,B)=√((1)^2+(1)^2)=√2≈1.414
+- d(Q,C)=√((-1)^2+(-1)^2)=√2≈1.414
+- d(Q,D)=√((-2)^2+(-2)^2)=√8≈2.828
+
+The three nearest are B (Red), C (Blue) and A (Red). The majority is Red, so KNN predicts Red. A tie-breaking policy would be required if votes were tied.
+
+## Decision trees
+
+A decision tree recursively splits examples using feature tests. Internal nodes contain tests, branches represent outcomes, and leaves contain predicted classes. A split should produce purer child groups than the parent.
+
+Common impurity measures include entropy and Gini impurity.
+
+[
+H(S)=-sum_i p_ilog_2 p_i
+]
+
+[
+Gini(S)=1-sum_i p_i^2
+]
+
+Information gain is the parent entropy minus the weighted child entropy. A decision tree can be interpreted as a sequence of rules, but a very deep tree can memorise training data.
+
+## Worked example 2: one split by information gain
+
+A training set has 10 records: 6 Positive and 4 Negative. A feature splits it into:
+- Left: 4 Positive, 0 Negative. Entropy = 0.
+- Right: 2 Positive, 4 Negative. Entropy approximately 0.918.
+
+Parent entropy:
+
+[
+H(S)=-(0.6log_2 0.6+0.4log_2 0.4)approx0.971
+]
+
+Weighted child entropy:
+
+[
+H_{after}=rac4{10}(0)+rac6{10}(0.918)approx0.551
+]
+
+Information gain:
+
+[
+IG=0.971-0.551=0.420	ext{ bits}
+]
+
+The split reduces uncertainty by approximately 0.420 bits. A complete tree compares candidate splits and applies stopping/pruning rules; one high-gain split alone does not prove the model generalises.
+
+## Evaluation and leakage
+
+Use separate training, validation and test data, or a suitable cross-validation design. Never allow target information or future data to leak into features. For imbalanced classes, accuracy alone can mislead. A classifier that labels every transaction legitimate may have high accuracy when fraud is rare but detect no fraud.
+
+A confusion matrix records true positives, false positives, true negatives and false negatives. Precision measures how many predicted positives are correct; recall measures how many actual positives are found. The appropriate trade-off depends on the cost of missed cases and false alarms.
+
+## Strengths and limitations
+
+- KNN is simple and can model irregular boundaries, but prediction can be expensive and distance becomes less meaningful in high dimensions.
+- Decision trees are interpretable and handle nonlinear feature interactions, but can overfit and change substantially with small data changes.
+- Both depend on representative, correctly labelled data and appropriate features.
+
+## Exam answer structure
+
+Define classification, explain labelled training and testing, describe KNN steps or a decision-tree split, show calculations, then discuss evaluation and limitations.
+
+## Common mistakes
+
+- Calling classification unsupervised.
+- Choosing KNN's k after inspecting the test set.
+- Ignoring feature scale.
+- Using training accuracy as proof of generalisation.
+- Treating information gain as the same quantity as classification accuracy.
+
+## Revision summary
+
+Classification predicts known categories from labelled examples. KNN uses nearby labelled records; decision trees split features to reduce impurity. Evaluate on unseen data and watch for imbalance, leakage and overfitting.
