@@ -312,3 +312,13 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Content is original curriculum practice, not an authentic past paper; no PYQ provenance is claimed.
 - No post-merge push workflow run was returned for the merge SHA.
 - Papers 2 and 3 remain outstanding. DBMS practical companion and final audit remain outstanding.
+
+
+### Full practice paper 2 — implementation in progress
+- Branch: `feat/dbms-full-practice-paper-02`, based on verified main SHA `9b58966ef0f30b47a316e0c4bef8c4298f8172a6`.
+- Adds an original 180-minute, 100-mark paper: Q1 compulsory (40 marks), any three of Q2–Q5 (20 marks each).
+- Twenty-four worked sub-questions cover database architecture, data models, ER, relational algebra, SQL/window functions, FDs, query optimisation, NULL semantics, BCNF/4NF, dependency preservation, serializability, locking, MVCC, 2PC, distributed fragmentation, NoSQL consistency and dimensional modelling.
+- Every part has item-level marking points and the paper has overall marking guidance.
+- Timed attempt stores answers only in browser memory; no readiness/mastery score.
+- All questions are generated curriculum practice, not authentic past-paper questions. No PYQ provenance is claimed.
+- Exact-head CI and merge pending. Paper 3, ten DBMS practical sessions, authentic PYQ mapping and final integrated audit remain outstanding.
