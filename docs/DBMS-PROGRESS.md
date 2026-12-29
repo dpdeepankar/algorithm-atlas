@@ -17,8 +17,8 @@
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
 | Official units | 16 | 11 published; Unit 12 in development | In progress |
-| Lessons | 77 | 54 published; Unit 12 has 1 unregistered lesson draft | In progress |
-| Unit-wise questions | At least 128 | 88 published; Unit 12 question bank pending | In progress |
+| Lessons | 77 | 54 published; Unit 12 has 4 release-candidate lessons | In progress |
+| Unit-wise questions | At least 128 | 88 published; Unit 12 has 8 release-candidate questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
