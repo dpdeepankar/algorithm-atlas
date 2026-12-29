@@ -10,9 +10,9 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("publishes four complete lessons with valid prerequisite and route mappings", () => {
     expect(dbmsRegistry.course.slug).toBe("dbms");
-    expect(dbmsRegistry.modules).toHaveLength(8);
+    expect(dbmsRegistry.modules).toHaveLength(9);
     const publishedLessons = dbmsRegistry.lessons.filter((lesson) => lesson.status === "published");
-    expect(publishedLessons).toHaveLength(39);
+    expect(publishedLessons).toHaveLength(43);
     expect(publishedLessons.every((lesson) => lesson.status === "published")).toBe(true);
     for (const lesson of publishedLessons) {
       for (const prerequisiteId of lesson.prerequisiteLessonIds) {
@@ -125,7 +125,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 4 file-organisation questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 4);
-    expect(unit?.questions).toHaveLength(8);
+    expect(unit?.questions).toHaveLength(9);
     const ids = unit?.questions.map((question) => question.id) ?? [];
     expect(new Set(ids).size).toBe(ids.length);
     for (const question of unit?.questions ?? []) {
@@ -141,7 +141,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 3 questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 3);
-    expect(unit?.questions).toHaveLength(8);
+    expect(unit?.questions).toHaveLength(9);
     const ids = unit?.questions.map((question) => question.id) ?? [];
     expect(new Set(ids).size).toBe(ids.length);
     for (const question of unit?.questions ?? []) {
@@ -157,7 +157,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 2 questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 2);
-    expect(unit?.questions).toHaveLength(8);
+    expect(unit?.questions).toHaveLength(9);
     for (const question of unit?.questions ?? []) {
       expect(question.origin).toBe("curriculum-practice");
       expect(question.sourceRefs).toHaveLength(0);
@@ -168,7 +168,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 1 questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 1);
-    expect(unit?.questions).toHaveLength(8);
+    expect(unit?.questions).toHaveLength(9);
     const ids = unit?.questions.map((question) => question.id) ?? [];
     expect(new Set(ids).size).toBe(ids.length);
     for (const question of unit?.questions ?? []) {
@@ -215,7 +215,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 5 normalization questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 5);
-    expect(unit?.questions).toHaveLength(8);
+    expect(unit?.questions).toHaveLength(9);
     for (const question of unit?.questions ?? []) {
       expect(question.origin).toBe("curriculum-practice");
       expect(question.sourceRefs).toHaveLength(0);
