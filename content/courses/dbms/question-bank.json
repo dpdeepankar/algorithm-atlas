@@ -1532,7 +1532,7 @@
           "topic": "Assertions and declarative constraints",
           "marks": 8,
           "difficulty": "Advanced",
-          "prompt": "A university database must ensure every course section has at least one instructor and enrolled students never exceed capacity. Explain which rules fit row constraints and which need cross-table enforcement. State the portability issue with SQL ASSERTION.",
+          "prompt": "A course platform database must ensure every course section has at least one instructor and enrolled students never exceed capacity. Explain which rules fit row constraints and which need cross-table enforcement. State the portability issue with SQL ASSERTION.",
           "answerSummary": "A row CHECK can enforce a stored capacity count and non-negative values. Instructor existence is cross-table; SQL ASSERTION is standard in concept but unsupported by many mainstream engines. A trigger or transactional service must handle concurrency safely.",
           "solutionSteps": [
             "Classify each invariant as row-local or cross-table.",
