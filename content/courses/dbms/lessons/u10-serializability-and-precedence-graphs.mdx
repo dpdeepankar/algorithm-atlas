@@ -1,0 +1,48 @@
+# Serializability and Precedence Graphs
+
+## The correctness target
+A concurrent schedule is serializable when its effect is equivalent to some serial ordering of the same transactions. Serializability gives the concurrency of interleaving without accepting an arbitrary result.
+
+## 1. Conflicting operations
+Two operations conflict when they:
+- belong to different transactions;
+- access the same data item; and
+- at least one operation is a write.
+
+Therefore read-read does not conflict. Read-write, write-read and write-write on the same item do conflict. The order of a conflicting pair must be preserved when constructing a conflict-equivalent schedule.
+
+## 2. Precedence graph algorithm
+Create one vertex per transaction. For each conflicting pair in schedule order, add a directed edge from the transaction performing the earlier operation to the transaction performing the later operation.
+
+- If the graph is acyclic, the schedule is conflict-serializable.
+- If it contains a directed cycle, it is not conflict-serializable.
+- A topological ordering of an acyclic graph gives an equivalent serial order.
+
+## 3. Worked example
+Schedule:
+~~~text
+r1(A), w1(A), r2(A), w2(B), r1(B), w1(B)
+~~~
+
+On A, w1(A) precedes r2(A), so add T1 → T2. On B, w2(B) precedes r1(B), so add T2 → T1. The graph contains a cycle T1 → T2 → T1. The schedule is not conflict-serializable.
+
+## 4. Conflict versus view serializability
+Conflict serializability preserves the order of every conflicting pair. It is efficiently tested with the precedence graph.
+
+View serializability is broader. It requires the same initial reads, the same read-from relationships and the same final writer for each item. Some schedules with blind writes are view-serializable but not conflict-serializable. Testing view serializability in general is substantially harder.
+
+## 5. Recoverability is a separate property
+Serializability concerns equivalence to serial execution. Recoverability concerns commit dependencies. If T2 reads a value written by T1, T2 should not commit before T1 commits. Cascadeless and strict schedules impose stronger restrictions on dirty reads/writes. A schedule can be serializable yet have unsafe commit ordering if recoverability is ignored.
+
+## Common mistakes
+1. Adding an edge for read-read operations.
+2. Reversing edge direction.
+3. Declaring a schedule serializable because each transaction is individually valid.
+4. Treating conflict and view serializability as synonyms.
+5. Confusing serializability with recoverability.
+
+## Exam answer structure
+List conflicts; construct vertices and directed edges; show a topological order or cycle; conclude conflict serializability; distinguish view serializability and recoverability.
+
+## Recap
+The precedence graph turns conflict serializability into a cycle test. Direction matters, and one cycle is enough to reject the schedule.
