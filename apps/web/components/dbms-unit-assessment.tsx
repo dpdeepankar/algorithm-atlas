@@ -28,22 +28,25 @@ function formatTime(seconds: number) {
 }
 
 export function DbmsUnitAssessment({ unit, title, durationMinutes, maxMarks, questions }: Props) {
-  const [remainingSeconds, setRemainingSeconds] = useState(durationMinutes * 60);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [attempt, setAttempt] = useState({
+    remainingSeconds: durationMinutes * 60,
+    answers: {} as Record<string, string>,
+    submitted: false,
+  });
+  const { remainingSeconds, answers, submitted } = attempt;
   const answeredCount = Object.values(answers).filter((answer) => answer.trim().length > 0).length;
 
   useEffect(() => {
     if (submitted) return;
     const timer = window.setInterval(() => {
-      setRemainingSeconds((current) => Math.max(0, current - 1));
+      setAttempt((current) => {
+        if (current.submitted) return current;
+        const remaining = Math.max(0, current.remainingSeconds - 1);
+        return { ...current, remainingSeconds: remaining, submitted: remaining === 0 };
+      });
     }, 1000);
     return () => window.clearInterval(timer);
   }, [submitted]);
-
-  useEffect(() => {
-    if (remainingSeconds === 0 && !submitted) setSubmitted(true);
-  }, [remainingSeconds, submitted]);
 
   return (
     <section className="dbms-assessment" aria-labelledby="assessment-title">
@@ -77,7 +80,7 @@ export function DbmsUnitAssessment({ unit, title, durationMinutes, maxMarks, que
             <span>Your answer</span>
             <textarea
               value={answers[question.id] ?? ""}
-              onChange={(event) => setAnswers((current) => ({ ...current, [question.id]: event.target.value }))}
+              onChange={(event) => setAttempt((current) => ({ ...current, answers: { ...current.answers, [question.id]: event.target.value } }))}
               disabled={submitted}
               rows={5}
               placeholder="Write your answer and show the reasoning..."
@@ -100,7 +103,7 @@ export function DbmsUnitAssessment({ unit, title, durationMinutes, maxMarks, que
       {!submitted ? (
         <div className="dbms-assessment-submit">
           <p>Submitting ends the attempt and reveals all worked solutions. The timer also submits automatically at zero.</p>
-          <button type="button" onClick={() => setSubmitted(true)}>Submit assessment and reveal solutions</button>
+          <button type="button" onClick={() => setAttempt((current) => ({ ...current, submitted: true }))}>Submit assessment and reveal solutions</button>
         </div>
       ) : (
         <div className="dbms-assessment-complete" role="status">
