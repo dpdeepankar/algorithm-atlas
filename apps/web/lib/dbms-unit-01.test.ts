@@ -125,7 +125,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 4 file-organisation questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 4);
-    expect(unit?.questions).toHaveLength(9);
+    expect(unit?.questions).toHaveLength(8);
     const ids = unit?.questions.map((question) => question.id) ?? [];
     expect(new Set(ids).size).toBe(ids.length);
     for (const question of unit?.questions ?? []) {
@@ -141,7 +141,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 3 questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 3);
-    expect(unit?.questions).toHaveLength(9);
+    expect(unit?.questions).toHaveLength(8);
     const ids = unit?.questions.map((question) => question.id) ?? [];
     expect(new Set(ids).size).toBe(ids.length);
     for (const question of unit?.questions ?? []) {
@@ -157,7 +157,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 2 questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 2);
-    expect(unit?.questions).toHaveLength(9);
+    expect(unit?.questions).toHaveLength(8);
     for (const question of unit?.questions ?? []) {
       expect(question.origin).toBe("curriculum-practice");
       expect(question.sourceRefs).toHaveLength(0);
@@ -168,7 +168,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 1 questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 1);
-    expect(unit?.questions).toHaveLength(9);
+    expect(unit?.questions).toHaveLength(8);
     const ids = unit?.questions.map((question) => question.id) ?? [];
     expect(new Set(ids).size).toBe(ids.length);
     for (const question of unit?.questions ?? []) {
@@ -215,7 +215,7 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("provides eight complete Unit 5 normalization questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 5);
-    expect(unit?.questions).toHaveLength(9);
+    expect(unit?.questions).toHaveLength(8);
     for (const question of unit?.questions ?? []) {
       expect(question.origin).toBe("curriculum-practice");
       expect(question.sourceRefs).toHaveLength(0);
