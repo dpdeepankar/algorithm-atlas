@@ -21,7 +21,7 @@
 | Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
-| Full timed practice papers | 3 | 1 merged and verified | In progress |
+| Full timed practice papers | 3 | 2 merged and verified | In progress |
 | DBMS practical sessions | 10 | 0 | Not started |
 | Final audit | 1 | 0 | Not started |
 
@@ -335,3 +335,16 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Failure 1: Paper 1's navigation test used a non-exact accessible-name locator which matched both Paper 1 and Paper 2 links after catalogue expansion. Corrected the locator to `exact: true`; retained the coverage.
 - Failure 2: Paper 2's mobile route had document scroll width 455px at a 390px viewport. Added scoped DBMS assessment width/min-width/box-sizing and long-content wrapping constraints; the 390px overflow assertion remains unchanged.
 - Fix commits: `fca263d25e3a64961fd81a61021a9a4b728b23b9` (responsive containment), `6cd4f8d0e146be1b55137d369d5b1cde64ed8193` (unambiguous Paper 1 route test). Re-run exact-head CI required; no merge until all gates pass.
+
+
+### Full practice paper 2 — merged and verified
+- PR #164 merged by squash on 29 December 2026.
+- Exact validated PR head: ef42f68e5a518a63ecbb56be1c4bed7739f176fd.
+- Exact-head pull_request workflow run #667 (52560395542) completed successfully. The validation job passed dependency installation, lint, typecheck, unit tests, production build, Playwright runner/browser installation and browser E2E.
+- Squash merge SHA and independently verified latest main SHA: 374772cb56cd35d8f888c11a988f073530463b3d.
+- Paper contains 24 worked sub-questions in the 180-minute/100-mark format: compulsory Q1 (40 marks), any three of Q2–Q5 (20 marks each).
+- Red-team review corrected the candidate-key set in Q1(f) to {A, C, D, E}; the corrected answer was included in the exact-head CI run.
+- Initial Playwright failures were fixed without weakening coverage: the Paper 1 catalogue locator now uses an exact accessible name, and scoped DBMS assessment CSS contains long content at a 390px viewport. Run #667 passed the full browser suite.
+- All items are original curriculum practice, not authentic past-paper questions. No PYQ provenance is claimed.
+- No post-merge push workflow run was returned for the merge SHA.
+- Paper 3, ten DBMS practical sessions, authentic PYQ mapping and final integrated audit remain outstanding.
