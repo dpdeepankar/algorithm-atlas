@@ -1,6 +1,6 @@
 # Unit 12 Implementation Record: Query Evaluation
 
-**Status:** Release candidate; four lessons and eight questions implemented, pending exact-head validation and merge.  
+**Status:** Merged and published.  
 **Branch:** feat/dbms-unit-12-query-evaluation  
 **Base main SHA:** 53904e3119dd0db35f68badddadd4ac83dea52db
 
@@ -18,7 +18,7 @@
 3. `u12-relational-algebra-equivalence-and-query-rewrites.mdx` — safe selection/projection pushdown, join transformations, equivalence and SQL semantic hazards.
 4. `u12-statistics-cardinality-plan-choice-and-view-processing.mdx` — histograms, NDV, cardinality estimates, plan comparison and view processing/materialization.
 
-All four lessons and the aligned question bank are registered on the feature branch. They are not learner-visible until the release PR merges.
+All four lessons and the aligned question bank are published in the main branch. PR #155 passed exact-head validation and was squash-merged on 29 December 2026 (merge commit 4f40e9a24a0ef152e89008e3d449e0452860e5b9).
 
 ## Quality requirements
 
