@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import manifest from "../../../content/courses/dbms/manifest.json";
 import bank from "../../../content/courses/dbms/question-bank.json";
+import { dbmsRegistry } from "./curriculum";
 
 describe("DBMS Unit 7 SQL fundamentals", () => {
   const lessonDirectory = join(process.cwd(), "../../content/courses/dbms/lessons");
