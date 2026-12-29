@@ -34,7 +34,8 @@
       ],
       "solutionSql": [
         "INSERT INTO training.department (name) VALUES ('Computing'), ('Design');",
-        "INSERT INTO training.student (email, full_name, department_id, age) VALUES ('a@example.test', 'Asha Rao', 1, 21), ('b@example.test', 'Bilal Khan', 1, 22), ('c@example.test', 'Chen Li', 2, 20);"
+        "INSERT INTO training.student (email, full_name, department_id, age) VALUES ('a@example.test', 'Asha Rao', 1, 21), ('b@example.test', 'Bilal Khan', 1, 22), ('c@example.test', 'Chen Li', 2, 20);",
+        "SELECT d.name AS department, count(s.student_id) AS student_count FROM training.department d LEFT JOIN training.student s USING (department_id) GROUP BY d.department_id, d.name ORDER BY d.department_id;"
       ],
       "expectedResults": [
         "Two department rows and three student rows are inserted.",
