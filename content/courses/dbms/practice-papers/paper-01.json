@@ -146,12 +146,13 @@
           "marks": 4,
           "topic": "Functional dependencies and keys",
           "prompt": "For R(A,B,C,D,E), F={A→BC, C→D, BD→E, E→A}, compute A+, identify candidate keys and justify whether any single attribute is a candidate key.",
-          "answer": "A+ starts {A}; A→BC adds B,C; C→D adds D; BD→E adds E. Thus A+ is all attributes and A is a key. E→A followed by A→BC, C→D and BD→E gives E+ all attributes, so E is a key. B alone, C alone and D alone do not determine all attributes; combinations must be tested for minimality. BD+ adds E, then A, then B,C,D, so BD is a superkey but not a candidate key because E alone is a key and BD is not minimal. Candidate keys are A and E.",
+          "answer": "A+ = {A, B, C, D, E}: A→BC adds B,C; C→D adds D; BD→E adds E. E+ is all attributes because E→A and A→BC, then C→D. BC+ adds D, then BD→E, so BC is a key. BD+ adds E, then A, then B,C,D, so BD is a key. Candidate keys are A, E, BC and BD; each is minimal. No proper subset of any listed key determines all attributes.",
           "marking": [
-            "1 mark: A+ derivation",
-            "1 mark: E+ derivation",
-            "1 mark: A and E keys",
-            "1 mark: minimality and rejection of non-minimal BD"
+            "1 mark: correct A+ derivation",
+            "1 mark: correct E+ derivation",
+            "1 mark: derives BC+ and identifies BC as a key",
+            "1 mark: derives BD+ and identifies BD as a key",
+            "1 mark: candidate-key minimality"
           ]
         },
         {
