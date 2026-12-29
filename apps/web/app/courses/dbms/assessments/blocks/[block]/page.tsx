@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow } from "@/components/ui/primitives";
-import blocks from "../../../../../../../content/courses/dbms/block-assessments.json";
+import blocks from "../../../../../../../../content/courses/dbms/block-assessments.json";
 import bank from "../../../../../../../content/courses/dbms/question-bank.json";
 import { DbmsUnitAssessment } from "@/components/dbms-unit-assessment";
 
