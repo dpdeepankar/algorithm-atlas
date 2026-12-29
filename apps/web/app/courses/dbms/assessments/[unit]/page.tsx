@@ -22,8 +22,9 @@ export default async function DbmsUnitAssessmentPage({ params }: Props) {
   if (!assessment) notFound();
   const sourceUnit = bank.units.find((item) => item.unit === assessment.unit);
   if (!sourceUnit) notFound();
-  const questions = assessment.questionIds.map((id) => sourceUnit.questions.find((question) => question.id === id));
-  if (questions.some((question) => !question)) notFound();
+  const selectedQuestions = assessment.questionIds.map((id) => sourceUnit.questions.find((question) => question.id === id));
+  if (selectedQuestions.some((question) => !question)) notFound();
+  const questions = selectedQuestions.filter((question): question is NonNullable<typeof question> => Boolean(question));
 
   return (
     <>
