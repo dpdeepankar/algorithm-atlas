@@ -367,10 +367,10 @@
         "Document-based databases"
       ],
       "plannedLessons": [
-        "NoSQL: meaning, history, features and the problems it addresses",
-        "Relational versus NoSQL databases: schema, scale, consistency and use-case trade-offs",
-        "Column-family databases and data modelling",
-        "Graph, key-value and document databases with model-selection examples"
+        "NoSQL: Meaning, History, Features and Motivation",
+        "Relational versus NoSQL: Schema, Scale and Consistency Trade-offs",
+        "Wide-Column and Column-Family Databases",
+        "Graph, Key-Value and Document Databases: Models and Selection"
       ],
       "priority": "high"
     },
