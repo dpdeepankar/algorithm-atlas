@@ -2074,6 +2074,188 @@
           "origin": "curriculum-practice"
         }
       ]
+    },
+    {
+      "unit": 12,
+      "title": "Query Evaluation",
+      "questions": [
+        {
+          "id": "dbms-u12-q01",
+          "topic": "Query-processing stages",
+          "prompt": "A reporting application submits a SQL query joining Orders and Customers, filtering by region and grouping by month. Explain the stages from SQL submission to returned rows, and identify where logical and physical optimization occur.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "A DBMS parses and validates SQL, translates it to a logical representation, explores equivalent expressions, selects physical operators using estimates and executes the chosen plan.",
+          "solutionSteps": [
+            "Parse tokens and build a syntax tree; reject malformed SQL.",
+            "Resolve table, column and function names using the catalogue; check privileges and types.",
+            "Translate the validated statement into a logical relational-algebra expression.",
+            "Apply semantics-preserving rewrites such as predicate pushdown and projection pruning.",
+            "Estimate cardinalities and I/O/CPU costs for candidate physical operators.",
+            "Choose an execution plan, then execute operators and return rows."
+          ],
+          "remediation": [
+            "Draw the pipeline as parse, validate, logical plan, rewrite, physical plan, execute.",
+            "Do not call parsing or execution itself query optimization."
+          ]
+        },
+        {
+          "id": "dbms-u12-q02",
+          "topic": "Page-scan and selection cost",
+          "prompt": "A relation occupies 1,200 disk pages. A query selects 2% of rows using a non-indexed predicate. Estimate the basic page-I/O cost of a full scan and explain why low selectivity does not automatically make the scan expensive relative to an unclustered index.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "A full scan reads approximately 1,200 pages; with no usable index the predicate is tested as pages are read. The 2% result size does not reduce pages scanned.",
+          "solutionSteps": [
+            "Identify the access path: no usable index is available.",
+            "Let B(R)=1,200 pages.",
+            "A sequential scan reads each page once, so cost is approximately 1,200 page I/Os.",
+            "Apply the predicate to tuples as they are encountered; qualifying output is about 2% of tuples, not 2% of pages.",
+            "An unclustered index may require many scattered data-page reads even for a small result.",
+            "Compare measured page reads, caching and clustering before choosing an index."
+          ],
+          "remediation": [
+            "Separate qualifying-row count from pages that must be inspected.",
+            "State whether the index is clustered and whether all qualifying tuples are covered."
+          ]
+        },
+        {
+          "id": "dbms-u12-q03",
+          "topic": "External merge sort",
+          "prompt": "A file contains 900 pages and the DBMS has 90 buffer pages. Estimate the number of initial sorted runs and the number of merge passes, then estimate the I/O cost using the standard external merge-sort model.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "The initial run count is ceil(900/90)=10. A merge pass can merge up to 89 runs, so one merge pass is sufficient. Total cost is approximately 2B(1+passes)=3,600 page I/Os.",
+          "solutionSteps": [
+            "Initial run generation reads and writes the file: 2B=1,800 I/Os.",
+            "Each in-memory run contains up to M=90 pages.",
+            "Number of initial runs is ceil(900/90)=10.",
+            "A merge pass can merge at most M−1=89 runs using one output buffer.",
+            "Since 10≤89, only one merge pass is needed.",
+            "That pass reads and writes 900 pages: another 1,800 I/Os; total 3,600."
+          ],
+          "remediation": [
+            "Check whether the question counts run generation as pass zero or pass one.",
+            "Remember one buffer is reserved for output during merging."
+          ]
+        },
+        {
+          "id": "dbms-u12-q04",
+          "topic": "Join algorithm cost",
+          "prompt": "Relations R and S occupy 500 and 40 pages. Estimate the page-I/O cost of a simple page nested-loop join with R as outer, then reverse the outer relation. Ignore output writes and assume no useful index.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "With one page of memory for the inner scan, cost is B(outer)+B(outer)×B(inner). R outer costs 500+500×40=20,500; S outer costs 40+40×500=20,040. The smaller outer relation is slightly cheaper.",
+          "solutionSteps": [
+            "For simple page nested-loop join, read the outer once.",
+            "For each outer page, scan the entire inner relation.",
+            "R outer: 500 + 500×40 = 20,500 I/Os.",
+            "S outer: 40 + 40×500 = 20,040 I/Os.",
+            "The second orientation wins because the smaller relation is the outer input.",
+            "Block nested-loop, indexes, hash join or sort-merge may be substantially cheaper; compare available memory and ordering."
+          ],
+          "remediation": [
+            "Do not confuse tuple nested-loop with page nested-loop formulas.",
+            "State that output writes and caching are excluded."
+          ]
+        },
+        {
+          "id": "dbms-u12-q05",
+          "topic": "Selection pushdown and projection pruning",
+          "prompt": "Given R(A,B,C) joined with S(C,D), followed by filters R.B=7 and S.D='X', and final output R.A,S.D, describe a semantics-preserving rewrite that reduces intermediate data.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "Push each local selection to its input and project only attributes needed for filtering/join/output: π(A,C)(σ(B=7)(R)) joined with π(C,D)(σ(D='X')(S)), then project A,D.",
+          "solutionSteps": [
+            "Identify predicates that reference only R: B=7.",
+            "Push σ(B=7) below the join to reduce R before joining.",
+            "Push σ(D='X') below the join to reduce S.",
+            "Retain R.C and S.C because they are join keys.",
+            "Retain R.A and S.D because they are required output attributes.",
+            "Project away unused attributes before the join, then project final A,D."
+          ],
+          "remediation": [
+            "Never project away a join key or a column needed by a later predicate.",
+            "For outer joins, predicate movement can change NULL-extension semantics; prove equivalence first."
+          ]
+        },
+        {
+          "id": "dbms-u12-q06",
+          "topic": "Cardinality and selectivity",
+          "prompt": "A table has 100,000 rows. An equality predicate on a uniformly distributed attribute has 500 distinct values and no NULLs. Estimate selectivity and qualifying rows. State assumptions and one reason the estimate may be wrong.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "Uniform equality selectivity is 1/500=0.002 (0.2%), giving about 200 rows. Skew, stale statistics or correlation can invalidate the estimate.",
+          "solutionSteps": [
+            "Assume values are uniformly distributed and the predicate is equality on one value.",
+            "Selectivity≈1/NDV=1/500=0.002.",
+            "Expected rows=100,000×0.002=200.",
+            "This is an estimate, not a guaranteed count.",
+            "Heavy skew can make one value much more or less common.",
+            "Stale statistics, correlated columns and NULL distribution can also distort estimates."
+          ],
+          "remediation": [
+            "Define NDV as number of distinct values.",
+            "State uniformity and independence assumptions explicitly."
+          ]
+        },
+        {
+          "id": "dbms-u12-q07",
+          "topic": "Plan selection",
+          "prompt": "Two candidate plans return the same result. Plan A estimates 3,000 page reads and 1.2 seconds CPU; Plan B estimates 1,800 page reads and 2.0 seconds CPU. Explain why page-read counts alone do not prove Plan B is faster and how to compare them.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "A weighted cost model must account for storage latency, CPU, memory, parallelism, cache state and concurrency. If I/O dominates, B may win; if CPU dominates, A may win. Validate estimates against actual execution metrics.",
+          "solutionSteps": [
+            "Confirm both plans are semantically equivalent and return the same rows.",
+            "Identify the cost model and units; page reads and CPU seconds cannot simply be added without weights.",
+            "Estimate I/O latency and CPU contribution under the target storage and workload.",
+            "Account for memory spills, random versus sequential reads, cache hits and parallel execution.",
+            "Compare estimated total cost and expected variance under concurrency.",
+            "Measure actual rows, logical/physical reads, CPU, elapsed time and spills to validate."
+          ],
+          "remediation": [
+            "Do not treat optimizer cost units as universal wall-clock seconds.",
+            "Compare estimated and actual cardinalities at each operator."
+          ]
+        },
+        {
+          "id": "dbms-u12-q08",
+          "topic": "Views and materialization",
+          "prompt": "A dashboard repeatedly runs an expensive aggregate query over a large fact table. Compare a normal view with a materialized view, including query processing, freshness and maintenance costs.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "A normal view is usually expanded into its defining query and recomputed; a materialized view stores results and can accelerate reads but consumes storage and requires refresh/maintenance to control staleness.",
+          "solutionSteps": [
+            "A normal view stores a query definition rather than necessarily storing result rows.",
+            "The optimizer expands or integrates the view definition into the calling query and optimizes the combined expression.",
+            "A materialized view stores derived rows and may avoid repeated joins/aggregations.",
+            "Reads can be faster, but storage and refresh/maintenance work are added.",
+            "Refresh may be immediate, incremental or scheduled depending on DBMS support and definition.",
+            "Choose based on query frequency, acceptable staleness, update rate, refresh cost and consistency requirements."
+          ],
+          "remediation": [
+            "Do not assume every DBMS supports the same materialized-view refresh semantics.",
+            "State freshness and maintenance trade-offs, not just read speed."
+          ]
+        }
+      ]
     }
   ]
 }
