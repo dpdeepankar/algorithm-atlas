@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "id": "dbms-practice-paper-03",
+  "courseId": "dbms",
+  "title": "Full Practice Paper 3",
+  "origin": "generated-curriculum-practice",
+  "authenticity": "This is an original generated practice paper. It is not an authentic past paper and carries no official-paper provenance.",
+  "durationMinutes": 180,
+  "totalMarks": 100,
+  "instructions": [
+    "Time allowed: 3 hours. Maximum marks: 100.",
+    "Question 1 is compulsory and carries 40 marks. Answer all eight parts.",
+    "Answer any three of Questions 2–5. Each carries 20 marks.",
+    "Show intermediate reasoning, assumptions, diagrams, relational algebra and SQL where requested.",
+    "Attempt the paper before opening worked solutions. Answers remain in this browser tab only; no readiness score is calculated."
+  ],
+  "sections": [
+    {
+      "id": "q1",
+      "number": 1,
+      "title": "Compulsory concepts and applied foundations",
+      "compulsory": true,
+      "marks": 40,
+      "parts": [
+        {
+          "id": "q1a",
+          "marks": 5,
+          "topic": "Integrity and keys",
+          "prompt": "A CUSTOMER table has CustomerId, Email and Name. Email is unique but may change. Recommend primary and alternate keys and explain why a natural key can be risky.",
+          "answer": "Use immutable CustomerId as the primary key and enforce Email with a UNIQUE constraint as an alternate candidate key while present. Email can change, may be reassigned under policy and can have lifecycle/privacy complications; a stable surrogate avoids cascading identity changes.",
+          "marking": [
+            "Stable PK (2)",
+            "Email uniqueness (1)",
+            "Natural-key risk (2)."
+          ]
+        },
+        {
+          "id": "q1b",
+          "marks": 5,
+          "topic": "ER cardinality",
+          "prompt": "A library member can borrow many copies over time; each loan refers to exactly one member and one physical copy. Model the entities and cardinalities, including a rule preventing simultaneous active loans of one copy.",
+          "answer": "MEMBER(MemberId), COPY(CopyId) and LOAN(LoanId, MemberId FK, CopyId FK, BorrowedAt, ReturnedAt). MEMBER 1:N LOAN and COPY 1:N LOAN over time. Enforce at most one active loan per copy with a filtered/partial unique constraint where supported or a transactionally safe equivalent; FKs alone do not enforce it.",
+          "marking": [
+            "Entities and keys (1)",
+            "Two 1:N relationships (2)",
+            "Temporal active-loan invariant (2)."
+          ]
+        },
+        {
+          "id": "q1c",
+          "marks": 5,
+          "topic": "Relational algebra",
+          "prompt": "Given PRODUCT(ProductId,Category,Price) and ORDER_LINE(OrderId,ProductId,Qty), express product IDs in category 'Books' that appear in an order with Qty greater than 2.",
+          "answer": "Let B = σCategory='Books'(PRODUCT), L = σQty>2(ORDER_LINE). Result is πProductId(B ⋈ B.ProductId=L.ProductId L). Keep ProductId in both inputs until the join, then project the requested attribute.",
+          "marking": [
+            "Selections (2)",
+            "Correct join predicate (1)",
+            "Projection (1)",
+            "Attribute retention explanation (1)."
+          ]
+        },
+        {
+          "id": "q1d",
+          "marks": 5,
+          "topic": "SQL grouping",
+          "prompt": "Write SQL to show each department with at least five employees and its average salary, highest average first.",
+          "answer": "SELECT DeptId, AVG(Salary) AS AvgSalary FROM EMPLOYEE GROUP BY DeptId HAVING COUNT(*) >= 5 ORDER BY AvgSalary DESC; WHERE filters rows before grouping; HAVING filters groups after aggregation.",
+          "marking": [
+            "GROUP BY (1)",
+            "AVG (1)",
+            "HAVING COUNT (2)",
+            "ORDER BY (1)."
+          ]
+        },
+        {
+          "id": "q1e",
+          "marks": 5,
+          "topic": "Normalisation",
+          "prompt": "R(Student,Course,Instructor,Room) has (Student,Course)→Room and Course→Instructor. Explain the partial dependency and a suitable 2NF decomposition.",
+          "answer": "The candidate key is (Student,Course). Course→Instructor depends on only part of that composite key, so it violates 2NF. Decompose into COURSE(Course,Instructor) and ENROLMENT(Student,Course,Room). The common Course determines COURSE, giving a lossless binary decomposition.",
+          "marking": [
+            "Candidate key (1)",
+            "Partial dependency (2)",
+            "Decomposition (1)",
+            "Lossless reasoning (1)."
+          ]
+        },
+        {
+          "id": "q1f",
+          "marks": 5,
+          "topic": "Index access cost",
+          "prompt": "A table has 1,000,000 rows. A predicate returns 400,000 rows. Explain why a full scan may beat a nonclustered index lookup despite the index height being small.",
+          "answer": "The index may identify many row pointers, causing large numbers of random data-page reads. A sequential scan reads pages efficiently and can be cheaper at high selectivity. Compare estimated page I/O, clustering, cache and covering-index effects; row count alone is insufficient.",
+          "marking": [
+            "High selectivity definition (1)",
+            "Random lookup cost (2)",
+            "Sequential scan comparison (1)",
+            "Statistics/measurement caveat (1)."
+          ]
+        },
+        {
+          "id": "q1g",
+          "marks": 5,
+          "topic": "Isolation anomaly",
+          "prompt": "T1 reads account balance 100; T2 adds 20 and commits; T1 then adds 10 based on its earlier value and writes 110. Name the anomaly and give two controls.",
+          "answer": "This is a lost update: T1 overwrites T2's committed increment. Use an atomic UPDATE Balance=Balance+10, or optimistic version checking/row locking so T1 detects the intervening write and retries. Keep the read-modify-write in one transaction.",
+          "marking": [
+            "Anomaly (2)",
+            "Atomic update (1)",
+            "Version/locking control (1)",
+            "Transaction boundary (1)."
+          ]
+        },
+        {
+          "id": "q1h",
+          "marks": 5,
+          "topic": "Recovery",
+          "prompt": "Explain why a checkpoint does not simply mean that every dirty page is on disk and how recovery uses checkpoint information.",
+          "answer": "A fuzzy checkpoint records recovery metadata while transactions and page writes may continue; it need not flush every dirty page. Recovery uses checkpoint, transaction-table and dirty-page information to limit analysis and identify redo/undo work. Exact details depend on the recovery algorithm.",
+          "marking": [
+            "Fuzzy checkpoint meaning (2)",
+            "Metadata purpose (1)",
+            "Redo/undo relationship (2)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "title": "Database design, constraints and SQL",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q2a",
+          "marks": 5,
+          "topic": "Referential integrity",
+          "prompt": "Explain ON DELETE RESTRICT, CASCADE and SET NULL, and give a suitable choice for invoice lines referencing an invoice.",
+          "answer": "RESTRICT rejects deletion while dependent lines exist; CASCADE deletes dependent lines; SET NULL clears the FK if nullable. For financial invoice lines, normally restrict deletion or retain immutable invoice history rather than cascade-delete evidence.",
+          "marking": [
+            "Three actions (3)",
+            "Reasoned invoice choice (2)."
+          ]
+        },
+        {
+          "id": "q2b",
+          "marks": 5,
+          "topic": "SQL anti-join",
+          "prompt": "Write a query to list suppliers that have never supplied a product. Use a NULL-safe approach.",
+          "answer": "SELECT s.SupplierId, s.Name FROM SUPPLIER s WHERE NOT EXISTS (SELECT 1 FROM PRODUCT p WHERE p.SupplierId=s.SupplierId); NOT EXISTS tests absence of a correlated row and avoids NOT IN's NULL trap.",
+          "marking": [
+            "Projection/from (1)",
+            "Correlated predicate (2)",
+            "NOT EXISTS (1)",
+            "NULL explanation (1)."
+          ]
+        },
+        {
+          "id": "q2c",
+          "marks": 5,
+          "topic": "Window functions",
+          "prompt": "Return the latest order per customer. Explain how to make the result deterministic when timestamps tie.",
+          "answer": "Use ROW_NUMBER() OVER (PARTITION BY CustomerId ORDER BY OrderedAt DESC, OrderId DESC) and filter rn=1 in an outer query/CTE. OrderId is a stable tie-breaker; without it, equal timestamps can produce nondeterministic choice.",
+          "marking": [
+            "Partition (1)",
+            "Descending timestamp (1)",
+            "Tie-breaker (1)",
+            "Filter rn=1 (2)."
+          ]
+        },
+        {
+          "id": "q2d",
+          "marks": 5,
+          "topic": "Schema migration",
+          "prompt": "A production table needs a new NOT NULL column. Describe a safe expand/backfill/contract rollout for a rolling deployment.",
+          "answer": "Add the column nullable or with a safe default; deploy code that writes both old and new representations; backfill in bounded idempotent batches; validate completeness; add NOT NULL/constraints; switch reads; remove old fields only after all versions stop using them. Monitor locks, replication lag and rollback path.",
+          "marking": [
+            "Expand (1)",
+            "Dual-write/backfill (2)",
+            "Validate and constrain (1)",
+            "Compatibility/rollback (1)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "title": "Dependencies, normal forms and decomposition",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q3a",
+          "marks": 5,
+          "topic": "Attribute closure",
+          "prompt": "For R(A,B,C,D) with F={A→B, B→C, C→D}, compute A+ and identify a candidate key.",
+          "answer": "Start A+={A}; A→B gives {A,B}; B→C gives {A,B,C}; C→D gives {A,B,C,D}. A determines all attributes and is minimal because it is a single attribute, so A is a candidate key.",
+          "marking": [
+            "Initial closure (1)",
+            "Apply each FD (2)",
+            "Full closure (1)",
+            "Minimality (1)."
+          ]
+        },
+        {
+          "id": "q3b",
+          "marks": 5,
+          "topic": "3NF synthesis",
+          "prompt": "For the same relation and dependencies, outline a 3NF synthesis and state why a key relation may be needed.",
+          "answer": "Create relations for a minimal cover: R1(A,B), R2(B,C), R3(C,D). Since R1 contains candidate key A, a separate key relation is not needed. Remove contained relations if any; this decomposition preserves the listed dependencies and is lossless under the synthesis conditions.",
+          "marking": [
+            "Minimal cover assumption (1)",
+            "Relations (2)",
+            "Key relation test (1)",
+            "Preservation/lossless claim (1)."
+          ]
+        },
+        {
+          "id": "q3c",
+          "marks": 5,
+          "topic": "Lossless join",
+          "prompt": "For binary decomposition R into R1 and R2, state the lossless-join test and apply it when R1∩R2 functionally determines R1.",
+          "answer": "The binary decomposition is lossless if the common attributes functionally determine all attributes of R1 or all attributes of R2 under F+. Given the common attributes determine R1, every legal tuple pair agreeing on the common attributes corresponds to a valid reconstruction without spurious tuples.",
+          "marking": [
+            "Intersection (1)",
+            "FD closure criterion (2)",
+            "Correct application (2)."
+          ]
+        },
+        {
+          "id": "q3d",
+          "marks": 5,
+          "topic": "Denormalisation",
+          "prompt": "Give two reasons to denormalise and three safeguards against inconsistency.",
+          "answer": "Denormalisation may reduce expensive joins or support read-heavy reporting/latency goals. Safeguards include a single authoritative write path, transactional maintenance or reliable change-data capture, reconciliation checks, explicit freshness SLAs and monitoring. Do not denormalise without measured evidence.",
+          "marking": [
+            "Two valid reasons (2)",
+            "Three safeguards (2)",
+            "Measurement caveat (1)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "title": "Transactions, concurrency and distributed data",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q4a",
+          "marks": 5,
+          "topic": "Recoverability",
+          "prompt": "Distinguish recoverable, cascadeless and strict schedules. Explain why strictness is useful.",
+          "answer": "A recoverable schedule commits a reader only after the transaction whose value it read commits. Cascadeless schedules read only committed values. Strict schedules prevent reading or overwriting data written by an uncommitted transaction. Strictness avoids dirty reads/writes and cascading aborts, simplifying recovery.",
+          "marking": [
+            "Recoverable (1)",
+            "Cascadeless (1)",
+            "Strict (2)",
+            "Recovery benefit (1)."
+          ]
+        },
+        {
+          "id": "q4b",
+          "marks": 5,
+          "topic": "Lock compatibility",
+          "prompt": "Explain shared/exclusive lock compatibility and why intention locks are needed for multi-granularity locking.",
+          "answer": "Shared locks coexist with shared locks; an exclusive lock conflicts with both shared and exclusive locks. Intention locks announce planned lower-level locks so a DBMS can safely combine table/page/row locking and detect conflicts at different hierarchy levels.",
+          "marking": [
+            "S/S (1)",
+            "X conflicts (1)",
+            "Intention purpose (2)",
+            "Hierarchy example (1)."
+          ]
+        },
+        {
+          "id": "q4c",
+          "marks": 5,
+          "topic": "Distributed replication",
+          "prompt": "Compare synchronous and asynchronous replication for a payment service and state a failover risk.",
+          "answer": "Synchronous replication waits for required replicas before acknowledging, improving acknowledged-write durability/consistency but increasing latency and availability sensitivity. Asynchronous replication lowers write latency but risks losing recent acknowledged updates on failover. Define RPO, quorum/ack policy and fencing to prevent split-brain writers.",
+          "marking": [
+            "Synchronous trade-off (2)",
+            "Asynchronous trade-off (1)",
+            "RPO/failover risk (1)",
+            "Fencing/quorum (1)."
+          ]
+        },
+        {
+          "id": "q4d",
+          "marks": 5,
+          "topic": "Saga",
+          "prompt": "A booking workflow reserves a seat, charges a card and issues a ticket. Explain saga compensation and why it is not equivalent to a database rollback.",
+          "answer": "Each local transaction commits independently and has a compensating action, such as release seat or refund charge, when a later step fails. Compensation is a new business action, may fail or be delayed, and cannot erase external observations; design idempotency, retries, timeout and reconciliation.",
+          "marking": [
+            "Sequence/local commits (1)",
+            "Compensations (2)",
+            "Not atomic rollback (1)",
+            "Idempotency/reconciliation (1)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "title": "Warehousing, NoSQL and emerging models",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q5a",
+          "marks": 5,
+          "topic": "ETL quality",
+          "prompt": "A daily warehouse load duplicates yesterday's rows after retry. Explain idempotent loading and two controls.",
+          "answer": "Use a stable source/business key plus batch or event ID and an upsert/merge or deduplication stage so replay produces the same target state. Track watermarks/checkpoints and reconcile source/target counts or hashes; make late-arriving corrections explicit.",
+          "marking": [
+            "Idempotency (2)",
+            "Stable key/batch (1)",
+            "Watermark/checkpoint (1)",
+            "Reconciliation (1)."
+          ]
+        },
+        {
+          "id": "q5b",
+          "marks": 5,
+          "topic": "Graph modelling",
+          "prompt": "Model users following users and recommend a query pattern for mutual followers. Explain when a relational model may be simpler.",
+          "answer": "Represent User nodes and directed FOLLOWS edges with uniqueness on (source,target). Mutual followers of A and B are users reached by outgoing edges from both; intersect the two neighbour sets. A relational join/self-join may be simpler for shallow, bounded relationship queries and conventional reporting.",
+          "marking": [
+            "Node/edge direction (2)",
+            "Mutual-neighbour intersection (2)",
+            "Relational alternative (1)."
+          ]
+        },
+        {
+          "id": "q5c",
+          "marks": 5,
+          "topic": "XML and validation",
+          "prompt": "Distinguish well-formed XML from schema-valid XML and explain why external entity resolution is dangerous.",
+          "answer": "Well-formed XML obeys syntax and nesting rules. Schema-valid XML also conforms to a declared schema such as XSD. External entity resolution can enable XXE attacks, exposing local files or causing server-side requests; disable external entities/DTDs and use hardened parsers.",
+          "marking": [
+            "Well-formed (1)",
+            "Schema-valid (1)",
+            "XXE risk (2)",
+            "Parser mitigation (1)."
+          ]
+        },
+        {
+          "id": "q5d",
+          "marks": 5,
+          "topic": "Blockchain and media",
+          "prompt": "Explain why a blockchain is not a suitable bulk video store and propose a tamper-evident media design.",
+          "answer": "Store media in object storage and metadata/access policy in a conventional database. Record a cryptographic content hash, timestamp and signed provenance/manifest in a permissioned ledger when multi-party auditability is needed. Hashes prove integrity relative to a recorded digest, not truth or availability of the media.",
+          "marking": [
+            "Storage separation (2)",
+            "Hash/provenance (1)",
+            "Ledger use case (1)",
+            "Integrity limitation (1)."
+          ]
+        }
+      ]
+    }
+  ],
+  "markingGuidance": [
+    "Award method marks when the reasoning is correct even if notation differs slightly.",
+    "Equivalent SQL and relational-algebra formulations are acceptable when semantics match, including NULL and duplicate behaviour.",
+    "For design questions, state assumptions, keys, cardinalities and integrity constraints explicitly.",
+    "For calculations, show closure steps, intermediate values and the final conclusion.",
+    "For concurrency and recovery answers, distinguish the schedule/isolation guarantee from implementation-specific mechanisms.",
+    "Attempt exactly three optional questions; unselected optional responses are not part of the intended attempt.",
+    "Do not award unsupported claims such as a blockchain guaranteeing truth or eventual consistency guaranteeing immediate reads."
+  ]
+}
