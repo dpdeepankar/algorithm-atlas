@@ -1,0 +1,108 @@
+# Relational Algebra Equivalence and Query Rewrites
+
+## Why rewrite a query?
+
+A SQL query may have many logically equivalent representations. The optimizer searches for a representation that reduces intermediate rows, columns, sorting or data movement. A rewrite is valid only if it preserves the query's meaning under the relevant SQL semantics.
+
+## 1. Equivalence and operator trees
+
+Two relational expressions are equivalent when they produce the same relation for every legal database instance under the stated model. Relational algebra is traditionally set-based; SQL commonly uses bag semantics, where duplicate rows are retained unless DISTINCT or another operation removes them. A rewrite must respect that difference.
+
+An operator tree makes data flow visible. A selection (σ) filters rows; projection (π) keeps columns; join (⋈) combines matching tuples. Selection pushdown moves a safe filter toward a base table and can reduce the number of rows entering later operators.
+
+## 2. Common equivalence rules
+
+For a predicate that references only R, selection can usually move below an inner join:
+
+σ_condition(R ⋈ S) = σ_condition(R) ⋈ S
+
+For a predicate that references only S, the analogous movement is valid. Conjunctive predicates can be split and pushed independently when their attributes and semantics allow it.
+
+Projection can move below a join if every attribute needed for later filtering, joining and output is retained. If R(A,B,C) joins S(C,D) and the final output needs A,D, then R must retain A,C and S must retain C,D.
+
+A cascade of selections can be combined:
+
+σ_p(σ_q(R)) = σ_(p AND q)(R)
+
+A cascade of projections can often be simplified to the smallest required attribute set, provided required expressions and semantics are preserved.
+
+For inner joins, commutativity and associativity allow reordering:
+
+R ⋈ S = S ⋈ R
+
+(R ⋈ S) ⋈ T = R ⋈ (S ⋈ T)
+
+These transformations change the plan shape, not the logical answer, under compatible join conditions.
+
+## 3. Worked example: push filters and prune columns
+
+Let:
+- R(A,B,C) contain customer orders;
+- S(C,D,E) contain customer-region data;
+- join on C;
+- filter R.B=7 and S.D='X';
+- return A and D.
+
+A reduced expression is:
+
+π_(A,D)(
+  π_(A,C)(σ_(B=7)(R))
+  ⋈
+  π_(C,D)(σ_(D='X')(S))
+)
+
+Reasoning:
+1. The predicate B=7 references only R, so filter R before the join.
+2. D='X' references only S, so filter S before the join.
+3. C is needed on both sides for the join, so it cannot be projected away.
+4. A and D are needed for final output, so retain them.
+5. Remove all other columns before the join.
+6. Join the smaller inputs and return A,D.
+
+This reduces both row count and row width before the join.
+
+## 4. Rewrites that require caution
+
+### Outer joins
+
+A predicate on the nullable side of a LEFT JOIN cannot always be pushed into WHERE or moved across the join without changing unmatched-row preservation. Compare:
+
+- R LEFT JOIN S ON R.id=S.id AND S.flag='Y'
+- R LEFT JOIN S ON R.id=S.id WHERE S.flag='Y'
+
+The second form filters out rows where S is absent, often making the result behave like an inner join for that condition. They are not generally equivalent.
+
+### NULL and three-valued logic
+
+SQL predicates can evaluate to TRUE, FALSE or UNKNOWN. Rewrites must preserve how UNKNOWN is filtered and how NULL comparisons behave. Comparing a value to NULL with equality is not a correct NULL test; use IS NULL.
+
+### Duplicates and aggregation
+
+Projection in set relational algebra removes duplicates, but SQL SELECT does not remove duplicates by default. Moving DISTINCT, GROUP BY or aggregation can change multiplicities and results. Do not apply a set-based identity blindly to SQL bags.
+
+### Ordering and limits
+
+A query without ORDER BY has no guaranteed row order. But ORDER BY with LIMIT/OFFSET introduces top-N semantics. Pushing filters or joins across such operators may change which rows are selected.
+
+## 5. Join order and intermediate size
+
+Suppose A has 10,000 rows, B has 500, and C has 2,000. Joining A to B first may sharply reduce rows if the join is selective. Joining B to C first may be better if that pair has a much smaller intermediate result. Base table sizes alone are insufficient: join selectivity, key constraints and value distributions determine output cardinality.
+
+A cost-based optimizer estimates alternatives using statistics. It may use dynamic programming, greedy search or other strategies; search complexity grows rapidly as join count increases.
+
+## Common mistakes
+
+1. Pushing every predicate down without checking which input it references.
+2. Projecting away a join key or a later filter column.
+3. Treating SQL as set semantics and ignoring duplicates.
+4. Moving predicates across outer joins without proving equivalence.
+5. Ignoring NULL, aggregation, DISTINCT, ORDER BY and LIMIT effects.
+6. Choosing join order from table sizes alone.
+
+## Exam answer structure
+
+Write the original expression; identify local predicates; push each safe predicate to its input; retain join/output attributes during projection; show the rewritten expression; explain why it is equivalent; call out any outer-join, NULL or duplicate caveat.
+
+## Recap
+
+Query rewrites reduce intermediate work while preserving semantics. Filter early, keep only necessary columns, and reorder inner joins when estimates support it. The optimizer must respect SQL's bag semantics, NULL behaviour, outer joins and ordering requirements.
