@@ -1,0 +1,120 @@
+# Statistics, Cardinality, Plan Choice and View Processing
+
+## Why estimates drive plans
+
+A cost-based optimizer predicts how many rows each operator will produce and how much work candidate algorithms require. If estimates are wrong, a locally sensible plan can become disastrous downstream. Statistics are therefore part of query performance, not merely catalogue decoration.
+
+## 1. Statistics used by optimizers
+
+Common statistics include:
+- table row and page counts;
+- number of distinct values (NDV) per column;
+- histograms and most-common values;
+- NULL fractions and value ranges;
+- index height, leaf pages, clustering and selectivity;
+- uniqueness, foreign-key and check constraints;
+- sampled distributions and statistics freshness.
+
+Statistics describe a snapshot or estimate. Bulk loads, skew, correlated columns and rapidly changing data can make them inaccurate.
+
+## 2. Selectivity and cardinality estimates
+
+For equality on an attribute A, a simple uniform estimate is:
+
+selectivity ≈ 1 / V(R,A)
+
+estimated rows ≈ T(R) / V(R,A)
+
+For a range predicate, a uniform histogram-free estimate may use the fraction of the domain covered. Histograms improve estimates when values are skewed or unevenly distributed.
+
+For independent predicates p and q, a simple approximation is:
+
+sel(p AND q) ≈ sel(p) × sel(q)
+
+This independence assumption often fails. For example, city and postal code are correlated. Multiplying independent selectivities can badly underestimate or overestimate the result.
+
+For an equijoin R.A=S.B, a basic estimate often depends on the larger NDV and the join-key distributions. Unique and foreign-key constraints can provide stronger bounds. Always state the assumptions rather than presenting an estimate as an exact count.
+
+### Worked example 1: skew changes a plan
+
+An Orders table has 1,000,000 rows and 100 distinct status values. A uniform estimate predicts 10,000 rows for each status. In reality, PENDING occurs in 400,000 rows and most other statuses are rare.
+
+1. Uniform estimate for PENDING = 1,000,000/100 = 10,000.
+2. Actual qualifying rows = 400,000.
+3. Estimate error factor = 40.
+4. A plan chosen for 10,000 rows may under-provision a hash table or choose repeated index probes.
+5. A histogram or most-common-value statistic can represent PENDING separately.
+6. Refreshing statistics may change the plan, but the new plan must still be measured under realistic load.
+
+## 3. Plan selection and execution evidence
+
+The optimizer compares alternatives using a model. A simplified weighted cost can include I/O, CPU, memory and network. The engine may also consider parallelism, startup cost, total cost, row goals and available indexes.
+
+A sound plan review compares:
+- estimated versus actual rows at each operator;
+- logical and physical reads;
+- CPU and elapsed time;
+- memory grant and spill volume;
+- join algorithm and join order;
+- cache state, concurrency and parallelism.
+
+A large estimate/actual gap often identifies where downstream cost begins to diverge. Do not blindly force an index or join type: hints can freeze a plan that becomes wrong as data changes.
+
+### Worked example 2: choose with consistent units
+
+Plan A estimates 3,000 page reads and 1.2 CPU seconds. Plan B estimates 1,800 page reads and 2.0 CPU seconds.
+
+1. The page counts favour B, but CPU time favours A.
+2. These values cannot be added without a resource weighting or calibrated cost model.
+3. If storage latency dominates, B may finish sooner.
+4. If CPU is saturated and reads are cached, A may finish sooner.
+5. Include random/sequential reads, memory spills and parallelism.
+6. Validate with actual execution metrics and representative concurrency.
+
+## 4. Views and query processing
+
+A conventional view stores a query definition. When referenced, the optimizer commonly expands or integrates the view definition into the calling query and optimizes the combined expression. A view can improve abstraction and security without necessarily storing result rows.
+
+A materialized view stores derived data. It can avoid repeating expensive joins or aggregations, but it adds storage, refresh work and a freshness policy. Refresh may be full or incremental, immediate or scheduled, depending on DBMS capabilities and view definition.
+
+### Worked example 3: reporting view
+
+A dashboard executes a costly monthly aggregate over a large fact table every minute.
+
+1. A normal view centralizes the SQL but may recompute the aggregate each time.
+2. A materialized view can store the aggregate and reduce dashboard query work.
+3. If source data changes frequently, refresh cost and staleness become important.
+4. If the dashboard tolerates five-minute freshness, scheduled refresh may be acceptable.
+5. If strict freshness is required, synchronous maintenance may add write latency.
+6. Choose using query frequency, update rate, refresh duration, storage and consistency requirements.
+
+## 5. Storage and query optimization
+
+Physical design influences plan choices. Indexes can accelerate selective access but slow writes and consume storage. Partitioning can prune irrelevant data when predicates align with partition keys. Clustering can improve locality. Compression may reduce I/O while adding CPU work. Materialized aggregates can accelerate recurring analytics but require maintenance.
+
+A useful tuning sequence is:
+1. Verify SQL semantics and expected result.
+2. Inspect the actual execution plan.
+3. Compare estimated and actual cardinalities.
+4. Find the first operator with a major estimate gap or resource spike.
+5. Check statistics, indexes, partition pruning and memory spills.
+6. Change one factor at a time and benchmark under representative load.
+7. Recheck write overhead and plan stability.
+
+## Common mistakes
+
+1. Treating NDV-based estimates as exact.
+2. Assuming columns are independent when they are correlated.
+3. Ignoring skew and stale statistics.
+4. Comparing plan cost units as if they were elapsed time.
+5. Treating a normal view as stored data.
+6. Ignoring materialized-view freshness and refresh overhead.
+7. Forcing an access path without measuring the workload.
+
+## Exam answer structure
+
+Define cardinality and selectivity; state the statistics and assumptions; calculate estimated rows; explain how estimates affect physical plan choice; compare estimated and actual execution; distinguish normal and materialized views with freshness and maintenance trade-offs.
+
+## Recap
+
+Statistics guide cardinality estimates, and cardinality estimates guide plan selection. Skew, correlation and stale metadata create estimation errors. Execution plans must be validated with actual row counts and resource measurements. Views provide abstraction; materialized views trade storage and refresh work for faster reads.
