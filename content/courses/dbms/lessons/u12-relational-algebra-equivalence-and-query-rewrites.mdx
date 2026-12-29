@@ -8,7 +8,7 @@ A SQL query may have many logically equivalent representations. The optimizer se
 
 Two relational expressions are equivalent when they produce the same relation for every legal database instance under the stated model. Relational algebra is traditionally set-based; SQL commonly uses bag semantics, where duplicate rows are retained unless DISTINCT or another operation removes them. A rewrite must respect that difference.
 
-An operator tree makes data flow visible. A selection (σ) filters rows; projection (π) keeps columns; join (⋈) combines matching tuples. Pushing a filter toward a base table can reduce the number of rows entering later operators.
+An operator tree makes data flow visible. A selection (σ) filters rows; projection (π) keeps columns; join (⋈) combines matching tuples. Selection pushdown moves a safe filter toward a base table and can reduce the number of rows entering later operators.
 
 ## 2. Common equivalence rules
 
