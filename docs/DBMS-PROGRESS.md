@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–6 merged. Unit 7 is the active development milestone.
+**Status:** In progress; Units 1–6 merged. Unit 7 is a complete release candidate awaiting exact-head validation.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 6 published | In progress |
-| Lessons | 77 | 30 published; 3 Unit 7 drafts | In progress |
-| Unit-wise questions | At least 128 | 48 published | In progress |
+| Official units | 16 | 6 published; Unit 7 release candidate | In progress |
+| Lessons | 77 | 30 published; 5 Unit 7 release-candidate lessons | In progress |
+| Unit-wise questions | At least 128 | 48 published; 8 Unit 7 release-candidate questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -78,22 +78,22 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - No post-merge push workflow run was returned. Responsive/accessibility tests are targeted smoke checks, not a complete WCAG audit.
 - Published inventory after merge: 30 lessons and 48 worked questions.
 
-### Unit 7 — active implementation
-- Branch: feat/dbms-unit-07-sql-fundamentals, based on main SHA c70d8478902e0d68a9778757626197335e25b7e2.
-- Three unpublished lesson drafts are committed:
-  1. `u07-sql-environment-schemas-tables-data-types.mdx` (commit c3d9966c472f490726bbf83340ad6d4bf798b166): database/schema/table/view namespaces, SQL data types, precision and scale, NULL three-valued logic, defaults, qualified names and portability.
-  2. `u07-ddl-table-definition-and-constraints.mdx` (commit 12049d344837e668307a0517ac36879c207e7dc6): CREATE/ALTER/DROP/TRUNCATE distinctions, keys, CHECK/NOT NULL/UNIQUE/foreign keys, referential actions, staged migrations and destructive-operation risks.
-  3. `u07-dml-and-select.mdx` (commit ceece41968403e2e9ae829ace6b25413b652877f): INSERT/UPDATE/DELETE, SELECT projection and aliases, DISTINCT, predicates, BETWEEN/IN/LIKE, NULL three-valued logic, ordering, constraint effects and safe mutation workflow. Includes three worked examples and independent practice.
-- Planned five-lesson sequence remains: SQL environment/schemas/tables/types; DDL and constraints; DML and SELECT; DCL and privileges; aggregates, GROUP BY, HAVING and WHERE.
-- All three drafts remain unpublished and absent from the learner manifest. The Unit 7 eight-question bank, manifest integration and SQL-specific regression tests remain outstanding.
-- Latest implementation commit: ceece41968403e2e9ae829ace6b25413b652877f.
-- Live compare main...Unit7 branch: 5 commits ahead, 0 behind; changed paths are three Unit 7 lesson drafts and this progress ledger. No unrelated paths.
-- Exact-head workflow lookup for commit cece41968403e2e9ae829ace6b25413b652877f returned no pull_request or push workflow runs and combined status returned no statuses. No PR exists yet. Do not claim CI validation.
-- Next: finish DCL and aggregate/grouping lessons, create eight complete solved SQL questions, integrate all five lessons, add SQL regression tests, then open one coherent Unit 7 PR.
+### Unit 7 — active release candidate
+- Branch: feat/dbms-unit-07-sql-fundamentals; base main SHA c70d8478902e0d68a9778757626197335e25b7e2.
+- Five complete lesson drafts: SQL environment/schemas/types; DDL and constraints; DML and SELECT; DCL/users/roles/privileges; aggregates/GROUP BY/HAVING.
+- DCL covers authentication versus authorization, object privileges, role inheritance, GRANT OPTION, REVOKE dependencies and least privilege. Aggregate lesson covers COUNT(*) versus COUNT(column), NULL handling, grouping, WHERE/HAVING and weighted-average pitfalls.
+- Eight original curriculum-practice questions cover constraints, composite foreign keys, staged migration, DML predicates, three-valued logic, least-privilege grants, aggregate NULL semantics and grouped query calculation. Each has at least six solution steps and remediation; no PYQ provenance is claimed.
+- Manifest registers five sequential Unit 7 lessons (sequences 31–35) after Unit 6; question bank contains eight Unit 7 items. Branch inventory: 35 lessons and 56 questions; main remains at 30 lessons and 48 questions until merge.
+- Dedicated Unit 7 tests cover lesson routes/prerequisites, SQL topic coverage, question completeness and learner-facing institution-neutrality.
+- Course overview copy updated for the release-candidate inventory.
+- Lesson commits: DCL 88b0107b42e28e80c12360c5e612375a82839ed5; aggregates d33eaf4b5a6c1771e7f755877e8bf0b964dd0a86. Question bank 419ece51bffebd8ad751fe5928ffc5f7c6adcb9b; manifest 0e397bdb78590650e85f322bab6d80f0e3828735.
+- Pending: exact-head lint, typecheck, unit tests, production build, Playwright, route/link, responsive, accessibility, content and provenance validation. Do not claim CI success until it runs on the final PR head.
+- Keep Unit 7 unpublished on main until one coherent PR passes all required gates and is merged.
+
 
 ## Outstanding scope
 
-- Units 7–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
+- Units 8–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
 - At least eight complete worked questions per remaining unit.
 - Four block assessments and three current-format 3-hour/100-mark practice papers, with complete solutions and marking guidance.
 - Formula/reference material, ER and schema practice, relational algebra/normalization/SQL tools where useful and testable, revision sheets and exam-answer strategy.
