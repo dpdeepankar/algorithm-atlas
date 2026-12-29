@@ -9,11 +9,13 @@ describe("DBMS Unit 7 SQL fundamentals", () => {
   const lessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-07");
   const unit = bank.units.find((entry) => entry.unit === 7);
 
-  it("registers five sequential lessons with stable routes and prerequisites", () => {
+  it("stages five sequential lessons as drafts with stable routes and prerequisites", () => {
     expect(lessons).toHaveLength(5);
     expect(lessons.map((lesson) => lesson.sequence)).toEqual([31, 32, 33, 34, 35]);
     expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(5);
-    expect(lessons.every((lesson) => lesson.status === "published")).toBe(true);
+    expect(lessons.every((lesson) => lesson.status === "draft")).toBe(true);
+    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(30);
+    expect(dbmsRegistry.lessons.filter((lesson) => lesson.moduleId === "dbms-module-07" && lesson.status === "published")).toHaveLength(0);
     expect(lessons.every((lesson) => lesson.contentPath.startsWith("courses/dbms/lessons/"))).toBe(true);
     expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u06-other");
     for (let index = 1; index < lessons.length; index += 1) {

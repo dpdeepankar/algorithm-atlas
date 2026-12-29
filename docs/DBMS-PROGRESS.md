@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–6 merged. Unit 7 is a complete release candidate awaiting exact-head validation.
+**Status:** In progress; Units 1–6 merged. Unit 7 is a complete release candidate staged as draft content until exact-head validation and merge.
 
 ## Frozen boundaries
 
@@ -17,8 +17,8 @@
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
 | Official units | 16 | 6 published; Unit 7 release candidate | In progress |
-| Lessons | 77 | 30 published; 5 Unit 7 release-candidate lessons | In progress |
-| Unit-wise questions | At least 128 | 48 published; 8 Unit 7 release-candidate questions | In progress |
+| Lessons | 77 | 30 published; 5 Unit 7 draft lessons | In progress |
+| Unit-wise questions | At least 128 | 48 published; 8 Unit 7 draft questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -83,7 +83,7 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Five complete lesson drafts: SQL environment/schemas/types; DDL and constraints; DML and SELECT; DCL/users/roles/privileges; aggregates/GROUP BY/HAVING.
 - DCL covers authentication versus authorization, object privileges, role inheritance, GRANT OPTION, REVOKE dependencies and least privilege. Aggregate lesson covers COUNT(*) versus COUNT(column), NULL handling, grouping, WHERE/HAVING and weighted-average pitfalls.
 - Eight original curriculum-practice questions cover constraints, composite foreign keys, staged migration, DML predicates, three-valued logic, least-privilege grants, aggregate NULL semantics and grouped query calculation. Each has at least six solution steps and remediation; no PYQ provenance is claimed.
-- Manifest registers five sequential Unit 7 lessons (sequences 31–35) after Unit 6; question bank contains eight Unit 7 items. Branch inventory: 35 lessons and 56 questions; main remains at 30 lessons and 48 questions until merge.
+- Manifest registers five sequential Unit 7 lessons (sequences 31–35) after Unit 6 with `status: draft`; question bank contains eight Unit 7 items, but course and question-bank pages expose only units with published lessons. Branch inventory: 35 registered lessons, of which 30 are published; 56 total bank records, of which 48 are exposed as published practice.
 - Dedicated Unit 7 tests cover lesson routes/prerequisites, SQL topic coverage, question completeness and learner-facing institution-neutrality.
 - Course overview copy updated for the release-candidate inventory.
 - Lesson commits: DCL 88b0107b42e28e80c12360c5e612375a82839ed5; aggregates d33eaf4b5a6c1771e7f755877e8bf0b964dd0a86. Question bank 419ece51bffebd8ad751fe5928ffc5f7c6adcb9b; manifest 0e397bdb78590650e85f322bab6d80f0e3828735.
@@ -92,9 +92,9 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 
 - Exact-head pull_request workflow run #623 (52423034579) failed in Unit 7 validation after lint and typecheck passed. Four suites failed during curriculum registry initialization because lessons[30]–[32] used unsupported difficulty `Core`; supported lesson difficulty values are Introductory, Intermediate and Advanced. No lesson content or assertions were implicated. Corrected those three manifest entries to Intermediate in commit 5f3e06016940850b1db70380d6b581df852b44dd. Await a fresh exact-head run; build and Playwright were skipped after unit-test failure.
 
-- Exact-head pull_request workflow run #624 (52430877816) ran on the PR merge ref after the difficulty correction. Lint and typecheck passed; unit tests exposed two stale DBMS registry assertions expecting six modules although Unit 7 correctly adds the seventh module. The failures were in `apps/web/lib/dbms-unit-01.test.ts` and `apps/web/lib/dbms-unit-06.test.ts`; published lesson count remains 30 because Unit 7 lessons are release-candidate only. Updated both assertions to expect seven modules, preserving all lesson-count and publication assertions. Fix commits: 0562d5abf127ae49e45e1cc1c83fd60296618fbf and c1caf5eb254e0f5cca2a1d87d6699f9b09a94d6b. Await fresh exact-head CI; no merge until full pipeline and responsive/accessibility evidence pass.
+- Exact-head pull_request workflow run #626 (52438798841) ran on the PR merge ref. Lint and typecheck passed; unit tests exposed the actual issue: Unit 1 and Unit 6 tests expected `dbmsRegistry.lessons` to contain only 30 records, but the registry intentionally includes all 35 manifest records, including five Unit 7 candidates. The prior correction changed module-count assertions but did not update the published-lesson count assertions. Corrected the release boundary instead of weakening counts: Unit 7 manifest entries are now `draft`, Unit 1/6 tests count only published lessons, Unit 7 tests assert draft status and exactly 30 published lessons, and course/question-bank pages derive visible modules and question counts only from published lessons. This also fixes a genuine pre-release exposure: the prior branch had labelled Unit 7 lessons published and exposed all 56 questions despite the PR body saying not to publish before merge. Full validation must run on the new exact head; build and Playwright were skipped in run #626.
 
-## Outstanding scope
+## Publication-boundary correction (Unit 7 release candidate)\n\n- Unit 7 content is complete but is not learner-published before merge. The five manifest lessons are staged as `draft`; the lesson route already rejects draft records. Course overview hides modules without published lessons, and the question-bank page filters to modules with published lessons so Unit 7 questions remain inaccessible until release. Published counts remain 30 lessons and 48 questions.\n- This correction is intentionally included in the Unit 7 PR because the earlier candidate had inconsistent status and visibility despite the PR release boundary.\n\n## Outstanding scope
 
 - Units 8–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
 - At least eight complete worked questions per remaining unit.

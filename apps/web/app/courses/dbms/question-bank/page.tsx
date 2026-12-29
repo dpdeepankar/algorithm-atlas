@@ -4,13 +4,20 @@ import { ArrowLeft, BookOpenCheck, FileQuestion } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow, SurfaceCard } from "@/components/ui/primitives";
 import bank from "../../../../../../content/courses/dbms/question-bank.json";
+import { dbmsRegistry } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
   title: "DBMS Unit-wise Worked Practice | Database Management Systems",
   description: "Unit-wise database questions with complete worked solutions and targeted remediation.",
 };
 
-const questionCount = bank.units.reduce((total, unit) => total + unit.questions.length, 0);
+const publishedModuleIds = new Set(dbmsRegistry.modules
+  .filter((module) => dbmsRegistry.getLessonsForModule(module.id).some((lesson) => lesson.status === "published"))
+  .map((module) => module.id));
+const publishedUnits = bank.units.filter((unit) =>
+  publishedModuleIds.has(`dbms-module-${String(unit.unit).padStart(2, "0")}`),
+);
+const questionCount = publishedUnits.reduce((total, unit) => total + unit.questions.length, 0);
 
 export default function DbmsQuestionBankPage() {
   return (
@@ -24,7 +31,7 @@ export default function DbmsQuestionBankPage() {
             <h1 className="course-title">Question<br />Bank</h1>
             <p className="course-description">Attempt each question before opening its solution. The worked steps explain not only the answer, but also how to recognise the concept and avoid common mistakes.</p>
             <div className="course-meta">
-              <span><BookOpenCheck aria-hidden="true" size={14} /> {bank.units.length} units published</span>
+              <span><BookOpenCheck aria-hidden="true" size={14} /> {publishedUnits.length} units published</span>
               <span><FileQuestion aria-hidden="true" size={14} /> {questionCount} questions</span>
               <span>All items labelled as original curriculum practice</span>
             </div>
@@ -40,7 +47,7 @@ export default function DbmsQuestionBankPage() {
             <Eyebrow>Unit-wise practice</Eyebrow>
             <h2 id="question-units-title" className="course-section-title">Questions, solutions and remediation</h2>
             <div className="module-list">
-              {bank.units.map((unit) => (
+              {publishedUnits.map((unit) => (
                 <SurfaceCard className="module-card" key={unit.unit}>
                   <span className="module-number">{String(unit.unit).padStart(2, "0")}</span>
                   <div className="stat-question-unit">

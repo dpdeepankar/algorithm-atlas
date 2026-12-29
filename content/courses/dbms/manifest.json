@@ -716,7 +716,7 @@
         "dbms-lesson-u06-other"
       ],
       "contentPath": "courses/dbms/lessons/u07-sql-environment-schemas-tables-data-types.mdx",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": "dbms-lesson-u07-ddl",
@@ -734,7 +734,7 @@
         "dbms-lesson-u07-environment"
       ],
       "contentPath": "courses/dbms/lessons/u07-ddl-table-definition-and-constraints.mdx",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": "dbms-lesson-u07-dml",
@@ -752,7 +752,7 @@
         "dbms-lesson-u07-ddl"
       ],
       "contentPath": "courses/dbms/lessons/u07-dml-and-select.mdx",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": "dbms-lesson-u07-dcl",
@@ -770,7 +770,7 @@
         "dbms-lesson-u07-dml"
       ],
       "contentPath": "courses/dbms/lessons/u07-dcl-users-roles-and-privileges.mdx",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": "dbms-lesson-u07-aggregates",
@@ -788,7 +788,7 @@
         "dbms-lesson-u07-dcl"
       ],
       "contentPath": "courses/dbms/lessons/u07-aggregate-functions-grouping-and-having.mdx",
-      "status": "published"
+      "status": "draft"
     }
   ],
   "version": 3
