@@ -90,6 +90,7 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Pending: exact-head lint, typecheck, unit tests, production build, Playwright, route/link, responsive, accessibility, content and provenance validation. Do not claim CI success until it runs on the final PR head.
 - Keep Unit 7 unpublished on main until one coherent PR passes all required gates and is merged.
 
+- Exact-head pull_request workflow run #623 (52423034579) failed in Unit 7 validation after lint and typecheck passed. Four suites failed during curriculum registry initialization because lessons[30]–[32] used unsupported difficulty `Core`; supported lesson difficulty values are Introductory, Intermediate and Advanced. No lesson content or assertions were implicated. Corrected those three manifest entries to Intermediate in commit 5f3e06016940850b1db70380d6b581df852b44dd. Await a fresh exact-head run; build and Playwright were skipped after unit-test failure.
 
 ## Outstanding scope
 
