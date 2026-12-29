@@ -26,6 +26,6 @@ describe("DBMS full practice paper 2", () => {
   });
   it("covers query processing, normalisation, concurrency and modern data systems", () => {
     const topics=paper.sections.flatMap(s=>s.parts.map(p=>p.topic.toLowerCase())).join(" ");
-    for(const term of ["query optimisation","sql subqueries","normalisation","multivalued","serializability","mvcc","distributed","warehouse"]) expect(topics).toContain(term);
+    for(const term of ["query optimisation","not exists","bcnf","4nf","conflict serializability","mvcc","distributed fragmentation","warehouse"]) expect(topics).toContain(term);
   });
 });
