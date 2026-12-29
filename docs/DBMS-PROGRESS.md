@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–10 are published and Unit 11 is in development.
+**Status:** In progress; Units 1–11 are published and Unit 12 is in development.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 10 published; Unit 11 in development | In progress |
-| Lessons | 77 | 50 published; Unit 11 has 4 release-candidate lessons | In progress |
-| Unit-wise questions | At least 128 | 80 published; Unit 11 has 8 release-candidate questions | In progress |
+| Official units | 16 | 11 published; Unit 12 in development | In progress |
+| Lessons | 77 | 54 published; Unit 12 has 1 unregistered lesson draft | In progress |
+| Unit-wise questions | At least 128 | 88 published; Unit 12 question bank pending | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -162,3 +162,20 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Four lessons at sequences 51–54 cover failure models/WAL; log-based undo/redo and concurrent recovery; checkpoints/buffer management/media recovery; security/access control/audit trails/integrity.
 - Eight original curriculum-practice questions with worked solutions and remediation; no PYQ provenance claimed.
 - Exact-head validation and merge are pending.
+
+
+### Unit 11 — merged and verified
+- PR #154 merged by squash on 29 December 2026.
+- Exact validated PR head: c3d54a7190668c8ba75586b2c6fcda8d7d61f5d8.
+- Exact-head pull_request workflow run #640 (52473281352) passed dependency installation, lint, typecheck, unit tests, production build, Playwright installation, Chromium installation and browser E2E; the single validation job completed successfully.
+- Merge commit and verified main SHA: 53904e3119dd0db35f68badddadd4ac83dea52db.
+- No post-merge push workflow run was returned for the merge SHA.
+- Four lessons at sequences 51–54 and eight original curriculum-practice questions are published. Topics include failure models, WAL, undo/redo, ARIES concepts, checkpoints, buffer policies, media recovery, access control and auditing.
+- Published inventory after merge: 11 modules, 54 lessons and 88 worked questions.
+
+### Unit 12 — in development
+- Branch: feat/dbms-unit-12-query-evaluation, created from verified Unit 11 main SHA 53904e3119dd0db35f68badddadd4ac83dea52db.
+- First substantial lesson draft committed: Query-Processing Pipeline and the Database Cost Model. It explains parsing/binding, logical rewriting, physical planning, page-I/O cost, cardinality/selectivity estimates, statistics, assumptions and plan-comparison pitfalls.
+- Lesson commit: eb25270364d432fc71df4d152f1365a380e02238. It is not registered or learner-visible.
+- Planned remaining Unit 12 coverage follows the syllabus map: selection/sort/join evaluation costs; relational-expression equivalence and rewrites; statistics/cardinality estimation, plan choice, views and query processing.
+- No Unit 12 PR is open. Complete the four-lesson milestone and eight worked questions before manifest publication and PR creation.
