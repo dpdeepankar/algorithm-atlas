@@ -92,6 +92,13 @@ export function DbmsPracticePaperOne() {
         );
       })}
 
+      {submitted && (
+        <section className="dbms-assessment-solution" aria-labelledby="paper-marking-guidance">
+          <h3 id="paper-marking-guidance">Overall marking guidance</h3>
+          <ul>{paper.markingGuidance.map((point) => <li key={point}>{point}</li>)}</ul>
+        </section>
+      )}
+
       {!submitted ? (
         <div className="dbms-assessment-submit">
           <p>Q1 is compulsory. Select exactly three optional questions before submitting. The timer submits automatically at zero.</p>
