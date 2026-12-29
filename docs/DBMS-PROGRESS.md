@@ -1,7 +1,7 @@
 # DBMS Course Progress Ledger
 
 **Active course:** Database Management Systems  
-**Last updated:** 28 December 2026  
+**Last updated:** 29 December 2026  
 **Status:** In progress; Units 1–6 merged. Unit 7 is the active development milestone.
 
 ## Frozen boundaries
@@ -17,7 +17,7 @@
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
 | Official units | 16 | 6 published | In progress |
-| Lessons | 77 | 30 published; Unit 7 first lesson drafted | In progress |
+| Lessons | 77 | 30 published; 3 Unit 7 drafts | In progress |
 | Unit-wise questions | At least 128 | 48 published | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
@@ -70,27 +70,26 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 ### Unit 6 — merged
 - Branch: feat/dbms-unit-06-higher-normal-forms.
 - Base main SHA: 52dbe5392337f4f432dce07bce20813fc480a054.
-- Four complete lesson drafts are committed: multivalued dependencies; 4NF decomposition; join dependencies and 5NF; 6NF and DKNF scope. Each contains three worked examples, assumptions, common mistakes and an exam-answer structure.
-- Eight original curriculum-practice questions with worked solutions and remediation are added to the question bank; no PYQ provenance is claimed.
-- Manifest now registers Unit 6 and four sequential lesson routes (planned sequence 27–30). The course overview on the branch reflects 30 lessons and 48 questions.
-- Lesson commits: c469af1b3b420a046e67d24e6591f284903dfd8d, d62f7ca6a5ac2598fc71b27106338050c62f8439 and 6420b11522bd5d300fd30b98303e5cc3990b567c. Question-bank, manifest and overview commits are also on the branch.
-- Added dedicated Unit 6 Vitest coverage for lesson/route/prerequisite completeness, topic coverage through 6NF/DKNF, eight-question solution structure and institution-neutrality. Updated the existing DBMS registry inventory assertion and course overview totals.
-- Exact-head pull_request workflow run #618 (52355411786) failed at lint before later gates ran. Root cause: Next.js ESLint rule `@next/next/no-assign-module-variable` rejected a test-local variable named `module` in `apps/web/lib/dbms-unit-06.test.ts` (line 13). Renamed it to `unitModule`; no test was removed or weakened.
-- Corrective commit: 410b90d5ad3fc75b36d83860e68a737c6e17c624. The follow-up exact-head pull_request workflow run #619 (52365483116), associated with branch commit `fffdc49d37894f119635ec1ca846133acc63fc74`, passed lint, typecheck, unit tests, production build and Playwright browser E2E.
-- Added `.github/e2e/dbms-accessibility-responsive.spec.cjs` with semantic-main/heading and keyboard-focus smoke checks plus 390px viewport overflow checks for the DBMS course and Unit 6 lesson routes (commit `215bed485fec16fbd5014d55773237ca184111d2`).
-- Exact-head pull_request workflow run #621 (52376025809) ran on the merge ref for branch commit d28e178192583dec6e47fa1a3ac56f51ee8d93cd. Lint, typecheck, unit tests and production build passed; Playwright reported 128 passed and one failure in the new DBMS smoke spec. Root cause was a heading text assertion expecting a space between adjacent inline text nodes (`DatabaseManagement Systems` was rendered without that whitespace), not an application navigation or layout failure.
-- Fixed the assertion to check the two stable heading text fragments independently. Correction commit: 91a2e4f418fe557efa80296149563bed875c0263. This preserves the heading check and does not relax the semantic landmark, keyboard focus or mobile overflow assertions.
-- Exact-head pull_request workflow run #622 (52386170288) passed on head `b0909f7fd762d2e6ed9f327df8f11dff03dc9448`. The job completed lint, typecheck, unit tests, production build and Playwright E2E successfully; the Playwright suite included the new DBMS semantic-landmark, keyboard-focus and 390px responsive overflow smoke tests.
-- PR #149 was squash-merged on 29 December 2026. Verified merge SHA and new main SHA: `c70d8478902e0d68a9778757626197335e25b7e2`.
-- No post-merge push workflow run was returned for the merge SHA. The responsive/accessibility checks are targeted smoke tests, not a complete WCAG audit.
+- Four complete lesson drafts: multivalued dependencies; 4NF decomposition; join dependencies and 5NF; 6NF and DKNF scope. Each contains three worked examples, assumptions, common mistakes and an exam-answer structure.
+- Eight original curriculum-practice questions with worked solutions and remediation; no PYQ provenance claimed.
+- Dedicated Unit 6 Vitest coverage for lesson/route/prerequisite completeness, topic coverage through 6NF/DKNF, eight-question solution structure and institution-neutrality.
+- Exact-head pull_request workflow run #622 (52386170288) passed lint, typecheck, unit tests, production build and Playwright E2E, including DBMS semantic-landmark, keyboard-focus and 390px responsive overflow smoke tests.
+- PR #149 squash-merged on 29 December 2026. Verified merge SHA and main SHA: c70d8478902e0d68a9778757626197335e25b7e2.
+- No post-merge push workflow run was returned. Responsive/accessibility tests are targeted smoke checks, not a complete WCAG audit.
 - Published inventory after merge: 30 lessons and 48 worked questions.
 
 ### Unit 7 — active implementation
-- Branch: `feat/dbms-unit-07-sql-fundamentals`, created from main at `c70d8478902e0d68a9778757626197335e25b7e2`.
-- Two unpublished lesson drafts committed: `u07-sql-environment-schemas-tables-data-types.mdx` (commit `c3d9966c472f490726bbf83340ad6d4bf798b166`) and `u07-ddl-table-definition-and-constraints.mdx` (commit `12049d344837e668307a0517ac36879c207e7dc6`). Lesson 1 explains database/schema/table/view namespaces, SQL data types, precision and scale, NULL three-valued logic, defaults, qualified names, portability and a worked CREATE TABLE/INSERT example. Lesson 2 covers CREATE/ALTER/DROP/TRUNCATE distinctions, keys, CHECK/NOT NULL/UNIQUE/foreign keys, referential actions, staged migrations and destructive-operation risks.
-- Unit 7's planned sequence remains five lessons: SQL environment/schemas/tables/types; DDL and constraints; DML and SELECT; DCL and privileges; aggregates, GROUP BY, HAVING and WHERE.
-- Both lessons are development drafts only: not in the manifest, not published and not yet covered by CI. The second lesson includes three worked examples and six independent practice prompts. Complete the remaining lessons and the eight-question bank before opening one Unit 7 PR.
-
+- Branch: feat/dbms-unit-07-sql-fundamentals, based on main SHA c70d8478902e0d68a9778757626197335e25b7e2.
+- Three unpublished lesson drafts are committed:
+  1. `u07-sql-environment-schemas-tables-data-types.mdx` (commit c3d9966c472f490726bbf83340ad6d4bf798b166): database/schema/table/view namespaces, SQL data types, precision and scale, NULL three-valued logic, defaults, qualified names and portability.
+  2. `u07-ddl-table-definition-and-constraints.mdx` (commit 12049d344837e668307a0517ac36879c207e7dc6): CREATE/ALTER/DROP/TRUNCATE distinctions, keys, CHECK/NOT NULL/UNIQUE/foreign keys, referential actions, staged migrations and destructive-operation risks.
+  3. `u07-dml-and-select.mdx` (commit cec e41968403e2e9ae829ace6b25413b652877f): INSERT/UPDATE/DELETE, SELECT projection and aliases, DISTINCT, predicates, BETWEEN/IN/LIKE, NULL three-valued logic, ordering, constraint effects and safe mutation workflow. Includes three worked examples and independent practice.
+- Planned five-lesson sequence remains: SQL environment/schemas/tables/types; DDL and constraints; DML and SELECT; DCL and privileges; aggregates, GROUP BY, HAVING and WHERE.
+- All three drafts remain unpublished and absent from the learner manifest. The Unit 7 eight-question bank, manifest integration and SQL-specific regression tests remain outstanding.
+- Latest implementation commit: cec e41968403e2e9ae829ace6b25413b652877f.
+- Live compare main...Unit7 branch: 5 commits ahead, 0 behind; changed paths are three Unit 7 lesson drafts and this progress ledger. No unrelated paths.
+- Exact-head workflow lookup for commit cece41968403e2e9ae829ace6b25413b652877f returned no pull_request or push workflow runs and combined status returned no statuses. No PR exists yet. Do not claim CI validation.
+- Next: finish DCL and aggregate/grouping lessons, create eight complete solved SQL questions, integrate all five lessons, add SQL regression tests, then open one coherent Unit 7 PR.
 
 ## Outstanding scope
 
