@@ -1,0 +1,267 @@
+## DML changes rows; queries describe the rows you want
+
+Data Manipulation Language (DML) changes the contents of tables. A query asks the DBMS to produce a result from stored relations. The distinction matters because a SELECT statement does not normally change the base rows, while INSERT, UPDATE and DELETE do.
+
+This lesson builds a safe mental model for row changes and basic retrieval. It uses standard-style SQL and calls out places where products differ.
+
+## Learning goals
+
+You should be able to insert rows, update and delete selected rows, write a basic SELECT, filter with predicates, sort results, remove duplicates deliberately, use aliases, and predict the effect of NULL and three-valued logic.
+
+## 1. Start with a small relational model
+
+Assume these tables:
+
+```sql
+CREATE TABLE Department (
+    DepartmentId INTEGER PRIMARY KEY,
+    DepartmentName VARCHAR(80) NOT NULL UNIQUE
+);
+
+CREATE TABLE Employee (
+    EmployeeId INTEGER PRIMARY KEY,
+    EmployeeName VARCHAR(100) NOT NULL,
+    DepartmentId INTEGER,
+    Salary DECIMAL(9,2) NOT NULL CHECK (Salary >= 0),
+    ActiveFlag BOOLEAN NOT NULL DEFAULT TRUE,
+    FOREIGN KEY (DepartmentId) REFERENCES Department(DepartmentId)
+);
+```
+
+A row in Employee represents one employee. DepartmentId may be NULL when an employee is not assigned. If it is not NULL, the foreign key requires a matching department.
+
+## 2. INSERT: add a valid row
+
+Name the target columns explicitly:
+
+```sql
+INSERT INTO Department (DepartmentId, DepartmentName)
+VALUES (10, 'Engineering');
+```
+
+```sql
+INSERT INTO Employee
+    (EmployeeId, EmployeeName, DepartmentId, Salary)
+VALUES
+    (101, 'Mira Sen', 10, 72500.00);
+```
+
+The second statement omits ActiveFlag, so its default is used. The DBMS checks the primary key, foreign key, NOT NULL and CHECK constraints before accepting the row.
+
+For multiple rows, standard SQL supports a multi-row VALUES form:
+
+```sql
+INSERT INTO Department (DepartmentId, DepartmentName)
+VALUES (20, 'Finance'), (30, 'Operations');
+```
+
+Exact support and error-handling behaviour can vary by product. An insert can fail because of a duplicate key, missing referenced department, invalid type, or violated constraint. Do not assume that a statement partially inserts rows after an error; transaction and statement atomicity rules depend on the engine and context.
+
+## Worked example 1: predict an insert
+
+Try to insert EmployeeId 102 with DepartmentId 99 when no Department 99 exists.
+
+1. EmployeeId 102 is not a duplicate, so the primary-key check passes.
+2. EmployeeName is supplied, so NOT NULL passes.
+3. Salary is non-negative, so CHECK passes.
+4. DepartmentId 99 is non-NULL.
+5. The foreign key searches for Department.DepartmentId = 99.
+6. No parent row exists, so the foreign-key check fails.
+7. The row is rejected; changing the salary will not fix the missing parent.
+
+The key lesson is that each constraint protects a different invariant.
+
+## 3. UPDATE: change only the intended rows
+
+An UPDATE has a target table, assignments and usually a WHERE predicate:
+
+```sql
+UPDATE Employee
+SET Salary = Salary * 1.05
+WHERE DepartmentId = 10
+  AND ActiveFlag = TRUE;
+```
+
+The predicate determines which rows are candidates. The assignment is evaluated for each selected row, and constraints are checked against the resulting state.
+
+**A missing WHERE clause updates every row.** Before running an important update, execute the same predicate as a SELECT and inspect the candidate rows:
+
+```sql
+SELECT EmployeeId, EmployeeName, Salary
+FROM Employee
+WHERE DepartmentId = 10
+  AND ActiveFlag = TRUE;
+```
+
+For high-impact changes, use an explicit transaction when the DBMS and application workflow support it, check the affected-row count, and commit only after validation. Concurrency can still change the target set between a preview query and the update; isolation and locking are covered in the transaction unit.
+
+## Worked example 2: calculate an update
+
+Three active employees in department 10 have salaries 50,000; 60,000; and 80,000.
+
+1. The WHERE clause selects all three because their department and active flag match.
+2. Multiplying by 1.05 gives 52,500; 63,000; and 84,000.
+3. The increase is 2,500 + 3,000 + 4,000 = 9,500 in total.
+4. An inactive employee in department 10 is not selected.
+5. An active employee in department 20 is not selected.
+6. The UPDATE changes three rows, assuming no other constraint or concurrency conflict.
+
+When a question asks for the number of affected rows, count rows satisfying the complete predicate, not rows that merely match one condition.
+
+## 4. DELETE: remove selected rows
+
+```sql
+DELETE FROM Employee
+WHERE ActiveFlag = FALSE;
+```
+
+DELETE removes rows, not the table definition. If a child table references Employee, the foreign-key action may reject the deletion, cascade it, or apply another declared action.
+
+A DELETE without WHERE targets every row:
+
+```sql
+DELETE FROM Employee;
+```
+
+This is not the same as DROP TABLE. The table and its constraints remain.
+
+Before deletion, inspect the exact predicate with SELECT. Consider retention requirements, dependent rows, triggers, transaction-log growth and recovery. A production deletion should have an approved scope and recovery plan.
+
+## 5. SELECT: describe a result
+
+The basic shape is:
+
+```sql
+SELECT [DISTINCT] select_list
+FROM table_source
+WHERE row_predicate
+ORDER BY sort_expression;
+```
+
+Example:
+
+```sql
+SELECT EmployeeName, Salary
+FROM Employee
+WHERE Salary >= 60000
+ORDER BY Salary DESC, EmployeeName ASC;
+```
+
+The query returns employees whose salary is at least 60,000. Results are sorted by salary descending, then name ascending to make ties deterministic.
+
+Without ORDER BY, row order is not guaranteed. A table's physical order is not a query contract.
+
+### Projection and aliases
+
+The SELECT list chooses output expressions:
+
+```sql
+SELECT
+    EmployeeName AS employee,
+    Salary * 12 AS annual_salary
+FROM Employee;
+```
+
+The alias changes the output column label; it does not rename the stored column. The arithmetic assumes Salary is a monthly amount and ignores bonuses, tax and other compensation components. State such assumptions in calculation questions.
+
+### DISTINCT
+
+```sql
+SELECT DISTINCT DepartmentId
+FROM Employee;
+```
+
+DISTINCT removes duplicate result rows. It can require sorting or hashing and may add work. Do not add it automatically: if duplicates are meaningful or impossible because of a key, DISTINCT may hide a modelling or join error and waste resources.
+
+## 6. Filtering and three-valued logic
+
+WHERE retains a row only when its predicate is TRUE. FALSE and UNKNOWN are both discarded.
+
+Common predicates include:
+
+- Comparisons: =, <>, <, <=, >, >=
+- Ranges: BETWEEN lower AND upper (inclusive endpoints)
+- Sets: IN (value1, value2, ...)
+- Patterns: LIKE with % and _ wildcards
+- Missing values: IS NULL and IS NOT NULL
+- Logic: AND, OR and NOT
+
+For example:
+
+```sql
+SELECT EmployeeId, EmployeeName
+FROM Employee
+WHERE Salary BETWEEN 50000 AND 80000
+  AND DepartmentId IN (10, 20);
+```
+
+BETWEEN includes both 50,000 and 80,000. Parenthesize mixed AND/OR conditions so the intended logic is explicit.
+
+If DepartmentId is NULL, the IN predicate is UNKNOWN. The row is not returned. To include unassigned employees, add an explicit IS NULL branch.
+
+```sql
+WHERE DepartmentId IN (10, 20)
+   OR DepartmentId IS NULL
+```
+
+## Worked example 3: evaluate a predicate
+
+Given rows (Id, Salary, DepartmentId):
+
+| Id | Salary | DepartmentId |
+|---:|---:|---:|
+| 1 | 50000 | 10 |
+| 2 | 70000 | NULL |
+| 3 | 90000 | 20 |
+| 4 | 65000 | 30 |
+
+Evaluate:
+
+```sql
+WHERE Salary >= 60000
+  AND DepartmentId IN (10, 20)
+```
+
+1. Row 1: salary predicate is FALSE; department predicate TRUE; FALSE AND TRUE = FALSE.
+2. Row 2: salary is TRUE; department is UNKNOWN; TRUE AND UNKNOWN = UNKNOWN.
+3. Row 3: both predicates are TRUE; the row qualifies.
+4. Row 4: salary is TRUE; department is FALSE; result FALSE.
+5. Only row 3 is returned.
+
+This is why NULL must be evaluated using three-valued logic rather than treated as an ordinary value.
+
+## 7. Common mistakes and edge cases
+
+- Omitting a column list in INSERT makes the statement fragile when table definitions evolve.
+- Forgetting WHERE in UPDATE or DELETE can affect every row.
+- Using = NULL instead of IS NULL produces UNKNOWN.
+- Assuming BETWEEN excludes its endpoints is incorrect.
+- Assuming SELECT returns rows in storage order is unsafe.
+- Using DISTINCT to hide unexpected duplicates can conceal a faulty join.
+- Treating a preview SELECT as a guarantee about a later UPDATE ignores concurrent changes.
+- Assuming every DBMS uses identical Boolean, date, LIMIT/OFFSET or identity syntax is not portable.
+
+## Exam answer structure
+
+For INSERT/UPDATE/DELETE questions, identify the target table, columns or assignments, complete predicate and constraints that may reject the change. For SELECT questions, state the output columns, row predicate, NULL behaviour, duplicate policy and ordering. When calculating results, show each row's predicate outcome before listing the final result.
+
+## Independent practice
+
+**1.** Why should an INSERT name its columns?  
+**Answer:** It makes value-to-column mapping explicit and remains safer when table definitions change.
+
+**2.** What does an UPDATE without WHERE do?  
+**Answer:** It attempts to update every row in the target table, subject to constraints and execution success.
+
+**3.** Does BETWEEN 10 AND 20 include 10 and 20?  
+**Answer:** Yes, both endpoints are included.
+
+**4.** Why does a row with NULL DepartmentId not satisfy DepartmentId IN (10, 20)?  
+**Answer:** The predicate evaluates to UNKNOWN, and WHERE retains only TRUE.
+
+**5.** Is row order guaranteed without ORDER BY?  
+**Answer:** No. The DBMS may return rows in any order.
+
+## Takeaway
+
+DML changes table rows; SELECT defines a result. Explicit column lists, complete predicates, constraint reasoning and deliberate NULL handling prevent common errors. Treat every UPDATE and DELETE as a potentially broad operation until its predicate has been inspected and its affected-row count understood.
