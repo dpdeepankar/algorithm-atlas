@@ -1,0 +1,109 @@
+# Clustering, Association Rules and Data-Mining Applications
+
+## Clustering: discover groups without labels
+
+Clustering groups records so that items in the same cluster are more similar under a chosen representation and distance measure than items in other clusters. Unlike classification, the algorithm is not given a correct class label for every training record.
+
+Applications include customer segmentation, grouping similar products, identifying unusual behaviour and exploring document collections. A cluster is a mathematical grouping, not automatically a meaningful business segment. Domain interpretation is required.
+
+## K-means overview
+
+K-means partitions numeric observations into k clusters by iterating:
+1. Choose k initial centroids.
+2. Assign each observation to its nearest centroid.
+3. Recompute each centroid as the mean of its assigned observations.
+4. Repeat assignment and update until assignments or centroids stabilise.
+
+The objective is to minimise within-cluster squared distance:
+
+[
+J=sum_{j=1}^{k}sum_{x_iin C_j}|x_i-mu_j|^2
+]
+
+K-means is sensitive to feature scaling, initial centroids and outliers. It works best for compact, roughly spherical clusters in numeric feature spaces. It does not discover the true number of groups automatically.
+
+## Worked example 1: one K-means update
+
+Points are 1, 2, 8, 9 on a single numeric axis. Let k=2 and initial centroids be 1 and 8.
+
+- Assign 1 and 2 to centroid 1.
+- Assign 8 and 9 to centroid 8.
+- New centroid 1 is (1+2)/2=1.5.
+- New centroid 2 is (8+9)/2=8.5.
+
+Reassignment leaves the groups unchanged, so this simple run has converged. Real data can converge to a local optimum; different initial centroids may produce different results.
+
+## Association rule mining
+
+Association analysis finds items that occur together in transaction data. A rule X ⇒ Y says that transactions containing itemset X often also contain itemset Y. It describes co-occurrence, not causation.
+
+For N transactions:
+
+[
+support(XRightarrow Y)=rac{count(Xcup Y)}{N}
+]
+
+[
+confidence(XRightarrow Y)=rac{support(Xcup Y)}{support(X)}
+]
+
+[
+lift(XRightarrow Y)=rac{confidence(XRightarrow Y)}{support(Y)}
+]
+
+- Support measures how common the combined itemset is.
+- Confidence measures how often Y appears among transactions containing X.
+- Lift compares that conditional rate with Y's baseline frequency. Lift above 1 indicates positive association relative to independence; near 1 indicates little association; below 1 indicates negative association.
+
+## Worked example 2: calculate a rule
+
+There are 100 shopping baskets: 40 contain Tea, 30 contain Biscuits, and 20 contain both Tea and Biscuits.
+
+For Tea ⇒ Biscuits:
+1. Support = 20/100 = 0.20 = 20%.
+2. Confidence = 20/40 = 0.50 = 50%.
+3. Baseline support of Biscuits = 30/100 = 0.30.
+4. Lift = 0.50/0.30 ≈ 1.67.
+
+Interpretation: 20% of all baskets contain both items. Among baskets with Tea, 50% also contain Biscuits. This is about 1.67 times the baseline Biscuits rate. It does not prove Tea causes customers to buy Biscuits.
+
+## Frequent itemsets and rule generation
+
+An itemset is frequent if its support meets a chosen minimum support threshold. The Apriori principle says every subset of a frequent itemset must also be frequent. Therefore, if a subset is infrequent, any larger itemset containing it can be pruned.
+
+A typical Apriori workflow:
+1. Count frequent one-item sets.
+2. Join them to propose larger candidates.
+3. Prune candidates with infrequent subsets.
+4. Count candidate support over transactions.
+5. Repeat until no larger frequent itemsets remain.
+6. Generate rules from frequent itemsets and filter by confidence, lift or business constraints.
+
+Apriori can require repeated database scans and candidate generation. FP-growth uses a compressed tree representation to avoid explicit candidate generation in many cases. Algorithm choice depends on data density, item cardinality, memory and implementation.
+
+## Applications and responsible use
+
+- Retail: product affinity and shelf planning.
+- Banking: suspicious transaction patterns and risk segmentation.
+- Healthcare: cohort discovery, subject to privacy and clinical validation.
+- Manufacturing: defect patterns and process monitoring.
+- Digital services: usage segments and churn-risk signals.
+
+Mining can amplify biased or incomplete source data. Sensitive attributes, proxy variables, consent, access control, retention and downstream decisions must be considered. A discovered correlation is not automatically causal or appropriate for automated action.
+
+## Exam answer structure
+
+Define clustering and contrast it with classification; outline K-means; define association rules; calculate support, confidence and lift; then state one application and one limitation.
+
+## Common mistakes
+
+- Calling clustering supervised.
+- Treating a cluster ID as a natural class label.
+- Confusing support with confidence.
+- Interpreting confidence without comparing the consequent's baseline frequency.
+- Claiming association proves causation.
+- Ignoring privacy and sampling bias.
+
+## Revision summary
+
+Clustering discovers groups without labels. K-means alternates assignment and centroid updates. Association rules quantify co-occurrence using support, confidence and lift. Patterns require interpretation, evaluation and responsible use.

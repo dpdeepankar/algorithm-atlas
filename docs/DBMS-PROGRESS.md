@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–12 are published and Unit 13 is in development.
+**Status:** In progress; Units 1–13 are published and Unit 14 is in development.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 12 published; Unit 13 in development | In progress |
-| Lessons | 77 | 58 published; Unit 13 has 4 release-candidate lessons | In progress |
-| Unit-wise questions | At least 128 | 96 published; Unit 13 has 8 release-candidate questions | In progress |
+| Official units | 16 | 13 published; Unit 14 in development | In progress |
+| Lessons | 77 | 62 published; Unit 14 has 5 release-candidate lessons | In progress |
+| Unit-wise questions | At least 128 | 104 published; Unit 14 has 8 release-candidate questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -181,11 +181,20 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Published inventory after merge: 12 modules, 58 published lessons and 96 worked questions.
 - Unit 12 contains four lessons and eight original curriculum-practice questions; no unsupported PYQ provenance.
 
-### Unit 13 — in development
-- Branch: feat/dbms-unit-13-object-oriented-databases, based on verified main SHA 4f40e9a24a0ef152e89008e3d449e0452860e5b9.
-- Four lessons at sequences 59–62 cover complex objects and relational limitations; object-relational SQL types, inheritance and references; object identity, ODL/OML/OQL; and OODBMS versus object-relational systems.
-- Eight original curriculum-practice questions with worked solutions and remediation; no PYQ provenance claimed.
+### Unit 13 — merged and verified
+- PR #156 merged by squash on 29 December 2026.
+- Exact validated PR head: 6d549bbba5b144a875f4bbe7e68e1cc2a863f982.
+- Exact-head pull_request workflow run #644 passed lint, typecheck, unit tests, production build and Playwright E2E.
+- Merge commit and verified main SHA: 6c4eb8460d344925722d98cb6d920373f42df95c.
+- Four lessons at sequences 59–62 and eight original curriculum-practice questions are published.
+- Published inventory after merge: 13 modules, 62 lessons and 104 worked questions.
+
+### Unit 14 — in development
+- Branch: feat/dbms-unit-14-data-warehousing-data-mining, based on verified main SHA 6c4eb8460d344925722d98cb6d920373f42df95c.
+- Five lessons at sequences 63–67 cover warehouse characteristics and OLTP/OLAP; architecture, metadata and ETL; dimensional modelling and OLAP; classification with KNN and decision trees; clustering and association-rule mining.
+- Eight original curriculum-practice questions include worked numeric calculations and remediation; no PYQ provenance claimed.
 - Exact-head validation and merge are pending.
+
 
 - Branch: feat/dbms-unit-12-query-evaluation, created from verified Unit 11 main SHA 53904e3119dd0db35f68badddadd4ac83dea52db.
 - First substantial lesson draft committed: Query-Processing Pipeline and the Database Cost Model. It explains parsing/binding, logical rewriting, physical planning, page-I/O cost, cardinality/selectivity estimates, statistics, assumptions and plan-comparison pitfalls.

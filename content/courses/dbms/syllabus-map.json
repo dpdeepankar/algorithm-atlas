@@ -345,11 +345,11 @@
         "Association rule mining"
       ],
       "plannedLessons": [
-        "Data warehouse purpose, characteristics and operational-versus-analytical workloads",
-        "Warehouse architecture, source systems, metadata and ETL",
-        "Multidimensional data modelling, facts, dimensions, star and snowflake schemas",
-        "Data mining foundations and classification using K-nearest neighbours and decision trees",
-        "Clustering, association rules and data-mining applications"
+        "Data Warehouses: Purpose, Characteristics and Analytical Workloads",
+        "Warehouse Architecture, Metadata and ETL",
+        "Dimensional Modelling, Warehouse Schemas and OLAP",
+        "Data Mining Foundations and Classification",
+        "Clustering, Association Rules and Data-Mining Applications"
       ],
       "priority": "very-high"
     },

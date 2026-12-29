@@ -11,12 +11,12 @@ describe("DBMS Unit 10 transaction management", () => {
  const unit=bank.units.find(entry=>entry.unit===10);
  const content=()=>lessons.map(lesson=>readFileSync(join(lessonDirectory,lesson.contentPath.split("/").at(-1)!),"utf8")).join("\n");
  it("publishes seven sequential lessons with stable prerequisites",()=>{
-  expect(manifest.modules).toHaveLength(13);
+  expect(manifest.modules).toHaveLength(14);
   expect(lessons).toHaveLength(7);
   expect(lessons.map(x=>x.sequence)).toEqual([44,45,46,47,48,49,50]);
   expect(new Set(lessons.map(x=>x.id)).size).toBe(7);
   expect(lessons.every(x=>x.status==="published")).toBe(true);
-  expect(dbmsRegistry.lessons.filter(x=>x.status==="published")).toHaveLength(62);
+  expect(dbmsRegistry.lessons.filter(x=>x.status==="published")).toHaveLength(67);
   expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u09-embedded-dynamic-sql");
   for(let i=1;i<lessons.length;i++) expect(lessons[i].prerequisiteLessonIds).toContain(lessons[i-1].id);
  });

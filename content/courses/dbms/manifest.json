@@ -239,6 +239,23 @@
         "Object model, identity, ODL, OML and OQL",
         "OODBMS and object-relational database comparison"
       ]
+    },
+    {
+      "id": "dbms-module-14",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-14-data-warehousing-and-data-mining",
+      "title": "Unit 14: Data Warehousing and Data Mining",
+      "description": "Build analytical warehouses from integrated sources, model facts and dimensions, use OLAP, and understand classification, clustering and association-rule mining.",
+      "sequence": 14,
+      "level": "Advanced",
+      "topicLabels": [
+        "Warehouse purpose and subject-oriented, integrated, time-variant and non-volatile data",
+        "Warehouse components, source systems, metadata and ETL",
+        "Multidimensional models, facts, dimensions, star/snowflake schemas and OLAP",
+        "Data mining process and classification using KNN and decision trees",
+        "Clustering, association rules, evaluation and applications"
+      ]
     }
   ],
   "lessons": [
@@ -1374,6 +1391,134 @@
         "dbms-lesson-u13-odl-oql"
       ],
       "contentPath": "courses/dbms/lessons/u13-compare-oodbms-and-object-relational-databases.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u14-warehouse-foundations",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-14",
+      "slug": "data-warehouse-purpose-characteristics-and-analytical-workloads",
+      "title": "Data Warehouses: Purpose, Characteristics and Analytical Workloads",
+      "summary": "Distinguish analytical warehouses from operational databases and explain the defining properties, workload boundaries and business role of a warehouse.",
+      "sequence": 63,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u14-warehouse-purpose",
+        "dbms-u14-subject-oriented",
+        "dbms-u14-integrated",
+        "dbms-u14-time-variant",
+        "dbms-u14-non-volatile",
+        "dbms-u14-oltp-olap"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u13-compare-oodb-or-db"
+      ],
+      "contentPath": "courses/dbms/lessons/u14-data-warehouse-foundations.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u14-warehouse-architecture-etl",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-14",
+      "slug": "warehouse-architecture-metadata-and-etl",
+      "title": "Warehouse Architecture, Metadata and ETL",
+      "summary": "Trace source data through extraction, quality controls, transformation, loading and metadata so warehouse pipelines are explainable and recoverable.",
+      "sequence": 64,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u14-data-sources",
+        "dbms-u14-staging",
+        "dbms-u14-etl",
+        "dbms-u14-data-quality",
+        "dbms-u14-metadata",
+        "dbms-u14-incremental-loads"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u14-warehouse-foundations"
+      ],
+      "contentPath": "courses/dbms/lessons/u14-warehouse-architecture-etl.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u14-dimensional-modeling-olap",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-14",
+      "slug": "dimensional-modeling-facts-dimensions-schemas-and-olap",
+      "title": "Dimensional Modelling, Warehouse Schemas and OLAP",
+      "summary": "Design a fact table at a declared grain, separate measures from dimensions, compare star and snowflake schemas, and perform OLAP operations.",
+      "sequence": 65,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u14-dimensional-model",
+        "dbms-u14-grain",
+        "dbms-u14-fact-table",
+        "dbms-u14-dimension-table",
+        "dbms-u14-star-schema",
+        "dbms-u14-snowflake-schema",
+        "dbms-u14-olap"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u14-warehouse-architecture-etl"
+      ],
+      "contentPath": "courses/dbms/lessons/u14-dimensional-modeling-olap.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u14-mining-classification",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-14",
+      "slug": "data-mining-foundations-and-classification",
+      "title": "Data Mining Foundations and Classification",
+      "summary": "Place classification in the knowledge-discovery process and work through K-nearest neighbours and decision-tree predictions with careful evaluation.",
+      "sequence": 66,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u14-data-mining",
+        "dbms-u14-kdd",
+        "dbms-u14-classification",
+        "dbms-u14-supervised-learning",
+        "dbms-u14-knn",
+        "dbms-u14-decision-tree",
+        "dbms-u14-model-evaluation"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u14-dimensional-modeling-olap"
+      ],
+      "contentPath": "courses/dbms/lessons/u14-data-mining-classification.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u14-clustering-association",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-14",
+      "slug": "clustering-association-rules-and-mining-applications",
+      "title": "Clustering, Association Rules and Data-Mining Applications",
+      "summary": "Distinguish unsupervised clustering from classification and calculate support, confidence and lift for association rules.",
+      "sequence": 67,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u14-clustering",
+        "dbms-u14-kmeans",
+        "dbms-u14-association-rules",
+        "dbms-u14-support",
+        "dbms-u14-confidence",
+        "dbms-u14-lift",
+        "dbms-u14-mining-applications"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u14-mining-classification"
+      ],
+      "contentPath": "courses/dbms/lessons/u14-clustering-association-rules.mdx",
       "status": "published"
     }
   ],

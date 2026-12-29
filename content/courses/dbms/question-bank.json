@@ -2438,6 +2438,203 @@
           ]
         }
       ]
+    },
+    {
+      "unit": 14,
+      "title": "Data Warehousing and Data Mining",
+      "questions": [
+        {
+          "id": "dbms-u14-q01",
+          "origin": "curriculum-practice",
+          "topic": "Warehouse characteristics and OLTP/OLAP",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A retailer wants to analyse five years of sales from stores using different product codes while keeping checkout latency predictable. Explain why a separate warehouse is useful and apply the four defining warehouse characteristics.",
+          "answerSummary": "A warehouse isolates broad analytical scans from transactional checkout, integrates product identities, retains history and organises data around analytical subjects. It is subject-oriented, integrated, time-variant and non-volatile.",
+          "solutionSteps": [
+            "Identify checkout as OLTP: short, concurrent, write-sensitive transactions.",
+            "Identify five-year cross-store analysis as OLAP: historical scans and aggregation.",
+            "Subject orientation organises data around sales, product, customer and store rather than application workflows.",
+            "Integration maps different product codes and standardises units and definitions.",
+            "Time variance retains dated history for comparisons across years.",
+            "Non-volatility means loaded history is queried rather than updated through normal checkout transactions.",
+            "The warehouse complements operational systems; it does not replace them.",
+            "State the freshness trade-off: an overnight batch is not real-time reporting."
+          ],
+          "remediation": [
+            "Do not define a warehouse as only a large database or a collection of summary tables.",
+            "Give one example for each of the four characteristics."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u14-q02",
+          "origin": "curriculum-practice",
+          "topic": "ETL pipeline and data quality",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Two source systems report the same sale in different currencies and may deliver duplicate events after a retry. Describe a safe ETL design from extraction to load, including metadata, idempotency and reconciliation.",
+          "answerSummary": "Capture source identifiers and raw values, stage them, validate and standardise currency using a versioned rate, deduplicate by business key, merge idempotently, and reconcile counts/totals before committing pipeline state.",
+          "solutionSteps": [
+            "Extract a bounded source snapshot or CDC interval and record offsets, source IDs and timestamps.",
+            "Land immutable raw extracts in staging to support audit and replay.",
+            "Validate schema, required fields, currency, event identity and duplicate keys.",
+            "Apply an approved effective-dated exchange rate and record the rate/version used.",
+            "Deduplicate using a stable business event key and a defined conflict policy.",
+            "Load with idempotent merge/upsert semantics so replay does not create duplicate facts.",
+            "Reconcile source, staged, rejected and loaded row counts and monetary totals.",
+            "Advance the watermark only after the target write is durable; expose failures and quarantine rejected rows."
+          ],
+          "remediation": [
+            "Retries do not guarantee correctness unless writes are idempotent.",
+            "Never silently discard duplicate or malformed events without recording the decision."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u14-q03",
+          "origin": "curriculum-practice",
+          "topic": "Fact grain and dimensional schema",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Design a dimensional model for analysing product sales by store, region and month. State the grain, identify facts and dimensions, and justify a star or snowflake schema.",
+          "answerSummary": "Use one fact row per order line (or another explicitly chosen grain), with date, product and store dimension keys and additive quantity/net-amount measures. A star schema is a simple analytical default; snowflake when hierarchy normalisation is worth extra joins.",
+          "solutionSteps": [
+            "Write the grain precisely: one row per product order line at one store and transaction time.",
+            "Create FactSales with DateKey, ProductKey, StoreKey, OrderLineId, Quantity and NetAmount.",
+            "Create DimDate with day/month/quarter/year attributes.",
+            "Create DimProduct with product identity, name and category.",
+            "Create DimStore with store, city and region attributes, or separate Region where reuse warrants it.",
+            "Use a star schema with denormalised dimensions for simpler joins and analyst usability.",
+            "Choose snowflake if controlled hierarchy normalisation and reduced duplication outweigh extra joins.",
+            "Check measure additivity and ensure order-line grain prevents duplicated totals."
+          ],
+          "remediation": [
+            "A numeric column is not automatically a fact measure; keys and identifiers are not summed.",
+            "Do not omit the grain statement. It determines what one fact row means."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u14-q04",
+          "origin": "curriculum-practice",
+          "topic": "OLAP operations and aggregation",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A cube stores sales by year and region. Values are 2025 North=100, 2025 South=80, 2026 North=120 and 2026 South=100. Calculate yearly totals and explain roll-up, drill-down, slice, dice and pivot.",
+          "answerSummary": "2025 totals 180; 2026 totals 220; overall total 400. Roll-up aggregates, drill-down reveals detail, slice fixes one dimension, dice selects a sub-cube and pivot rotates displayed axes.",
+          "solutionSteps": [
+            "Sum North and South for 2025: 100 + 80 = 180.",
+            "Sum North and South for 2026: 120 + 100 = 220.",
+            "Overall total is 180 + 220 = 400.",
+            "Roll-up aggregates region values into yearly totals.",
+            "Drill-down moves from year to quarter or region to city.",
+            "Slice fixes one dimension value, such as Year=2026; dice filters multiple dimensions.",
+            "Pivot changes row/column axes without changing the underlying facts."
+          ],
+          "remediation": [
+            "Use the exact operation names and a separate example for each.",
+            "Do not confuse pivoting a display with changing the stored facts."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u14-q05",
+          "origin": "curriculum-practice",
+          "topic": "KNN classification calculation",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Training points are A(1,1) Red, B(2,1) Red, C(4,3) Blue and D(5,4) Blue. Classify Q(3,2) using Euclidean distance and k=3. Show distances, neighbour selection and one limitation.",
+          "answerSummary": "Distances are √5, √2, √2 and √8 respectively. The three nearest are B, C and A, giving two Red votes and one Blue vote; predict Red. Scaling, ties and high-dimensional distance are limitations.",
+          "solutionSteps": [
+            "Use d=√((x1−x2)^2+(y1−y2)^2).",
+            "A: √((3−1)^2+(2−1)^2)=√5≈2.236.",
+            "B: √((3−2)^2+(2−1)^2)=√2≈1.414.",
+            "C: √((3−4)^2+(2−3)^2)=√2≈1.414; D: √8≈2.828.",
+            "Sort by distance: B, C, A, D.",
+            "For k=3, labels are Red, Blue, Red; majority is Red.",
+            "Predict Q as Red; specify a deterministic tie rule if equal votes occur.",
+            "Note that feature scaling and the choice of k/metric can change neighbours."
+          ],
+          "remediation": [
+            "Show squared coordinate differences before taking the square root.",
+            "KNN is supervised because the training points have known class labels."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u14-q06",
+          "origin": "curriculum-practice",
+          "topic": "Decision tree information gain",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A dataset has 10 records: 6 Positive and 4 Negative. A candidate split creates a left child with 4 Positive and 0 Negative, and a right child with 2 Positive and 4 Negative. Calculate parent entropy, weighted child entropy and information gain.",
+          "answerSummary": "Parent entropy is approximately 0.971 bits. Child entropies are 0 and approximately 0.918; weighted child entropy is about 0.551. Information gain is about 0.420 bits.",
+          "solutionSteps": [
+            "Parent class probabilities are 0.6 and 0.4.",
+            "Parent entropy = −(0.6 log2 0.6 + 0.4 log2 0.4) ≈ 0.971 bits.",
+            "Left child has one class only, so entropy is 0.",
+            "Right child probabilities are 2/6 and 4/6; entropy ≈ 0.918 bits.",
+            "Weight by child sizes: (4/10 × 0) + (6/10 × 0.918) ≈ 0.551.",
+            "Information gain = parent entropy − weighted child entropy.",
+            "IG ≈ 0.971 − 0.551 = 0.420 bits.",
+            "A larger gain indicates greater impurity reduction for this split, not guaranteed test accuracy."
+          ],
+          "remediation": [
+            "Weight child entropy by child record count, not by an unweighted average.",
+            "Keep information gain distinct from accuracy and model generalisation."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u14-q07",
+          "origin": "curriculum-practice",
+          "topic": "Clustering and K-means",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Apply one K-means iteration to one-dimensional points 1, 2, 8 and 9 using initial centroids 1 and 8. Show assignments and updated centroids, then state one limitation.",
+          "answerSummary": "Points 1 and 2 join the first cluster; 8 and 9 join the second. Updated centroids are 1.5 and 8.5. K-means is sensitive to initialisation, scaling and outliers.",
+          "solutionSteps": [
+            "Start with centroids μ1=1 and μ2=8.",
+            "Assign 1 and 2 to μ1 because each is closer to 1.",
+            "Assign 8 and 9 to μ2 because each is closer to 8.",
+            "Recompute μ1=(1+2)/2=1.5.",
+            "Recompute μ2=(8+9)/2=8.5.",
+            "Reassign using updated centroids; assignments remain unchanged.",
+            "The algorithm has converged for this simple initialisation.",
+            "Mention that other initial centroids can lead to another local solution."
+          ],
+          "remediation": [
+            "K-means does not use predefined class labels; it is clustering.",
+            "Scale features before distance-based clustering when units differ."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u14-q08",
+          "origin": "curriculum-practice",
+          "topic": "Association rules: support, confidence and lift",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "In 100 baskets, 40 contain Tea, 30 contain Biscuits and 20 contain both. For Tea ⇒ Biscuits, calculate support, confidence and lift and interpret the result without claiming causation.",
+          "answerSummary": "Support=20%; confidence=50%; lift=0.50/0.30≈1.67. Biscuits appear in Tea baskets at about 1.67 times their baseline rate; this is association, not causation.",
+          "solutionSteps": [
+            "N=100, count(Tea)=40, count(Biscuits)=30 and count(Tea∩Biscuits)=20.",
+            "Support=20/100=0.20=20%.",
+            "Confidence=20/40=0.50=50%.",
+            "Consequent baseline support=30/100=0.30=30%.",
+            "Lift=confidence/support(Biscuits)=0.50/0.30≈1.67.",
+            "Lift above 1 indicates positive association relative to independence.",
+            "Interpret: half of Tea baskets contain Biscuits, versus a 30% overall Biscuits rate.",
+            "State that co-occurrence does not establish that Tea causes a Biscuits purchase."
+          ],
+          "remediation": [
+            "Support denominator is all transactions; confidence denominator is transactions containing the antecedent.",
+            "Compare confidence with consequent support to interpret lift."
+          ],
+          "sourceRefs": []
+        }
+      ]
     }
   ]
 }

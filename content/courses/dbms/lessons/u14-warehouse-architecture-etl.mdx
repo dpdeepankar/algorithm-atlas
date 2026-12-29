@@ -1,0 +1,90 @@
+# Warehouse Architecture, Metadata and ETL
+
+## From source systems to trusted analytics
+
+A warehouse is built from source systems such as operational databases, ERP applications, files, APIs and external reference feeds. Those sources differ in schema, identifiers, time zones, units, update frequency and data quality.
+
+A common logical flow is:
+
+```text
+Source systems -> Extract -> Staging -> Validate/Transform -> Load -> Warehouse -> BI / OLAP / Mining
+                         metadata, lineage, quality checks and orchestration
+```
+
+The layers may be physically combined or split across services. The important point is to make each transformation observable and reproducible.
+
+## Core components
+
+- **Source systems:** systems that own the original business facts.
+- **Extraction/connectors:** capture full snapshots or changes from sources.
+- **Staging area:** temporary landing area where raw extracts can be inspected and replayed.
+- **Transformation layer:** standardises types, keys, units, timestamps and business rules.
+- **Warehouse storage:** integrated facts, dimensions and other analytical structures.
+- **Metadata repository/catalogue:** records schemas, definitions, source lineage, ownership, refresh history and transformation rules.
+- **Consumption layer:** SQL, reports, OLAP tools, dashboards and mining workloads.
+- **Orchestration/monitoring:** schedules dependencies, retries failures, records metrics and alerts owners.
+
+Metadata is data about data. Business metadata explains what “net revenue” means; technical metadata records columns, types and lineage; operational metadata records load time, row counts, failures and durations. Without metadata, a number may be queryable but not trustworthy.
+
+## ETL: extract, transform, load
+
+**Extract** identifies and reads the required source data. Extraction can be a full snapshot, incremental query, log-based change-data capture (CDC), or file/API ingestion. A reliable pipeline records a source watermark or offset so it knows what has already been processed.
+
+**Transform** applies explicit rules: parse and validate types, standardise currency and units, normalise codes, resolve duplicate identities, handle nulls, derive business fields, join reference data and calculate measures. Transformations should be deterministic where possible and version-controlled.
+
+**Load** writes validated data to the target. Common strategies include initial bulk load, append, upsert/merge, partition replacement and slowly changing dimension handling. A load should be idempotent: replaying the same batch should not create duplicate business facts.
+
+ELT reverses the middle steps operationally: extract and load raw data first, then transform inside the target analytical platform. ETL and ELT are patterns, not a moral contest. Choose based on compute, data governance, security, cost and source constraints.
+
+## Worked example 1: reconcile two sales sources
+
+Store A reports amount 1200 INR; Store B reports amount 15 USD. Assume the approved exchange rate for the reporting date is ₹83 per USD.
+
+1. Extract both records with source IDs and extraction timestamps.
+2. Preserve raw values in staging so the original input remains auditable.
+3. Validate date, currency and amount types; quarantine malformed rows.
+4. Convert Store B's amount: (15 	imes 83 = ₹1,245).
+5. Map both store product codes to the governed product key.
+6. Load the standardised records and record the rate version and transformation version.
+
+The total is ₹2,445 only if the records represent distinct sales. If they are duplicate events, summing them would be wrong. Data integration requires identity resolution, not just concatenation.
+
+## Worked example 2: incremental load with a watermark
+
+A source table has updated_at. The last successful watermark is 10:00. The next extraction selects changes after 10:00 and up to a fixed upper bound of 11:00.
+
+- Read the interval (10:00, 11:00].
+- Write rows to staging with source primary keys.
+- Validate and deduplicate by key and source version.
+- Merge into the target using a deterministic key.
+- Commit target changes and the new watermark together, or use a recovery protocol that prevents advancing the watermark before the target is durable.
+
+If the pipeline crashes after writing target rows but before advancing the watermark, replay may occur. Idempotent merge semantics prevent duplicate facts. If the watermark advances first and the target write fails, data can be lost. Ordering matters.
+
+## Data quality and operational controls
+
+Useful checks include completeness, uniqueness, validity, consistency, referential integrity, timeliness and reconciliation. Examples:
+
+- Reject or quarantine a negative quantity when the business rule forbids it.
+- Alert when a source feed is missing or its row count falls by 90%.
+- Compare source totals with staged and loaded totals.
+- Track late-arriving events and corrections.
+- Store rejected rows with reason codes instead of silently dropping them.
+
+Retries alone do not make a pipeline reliable. Use bounded retries, dead-letter/quarantine paths, checkpoints, backfills, schema-change handling and alert ownership.
+
+## Exam answer structure
+
+Draw the source-to-warehouse flow, define each component, expand ETL stage by stage, and explain metadata and at least two data-quality controls. Distinguish ETL from ELT if asked.
+
+## Common mistakes
+
+- Treating staging as the final warehouse.
+- Dropping source lineage after transformation.
+- Advancing a watermark before the target load is safe.
+- Assuming retries are safe without idempotency.
+- Treating null, zero and missing records as interchangeable.
+
+## Revision summary
+
+Warehouse architecture connects source systems to analytical consumers through extraction, staging, transformation and loading. Metadata explains meaning and lineage. Reliable ETL needs quality checks, incremental state, idempotency, reconciliation and recoverable execution.

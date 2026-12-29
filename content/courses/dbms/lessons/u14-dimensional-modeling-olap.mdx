@@ -1,0 +1,97 @@
+# Dimensional Modelling, Warehouse Schemas and OLAP
+
+## Think in measurable events
+
+Dimensional modelling organises analytical data around measurable business events. A **fact** is an event or observation, such as a sale, shipment or account balance at a point in time. A **dimension** describes the context in which the fact occurred: who, what, where, when and how.
+
+The first design decision is the **grain**: exactly what one row in the fact table represents. For example, one row per product per order line is different from one row per order. Measures and keys must match that grain.
+
+## Fact and dimension tables
+
+A fact table usually contains foreign keys to dimensions and numeric measures. A dimension table contains descriptive attributes used for filtering, grouping and labelling.
+
+Example:
+- FactSales(DateKey, ProductKey, StoreKey, Quantity, NetAmount)
+- DimDate(DateKey, CalendarDate, Month, Quarter, Year)
+- DimProduct(ProductKey, ProductCode, Name, Category)
+- DimStore(StoreKey, StoreCode, City, Region)
+
+If the fact grain is one order line, include an order-line identifier or another key if needed to preserve that grain. Summing Quantity and NetAmount is meaningful; summing a product key is not.
+
+Measures can be additive, semi-additive or non-additive. Sales amount is usually additive. An account balance snapshot is semi-additive because it should not normally be summed across time. Ratios and percentages are non-additive and should usually be recomputed from components, not summed.
+
+## Star, snowflake and fact constellation
+
+A **star schema** has a central fact table linked to denormalised dimensions. It is easy to understand and often reduces joins for analytical queries.
+
+A **snowflake schema** normalises some dimension hierarchies into related tables. It can reduce duplicated descriptive values but requires more joins and can be less intuitive.
+
+A **fact constellation** contains multiple fact tables that share dimensions, for example sales and returns sharing date, product and store dimensions.
+
+| Schema | Structure | Trade-off |
+|---|---|---|
+| Star | One fact with denormalised dimensions | Simple queries, some dimension redundancy |
+| Snowflake | Fact plus normalised dimension hierarchy | Less duplication, more joins |
+| Fact constellation | Multiple facts with conformed dimensions | Supports multiple business processes, more modelling discipline |
+
+## Worked example 1: define grain before columns
+
+Requirement: analyse store sales by product, date and region.
+
+A valid grain statement is: “One row per product on one order line at one store and transaction timestamp.” The fact table stores DateKey, ProductKey, StoreKey, OrderLineId, Quantity and NetAmount.
+
+1. Date, product and store are dimensions because they describe context.
+2. Quantity and net amount are measures because they quantify the event.
+3. OrderLineId distinguishes separate order lines when the same product appears more than once.
+4. Region may be an attribute of Store or a separate dimension depending on reuse and analytical needs.
+5. The grain prevents accidentally aggregating one order header total once for every line.
+
+If the fact table instead stores one row per order, product-level analysis cannot be derived unless product detail is preserved elsewhere. Grain is not a cosmetic sentence; it determines what questions the model can answer.
+
+## Worked example 2: calculate an OLAP roll-up
+
+Suppose the fact rows contain:
+
+| Year | Region | Sales |
+|---|---|---:|
+| 2025 | North | 100 |
+| 2025 | South | 80 |
+| 2026 | North | 120 |
+| 2026 | South | 100 |
+
+Roll up from region to year:
+- 2025 total = 100 + 80 = 180.
+- 2026 total = 120 + 100 = 220.
+- Overall total = 400.
+
+A roll-up aggregates along a hierarchy or removes a dimension level. A drill-down moves in the opposite direction, from year to quarter or region to city.
+
+## OLAP operations
+
+- **Roll-up:** aggregate to a higher level, such as city to region.
+- **Drill-down:** navigate to more detail, such as year to quarter.
+- **Slice:** fix one dimension value, such as Year = 2026.
+- **Dice:** select a sub-cube using multiple dimension predicates, such as 2025–2026 and two regions.
+- **Pivot/rotate:** change the displayed axes to view the same cube from another perspective.
+
+A data cube is a conceptual multidimensional view; physical systems may store it in relational tables, columnar formats, cubes or materialised aggregates. A cube with more than three dimensions is often called a hypercube.
+
+## Historical dimension changes
+
+A product may move from Accessories to Wearables. If old sales are joined to the current product row, historical category reports may be rewritten. A slowly changing dimension (SCD) policy decides whether to overwrite, preserve history or keep both current and historical representations. Type 1 overwrites; Type 2 adds a new effective-dated row and uses a surrogate key. The correct choice depends on whether historical reporting must preserve the category as it was at the time.
+
+## Exam answer structure
+
+Define fact, dimension and grain; draw or describe a star schema; compare star and snowflake; then explain OLAP operations with a small numeric example.
+
+## Common mistakes
+
+- Designing columns before defining grain.
+- Treating every numeric column as additive.
+- Confusing a dimension with a measure.
+- Saying a snowflake schema has multiple fact tables.
+- Summing ratios or end-of-month balances across time without checking semantics.
+
+## Revision summary
+
+Facts record measurable events at a declared grain. Dimensions describe context. Star, snowflake and fact constellation schemas organise these structures. OLAP roll-up, drill-down, slice, dice and pivot support multidimensional analysis.
