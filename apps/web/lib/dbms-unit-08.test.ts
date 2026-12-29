@@ -13,13 +13,13 @@ describe("DBMS Unit 8 complex queries", () => {
     readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8"),
   ).join("\n");
 
-  it("stages four sequential lessons as drafts with stable routes and prerequisites", () => {
+  it("publishes four sequential lessons with stable routes and prerequisites", () => {
     expect(lessons).toHaveLength(4);
     expect(lessons.map((lesson) => lesson.sequence)).toEqual([36, 37, 38, 39]);
     expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(4);
-    expect(lessons.every((lesson) => lesson.status === "draft")).toBe(true);
-    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(30);
-    expect(dbmsRegistry.lessons.filter((lesson) => lesson.moduleId === "dbms-module-08" && lesson.status === "published")).toHaveLength(0);
+    expect(lessons.every((lesson) => lesson.status === "published")).toBe(true);
+    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(39);
+    expect(dbmsRegistry.lessons.filter((lesson) => lesson.moduleId === "dbms-module-08" && lesson.status === "published")).toHaveLength(4);
     expect(lessons.every((lesson) => lesson.contentPath.startsWith("courses/dbms/lessons/"))).toBe(true);
     expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u07-aggregates");
     for (let index = 1; index < lessons.length; index += 1) {
