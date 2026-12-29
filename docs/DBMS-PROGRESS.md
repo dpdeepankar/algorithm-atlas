@@ -381,3 +381,14 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Corrective commits: `5038100d7d62b4888ddbf55cb37b257d59b318e5` (include canonical shared JSON in web typecheck) and `2503ecadb6fd54a4f63bf31aee1a457bfa96a163` (correct retained fixture count).
 - Fresh `pull_request` and `push` workflow lookups for exact head `2503ecadb6fd54a4f63bf31aee1a457bfa96a163` returned no runs at this checkpoint. The fixes are pushed but unvalidated. PR #167 must not be merged until fresh exact-head CI and PostgreSQL 16 runtime assertions pass.
 - Remaining: responsive/accessibility and route checks in the full browser suite, verify all practical SQL outcomes, then complete authentic PYQ provenance audit, formula/revision resources and final integrated quality audit. No DSA or Statistical Techniques changes.
+
+
+### DBMS practical companion — merged and validated (30 December 2026)
+- PR #167 merged by squash. Exact validated PR head: `7c10086a39281996e73243b1763b6e4f4458bfdf`; squash merge SHA and independently verified main SHA: `73fc0a519e0b8904ab9fd9bb1839cc005dda7243`.
+- Exact-head CI run #682 (`52616425615`) passed lint, typecheck, unit tests, production build and the full Playwright browser suite. This includes the DBMS practical route's 390px viewport overflow regression test.
+- Exact-head PostgreSQL 16 validation run #9 (`52616425989`) passed. All ten sessions' setup and solution SQL executed in sequence; runtime assertions passed for fixture counts, trigger audit behaviour, successful transfer balance conservation and failed-transfer atomicity.
+- A mobile overflow defect was found in the first CI attempt (427px document width at a 390px viewport). Scoped layout containment and SQL-block overflow handling fixed the actual page; the viewport assertion was retained unchanged.
+- Ten-session DBMS practical companion is now published at `/courses/dbms/practicals`, with PostgreSQL 16 as the declared executable dialect. This does not claim untested MySQL, SQL Server, Oracle or Access compatibility.
+- Remaining DBMS completion work: question-level indexing and provenance audit of the 21 official paper PDFs; add or explicitly classify PYQ-derived versus original curriculum-practice items; audit paper/assessment correctness and full course integration; complete revision/reference resources and final accessibility, responsive, route/link and content audit.
+- The existing 128 unit-bank questions are original curriculum practice (eight per unit) with worked solutions; they are not represented as PYQ-derived. The three full practice papers are also explicitly original curriculum practice. The 21-paper catalogue and qualitative topic map are source research, not a completed question-by-question index.
+- Scope remains DBMS only. DSA remains paused; Statistical Techniques remains untouched.
