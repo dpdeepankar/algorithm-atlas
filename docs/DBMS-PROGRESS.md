@@ -83,10 +83,10 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - Three unpublished lesson drafts are committed:
   1. `u07-sql-environment-schemas-tables-data-types.mdx` (commit c3d9966c472f490726bbf83340ad6d4bf798b166): database/schema/table/view namespaces, SQL data types, precision and scale, NULL three-valued logic, defaults, qualified names and portability.
   2. `u07-ddl-table-definition-and-constraints.mdx` (commit 12049d344837e668307a0517ac36879c207e7dc6): CREATE/ALTER/DROP/TRUNCATE distinctions, keys, CHECK/NOT NULL/UNIQUE/foreign keys, referential actions, staged migrations and destructive-operation risks.
-  3. `u07-dml-and-select.mdx` (commit cec e41968403e2e9ae829ace6b25413b652877f): INSERT/UPDATE/DELETE, SELECT projection and aliases, DISTINCT, predicates, BETWEEN/IN/LIKE, NULL three-valued logic, ordering, constraint effects and safe mutation workflow. Includes three worked examples and independent practice.
+  3. `u07-dml-and-select.mdx` (commit ceece41968403e2e9ae829ace6b25413b652877f): INSERT/UPDATE/DELETE, SELECT projection and aliases, DISTINCT, predicates, BETWEEN/IN/LIKE, NULL three-valued logic, ordering, constraint effects and safe mutation workflow. Includes three worked examples and independent practice.
 - Planned five-lesson sequence remains: SQL environment/schemas/tables/types; DDL and constraints; DML and SELECT; DCL and privileges; aggregates, GROUP BY, HAVING and WHERE.
 - All three drafts remain unpublished and absent from the learner manifest. The Unit 7 eight-question bank, manifest integration and SQL-specific regression tests remain outstanding.
-- Latest implementation commit: cec e41968403e2e9ae829ace6b25413b652877f.
+- Latest implementation commit: ceece41968403e2e9ae829ace6b25413b652877f.
 - Live compare main...Unit7 branch: 5 commits ahead, 0 behind; changed paths are three Unit 7 lesson drafts and this progress ledger. No unrelated paths.
 - Exact-head workflow lookup for commit cece41968403e2e9ae829ace6b25413b652877f returned no pull_request or push workflow runs and combined status returned no statuses. No PR exists yet. Do not claim CI validation.
 - Next: finish DCL and aggregate/grouping lessons, create eight complete solved SQL questions, integrate all five lessons, add SQL regression tests, then open one coherent Unit 7 PR.
