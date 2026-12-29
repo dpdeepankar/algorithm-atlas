@@ -3,8 +3,10 @@ DECLARE
   v_before_from numeric;
   v_before_to numeric;
 BEGIN
-  IF (SELECT count(*) FROM training.student) <> 4 THEN
-    RAISE EXCEPTION 'expected four students after labs 1 and 2';
+  -- Lab 2 inserts a fourth test student and then deliberately deletes that
+  -- same row. The stable fixture therefore contains the original three.
+  IF (SELECT count(*) FROM training.student) <> 3 THEN
+    RAISE EXCEPTION 'expected three retained students after labs 1 and 2';
   END IF;
   IF (SELECT count(*) FROM training.enrolment) <> 3 THEN
     RAISE EXCEPTION 'expected three enrolment rows';
