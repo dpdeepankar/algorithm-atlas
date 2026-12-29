@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–15 are published. Unit 16 is in development.
+**Status:** In progress; all 16 units and 77 theory lessons are published. Assessment and practical delivery is active.
 
 ## Frozen boundaries
 
@@ -16,9 +16,10 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 15 published; Unit 16 in development | In progress |
-| Lessons | 77 | 71 published; 6 Unit 16 lessons integrated on the development branch | In progress |
-| Unit-wise questions | At least 128 | 120 published; 8 Unit 16 curriculum-practice questions integrated on the development branch | In progress |
+| Official units | 16 | 16 published | Complete |
+| Lessons | 77 | 77 published | Complete |
+| Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
+| Unit assessments | 16 | 16 integrated on the assessment branch | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -251,3 +252,19 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Manifest registers the six lessons and Unit 16; question bank contains eight Unit 16 items. Historical Unit 1 and Unit 6–15 regression inventory assertions have been updated to 16 modules and 77 published lessons.
 - Dedicated Unit 16 regression test added for sequence/prerequisite integrity, required topic coverage, question completeness and learner-facing institution-neutrality.
 - Exact-head validation, content review, final ledger reconciliation and PR creation remain pending. No CI pass is claimed.
+
+
+### Unit 16 — merged
+- PR #159 merged on 29 December 2026 after exact-head pull_request CI run #651 (52519191993) passed all stages, including lint, typecheck, unit tests, production build and Playwright browser E2E.
+- Exact validated PR head: caec9a37fddc52956398189a2a664468728ed337.
+- Merge commit and verified main SHA: 3b5645f22cb50329e0cb86a7638c7a17eebc06ac.
+- Six lessons at sequences 72–77 and eight original curriculum-practice questions published.
+- Final theory inventory: 16/16 units, 77/77 published lessons and 128/128 worked questions (eight per unit). All question records remain explicitly curriculum-practice; no unsupported PYQ provenance is claimed.
+
+### Assessment phase — Unit assessments in development
+- Branch: feat/dbms-unit-assessment-engine, based on verified main SHA 3b5645f22cb50329e0cb86a7638c7a17eebc06ac.
+- One timed assessment per official unit; four representative questions selected from that unit's existing question bank. The assessment references existing question IDs rather than duplicating content.
+- Assessment interaction is local-only: 75-minute countdown, typed responses held in tab memory, solutions unlocked on submit or timeout, no persistence and no readiness/mastery score.
+- Dedicated tests validate 16 assessments, unique question references, mark totals and official unit mapping. Browser E2E covers route navigation, solution unlock and mobile overflow.
+- No authentic PYQ-derived questions have been published yet. Existing 128 questions are original curriculum practice. PYQ-derived content remains blocked on exact source question and paper/session/question provenance review.
+- Next sequence: complete and merge the Unit Assessment engine; then deliver four block assessments; then three current-format 3-hour/100-mark practice papers; then the ten-session DBMS-only practical companion; then final audit. C++ practical remains excluded.
