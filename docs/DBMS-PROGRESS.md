@@ -103,3 +103,10 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 
 - Publication-gate correction commit: `abe5ab17544e68709b9b7a542aac83389583516b`. Unit 7 lessons are draft, the course overview excludes the unmerged module, and the question-bank page excludes its eight questions. Unit 1/6 regression tests now assert 30 published lessons rather than 30 total registry records. PR #150 remains open pending fresh exact-head CI.
 - Exact-head pull_request workflow run #629 (52446711406) failed at typecheck after lint passed. `apps/web/lib/dbms-unit-07.test.ts` referenced `dbmsRegistry` without importing it, causing TS2304 and implicit-any TS7006 errors. Added the same explicit `dbmsRegistry` import pattern used by the Unit 6 test in commit `8a38206182a3f85fda708745cd4bc7e38643f341`. Unit tests/build/Playwright were skipped by the workflow after typecheck failure. A fresh exact-head run is required.
+
+
+### Unit 8 — in development
+- Branch: feat/dbms-unit-08-complex-queries, created from verified Unit 7 main SHA 1a207fc26417ab5b54c9fb2511e406e4662a4c5a.
+- First substantial lesson draft committed: Join Fundamentals: Equi, Theta and Natural Joins. Covers relational-algebra definition, equi/theta/natural semantics, row multiplicity, NULL behaviour, worked result derivation, physical join algorithm trade-offs and exam-answer structure.
+- Lesson commit: 828266a0f4155f8c7c0c88d6050ffe3c6a566118. It is not registered or learner-visible; the Unit 8 module and remaining three lessons plus eight-question bank will be integrated together when the milestone is complete.
+- No Unit 8 PR opened yet; one active development branch only. No CI claimed for this draft commit.
