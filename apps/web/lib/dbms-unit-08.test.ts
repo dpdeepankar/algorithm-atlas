@@ -18,7 +18,7 @@ describe("DBMS Unit 8 complex queries", () => {
     expect(lessons.map((lesson) => lesson.sequence)).toEqual([36, 37, 38, 39]);
     expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(4);
     expect(lessons.every((lesson) => lesson.status === "published")).toBe(true);
-    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(62);
+    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(67);
     expect(dbmsRegistry.lessons.filter((lesson) => lesson.moduleId === "dbms-module-08" && lesson.status === "published")).toHaveLength(4);
     expect(lessons.every((lesson) => lesson.contentPath.startsWith("courses/dbms/lessons/"))).toBe(true);
     expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u07-aggregates");
