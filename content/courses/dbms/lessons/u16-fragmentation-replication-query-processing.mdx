@@ -1,0 +1,192 @@
+# Fragmentation, Replication and Distributed Query Processing
+
+## Why split or copy data?
+
+A distributed DBMS must decide where data lives and how a query reaches it. Two central techniques are **fragmentation**, which divides a dataset into pieces, and **replication**, which stores additional copies. These techniques solve different problems:
+
+- Fragmentation places different subsets of data at different sites.
+- Replication places multiple copies of the same data at different sites.
+- Distributed query processing decides which sites must do which work and how their results are combined.
+
+Good placement reduces network traffic and improves locality. Poor placement creates expensive cross-site joins, uneven load, stale reads or hot partitions. The design must preserve the ability to reconstruct the logical data and must state how replicas are kept correct.
+
+## Vocabulary and mental model
+
+A relation is like a complete book catalogue. Fragmentation splits the catalogue into chapters or sections. Replication photocopies selected pages or the whole catalogue at other branches. A query is a request for information: the DBMS should fetch only the necessary sections and combine them with as little unnecessary network transfer as possible.
+
+- **Horizontal fragmentation:** divide rows using predicates.
+- **Vertical fragmentation:** divide columns while retaining a key to reconnect rows.
+- **Hybrid fragmentation:** combine horizontal and vertical division.
+- **Primary copy:** the designated authoritative copy for updates in a primary-copy scheme.
+- **Synchronous replication:** an update is acknowledged only after the required replicas have confirmed it, according to the protocol.
+- **Asynchronous replication:** the primary may acknowledge before replicas have applied the update.
+- **Replica lag:** the delay between an update and its visibility at a replica.
+- **Semijoin:** an operation that sends join-relevant keys or tuples to reduce data transferred before a join.
+- **Shipping:** moving data or intermediate results between sites for query execution.
+
+## Horizontal fragmentation
+
+Horizontal fragmentation divides a relation into row subsets. For relation CUSTOMER(customerId, name, region), define:
+
+- CUSTOMER_N = rows where region = 'North'
+- CUSTOMER_S = rows where region = 'South'
+- CUSTOMER_W = rows where region = 'West'
+
+For a complete and non-overlapping partition, two conditions should hold:
+
+1. **Completeness:** every original row appears in at least one fragment.
+2. **Reconstruction:** the original relation is recovered by unioning the fragments.
+
+If predicates are mutually exclusive, the fragments are disjoint. If they overlap, a row may appear in more than one fragment, so reconstruction must account for duplicates and the chosen relational semantics.
+
+### Worked example 1: horizontal reconstruction
+
+Suppose CUSTOMER has five rows:
+
+| ID | Name | Region |
+|---|---|---|
+| 1 | Asha | North |
+| 2 | Dev | West |
+| 3 | Iqbal | South |
+| 4 | Mira | North |
+| 5 | Neel | West |
+
+The fragments contain:
+
+- CUSTOMER_N = {1, 4}
+- CUSTOMER_W = {2, 5}
+- CUSTOMER_S = {3}
+
+Check completeness: IDs 1 through 5 all appear. Check disjointness: no ID appears in two fragments. Reconstruction is:
+
+CUSTOMER = CUSTOMER_N UNION CUSTOMER_W UNION CUSTOMER_S
+
+A query for North customers can be routed to CUSTOMER_N. A query for all customers must combine the three fragments. If the application asks for a region not covered by any predicate, completeness has been violated and the logical relation is incomplete.
+
+## Vertical fragmentation
+
+Vertical fragmentation divides attributes into groups. The primary key, or another stable tuple identifier, must be retained in each fragment so that the original rows can be joined back.
+
+For EMPLOYEE(employeeId, name, department, salary, bankAccount), one design is:
+
+- EMPLOYEE_PUBLIC(employeeId, name, department)
+- EMPLOYEE_PRIVATE(employeeId, salary, bankAccount)
+
+The reconstruction is a join on employeeId:
+
+EMPLOYEE = EMPLOYEE_PUBLIC JOIN EMPLOYEE_PRIVATE USING (employeeId)
+
+The key is repeated intentionally. Without it, the DBMS would not know which public and private values belong to the same employee. Vertical fragmentation can improve locality and access control, but a query needing both groups incurs a join and may cross sites.
+
+## Hybrid fragmentation
+
+Hybrid fragmentation first applies one kind of split and then another. For example, divide CUSTOMER by region, then split each regional fragment into public profile attributes and restricted attributes. Hybrid designs can match real access patterns but increase metadata and reconstruction complexity.
+
+## Fragmentation correctness rules
+
+A valid fragmentation should be evaluated using three classic properties:
+
+- **Completeness:** no required data is lost.
+- **Reconstruction:** the original relation can be rebuilt using the defined relational operations.
+- **Disjointness:** where the design intends disjoint fragments, each data item belongs to only one fragment. For vertical fragmentation, the key is commonly repeated, so disjointness applies to non-key attributes rather than the reconstruction key.
+
+Do not claim every fragmentation must be disjoint in every possible design. State the intended semantics and show the reconstruction rule.
+
+## Replication and consistency
+
+Replication stores copies of the same logical data at multiple sites. It can improve read locality and availability, and can protect against a site failure. It also introduces update coordination and conflict handling.
+
+### Replication strategies
+
+- **Full replication:** every participating site stores a complete copy. Reads can be local, but updates must propagate widely.
+- **Partial replication:** only selected relations or fragments are copied to selected sites.
+- **Primary-copy replication:** one designated site accepts authoritative updates; other sites receive them.
+- **Multi-primary replication:** multiple sites may accept updates. Conflict detection and deterministic resolution become essential.
+
+Synchronous replication can provide stronger read-after-write behaviour across replicas but adds latency and may reduce write availability during network problems. Asynchronous replication can keep writes responsive but permits stale reads and data loss within the acknowledged replication window if the primary fails before propagation. Exact guarantees depend on the product and configuration.
+
+### Worked example 2: quantify replica lag
+
+A primary commits an update at 10:00:00. A secondary applies it at 10:00:02. A read routed to the secondary at 10:00:01 may return the previous value.
+
+The timeline is:
+
+1. At 10:00:00, the primary commits version 41.
+2. The replication message is queued.
+3. At 10:00:01, a read reaches the secondary, which still holds version 40.
+4. At 10:00:02, the secondary applies version 41.
+5. Later reads from that secondary can now observe version 41, assuming no later delay or failure.
+
+The replica lag for this update is two seconds. A client that requires read-your-writes must read from the primary, use a session/consistency token supported by the product, or wait until the required version is visible. “Eventually consistent” does not define a maximum lag unless the system contract explicitly does so.
+
+## Distributed query processing
+
+A distributed query is decomposed into operations that execute at one or more sites. A simplified pipeline is:
+
+1. Parse and validate the query against the global schema.
+2. Rewrite the query using relational equivalences and metadata.
+3. Determine which fragments can contain qualifying rows.
+4. Choose local operations and the sites that execute them.
+5. Estimate data transfer, CPU, disk I/O and network latency.
+6. Execute subqueries and ship required tuples or intermediate results.
+7. Combine results and return them using the global schema.
+
+The query optimiser must account for communication cost. A plan that is cheap on one machine can be poor across a network.
+
+## Worked example 3: distributed join and semijoin reduction
+
+Site A stores CUSTOMER(customerId, name) with 100,000 rows. Site B stores ORDERS(orderId, customerId, amount) with 2,000,000 rows. A query asks for customer names and order amounts for customers in a particular city. The city predicate is stored at Site A.
+
+A naive plan might ship all 2,000,000 order rows to Site A and join there. That can move a large amount of data.
+
+A semijoin-style plan is:
+
+1. At Site A, select the customer IDs for the requested city.
+2. Send only those IDs to Site B.
+3. At Site B, keep orders whose customerId is in the received ID set.
+4. Send only matching orders (or the needed join projection) to Site A.
+5. Join the reduced orders with the selected customers.
+6. Return the requested name and amount columns.
+
+The plan is beneficial when the selected customer set and matching orders are much smaller than the full relations. It may be worse if the predicate selects almost every customer or if the ID list itself is large. The optimiser must estimate selectivity and transfer sizes rather than blindly choosing semijoin.
+
+## Cost model and plan selection
+
+A distributed plan may incur:
+
+- Local disk I/O and CPU cost.
+- Network startup latency for each message.
+- Bytes transferred between sites.
+- Queueing and contention at busy nodes.
+- Synchronisation or consistency waits.
+- Result materialisation and final merge costs.
+
+A simplified communication estimate is:
+
+NetworkCost ≈ messages × startupLatency + bytesTransferred / bandwidth
+
+This is a model, not a universal database formula. Real systems also account for parallelism, compression, congestion, retries and data skew. A plan with fewer bytes may still be slower if it requires many sequential network round trips.
+
+## Common mistakes and failure modes
+
+- **Confusing fragmentation with replication:** fragmentation splits; replication copies.
+- **Forgetting the reconstruction key:** vertical fragments need a common identifier.
+- **Ignoring completeness:** a missing predicate range means missing logical rows.
+- **Assuming asynchronous replicas are current:** replica lag is expected.
+- **Assuming synchronous replication is free:** acknowledgement latency and failure handling increase.
+- **Shipping whole relations:** filter and project early where semantics permit.
+- **Ignoring skew:** one large fragment or hot site can dominate total response time.
+- **Applying local rewrites without checking distributed semantics:** NULLs, duplicates and outer joins can make some transformations unsafe.
+- **Treating a timeout as proof of rollback:** the remote operation may have committed before the response was lost.
+
+## When not to fragment or replicate
+
+Do not fragment a small relation when the metadata and cross-site reconstruction cost exceed the benefit. Avoid full replication of write-heavy data when update coordination dominates. Do not use asynchronous replicas for decisions that require immediate globally current values unless the application has a safe consistency protocol. Keep a simple single-site design when it meets the workload and resilience requirements.
+
+## Exam answer structure
+
+Define fragmentation and replication separately. Explain horizontal, vertical and hybrid fragmentation with a relation example. State completeness, reconstruction and disjointness conditions. Describe full/partial and primary/multi-primary replication, including consistency trade-offs. Explain distributed query decomposition and semijoin with a worked join example. Finish with communication cost and failure considerations.
+
+## Revision summary
+
+Fragmentation divides data; replication copies data. Horizontal fragments split rows, vertical fragments split attributes and retain a reconstruction key, and hybrid fragmentation combines both. Correctness requires completeness and reconstruction, with disjointness where intended. Replication improves locality and resilience but introduces lag and update coordination. Distributed query processing reduces unnecessary transfer by selecting fragments, pushing operations close to data and choosing joins based on network-aware cost estimates.

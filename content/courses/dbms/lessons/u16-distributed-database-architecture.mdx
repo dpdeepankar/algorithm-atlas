@@ -1,0 +1,133 @@
+# Distributed Databases: Architecture, Sites and Transparency
+
+## Why distribute a database?
+
+A distributed database stores logically related data across multiple networked sites. A site may be a server, a cluster or a cloud region. The system aims to make the collection behave like one database for selected users and applications, even though data and processing are physically separated.
+
+Distribution is useful for several different reasons:
+
+- **Availability:** another site may continue serving requests when one site fails.
+- **Locality:** users can access data from a nearby site, reducing network delay.
+- **Capacity:** storage and processing can be spread across machines.
+- **Ownership and autonomy:** branches or organisations may control their local data while participating in a wider system.
+- **Geographic resilience:** copies in separate failure domains can survive a regional outage.
+
+Distribution is not free scaling. Network calls are slower and less reliable than local memory or disk operations. Replicas can disagree temporarily, a remote site can be unreachable, and a transaction that touches several sites needs coordination. The correct question is not “Can we distribute it?” but “Which requirement justifies the additional failure modes?”
+
+## Vocabulary and prerequisites
+
+- **Node:** a computer or process participating in the database system.
+- **Site:** a location containing one or more database nodes.
+- **Distributed database:** a logically related collection of data stored at multiple networked sites.
+- **Distributed DBMS (DDBMS):** software that manages the distributed data and coordinates access.
+- **Fragment:** a portion of a relation or dataset stored at a site.
+- **Replica:** an additional copy of some data.
+- **Global schema:** the logical description of the whole database.
+- **Local schema:** the description of data held at one site.
+- **Coordinator:** a component that coordinates an operation involving multiple participants.
+- **Autonomy:** the extent to which a site can control its local database and operations.
+
+## Mental model: one logical library, many physical branches
+
+Imagine a library network with branches in Delhi, Mumbai and Bengaluru. Each branch stores local copies of popular books, while rare books may exist only at one branch. A member searches the network catalogue without needing to know which branch physically holds a copy.
+
+The catalogue is the global view. Branch inventories are local views. A request may be answered locally, forwarded to another branch, or combined from several branches. If a branch is offline, the catalogue must decide whether to wait, return partial information, or use another copy. A distributed DBMS faces the same coordination problem, except the data and transactions have strict correctness rules.
+
+## Common architectures
+
+### Client-server
+
+Clients send requests to database servers. A server may own a partition or replica. The design is relatively straightforward, but a single central server can become a bottleneck or failure point unless it is replicated.
+
+### Peer-to-peer
+
+Sites can act as both requesters and providers. There may be no permanently central database server. This can improve autonomy and avoid one central bottleneck, but membership, routing, metadata and conflict handling become more complex.
+
+### Federated or multidatabase systems
+
+Independent databases are integrated through a common interface or mediator. They may retain local autonomy, different schemas and even different DBMS products. The integration layer must map names, types, semantics and query capabilities. A federation is not necessarily one physically unified database.
+
+### Homogeneous and heterogeneous systems
+
+A **homogeneous** distributed database uses the same DBMS family and compatible data models across sites. A **heterogeneous** system combines different DBMS products, data models or query interfaces. Heterogeneity increases integration work: type conversion, query translation, transaction support and failure semantics may differ.
+
+## Distribution transparency
+
+Transparency hides selected physical details from users and applications. It is a goal with levels, not a magical promise that the network does not exist.
+
+| Transparency | What it hides | Example |
+|---|---|---|
+| Location | Where data is stored | Query a relation without naming the site |
+| Fragmentation | How a relation is split | Query the logical relation, not each fragment |
+| Replication | How many copies exist | Read through a logical name while the DBMS chooses a copy |
+| Naming | Site-specific naming differences | A globally unique name resolves consistently |
+| Transaction | Distributed coordination details | A transaction interface spans participants |
+| Failure | Some failures and recovery details | Retry or fail over when a node is unavailable, within defined guarantees |
+
+Transparency has limits. A query that touches a remote site still incurs network latency. A regional partition may make some data unavailable. A transaction can block or abort. Applications should understand the service's actual consistency and availability contract even when the SQL interface looks local.
+
+## Worked example 1: locate a distributed relation
+
+A retailer has a customer relation partitioned by region:
+
+- Delhi site: customers whose region is North.
+- Mumbai site: customers whose region is West.
+- Bengaluru site: customers whose region is South.
+
+The global logical relation is CUSTOMER(customerId, name, region).
+
+A user asks for customers in the West. A fragmentation-transparent query can be expressed against CUSTOMER. The DDBMS uses metadata to route the predicate to the Mumbai fragment. It does not need to scan every site if the fragment definitions and predicate are known.
+
+The reasoning is:
+
+1. Identify the global relation and its attributes.
+2. Inspect the fragmentation metadata.
+3. Determine which fragment can contain rows with region = 'West'.
+4. Route the selection to the owning site.
+5. Return the matching rows using the global schema.
+6. If Mumbai is unreachable, apply the declared failure policy; do not silently claim that an empty result means no West customers exist.
+
+The last step matters. “No rows” and “could not reach the site” are different outcomes.
+
+## Worked example 2: local versus distributed transaction
+
+Suppose a transfer moves 100 units from account A at Site 1 to account B at Site 2.
+
+A correct outcome requires both debit and credit, or neither. If Site 1 commits the debit and Site 2 fails before the credit, the system has lost value. A distributed transaction protocol such as two-phase commit can coordinate participants:
+
+1. The coordinator asks both sites to prepare.
+2. Each participant checks constraints, records enough recovery information and votes yes or no.
+3. If every participant votes yes, the coordinator decides commit and informs both.
+4. If any participant votes no or a failure policy requires abort, the coordinator decides abort.
+5. Participants make the decision durable and release resources.
+
+Two-phase commit provides atomic decision coordination under its assumptions, but it can block if the coordinator or communication path fails at an unfortunate point. It does not make the network reliable. Modern systems may instead use sagas or application-level workflows when long-running operations and compensating actions are acceptable; those do not provide the same atomic isolation as one ACID transaction.
+
+## Assumptions, invariants and failure modes
+
+A distributed design must define:
+
+- Which site is authoritative for each write?
+- Are replicas synchronous or asynchronous?
+- What read-after-write guarantee is promised?
+- Can a request be routed to a stale replica?
+- What happens during a network partition?
+- How are duplicate retries identified?
+- How are schema and metadata changes propagated?
+- How are backups and restores coordinated across sites?
+
+A useful invariant for a replicated account balance is that the system must never create or lose value through partial application of a transfer. If the design cannot preserve that invariant under its failure model, it must reject or defer the operation rather than invent success.
+
+Common failures include network partitions, site outages, stale metadata, clock skew, duplicate messages, partial commits, replica lag, inconsistent schema versions and correlated regional failures. A retry is safe only if the operation is idempotent or protected by a durable operation identifier.
+
+## When not to distribute
+
+Do not distribute a small database merely to appear scalable. A single well-operated database may be cheaper, easier to back up, simpler to secure and more consistent. Distribution is justified when locality, capacity, autonomy or failure-domain requirements outweigh network coordination and operational cost.
+
+## Exam answer structure
+
+Define a distributed database and DDBMS. Draw a simple multi-site architecture with clients, sites, local databases and a global schema/catalogue. Explain homogeneous versus heterogeneous and client-server versus peer-to-peer or federated designs. Describe at least four transparencies with examples. Finish with benefits, network-related limitations and one transaction or failure example.
+
+## Revision summary
+
+A distributed database is logically related data stored at multiple networked sites and managed through a DDBMS. Architecture may be client-server, peer-to-peer or federated, and sites may be homogeneous or heterogeneous. Transparency hides location, fragmentation or replication details, but cannot remove network latency and failures. Distribution improves locality, capacity and resilience only when its coordination costs and consistency contract are designed explicitly.

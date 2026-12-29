@@ -1,0 +1,96 @@
+# Blockchain Databases: Blocks, Transactions, Integrity and Limitations
+
+## Why study blockchain as a database model?
+
+A blockchain is a replicated append-oriented ledger in which records are grouped into blocks linked by cryptographic hashes. Participants use a consensus protocol to agree on the accepted history. The design can be useful when multiple parties need a shared, tamper-evident record and do not want one participant to have unilateral control over the ledger.
+
+Blockchain is not a general replacement for a database. It is usually a poor fit for high-volume mutable application records, private personal data, complex ad hoc queries or workloads requiring deletion. The value comes from shared governance, verifiable history and resistance to unilateral rewriting, not from the word “distributed”.
+
+## Vocabulary and mental model
+
+- **Transaction:** a proposed state change or ledger operation.
+- **Block:** a batch of transactions plus metadata and a reference to a previous block.
+- **Hash:** a fixed-size digest computed from input data.
+- **Previous-block hash:** a link that makes changes to earlier blocks detectable.
+- **Consensus:** the protocol by which participants agree on an accepted ledger state.
+- **Node:** a participant that stores, validates or proposes ledger data.
+- **Permissionless network:** participants may join under the network's rules without prior organisational approval.
+- **Permissioned network:** participation and roles are controlled by an organisation or consortium.
+- **Smart contract:** program logic executed under the ledger's defined rules.
+- **Finality:** the point at which a transaction is considered irreversible under the system's consensus assumptions.
+
+A blockchain resembles a shared numbered notebook. Each page contains entries and a fingerprint of the previous page. Altering an old page changes its fingerprint and breaks the chain unless the network's consensus rules permit an accepted rewrite.
+
+## Blocks and hash links
+
+A simplified block contains:
+
+- a block header,
+- a set of transactions,
+- a timestamp or ordering metadata,
+- a reference to the previous block's hash,
+- and consensus-specific fields.
+
+If block B2 stores the hash of B1, changing B1 changes its hash. B2's previous-hash reference no longer matches. Every subsequent link may also need to be recomputed. This makes tampering detectable, but hashes alone do not prevent a sufficiently powerful adversary from rebuilding a chain. Consensus, validator assumptions, incentives and network control determine resistance to rewriting.
+
+## Consensus and governance
+
+Consensus protocols determine which proposed blocks are accepted and in what order. Public networks may use proof-of-work, proof-of-stake or other mechanisms. Permissioned networks may use voting or Byzantine-fault-tolerant protocols among known validators.
+
+Do not confuse consensus with database replication alone. Replication copies state; consensus establishes agreement on ordering and validity under a fault model. Different protocols make different assumptions about node identities, adversarial behaviour, synchrony and fault thresholds.
+
+## Worked example 1: detect a modified record
+
+Suppose block B2 contains previousHash = H(B1). An auditor receives a copy of the ledger.
+
+1. Recompute the hash of B1 from its contents.
+2. Compare it with the previousHash recorded in B2.
+3. If they differ, the chain link is invalid.
+4. Verify later block links and transaction proofs as required by the protocol.
+5. Determine whether the discrepancy is corruption, an unauthorised modification or a legitimate fork/reorganisation.
+6. Consult the consensus and finality rules before declaring a transaction final.
+
+A hash mismatch is evidence of inconsistency, not a complete explanation of cause.
+
+## Permissioned versus permissionless
+
+| Dimension | Permissionless | Permissioned |
+|---|---|---|
+| Participation | Open under protocol rules | Approved identities and roles |
+| Governance | Protocol and broad community mechanisms | Consortium or organisation governance |
+| Identity | Often pseudonymous | Usually authenticated identities |
+| Performance | Depends on public consensus design | Can be higher with controlled membership, but not guaranteed |
+| Privacy | Public visibility may be broad | Access controls and private channels may exist |
+| Trust model | Reduce reliance on one operator | Trust a defined group and governance process |
+
+Permissioned does not automatically mean private or secure. Access control, key custody, validator governance and audit procedures remain necessary.
+
+## Smart contracts and database-like operations
+
+Smart contracts encode rules that participants execute according to the ledger's deterministic runtime. They can enforce transitions such as asset ownership transfer. They are not ordinary stored procedures: execution cost, deterministic behaviour, upgrade constraints, reentrancy or access-control flaws, and irreversible effects must be considered.
+
+Do not put secrets or sensitive personal data directly on an immutable public ledger. Encryption does not guarantee future confidentiality if keys can be compromised or algorithms weaken. Store sensitive payloads off-chain and put only appropriate hashes or references on-chain, while considering whether even metadata is sensitive.
+
+## Limitations and trade-offs
+
+- **Throughput and latency:** consensus and replication can limit throughput and increase confirmation delay.
+- **Storage growth:** every full node may retain substantial historical data.
+- **Privacy:** replicated immutable records are difficult to reconcile with deletion and minimisation obligations.
+- **Correction:** errors may require compensating transactions rather than editing history.
+- **Governance:** upgrades, validator changes and dispute resolution need explicit rules.
+- **Key management:** losing a private key can mean losing control; compromised keys can authorise fraudulent actions.
+- **Querying:** ledgers are not automatically efficient analytical databases.
+- **Finality:** some networks permit reorganisations before a protocol-specific finality threshold.
+- **External truth:** consensus can agree that a submitted value was recorded, but cannot prove that the original real-world claim was true.
+
+## When not to use blockchain
+
+Avoid blockchain when one trusted organisation can operate a conventional database, when participants already trust a shared operator, when deletion or correction is essential, when data must remain confidential, or when the workload needs high-throughput mutable queries. A signed append-only audit log or replicated relational database may achieve the requirement with far less complexity.
+
+## Exam answer structure
+
+Define blockchain and describe blocks, hash links and consensus. Distinguish permissioned and permissionless networks. Explain smart contracts and tamper evidence. Discuss integrity, governance, performance, privacy, storage and key-management limitations. Conclude with a use case where multiple parties need a shared verifiable ledger and a case where a conventional database is preferable.
+
+## Revision summary
+
+A blockchain is a replicated append-oriented ledger whose blocks are hash-linked and accepted through consensus. Hashes make changes detectable; consensus and governance determine the accepted history. Permissioned and permissionless networks have different trust models. Blockchain can support shared tamper-evident records but has costs in latency, throughput, privacy, storage, correction and key management. It is not a universal database replacement.

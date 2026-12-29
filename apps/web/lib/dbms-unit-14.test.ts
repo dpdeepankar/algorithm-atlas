@@ -11,12 +11,12 @@ describe("DBMS Unit 14 data warehousing and data mining", () => {
  const unit=bank.units.find(entry=>entry.unit===14);
  const content=()=>lessons.map(lesson=>readFileSync(join(lessonDirectory,lesson.contentPath.split("/").at(-1)!),"utf8")).join("\n");
  it("publishes five sequential lessons with stable prerequisites",()=>{
-  expect(manifest.modules).toHaveLength(15);
+  expect(manifest.modules).toHaveLength(16);
   expect(lessons).toHaveLength(5);
   expect(lessons.map(x=>x.sequence)).toEqual([63,64,65,66,67]);
   expect(new Set(lessons.map(x=>x.id)).size).toBe(5);
   expect(lessons.every(x=>x.status==="published")).toBe(true);
-  expect(dbmsRegistry.lessons.filter(x=>x.status==="published")).toHaveLength(71);
+  expect(dbmsRegistry.lessons.filter(x=>x.status==="published")).toHaveLength(77);
   expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u13-compare-oodb-or-db");
   for(let i=1;i<lessons.length;i++) expect(lessons[i].prerequisiteLessonIds).toContain(lessons[i-1].id);
  });

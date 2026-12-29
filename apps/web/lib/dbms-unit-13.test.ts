@@ -11,12 +11,12 @@ describe("DBMS Unit 13 object-oriented database", () => {
  const unit=bank.units.find(entry=>entry.unit===13);
  const content=()=>lessons.map(lesson=>readFileSync(join(lessonDirectory,lesson.contentPath.split("/").at(-1)!),"utf8")).join("\n");
  it("publishes four sequential lessons with stable prerequisites",()=>{
-  expect(manifest.modules).toHaveLength(15);
+  expect(manifest.modules).toHaveLength(16);
   expect(lessons).toHaveLength(4);
   expect(lessons.map(x=>x.sequence)).toEqual([59,60,61,62]);
   expect(new Set(lessons.map(x=>x.id)).size).toBe(4);
   expect(lessons.every(x=>x.status==="published")).toBe(true);
-  expect(dbmsRegistry.lessons.filter(x=>x.status==="published")).toHaveLength(71);
+  expect(dbmsRegistry.lessons.filter(x=>x.status==="published")).toHaveLength(77);
   expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u12-statistics-plans-views");
   for(let i=1;i<lessons.length;i++) expect(lessons[i].prerequisiteLessonIds).toContain(lessons[i-1].id);
  });

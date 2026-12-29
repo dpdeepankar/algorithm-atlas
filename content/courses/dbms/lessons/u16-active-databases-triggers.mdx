@@ -1,0 +1,118 @@
+# Active Databases: Event-Condition-Action Rules and Triggers
+
+## Why an active database?
+
+A conventional database waits for an application to issue a query or update. An **active database** can react automatically when a specified event occurs. It evaluates a condition and, when that condition is true, performs an action. This pattern is commonly described as an Event-Condition-Action (ECA) rule.
+
+The model is useful when a response must be tied closely to a data change: maintain an audit record, reject an invalid transition, update a derived value, or enqueue work after a business event. It can also create hidden behaviour, recursive trigger chains and transaction surprises. Automatic does not mean harmless.
+
+## Vocabulary and mental model
+
+- **Event:** something that happens, such as INSERT, UPDATE, DELETE or a timer event.
+- **Condition:** a Boolean test evaluated when the event occurs.
+- **Action:** work performed when the condition is true.
+- **Trigger:** a database object that runs in response to a defined event.
+- **Transition:** a change from one business state to another.
+- **Trigger timing:** BEFORE, AFTER or INSTEAD OF, depending on the DBMS.
+- **Row-level trigger:** runs for each affected row.
+- **Statement-level trigger:** runs once for the statement, regardless of row count.
+- **Recursion:** a trigger causes another operation that activates the same or another trigger again.
+
+Think of an automatic door: a sensor event occurs, a safety condition is checked, then the motor opens the door. A database rule follows the same pattern, except the action may change data and participate in a transaction.
+
+## ECA rule anatomy
+
+A conceptual rule can be written:
+
+WHEN event E OCCURS
+IF condition C IS TRUE
+THEN perform action A
+
+For example: when an order status changes to 'shipped', if the previous status was 'packed', append an audit event and create a notification-outbox record.
+
+The event alone is not enough. The condition prevents unrelated updates from firing the business action. The action must be designed for retries, transaction boundaries and duplicate delivery.
+
+## Database triggers
+
+A trigger defines an event and timing, optionally checks a condition, and executes a body. Exact syntax varies between products. The following is illustrative SQL-like pseudocode, not portable syntax:
+
+```sql
+CREATE TRIGGER audit_order_status
+AFTER UPDATE ON Orders
+FOR EACH ROW
+WHEN (OLD.status <> NEW.status)
+BEGIN
+  INSERT INTO OrderAudit(order_id, old_status, new_status, changed_at)
+  VALUES (NEW.order_id, OLD.status, NEW.status, CURRENT_TIMESTAMP);
+END;
+```
+
+The trigger records only actual status changes. It uses OLD and NEW row images, but the names and availability of transition values differ by DBMS.
+
+### Worked example 1: reject an invalid transition
+
+Suppose an order may move through:
+
+created → paid → packed → shipped → delivered
+
+A transition from created directly to delivered is invalid. A BEFORE trigger or a declarative constraint may reject it. A robust design should prefer declarative constraints when they can express the invariant clearly. A trigger is appropriate when the rule needs transition context or procedural logic.
+
+1. Define the permitted state graph.
+2. Identify the current state and requested new state.
+3. Check that the edge exists in the state graph.
+4. Reject the update if it does not.
+5. Record a valid transition in an audit mechanism.
+6. Test concurrent updates so two requests cannot both act on the same old state incorrectly.
+
+A trigger does not automatically solve concurrency. The update may need a row lock, version check or conditional predicate.
+
+## Row-level and statement-level behaviour
+
+Suppose one UPDATE changes 500 order rows.
+
+- A row-level trigger may run 500 times.
+- A statement-level trigger may run once and inspect a transition table if the DBMS supports it.
+
+Row-level triggers are useful when each row needs individual validation or audit. Statement-level triggers can be more efficient for set-based processing. The exact semantics and transition-table support are product-specific.
+
+## Trigger ordering, recursion and transaction effects
+
+Several triggers may respond to the same event. Their execution order may be unspecified unless the DBMS defines a rule. A trigger can update another table, which may activate another trigger. A poorly designed chain can loop or produce surprising side effects.
+
+Important questions:
+
+- Does the trigger run before or after constraint checking?
+- Does its action participate in the same transaction?
+- Can it execute external network calls? Usually avoid doing so inside a database transaction.
+- What happens if the trigger fails?
+- Can an update cause recursive activation?
+- Does a bulk statement execute the trigger once or once per row?
+- Are triggers enabled during bulk loading or replication apply?
+
+External calls inside a trigger are particularly dangerous: the database may roll back while the external system has already acted, or the network call may stall locks. Prefer a transactional outbox: write an event record in the same database transaction, then let a separate worker publish it idempotently.
+
+## Worked example 2: transactional outbox
+
+An order is marked paid. The application must notify a fulfilment service.
+
+1. In one database transaction, update the order state to paid.
+2. In that same transaction, insert an outbox event with a unique event ID.
+3. Commit both changes atomically.
+4. A background publisher reads unpublished outbox rows.
+5. It sends the event with the stable event ID.
+6. The receiver deduplicates repeated deliveries.
+7. The publisher marks the event delivered after a confirmed response, while handling ambiguous timeouts safely.
+
+A trigger could insert the outbox row, but a direct application transaction may be clearer. The important property is atomic persistence of business state and the event intent, not the use of a trigger for its own sake.
+
+## When not to use triggers
+
+Avoid triggers for business workflows that span services, long-running operations, or logic that developers cannot discover and test easily. Prefer constraints for simple data invariants, explicit application services for visible business workflows, and outbox processing for reliable external integration. Triggers are useful when database-level enforcement or automatic auditing is genuinely required and their execution semantics are documented.
+
+## Exam answer structure
+
+Define an active database and ECA rule. Draw Event → Condition → Action. Explain triggers and distinguish BEFORE/AFTER, row-level/statement-level behaviour. Give a concrete audit or validation example. Discuss recursion, trigger ordering, transaction rollback and external side effects. Finish with advantages and limitations.
+
+## Revision summary
+
+An active database reacts to events using ECA rules. Triggers implement event-driven behaviour around data changes. They can enforce transitions and maintain audit records, but hidden execution, recursion, ordering, performance and transaction effects must be controlled. Do not put unreliable external side effects inside a database transaction; use a durable outbox and idempotent consumers when integrating services.

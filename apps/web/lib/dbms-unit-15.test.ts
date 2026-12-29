@@ -12,12 +12,12 @@ describe("DBMS Unit 15 NoSQL databases", () => {
   const content = () => lessons.map((lesson) => readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8")).join("\n");
 
   it("publishes four sequential lessons with stable prerequisite chaining", () => {
-    expect(manifest.modules).toHaveLength(15);
+    expect(manifest.modules).toHaveLength(16);
     expect(lessons).toHaveLength(4);
     expect(lessons.map((lesson) => lesson.sequence)).toEqual([68, 69, 70, 71]);
     expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(4);
     expect(lessons.every((lesson) => lesson.status === "published")).toBe(true);
-    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(71);
+    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(77);
     expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u14-clustering-association");
     for (let index = 1; index < lessons.length; index++) {
       expect(lessons[index].prerequisiteLessonIds).toContain(lessons[index - 1].id);

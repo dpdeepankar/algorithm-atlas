@@ -1,0 +1,114 @@
+# Multimedia Databases and Database-Backed Web Applications
+
+## Why multimedia needs special treatment
+
+A multimedia database stores or manages images, audio, video, animation and related metadata. These objects differ from ordinary short text fields: they can be large, have complex formats, require specialised search, and may need streaming or transformation.
+
+A database-backed web application adds another boundary. A browser sends requests to an application service, which authenticates the user, validates input, applies business rules and accesses the database. The database should not normally be exposed directly to an untrusted browser.
+
+## Multimedia data and metadata
+
+A multimedia record often has two parts:
+
+1. **Payload:** the image, audio or video bytes, often stored in object storage or a specialised content store.
+2. **Metadata:** owner, title, MIME type, dimensions, duration, codec, capture time, access policy, checksum and storage location.
+
+A relational table might store metadata and a stable object key while the binary payload lives in object storage. This avoids forcing a general-purpose relational database to serve every large media byte range. Some products support large objects or specialised media types directly; the decision depends on transactional needs, size, access pattern and backup strategy.
+
+## Multimedia retrieval and indexing
+
+Traditional indexes search structured attributes. Multimedia retrieval may also use:
+
+- metadata filters such as creator, date, format or duration;
+- full-text search over captions and transcripts;
+- perceptual hashes for near-duplicate images;
+- feature vectors or embeddings for similarity search;
+- spatial or temporal indexes for location and video segments.
+
+Similarity search is not the same as exact equality. A perceptual or vector index may return approximate nearest neighbours. The application must evaluate recall, precision, latency, privacy and index freshness for its use case.
+
+## Worked example 1: design a media catalogue
+
+A training platform stores videos and transcripts.
+
+1. Store each video payload in object storage under a generated, non-guessable object key.
+2. Store metadata in a relational table: mediaId, ownerId, title, MIME type, duration, checksum, object key and access classification.
+3. Store transcript text in a search index or text table with a reference to mediaId.
+4. Store time-coded transcript segments separately when users need to jump to a point in the video.
+5. Enforce ownership and access policy in the application before issuing a short-lived signed URL.
+6. Verify checksum and content type during upload; scan or transcode untrusted media in an isolated worker.
+7. Define deletion and retention across object storage, replicas, caches, transcripts and derived indexes.
+
+The database metadata row and media object can become inconsistent if one write succeeds and the other fails. Use an explicit upload state machine, idempotent processing and reconciliation jobs rather than assuming two independent systems commit atomically.
+
+## Multimedia integrity, performance and security
+
+Large uploads should be streamed or uploaded directly through a controlled mechanism rather than buffered entirely in application memory. Enforce file-size limits, permitted formats, malware scanning, content validation and access control. A filename extension is not proof of actual content type.
+
+A checksum can detect accidental corruption or mismatch between expected and received content. It does not prove that the media is authentic or safe. Encryption at rest and in transit protects confidentiality, while authorization controls who can retrieve the object.
+
+Backups must include both metadata and payloads, with a tested mapping between them. A metadata restore without corresponding media objects creates broken references; media restore without metadata can create orphaned objects.
+
+## Database-backed web application architecture
+
+A typical architecture is:
+
+Browser → Web/API layer → Application service → Database
+
+Additional components may include identity provider, cache, message broker, object storage, search index and observability pipeline.
+
+The browser is an untrusted client. The application service validates input, authenticates and authorises the caller, enforces business rules, manages transactions and returns only permitted data. The database enforces its own constraints and least-privilege access. Client-side validation improves usability but is not a security boundary.
+
+### Worked example 2: create an order safely
+
+A browser submits an order request.
+
+1. Authenticate the request and derive the customer identity from the verified session or token, not from a user-supplied customerId alone.
+2. Validate product identifiers, quantities, currency and request size.
+3. Begin a database transaction.
+4. Check product availability or reserve inventory using a concurrency-safe operation.
+5. Insert the order and line-item snapshots with constraints.
+6. Insert an outbox event in the same transaction if another service must be notified.
+7. Commit, then let a worker publish the event idempotently.
+8. Return an order identifier and status; do not expose internal database errors or secrets.
+
+The transaction protects database-local invariants. The outbox addresses reliable event intent. Payment-provider calls and other remote operations need explicit workflow and compensation logic rather than being hidden inside a long database transaction.
+
+## Web application security and reliability
+
+- Use parameterised SQL or safe query builders to prevent injection.
+- Enforce authentication and object-level authorisation on every protected operation.
+- Use least-privilege database accounts and rotate credentials.
+- Validate and normalise input on the server.
+- Apply rate limits, request-size limits and timeouts.
+- Avoid returning raw SQL errors, stack traces or sensitive columns.
+- Use transactions for related database changes.
+- Make retries idempotent using operation IDs or unique constraints.
+- Keep secrets out of browser code and logs.
+- Monitor query latency, connection pool saturation, error rates, lock waits and slow queries.
+- Back up data and regularly test restore procedures.
+
+## Common mistakes
+
+- Storing large media bytes in a relational table without considering backup, streaming and storage costs.
+- Keeping only an object URL without ownership, retention or integrity metadata.
+- Treating a signed URL as permanent authorisation.
+- Trusting the file extension or browser-provided MIME type.
+- Validating only in JavaScript and trusting the browser.
+- Concatenating user input into SQL.
+- Trusting a customer ID supplied in the request body.
+- Assuming a database transaction covers object storage, payment gateways or message brokers.
+- Retrying non-idempotent operations after timeouts.
+- Backing up metadata and media independently without reconciliation.
+
+## When not to use a multimedia database feature
+
+Do not adopt specialised media indexing or vector search unless users need those retrieval capabilities and the quality can be measured. For a simple document portal, object storage plus relational metadata and conventional text search may be enough. Avoid adding separate storage and indexing systems without a clear ownership, consistency, deletion and recovery plan.
+
+## Exam answer structure
+
+Define a multimedia database and list major media types. Explain payload versus metadata storage. Describe specialised retrieval such as metadata, full-text and similarity search. Draw a web application architecture showing browser, application service and database. Explain server-side validation, authentication, authorisation, transactions and injection prevention. Finish with backup, consistency and performance considerations.
+
+## Revision summary
+
+Multimedia systems manage large media payloads plus searchable metadata. A common design stores payloads in object storage and metadata in a database, with explicit integrity, retention and reconciliation. A web application should place an authenticated application service between browser and database. Server-side validation, object-level authorisation, parameterised queries, least privilege, transactions, idempotency and tested backups are essential.
