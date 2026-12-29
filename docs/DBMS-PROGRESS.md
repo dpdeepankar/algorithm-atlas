@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–8 are published and Unit 9 is in exact-head validation.
+**Status:** In progress; Units 1–9 are published and Unit 10 is in exact-head validation.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 8 published; Unit 9 in release validation | In progress |
-| Lessons | 77 | 39 published; Unit 9 has 4 release-candidate lessons | In progress |
-| Unit-wise questions | At least 128 | 64 published; Unit 9 has 8 release-candidate questions | In progress |
+| Official units | 16 | 9 published; Unit 10 in release validation | In progress |
+| Lessons | 77 | 43 published; Unit 10 has 7 release-candidate lessons | In progress |
+| Unit-wise questions | At least 128 | 72 published; Unit 10 has 8 release-candidate questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -137,5 +137,20 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 ### Unit 9 — in development
 - Branch: feat/dbms-unit-09-advanced-sql, based on verified main SHA ac76ec9dc36ae72cf1a9467e089c02c046411f8a.
 - Four lessons integrated at sequences 40–43: assertions/advanced views; cursors; triggers/stored procedures; embedded/dynamic SQL.
+- Eight original curriculum-practice questions with worked solutions and remediation; no PYQ provenance claimed.
+- Exact-head validation and merge are pending.
+
+
+### Unit 9 — merged and verified
+- PR #152 merged by squash on 29 December 2026.
+- Exact validated PR head: 1ee7ed344a2b280a75dc107d4a08a042045b0dfa.
+- Merge commit and verified main SHA: 773bf875c5f567a98fc4c6a1f93c605c02edd723.
+- Exact-head CI run #637 passed lint, typecheck, unit tests, production build and Playwright E2E before merge.
+- Main inventory verified: 9 modules, 43 published lessons and 72 worked questions.
+- Unit 9 includes seven advanced-SQL topics? No: Unit 9 includes four lessons and eight curriculum-practice questions. Questions have no PYQ provenance.
+
+### Unit 10 — in development
+- Branch: feat/dbms-unit-10-transactions, based on verified main SHA 773bf875c5f567a98fc4c6a1f93c605c02edd723.
+- Seven lessons planned at sequences 44–50: ACID/state; schedules/anomalies; serializability; locks/2PL; deadlocks; OCC/timestamp ordering; MVCC/isolation/SQL control.
 - Eight original curriculum-practice questions with worked solutions and remediation; no PYQ provenance claimed.
 - Exact-head validation and merge are pending.
