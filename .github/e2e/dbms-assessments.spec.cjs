@@ -13,7 +13,7 @@ test.describe("DBMS unit assessments", () => {
     await expect(page.getByRole("textbox", { name: /Your answer to question 1/ })).toBeVisible();
     await expect(page.locator(".dbms-assessment-solution h4")).toHaveCount(0);
     await page.getByRole("button", { name: "Submit assessment and reveal solutions" }).click();
-    await expect(page.getByText("Worked answer")).toHaveCount(4);
+    await expect(page.locator(".dbms-assessment-solution h4")).toHaveCount(4);
     await expect(page.getByRole("status")).toContainText("Attempt complete");
   });
 
