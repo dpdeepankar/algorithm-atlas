@@ -207,6 +207,22 @@
         "Database security levels, access control, audit trails and integrity",
         "SQL support for recovery and security"
       ]
+    },
+    {
+      "id": "dbms-module-12",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-12-query-evaluation",
+      "title": "Unit 12: Query Evaluation",
+      "description": "Trace SQL through query processing, estimate I/O cost, compare selection/sort/join algorithms, rewrite relational expressions and choose plans using statistics and view processing.",
+      "sequence": 12,
+      "level": "Advanced",
+      "topicLabels": [
+        "Query-processing pipeline and cost models",
+        "Selection, sorting and join evaluation costs",
+        "Relational algebra equivalence and query rewrites",
+        "Statistics, cardinality estimation, plan choice and view processing"
+      ]
     }
   ],
   "lessons": [
@@ -1198,6 +1214,78 @@
         "dbms-lesson-u11-checkpoints"
       ],
       "contentPath": "courses/dbms/lessons/u11-database-security-access-control-auditing.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u12-query-pipeline",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-12",
+      "slug": "query-processing-pipeline-and-cost-model",
+      "title": "Query Processing Pipeline and Cost Models",
+      "summary": "Trace parsing, validation, translation, optimization and execution; distinguish logical equivalence from physical plan selection.",
+      "sequence": 55,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u11-security-auditing"
+      ],
+      "contentPath": "courses/dbms/lessons/u12-query-processing-pipeline-and-cost-model.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u12-selection-sort-join",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-12",
+      "slug": "selection-sorting-and-join-evaluation-costs",
+      "title": "Selection, Sorting and Join Evaluation Costs",
+      "summary": "Estimate page I/O for scans, binary search, external sorting and nested-loop, block nested-loop, indexed and sort-merge joins.",
+      "sequence": 56,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u12-query-pipeline"
+      ],
+      "contentPath": "courses/dbms/lessons/u12-selection-sorting-and-join-evaluation-costs.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u12-relational-rewrites",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-12",
+      "slug": "relational-algebra-equivalence-and-query-rewrites",
+      "title": "Relational Algebra Equivalence and Query Rewrites",
+      "summary": "Apply selection/projection pushdown, join reordering and equivalent expression transformations without changing query meaning.",
+      "sequence": 57,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u12-selection-sort-join"
+      ],
+      "contentPath": "courses/dbms/lessons/u12-relational-algebra-equivalence-and-query-rewrites.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u12-statistics-plans-views",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-12",
+      "slug": "statistics-cardinality-plan-choice-and-view-processing",
+      "title": "Statistics, Cardinality, Plan Choice and View Processing",
+      "summary": "Estimate selectivity and intermediate sizes, compare candidate plans, and explain view expansion, materialization and maintenance trade-offs.",
+      "sequence": 58,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u12-relational-rewrites"
+      ],
+      "contentPath": "courses/dbms/lessons/u12-statistics-cardinality-plan-choice-and-view-processing.mdx",
       "status": "published"
     }
   ],
