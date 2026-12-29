@@ -11,6 +11,7 @@ describe("DBMS Unit 9 advanced SQL", () => {
  const unit = bank.units.find((entry) => entry.unit === 9);
  const lessonText = () => lessons.map((lesson) => readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8")).join("\n");
  it("publishes four sequential lessons with stable routes and prerequisites", () => {
+  expect(manifest.modules).toHaveLength(9);
   expect(lessons).toHaveLength(4);
   expect(lessons.map((lesson) => lesson.sequence)).toEqual([40, 41, 42, 43]);
   expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(4);
