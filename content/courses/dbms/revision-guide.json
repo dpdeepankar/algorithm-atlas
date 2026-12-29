@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "courseId": "dbms",
+  "title": "DBMS Revision and Quick Reference",
+  "description": "A compact, unit-by-unit revision guide for definitions, decision rules, calculations, SQL semantics and structured exam answers. Use it after studying the full lessons, not as a replacement for them.",
+  "units": [
+    {
+      "unit": 1,
+      "title": "DBMS introduction",
+      "items": [
+        {
+          "label": "Schema versus instance",
+          "rule": "Schema is the relatively stable definition of relations, attributes, domains and constraints. An instance is the actual set of stored tuples at a particular time.",
+          "example": "CREATE TABLE Student(...) defines schema; the rows currently stored are the instance.",
+          "warning": "Do not call a current set of rows the schema."
+        },
+        {
+          "label": "Three-schema architecture",
+          "rule": "External schemas serve user views; the conceptual schema describes the whole logical database; the internal schema describes physical storage. Mappings connect the levels.",
+          "example": "Changing an index is an internal change; changing a logical attribute is a conceptual change.",
+          "warning": "Physical data independence protects conceptual structure from storage changes; logical data independence protects external views from conceptual changes."
+        },
+        {
+          "label": "DBMS component flow",
+          "rule": "A query is parsed and validated, transformed into a logical representation, optimized into a physical plan, then executed using storage, buffer and transaction services.",
+          "example": "A SELECT may use a sequential scan or an index scan depending on estimated cost.",
+          "warning": "The optimizer chooses a plan; it does not change the query's required result."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Relational database",
+      "items": [
+        {
+          "label": "Relation vocabulary",
+          "rule": "A relation schema names attributes and their domains; a tuple is one row. Degree is the number of attributes; cardinality is the number of tuples.",
+          "example": "R(StudentId, Name, Dept) has degree 3; if it contains 240 rows, cardinality is 240.",
+          "warning": "A relation is conceptually a set, so duplicate tuples and inherent row order are not part of the pure relational model."
+        },
+        {
+          "label": "Key hierarchy",
+          "rule": "A superkey uniquely identifies tuples. A candidate key is a minimal superkey. One candidate key is selected as primary; remaining candidate keys are alternate keys.",
+          "example": "If A+ = ABCD, A is a superkey; if no proper subset of A is a superkey, A is a candidate key.",
+          "warning": "A foreign key references a candidate/unique key in another or the same relation; it need not be the primary key in every SQL dialect."
+        },
+        {
+          "label": "Attribute closure",
+          "rule": "To compute X+, start with X and repeatedly add Y whenever a functional dependency Z → Y has Z contained in the current closure. Stop at a fixed point.",
+          "example": "F={A→B, B→C, C→D}; A+ grows A, AB, ABC, ABCD.",
+          "warning": "A is a superkey iff A+ contains every attribute. Test minimality separately to prove candidate-key status."
+        },
+        {
+          "label": "Relational algebra",
+          "rule": "Selection σ filters rows; projection π chooses columns; union ∪, difference − and intersection require union-compatible relations; Cartesian product pairs every tuple.",
+          "example": "πName(σDept='Sales'(Employee)) finds names of Sales employees.",
+          "warning": "Projection removes duplicate tuples in classical relational algebra; SQL SELECT generally preserves duplicates unless DISTINCT is specified."
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "ER and EER modelling",
+      "items": [
+        {
+          "label": "Entity and relationship",
+          "rule": "An entity type describes distinguishable objects; attributes describe properties; a relationship type connects entity types.",
+          "example": "Student -- enrols in -- Course is many-to-many when each student may take many courses and each course has many students.",
+          "warning": "A relationship with its own attributes may need an associative entity when converted to relations."
+        },
+        {
+          "label": "Cardinality and participation",
+          "rule": "Cardinality constrains the maximum relationship count (1:1, 1:N, M:N); participation states whether participation is mandatory or optional.",
+          "example": "A department may have many employees, while each employee belongs to one department: 1:N.",
+          "warning": "Do not confuse maximum cardinality with minimum participation."
+        },
+        {
+          "label": "ER-to-relational mapping",
+          "rule": "Strong entity becomes a table; 1:N places the key of the 1-side as a foreign key on the N-side; M:N becomes a junction table with both keys; multivalued attributes become separate tables.",
+          "example": "Enrollment(StudentId, CourseId, EnrolledOn) represents Student–Course M:N.",
+          "warning": "For a weak entity, include the owner's key and the weak entity's partial key in the identifying primary key."
+        },
+        {
+          "label": "EER specialization",
+          "rule": "Specialization creates subtypes from a supertype. State disjoint/overlapping and total/partial constraints explicitly.",
+          "example": "Employee may specialize into Salaried and Contract; disjoint means one employee cannot belong to both.",
+          "warning": "Subtype mapping strategy affects nulls, joins and enforcement of subtype constraints."
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "File organisation and indexes",
+      "items": [
+        {
+          "label": "Heap versus sorted files",
+          "rule": "Heap files favour simple inserts and scans; sorted files support ordered/range access but inserts and deletes may require expensive page movement or overflow handling.",
+          "example": "Append-heavy event ingestion often fits a heap-like organization; repeated ordered range retrieval may favour sorted/indexed access.",
+          "warning": "An index adds write, storage and maintenance cost; it is not automatically beneficial for every column."
+        },
+        {
+          "label": "Hashing",
+          "rule": "Hash access maps a search key to a bucket. Collisions occur when distinct keys map to the same bucket; overflow chains or dynamic splitting manage them.",
+          "example": "Hash indexes are usually effective for equality predicates such as id = 42.",
+          "warning": "Hashing does not naturally support ordered range scans."
+        },
+        {
+          "label": "B-tree and B+ tree",
+          "rule": "Balanced tree indexes bound search depth. B+ trees keep data-entry references at leaves and link leaves for efficient range scans.",
+          "example": "A range query can descend to the first matching leaf and follow sibling links.",
+          "warning": "Do not describe a B+ tree as an ordinary binary search tree."
+        },
+        {
+          "label": "Index selection",
+          "rule": "Estimate selectivity, clustering, key width, write rate and query shape. A clustered index can reduce random page reads for ranges; a nonclustered index may cause many scattered lookups.",
+          "example": "An index on a frequently filtered, selective customer_id may help; an index on a low-cardinality flag may not.",
+          "warning": "The optimizer may correctly ignore an existing index."
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Integrity, dependencies and normalisation",
+      "items": [
+        {
+          "label": "Functional dependency",
+          "rule": "X → Y means any two valid tuples agreeing on X must also agree on Y. It is a semantic constraint, not merely a pattern in sample rows.",
+          "example": "StudentId → StudentName when each student ID identifies one name.",
+          "warning": "A small sample cannot prove an FD; business rules determine validity."
+        },
+        {
+          "label": "Normal forms",
+          "rule": "1NF requires atomic attribute values under the chosen domain model. 2NF removes partial dependency of a non-prime attribute on a candidate key. 3NF requires each nontrivial X→A to have X superkey or A prime. BCNF requires X superkey for every nontrivial FD.",
+          "example": "For composite key (StudentId, CourseId), CourseId → Instructor violates 2NF if Instructor is non-prime.",
+          "warning": "Check all candidate keys and all relevant FDs, not just the primary key."
+        },
+        {
+          "label": "Lossless and dependency-preserving",
+          "rule": "A decomposition is lossless if joining projections reconstructs exactly the original relation for every legal instance. It is dependency-preserving if projected dependencies can enforce the original FDs without joining.",
+          "example": "For binary R→R1,R2, a common lossless test is (R1∩R2)→R1 or (R1∩R2)→R2 under F+.",
+          "warning": "BCNF decomposition can lose dependency preservation; 3NF synthesis can preserve dependencies."
+        },
+        {
+          "label": "Anomalies",
+          "rule": "Redundant facts cause update, insertion and deletion anomalies. Decomposition separates facts according to their dependencies.",
+          "example": "Storing department phone on every employee row forces repeated updates.",
+          "warning": "Normalization is not a goal of eliminating every join; denormalization may be justified by measured workload needs."
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Higher normal forms",
+      "items": [
+        {
+          "label": "Multivalued dependency",
+          "rule": "X ↠ Y states that for each X, the set of Y values is independent of the remaining attributes Z. It captures independent multi-valued facts.",
+          "example": "A person may have several skills and several languages independently; Person ↠ Skill and Person ↠ Language.",
+          "warning": "An MVD is not the same as an FD; every FD implies an MVD, but not conversely."
+        },
+        {
+          "label": "Fourth normal form",
+          "rule": "A relation is in 4NF if for every nontrivial MVD X ↠ Y, X is a superkey.",
+          "example": "Decompose PersonSkillLanguage into PersonSkill and PersonLanguage when the two sets are independent.",
+          "warning": "Do not decompose when the facts are actually correlated."
+        },
+        {
+          "label": "Join dependency and 5NF",
+          "rule": "A join dependency requires a relation to equal the join of specified projections. 5NF removes nontrivial join dependencies not implied by candidate keys.",
+          "example": "A supplier-part-project relation may decompose into pairwise relations only when the business semantics guarantee reconstruction.",
+          "warning": "5NF is not simply 'more tables'; prove the join dependency and lossless reconstruction."
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "SQL foundations",
+      "items": [
+        {
+          "label": "SQL command families",
+          "rule": "DDL defines structures; DML reads and changes data; DCL manages privileges; transaction control commits or rolls back work.",
+          "example": "CREATE TABLE is DDL; SELECT/INSERT are DML; GRANT is DCL; COMMIT is transaction control.",
+          "warning": "Exact command classification can vary by textbook convention; explain the operation rather than relying only on labels."
+        },
+        {
+          "label": "NULL logic",
+          "rule": "Comparisons with NULL yield UNKNOWN. WHERE keeps only TRUE rows. Use IS NULL / IS NOT NULL, not = NULL.",
+          "example": "WHERE end_date IS NULL finds rows with no end date.",
+          "warning": "NOT IN can behave unexpectedly if its subquery contains NULL; NOT EXISTS is often safer."
+        },
+        {
+          "label": "Grouping",
+          "rule": "WHERE filters rows before grouping; GROUP BY forms groups; HAVING filters groups after aggregation.",
+          "example": "SELECT dept, COUNT(*) FROM Employee WHERE active=true GROUP BY dept HAVING COUNT(*)>5;",
+          "warning": "Every selected non-aggregate expression must be valid under the dialect's grouping rules."
+        },
+        {
+          "label": "Constraints",
+          "rule": "PRIMARY KEY implies unique and not null; UNIQUE enforces uniqueness; CHECK enforces a predicate; FOREIGN KEY enforces referential integrity.",
+          "example": "CHECK (salary >= 0) rejects negative salary values.",
+          "warning": "CHECK constraints generally cannot enforce cross-row or cross-table aggregate rules."
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "Complex queries",
+      "items": [
+        {
+          "label": "Join semantics",
+          "rule": "INNER JOIN returns matching pairs; LEFT JOIN retains every left row and fills unmatched right columns with NULL; CROSS JOIN forms all pairs.",
+          "example": "A left join can list every department, including departments with no employees.",
+          "warning": "A predicate on the right table in WHERE can remove NULL-extended rows and turn an intended outer join into inner-like behaviour."
+        },
+        {
+          "label": "Correlated subquery",
+          "rule": "A correlated subquery references a value from the outer query and is logically evaluated for each outer candidate row, though the optimizer may decorrelate it.",
+          "example": "WHERE EXISTS (SELECT 1 FROM Orders o WHERE o.customer_id=c.id).",
+          "warning": "Do not assume it must physically execute once per row; distinguish logical semantics from execution plan."
+        },
+        {
+          "label": "Views and indexes",
+          "rule": "A view stores a query definition; a materialized view stores results and needs refresh. An index is an access structure maintained with the table.",
+          "example": "A view can expose selected columns while hiding sensitive attributes.",
+          "warning": "View updatability depends on query shape and DBMS rules; synonyms are vendor-specific."
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "Advanced SQL",
+      "items": [
+        {
+          "label": "Trigger timing",
+          "rule": "Triggers execute in response to events such as INSERT, UPDATE or DELETE; timing may be BEFORE, AFTER or INSTEAD OF depending on DBMS.",
+          "example": "An AFTER INSERT trigger may write an audit row.",
+          "warning": "Triggers can hide side effects, create recursion and complicate bulk operations; use constraints or explicit application logic when clearer."
+        },
+        {
+          "label": "Procedure versus function",
+          "rule": "A procedure performs an operation and may use OUT parameters; a function returns a value and may be usable in expressions depending on the dialect.",
+          "example": "A procedure may close an account and write audit data in one transaction.",
+          "warning": "Syntax, transaction control and function restrictions differ across PostgreSQL, SQL Server and Oracle."
+        },
+        {
+          "label": "Cursor and dynamic SQL",
+          "rule": "A cursor processes a result set row by row; dynamic SQL constructs a statement at runtime and must bind data values safely.",
+          "example": "Use parameterized EXECUTE/prepare mechanisms for values.",
+          "warning": "Never concatenate untrusted values into executable SQL; quote identifiers separately using dialect-safe APIs."
+        }
+      ]
+    },
+    {
+      "unit": 10,
+      "title": "Transaction management",
+      "items": [
+        {
+          "label": "ACID",
+          "rule": "Atomicity: all-or-nothing; consistency: preserve constraints; isolation: control interference; durability: committed effects survive failures.",
+          "example": "A transfer debits one account and credits another in one transaction.",
+          "warning": "Consistency is about declared/application invariants, not a magical guarantee that every business rule was encoded."
+        },
+        {
+          "label": "Conflict serializability",
+          "rule": "Create a precedence graph with one node per transaction. Add Ti→Tj when conflicting operations on the same item occur in that order. A schedule is conflict-serializable iff the graph is acyclic.",
+          "example": "R1(X) before W2(X) creates T1→T2; a cycle means not conflict-serializable.",
+          "warning": "Only read/write conflicts across different transactions on the same item matter; read-read is not a conflict."
+        },
+        {
+          "label": "Two-phase locking",
+          "rule": "Growing phase acquires locks and releases none; shrinking phase releases locks and acquires none. Strict 2PL holds exclusive locks until commit/abort.",
+          "example": "A transaction that releases a lock and later requests another violates basic 2PL.",
+          "warning": "2PL ensures conflict serializability but can deadlock; strict 2PL simplifies recovery."
+        },
+        {
+          "label": "Isolation levels",
+          "rule": "Isolation levels trade concurrency for protection against anomalies. MVCC often provides snapshot-based reads, but exact guarantees are DBMS-specific.",
+          "example": "PostgreSQL REPEATABLE READ uses snapshot isolation and prevents many anomalies, while serialization anomalies still require SERIALIZABLE for full serial behavior.",
+          "warning": "Do not equate vendor isolation names with identical behaviour across products."
+        }
+      ]
+    },
+    {
+      "unit": 11,
+      "title": "Recovery and security",
+      "items": [
+        {
+          "label": "Write-ahead logging",
+          "rule": "Before a dirty data page is written, the log record describing its update must be durable. Before acknowledging commit, required commit log records must be durable.",
+          "example": "A WAL system can redo committed updates after a crash and undo incomplete updates when its recovery method requires it.",
+          "warning": "WAL ordering is a correctness rule; flushing data pages before their log records can make recovery impossible."
+        },
+        {
+          "label": "UNDO and REDO",
+          "rule": "UNDO reverses effects of transactions that must not remain; REDO reapplies logged effects needed to restore committed state.",
+          "example": "A steal/no-force buffer policy may require both UNDO and REDO.",
+          "warning": "Whether a transaction needs undo or redo depends on the buffer policy and recovery algorithm."
+        },
+        {
+          "label": "Checkpoint",
+          "rule": "A checkpoint records recovery progress and can bound how far the log scan must go; fuzzy checkpoints may coexist with active transactions.",
+          "example": "Recovery begins from a checkpoint-related position and analyses transaction/page state.",
+          "warning": "A checkpoint is not necessarily a full database backup and does not eliminate log requirements."
+        },
+        {
+          "label": "Access control",
+          "rule": "Authentication establishes identity; authorization determines allowed actions. Apply least privilege, role separation, auditing and protected credentials.",
+          "example": "Grant SELECT on a reporting view rather than broad table or schema access.",
+          "warning": "Encryption does not replace authorization, and audit logs need integrity and access protection."
+        }
+      ]
+    },
+    {
+      "unit": 12,
+      "title": "Query evaluation",
+      "items": [
+        {
+          "label": "I/O cost",
+          "rule": "A common simplified model counts page transfers and seeks: cost ≈ b·tT + s·tS, where b is page transfers, s is seeks, tT transfer time and tS seek time.",
+          "example": "If a plan reads 100 pages in 2 seeks, estimate 100tT + 2tS under this model.",
+          "warning": "State assumptions: buffer availability, clustering, cache, parallelism and whether CPU cost is ignored."
+        },
+        {
+          "label": "Selectivity and cardinality",
+          "rule": "Selectivity is the fraction of rows satisfying a predicate. Estimated output cardinality ≈ input cardinality × selectivity.",
+          "example": "A 0.1 selective predicate over 50,000 rows estimates 5,000 output rows.",
+          "warning": "Correlated columns and skew can make independence-based estimates badly wrong."
+        },
+        {
+          "label": "Relational rewrites",
+          "rule": "Push selections and safe projections toward base relations to reduce intermediate data; reorder joins when semantics allow.",
+          "example": "σDept='Sales'(Employee ⋈ Department) may be pushed to Department if the predicate refers only to Department.",
+          "warning": "Outer joins, NULL semantics and duplicate behaviour can invalidate naive rewrites."
+        },
+        {
+          "label": "Join algorithm choice",
+          "rule": "Nested-loop join can suit small outer inputs; indexed nested-loop can suit selective probes; hash join suits equi-joins; sort-merge can suit sorted inputs and range/order needs.",
+          "example": "A hash join builds a hash table on one input and probes it with the other.",
+          "warning": "No algorithm is universally cheapest; compare memory, ordering, skew and I/O."
+        }
+      ]
+    },
+    {
+      "unit": 13,
+      "title": "Object-oriented databases",
+      "items": [
+        {
+          "label": "Object identity",
+          "rule": "Object identity distinguishes an object independently of its current attribute values. Object state is represented by attributes; behaviour by methods.",
+          "example": "Two customer objects with equal names may still have distinct identities.",
+          "warning": "Value equality and object identity are different concepts."
+        },
+        {
+          "label": "OODBMS versus object-relational",
+          "rule": "OODBMS persists objects more directly; object-relational systems extend relational systems with complex types, references or inheritance.",
+          "example": "A spatial or multimedia object may be represented using structured types and references.",
+          "warning": "Do not assume every object-oriented language object maps automatically to a persistent database object."
+        },
+        {
+          "label": "Object query concepts",
+          "rule": "ODL describes object schemas, OML manipulates objects and OQL queries object databases in the model used by the course.",
+          "example": "Explain object classes, extents, attributes, relationships and object references in a model answer.",
+          "warning": "Terminology and exact language support vary between systems."
+        }
+      ]
+    },
+    {
+      "unit": 14,
+      "title": "Data warehousing and mining",
+      "items": [
+        {
+          "label": "Warehouse characteristics",
+          "rule": "A data warehouse is subject-oriented, integrated, time-variant and non-volatile for analytical decision support.",
+          "example": "A sales warehouse combines order data from multiple operational systems with historical time dimensions.",
+          "warning": "A warehouse is not simply a large operational database; its workload and data lifecycle differ."
+        },
+        {
+          "label": "Star and snowflake schemas",
+          "rule": "A fact table stores measurable events and foreign keys; dimension tables describe the analysis context. Snowflake normalizes dimension hierarchies.",
+          "example": "FactSales links Date, Product, Store and Customer dimensions and stores quantity/revenue measures.",
+          "warning": "Choose grain first; mixing grains causes incorrect aggregation."
+        },
+        {
+          "label": "KNN and clustering",
+          "rule": "KNN predicts from the k nearest labelled examples using a distance metric; clustering groups observations without supplied class labels.",
+          "example": "For numeric features, standardize scales before Euclidean-distance KNN when units differ.",
+          "warning": "KNN is sensitive to scaling and k; clustering quality depends on representation and algorithm assumptions."
+        },
+        {
+          "label": "Association rules",
+          "rule": "Support(A→B)=support(A∪B); confidence(A→B)=support(A∪B)/support(A); lift(A→B)=confidence(A→B)/support(B).",
+          "example": "If support(A∪B)=0.12 and support(A)=0.20, confidence is 0.60.",
+          "warning": "High confidence can be misleading when B is already very common; compare lift and base rates."
+        }
+      ]
+    },
+    {
+      "unit": 15,
+      "title": "NoSQL databases",
+      "items": [
+        {
+          "label": "Model families",
+          "rule": "Key-value stores retrieve by key; document stores manage nested documents; wide-column stores organise partitioned rows/columns; graph stores model nodes and edges.",
+          "example": "A graph model fits multi-hop relationship traversal; a document model fits aggregate-shaped records.",
+          "warning": "NoSQL is not one data model and does not mean no schema or no transactions."
+        },
+        {
+          "label": "Access-pattern design",
+          "rule": "Choose partition keys and document/graph shape around dominant reads and writes; model duplication and update paths explicitly.",
+          "example": "A partition key should distribute load while keeping common queries targeted.",
+          "warning": "A hot partition can defeat horizontal scaling even when the cluster has many nodes."
+        },
+        {
+          "label": "Consistency and availability",
+          "rule": "Distributed stores balance replica consistency, availability, latency and partition tolerance according to their design and configuration.",
+          "example": "Eventual consistency permits replicas to converge after updates propagate.",
+          "warning": "Do not use CAP as a simplistic permanent choice of exactly two properties; partition behaviour and consistency definitions matter."
+        }
+      ]
+    },
+    {
+      "unit": 16,
+      "title": "Emerging and distributed database models",
+      "items": [
+        {
+          "label": "Distributed DBMS",
+          "rule": "A distributed database stores logically related data across sites and coordinates access while aiming for distribution transparency and controlled autonomy.",
+          "example": "A branch database may retain local data while a global query combines branch results.",
+          "warning": "Distribution adds communication, failure, consistency and coordination costs."
+        },
+        {
+          "label": "Fragmentation correctness",
+          "rule": "Horizontal fragmentation partitions rows; vertical fragmentation partitions attributes and must retain a key for reconstruction; hybrid combines both. Completeness and reconstructability are required.",
+          "example": "Horizontal fragments can be reconstructed with UNION; vertical fragments are reconstructed with a key-based JOIN.",
+          "warning": "A fragmentation scheme must preserve all required tuples and attributes without unintended loss."
+        },
+        {
+          "label": "Replication",
+          "rule": "Replication stores copies at multiple sites to improve locality and availability, but introduces update propagation, conflict and replica-lag concerns.",
+          "example": "A read replica may serve reporting queries while writes go to a primary.",
+          "warning": "Read-after-write guarantees depend on routing and replication mode."
+        },
+        {
+          "label": "Distributed query processing",
+          "rule": "Choose where to execute operations to reduce data shipped over the network. Semijoins can reduce transfer by sending join keys before full tuples.",
+          "example": "Ship projected join keys to filter remote rows, then transfer only matching tuples.",
+          "warning": "A locally cheap plan can be globally expensive when network transfer dominates."
+        },
+        {
+          "label": "Other models",
+          "rule": "Active databases react to events using event-condition-action rules; XML represents structured hierarchical data; blockchain databases maintain replicated, tamper-evident histories; multimedia systems manage large media payloads plus metadata.",
+          "example": "A web application commonly separates request handling, application services, database transactions, caching and object storage.",
+          "warning": "Blockchain immutability does not guarantee truth of input data; multimedia payloads often belong in object storage with searchable metadata in a DBMS."
+        }
+      ]
+    }
+  ],
+  "examMethod": [
+    "Start with a one-sentence definition and state the assumptions or notation.",
+    "For calculations, show the rule, intermediate steps, result and a short interpretation.",
+    "For ER questions, list entities/keys, relationships, cardinalities and participation before drawing; then show relational mapping.",
+    "For normalization, list candidate keys, prime attributes, relevant FDs/MVDs, identify the violated rule and prove lossless/dependency-preserving properties where asked.",
+    "For SQL, state the schema assumptions, write readable aliases and predicates, and explain NULL, duplicate and grouping behaviour where relevant.",
+    "For schedules, list conflicting operation pairs, draw every precedence edge and test the graph for cycles.",
+    "For design/comparison questions, compare the same dimensions: data model, workload, consistency, scalability, failure behaviour and cost.",
+    "Reserve the final review for omitted parts, mark totals, SQL syntax, diagram labels and whether every requested sub-part was answered."
+  ]
+}

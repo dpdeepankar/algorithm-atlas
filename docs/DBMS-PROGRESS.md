@@ -1,8 +1,8 @@
 # DBMS Course Progress Ledger
 
 **Active course:** Database Management Systems  
-**Last updated:** 29 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons are published. Assessment and practical delivery is active.
+**Last updated:** 30 December 2026  
+**Status:** In progress; all 16 units and 77 theory lessons, 128 worked questions, assessments, three original practice papers, ten DBMS practical sessions and a 16-unit revision reference are published. PYQ provenance and final integration audits remain active.
 
 ## Frozen boundaries
 
@@ -22,7 +22,7 @@
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
 | Full timed practice papers | 3 | 3 merged and verified (PRs #163–#165) | Complete |
-| DBMS practical sessions | 10 | 10 drafted; route and static tests added on active PR branch | Validation pending |
+| DBMS practical sessions | 10 | 10 published; PostgreSQL 16 runtime and browser checks passed in PR #167 | Complete |\n| Revision and quick reference | 16 units | 16 units; 59 rule/example/caveat entries | Published; final audit pending |
 | Final audit | 1 | 0 | Not started |
 
 Counts describe repository content, not learner mastery or guaranteed exam performance.
@@ -392,3 +392,13 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Remaining DBMS completion work: question-level indexing and provenance audit of the 21 official paper PDFs; add or explicitly classify PYQ-derived versus original curriculum-practice items; audit paper/assessment correctness and full course integration; complete revision/reference resources and final accessibility, responsive, route/link and content audit.
 - The existing 128 unit-bank questions are original curriculum practice (eight per unit) with worked solutions; they are not represented as PYQ-derived. The three full practice papers are also explicitly original curriculum practice. The 21-paper catalogue and qualitative topic map are source research, not a completed question-by-question index.
 - Scope remains DBMS only. DSA remains paused; Statistical Techniques remains untouched.
+
+
+### Revision and quick-reference guide — in development
+- Branch: `feat/dbms-revision-reference-guide`, based on main after PR #168 merge SHA `392c649fbeadd2e70571bcc838fdead075ac0c51`.
+- Added `content/courses/dbms/revision-guide.json` with all 16 units, 59 concise rule/example/caveat entries and eight exam-answer method steps.
+- Coverage includes relational algebra, key closure, ER mapping, file/index trade-offs, 1NF–5NF, SQL NULL/grouping semantics, transactions and precedence graphs, WAL/undo/redo, query-cost estimation, mining metrics, NoSQL trade-offs and distributed fragmentation/replication/query processing.
+- Added the learner route `/courses/dbms/revision`, unit coverage tests and Playwright desktop/mobile checks. Linked the guide from the DBMS landing page.
+- The guide is explicitly a revision aid, not a replacement for the 77 full lessons. Learner-facing content is institution-neutral.
+- Exact-head CI and merge are pending. The content does not add PYQ-derived questions or invent provenance.
+- Next priority after this milestone: question-by-question audit of the 21 official paper PDFs, with exact source paper, session, question/part and URL; then final integrated quality audit.
