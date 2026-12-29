@@ -19,7 +19,8 @@
 | Official units | 16 | 16 published | Complete |
 | Lessons | 77 | 77 published | Complete |
 | Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
-| Unit assessments | 16 | 16 integrated on the assessment branch | In progress |\n| Block assessments | 4 | 0 | Not started |
+| Unit assessments | 16 | 16 integrated on the assessment branch | In progress |
+| Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
 | Final audit | 1 | 0 | Not started |
