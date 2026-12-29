@@ -1,0 +1,123 @@
+# Selection, Sorting and Join Evaluation Costs
+
+## Why access paths and operators matter
+
+A relational expression describes a result, not its physical algorithm. The DBMS must decide whether to scan or use an index, how to sort a relation that does not fit in memory, and which join algorithm matches the input sizes and available buffers. Cost calculations are useful only when their assumptions are stated.
+
+## 1. Selection access paths
+
+Let B(R) be the number of pages in R, T(R) its tuple count, and M the available buffer pages.
+
+- **Heap-file scan:** approximately B(R) page reads.
+- **Clustered index:** qualifying rows are stored near one another; data-page reads can be close to the number of qualifying pages.
+- **Unclustered index:** qualifying row pointers may lead to scattered data-page reads. A selective predicate can still cause many random reads.
+- **Binary search on ordered data:** if the file is physically ordered on the search key, locating the first matching page costs about log₂ B(R), followed by reading the matching range. This assumes a suitable ordering and page layout.
+- **Covering index:** if all required columns are in the index, base-table lookups may be avoided.
+
+Never compare an index and scan using selectivity alone. Clustering, index height, cache state, row width and random-read latency matter.
+
+### Worked example 1: clustered range selection
+
+A sorted file has 1,024 pages. A range predicate matches 32 consecutive pages.
+
+1. Binary search locates the first matching page in approximately log₂(1,024)=10 page probes.
+2. Read the 32 consecutive qualifying pages.
+3. Approximate total: 10+32=42 page reads, ignoring caching and index-page reuse.
+4. A full scan costs about 1,024 page reads under the same cold-cache model.
+
+The range access is attractive because the matches occupy a contiguous region. If the same 32 pages were scattered randomly, the I/O profile would be different.
+
+## 2. External merge sort
+
+When a relation is larger than memory, external merge sort creates sorted runs and merges them.
+
+Let B be input pages and M be buffer pages.
+
+1. **Run generation:** read up to M pages, sort them in memory and write a run. Initial runs = ceil(B/M).
+2. **Merge:** use M−1 input buffers and one output buffer. Each merge pass can combine up to M−1 runs.
+3. Repeat until one run remains.
+
+For p merge passes after run generation, the textbook I/O cost is approximately 2B(1+p), because each phase reads and writes B pages. This excludes CPU sorting cost and assumes every phase processes the full file.
+
+### Worked example 2: two merge passes
+
+A file has 5,000 pages and 50 buffer pages.
+
+1. Initial runs = ceil(5,000/50)=100.
+2. A merge pass can combine 49 runs.
+3. One pass leaves ceil(100/49)=3 runs.
+4. A second pass merges those three runs into one.
+5. Thus p=2 merge passes after run generation.
+6. I/O cost = 2×5,000×(1+2)=30,000 page I/Os.
+
+Check the convention in the question: some descriptions count run generation as pass one, while the formula above calls it run generation plus p merge passes.
+
+## 3. Join algorithms
+
+Assume R and S occupy B(R) and B(S) pages. Ignore output writes unless stated.
+
+### Tuple nested-loop join
+
+For each tuple of R, scan S. Approximate cost: T(R)×B(S)+B(R). This can be expensive when the outer relation has many tuples.
+
+### Page nested-loop join
+
+For each page of R, scan S. Cost: B(R)+B(R)×B(S). Choose the smaller relation as outer when the assumptions are symmetric.
+
+### Block nested-loop join
+
+Use M−2 buffers for an outer block, one for the inner scan and one for output. Cost is approximately B(outer)+ceil(B(outer)/(M−2))×B(inner). More buffers can sharply reduce repeated inner scans.
+
+### Index nested-loop join
+
+For each outer tuple, probe an index on the inner join key and fetch matching rows. It is attractive when the outer input is small and the inner index is selective/clustered. Random probes and base-row fetches can dominate.
+
+### Sort-merge join
+
+Sort both inputs on the join key if needed, then scan the sorted inputs together. If already sorted, the merge phase is approximately B(R)+B(S) reads. Include external-sort costs when sorting is required.
+
+### Hash join
+
+Build a hash table on the smaller input and probe it with the other input. In a simple in-memory model, read both relations once: B(R)+B(S). If the build side does not fit in memory, partitioning/spill passes add I/O. Hash joins usually require an equijoin-compatible predicate.
+
+### Worked example 3: block nested-loop
+
+R occupies 1,000 pages, S occupies 120 pages and M=52 buffers.
+
+1. Use R as outer and reserve M−2=50 pages for its block.
+2. Number of outer blocks = ceil(1,000/50)=20.
+3. Each block causes one scan of S: 20×120=2,400 reads.
+4. Add one read of R: 1,000.
+5. Total approximate cost = 3,400 page reads.
+
+With S as outer, ceil(120/50)=3 scans of R plus reading S: 120+3×1,000=3,120 reads. S as outer is cheaper under this simple model.
+
+## 4. How to choose
+
+| Situation | Candidate worth evaluating |
+|---|---|
+| Small relation and indexed lookup on the other | Index nested-loop |
+| Equijoin, inputs large, hash fits or can partition | Hash join |
+| Inputs already sorted on join key | Sort-merge |
+| Outer input fits in a few buffer blocks | Block nested-loop |
+| Highly selective clustered range predicate | Index range scan |
+| Many rows qualify or index is unclustered | Sequential scan |
+
+These are starting points, not universal rules. Statistics, memory pressure, skew, parallelism and engine-specific operators change the result.
+
+## Common mistakes
+
+1. Using tuple count where a page count is required.
+2. Forgetting the output buffer in external merge calculations.
+3. Treating an unclustered index as if matching rows were contiguous.
+4. Omitting the repeated inner scan in nested-loop joins.
+5. Assuming hash join always fits in memory.
+6. Comparing plans with different cache or output-write assumptions.
+
+## Exam answer structure
+
+Define the relation/page/buffer variables; write the relevant cost formula; substitute values with units; show intermediate run or block counts; compare orientations or algorithms; state excluded costs and assumptions.
+
+## Recap
+
+Selection cost depends on physical layout and access path. External sorting repeatedly reads and writes pages. Join costs depend on algorithm, input sizes, buffer capacity, ordering and indexes. Always show the formula and assumptions before calculating.
