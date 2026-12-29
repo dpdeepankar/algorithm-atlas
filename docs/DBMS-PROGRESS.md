@@ -328,3 +328,10 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Red-team review found the Q1(f) candidate-key answer omitted valid keys. For R(A,B,C,D,E), F={A→BC, C→D, D→E, E→A}, closure calculations show A+, C+, D+ and E+ each contain all attributes; therefore the complete candidate-key set is {A, C, D, E}. B+={B}.
 - Corrected the worked answer in `content/courses/dbms/practice-papers/paper-02.json` on the active Paper 2 branch in commit `d977baf4a0016d697225394664a8622b9cd9eb64`.
 - This is a content-correctness fix, not a test adjustment. Exact-head CI must validate the corrected commit before merge.
+
+
+### Paper 2 — exact-head CI diagnosis and corrective changes (29 December 2026)
+- Initial corrected-paper head `a8e70f74b1f36c206a45ac0ed20fc7fdff5582bb` ran CI #665 (`52549082033`); lint, typecheck, unit tests and production build passed, while Playwright reported two failures.
+- Failure 1: Paper 1's navigation test used a non-exact accessible-name locator which matched both Paper 1 and Paper 2 links after catalogue expansion. Corrected the locator to `exact: true`; retained the coverage.
+- Failure 2: Paper 2's mobile route had document scroll width 455px at a 390px viewport. Added scoped DBMS assessment width/min-width/box-sizing and long-content wrapping constraints; the 390px overflow assertion remains unchanged.
+- Fix commits: `fca263d25e3a64961fd81a61021a9a4b728b23b9` (responsive containment), `6cd4f8d0e146be1b55137d369d5b1cde64ed8193` (unambiguous Paper 1 route test). Re-run exact-head CI required; no merge until all gates pass.
