@@ -1,0 +1,67 @@
+# Database Security, Access Control, Audit Trails and Integrity
+
+## Security protects data and the operations around it
+Database security combines identity, authorization, accountability and integrity controls. A secure database is not simply one with a password. It must limit what each principal can do, protect sensitive data, record important actions and preserve constraints.
+
+## 1. Security levels and control layers
+Security can be considered at several layers:
+- **Infrastructure:** host hardening, network boundaries, storage encryption and patching.
+- **Database instance:** authentication, administrative roles, configuration and service accounts.
+- **Database/schema:** ownership, schema privileges and object permissions.
+- **Object/row/column:** table, view, procedure, row-level or column-level access where supported.
+- **Application:** end-user identity propagation, parameterised SQL and business authorization.
+
+These layers complement one another. Network reachability is not authorization, and application checks should not be the only barrier protecting high-impact data.
+
+## 2. Authentication and authorization
+Authentication establishes who or what is connecting. Authorization determines which actions that identity may perform. A principal may be a user, group, role, service account or application identity.
+
+Use role-based access control where roles collect permissions for job functions. Grant the minimum required privileges, separate administrative duties, avoid shared human accounts and review access periodically. Prefer short-lived credentials or managed identities when supported.
+
+## 3. SQL privileges and least privilege
+Typical privilege categories include:
+- system privileges, such as creating or managing database objects;
+- object privileges, such as SELECT, INSERT, UPDATE and DELETE;
+- execution rights for stored procedures;
+- ownership and role membership.
+
+A view or stored procedure can expose a controlled interface without granting direct access to underlying tables. Definer-rights execution can be useful but must be narrowly scoped because it may execute with privileges greater than the caller's. Exact SQL syntax and privilege semantics vary by product.
+
+## 4. Auditing and audit trails
+An audit trail records security-relevant events: authentication outcomes, privilege changes, schema changes, access to sensitive objects and selected data modifications. Useful records include principal, action, object, timestamp, outcome, source context and correlation identifier.
+
+Protect audit logs from alteration by the same identities being audited. Restrict read access, define retention, synchronise clocks, monitor pipeline failures and send high-value events to a separately controlled destination. Audit collection itself must be tested for completeness and performance impact.
+
+## 5. Security and integrity are related but different
+**Integrity constraints** preserve valid data states: primary keys, foreign keys, checks, uniqueness and transaction invariants. **Security controls** determine who may read or change data. A user can be authorized to issue an UPDATE that still violates a CHECK constraint; conversely, a valid update may be unauthorized.
+
+Use both. Constraints enforce data correctness even when multiple applications access the database. Authorization limits which principals can attempt operations.
+
+## 6. Common attack and failure paths
+- SQL injection from concatenated untrusted input;
+- excessive privileges and credential reuse;
+- exposed backups or unencrypted exports;
+- insecure definer-rights routines;
+- unreviewed service-account access;
+- audit logs writable or deletable by the audited administrator;
+- sensitive values copied into application logs;
+- missing revocation when an identity or service is retired.
+
+Mitigate with parameter binding, allow-listed identifiers, least privilege, secret rotation, encryption, separation of duties, tested revocation and protected audit storage.
+
+## 7. Recovery and security together
+Backups, logs and replicas contain sensitive data. Encrypt them, control restore permissions and audit recovery operations. A restored database must reapply access controls and secrets safely; do not restore production credentials into an untrusted test environment. Recovery tests should validate both data integrity and security posture.
+
+## Common mistakes
+1. Confusing authentication with authorization.
+2. Treating a role name as proof that its privileges are minimal.
+3. Assuming constraints replace access control or vice versa.
+4. Storing audit trails where the audited identity can silently rewrite them.
+5. Forgetting that backups and archived logs are sensitive data stores.
+6. Granting broad definer rights to make an application error disappear.
+
+## Exam answer structure
+Define database security; distinguish authentication and authorization; explain privilege levels and least privilege; describe audit trails; contrast security with integrity; finish with practical controls and recovery considerations.
+
+## Recap
+Security answers “who may do what?” Integrity answers “which data states are valid?” Auditing answers “what happened?” Strong database operations need all three, plus recoverable and protected backups.

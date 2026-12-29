@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed.",
   "units": [
     {
       "unit": 1,
@@ -1888,6 +1888,190 @@
             "Always verify transaction syntax and isolation behaviour for the target DBMS."
           ],
           "sourceRefs": []
+        }
+      ]
+    },
+    {
+      "unit": 11,
+      "title": "Database Recovery and Security",
+      "questions": [
+        {
+          "id": "dbms-u11-q01",
+          "topic": "Failure models and recovery guarantees",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A database server loses power after acknowledging one transaction's COMMIT while another transaction is halfway through updating two rows. Classify the failure and explain how atomicity and durability guide recovery.",
+          "answerSummary": "The event is a system crash. Recovery must preserve the acknowledged committed transaction under its durability contract and remove the incomplete transaction's effects to preserve atomicity. WAL and durable commit records support this outcome.",
+          "solutionSteps": [
+            "Classify power loss as a system crash; volatile buffer-pool contents are lost while intact persistent storage remains available.",
+            "Identify the transaction whose COMMIT was acknowledged and verify the configured durability contract and durable commit record.",
+            "Redo committed updates if their data pages do not yet contain the logged changes.",
+            "Identify the transaction without a durable commit record as incomplete.",
+            "Undo its effects if any reached persistent data pages, using the recovery log.",
+            "Validate constraints and database consistency before reopening service."
+          ],
+          "remediation": [
+            "Separate transaction failure, system crash and media failure.",
+            "A committed change need not already be present in its final data page if the log is durable."
+          ],
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
+        },
+        {
+          "id": "dbms-u11-q02",
+          "topic": "Write-ahead logging",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "State the two central write-ahead logging rules. Explain why a modified data page must not reach disk before its required log records are durable, and why commit acknowledgement requires a durable commit record.",
+          "answerSummary": "WAL requires log records for a page update to be durable before the modified page is written, and requires the commit record plus preceding required log records to be durable before commit acknowledgement. This enables redo and undo after a crash.",
+          "solutionSteps": [
+            "A log record captures the update information required for recovery, commonly including before/after state or an operation description.",
+            "Before flushing a dirty data page, force the log through the page's required LSN to stable storage.",
+            "This prevents a data page from containing an update whose recovery description was lost in a crash.",
+            "Before acknowledging COMMIT, persist the transaction's commit record and all required earlier log records.",
+            "If a committed page write was lost, redo can reconstruct it from the durable log.",
+            "If an uncommitted page write reached disk, undo can remove it using the durable recovery information."
+          ],
+          "remediation": [
+            "Write the page rule and commit rule separately.",
+            "Explain the failure each rule prevents instead of memorising WAL as a slogan."
+          ],
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
+        },
+        {
+          "id": "dbms-u11-q03",
+          "topic": "Undo and redo recovery",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "T1 changes A from 100 to 80 and commits. T2 changes B from 60 to 50 but has not committed when a crash occurs. Explain the recovery actions if neither updated data page is guaranteed to have been flushed.",
+          "answerSummary": "T1 is a committed transaction and its update must be present after recovery, so redo it if needed. T2 is incomplete and its update must not survive, so undo it if it reached a data page. The log and page state determine whether each action is necessary.",
+          "solutionSteps": [
+            "Identify T1's update record and durable commit record in the log.",
+            "Treat T1 as committed; compare the page state/LSN and redo the update if the page does not reflect it.",
+            "Identify T2's update record and absence of a commit record at the crash boundary.",
+            "Treat T2 as a loser/incomplete transaction under the assumed protocol.",
+            "Undo T2's update if it was applied to a persistent page; if it never reached storage, no page reversal is needed.",
+            "Complete recovery and verify A is 80 while B remains 60."
+          ],
+          "remediation": [
+            "Committed status and page-flush status are separate questions.",
+            "Do not blindly redo or undo every record; use transaction state and page metadata."
+          ],
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
+        },
+        {
+          "id": "dbms-u11-q04",
+          "topic": "ARIES phases and compensation log records",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Describe the analysis, redo and undo phases of ARIES-style recovery. What is a compensation log record, and why is it redo-only?",
+          "answerSummary": "Analysis reconstructs active transactions and dirty pages; redo repeats history from a recovery point; undo rolls back loser transactions. A CLR records an undo action and is redo-only so a second crash during recovery can repeat the compensation without undoing it again.",
+          "solutionSteps": [
+            "Analysis starts from checkpoint information and reconstructs transaction-table and dirty-page state.",
+            "Redo scans from the appropriate recovery point and repeats logged history where pageLSN shows the page is behind.",
+            "Redo restores the state needed for correct recovery, including effects that may later be undone.",
+            "Undo processes loser transactions in the algorithm's required order and reverses their updates.",
+            "Each compensation action is recorded as a CLR describing the action already performed.",
+            "A CLR is redo-only: after another crash its compensation is repeated, not itself undone, making recovery restartable."
+          ],
+          "remediation": [
+            "Keep the three phases distinct and in order.",
+            "A CLR records progress in undo; it is not an ordinary user transaction update."
+          ],
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
+        },
+        {
+          "id": "dbms-u11-q05",
+          "topic": "Checkpoints and fuzzy checkpointing",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "Explain the purpose of a checkpoint and distinguish a fuzzy checkpoint from a quiescent checkpoint. Why is a checkpoint not equivalent to a backup?",
+          "answerSummary": "A checkpoint records recovery-relevant state and bounds restart work. A fuzzy checkpoint captures state while transactions continue, whereas a quiescent checkpoint may pause activity and flush state. A checkpoint does not provide an independent historical copy for media recovery.",
+          "solutionSteps": [
+            "A checkpoint records metadata such as active transactions and dirty pages so recovery can begin from a bounded point.",
+            "A quiescent checkpoint may pause updates and flush required state, simplifying restart at the cost of a pause.",
+            "A fuzzy checkpoint records a consistent recovery view while normal work continues.",
+            "Dirty pages may remain unflushed after a fuzzy checkpoint, so recovery may need log records from before or around it.",
+            "A backup is a separate copy of database contents used to recover from media loss or corruption.",
+            "Media recovery commonly restores a backup and applies archived logs; a checkpoint alone cannot replace lost storage."
+          ],
+          "remediation": [
+            "Checkpoint means restart optimisation, not historical copy.",
+            "Describe crash recovery and media recovery as different scenarios."
+          ],
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
+        },
+        {
+          "id": "dbms-u11-q06",
+          "topic": "Buffer management policies",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Define steal/no-steal and force/no-force buffer policies. Explain why a steal/no-force design requires both undo and redo capability.",
+          "answerSummary": "Steal permits uncommitted dirty pages to be written; no-steal forbids that. Force writes a transaction's pages at commit; no-force does not. With steal, uncommitted effects may need undo. With no-force, committed effects may need redo.",
+          "solutionSteps": [
+            "Steal allows the buffer manager to flush a dirty page even when the transaction that changed it has not committed.",
+            "No-steal prevents such an uncommitted page from reaching persistent data storage.",
+            "Force requires all pages modified by a transaction to be flushed at commit.",
+            "No-force allows commit after the required log is durable, without forcing every changed data page.",
+            "Under steal, a crash can leave uncommitted changes on disk, so recovery needs undo.",
+            "Under no-force, a committed update may be absent from a data page after crash, so recovery needs redo."
+          ],
+          "remediation": [
+            "Use a two-by-two table or separate definitions before deriving the consequence.",
+            "Undo corresponds to possible uncommitted page writes; redo corresponds to possible missing committed page writes."
+          ],
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
+        },
+        {
+          "id": "dbms-u11-q07",
+          "topic": "Backup, archive logs and RPO/RTO",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "An organisation reports that its nightly backup job succeeded, but it has never performed a restore test. Explain why recoverability is unproven and outline a media-recovery validation plan that addresses RPO and RTO.",
+          "answerSummary": "Backup-job success proves only that a job reported completion, not that data, keys, logs and procedures can restore a valid database. A tested plan restores a backup, applies continuous archived logs to a target point, validates integrity and measures elapsed recovery time and data-loss window.",
+          "solutionSteps": [
+            "Inventory full/incremental backups, retention, storage locations and encryption-key dependencies.",
+            "Verify archived/transaction log continuity from the selected backup through the required recovery point.",
+            "Restore into an isolated environment using documented credentials and key material.",
+            "Apply logs to the target timestamp or LSN and record the achieved recovery point.",
+            "Run database integrity checks and application-level validation against known invariants.",
+            "Measure elapsed restoration and validation time against RTO; measure the data gap against RPO.",
+            "Record failures, remediate the runbook and repeat the exercise on a schedule."
+          ],
+          "remediation": [
+            "A successful backup task is not the same as a successful restore.",
+            "RPO measures acceptable data loss; RTO measures restoration time."
+          ],
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
+        },
+        {
+          "id": "dbms-u11-q08",
+          "topic": "Security, access control, auditing and integrity",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A reporting analyst needs read-only access to customer summaries, while administrators must be accountable for privilege changes. Propose database controls and distinguish security from integrity.",
+          "answerSummary": "Grant a least-privilege role access to a restricted view rather than base tables, authenticate identities individually, separate administrative duties and audit privilege changes in protected storage. Security controls who can act; integrity constraints define valid data states.",
+          "solutionSteps": [
+            "Create or use an individual identity and map it to a narrowly scoped reporting role.",
+            "Expose only required columns/rows through a view or controlled routine, and grant SELECT on that interface rather than broad table access.",
+            "Avoid shared accounts; periodically review role membership and revoke access when no longer needed.",
+            "Separate routine administration from security-audit review and restrict who can alter audit configuration or records.",
+            "Record principal, action, object, timestamp, outcome and source context for privilege changes.",
+            "Protect audit events in a separately controlled destination with retention and integrity monitoring.",
+            "Enforce primary/foreign keys, CHECK constraints and transaction invariants independently of authorization."
+          ],
+          "remediation": [
+            "Authentication proves identity; authorization grants actions.",
+            "Integrity constraints do not replace access controls, and access controls do not guarantee valid data."
+          ],
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
         }
       ]
     }

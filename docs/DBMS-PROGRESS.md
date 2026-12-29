@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–9 are published and Unit 10 is in exact-head validation.
+**Status:** In progress; Units 1–10 are published and Unit 11 is in development.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 9 published; Unit 10 in release validation | In progress |
-| Lessons | 77 | 43 published; Unit 10 has 7 release-candidate lessons | In progress |
-| Unit-wise questions | At least 128 | 72 published; Unit 10 has 8 release-candidate questions | In progress |
+| Official units | 16 | 10 published; Unit 11 in development | In progress |
+| Lessons | 77 | 50 published; Unit 11 has 4 release-candidate lessons | In progress |
+| Unit-wise questions | At least 128 | 80 published; Unit 11 has 8 release-candidate questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -149,8 +149,16 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Main inventory verified: 9 modules, 43 published lessons and 72 worked questions.
 - Unit 9 includes seven advanced-SQL topics? No: Unit 9 includes four lessons and eight curriculum-practice questions. Questions have no PYQ provenance.
 
-### Unit 10 — in development
-- Branch: feat/dbms-unit-10-transactions, based on verified main SHA 773bf875c5f567a98fc4c6a1f93c605c02edd723.
-- Seven lessons planned at sequences 44–50: ACID/state; schedules/anomalies; serializability; locks/2PL; deadlocks; OCC/timestamp ordering; MVCC/isolation/SQL control.
+### Unit 10 — merged and verified
+- PR #153 merged by squash on 29 December 2026.
+- Exact validated PR head: b2ed7255aaa5194e5b7fd7e8a840046cbd2cf322.
+- Exact-head pull_request workflow run #638 passed lint, typecheck, unit tests, production build and Playwright E2E before merge.
+- Merge commit and verified main SHA: 97bed62c2df30af6aea03bbb38f25da971ed2947.
+- Published inventory after merge: 10 modules, 50 published lessons and 80 worked questions.
+- Unit 10 contains seven lessons and eight original curriculum-practice questions; no unsupported PYQ provenance.
+
+### Unit 11 — in development
+- Branch: feat/dbms-unit-11-recovery-security, based on verified main SHA 97bed62c2df30af6aea03bbb38f25da971ed2947.
+- Four lessons at sequences 51–54 cover failure models/WAL; log-based undo/redo and concurrent recovery; checkpoints/buffer management/media recovery; security/access control/audit trails/integrity.
 - Eight original curriculum-practice questions with worked solutions and remediation; no PYQ provenance claimed.
 - Exact-head validation and merge are pending.

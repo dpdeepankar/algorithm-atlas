@@ -1,0 +1,60 @@
+# Checkpoints, Buffer Management and Recovery Walkthroughs
+
+## Why checkpoints matter
+A checkpoint records recovery-relevant state so restart does not need to begin scanning an arbitrarily old log. A checkpoint is not necessarily a moment when every dirty page has been written. Modern fuzzy checkpoints allow normal transactions and page writes to continue while checkpoint metadata is captured.
+
+## 1. Buffer management vocabulary
+- **Buffer pool:** memory frames holding database pages.
+- **Dirty page:** a page modified in memory but not yet persisted to its data file.
+- **Page flush:** writing a buffer frame to persistent storage.
+- **Steal policy:** a dirty page belonging to an uncommitted transaction may be written.
+- **No-steal policy:** such a page is not written before commit.
+- **Force policy:** all pages changed by a transaction are forced to storage at commit.
+- **No-force policy:** commit does not require every changed data page to be written.
+
+Steal/no-force is common because it improves buffer utilisation and avoids forcing many random page writes at every commit. It requires recovery to support undo and redo.
+
+## 2. Checkpoint forms
+A **quiescent checkpoint** may pause updates and flush state, simplifying recovery but creating a pause. A **fuzzy checkpoint** captures active transactions and dirty-page information while work continues. The checkpoint record gives recovery a bounded starting point, but the DBMS may still need earlier log records for transactions or dirty pages that were active at the checkpoint.
+
+Never assume “checkpoint completed” means “all data is fully flushed” unless the product's documentation explicitly guarantees that.
+
+## 3. Recovery walkthrough
+Consider:
+- T1 updates page P and commits.
+- T2 updates page Q but remains active.
+- A checkpoint records T2 and the dirty-page table containing P and Q.
+- T1's page P may or may not have been flushed.
+- The server crashes.
+
+A recovery algorithm uses the checkpoint plus subsequent log records to identify relevant transactions and pages. It redoes history where a page may be behind, then undoes transactions that did not commit. The pageLSN check avoids repeating an update already represented on the page.
+
+## 4. Checkpoint frequency trade-offs
+Frequent checkpoints can reduce restart work but add I/O and CPU overhead. Infrequent checkpoints reduce foreground overhead but may increase recovery time and log retention. Tune using observed log generation rate, checkpoint duration, dirty-page pressure, restart objectives and product metrics, not a single universal interval.
+
+## 5. Backup and media recovery
+A checkpoint is not a backup. For media recovery, restore a valid full or incremental backup and apply archived/transaction logs to the required recovery point. Point-in-time recovery depends on backup consistency, log continuity, retention and correct time/LSN selection.
+
+A recovery plan should include:
+1. backup inventory and retention;
+2. log/archive continuity checks;
+3. encryption-key and credential availability;
+4. restore into an isolated environment;
+5. integrity checks and application validation;
+6. measured RTO/RPO evidence.
+
+## 6. Operational failure modes
+A backup job reporting success does not prove recoverability. Missing log segments, expired encryption keys, inconsistent snapshots, inaccessible object storage or untested runbooks can make a restore impossible. Monitor backup age, log gaps, restore-test outcomes, storage capacity and recovery duration.
+
+## Common mistakes
+1. Equating a checkpoint with a backup.
+2. Assuming fuzzy checkpoints flush all dirty pages.
+3. Ignoring the implications of steal/no-force buffer policies.
+4. Choosing checkpoint frequency without measuring restart and write overhead.
+5. Claiming RPO/RTO compliance from backup-job status alone.
+
+## Exam answer structure
+Define checkpoint and buffer pool; explain dirty pages and steal/no-force; compare quiescent and fuzzy checkpoints; work through crash recovery; distinguish checkpoint from backup and outline media recovery.
+
+## Recap
+Checkpoints bound recovery work, while buffer policies determine which updates may reach disk before commit. Backups and archived logs solve media recovery, a different problem from ordinary crash restart.
