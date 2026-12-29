@@ -51,7 +51,7 @@ describe("DBMS Unit 6 higher normal forms", () => {
 
   it("provides eight complete Unit 6 questions with honest curriculum provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 6);
-    expect(unit?.questions).toHaveLength(9);
+    expect(unit?.questions).toHaveLength(8);
     const ids = unit?.questions.map((question) => question.id) ?? [];
     expect(new Set(ids).size).toBe(8);
     for (const question of unit?.questions ?? []) {
