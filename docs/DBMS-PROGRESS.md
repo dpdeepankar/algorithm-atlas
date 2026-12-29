@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–14 are published and Unit 15 is in development.
+**Status:** In progress; Units 1–14 are published and Unit 15 is integrated on the release-candidate branch pending exact-head validation.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 14 published; Unit 15 in development | In progress |
-| Lessons | 77 | 67 published; Unit 15 has 3 unregistered draft lessons | In progress |
-| Unit-wise questions | At least 128 | 112 published; Unit 15 question bank pending | In progress |
+| Official units | 16 | 14 published; Unit 15 release candidate | In progress |
+| Lessons | 77 | 67 published; 4 Unit 15 lessons integrated on the release-candidate branch | In progress |
+| Unit-wise questions | At least 128 | 112 published; 8 Unit 15 curriculum-practice questions integrated on the release-candidate branch | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -221,3 +221,13 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - No Unit 15 PR opened yet; one active development branch only. The branch is five commits ahead of main and zero behind after the third lesson and this ledger update. No CI claimed for the draft commits.
 
 - Fourth substantial unregistered Unit 15 lesson committed: **Key-Value and Document Databases: Access Patterns, Data Shape and Safe Updates**. Covers exact-key access, document structure, conditional/CAS updates, embedding versus referencing, compound indexes, schema-version migration, TTL caveats, hot keys, idempotent retries and failure modes. Lesson commit: adde73bf3d494d8618bb935394ce4c49891903e0. It remains unregistered and unpublished pending the complete Unit 15 milestone.
+
+
+### Unit 15 — release candidate, exact-head validation pending
+- Four complete lessons at sequences 68–71 cover NoSQL families and CAP/consistency; relational versus NoSQL trade-offs; wide-column and graph modelling; key-value and document access, conditional writes, indexes, schema evolution and TTL.
+- Eight original curriculum-practice questions include worked solutions and remediation. Topics cover family selection, compare-and-set/lost updates, embedding/referencing, partition sizing, compound indexes, schema migration, TTL/security and workload-led hybrid design. All use origin `curriculum-practice` and empty sourceRefs; no PYQ provenance is claimed.
+- Dedicated `apps/web/lib/dbms-unit-15.test.ts` validates lesson sequencing/prerequisites, topic coverage, question completeness and institution-neutrality.
+- Historical DBMS regression tests were updated to expect 15 registered modules and 71 published lessons; Unit 14 test also updated. This avoids stale fixed-count assertions after adding Unit 15.
+- Implementation record: `docs/DBMS-UNIT-15-IMPLEMENTATION.md`.
+- Latest observed branch comparison: 21 commits ahead of main, zero behind; changed files are DBMS Unit 15 lessons, manifest, question bank, tests and progress/implementation docs only.
+- Exact latest head SHA and workflow run must be fetched after PR creation. No CI pass is claimed yet.
