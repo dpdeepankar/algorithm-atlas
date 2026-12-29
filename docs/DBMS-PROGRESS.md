@@ -21,7 +21,7 @@
 | Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
-| Full timed practice papers | 3 | 0 | Not started |
+| Full timed practice papers | 3 | 1 implemented on active PR branch; 0 merged | In progress |
 | DBMS practical sessions | 10 | 0 | Not started |
 | Final audit | 1 | 0 | Not started |
 
@@ -288,3 +288,15 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Four block assessments, eight questions each, 150 minutes each. All 16 units are represented and every selected question resolves to the corresponding official block. Mark totals are derived from source questions.
 - All 32 selected items are original curriculum practice; no PYQ provenance is claimed. Responses remain local to the browser tab.
 - No post-merge push workflow run was returned.
+
+
+### Full practice paper 1 — implementation in progress
+- Branch: `feat/dbms-full-practice-paper-01`, based on verified main SHA `b2da653a0a5618b37f3eb14811680e12a43f1f6f`.
+- Added an original 180-minute, 100-mark practice paper. Q1 is compulsory for 40 marks; candidates select any three of Q2–Q5, each worth 20 marks.
+- Twenty-four sub-questions have worked answers and item-level marking points. Overall marking guidance addresses equivalent SQL/algebra, method marks, diagrams and optional-question selection.
+- Topics span architecture/data independence, relational and ER design, relational algebra, SQL/NULL/grouping, FDs/normalisation, serializability/ACID, WAL/recovery/indexes, query cost, distributed DBMS and model selection.
+- Added timed local-only attempt UI, optional-question selection enforcement, answer reveal after submission/timeout, catalogue route and course landing-page link.
+- Added Vitest paper-format/content/provenance checks and Playwright navigation/selection/submission/mobile checks.
+- All content is labelled original curriculum practice; no authentic PYQ provenance is claimed.
+- Implementation record: `docs/DBMS-PRACTICE-PAPER-01-IMPLEMENTATION.md`.
+- Exact-head CI, review and merge remain pending. Papers 2 and 3 remain outstanding; this milestone does not satisfy the three-paper requirement.

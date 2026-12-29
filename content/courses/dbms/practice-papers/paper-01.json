@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "id": "dbms-practice-paper-01",
+  "courseId": "dbms",
+  "title": "Full Practice Paper 1",
+  "origin": "generated-curriculum-practice",
+  "authenticity": "This is an original generated practice paper. It is not an authentic past paper and carries no official-paper provenance.",
+  "durationMinutes": 180,
+  "totalMarks": 100,
+  "instructions": [
+    "Time allowed: 3 hours. Maximum marks: 100.",
+    "Question 1 is compulsory and carries 40 marks. Answer all eight parts.",
+    "Answer any three of Questions 2–5. Each carries 20 marks. If more than three are attempted, only the first three answers in question-number order are considered for this practice rubric.",
+    "Show intermediate reasoning, assumptions, diagrams, relational algebra and SQL where requested. State the SQL dialect if you rely on dialect-specific syntax.",
+    "Attempt the paper before opening the worked solutions. This self-study paper does not store answers or calculate a readiness estimate."
+  ],
+  "sections": [
+    {
+      "id": "q1",
+      "number": 1,
+      "title": "Compulsory short and structured questions",
+      "compulsory": true,
+      "marks": 40,
+      "parts": [
+        {
+          "id": "q1a",
+          "marks": 5,
+          "topic": "Three-schema architecture and data independence",
+          "prompt": "A library application displays a member's name and current loan count. The database also stores addresses, loan history, fine calculations and physical indexes. Identify the external, conceptual and internal levels. Explain one physical data-independence change that should not require an application change.",
+          "answer": "The displayed member name and loan count form an external view. The complete logical library schema, including members, loans, fines and constraints, is the conceptual level. Files, pages, record layouts and indexes are internal. Adding or rebuilding an index is a physical change; if mappings and the logical schema remain stable, application SQL need not change.",
+          "marking": [
+            "1 mark: correct external view",
+            "1 mark: correct conceptual schema",
+            "1 mark: correct internal representation",
+            "1 mark: index or storage change identified as physical",
+            "1 mark: explains why higher-level schema/application remains unchanged"
+          ]
+        },
+        {
+          "id": "q1b",
+          "marks": 5,
+          "topic": "Relational keys and integrity",
+          "prompt": "For ENROLMENT(StudentId, CourseId, StudentName, CourseTitle, Grade), assume each student can enrol in a course once, StudentId determines StudentName and CourseId determines CourseTitle. Identify a candidate key and suitable primary, foreign and entity-integrity constraints. State one limitation of the assumptions.",
+          "answer": "The candidate key is (StudentId, CourseId), because the pair identifies an enrolment while neither attribute alone identifies a row. It can be the primary key and both columns must be NOT NULL. StudentId should reference STUDENT(StudentId), and CourseId should reference COURSE(CourseId). The stated dependencies assume each student and course has one name/title; temporal changes or multiple course offerings may require additional identifiers and history.",
+          "marking": [
+            "1 mark: composite candidate key",
+            "1 mark: explains minimality/uniqueness",
+            "1 mark: primary key and NOT NULL",
+            "1 mark: both foreign-key relationships",
+            "1 mark: identifies a modelling assumption/limitation"
+          ]
+        },
+        {
+          "id": "q1c",
+          "marks": 5,
+          "topic": "ER modelling",
+          "prompt": "A department employs many lecturers. Each course is owned by exactly one department, and a lecturer may teach several course offerings. Each offering is for one course and one term. Describe entities, key relationships, cardinalities and an associative entity needed to record which lecturer teaches which offering.",
+          "answer": "Use DEPARTMENT, LECTURER, COURSE, TERM and OFFERING. Department-to-course is 1:N if each course has one owner. Course-to-offering is 1:N, and term-to-offering is 1:N. LECTURER-to-OFFERING is M:N, resolved by TEACHING(LecturerId, OfferingId, role or allocation) with a composite key or a surrogate key plus a uniqueness constraint. The exact department-to-lecturer relationship should be stated only if the scenario requires it.",
+          "marking": [
+            "1 mark: entities and identifiers",
+            "1 mark: department/course cardinality",
+            "1 mark: course/term offering cardinalities",
+            "1 mark: lecturer/offering M:N",
+            "1 mark: associative entity and key"
+          ]
+        },
+        {
+          "id": "q1d",
+          "marks": 5,
+          "topic": "Relational algebra",
+          "prompt": "Given STUDENT(Sid, Name, City) and ENROLMENT(Sid, Cid, Grade), write relational algebra to find names of students from 'Pune' who have an enrolment in course 'DB201'. Explain the selection, join and projection order.",
+          "answer": "Let P = σ City='Pune' (STUDENT) and E = σ Cid='DB201' (ENROLMENT). The result is π Name (P ⋈ P.Sid=E.Sid E). Selections can be pushed before the join to reduce intermediate rows. Projection may retain Sid until after the join, then output Name.",
+          "marking": [
+            "1 mark: Pune selection",
+            "1 mark: DB201 selection",
+            "1 mark: correct join predicate",
+            "1 mark: final Name projection",
+            "1 mark: explains safe early filtering and retained join key"
+          ]
+        },
+        {
+          "id": "q1e",
+          "marks": 5,
+          "topic": "SQL grouping and NULL",
+          "prompt": "Write SQL to return each department's number of employees, including departments with zero employees. Assume DEPARTMENT(DeptId, DeptName) and EMPLOYEE(EmpId, DeptId, Salary). Explain why COUNT(*) is not the correct count expression for this outer-join query.",
+          "answer": "SELECT d.DeptId, d.DeptName, COUNT(e.EmpId) AS employee_count FROM DEPARTMENT d LEFT JOIN EMPLOYEE e ON e.DeptId = d.DeptId GROUP BY d.DeptId, d.DeptName; COUNT(e.EmpId) ignores the NULL-extended row for a department with no employees. COUNT(*) would count that joined row and incorrectly report one.",
+          "marking": [
+            "2 marks: correct LEFT JOIN and predicate",
+            "1 mark: grouping by department identity/name",
+            "1 mark: COUNT(e.EmpId)",
+            "1 mark: explains NULL-extended row and COUNT(*)"
+          ]
+        },
+        {
+          "id": "q1f",
+          "marks": 5,
+          "topic": "Functional dependencies and normalisation",
+          "prompt": "For R(A, B, C, D) with FDs A→B, B→C and A→D, find A's closure, identify a candidate key and state the highest normal form with reasoning. Assume attributes are atomic.",
+          "answer": "A+ = {A, B, C, D}: start with A, add B using A→B, add C using B→C and add D using A→D. A determines every attribute, and no proper subset of the single attribute A can be a key, so A is a candidate key. Since the only candidate key is A, the prime attribute set is {A}. B→C has a non-superkey determinant B and non-prime dependent C, violating 3NF and BCNF. With a single-attribute candidate key there can be no partial dependency on a proper subset of the key, so the relation is in 2NF but not 3NF.",
+          "marking": [
+            "2 marks: correct closure derivation",
+            "1 mark: candidate key and minimality",
+            "1 mark: B→C violates 3NF/BCNF",
+            "1 mark: 2NF conclusion"
+          ]
+        },
+        {
+          "id": "q1g",
+          "marks": 5,
+          "topic": "ACID and serializability",
+          "prompt": "Two transactions transfer money between accounts. Explain atomicity and isolation using a failure between debit and credit, and describe how a precedence graph is used to test conflict serializability.",
+          "answer": "Atomicity ensures the debit and credit commit together or neither remains. Isolation prevents concurrent operations from exposing an invalid intermediate state or producing conflicting results. For conflict serializability, create one node per transaction and add a directed edge Ti→Tj when an operation of Ti precedes and conflicts with an operation of Tj on the same item. A cycle means the schedule is not conflict-serializable; an acyclic graph gives a topological serial order.",
+          "marking": [
+            "1 mark: atomicity",
+            "1 mark: isolation",
+            "1 mark: conflicting operations and same item",
+            "1 mark: graph edge direction",
+            "1 mark: cycle/acyclic interpretation"
+          ]
+        },
+        {
+          "id": "q1h",
+          "marks": 5,
+          "topic": "Recovery and indexing",
+          "prompt": "Explain write-ahead logging and why a B+ tree is useful for range queries. State one operational cost or limitation of each.",
+          "answer": "Write-ahead logging requires the relevant log record to reach stable storage before the corresponding dirty data page is written; commit durability also requires the commit record to be made durable. Recovery uses log records to redo or undo work according to the recovery protocol. A B+ tree keeps search keys ordered and links leaf pages, supporting logarithmic search followed by efficient sequential range traversal. Logging adds write and storage overhead; B+ trees require page splits/merges and maintenance on updates.",
+          "marking": [
+            "1 mark: WAL ordering rule",
+            "1 mark: recovery/commit durability explanation",
+            "1 mark: ordered B+ tree and linked leaves",
+            "1 mark: range-query benefit",
+            "1 mark: one valid cost/limitation for each concept"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "title": "Relational design and normalisation",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q2a",
+          "marks": 4,
+          "topic": "Functional dependencies and keys",
+          "prompt": "For R(A,B,C,D,E), F={A→BC, C→D, BD→E, E→A}, compute A+, identify candidate keys and justify whether any single attribute is a candidate key.",
+          "answer": "A+ = {A, B, C, D, E}: A→BC adds B,C; C→D adds D; BD→E adds E. E+ is all attributes because E→A and A→BC, then C→D. BC+ adds D, then BD→E, so BC is a key. BD+ adds E, then A, then B,C,D, so BD is a key. Candidate keys are A, E, BC and BD; each is minimal. No proper subset of any listed key determines all attributes.",
+          "marking": [
+            "1 mark: correct A+ derivation",
+            "1 mark: correct E+ derivation",
+            "1 mark: derives BC+ and identifies BC as a key",
+            "1 mark: derives BD+ and identifies BD as a key",
+            "1 mark: candidate-key minimality"
+          ]
+        },
+        {
+          "id": "q2b",
+          "marks": 6,
+          "topic": "Normalisation and anomalies",
+          "prompt": "A relation ORDER_LINE(OrderId, ProductId, OrderDate, ProductName, Quantity) has key (OrderId, ProductId), with OrderId→OrderDate and ProductId→ProductName. Identify the normal form violation, explain insertion/update/deletion anomalies and decompose the relation into 2NF relations with keys.",
+          "answer": "OrderDate depends on only OrderId, and ProductName depends on only ProductId. Both are partial dependencies on proper subsets of the composite key, violating 2NF (assuming atomic attributes and 1NF). Decompose into ORDER(OrderId PK, OrderDate), PRODUCT(ProductId PK, ProductName), and ORDER_LINE(OrderId FK, ProductId FK, Quantity, PK(OrderId,ProductId)). This removes duplicated order/product facts from line rows. It prevents update anomalies where a product name is changed inconsistently, insertion anomalies requiring a fake order line to store a product, and deletion anomalies where deleting the last line loses product facts.",
+          "marking": [
+            "2 marks: both partial dependencies and 2NF violation",
+            "1 mark: valid three-relation decomposition",
+            "1 mark: keys and foreign keys",
+            "2 marks: correct anomaly explanations"
+          ]
+        },
+        {
+          "id": "q2c",
+          "marks": 5,
+          "topic": "Lossless join and dependency preservation",
+          "prompt": "Explain the difference between a lossless-join decomposition and dependency preservation. For the decomposition above, explain why retaining OrderId and ProductId in ORDER_LINE allows the original line facts to be reconstructed by joins.",
+          "answer": "Lossless join means joining decomposed relations on their common attributes reconstructs exactly the original relation, without spurious tuples or loss of tuples. Dependency preservation means constraints can be checked on individual decomposed relations without joining them. ORDER_LINE retains both foreign keys and Quantity; joining it to ORDER on OrderId and PRODUCT on ProductId restores OrderDate and ProductName for each original line. This reconstruction assumes referential integrity and the declared key constraints. The two properties are distinct; a decomposition can be lossless without preserving every FD locally.",
+          "marking": [
+            "2 marks: lossless definition",
+            "1 mark: dependency-preservation definition",
+            "1 mark: correct reconstruction joins",
+            "1 mark: distinguishes the properties and states assumptions"
+          ]
+        },
+        {
+          "id": "q2d",
+          "marks": 5,
+          "topic": "BCNF reasoning",
+          "prompt": "A relation R(Student, Course, Instructor) has FDs (Student,Course)→Instructor and Course→Instructor. Identify candidate keys and determine whether R is in BCNF. Give a lossless BCNF decomposition and discuss what happens to dependency preservation.",
+          "answer": "The candidate key is (Student,Course), because it determines Instructor and neither Student nor Course alone determines all attributes under the given FDs. Course→Instructor violates BCNF because Course is not a superkey. Decompose into COURSE_INSTRUCTOR(Course,Instructor) and STUDENT_COURSE(Student,Course). The common attribute Course determines the first component, so the binary decomposition is lossless. The original composite FD is represented by the second relation only if Instructor is obtained through the join; therefore dependency preservation of the full FD set must be checked rather than assumed. The given Course→Instructor is preserved in COURSE_INSTRUCTOR.",
+          "marking": [
+            "1 mark: candidate key",
+            "1 mark: BCNF violation",
+            "1 mark: correct decomposition",
+            "1 mark: lossless-join reason",
+            "1 mark: nuanced dependency-preservation discussion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "title": "Relational algebra and SQL",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q3a",
+          "marks": 5,
+          "topic": "Relational algebra",
+          "prompt": "Given CUSTOMER(Cid, Name, City), ORDERS(Oid, Cid, OrderDate) and ORDER_ITEM(Oid, Pid, Qty), write relational algebra to find names of customers in 'Pune' who ordered product 'P9'. Use selections and joins explicitly.",
+          "answer": "C1=σ City='Pune'(CUSTOMER); I1=σ Pid='P9'(ORDER_ITEM); O1=I1 ⋈ I1.Oid=ORDERS.Oid ORDERS; R=π Name(C1 ⋈ C1.Cid=O1.Cid O1). Selections are pushed close to their base relations; join keys are retained until the final projection.",
+          "marking": [
+            "1 mark: customer selection",
+            "1 mark: product selection",
+            "2 marks: both correct joins",
+            "1 mark: final projection and valid intermediate attributes"
+          ]
+        },
+        {
+          "id": "q3b",
+          "marks": 5,
+          "topic": "SQL joins and aggregation",
+          "prompt": "Write SQL to show each customer and total quantity ordered, including customers with no orders. Return zero for customers without order items. Use CUSTOMER, ORDERS and ORDER_ITEM.",
+          "answer": "SELECT c.Cid, c.Name, COALESCE(SUM(oi.Qty),0) AS total_qty FROM CUSTOMER c LEFT JOIN ORDERS o ON o.Cid=c.Cid LEFT JOIN ORDER_ITEM oi ON oi.Oid=o.Oid GROUP BY c.Cid,c.Name; The left joins preserve customers with no matching orders/items; SUM ignores NULL and COALESCE supplies zero.",
+          "marking": [
+            "2 marks: correct chain of LEFT JOINs and predicates",
+            "1 mark: SUM(oi.Qty)",
+            "1 mark: GROUP BY customer key/name",
+            "1 mark: COALESCE and explanation"
+          ]
+        },
+        {
+          "id": "q3c",
+          "marks": 5,
+          "topic": "Correlated subquery",
+          "prompt": "Write SQL to list products whose price is greater than the average price of products in their own category. Assume PRODUCT(Pid, CategoryId, Price).",
+          "answer": "SELECT p.Pid, p.CategoryId, p.Price FROM PRODUCT p WHERE p.Price > (SELECT AVG(p2.Price) FROM PRODUCT p2 WHERE p2.CategoryId=p.CategoryId); The inner query is correlated through CategoryId and computes a category-specific average.",
+          "marking": [
+            "2 marks: correct correlated subquery and category predicate",
+            "1 mark: AVG over matching category",
+            "1 mark: outer price comparison",
+            "1 mark: explains correlation"
+          ]
+        },
+        {
+          "id": "q3d",
+          "marks": 5,
+          "topic": "NULL and grouping",
+          "prompt": "Explain the difference between WHERE and HAVING using an example that returns departments with at least five employees whose salary exceeds 50,000. State how NULL salary values affect the predicate.",
+          "answer": "SELECT DeptId, COUNT(*) AS n FROM EMPLOYEE WHERE Salary > 50000 GROUP BY DeptId HAVING COUNT(*) >= 5; WHERE filters rows before grouping, while HAVING filters groups after aggregation. A NULL salary makes Salary > 50000 unknown, so that row is excluded by WHERE. If departments with zero qualifying employees must also appear, start from DEPARTMENT and use a LEFT JOIN with the salary condition in the ON clause.",
+          "marking": [
+            "2 marks: valid SQL",
+            "1 mark: WHERE/HAVING distinction",
+            "1 mark: NULL three-valued logic",
+            "1 mark: awareness of zero-count outer-join alternative"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "title": "Transactions and concurrency control",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q4a",
+          "marks": 5,
+          "topic": "Conflict serializability",
+          "prompt": "Consider schedule S: r1(X), w1(X), r2(X), w2(X), r1(Y), w1(Y), r2(Y), w2(Y). Construct the precedence graph and determine whether S is conflict-serializable.",
+          "answer": "T1 precedes T2 on X: w1(X) before r2(X) and w2(X), giving T1→T2. T1 also precedes T2 on Y, giving the same edge. There is no T2→T1 edge. The graph is acyclic, so S is conflict-serializable with serial order T1 then T2.",
+          "marking": [
+            "2 marks: identifies conflicting cross-transaction operations",
+            "1 mark: edge T1→T2",
+            "1 mark: no reverse edge/cycle",
+            "1 mark: serial order conclusion"
+          ]
+        },
+        {
+          "id": "q4b",
+          "marks": 5,
+          "topic": "Two-phase locking and deadlocks",
+          "prompt": "Explain the growing and shrinking phases of strict two-phase locking. Give a two-transaction deadlock example and one detection or prevention technique.",
+          "answer": "In 2PL, a transaction acquires locks during the growing phase and releases locks during the shrinking phase; after the first unlock, it cannot acquire new locks. Strict 2PL holds exclusive locks until commit/abort (often shared locks too in rigorous 2PL). Deadlock: T1 holds X and waits for Y, while T2 holds Y and waits for X. A wait-for graph with a cycle detects deadlock; prevention can impose a global lock order or use timestamp-based wait-die/wound-wait.",
+          "marking": [
+            "2 marks: correct phases and no-reacquire rule",
+            "1 mark: strict lock retention",
+            "1 mark: valid circular-wait example",
+            "1 mark: detection/prevention method"
+          ]
+        },
+        {
+          "id": "q4c",
+          "marks": 5,
+          "topic": "Isolation and MVCC",
+          "prompt": "Explain how multi-version concurrency control can let a reader proceed while a writer updates a row. State one anomaly that may still be possible under snapshot isolation.",
+          "answer": "MVCC keeps versions with visibility metadata. A reader selects a version visible to its snapshot while a writer creates a new version, reducing read/write blocking. Snapshot isolation is not identical to serializability: write skew can occur when two transactions read overlapping predicates and update different rows based on the same snapshot, jointly violating a cross-row invariant.",
+          "marking": [
+            "2 marks: version/snapshot visibility explanation",
+            "1 mark: reader/writer concurrency benefit",
+            "1 mark: write skew or another valid SI anomaly",
+            "1 mark: explains why SI is not full serializability"
+          ]
+        },
+        {
+          "id": "q4d",
+          "marks": 5,
+          "topic": "Transaction properties",
+          "prompt": "A transfer transaction debits one account and credits another. Explain atomicity, consistency, isolation and durability using the invariant that the combined balance must remain unchanged.",
+          "answer": "Atomicity commits both debit and credit or neither. Consistency requires the transaction preserve constraints, including the combined-balance invariant. Isolation ensures concurrent transactions behave according to the selected isolation guarantee without exposing invalid intermediate states. Durability means once commit is acknowledged, the result survives a crash, typically through WAL and recovery. The invariant is not automatically guaranteed merely by using a transaction; the application/database constraints and correct transaction logic must enforce it.",
+          "marking": [
+            "1 mark each for four ACID properties",
+            "1 mark: uses the balance invariant and notes correct logic/constraints"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "title": "Recovery, query processing and modern databases",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q5a",
+          "marks": 5,
+          "topic": "WAL and crash recovery",
+          "prompt": "A transaction changes page P from value 10 to 20. The log contains an update record with old and new values, followed by a commit record. Explain the ordering required by WAL and what recovery does if the page reached disk before a crash but the commit record did not.",
+          "answer": "The update log record must be durable before the dirty page containing 20 is written. If the transaction did not commit, recovery treats it as uncommitted and undoes its update, restoring 10, subject to the recovery algorithm's logging/compensation rules. A committed transaction whose data page was not flushed may need redo. The commit record must be durable before the DBMS reports successful commit.",
+          "marking": [
+            "2 marks: WAL ordering",
+            "1 mark: uncommitted transaction undo",
+            "1 mark: redo of committed changes when needed",
+            "1 mark: durable commit acknowledgement"
+          ]
+        },
+        {
+          "id": "q5b",
+          "marks": 5,
+          "topic": "Query cost and index selection",
+          "prompt": "A table has 120,000 rows stored in 3,000 data pages. A predicate returns 1,200 rows distributed across many pages. Compare a full table scan with a B+ tree index lookup, stating why an index is not automatically faster. Ignore CPU cost and assume the index is non-covering.",
+          "answer": "A full scan reads about 3,000 pages. The predicate selectivity is 1,200/120,000=0.01 (1%). A non-covering B+ tree lookup reads index pages plus potentially many data pages; if qualifying rows are scattered, data-page I/O can approach a large fraction of 3,000. The index is more attractive when it is selective, clustering is favourable, the index is covering, or random I/O is cheap. Without fan-out/height and clustering details, an exact index I/O count cannot be calculated.",
+          "marking": [
+            "1 mark: scan cost estimate",
+            "1 mark: selectivity calculation",
+            "1 mark: non-covering scattered-page effect",
+            "1 mark: relevant index benefit conditions",
+            "1 mark: explicitly avoids unsupported exact cost"
+          ]
+        },
+        {
+          "id": "q5c",
+          "marks": 5,
+          "topic": "Distributed databases",
+          "prompt": "A global retailer stores customer data in regional sites. Explain horizontal fragmentation and replication, then describe two consistency or availability trade-offs the design must handle during a network partition.",
+          "answer": "Horizontal fragmentation assigns subsets of rows to sites, often by region; each fragment retains the same relation schema. Replication stores copies of data at multiple sites for locality and availability. During a partition, the system must decide whether to reject or delay writes to preserve a single consistent view, or accept some writes and reconcile conflicts later. Synchronous replication can increase write latency and reduce availability during failures; asynchronous replication improves responsiveness but permits stale reads and possible conflict resolution.",
+          "marking": [
+            "1 mark: horizontal fragmentation",
+            "1 mark: replication",
+            "1 mark: partition trade-off",
+            "1 mark: synchronous/asynchronous implications",
+            "1 mark: concrete consistency/availability explanation"
+          ]
+        },
+        {
+          "id": "q5d",
+          "marks": 5,
+          "topic": "Database model selection",
+          "prompt": "Choose a database model for (i) financial ledger entries requiring strong referential integrity and multi-row transactions, and (ii) a social graph with frequent multi-hop relationship traversal. Justify both and identify one reason not to use each model.",
+          "answer": "A relational DBMS is a strong default for the ledger because constraints, joins and multi-row ACID transactions are central; it may be less convenient for highly variable, deep relationship traversals at scale. A graph DBMS naturally represents nodes and edges and supports multi-hop traversal; it may be a poor default for conventional tabular reporting, broad relational joins or workloads needing mature relational constraints and tooling. Actual selection still depends on workload, consistency, scale, security and operations.",
+          "marking": [
+            "2 marks: justified relational choice and limitation",
+            "2 marks: justified graph choice and limitation",
+            "1 mark: workload-led caveat"
+          ]
+        }
+      ]
+    }
+  ],
+  "markingGuidance": [
+    "Award marks for correct reasoning and valid alternatives, not exact wording.",
+    "For SQL, accept equivalent standard SQL where semantics match. Identify dialect-specific constructs explicitly.",
+    "For relational algebra, accept equivalent expressions if joins, predicates and projected attributes are correct.",
+    "For calculations, award method marks when the method is correct even if a later arithmetic slip occurs.",
+    "For diagrams, award credit for correct entities, keys, cardinalities and constraints; presentation alone does not earn marks.",
+    "Attempt exactly three optional questions. Do not add marks from all four optional questions."
+  ]
+}
