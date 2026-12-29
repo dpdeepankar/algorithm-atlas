@@ -1,0 +1,54 @@
+# MVCC, Isolation Levels and SQL Transaction Control
+
+## Multiple versions, one logical database
+Multi-Version Concurrency Control (MVCC) keeps multiple versions of rows so readers can see a consistent snapshot while writers create newer versions. A transaction's snapshot rules determine which committed versions it can observe. This often reduces reader/writer blocking, but it does not make every anomaly impossible.
+
+## 1. Snapshot visibility
+A version may carry creator/deleter transaction metadata or validity timestamps. A snapshot decides whether a version was visible when the transaction or statement began. An update creates a new version rather than overwriting the version visible to existing readers. Old versions remain until no active snapshot can need them.
+
+Long-running transactions can retain old versions and delay vacuum/garbage collection, increasing storage and cleanup pressure. MVCC also does not eliminate writer/writer conflicts.
+
+## 2. Isolation levels
+The SQL standard defines familiar levels, but product implementations differ.
+
+- READ UNCOMMITTED may permit dirty reads. Some engines implement it as READ COMMITTED.
+- READ COMMITTED prevents dirty reads, but repeated statements may see newer committed values; non-repeatable reads and phantoms may occur.
+- REPEATABLE READ prevents dirty and non-repeatable reads in the standard model; phantom protection and snapshot-isolation behaviour differ across products.
+- SERIALIZABLE aims to make committed concurrent execution equivalent to some serial order. Engines may use locks, predicate/range locks or serialization validation and may abort transactions.
+
+Do not assume isolation level names guarantee identical implementation or anomaly behaviour across vendors.
+
+## 3. Snapshot isolation is not automatically serializable
+Snapshot isolation gives a transaction a consistent snapshot and often prevents many read anomalies. However, write skew can occur: two transactions read overlapping facts and update different rows, jointly violating a cross-row invariant. Serializable snapshot isolation or explicit locking can detect/prevent such anomalies.
+
+## 4. SQL transaction control
+Conceptual outline; exact syntax varies:
+
+~~~sql
+START TRANSACTION;
+SAVEPOINT before_optional_step;
+UPDATE Account SET Balance = Balance - 50 WHERE AccountId = 1;
+UPDATE Account SET Balance = Balance + 50 WHERE AccountId = 2;
+COMMIT;
+~~~
+
+ROLLBACK aborts all uncommitted work. ROLLBACK TO SAVEPOINT undoes work after a savepoint while preserving earlier changes in the same transaction, where supported. Autocommit may make each statement its own transaction. Some engines use BEGIN, START TRANSACTION or different savepoint syntax.
+
+Set the required isolation level using the target DBMS's supported command and scope. Read its documentation for defaults, locking, snapshot and serialization failure behaviour.
+
+## 5. Weak consistency and application design
+A lower isolation level can improve throughput but requires the application to tolerate or prevent anomalies. Use constraints for row invariants, locks or serializable transactions for cross-row invariants, optimistic version columns for lost-update detection, and idempotency for retries. Do not use “eventual consistency” as a vague synonym for every weaker isolation guarantee.
+
+## Common mistakes
+1. Assuming MVCC means readers never block or writers never conflict.
+2. Equating snapshot isolation with serializability.
+3. Ignoring write skew.
+4. Treating READ COMMITTED as one identical implementation across engines.
+5. Forgetting old-version retention and cleanup cost.
+6. Assuming a lost connection during COMMIT means rollback.
+
+## Exam answer structure
+Define MVCC and snapshots; explain version visibility and cleanup; compare isolation levels; distinguish snapshot isolation from serializability; show transaction commands; discuss weak consistency and retry/invariant strategies.
+
+## Recap
+MVCC uses versions to improve concurrency. Isolation levels define visibility guarantees, but exact behaviour is product-specific. Strong correctness still requires sound invariants, concurrency control and safe retry design.
