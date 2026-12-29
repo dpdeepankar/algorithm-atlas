@@ -15,7 +15,7 @@ describe("DBMS Unit 7 SQL fundamentals", () => {
     expect(lessons.map((lesson) => lesson.sequence)).toEqual([31, 32, 33, 34, 35]);
     expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(5);
     expect(lessons.every((lesson) => lesson.status === "published")).toBe(true);
-    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(39);
+    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(43);
     expect(dbmsRegistry.lessons.filter((lesson) => lesson.moduleId === "dbms-module-07" && lesson.status === "published")).toHaveLength(5);
     expect(lessons.every((lesson) => lesson.contentPath.startsWith("courses/dbms/lessons/"))).toBe(true);
     expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u06-other");
@@ -40,7 +40,7 @@ describe("DBMS Unit 7 SQL fundamentals", () => {
   });
 
   it("provides eight complete Unit 7 curriculum-practice questions", () => {
-    expect(unit?.questions).toHaveLength(8);
+    expect(unit?.questions).toHaveLength(9);
     expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(8);
     for (const question of unit?.questions ?? []) {
       expect(question.origin).toBe("curriculum-practice");
