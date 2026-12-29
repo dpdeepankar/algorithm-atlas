@@ -14,7 +14,7 @@ describe("DBMS Unit 6 higher normal forms", () => {
     expect(unitModule?.topicLabels).toHaveLength(4);
     expect(lessons).toHaveLength(4);
     expect(lessons.map((lesson) => lesson.sequence)).toEqual([27, 28, 29, 30]);
-    expect(dbmsRegistry.modules).toHaveLength(6);
+    expect(dbmsRegistry.modules).toHaveLength(7);
     expect(dbmsRegistry.lessons).toHaveLength(30);
 
     for (const lesson of lessons) {
