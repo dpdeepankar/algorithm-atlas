@@ -1,0 +1,44 @@
+# Deadlocks: Detection, Prevention and Recovery
+
+## The wait cycle
+A deadlock occurs when a set of transactions wait indefinitely for one another's resources. The classic Coffman conditions are mutual exclusion, hold-and-wait, no preemption and circular wait. Breaking at least one condition prevents deadlock.
+
+## 1. Wait-for graph
+Represent each transaction as a vertex. Add edge Ti → Tj when Ti waits for a lock currently held by Tj. A directed cycle indicates deadlock in the single-instance resource model used by ordinary lock wait-for graphs.
+
+Example: T1 holds A and waits for B held by T2; T2 holds B and waits for A held by T1. The graph has T1→T2 and T2→T1.
+
+## 2. Detection and recovery
+A DBMS may periodically build or inspect the wait-for graph. When it finds a cycle, it chooses a victim and aborts or rolls back that transaction to release locks.
+
+Victim selection can consider work completed, locks held, rollback cost, transaction priority and how many times a transaction has already been restarted. Repeatedly selecting the same transaction can cause starvation.
+
+Timeouts are simpler operationally but are only heuristics: a long-running query can exceed a timeout without being deadlocked.
+
+## 3. Prevention
+Prevention ensures a deadlock condition cannot arise:
+- Global lock ordering breaks circular wait.
+- Conservative 2PL obtains all locks before execution, breaking hold-and-wait.
+- Wait-die: older requester may wait for younger holder; younger requester aborts if it requests a lock held by older.
+- Wound-wait: older requester preempts/aborts younger holder; younger requester waits for older.
+
+Timestamp age rules must be applied consistently. Restarted transactions should retain or receive timestamps according to the chosen protocol.
+
+## 4. Avoidance
+Deadlock avoidance examines whether granting a request leaves the system in a safe state. It requires knowledge of resource needs and is less common for general-purpose database locking because future demands are difficult to know.
+
+## 5. Practical design
+Acquire multiple locks in a consistent order, keep transactions short, index predicates to avoid unnecessarily broad scans/locks, and make retryable operations idempotent. Treat deadlock errors as a normal concurrency outcome: roll back the transaction and retry with bounded backoff when safe.
+
+## Common mistakes
+1. Reversing wait-for graph edges.
+2. Calling every lock wait a deadlock.
+3. Confusing detection with prevention.
+4. Treating timeout as proof of a cycle.
+5. Retrying a partially executed non-idempotent operation without transaction rollback or idempotency.
+
+## Exam answer structure
+Define deadlock; list Coffman conditions; construct wait-for graph; identify cycle; compare detection, prevention, avoidance and timeout; explain victim selection and retry.
+
+## Recap
+Deadlock is a cycle of dependency, not merely a slow query. Prevention constrains resource acquisition; detection finds cycles after they occur; recovery aborts a victim safely.

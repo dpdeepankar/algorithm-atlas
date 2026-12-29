@@ -1,0 +1,51 @@
+# Locks, Lock Compatibility and Two-Phase Locking
+
+## Locks coordinate access
+A lock is a concurrency-control mechanism that grants a transaction permission to access a data item under defined compatibility rules. Locks do not make a schedule correct by themselves; the protocol governing acquisition and release is what matters.
+
+## 1. Shared and exclusive locks
+A shared (S) lock supports reading. Multiple transactions may hold S locks on the same item. An exclusive (X) lock supports writing and excludes other S or X locks.
+
+| Requested / held | S | X |
+|---|---:|---:|
+| S | Compatible | Conflict |
+| X | Conflict | Conflict |
+
+A transaction normally acquires S before reading and X before writing. Lock conversion can upgrade S→X or downgrade X→S, subject to the protocol and deadlock implications.
+
+## 2. Two-phase locking
+Basic 2PL divides a transaction into:
+- Growing phase: acquire locks; release none.
+- Shrinking phase: release locks; acquire no new locks.
+
+The lock point is the instant the transaction obtains its final lock. Ordering transactions by lock point gives a serial order, so 2PL guarantees conflict serializability.
+
+2PL does not prevent deadlocks. T1 can hold X(A) and wait for B while T2 holds X(B) and waits for A.
+
+## 3. Important variants
+**Basic 2PL:** follows growing/shrinking phases but may release locks before commit.
+
+**Strict 2PL:** holds exclusive locks until commit or abort. This prevents other transactions from reading or overwriting uncommitted writes and simplifies recovery.
+
+**Rigorous 2PL:** holds all locks, including shared locks, until commit/abort.
+
+**Conservative (static) 2PL:** obtains all required locks before starting; if it cannot obtain all, it waits without holding a partial set. This avoids deadlock but requires knowing the lock set in advance.
+
+## 4. Lock granularity and intention
+Locks can apply to rows, pages, tables or databases. Fine-grained locks improve concurrency but increase lock-management overhead. Coarse locks reduce overhead but block more work. Intention locks communicate that lower-level locks are held within a higher-level object in multi-granularity locking.
+
+## 5. Phantom protection
+Locking only rows already returned by a predicate query may not prevent another transaction from inserting a new matching row. Predicate, range or key-range locking, or serializable validation, is needed to protect the predicate's result set.
+
+## Common mistakes
+1. Claiming S and X locks are compatible.
+2. Saying 2PL prevents deadlocks.
+3. Confusing strict 2PL with basic 2PL.
+4. Assuming row locks alone prevent phantom inserts.
+5. Ignoring lock conversion and granularity trade-offs.
+
+## Exam answer structure
+Define S/X locks and compatibility; explain growing and shrinking phases; state the serializability result; compare strict, rigorous and conservative 2PL; explain deadlock and phantom limitations.
+
+## Recap
+Locks define access permissions. 2PL defines when locks may be acquired/released. Strictness improves recovery behaviour, but deadlock and predicate protection remain separate concerns.

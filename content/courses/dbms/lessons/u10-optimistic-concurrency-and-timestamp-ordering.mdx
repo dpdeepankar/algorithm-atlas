@@ -1,0 +1,45 @@
+# Optimistic Concurrency Control and Timestamp Ordering
+
+## Two ways to control conflicts
+Pessimistic locking assumes conflicts are possible and blocks early. Optimistic concurrency control (OCC) lets transactions proceed without locking their read sets, then validates before applying writes. Timestamp ordering assigns each transaction a logical time and requires conflicting operations to respect that order.
+
+## 1. Optimistic concurrency control
+A common OCC design has three phases:
+
+1. Read phase: read database values and buffer tentative writes privately.
+2. Validation phase: check whether transactions that committed meanwhile invalidate the current transaction's assumptions.
+3. Write phase: if validation succeeds, atomically apply buffered writes; otherwise abort and retry.
+
+Validation can compare read/write sets and transaction intervals. Exact validation rules differ. OCC works well when conflicts are rare and read work dominates. Under high contention, repeated aborts waste work and can starve transactions.
+
+## 2. Timestamp ordering
+Assign each transaction T a timestamp TS(T). For each data item X, maintain:
+- readTS(X): largest timestamp of a transaction that successfully read X.
+- writeTS(X): largest timestamp of a transaction that successfully wrote X.
+
+For a read by T:
+- If TS(T) < writeTS(X), the read would violate timestamp order; abort/restart T under the basic protocol.
+- Otherwise allow the read and update readTS(X).
+
+For a write by T:
+- If TS(T) < readTS(X), a younger transaction has already read a value that T would overwrite; abort T under basic timestamp ordering.
+- If TS(T) < writeTS(X), the write is obsolete under the basic rule and T is aborted.
+
+## 3. Thomas write rule
+Thomas write rule can ignore an obsolete write when TS(T) < writeTS(X), because a newer value is already installed. This can admit schedules that basic conflict-serializable timestamp ordering would reject, while preserving view-serializable behaviour under the protocol assumptions. It does not override the readTS check.
+
+## 4. Trade-offs
+OCC delays conflict detection until validation and may redo substantial work. Timestamp ordering rejects operations that violate the global timestamp order and can create restarts. Neither method is universally superior. Compare conflict rate, transaction duration, read/write ratio, retry cost, starvation and implementation complexity.
+
+## Common mistakes
+1. Calling OCC “no concurrency control”; validation is the control.
+2. Applying timestamp comparisons in the wrong direction.
+3. Ignoring readTS when processing writes.
+4. Treating Thomas write rule as permission to ignore every conflict.
+5. Assuming optimistic protocols always outperform locks.
+
+## Exam answer structure
+Describe OCC's three phases; explain validation failure; define transaction and item timestamps; state read/write rejection rules; explain Thomas write rule; compare workloads and abort costs.
+
+## Recap
+OCC validates after speculative work. Timestamp ordering enforces a logical serial order. Both trade blocking for validation/restarts and need careful retry semantics.

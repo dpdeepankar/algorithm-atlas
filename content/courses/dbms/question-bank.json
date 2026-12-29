@@ -1703,6 +1703,193 @@
           "sourceRefs": []
         }
       ]
+    },
+    {
+      "unit": 10,
+      "title": "Transaction Management",
+      "questions": [
+        {
+          "id": "dbms-u10-q01",
+          "origin": "curriculum-practice",
+          "topic": "Transaction states and ACID",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A booking transaction reserves a seat, charges a payment method and writes a confirmation. Explain the transaction states and ACID guarantees. What should happen if payment fails after the seat is tentatively reserved?",
+          "answerSummary": "The booking workflow must commit all durable database effects together or roll them back. Atomicity prevents partial booking state; consistency preserves constraints; isolation controls interference; durability protects committed results. External payment calls require an explicit saga/outbox or provider idempotency design because a DB rollback cannot reverse an external charge.",
+          "solutionSteps": [
+            "Begin a transaction and validate seat availability under a concurrency-safe mechanism.",
+            "Apply the reservation and database-side booking/payment-intent records within the transaction.",
+            "If a database step fails before commit, roll back the tentative database changes.",
+            "Consistency means all declared and business invariants hold before and after a committed transaction.",
+            "Isolation controls how concurrent bookings observe and affect one another; choose a level and locking strategy that prevents double booking.",
+            "Durability means a successful commit survives the failures covered by the DBMS durability contract.",
+            "A remote payment provider is outside the database transaction: use idempotency keys and a saga/outbox/compensation design rather than claiming ACID spans both systems."
+          ],
+          "remediation": [
+            "Distinguish a database transaction from a distributed business workflow.",
+            "Atomicity does not undo an external side effect unless a compensating action is designed."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u10-q02",
+          "origin": "curriculum-practice",
+          "topic": "Concurrent anomalies",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "Transactions T1 and T2 both read an account balance of 100. T1 subtracts 30 and writes 70; T2 subtracts 50 and writes 50. Explain the lost-update anomaly and distinguish it from dirty read, non-repeatable read and phantom read.",
+          "answerSummary": "The final 50 overwrites T1's 70 because both updates were based on the same old value. A dirty read observes uncommitted data; non-repeatable read changes an existing row's value between reads; a phantom changes the set of rows matching a predicate.",
+          "solutionSteps": [
+            "Both transactions initially read balance 100.",
+            "T1 computes 70 and writes it.",
+            "T2, using its earlier read of 100, computes 50 and writes it afterward.",
+            "The final value 50 loses T1's debit; serial execution would produce 20.",
+            "A dirty read observes another transaction's uncommitted write.",
+            "A non-repeatable read returns a different value for the same row on a later read; a phantom is a changed set of rows satisfying a predicate."
+          ],
+          "remediation": [
+            "Draw the interleaving as ordered read/write operations before naming the anomaly.",
+            "Do not confuse a changed row value with a changed predicate result set."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u10-q03",
+          "origin": "curriculum-practice",
+          "topic": "Conflict serializability",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Given schedule S: r1(A), w1(A), r2(A), r2(B), w2(B), r1(B), w1(B), determine whether it is conflict-serializable. Construct the precedence graph and explain the decision.",
+          "answerSummary": "Conflicts on A create T1→T2 because w1(A) precedes r2(A). Conflicts on B create T2→T1 because w2(B) precedes r1(B). The graph has a cycle, so S is not conflict-serializable.",
+          "solutionSteps": [
+            "List operations in schedule order and ignore operations on different data items when testing conflicts.",
+            "On A, w1(A) precedes r2(A), creating edge T1→T2.",
+            "On B, w2(B) precedes r1(B), creating edge T2→T1.",
+            "Draw vertices T1 and T2 with both directed edges.",
+            "The graph contains a directed cycle T1→T2→T1.",
+            "A schedule is conflict-serializable if and only if its precedence graph is acyclic; therefore S is not conflict-serializable."
+          ],
+          "remediation": [
+            "A conflict requires different transactions, same item and at least one write.",
+            "One directed cycle is enough to disprove conflict serializability."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u10-q04",
+          "origin": "curriculum-practice",
+          "topic": "Two-phase locking",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Explain shared and exclusive locks and the two phases of 2PL. Why does 2PL guarantee conflict serializability but not prevent deadlocks? Distinguish strict 2PL from basic 2PL.",
+          "answerSummary": "Shared locks permit compatible readers; exclusive locks conflict with other locks. 2PL has a growing phase (acquire, no release) and shrinking phase (release, no acquire), producing conflict-serializable schedules. Transactions can still wait cyclically. Strict 2PL holds exclusive locks until commit/abort, preventing cascading aborts and simplifying recovery.",
+          "solutionSteps": [
+            "A shared (S) lock permits concurrent shared readers but conflicts with an exclusive lock.",
+            "An exclusive (X) lock permits a writer to access the item while excluding other S/X locks.",
+            "In the growing phase a transaction acquires locks and may upgrade, but releases none.",
+            "After its first unlock it is in the shrinking phase and cannot acquire new locks.",
+            "The lock-point ordering proves conflict serializability under 2PL.",
+            "Transactions can each hold one lock and wait for another, so 2PL does not eliminate deadlock.",
+            "Strict 2PL holds exclusive locks until commit/abort; rigorous 2PL holds all locks until completion."
+          ],
+          "remediation": [
+            "State the no-new-lock-after-first-unlock rule exactly.",
+            "Serializability and deadlock freedom are different properties."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u10-q05",
+          "origin": "curriculum-practice",
+          "topic": "Deadlock detection and prevention",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "T1 holds X(A) and waits for X(B); T2 holds X(B) and waits for X(A). Draw the wait-for graph, identify the condition and compare one detection and one prevention strategy.",
+          "answerSummary": "The wait-for graph has T1→T2 and T2→T1, a cycle indicating deadlock. Detection can periodically find cycles and abort a victim. Prevention can impose a global lock order or use wait-die/wound-wait timestamps.",
+          "solutionSteps": [
+            "T1 waits for T2 because T2 owns B.",
+            "T2 waits for T1 because T1 owns A.",
+            "Create wait-for edges T1→T2 and T2→T1.",
+            "The cycle means neither can proceed without intervention.",
+            "Detection finds the cycle and selects a victim using rollback cost, work completed and restart count.",
+            "Prevention avoids cycles by global lock ordering or timestamp schemes such as wait-die and wound-wait."
+          ],
+          "remediation": [
+            "An edge points from waiter to lock holder.",
+            "Timeout is a practical heuristic, not proof that every timeout was a deadlock."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u10-q06",
+          "origin": "curriculum-practice",
+          "topic": "Optimistic control and timestamps",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Describe the read, validation and write phases of optimistic concurrency control. Compare it with timestamp ordering and state when each approach is attractive.",
+          "answerSummary": "OCC executes reads without locking, validates at commit, then writes if the validation condition holds; conflicts cause abort/retry. Timestamp ordering enforces a global transaction order using read/write timestamps and may reject operations that violate it. OCC suits low-conflict workloads; timestamp ordering suits workloads where timestamp-order semantics are useful, with abort and contention trade-offs.",
+          "solutionSteps": [
+            "During read phase, collect read values and buffer tentative writes privately.",
+            "During validation, check whether intervening committed transactions conflict with this transaction's read/write sets.",
+            "If validation succeeds, apply buffered writes atomically; otherwise abort and retry safely.",
+            "Assign each transaction a timestamp in timestamp-ordering protocols.",
+            "Track readTS and writeTS for each item and reject an operation that would violate the timestamp order.",
+            "Thomas write rule may ignore an obsolete write rather than aborting, under its protocol conditions.",
+            "Compare conflict rate, validation cost, retry cost and starvation risk when choosing a method."
+          ],
+          "remediation": [
+            "Optimistic does not mean unvalidated or conflict-free.",
+            "Distinguish validation-based OCC from timestamp-order enforcement."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u10-q07",
+          "origin": "curriculum-practice",
+          "topic": "MVCC and isolation levels",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Explain how MVCC provides a consistent snapshot. Compare READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE in terms of anomalies, and explain why exact behaviour is DBMS-dependent.",
+          "answerSummary": "MVCC retains row versions so readers can observe a snapshot without blocking many writers. Isolation levels constrain visibility and anomalies, but SQL-standard definitions and product implementations differ; SERIALIZABLE aims for an outcome equivalent to some serial order. Long snapshots retain old versions and can increase cleanup pressure.",
+          "solutionSteps": [
+            "MVCC creates or retains multiple row versions with transaction visibility metadata.",
+            "A reader selects versions visible to its snapshot, often avoiding read/write blocking.",
+            "READ UNCOMMITTED may permit dirty reads where implemented; some products treat it like READ COMMITTED.",
+            "READ COMMITTED generally prevents dirty reads but may allow non-repeatable reads and phantoms across statements.",
+            "REPEATABLE READ stabilizes rows read but phantom/predicate behaviour varies by engine and implementation.",
+            "SERIALIZABLE aims to make concurrent execution equivalent to a serial order, using locks, predicate protection or serialization checks.",
+            "Long-running snapshots delay version cleanup and can increase storage and vacuum/garbage-collection pressure."
+          ],
+          "remediation": [
+            "Check the actual DBMS isolation semantics rather than memorizing a vendor-neutral oversimplification.",
+            "Snapshot isolation is not automatically identical to serializability."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u10-q08",
+          "origin": "curriculum-practice",
+          "topic": "SQL transaction control and weak consistency",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "Write a transaction-control outline for transferring funds between accounts. Include BEGIN/START TRANSACTION, COMMIT, ROLLBACK and SAVEPOINT. Explain autocommit and why isolation-level names alone do not prove identical behaviour across DBMS products.",
+          "answerSummary": "Begin an explicit transaction, lock/read both accounts consistently, validate, update both, then commit; roll back on failure. Savepoints support partial rollback within a transaction. Autocommit commits each statement unless explicit transaction control changes the boundary. Isolation implementation and defaults differ by product.",
+          "solutionSteps": [
+            "Disable or account for autocommit and explicitly begin the transaction using the target engine's syntax.",
+            "Read/lock both accounts in deterministic order and validate sufficient funds.",
+            "Update debit and credit in the same transaction.",
+            "Use SAVEPOINT before an optional sub-operation if partial rollback is required and supported.",
+            "COMMIT only after all invariants hold; ROLLBACK on failure.",
+            "Autocommit makes each standalone statement its own transaction unless grouped explicitly.",
+            "Document the engine's isolation defaults, locking/MVCC implementation and consistency guarantees; do not assume names imply identical semantics."
+          ],
+          "remediation": [
+            "A savepoint is not an independent nested transaction in many systems.",
+            "Always verify transaction syntax and isolation behaviour for the target DBMS."
+          ],
+          "sourceRefs": []
+        }
+      ]
     }
   ]
 }

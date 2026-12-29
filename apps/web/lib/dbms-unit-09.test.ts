@@ -11,12 +11,12 @@ describe("DBMS Unit 9 advanced SQL", () => {
  const unit = bank.units.find((entry) => entry.unit === 9);
  const lessonText = () => lessons.map((lesson) => readFileSync(join(lessonDirectory, lesson.contentPath.split("/").at(-1)!), "utf8")).join("\n");
  it("publishes four sequential lessons with stable routes and prerequisites", () => {
-  expect(manifest.modules).toHaveLength(9);
+  expect(manifest.modules).toHaveLength(10);
   expect(lessons).toHaveLength(4);
   expect(lessons.map((lesson) => lesson.sequence)).toEqual([40, 41, 42, 43]);
   expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(4);
   expect(lessons.every((lesson) => lesson.status === "published")).toBe(true);
-  expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(43);
+  expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(50);
   expect(dbmsRegistry.lessons.filter((lesson) => lesson.moduleId === "dbms-module-09" && lesson.status === "published")).toHaveLength(4);
   expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u08-objects");
   for (let i=1;i<lessons.length;i++) expect(lessons[i].prerequisiteLessonIds).toContain(lessons[i-1].id);
