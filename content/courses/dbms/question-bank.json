@@ -2830,6 +2830,204 @@
           "sourceRefs": []
         }
       ]
+    },
+    {
+      "unit": 16,
+      "title": "Emerging Database Models",
+      "questions": [
+        {
+          "id": "dbms-u16-q01",
+          "topic": "Distributed DBMS architecture and transparency",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "A retailer operates database sites in three cities. Explain a suitable distributed DBMS architecture, distinguish homogeneous from heterogeneous sites, and describe location, fragmentation and replication transparency. State one limitation of transparency during a network partition.",
+          "answerSummary": "A DDBMS provides a global logical view over local sites and metadata. Homogeneous sites share a DBMS family; heterogeneous sites differ in products or models. Transparency hides placement or copies, but cannot remove network delay or guarantee remote availability during a partition.",
+          "solutionSteps": [
+            "Draw clients connected to a global catalogue or coordinator and three sites with local DBMS instances.",
+            "Define the global schema as the logical relation view and local schemas as site-specific storage descriptions.",
+            "Explain homogeneous sites as compatible DBMS/data-model installations and heterogeneous sites as differing products or models requiring translation.",
+            "Location transparency hides which site stores a record.",
+            "Fragmentation transparency hides how a relation is divided into row or column fragments.",
+            "Replication transparency hides which maintained copy serves a read, subject to the declared consistency policy.",
+            "During a partition, a remote fragment may be unreachable or a replica may be stale; the system must follow an explicit availability and consistency contract.",
+            "Conclude with locality, resilience and scale benefits balanced against coordination, network and administration costs."
+          ],
+          "remediation": [
+            "Do not claim transparency eliminates network failures; it hides selected implementation details.",
+            "Distinguish a local database from a DDBMS that coordinates multiple sites."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u16-q02",
+          "topic": "Horizontal fragmentation and reconstruction",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "origin": "curriculum-practice",
+          "prompt": "A CUSTOMER relation has rows (1,North), (2,West), (3,South), (4,North), (5,West). Define three horizontal fragments by region, demonstrate completeness and disjointness, and show how to reconstruct the original relation.",
+          "answerSummary": "Create North={1,4}, West={2,5}, South={3}. Every original tuple appears exactly once, so the fragments are complete and pairwise disjoint. Reconstruct with the union of all three fragments.",
+          "solutionSteps": [
+            "Write the original relation attributes and five tuples.",
+            "Define CUSTOMER_N as the selection region='North'.",
+            "Define CUSTOMER_W as the selection region='West'.",
+            "Define CUSTOMER_S as the selection region='South'.",
+            "List the fragment keys: N={1,4}, W={2,5}, S={3}.",
+            "Check completeness: the union of keys is {1,2,3,4,5}, equal to the original key set.",
+            "Check disjointness: pairwise intersections are empty because each row has exactly one region.",
+            "Reconstruct CUSTOMER as CUSTOMER_N UNION CUSTOMER_W UNION CUSTOMER_S; note that missing or overlapping predicates would change the proof."
+          ],
+          "remediation": [
+            "Completeness means no tuple is lost; disjointness means no tuple is duplicated across intended disjoint fragments.",
+            "State the reconstruction operator, not just the fragment names."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u16-q03",
+          "topic": "Vertical fragmentation and reconstruction",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "EMPLOYEE(employeeId,name,department,salary,bankAccount) is split into public and restricted fragments. Propose a vertical fragmentation, explain why the key is repeated, and show how to reconstruct the original relation.",
+          "answerSummary": "EMPLOYEE_PUBLIC(employeeId,name,department) and EMPLOYEE_PRIVATE(employeeId,salary,bankAccount). The employeeId appears in both fragments so matching attributes can be joined to reconstruct each original tuple.",
+          "solutionSteps": [
+            "Identify the attributes frequently accessed together and those requiring restricted access.",
+            "Create EMPLOYEE_PUBLIC(employeeId,name,department).",
+            "Create EMPLOYEE_PRIVATE(employeeId,salary,bankAccount).",
+            "Retain employeeId in both fragments as a tuple identifier.",
+            "Join the fragments on employeeId to reconstruct the original employee row.",
+            "Check that every non-key attribute appears in exactly one fragment and no employee key is lost.",
+            "Explain that public-only queries avoid reading salary and bankAccount, improving locality and access separation.",
+            "Mention that queries needing all attributes incur a join and may cross sites; access control still must be enforced."
+          ],
+          "remediation": [
+            "Vertical fragmentation divides columns, not rows.",
+            "The common key is deliberately repeated; without it, reconstruction cannot match attributes safely."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u16-q04",
+          "topic": "Replication strategies and replica lag",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "A primary commits version 41 at 10:00:00 and a secondary applies it at 10:00:02. A client reads from the secondary at 10:00:01. Explain the possible result, calculate replica lag, and compare synchronous and asynchronous replication for this workload.",
+          "answerSummary": "The read may return version 40 because the secondary has not applied version 41. Lag is two seconds. Synchronous replication waits for required replica acknowledgement and adds latency; asynchronous replication can acknowledge sooner but permits stale reads and a replication-loss window.",
+          "solutionSteps": [
+            "State that the primary committed version 41 at 10:00:00.",
+            "At 10:00:01 the secondary still has version 40, so a read may return stale data.",
+            "At 10:00:02 the secondary applies version 41.",
+            "Calculate lag as 10:00:02 minus 10:00:00 = 2 seconds.",
+            "Synchronous replication waits for the configured replica acknowledgements before acknowledging the write, increasing write latency and dependence on replica reachability.",
+            "Asynchronous replication acknowledges at the primary before all replicas apply the change, improving responsiveness but allowing stale reads.",
+            "A read-your-writes client may use the primary or a supported consistency/version token.",
+            "Explain that exact guarantees depend on the database product, quorum, failure and acknowledgement configuration."
+          ],
+          "remediation": [
+            "Do not say asynchronous replicas are always stale; they can be current but are not guaranteed current.",
+            "Do not claim synchronous replication has zero data-loss risk under every failure model."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u16-q05",
+          "topic": "Distributed query processing and semijoin",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "CUSTOMER is stored at Site A with 100,000 rows; ORDERS is stored at Site B with 2,000,000 rows. A query needs orders only for customers in one city, and city is an attribute at Site A. Compare shipping all orders to A with a semijoin-style plan and explain when the latter is preferable.",
+          "answerSummary": "Filter customers at A, send only qualifying customer IDs to B, filter orders there, and return matching orders for the final join. This reduces transfer when the selected key set and matching orders are much smaller than the full relations.",
+          "solutionSteps": [
+            "Identify the join key customerId and the city predicate available only at Site A.",
+            "A naive plan transfers all 2,000,000 order rows from B to A before joining.",
+            "At A, select customer rows for the requested city and project only customerId.",
+            "Send the reduced customerId set to B.",
+            "At B, retain only orders whose customerId occurs in that set and project required columns.",
+            "Transfer the matching orders to A and join with the selected customer rows.",
+            "The semijoin plan is preferable when the key set and matching orders are small relative to the full order relation.",
+            "If the city predicate selects nearly every customer or the key list is huge, transfer savings may disappear; estimate bytes, message latency and skew."
+          ],
+          "remediation": [
+            "Push filters and projections close to the data when semantics allow.",
+            "A semijoin is a cost-based choice, not always the fastest plan."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u16-q06",
+          "topic": "Active databases and ECA triggers",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "Design an Event-Condition-Action rule that records an audit event when an order changes from packed to shipped. Explain row-level versus statement-level triggers and identify two risks of performing an external notification directly inside the trigger.",
+          "answerSummary": "Event: UPDATE of an order. Condition: OLD.status='packed' and NEW.status='shipped'. Action: insert an audit/outbox row. Row-level triggers run per affected row; statement-level triggers run once per statement. External calls can stall locks and create inconsistent side effects if the transaction rolls back or times out.",
+          "solutionSteps": [
+            "Define the event as an UPDATE to the Orders relation.",
+            "Define the condition as OLD.status='packed' AND NEW.status='shipped'.",
+            "Define the action as inserting a durable audit record with order ID, old/new states and event ID.",
+            "Explain that a row-level trigger runs once for each affected row, while a statement-level trigger runs once for the SQL statement.",
+            "State that trigger syntax and transition-table support vary by DBMS.",
+            "An external network call can hold database locks while waiting for a remote service.",
+            "The remote service may act even if the database transaction later rolls back, causing a split outcome.",
+            "Prefer writing an outbox record in the same transaction and publishing it asynchronously with idempotent consumers."
+          ],
+          "remediation": [
+            "Write all three ECA parts explicitly.",
+            "Do not assume a trigger makes an external side effect atomic with a database transaction."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u16-q07",
+          "topic": "XML structure, validation and secure parsing",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "An application receives XML order documents containing nested line items and two vocabularies that both use an element named id. Explain well-formedness, XSD validation, namespaces, XPath/XQuery and one parser security risk with its mitigation.",
+          "answerSummary": "Well-formedness checks XML syntax and nesting; XSD validates declared structure and types. Namespaces distinguish vocabularies, XPath selects nodes and XQuery queries/transforms XML. Disable unneeded external entities and restrict external resource access to prevent XXE.",
+          "solutionSteps": [
+            "Parse the document and verify one root element, matching tags and correct nesting to establish well-formedness.",
+            "Validate against a trusted XSD to check permitted elements, order, cardinality and data types.",
+            "Use namespace URIs to distinguish the two id elements; prefixes are aliases rather than the namespace identity.",
+            "Use XPath to select nodes such as order/lines/line within the correct namespace context.",
+            "Use XQuery where richer filtering, construction or transformation is required.",
+            "Recognise that XSD validity does not prove business rules such as a positive quantity or an authorised customer.",
+            "An unsafe parser may resolve external entities, enabling XXE file disclosure or server-side network requests.",
+            "Disable external entity and DTD retrieval when not needed, use trusted local schemas and impose size/depth/time limits."
+          ],
+          "remediation": [
+            "Well-formed and valid are different properties.",
+            "Do not confuse namespace prefixes with namespace URIs."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u16-q08",
+          "topic": "Blockchain, multimedia and web database architecture",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "A consortium wants a tamper-evident shared record, while a media portal stores videos and serves them through a web application. Explain where blockchain may be appropriate, design the media payload/metadata split, and describe the safe browser-to-database architecture with two key security controls.",
+          "answerSummary": "A permissioned ledger may suit multi-party shared audit where no single operator should rewrite history, but it is not a general media store. Store video payloads in object storage and metadata in a database. Route browser requests through an authenticated application service using object-level authorization and parameterised queries.",
+          "solutionSteps": [
+            "Use a blockchain only if multiple parties need a shared, tamper-evident history and governance/consensus costs are justified.",
+            "Explain that hash-linked blocks make modification detectable while consensus defines the accepted ordering; neither proves the real-world truth of submitted data.",
+            "Store video bytes in object storage under a generated object key and store title, owner, MIME type, duration, checksum and access policy in a database.",
+            "Keep transcripts or time-coded segments in a searchable text/index store linked by media ID where required.",
+            "Use the architecture Browser → authenticated API/application service → database/object storage; do not expose database credentials or direct database access to the browser.",
+            "Authenticate users and enforce object-level authorization on every media and metadata request.",
+            "Use parameterised queries, server-side validation, least-privilege service credentials and short-lived signed URLs where appropriate.",
+            "Define upload state, idempotent processing, retention/deletion, backup and reconciliation across metadata and media objects."
+          ],
+          "remediation": [
+            "Blockchain is not a substitute for a media object store or ordinary transactional database.",
+            "Client-side checks are not a security boundary; authorization and validation must occur server-side."
+          ],
+          "sourceRefs": []
+        }
+      ]
     }
   ]
 }
