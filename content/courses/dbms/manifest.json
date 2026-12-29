@@ -190,6 +190,23 @@
         "Optimistic concurrency and timestamp ordering",
         "MVCC, isolation and SQL transaction control"
       ]
+    },
+    {
+      "id": "dbms-module-11",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-11-database-recovery-and-security",
+      "title": "Unit 11: Database Recovery and Security",
+      "description": "Explain failure models, write-ahead logging, undo/redo, checkpoints, buffer policies, backup recovery, access control, audit trails and the relationship between security and integrity.",
+      "sequence": 11,
+      "level": "Advanced",
+      "topicLabels": [
+        "Failure models, atomicity and recovery objectives",
+        "Log-based undo/redo and concurrent transaction recovery",
+        "Checkpoints, buffer management and recovery walkthroughs",
+        "Database security levels, access control, audit trails and integrity",
+        "SQL support for recovery and security"
+      ]
     }
   ],
   "lessons": [
@@ -1109,6 +1126,78 @@
         "dbms-lesson-u10-optimistic-timestamp"
       ],
       "contentPath": "courses/dbms/lessons/u10-mvcc-isolation-and-sql-transaction-control.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u11-failure-models",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-11",
+      "slug": "failure-models-and-recovery-objectives",
+      "title": "Failure Models, Atomicity and Recovery Objectives",
+      "summary": "Classify transaction, system, media and communication failures, then connect WAL and recovery objectives to atomicity and durability.",
+      "sequence": 51,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u10-mvcc-isolation"
+      ],
+      "contentPath": "courses/dbms/lessons/u11-failure-models-and-recovery-objectives.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u11-undo-redo",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-11",
+      "slug": "log-based-undo-redo-recovery",
+      "title": "Log-Based Undo/Redo Recovery and Concurrent Transactions",
+      "summary": "Use WAL, transaction-aware undo/redo, ARIES-style phases and compensation records to reason about concurrent crash recovery.",
+      "sequence": 52,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u11-failure-models"
+      ],
+      "contentPath": "courses/dbms/lessons/u11-log-based-undo-redo-recovery.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u11-checkpoints",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-11",
+      "slug": "checkpoints-buffer-management-and-recovery",
+      "title": "Checkpoints, Buffer Management and Recovery Walkthroughs",
+      "summary": "Analyse fuzzy checkpoints, dirty pages, steal/no-force policies, backup chains and measurable media-recovery plans.",
+      "sequence": 53,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u11-undo-redo"
+      ],
+      "contentPath": "courses/dbms/lessons/u11-checkpoints-buffer-management-recovery.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u11-security-auditing",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-11",
+      "slug": "database-security-access-control-and-auditing",
+      "title": "Database Security, Access Control, Audit Trails and Integrity",
+      "summary": "Apply least privilege, layered authorization, protected audit trails and data-integrity controls across database operations.",
+      "sequence": 54,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u11-checkpoints"
+      ],
+      "contentPath": "courses/dbms/lessons/u11-database-security-access-control-auditing.mdx",
       "status": "published"
     }
   ],
