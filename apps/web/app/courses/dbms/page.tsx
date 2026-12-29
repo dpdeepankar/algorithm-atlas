@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function DbmsCoursePage() {
   const publishedLessons = registry.lessons.filter((lesson) => lesson.status === "published");
-  const publishedQuestions = 48;
+  const publishedQuestions = 56;
   return (
     <>
       <SiteHeader />
@@ -37,7 +37,7 @@ export default function DbmsCoursePage() {
             <div>
               <Eyebrow>Learning approach</Eyebrow>
               <h2 className="principle-title">Understand the system. Trace the reasoning. Practise the answer.</h2>
-              <p className="principle-description">The course is being released in complete unit-sized milestones. Units 1–6 are published with thirty detailed lessons and forty-eight fully worked practice questions. Later units will appear only when their theory and aligned practice are complete.</p>
+              <p className="principle-description">The course is being released in complete unit-sized milestones. Units 1–6 are published with thirty detailed lessons and forty-eight worked questions. Unit 7 is included in this release candidate with five complete lessons and eight additional solved questions. Later units will appear only when their theory and aligned practice are complete.</p>
               <p className="principle-description"><Link href="/courses/dbms/question-bank">Unit-wise worked practice</Link></p>
             </div>
             <Database aria-hidden="true" size={30} color="var(--color-accent)" />
@@ -72,8 +72,8 @@ export default function DbmsCoursePage() {
           <SurfaceCard className="principle-card">
             <div>
               <Eyebrow>Practice</Eyebrow>
-              <h2 className="principle-title">Forty-eight questions. Complete reasoning.</h2>
-              <p className="principle-description">Attempt each question before revealing the solution. All forty-eight items currently published are original curriculum practice, not labelled as past-paper questions.</p>
+              <h2 className="principle-title">Fifty-six questions. Complete reasoning.</h2>
+              <p className="principle-description">Attempt each question before revealing the solution. All fifty-six items in this release candidate are original curriculum practice, not labelled as past-paper questions.</p>
               <ButtonLink href="/courses/dbms/question-bank" variant="secondary">Open worked question bank</ButtonLink>
             </div>
             <FileQuestion aria-hidden="true" size={30} color="var(--color-accent)" />
