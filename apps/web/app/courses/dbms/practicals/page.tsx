@@ -15,7 +15,7 @@ export default function DbmsPracticalsPage() {
     <>
       <SiteHeader />
       <main id="main-content">
-        <div className="container course-page">
+        <div className="container course-page dbms-practicals-page">
           <Link href="/courses/dbms" className="course-back-link"><ArrowLeft aria-hidden="true" size={14} /> Back to Database Management Systems</Link>
           <section className="course-hero">
             <Eyebrow>Practice / Database laboratory</Eyebrow>
