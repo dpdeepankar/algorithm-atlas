@@ -214,8 +214,8 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 
 ### Unit 15 — in development
 - Branch: feat/dbms-unit-15-nosql-databases, created from verified Unit 14 main SHA 0bf7bcbedde00dde3b0517d6a6befc427f742b8f.
-- First substantial unregistered draft committed: NoSQL: Meaning, History, Features and the Problems It Addresses. It explains why NoSQL emerged, the four principal data models, schema flexibility versus schema absence, workload-based selection, distribution, CAP under partition, consistency options and common trade-offs.
-- Lesson commit: b58868d38f388783d6dd732a77fe9b22d347a0de. It is not registered or learner-visible.
+- Two substantial unregistered lesson drafts committed: (1) NoSQL: Meaning, History, Features and the Problems It Addresses, covering the four principal data models, schema flexibility, distribution, CAP under partition and consistency; (2) Relational versus NoSQL Databases: Schema, Scale, Consistency and Trade-offs, covering modelling, aggregate boundaries, partitioning versus replication, consistency guarantees and workload-led selection.
+- Lesson commits: b58868d38f388783d6dd732a77fe9b22d347a0de and cf37bde98fb604717c3436d818c79c8467eded6c. Both are unregistered and not learner-visible.
 - Remaining planned lessons: relational versus NoSQL trade-offs; column-family modelling; graph, key-value and document model selection.
 - Eight original curriculum-practice questions, manifest registration, dedicated tests and the Unit 15 implementation record remain pending. No PYQ provenance is claimed.
 - No Unit 15 PR opened yet; one active development branch only. No CI claimed for the draft commit.
