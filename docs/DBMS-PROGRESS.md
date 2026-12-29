@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–6 are published. Unit 7 PR #150 is merged but its lesson records remained draft on main; Unit 8 is complete on its development branch pending exact-head validation.
+**Status:** In progress; Units 1–8 are published and Unit 9 is in exact-head validation.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 6 published; Units 7–8 awaiting publication correction/release | In progress |
-| Lessons | 77 | 30 published; Unit 7 has 5 merged-but-draft lessons; Unit 8 has 4 release-candidate lessons | In progress |
-| Unit-wise questions | At least 128 | 48 currently visible; Unit 7 and Unit 8 each have 8 banked questions awaiting published-module visibility | In progress |
+| Official units | 16 | 8 published; Unit 9 in release validation | In progress |
+| Lessons | 77 | 39 published; Unit 9 has 4 release-candidate lessons | In progress |
+| Unit-wise questions | At least 128 | 64 published; Unit 9 has 8 release-candidate questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
