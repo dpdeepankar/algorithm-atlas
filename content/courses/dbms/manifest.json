@@ -223,6 +223,22 @@
         "Relational algebra equivalence and query rewrites",
         "Statistics, cardinality estimation, plan choice and view processing"
       ]
+    },
+    {
+      "id": "dbms-module-13",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-13-object-oriented-database",
+      "title": "Unit 13: Object-Oriented Database",
+      "description": "Understand object persistence, complex objects, object-relational SQL types and references, object identity, ODL/OML/OQL, and compare OODBMS with object-relational systems.",
+      "sequence": 13,
+      "level": "Advanced",
+      "topicLabels": [
+        "Need for object-oriented databases and relational limitations",
+        "Object-relational complex data types, SQL inheritance and references",
+        "Object model, identity, ODL, OML and OQL",
+        "OODBMS and object-relational database comparison"
+      ]
     }
   ],
   "lessons": [
@@ -1286,6 +1302,78 @@
         "dbms-lesson-u12-relational-rewrites"
       ],
       "contentPath": "courses/dbms/lessons/u12-statistics-cardinality-plan-choice-and-view-processing.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u13-why-oodb",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-13",
+      "slug": "why-object-oriented-databases-and-complex-objects",
+      "title": "Why Object-Oriented Databases: Complex Objects and Relational Limits",
+      "summary": "Explain persistent objects, identity, state and behaviour, complex/nested structures, object graphs and where relational mapping becomes awkward.",
+      "sequence": 59,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u12-statistics-plans-views"
+      ],
+      "contentPath": "courses/dbms/lessons/u13-why-object-oriented-databases-and-complex-objects.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u13-object-relational-sql",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-13",
+      "slug": "object-relational-systems-complex-types-inheritance-references",
+      "title": "Object-Relational Systems: Complex Types, Inheritance and References",
+      "summary": "Model structured and collection types, typed tables, type inheritance, REF-like references, dereferencing and object-relational SQL concepts.",
+      "sequence": 60,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u13-why-oodb"
+      ],
+      "contentPath": "courses/dbms/lessons/u13-object-relational-systems-complex-types-inheritance-references.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u13-odl-oql",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-13",
+      "slug": "object-model-identity-odl-oml-and-oql",
+      "title": "Object Models, Identity, ODL, OML and OQL",
+      "summary": "Describe object identity, classes, attributes, methods, extents, relationships and the roles of ODL, object manipulation languages and OQL.",
+      "sequence": 61,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u13-object-relational-sql"
+      ],
+      "contentPath": "courses/dbms/lessons/u13-object-model-identity-odl-oml-and-oql.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u13-compare-oodb-or-db",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-13",
+      "slug": "compare-oodbms-and-object-relational-databases",
+      "title": "OODBMS vs Object-Relational Databases: Design and Use Cases",
+      "summary": "Compare object databases and object-relational systems across identity, querying, constraints, interoperability, tooling, transactions and use-case fit.",
+      "sequence": 62,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u13-odl-oql"
+      ],
+      "contentPath": "courses/dbms/lessons/u13-compare-oodbms-and-object-relational-databases.mdx",
       "status": "published"
     }
   ],
