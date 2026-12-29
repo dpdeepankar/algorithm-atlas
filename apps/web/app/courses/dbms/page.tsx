@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Database, FileQuestion } from "lucide-react";
 import { dbmsRegistry as registry } from "@/lib/curriculum";
-import bank from "../../../../../../content/courses/dbms/question-bank.json";
+import bank from "../../../../../content/courses/dbms/question-bank.json";
 import { CourseProgressPanel } from "@/components/course-progress-panel";
 import { SiteHeader } from "@/components/site-header";
 import { ButtonLink, Eyebrow, SurfaceCard } from "@/components/ui/primitives";
