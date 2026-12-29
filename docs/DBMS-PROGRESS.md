@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–14 are published and Unit 15 is integrated on the release-candidate branch pending exact-head validation.
+**Status:** In progress; Units 1–15 are published. Unit 16 is in development.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 14 published; Unit 15 release candidate | In progress |
-| Lessons | 77 | 67 published; 4 Unit 15 lessons integrated on the release-candidate branch | In progress |
-| Unit-wise questions | At least 128 | 112 published; 8 Unit 15 curriculum-practice questions integrated on the release-candidate branch | In progress |
+| Official units | 16 | 15 published; Unit 16 in development | In progress |
+| Lessons | 77 | 71 published; 6 Unit 16 lessons integrated on the development branch | In progress |
+| Unit-wise questions | At least 128 | 120 published; 8 Unit 16 curriculum-practice questions integrated on the development branch | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -232,3 +232,22 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Latest observed branch comparison: branch is ahead of main and zero commits behind; changed files are DBMS Unit 15 lessons, manifest, question bank, tests and progress/implementation docs only.
 - PR #158 opened against main. Exact current PR head before this validation note: `4581133278d38909588df21edc114018ca17ae7d`. Pull-request workflow run #648 (52508197667) was returned for that exact commit but ended `cancelled`; its sole validation job also reports `cancelled`, with no step-level logs returned. This is not a pass or a code failure. A fresh exact-head workflow is required before merge. No push workflow run was returned.
 - Automation checkpoint: corrected this ledger's top-level inventory to 14 published units, 67 published lessons and 112 published questions, with Unit 15's four lessons/eight questions identified as release-candidate only. The cancelled #648 run is recorded explicitly.
+
+
+### Unit 15 — merged and verified
+- PR #158 merged on 29 December 2026 after exact-head CI run #650 (52517484168) completed successfully.
+- Exact validated PR head: 93d6834a0bee84c8857f79bc842b4d66df5184bd.
+- Exact-head job passed dependency installation, lint, typecheck, unit tests, production build, Playwright runner/browser installation and browser E2E.
+- Merge commit and independently verified latest main SHA: 5800f21163979208cf939b472f33dbc3c7d20695.
+- Four lessons at sequences 68–71 and eight original curriculum-practice questions are published. No PYQ provenance is claimed.
+- No post-merge push workflow run was returned for the merge SHA.
+- Published inventory after merge: 15 units, 71 lessons and 120 worked questions.
+
+### Unit 16 — in development
+- Branch: feat/dbms-unit-16-emerging-models, created from verified main SHA 5800f21163979208cf939b472f33dbc3c7d20695.
+- Six substantial lessons drafted at sequences 72–77: distributed database architecture and transparency; fragmentation, replication and distributed query processing; active databases and ECA triggers; XML representation and secure integration; blockchain integrity and limitations; multimedia databases and database-backed web applications.
+- All eight required topic families are covered, including distributed DBMS architecture, horizontal/vertical/hybrid fragmentation, replication, semijoin/query cost, active databases, XML/XSD/XPath/XQuery, blockchain, multimedia and web application security.
+- Eight original curriculum-practice questions include worked solutions and remediation. All are labelled curriculum-practice with empty sourceRefs; no PYQ provenance is claimed.
+- Manifest registers the six lessons and Unit 16; question bank contains eight Unit 16 items. Historical Unit 1 and Unit 6–15 regression inventory assertions have been updated to 16 modules and 77 published lessons.
+- Dedicated Unit 16 regression test added for sequence/prerequisite integrity, required topic coverage, question completeness and learner-facing institution-neutrality.
+- Exact-head validation, content review, final ledger reconciliation and PR creation remain pending. No CI pass is claimed.
