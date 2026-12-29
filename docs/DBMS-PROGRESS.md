@@ -17,7 +17,7 @@
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
 | Official units | 16 | 14 published; Unit 15 in development | In progress |
-| Lessons | 77 | 67 published; Unit 15 has 1 unregistered draft lesson | In progress |
+| Lessons | 77 | 67 published; Unit 15 has 3 unregistered draft lessons | In progress |
 | Unit-wise questions | At least 128 | 112 published; Unit 15 question bank pending | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
@@ -214,8 +214,8 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 
 ### Unit 15 — in development
 - Branch: feat/dbms-unit-15-nosql-databases, created from verified Unit 14 main SHA 0bf7bcbedde00dde3b0517d6a6befc427f742b8f.
-- Two substantial unregistered lesson drafts committed: (1) NoSQL: Meaning, History, Features and the Problems It Addresses, covering the four principal data models, schema flexibility, distribution, CAP under partition and consistency; (2) Relational versus NoSQL Databases: Schema, Scale, Consistency and Trade-offs, covering modelling, aggregate boundaries, partitioning versus replication, consistency guarantees and workload-led selection.
-- Lesson commits: b58868d38f388783d6dd732a77fe9b22d347a0de and cf37bde98fb604717c3436d818c79c8467eded6c. Both are unregistered and not learner-visible.
-- Remaining planned lessons: relational versus NoSQL trade-offs; column-family modelling; graph, key-value and document model selection.
+- Three substantial unregistered lesson drafts committed: (1) NoSQL: Meaning, History, Features and the Problems It Addresses, covering the four principal data models, schema flexibility, distribution, CAP under partition and consistency; (2) Relational versus NoSQL Databases: Schema, Scale, Consistency and Trade-offs, covering modelling, aggregate boundaries, partitioning versus replication, consistency guarantees and workload-led selection; (3) Wide-Column and Graph Databases: Partitions, Clustering and Relationship Traversal, covering query-driven partition/clustering keys, partition-size estimates, skew/hot partitions, graph nodes/edges, two-hop traversal, path-versus-node semantics and model-specific failure modes.
+- Lesson commits: b58868d38f388783d6dd732a77fe9b22d347a0de, cf37bde98fb604717c3436d818c79c8467eded6c and 7482c2378a3eb03eae16c4e7524e297e356b79e6. All three are unregistered and not learner-visible.
+- Remaining planned lesson: key-value/document modelling and model selection, subject to the authoritative Unit 15 lesson map.
 - Eight original curriculum-practice questions, manifest registration, dedicated tests and the Unit 15 implementation record remain pending. No PYQ provenance is claimed.
-- No Unit 15 PR opened yet; one active development branch only. No CI claimed for the draft commit.
+- No Unit 15 PR opened yet; one active development branch only. The branch is five commits ahead of main and zero behind after the third lesson and this ledger update. No CI claimed for the draft commits.
