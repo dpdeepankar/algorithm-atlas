@@ -163,7 +163,7 @@
 ## Coverage and limitations
 
 - Indexed: five current-code papers, all visible question numbers and subparts in the opened PDFs.
-- This phase records 105 indexed rows/parts. Combined subparts are intentionally grouped where the source assigns one shared mark allocation.
+- Question/part entries are grouped where a source part contains several explicitly numbered subparts or a shared mark allocation; no recurrence percentages are calculated.
 - The index is a traceability aid. It does not yet provide paraphrased learner questions or worked solutions.
 - No question from the 16 predecessor MCS-023 papers is included in this phase.
 - Some compound questions span more than one unit; multi-unit mapping is explicit where needed.
