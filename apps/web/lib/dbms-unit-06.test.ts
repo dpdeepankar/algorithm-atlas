@@ -14,8 +14,8 @@ describe("DBMS Unit 6 higher normal forms", () => {
     expect(unitModule?.topicLabels).toHaveLength(4);
     expect(lessons).toHaveLength(4);
     expect(lessons.map((lesson) => lesson.sequence)).toEqual([27, 28, 29, 30]);
-    expect(dbmsRegistry.modules).toHaveLength(8);
-    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(39);
+    expect(dbmsRegistry.modules).toHaveLength(9);
+    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(43);
 
     for (const lesson of lessons) {
       expect(lesson.status).toBe("published");
@@ -51,7 +51,7 @@ describe("DBMS Unit 6 higher normal forms", () => {
 
   it("provides eight complete Unit 6 questions with honest curriculum provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 6);
-    expect(unit?.questions).toHaveLength(8);
+    expect(unit?.questions).toHaveLength(9);
     const ids = unit?.questions.map((question) => question.id) ?? [];
     expect(new Set(ids).size).toBe(8);
     for (const question of unit?.questions ?? []) {
