@@ -19,8 +19,8 @@
 | Official units | 16 | 16 published | Complete |
 | Lessons | 77 | 77 published | Complete |
 | Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
-| Unit assessments | 16 | 16 integrated on the assessment branch | In progress |
-| Block assessments | 4 | 0 | Not started |
+| Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
+| Block assessments | 4 | 4 implemented on the active block-assessment branch | In progress |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
 | Final audit | 1 | 0 | Not started |
@@ -267,4 +267,14 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Assessment interaction is local-only: 75-minute countdown, typed responses held in tab memory, solutions unlocked on submit or timeout, no persistence and no readiness/mastery score.
 - Dedicated tests validate 16 assessments, unique question references, mark totals and official unit mapping. Browser E2E covers route navigation, solution unlock and mobile overflow.
 - No authentic PYQ-derived questions have been published yet. Existing 128 questions are original curriculum practice. PYQ-derived content remains blocked on exact source question and paper/session/question provenance review.
-- Next sequence: complete and merge the Unit Assessment engine; then deliver four block assessments; then three current-format 3-hour/100-mark practice papers; then the ten-session DBMS-only practical companion; then final audit. C++ practical remains excluded.
+- PR #160 merged by squash after exact-head CI run #655 (52527536184) passed lint, typecheck, unit tests, production build and Playwright E2E. Exact validated head: `12d929a7b5ab4bccb2ced1e5fd65b251ba131cd1`. Merge SHA and verified main SHA: `e039ff7368550e0923417c41068999181b914300`. The earlier run #654 failed because a generic text locator counted five page occurrences instead of the four solution headings; the assertion was scoped to `.dbms-assessment-solution h4` and the full browser suite then passed. No post-merge push workflow was returned.
+- Next sequence: four block assessments; then three current-format 3-hour/100-mark practice papers; then the ten-session DBMS-only practical companion; then final audit. C++ practical remains excluded.
+
+
+### Block assessments — implementation in progress
+- Branch: `feat/dbms-block-assessments`, created from verified main SHA `e039ff7368550e0923417c41068999181b914300`.
+- Four timed block assessments are being built with eight questions each, selected by stable IDs from the existing unit-wise question bank. Block boundaries follow the official syllabus map and collectively cover Units 1–16.
+- Duration is 150 minutes per block assessment. Mark totals are derived from the referenced question records, not hard-coded independently.
+- All selected items remain labelled original curriculum practice; no PYQ provenance is claimed. Responses remain in browser memory only.
+- Implementation includes a block catalogue, dynamic block routes, shared assessment runner, course landing-page integration, dedicated data/mark/block-boundary tests and Playwright navigation/submission/mobile checks.
+- Exact-head CI and merge are pending. Do not mark this milestone complete until all gates pass.
