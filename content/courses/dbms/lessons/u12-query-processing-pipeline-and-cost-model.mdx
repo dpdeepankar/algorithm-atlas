@@ -1,0 +1,187 @@
+# Query-Processing Pipeline and the Database Cost Model
+
+## Why query evaluation matters
+
+A SQL statement describes the result a user wants. It does not normally prescribe the exact sequence of reads, joins, sorts and intermediate results that the database must perform. The DBMS translates the statement into candidate execution plans, estimates their resource costs, chooses a plan and executes it.
+
+This distinction matters because two plans can return exactly the same rows while doing radically different amounts of work. A query that is logically correct can still consume excessive I/O, memory, CPU or network bandwidth. Query evaluation is the study of how the DBMS performs that work and how we compare alternatives.
+
+## 1. From SQL text to result rows
+
+A simplified query-processing pipeline is:
+
+```text
+SQL text
+   |
+   v
+Parser and binder  ---> syntax, names, types, permissions
+   |
+   v
+Logical query representation
+   |
+   v
+Rewrite and equivalence rules
+   |
+   v
+Candidate physical plans
+   |
+   v
+Cost estimation and plan selection
+   |
+   v
+Execution engine
+   |
+   v
+Rows returned to the client
+```
+
+The stages have different responsibilities:
+
+- **Parsing** checks whether the statement follows SQL grammar and builds a structured representation.
+- **Binding** resolves table and column names, data types, functions and privileges.
+- **Logical rewriting** applies semantics-preserving transformations, such as pushing a safe filter closer to its input.
+- **Physical planning** chooses algorithms: table scan or index scan, nested-loop or hash join, in-memory or external sort, and so on.
+- **Cost estimation** predicts resource use using table and index statistics.
+- **Execution** runs the selected operators and produces rows.
+
+A logical operator says *what* operation is required. A physical operator says *how* it will be carried out. For example, a logical join can be implemented by a nested-loop join, hash join or sort-merge join.
+
+The optimizer is not free to change meaning. Every rewrite must preserve the query's observable semantics, including duplicate behaviour, NULL rules, outer-join preservation and ordering requirements where they apply.
+
+## 2. A mental model: pages, not just rows
+
+Database files are read and written in pages or blocks. A query may request a few columns from a million-row table, but the physical cost depends on how those rows are laid out, which pages contain them, whether useful indexes exist, and whether pages are already cached.
+
+Important vocabulary:
+
+- **Page/block:** a fixed-size unit of database storage and I/O.
+- **Buffer pool:** memory frames that cache database pages.
+- **Cardinality:** the number of rows produced by a table or operator.
+- **Selectivity:** the fraction of input rows that satisfy a predicate.
+- **I/O cost:** page reads and writes required by an operation.
+- **CPU cost:** comparisons, hashing, expression evaluation and tuple processing.
+- **Memory cost:** working space required for operators such as hash joins and sorts.
+- **Network cost:** data transferred between nodes in a distributed execution.
+- **Intermediate result:** rows produced by one operator and consumed by another.
+
+For many disk-oriented textbook calculations, page I/O is the dominant cost and CPU is simplified or ignored. That is a model assumption, not a universal law. On modern systems, CPU, memory bandwidth, cache misses, compression, concurrency and network transfer can dominate particular workloads.
+
+## 3. The basic I/O cost model
+
+Let:
+
+- B(R) be the number of pages occupied by relation R.
+- T(R) be the number of tuples in relation R.
+- M be the number of available buffer pages.
+- b be the number of pages read or written by an operation.
+
+A first approximation for a full sequential scan is:
+
+[
+C_{scan}(R) approx B(R)
+]
+
+This counts page reads and assumes the relation is not already resident in memory. It ignores CPU predicate cost and treats sequential page reads uniformly.
+
+A more complete model can be expressed as:
+
+[
+C = alpha C_{I/O} + eta C_{CPU} + gamma C_{memory} + delta C_{network}
+]
+
+The coefficients represent the relative importance or measured price of each resource for a particular system and workload. There is no universal set of coefficients.
+
+### Worked example 1: full scan
+
+A table occupies 12,000 pages. A query has a predicate that matches 2% of its rows, but there is no usable index and the predicate must be checked against every row.
+
+1. The scan must inspect all 12,000 pages.
+2. The matching fraction is 0.02, so the output cardinality is approximately 0.02 × T(R).
+3. The output is small relative to the input, but that does not make the scan itself small.
+4. Under the simple page-I/O model, the scan costs approximately 12,000 page reads.
+
+**Result:** low output cardinality does not imply low scan cost. Selectivity affects the result size; access paths determine how much input must be inspected.
+
+## 4. Estimating output cardinality
+
+The optimizer needs estimates of how many rows each operator will produce. A common introductory assumption is uniform distribution.
+
+For a selection predicate:
+
+[
+|sigma_{A=v}(R)| approx rac{T(R)}{V(R,A)}
+]
+
+where V(R,A) is the estimated number of distinct values of attribute A in R.
+
+For a range predicate, an introductory estimate may use the fraction of the value range covered, provided the distribution is approximately uniform and the bounds are meaningful.
+
+### Worked example 2: equality selectivity
+
+Suppose Employee has 80,000 rows and the statistics report 400 distinct department IDs. Assume values are uniformly distributed and there are no exceptional NULL or skew effects.
+
+For a query selecting rows where DepartmentId equals 17:
+
+1. Total rows = 80,000.
+2. Distinct department IDs = 400.
+3. Estimated rows per department = 80,000 / 400.
+4. Estimated result cardinality = 200 rows.
+
+The estimate is 200 rows. It is not a guarantee that exactly 200 rows exist. If department 17 is unusually large, the uniformity assumption fails. A histogram or most-common-value statistic may give a better estimate.
+
+## 5. Why statistics affect plan choice
+
+The optimizer commonly uses metadata such as:
+
+- table row counts and page counts;
+- distinct-value counts;
+- histograms and most-common values;
+- NULL fractions;
+- index height, clustering and leaf-page information;
+- constraints and known uniqueness;
+- sampled or maintained distribution statistics.
+
+Statistics can become stale after large data changes. A bad cardinality estimate can make a locally attractive operator produce a huge intermediate result, which then makes later operators expensive.
+
+Consider joining Orders to Customers. If the optimizer underestimates the number of qualifying orders by a factor of 100, it may choose a nested-loop plan that performs far more repeated lookups than expected. The join algorithm is not inherently wrong; the input estimate was wrong for the current data.
+
+## 6. Comparing plans safely
+
+A plan comparison must state its assumptions. For example:
+
+| Question | Why it matters |
+|---|---|
+| How many pages are read? | Captures major disk I/O |
+| Is the access sequential or random? | Random I/O may have different latency |
+| How many rows flow between operators? | Large intermediates increase downstream work |
+| Does the operator fit in memory? | A spill can add substantial I/O |
+| Is the index covering and selective? | It may avoid base-table lookups |
+| Is data cached? | Warm-cache and cold-cache costs differ |
+| Is data distributed? | Network transfer and remote execution matter |
+
+Do not compare a cold full scan against a warm index lookup and claim the index is universally cheaper. Do not treat estimated cost units as elapsed milliseconds unless the DBMS explicitly defines and calibrates them that way.
+
+## 7. Common mistakes and edge cases
+
+1. **Confusing output rows with pages read.** A selective predicate can still require a full scan.
+2. **Treating selectivity as exact.** Statistics are estimates and may be stale or skewed.
+3. **Assuming an index always wins.** A low-selectivity lookup can require many random table-page reads; a sequential scan may be cheaper.
+4. **Ignoring memory limits.** A hash join or sort that spills to disk can cost much more than its in-memory estimate.
+5. **Ignoring semantic constraints.** Reordering an outer join or moving a predicate across it can change which unmatched rows survive.
+6. **Treating one cost model as universal.** Workloads differ: analytics, OLTP and distributed queries have different bottlenecks.
+
+## 8. Exam-answer structure
+
+For a query-processing or cost-model question:
+
+1. Define query processing and distinguish logical from physical plans.
+2. Draw the pipeline from parsing and binding through optimization and execution.
+3. State the cost model and its assumptions, especially whether CPU and memory are ignored.
+4. Identify the relevant relation sizes, page counts, selectivities and distinct-value statistics.
+5. Show each estimate step, retaining units such as pages and rows.
+6. Compare candidate plans using the same assumptions.
+7. State limitations: skew, stale statistics, caching, memory spills or network transfer.
+
+## Recap
+
+SQL specifies the required result, while the optimizer chooses an execution strategy. Query evaluation relies on page-level storage facts, operator cardinalities, statistics and resource costs. Estimates are useful only when their assumptions are explicit. A good plan is not the one with the prettiest SQL; it is the semantics-preserving plan expected to use the least relevant resources for the actual workload.
