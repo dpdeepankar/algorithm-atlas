@@ -3,7 +3,7 @@
 **Milestone:** Ten-session DBMS-only practical companion  
 **Branch:** `feat/dbms-practical-companion`  
 **Base:** `3881315221e7dfff768cfc7677757402a9c675ec`  
-**Status:** Ten-session content, a learner-facing index route and static regression coverage drafted; exact-head CI and executable database validation remain pending.
+**Status:** Merged and validated on 30 December 2026. Ten-session content, learner-facing route, static regression coverage, PostgreSQL 16 execution and responsive browser validation are complete.
 
 ## Scope
 
@@ -40,19 +40,29 @@ Each session record includes objectives, prerequisites, setup SQL, tasks, soluti
 
 - Added `apps/web/lib/dbms-practicals.test.ts` to validate ten unique ordered sessions, required instructional fields, topic coverage, institution-neutrality and guarded transfer logic.
 - The content JSON was parsed after creation and contains ten sessions with unique IDs.
-- The static test has not yet been run in CI.
+- Exact-head CI run #682 passed the static DBMS practical tests, lint, typecheck, unit tests and production build.
 - Added `.github/workflows/dbms-practicals.yml` with a disposable PostgreSQL 16 service. It executes all setup/solution SQL in sequence and runs `scripts/dbms-practicals/assertions.sql` to verify row counts, trigger auditing, balance conservation and failed-transfer atomicity.
-- The PostgreSQL workflow has not yet run on the current PR head. No SQL runtime success is claimed until its exact-head result is green.
+- Exact-head PostgreSQL 16 workflow run #9 passed: all ten sessions' setup and solution SQL executed in sequence, and runtime assertions passed for row counts, trigger auditing, balance conservation and failed-transfer atomicity.
 - Added `/courses/dbms/practicals` with all ten sessions, preparation/solution SQL, expected results, failure modes and verification steps.
 - Added a course landing-page link to the practical companion.
 - Sessions run in order against one disposable database; reset before replaying the sequence.
-- Accessibility, responsive and browser E2E checks remain pending until exact-head CI.
+- The full Playwright browser suite passed, including the 390px practical-route overflow assertion. The initial 427px overflow was fixed with scoped layout containment and SQL-block scrolling; the test was not weakened.
 
 ## Publication gate
 
-Do not expose these sessions through the learner navigation until:
-1. the static content tests pass;
-2. PostgreSQL 16 execution verifies setup and solution SQL, including failure cases and two-session isolation demonstrations;
-3. a complete route and accessible session index/detail experience is integrated;
-4. responsive and browser E2E tests pass; and
-5. the progress ledger records the exact validated head and merge SHA.
+Publication gates were met before merge:
+1. Static content tests passed on exact PR head `7c10086a39281996e73243b1763b6e4f4458bfdf`;
+2. PostgreSQL 16 execution and runtime assertions passed on the exact PR head;
+3. The learner-facing route and session index are integrated;
+4. Responsive and browser E2E tests passed; and
+5. The progress ledger records the exact validated head and merge SHA.
+
+
+## Merge record
+
+- PR #167: merged by squash on 30 December 2026.
+- Validated PR head: `7c10086a39281996e73243b1763b6e4f4458bfdf`.
+- Merge SHA: `73fc0a519e0b8904ab9fd9bb1839cc005dda7243`.
+- CI run #682 (`52616425615`): success.
+- PostgreSQL 16 run #9 (`52616425989`): success.
+- Browser validation includes the mobile overflow regression at 390px. Initial failure at 427px was corrected in page layout/CSS; the test assertion was retained.
