@@ -5,11 +5,11 @@ test.describe("DBMS full practice paper 3", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/courses/dbms/practice-papers");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Full Practice Papers");
-    await page.getByRole("link", { name: "Open full practice paper", exact: true }).click();
+    await page.getByRole("link", { name: "Open full practice paper 3", exact: true }).click();
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Full Practice Paper 3");
     await expect(page.getByText("180 minutes · 100 marks · Q1 compulsory + any three of Q2–Q5")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Compulsory short and structured questions" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Compulsory concepts and applied foundations" })).toBeVisible();
     const submit = page.getByRole("button", { name: "Submit paper and reveal worked solutions" });
     await expect(submit).toBeDisabled();
 
@@ -25,7 +25,7 @@ test.describe("DBMS full practice paper 3", () => {
     await submit.click();
     await expect(page.getByRole("status")).toContainText("Practice attempt complete");
     await expect(page.locator(".dbms-assessment-solution h4")).toHaveCount(24);
-    await expect(page.getByText(/Award marks for correct reasoning/)).toBeVisible();
+    await expect(page.getByText(/Award method marks/)).toBeVisible();
   });
 
   test("paper route has no horizontal overflow at mobile width", async ({ page }) => {
