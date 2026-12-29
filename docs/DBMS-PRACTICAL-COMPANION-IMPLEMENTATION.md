@@ -41,9 +41,11 @@ Each session record includes objectives, prerequisites, setup SQL, tasks, soluti
 - Added `apps/web/lib/dbms-practicals.test.ts` to validate ten unique ordered sessions, required instructional fields, topic coverage, institution-neutrality and guarded transfer logic.
 - The content JSON was parsed after creation and contains ten sessions with unique IDs.
 - The static test has not yet been run in CI.
-- No PostgreSQL execution test has yet been run. Before claiming executable validation, add a disposable PostgreSQL 16 service or a reproducible local test harness and assert the stated outputs.
+- Added `.github/workflows/dbms-practicals.yml` with a disposable PostgreSQL 16 service. It executes all setup/solution SQL in sequence and runs `scripts/dbms-practicals/assertions.sql` to verify row counts, trigger auditing, balance conservation and failed-transfer atomicity.
+- The PostgreSQL workflow has not yet run on the current PR head. No SQL runtime success is claimed until its exact-head result is green.
 - Added `/courses/dbms/practicals` with all ten sessions, preparation/solution SQL, expected results, failure modes and verification steps.
 - Added a course landing-page link to the practical companion.
+- Sessions run in order against one disposable database; reset before replaying the sequence.
 - Accessibility, responsive and browser E2E checks remain pending until exact-head CI.
 
 ## Publication gate
