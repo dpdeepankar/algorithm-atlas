@@ -103,6 +103,25 @@ A Department object has a collection of Employee objects.
 
 Changing the SELECT expression changes the result type. Selecting e may return object references; selecting e.name returns values.
 
+### Worked example 2: query an extent and navigate a relationship
+
+Suppose each Department has an employees collection and each Employee has salary and name attributes.
+
+```sql
+SELECT e.name
+FROM d IN Departments, e IN d.employees
+WHERE e.salary > 100000;
+```
+
+1. Departments is the extent containing persistent Department objects.
+2. The variable d binds one department at a time.
+3. The path d.employees exposes the related Employee collection.
+4. The variable e binds each employee object in that collection.
+5. The predicate filters objects by salary.
+6. The SELECT clause returns name values, not Employee object references.
+
+The example is OQL-style and illustrative; the exact grammar depends on the implementation.
+
 ## 5. ODL, OML and OQL compared
 
 | Language | Main role | Typical operation |
