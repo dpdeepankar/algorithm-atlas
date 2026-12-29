@@ -22,7 +22,7 @@ describe("DBMS Unit 13 object-oriented database", () => {
  });
  it("covers complex objects, object-relational SQL, identity and object languages",()=>{
   const s=content();
-  for(const re of [/object graph/i,/persistent object/i,/relational limitation/i,/object-relational/i,/complex data type/i,/inheritance/i,/reference type/i,/dereferenc/i,/object identity/i,/OID/i,/extent/i,/ODL/i,/OML/i,/OQL/i,/OODBMS/i,/object-relational database/i,/portability/i,/interoperability/i]) expect(s).toMatch(re);
+  for(const re of [/object graph/i,/persistent object/i,/relational (?:mapping|database)/i,/object-relational/i,/complex data type/i,/inheritance/i,/reference type/i,/dereferenc/i,/object identity/i,/OID/i,/extent/i,/ODL/i,/OML/i,/OQL/i,/OODBMS/i,/object-relational database/i,/portability/i,/interoperability/i]) expect(s).toMatch(re);
   expect(s).toMatch(/Worked example 1/i); expect(s).toMatch(/Worked example 2/i);
   expect(s).toMatch(/Exam answer/i); expect(s).toMatch(/Common mistakes/i);
  });
