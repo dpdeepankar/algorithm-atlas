@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit Assessments",
-  "methodology": "Each unit assessment selects four representative questions from the published worked-practice bank. It is a timed, closed-book practice attempt with solutions unlocked only after submission or timer expiry. Responses exist only in the current browser tab and are not persisted. These are original curriculum-practice questions, not authentic past-paper questions.",
+  "methodology": "Each unit assessment selects four representative questions from the published worked-practice bank. It is a timed, closed-book practice attempt with solutions unlocked only after submission or timer expiry. Responses exist only in the current browser tab, are not persisted and are not transmitted to a server. These are original curriculum-practice questions, not authentic past-paper questions.",
   "units": [
     {
       "unit": 1,
