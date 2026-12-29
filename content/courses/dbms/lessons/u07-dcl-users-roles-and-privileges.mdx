@@ -1,0 +1,198 @@
+## Control who can do what
+
+A database can contain correct tables and still be unsafe if every application account can read, change or remove everything. Data Control Language (DCL) is the part of SQL commonly used to grant and revoke privileges. Exact commands and role behaviour vary by product, but the security model is consistent: identify a principal, define the smallest required permission, apply it to the correct object, and review how that permission can spread.
+
+This lesson treats privileges as an access-control design problem, not a command memorisation exercise.
+
+## Learning goals
+
+You should be able to distinguish authentication from authorization; explain users, roles and object privileges; use GRANT and REVOKE in standard-style examples; reason about grant options and role membership; apply least privilege; and identify risks in broad or inherited permissions.
+
+## 1. Mental model: identity is not permission
+
+Authentication answers, “Who is connecting?” Authorization answers, “What may this identity do?”
+
+A database principal may be a user, service account, role or another product-specific identity. A role groups permissions so that administrators can assign a job function without repeating individual grants for every person.
+
+Think of access as a chain:
+
+1. A connection authenticates a principal.
+2. The DBMS determines direct privileges and privileges inherited through roles.
+3. The DBMS checks the required privilege when an operation is attempted.
+4. The operation is allowed or rejected according to the effective permissions and other security controls.
+
+A successful login does not imply permission to SELECT, INSERT, UPDATE or DELETE every table.
+
+## 2. Object privileges and role design
+
+Common object privileges include:
+
+| Privilege | Typical meaning |
+|---|---|
+| SELECT | Read rows or query an object |
+| INSERT | Add rows |
+| UPDATE | Change permitted columns or rows |
+| DELETE | Remove rows |
+| REFERENCES | Create a foreign-key reference to an object, where supported |
+| EXECUTE | Invoke a routine or stored procedure, where supported |
+
+System privileges, schema ownership and administrative capabilities are different from ordinary object privileges. Do not grant a broad administrative role merely because an application needs to read one table.
+
+A useful role design separates responsibilities:
+
+- `report_reader`: SELECT on approved reporting views.
+- `course_editor`: limited INSERT and UPDATE on course-maintenance objects.
+- `application_runtime`: only the operations required by the application.
+- `db_admin`: tightly controlled administrative work, not a normal application identity.
+
+Prefer granting access to a view when an application needs only selected columns or rows. A view can reduce the exposed surface, but its security behaviour depends on the DBMS, view definition and ownership rules. Test it on the target engine.
+
+## 3. GRANT: give the minimum required privilege
+
+A standard-style example:
+
+```sql
+GRANT SELECT
+ON training.Course
+TO report_reader;
+```
+
+This grants read access on one named object to the principal or role `report_reader`, subject to the DBMS's authorization model.
+
+A broader grant:
+
+```sql
+GRANT SELECT, INSERT, UPDATE
+ON training.Course
+TO course_editor;
+```
+
+This should be used only if the role genuinely needs all three operations. UPDATE may also be restricted to selected columns in products that support column-level grants.
+
+Avoid granting DELETE just because INSERT and UPDATE are required. Privileges are independent capabilities.
+
+## Worked example 1: derive grants from a job requirement
+
+A reporting service must read course titles and publication status but must not read fee or learner records.
+
+1. Identify the required task: generate a course catalogue.
+2. Identify the minimum data: title and publication status.
+3. A table-level SELECT on the full Course table may expose unnecessary columns.
+4. Define a view exposing only the approved columns, for example `reporting.PublishedCourse`.
+5. Grant SELECT on that view to `report_reader`.
+6. Do not grant SELECT on learner, payment or fee tables.
+7. Test the reporting identity: the intended query should work, while direct access to restricted objects should fail.
+
+The principle is least privilege: permissions should be sufficient for the task and no broader.
+
+## 4. Grant options and privilege propagation
+
+Some DBMSs allow a grantee to pass a privilege to another principal. A standard-style example is:
+
+```sql
+GRANT SELECT
+ON training.Course
+TO team_lead
+WITH GRANT OPTION;
+```
+
+The grant option is not the same as ordinary SELECT. It allows the grantee to grant that privilege onward, within the DBMS's rules.
+
+This creates a permission graph. If a principal can delegate access, an administrator must understand who received the delegated grant and what happens when an upstream grant is revoked.
+
+Do not use grant options for routine application accounts. Delegation should be deliberate, documented and reviewed.
+
+## 5. REVOKE: remove access and inspect dependencies
+
+A basic example:
+
+```sql
+REVOKE UPDATE
+ON training.Course
+FROM course_editor;
+```
+
+This requests removal of the specified privilege from the named principal. The effective result may still include UPDATE if the principal receives it through another role or direct grant.
+
+Some DBMSs support different behaviours when other grants depend on the revoked grant, such as cascading removal or restricting the revoke. Syntax and dependency rules are product-specific. Never assume that one vendor's CASCADE or RESTRICT behaviour is portable.
+
+Role membership also matters. Removing a direct grant does not necessarily remove a privilege inherited through another role. Review the complete permission graph, not only one GRANT statement.
+
+## Worked example 2: reason about effective access
+
+Suppose:
+
+- `report_reader` has SELECT on `reporting.PublishedCourse`.
+- `course_editor` has SELECT, INSERT and UPDATE on `training.Course`.
+- User `analyst_a` belongs to `report_reader`.
+- User `analyst_a` has no membership in `course_editor`.
+
+Reason through the result:
+
+1. The user authenticates as `analyst_a`.
+2. The DBMS evaluates direct grants and role membership.
+3. SELECT on the reporting view is inherited through `report_reader`.
+4. No grant to `course_editor` is inherited.
+5. A SELECT from the reporting view is permitted.
+6. An UPDATE to `training.Course` is not permitted through the listed grants.
+7. If another direct grant or role grants UPDATE, the conclusion changes; inspect all effective grants.
+
+A role name alone does not prove a user's permissions. Membership and inheritance determine the effective set.
+
+## 6. Least privilege as an operational control
+
+A defensible database permission review asks:
+
+- Which service or person needs the access?
+- Which exact objects and operations are required?
+- Can a view or stored routine expose less data?
+- Are permissions inherited through roles?
+- Can the principal delegate privileges?
+- Is the account used interactively or by an application?
+- How are credentials rotated and access reviewed?
+- What happens when the person leaves or the service is retired?
+
+Use separate identities for migrations, application runtime and reporting. The application should not connect using the schema owner or an administrator account. A migration identity may need DDL rights during deployment; the runtime identity normally should not.
+
+## 7. Common mistakes and edge cases
+
+- Confusing successful authentication with authorization.
+- Granting ALL PRIVILEGES when only SELECT is required.
+- Giving application accounts ownership or administrative roles.
+- Forgetting that role membership can provide inherited access.
+- Assuming REVOKE removes every route to a privilege.
+- Using WITH GRANT OPTION without a delegation requirement.
+- Assuming GRANT syntax and revoke dependency behaviour are identical across DBMS products.
+- Treating a view as automatically secure without testing its execution and ownership semantics.
+- Forgetting that column-level, row-level and routine privileges may be product-specific.
+
+## Portability and safety assumptions
+
+The examples use standard-style object grants and role names. User creation, role membership, schema ownership, column grants, row-level security, default privileges and revoke dependency syntax differ across engines. Run security tests against the exact production DBMS and version.
+
+Authorization is only one layer. Network controls, secret management, encryption, auditing, application authorization and safe query construction remain necessary. SQL grants do not prevent SQL injection by themselves.
+
+## Exam answer structure
+
+For a DCL question, define authentication and authorization, identify the principal and object, show the minimum GRANT or REVOKE statement, explain role inheritance and grant option if relevant, then state the security consequence. For a scenario, produce a small privilege matrix and justify why broader permissions are unnecessary.
+
+## Independent practice
+
+**1.** Distinguish authentication from authorization.  
+**Answer:** Authentication establishes identity; authorization determines permitted operations on resources.
+
+**2.** A report needs to read two columns from a table containing sensitive data. What is a safer design than granting full table SELECT?  
+**Answer:** Expose an approved view containing only those columns and grant SELECT on the view, after verifying the DBMS's view-security behaviour.
+
+**3.** What additional capability does WITH GRANT OPTION provide?  
+**Answer:** It allows the grantee to delegate the granted privilege to another principal, subject to DBMS rules.
+
+**4.** Why might REVOKE UPDATE fail to remove a user's effective UPDATE capability?  
+**Answer:** The user may receive UPDATE through another direct grant or inherited role.
+
+**5.** Why should an application runtime account not own the schema?  
+**Answer:** Ownership usually carries broad control over objects and increases the impact of a compromised application identity.
+
+## Takeaway
+
+DCL manages permissions, but secure access depends on the complete graph of direct grants, role membership and delegation. Grant the smallest capability on the narrowest useful object, test both allowed and denied operations, and keep administrative identities separate from application runtime.

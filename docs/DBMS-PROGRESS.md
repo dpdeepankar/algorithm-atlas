@@ -1,8 +1,8 @@
 # DBMS Course Progress Ledger
 
 **Active course:** Database Management Systems  
-**Last updated:** 28 December 2026  
-**Status:** In progress; Units 1–5 merged. Unit 6 is the active development milestone.
+**Last updated:** 29 December 2026  
+**Status:** In progress; Units 1–6 merged. Unit 7 is a complete release candidate staged as draft content until exact-head validation and merge.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 5 published | In progress |
-| Lessons | 77 | 26 published; Unit 6 draft started | In progress |
-| Unit-wise questions | At least 128 | 40 published | In progress |
+| Official units | 16 | 6 published; Unit 7 release candidate | In progress |
+| Lessons | 77 | 30 published; 5 Unit 7 draft lessons | In progress |
+| Unit-wise questions | At least 128 | 48 published; 8 Unit 7 draft questions | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -67,25 +67,36 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 - No post-merge push workflow run was returned.
 - Published inventory after merge: 26 lessons and 40 worked questions.
 
-### Unit 6 — active implementation
+### Unit 6 — merged
 - Branch: feat/dbms-unit-06-higher-normal-forms.
 - Base main SHA: 52dbe5392337f4f432dce07bce20813fc480a054.
-- Four complete lesson drafts are committed: multivalued dependencies; 4NF decomposition; join dependencies and 5NF; 6NF and DKNF scope. Each contains three worked examples, assumptions, common mistakes and an exam-answer structure.
-- Eight original curriculum-practice questions with worked solutions and remediation are added to the question bank; no PYQ provenance is claimed.
-- Manifest now registers Unit 6 and four sequential lesson routes (planned sequence 27–30). The course overview on the branch reflects 30 lessons and 48 questions.
-- Lesson commits: c469af1b3b420a046e67d24e6591f284903dfd8d, d62f7ca6a5ac2598fc71b27106338050c62f8439 and 6420b11522bd5d300fd30b98303e5cc3990b567c. Question-bank, manifest and overview commits are also on the branch.
-- Added dedicated Unit 6 Vitest coverage for lesson/route/prerequisite completeness, topic coverage through 6NF/DKNF, eight-question solution structure and institution-neutrality. Updated the existing DBMS registry inventory assertion and course overview totals.
-- Exact-head pull_request workflow run #618 (52355411786) failed at lint before later gates ran. Root cause: Next.js ESLint rule `@next/next/no-assign-module-variable` rejected a test-local variable named `module` in `apps/web/lib/dbms-unit-06.test.ts` (line 13). Renamed it to `unitModule`; no test was removed or weakened.
-- Corrective commit: 410b90d5ad3fc75b36d83860e68a737c6e17c624. The follow-up exact-head pull_request workflow run #619 (52365483116), associated with branch commit `fffdc49d37894f119635ec1ca846133acc63fc74`, passed lint, typecheck, unit tests, production build and Playwright browser E2E.
-- Added `.github/e2e/dbms-accessibility-responsive.spec.cjs` with semantic-main/heading and keyboard-focus smoke checks plus 390px viewport overflow checks for the DBMS course and Unit 6 lesson routes (commit `215bed485fec16fbd5014d55773237ca184111d2`).
-- Exact-head pull_request workflow run #621 (52376025809) ran on the merge ref for branch commit d28e178192583dec6e47fa1a3ac56f51ee8d93cd. Lint, typecheck, unit tests and production build passed; Playwright reported 128 passed and one failure in the new DBMS smoke spec. Root cause was a heading text assertion expecting a space between adjacent inline text nodes (`DatabaseManagement Systems` was rendered without that whitespace), not an application navigation or layout failure.
-- Fixed the assertion to check the two stable heading text fragments independently. Correction commit: 91a2e4f418fe557efa80296149563bed875c0263. This preserves the heading check and does not relax the semantic landmark, keyboard focus or mobile overflow assertions.
-- Remaining: obtain exact-head CI for the corrected spec, review all results, then merge. The accessibility/responsive checks are targeted smoke tests, not a claim of a complete WCAG audit.
-- Unit 6 is registered in the PR branch manifest but remains unpublished on `main` until PR #149 passes exact-head CI and is merged.
+- Four complete lesson drafts: multivalued dependencies; 4NF decomposition; join dependencies and 5NF; 6NF and DKNF scope. Each contains three worked examples, assumptions, common mistakes and an exam-answer structure.
+- Eight original curriculum-practice questions with worked solutions and remediation; no PYQ provenance claimed.
+- Dedicated Unit 6 Vitest coverage for lesson/route/prerequisite completeness, topic coverage through 6NF/DKNF, eight-question solution structure and institution-neutrality.
+- Exact-head pull_request workflow run #622 (52386170288) passed lint, typecheck, unit tests, production build and Playwright E2E, including DBMS semantic-landmark, keyboard-focus and 390px responsive overflow smoke tests.
+- PR #149 squash-merged on 29 December 2026. Verified merge SHA and main SHA: c70d8478902e0d68a9778757626197335e25b7e2.
+- No post-merge push workflow run was returned. Responsive/accessibility tests are targeted smoke checks, not a complete WCAG audit.
+- Published inventory after merge: 30 lessons and 48 worked questions.
 
-## Outstanding scope
+### Unit 7 — active release candidate
+- Branch: feat/dbms-unit-07-sql-fundamentals; base main SHA c70d8478902e0d68a9778757626197335e25b7e2.
+- Five complete lesson drafts: SQL environment/schemas/types; DDL and constraints; DML and SELECT; DCL/users/roles/privileges; aggregates/GROUP BY/HAVING.
+- DCL covers authentication versus authorization, object privileges, role inheritance, GRANT OPTION, REVOKE dependencies and least privilege. Aggregate lesson covers COUNT(*) versus COUNT(column), NULL handling, grouping, WHERE/HAVING and weighted-average pitfalls.
+- Eight original curriculum-practice questions cover constraints, composite foreign keys, staged migration, DML predicates, three-valued logic, least-privilege grants, aggregate NULL semantics and grouped query calculation. Each has at least six solution steps and remediation; no PYQ provenance is claimed.
+- Manifest registers five sequential Unit 7 lessons (sequences 31–35) after Unit 6 with `status: draft`; question bank contains eight Unit 7 items, but course and question-bank pages expose only units with published lessons. Branch inventory: 35 registered lessons, of which 30 are published; 56 total bank records, of which 48 are exposed as published practice.
+- Dedicated Unit 7 tests cover lesson routes/prerequisites, SQL topic coverage, question completeness and learner-facing institution-neutrality.
+- Course overview copy updated for the release-candidate inventory.
+- Lesson commits: DCL 88b0107b42e28e80c12360c5e612375a82839ed5; aggregates d33eaf4b5a6c1771e7f755877e8bf0b964dd0a86. Question bank 419ece51bffebd8ad751fe5928ffc5f7c6adcb9b; manifest 0e397bdb78590650e85f322bab6d80f0e3828735.
+- Pending: exact-head lint, typecheck, unit tests, production build, Playwright, route/link, responsive, accessibility, content and provenance validation. Do not claim CI success until it runs on the final PR head.
+- Keep Unit 7 unpublished on main until one coherent PR passes all required gates and is merged.
 
-- Units 6–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
+- Exact-head pull_request workflow run #623 (52423034579) failed in Unit 7 validation after lint and typecheck passed. Four suites failed during curriculum registry initialization because lessons[30]–[32] used unsupported difficulty `Core`; supported lesson difficulty values are Introductory, Intermediate and Advanced. No lesson content or assertions were implicated. Corrected those three manifest entries to Intermediate in commit 5f3e06016940850b1db70380d6b581df852b44dd. Await a fresh exact-head run; build and Playwright were skipped after unit-test failure.
+
+- Exact-head pull_request workflow run #626 (52438798841) ran on the PR merge ref. Lint and typecheck passed; unit tests exposed the actual issue: Unit 1 and Unit 6 tests expected `dbmsRegistry.lessons` to contain only 30 records, but the registry intentionally includes all 35 manifest records, including five Unit 7 candidates. The prior correction changed module-count assertions but did not update the published-lesson count assertions. Corrected the release boundary instead of weakening counts: Unit 7 manifest entries are now `draft`, Unit 1/6 tests count only published lessons, Unit 7 tests assert draft status and exactly 30 published lessons, and course/question-bank pages derive visible modules and question counts only from published lessons. This also fixes a genuine pre-release exposure: the prior branch had labelled Unit 7 lessons published and exposed all 56 questions despite the PR body saying not to publish before merge. Full validation must run on the new exact head; build and Playwright were skipped in run #626.
+
+## Publication-boundary correction (Unit 7 release candidate)\n\n- Unit 7 content is complete but is not learner-published before merge. The five manifest lessons are staged as `draft`; the lesson route already rejects draft records. Course overview hides modules without published lessons, and the question-bank page filters to modules with published lessons so Unit 7 questions remain inaccessible until release. Published counts remain 30 lessons and 48 questions.\n- This correction is intentionally included in the Unit 7 PR because the earlier candidate had inconsistent status and visibility despite the PR release boundary.\n\n## Outstanding scope
+
+- Units 8–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
 - At least eight complete worked questions per remaining unit.
 - Four block assessments and three current-format 3-hour/100-mark practice papers, with complete solutions and marking guidance.
 - Formula/reference material, ER and schema practice, relational algebra/normalization/SQL tools where useful and testable, revision sheets and exam-answer strategy.
@@ -95,3 +106,6 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 ## Provenance policy
 
 Every PYQ-derived item must record paper code, session, exact question number/part, source ID and official URL. MCS-023 predecessor evidence is not interchangeable with MCS-207. Original curriculum practice must remain explicitly labelled. Never invent sessions or question mappings.
+
+- Publication-gate correction commit: `abe5ab17544e68709b9b7a542aac83389583516b`. Unit 7 lessons are draft, the course overview excludes the unmerged module, and the question-bank page excludes its eight questions. Unit 1/6 regression tests now assert 30 published lessons rather than 30 total registry records. PR #150 remains open pending fresh exact-head CI.
+- Exact-head pull_request workflow run #629 (52446711406) failed at typecheck after lint passed. `apps/web/lib/dbms-unit-07.test.ts` referenced `dbmsRegistry` without importing it, causing TS2304 and implicit-any TS7006 errors. Added the same explicit `dbmsRegistry` import pattern used by the Unit 6 test in commit `8a38206182a3f85fda708745cd4bc7e38643f341`. Unit tests/build/Playwright were skipped by the workflow after typecheck failure. A fresh exact-head run is required.

@@ -1,0 +1,206 @@
+## Define the rules before loading the rows
+
+A database table is more than a grid of values. Its definition states which attributes exist, what values they can hold, and which combinations are valid. Data Definition Language (DDL) creates and changes those structures. A weak table definition pushes integrity checks into every application and eventually lets different applications disagree. A strong definition makes important rules visible and enforceable at the database boundary.
+
+This lesson focuses on portable DDL concepts. Identity-column syntax, constraint alteration, generated columns and transactional DDL differ between database products, so vendor-specific migration syntax must be checked against the target engine.
+
+## Learning goals
+
+You should be able to distinguish CREATE, ALTER and DROP; define primary, unique, foreign-key, CHECK and NOT NULL constraints; reason about referential actions; inspect the effect of schema changes; and plan a safe migration.
+
+## 1. Mental model: DDL changes the contract
+
+Think of a table definition as a contract between stored data and every application that uses it. A column type defines the value domain. A constraint defines a condition that every committed row or relationship must satisfy.
+
+DDL changes that contract. DML changes the rows that must obey it.
+
+- CREATE establishes an object.
+- ALTER changes an existing object's definition.
+- DROP removes an object and, depending on the object and product, may remove dependent objects or require explicit handling.
+- TRUNCATE removes table rows while retaining the table definition; its logging, identity and transaction behaviour vary by product.
+
+Do not confuse DROP TABLE with DELETE FROM. DELETE is a row operation and can use a WHERE clause. DROP TABLE removes the table object itself.
+
+## 2. Define a table with meaningful constraints
+
+Consider a small course-registration model:
+
+```sql
+CREATE TABLE training.Course (
+    CourseId INTEGER PRIMARY KEY,
+    CourseCode VARCHAR(20) NOT NULL UNIQUE,
+    Title VARCHAR(160) NOT NULL,
+    Fee DECIMAL(8,2) NOT NULL,
+    IsPublished BOOLEAN NOT NULL DEFAULT FALSE,
+    CONSTRAINT ck_course_fee CHECK (Fee >= 0)
+);
+```
+
+The constraints express different rules:
+
+| Constraint | Rule | What it prevents |
+|---|---|---|
+| PRIMARY KEY | Unique and non-null row identifier | Duplicate or missing identity |
+| UNIQUE | No duplicate value (subject to NULL semantics) | Duplicate course code |
+| NOT NULL | A value must be supplied | Missing required title |
+| CHECK | A Boolean condition must not be false for an accepted row | Negative fee |
+| DEFAULT | Supplies a value when omitted or DEFAULT is used | Repeated application-side default logic |
+
+A CHECK constraint is not a substitute for NOT NULL. In SQL, a CHECK condition that evaluates to UNKNOWN because of NULL is generally not rejected. If Fee must always exist, declare both NOT NULL and CHECK, as above.
+
+A primary key can contain more than one column. For example, a registration table may use (LearnerId, CourseId) as a composite key when each learner can register for a course only once. Every component of a primary key is non-null.
+
+## Worked example 1: choose a key and constraints
+
+Suppose each learner can register for many courses, and each course can have many learners.
+
+1. Learner has LearnerId as its primary key.
+2. Course has CourseId as its primary key.
+3. Registration represents the many-to-many relationship.
+4. Registration needs LearnerId and CourseId as foreign keys.
+5. If duplicate registrations are forbidden, the pair (LearnerId, CourseId) is a composite primary key.
+6. If registration also has RegisteredOn, that attribute is not part of the key unless the business rule permits multiple registrations over time and requires a different key.
+7. A status column can use a CHECK constraint to restrict values to the allowed domain, but the exact syntax and case policy should be consistent.
+
+```sql
+CREATE TABLE training.Registration (
+    LearnerId INTEGER NOT NULL,
+    CourseId INTEGER NOT NULL,
+    RegisteredOn DATE NOT NULL,
+    Status VARCHAR(12) NOT NULL,
+    CONSTRAINT pk_registration PRIMARY KEY (LearnerId, CourseId),
+    CONSTRAINT fk_registration_learner
+        FOREIGN KEY (LearnerId) REFERENCES training.Learner(LearnerId),
+    CONSTRAINT fk_registration_course
+        FOREIGN KEY (CourseId) REFERENCES training.Course(CourseId),
+    CONSTRAINT ck_registration_status
+        CHECK (Status IN ('ACTIVE', 'CANCELLED', 'COMPLETED'))
+);
+```
+
+The primary key prevents a second row for the same learner-course pair. The foreign keys prevent references to nonexistent parent rows. The CHECK prevents a status outside the declared set.
+
+## 3. Foreign keys and referential actions
+
+A foreign key connects a child row to a referenced candidate key, commonly the parent's primary key. The referenced value must exist unless the foreign-key column is nullable and the value is NULL.
+
+When a parent row is updated or deleted, the DBMS must apply the declared referential action. Common actions include:
+
+- NO ACTION or RESTRICT: reject an operation that would leave an invalid reference; timing details differ.
+- CASCADE: propagate the parent update or deletion to matching child rows.
+- SET NULL: set child foreign-key columns to NULL, so those columns must permit NULL.
+- SET DEFAULT: set child columns to their defaults, which must still satisfy the foreign-key rule.
+
+CASCADE is not automatically the best choice. Deleting a course and silently deleting every registration may be wrong for financial or audit records. Choose the action from the lifecycle rule, not from convenience.
+
+## Worked example 2: decide whether deletion should cascade
+
+A course has registration rows that must be retained for audit.
+
+1. A foreign key from Registration.CourseId references Course.CourseId.
+2. Deleting a course must not erase the historical registration evidence.
+3. ON DELETE CASCADE would delete child registrations and violate the retention requirement.
+4. A restrictive action prevents deletion while registrations exist.
+5. The business process can instead mark the course inactive or archived.
+6. A separate retention workflow can delete records only when policy permits it.
+
+The relational constraint protects the invariant even if an application forgets to perform its own check.
+
+## 4. ALTER: evolve a schema carefully
+
+ALTER TABLE changes an existing table. Common operations include adding a column, changing a column definition, adding or dropping a constraint, and renaming an object or column. Exact syntax varies.
+
+A portable conceptual example is:
+
+```sql
+ALTER TABLE training.Course
+ADD Description VARCHAR(1000);
+```
+
+Before adding a NOT NULL column to a populated table, ask how existing rows will receive a valid value. Depending on the engine, the operation may require a default, a backfill, or a multi-step migration.
+
+A safer staged migration often follows this order:
+
+1. Add the new column as nullable or with a safe default.
+2. Deploy code that writes the new value while remaining compatible with old rows.
+3. Backfill existing rows in controlled batches.
+4. Validate that no invalid or missing values remain.
+5. Add NOT NULL or other stricter constraints.
+6. Deploy code that relies on the stronger contract.
+7. Remove obsolete columns only after all consumers have migrated.
+
+This is an expand-and-contract migration. It reduces the chance that old and new application versions disagree during a rolling deployment.
+
+## Worked example 3: add a required column to a live table
+
+Assume Course contains existing rows and every course must eventually have a CategoryCode.
+
+1. Adding CategoryCode NOT NULL immediately may fail because old rows have no value.
+2. Add CategoryCode as nullable.
+3. Update application writers to populate it for new rows.
+4. Backfill existing rows using a reviewed mapping from each course to a valid category.
+5. Query for remaining NULL values and resolve them.
+6. Add the NOT NULL constraint using the target DBMS's supported syntax.
+7. Remove transitional application logic only after deployment is complete.
+
+The migration must be restartable or have a documented recovery procedure. Large backfills should consider lock duration, transaction-log growth, replication lag and rollback cost.
+
+## 5. DROP and TRUNCATE: destructive operations
+
+DROP TABLE removes the table definition and its data. TRUNCATE removes all rows but keeps the table. DELETE removes selected rows or all rows while preserving the table definition.
+
+| Operation | Definition remains? | Can filter rows? | Main caution |
+|---|---|---|---|
+| DELETE | Yes | Yes | Triggers, logging and large row-by-row work may matter |
+| TRUNCATE | Yes | No | Product-specific locking, identity and transaction behaviour |
+| DROP TABLE | No | No | Dependencies and data are removed |
+
+Never run destructive DDL in production merely because a development script succeeded. Confirm the target schema, dependencies, backup/recovery plan, permissions and deployment window. Some engines support transactional DDL; others commit certain DDL implicitly.
+
+## Assumptions, edge cases and portability
+
+- UNIQUE constraints differ in how they treat multiple NULL values.
+- CHECK constraints may be evaluated at statement or constraint-check time depending on deferrability and product support.
+- Foreign keys may be deferred in some products but checked immediately in others.
+- ALTER syntax for changing types, renaming columns and adding constraints is not fully portable.
+- Adding an index to support a constraint may affect write performance and storage.
+- A CHECK constraint is best for row-local rules. Cross-row or cross-table rules may require unique constraints, foreign keys, triggers, or transaction-safe application logic.
+- Constraint validation on a large existing table can scan data and take locks.
+
+## Common mistakes
+
+- Using CHECK without NOT NULL when a value is mandatory.
+- Treating UNIQUE and PRIMARY KEY as identical in every respect.
+- Cascading deletes without considering audit and retention requirements.
+- Adding a required column to populated tables without a backfill plan.
+- Confusing DELETE, TRUNCATE and DROP.
+- Assuming DDL syntax and transactional behaviour are identical across vendors.
+- Deploying a schema change before compatible application code is ready.
+
+## Exam answer structure
+
+For a DDL question, write the statement and annotate each constraint. For a key question, identify candidate keys first, then justify the chosen primary key and foreign keys. For referential actions, state the parent/child effect and explain whether child rows are retained, changed or rejected. For migration questions, describe the initial state, each schema/data transition, validation and rollback considerations.
+
+## Independent practice
+
+**1.** A mandatory fee must never be negative. Which constraints are needed?  
+**Answer:** NOT NULL and CHECK (Fee >= 0). CHECK alone can permit UNKNOWN when Fee is NULL.
+
+**2.** A registration must reference an existing learner and course. Which constraints enforce this?  
+**Answer:** Two foreign keys, one to Learner and one to Course.
+
+**3.** Why might ON DELETE CASCADE be unsafe for financial registrations?  
+**Answer:** It can erase child records needed for audit, reconciliation or retention.
+
+**4.** Why add a required column in stages to a populated table?  
+**Answer:** Existing rows need valid values. A staged add, backfill, validation and constraint sequence avoids an immediate invalid state and supports rolling deployments.
+
+**5.** Distinguish DELETE, TRUNCATE and DROP TABLE.  
+**Answer:** DELETE removes rows and can filter; TRUNCATE removes all rows but retains the table; DROP removes the table object and its data.
+
+**6.** Can CHECK (Quantity > 0) alone guarantee Quantity is present?  
+**Answer:** No. NULL makes the predicate UNKNOWN, which is generally not rejected by CHECK. Add NOT NULL.
+
+## Takeaway
+
+DDL defines the database contract. Keys identify rows, foreign keys preserve relationships, and CHECK/NOT NULL/UNIQUE constraints reject invalid states. ALTER requires a migration plan that accounts for existing data and mixed application versions. DROP and TRUNCATE are destructive operations whose exact behaviour must be verified for the target DBMS.

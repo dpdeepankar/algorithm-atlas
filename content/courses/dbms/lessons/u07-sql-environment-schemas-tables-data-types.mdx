@@ -1,0 +1,188 @@
+## Start with the database you can actually query
+
+SQL is the language used to describe relational data structures, change rows, retrieve information and control access. Before writing a query, you need to know where the objects live, how names are resolved, what a column's type promises, and which parts of SQL are standard versus product-specific. These details prevent a common beginner mistake: treating SQL as a collection of commands instead of a language operating over a defined database environment.
+
+This lesson establishes the vocabulary and execution context used by the remaining SQL lessons. It does not assume one vendor's console or syntax.
+
+## Learning goals
+
+By the end, you should be able to distinguish a database, schema, table and view; explain how a session reaches database objects; choose suitable data types; understand NULL and default values; qualify object names; and diagnose common object-resolution and type errors.
+
+## 1. Mental model: names form a path to an object
+
+Think of a database environment as a set of named containers and objects. A connection establishes a session against a database service and usually a database or catalog context. A schema groups objects and provides a namespace. Tables and views are objects within that namespace.
+
+A common qualified name is:
+
+`schema_name.table_name`
+
+Some products support a longer form such as `database_name.schema_name.table_name`. Exact naming and context rules vary. Do not assume that every DBMS uses the same hierarchy.
+
+A table describes columns and constraints; its rows are the current data. A view is a named query that presents data through a logical interface. A view is not necessarily stored as an independent copy of its result. Materialized views, where supported, are a separate feature that stores derived data and must be refreshed or maintained.
+
+## 2. Database, schema, table and view
+
+Suppose a training provider manages learners and course registrations.
+
+- A database or catalog is an administrative namespace/context containing database objects, depending on the product.
+- A schema is a namespace that groups objects and controls naming and often privileges.
+- `training.Learner` is a table in the `training` schema.
+- `training.ActiveLearner` could be a view exposing only currently active learners.
+
+The distinction matters operationally. Two schemas can contain tables with the same unqualified name, such as `sales.Customer` and `support.Customer`. A query using only `Customer` may resolve differently depending on the session's search path or default schema. Qualifying names makes intent clearer and reduces accidental access to the wrong object.
+
+## 3. Data types express meaning and constraints
+
+A data type determines which values a column can represent and influences storage, comparison, arithmetic, indexing and conversion.
+
+| Data kind | Typical SQL types | Design question |
+|---|---|---|
+| Whole numbers | SMALLINT, INTEGER, BIGINT | What range is required? |
+| Exact decimal values | DECIMAL(p,s), NUMERIC(p,s) | How many total digits and fractional digits? |
+| Approximate numbers | REAL, FLOAT, DOUBLE PRECISION | Is approximation acceptable? |
+| Text | CHAR(n), VARCHAR(n), product-specific large text | Fixed or variable length? |
+| Date and time | DATE, TIME, TIMESTAMP | Is a time zone or offset part of the meaning? |
+| Boolean | BOOLEAN where supported | Is the value truly two-valued, or can it be unknown? |
+| Binary | BINARY, VARBINARY or product-specific types | Is the application storing bytes or a reference to an external object? |
+
+Choose a type from the domain, not from whichever type is easiest to remember. Money and exact quantities normally need exact decimal arithmetic, not floating-point approximation. A person's date of birth is a DATE, not a formatted text string. A timestamp representing a global event may need an explicit time-zone strategy.
+
+For DECIMAL(p,s), p is precision (total decimal digits) and s is scale (digits to the right of the decimal point). DECIMAL(7,2) can represent values up to 99999.99 in magnitude under the usual definition. It cannot represent 100000.00 because that needs six integer digits plus two fractional digits, eight total digits.
+
+## Worked example 1: choose a type from the business range
+
+A course fee may range from 0.00 to 250000.00 and must preserve two decimal places.
+
+1. The value is an exact monetary amount, so approximate FLOAT is a poor default.
+2. The largest value has six digits before the decimal point.
+3. Two digits are needed after the decimal point.
+4. At least eight total digits are required.
+5. DECIMAL(8,2) can represent 250000.00; a larger precision may be selected if future limits or calculations require it.
+
+The chosen type does not by itself enforce the business range. Add a suitable CHECK constraint if the rule must be enforced by the database.
+
+## 4. NULL, defaults and three-valued logic
+
+NULL does not mean zero, an empty string, false or the text "NULL". It represents a missing or unknown value according to the data model and SQL's semantics.
+
+Comparisons involving NULL generally evaluate to UNKNOWN rather than TRUE or FALSE. Therefore:
+
+`WHERE Email = NULL`
+
+does not find rows with missing email. Use:
+
+`WHERE Email IS NULL`
+
+Similarly, `IS NOT NULL` tests for a present value. A WHERE clause retains rows only when its predicate is TRUE; FALSE and UNKNOWN are both filtered out.
+
+A DEFAULT supplies a value when an INSERT omits a column or uses the DEFAULT keyword, subject to product rules. It does not mean that an explicit NULL is automatically replaced. NOT NULL is a separate constraint.
+
+## Worked example 2: predict the result of a NULL predicate
+
+Assume Learner(LearnerId, Email) contains:
+
+| LearnerId | Email |
+|---:|---|
+| 10 | a@example.test |
+| 11 | NULL |
+| 12 | b@example.test |
+
+1. For LearnerId 11, the expression Email = 'a@example.test' is UNKNOWN because Email is NULL.
+2. The expression Email = NULL is also UNKNOWN, not TRUE.
+3. `WHERE Email = NULL` therefore returns no row for learner 11.
+4. `WHERE Email IS NULL` returns learner 11.
+5. `WHERE Email IS NOT NULL` returns learners 10 and 12.
+
+A frequent exam error is to treat NULL as an ordinary value that can be compared with equals. SQL's three-valued logic is the reason the IS NULL predicate exists.
+
+## 5. Creating a simple table
+
+The following uses widely supported SQL concepts; exact identity-column syntax and some type names differ by DBMS.
+
+```sql
+CREATE TABLE training.Learner (
+    LearnerId INTEGER PRIMARY KEY,
+    FullName VARCHAR(120) NOT NULL,
+    Email VARCHAR(254),
+    JoinedOn DATE NOT NULL,
+    Fee DECIMAL(8,2) NOT NULL DEFAULT 0.00,
+    CONSTRAINT ck_learner_fee CHECK (Fee >= 0)
+);
+```
+
+Read the definition from the outside in:
+
+- CREATE TABLE names the object.
+- Each line declares a column and its data type.
+- NOT NULL requires a value.
+- PRIMARY KEY enforces uniqueness and non-nullness for the identifier.
+- DEFAULT provides a value when Fee is omitted.
+- CHECK constrains the stored fee to non-negative values.
+
+A constraint name is useful when diagnosing errors and maintaining schema changes. A table definition is executable documentation of the data contract.
+
+## Worked example 3: reason about an INSERT
+
+```sql
+INSERT INTO training.Learner
+    (LearnerId, FullName, JoinedOn)
+VALUES
+    (10, 'Asha Rao', DATE '2026-01-15');
+```
+
+1. LearnerId, FullName and JoinedOn are supplied explicitly.
+2. Email is omitted and is nullable, so it may be stored as NULL.
+3. Fee is omitted, so its DEFAULT of 0.00 is applied.
+4. The primary key checks that LearnerId 10 is not already present.
+5. NOT NULL checks FullName and JoinedOn.
+6. The CHECK constraint confirms Fee is not negative.
+7. If all constraints pass, the statement succeeds within the current transaction; transaction commit behaviour is covered later.
+
+If the statement instead supplied Fee = -10.00, the CHECK constraint would reject the resulting row. If it supplied FullName = NULL, NOT NULL would reject it. The database validates the proposed state, not the programmer's intention.
+
+## 6. Schemas, privileges and safe naming
+
+Schemas are also useful security boundaries. A user may have permission to read `reporting.MonthlyRevenue` but not to modify `finance.Payment`. Object ownership, grants, roles and default schemas vary across products; the next lesson on DDL and constraints will focus on definitions, while the DCL lesson will cover privileges.
+
+Avoid relying on a session's implicit default schema in production scripts when the intended object is known. Use qualified names in migration scripts and important application SQL. Also avoid building object names by concatenating untrusted user input: identifiers are not ordinary data parameters, and dynamic identifier handling needs allow-lists and product-appropriate quoting.
+
+## Assumptions and portability limits
+
+SQL is standardized, but vendors differ in schema/catalog hierarchy, identity generation, data types, date literal support, Boolean handling, case folding, identifier quoting, transactional DDL and privilege syntax. The examples use standard-style syntax for teaching. A production migration must be tested against its target DBMS.
+
+A type limits representable values but may not encode every business rule. A VARCHAR length is not a substitute for validation of email semantics. A timestamp type does not automatically solve time-zone policy. NULL should be used only when the business meaning of absence or unknown is clear.
+
+## Common mistakes
+
+- Confusing a database, schema and table as interchangeable names.
+- Assuming an unqualified table name resolves identically in every session.
+- Using floating-point types for exact monetary values.
+- Treating NULL as zero or as an empty string.
+- Expecting DEFAULT to replace an explicitly supplied NULL.
+- Assuming a data type alone enforces a business range.
+- Copying vendor-specific identity or date syntax into supposedly portable SQL.
+
+## Exam answer structure
+
+For a terminology question, define the object and distinguish it from the adjacent concepts. For a data-type question, state the value domain, range, precision and scale, then justify the type. For NULL questions, evaluate the predicate under TRUE/FALSE/UNKNOWN and explain WHERE filtering. For a CREATE TABLE question, show column types and constraints, then explain what invalid operation each constraint prevents.
+
+## Independent practice
+
+**1.** Distinguish a schema from a table.  
+**Answer:** A schema is a namespace that groups objects; a table is one object containing rows and a column definition.
+
+**2.** Why is DECIMAL usually preferable to FLOAT for a fee?  
+**Answer:** DECIMAL represents a specified number of decimal digits exactly within its precision and scale; FLOAT is approximate.
+
+**3.** What does `WHERE Email = NULL` do?  
+**Answer:** It does not select NULL rows because the comparison evaluates to UNKNOWN. Use IS NULL.
+
+**4.** Does a DEFAULT replace an explicitly inserted NULL?  
+**Answer:** Generally no. DEFAULT applies when the column is omitted or DEFAULT is specified; NOT NULL is a separate rule.
+
+**5.** Why qualify a table name in a migration?  
+**Answer:** It makes the target schema explicit and avoids accidental resolution to another object with the same unqualified name.
+
+## Takeaway
+
+SQL operates inside a database session and a namespace. Schemas organise objects, tables define typed rows, views expose query results, and constraints restrict valid states. Correct type choice and explicit NULL reasoning are foundations for reliable DDL, DML and query writing.

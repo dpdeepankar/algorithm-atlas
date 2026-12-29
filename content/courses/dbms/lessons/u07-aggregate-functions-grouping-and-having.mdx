@@ -1,0 +1,226 @@
+## From rows to groups
+
+Most business questions do not ask for every row. They ask for totals, counts, averages, minimums, maximums or summaries by category. SQL aggregate functions turn a set of input rows into summary values. GROUP BY defines which rows belong together; HAVING filters the resulting groups.
+
+The key mental model is simple: WHERE filters rows before grouping, GROUP BY forms groups, aggregate functions calculate within each group, and HAVING filters groups after those calculations.
+
+## Learning goals
+
+You should be able to use COUNT, SUM, AVG, MIN and MAX; predict how NULL affects aggregates; calculate GROUP BY results; distinguish WHERE from HAVING; understand grouping rules; and explain why ORDER BY is needed for a guaranteed output order.
+
+## 1. Aggregate functions
+
+Assume an Employee table:
+
+| EmployeeId | DepartmentId | Salary | Bonus |
+|---:|---:|---:|---:|
+| 1 | 10 | 50000 | 5000 |
+| 2 | 10 | 60000 | NULL |
+| 3 | 20 | 70000 | 7000 |
+| 4 | 20 | 90000 | 9000 |
+| 5 | 30 | 40000 | NULL |
+
+Common aggregates:
+
+| Function | Meaning |
+|---|---|
+| COUNT(*) | Count input rows |
+| COUNT(expression) | Count rows where the expression is not NULL |
+| SUM(expression) | Sum non-NULL values |
+| AVG(expression) | Average non-NULL values |
+| MIN(expression) | Smallest non-NULL value |
+| MAX(expression) | Largest non-NULL value |
+
+Except for COUNT(*), these aggregate functions generally ignore NULL input values. If there are no non-NULL inputs, SUM, AVG, MIN and MAX return NULL. COUNT returns zero.
+
+## Worked example 1: COUNT(*) versus COUNT(column)
+
+For the five Employee rows:
+
+1. `COUNT(*)` counts every row, so the result is 5.
+2. `COUNT(Bonus)` counts only non-NULL bonuses: 5000, 7000 and 9000, so the result is 3.
+3. `SUM(Bonus)` is 5000 + 7000 + 9000 = 21000.
+4. `AVG(Bonus)` is 21000 / 3 = 7000.
+5. The two NULL bonuses are not treated as zero; they are excluded from COUNT(Bonus), SUM and AVG.
+
+Query:
+
+```sql
+SELECT
+    COUNT(*) AS employee_rows,
+    COUNT(Bonus) AS employees_with_bonus,
+    SUM(Bonus) AS total_bonus,
+    AVG(Bonus) AS average_recorded_bonus
+FROM Employee;
+```
+
+Do not replace NULL with zero unless the business meaning explicitly says that a missing bonus should count as zero. “Unknown” and “zero” are different facts.
+
+## 2. GROUP BY: create one result per group
+
+To calculate headcount and average salary per department:
+
+```sql
+SELECT
+    DepartmentId,
+    COUNT(*) AS headcount,
+    AVG(Salary) AS average_salary
+FROM Employee
+GROUP BY DepartmentId;
+```
+
+Rows are partitioned by DepartmentId. Each group produces one output row.
+
+For the sample data:
+
+| DepartmentId | Rows | Headcount | Salary total | Average salary |
+|---:|---|---:|---:|---:|
+| 10 | 50000, 60000 | 2 | 110000 | 55000 |
+| 20 | 70000, 90000 | 2 | 160000 | 80000 |
+| 30 | 40000 | 1 | 40000 | 40000 |
+
+The average is computed within each department, not across the entire table. A group with a NULL grouping key is also formed; NULL grouping values are treated as belonging to the same group for grouping purposes.
+
+## Worked example 2: calculate grouped results
+
+For the sample Employee table:
+
+1. Department 10 contains employee IDs 1 and 2.
+2. Its count is 2 and salary sum is 110000.
+3. Its average is 110000 / 2 = 55000.
+4. Department 20 contains employee IDs 3 and 4.
+5. Its count is 2 and salary sum is 160000.
+6. Its average is 160000 / 2 = 80000.
+7. Department 30 contains employee ID 5, so its count is 1 and average is 40000.
+8. The query returns three groups, not five employee rows.
+
+If the question asks for the overall average, do not average the department averages unless group sizes are equal or you use a weighted calculation. Here the overall average is (50000 + 60000 + 70000 + 90000 + 40000) / 5 = 62000.
+
+## 3. WHERE versus HAVING
+
+WHERE filters input rows before groups are formed. HAVING filters groups after aggregate values have been calculated.
+
+Example: calculate departments with at least two employees whose salary is at least 55000.
+
+```sql
+SELECT
+    DepartmentId,
+    COUNT(*) AS qualifying_employees,
+    AVG(Salary) AS average_salary
+FROM Employee
+WHERE Salary >= 55000
+GROUP BY DepartmentId
+HAVING COUNT(*) >= 2;
+```
+
+Reason through the logical stages:
+
+1. WHERE removes rows with salary below 55000.
+2. Department 10 retains only the 60000 row.
+3. Department 20 retains both 70000 and 90000.
+4. Department 30 has no remaining row.
+5. GROUP BY forms groups from the remaining rows.
+6. HAVING retains only groups whose count is at least two.
+7. Only department 20 remains.
+
+A common error is to write an aggregate condition in WHERE. The aggregate does not exist until after grouping, so use HAVING for conditions on aggregate results.
+
+## Worked example 3: distinguish row and group filters
+
+Requirement: “Show departments whose average salary exceeds 60000, considering only employees with salary at least 50000.”
+
+1. The phrase “considering only employees with salary at least 50000” is a row-level condition, so it belongs in WHERE.
+2. The phrase “average salary exceeds 60000” is a group-level aggregate condition, so it belongs in HAVING.
+3. GROUP BY DepartmentId forms one group per department.
+4. AVG(Salary) is computed for each group after the row filter.
+5. HAVING compares each computed average with 60000.
+
+```sql
+SELECT DepartmentId, AVG(Salary) AS avg_salary
+FROM Employee
+WHERE Salary >= 50000
+GROUP BY DepartmentId
+HAVING AVG(Salary) > 60000;
+```
+
+For the sample rows, department 10 averages 60000 and does not pass the strict greater-than condition. Department 20 averages 80000 and passes. Department 30 has no qualifying row.
+
+## 4. Grouping rules and selected columns
+
+When GROUP BY is used, a selected expression should be:
+- a grouping expression,
+- an aggregate expression, or
+- an expression permitted by the DBMS because it is functionally dependent on the grouping key.
+
+For portable exam answers, select only the grouping columns and aggregate expressions unless the question or target DBMS establishes a valid functional dependency.
+
+This query is generally invalid or ambiguous:
+
+```sql
+SELECT DepartmentId, EmployeeName, AVG(Salary)
+FROM Employee
+GROUP BY DepartmentId;
+```
+
+A department can contain several employee names. Which one should represent the group? The query does not define that choice.
+
+Use a separate query, a suitable aggregate, or a window function if the requirement is to show individual employees alongside group statistics. Do not rely on a DBMS's permissive grouping mode.
+
+## 5. DISTINCT inside aggregates
+
+`COUNT(DISTINCT DepartmentId)` counts distinct non-NULL department identifiers. `SUM(DISTINCT Salary)` sums distinct salary values, not one salary per employee. DISTINCT changes the input set and can produce a result that is mathematically different from the ordinary aggregate.
+
+Do not use DISTINCT to repair accidental row multiplication from a faulty join. Fix the join or aggregation grain first.
+
+## 6. Logical processing order
+
+A useful conceptual order is:
+
+1. FROM and JOIN construct the input row set.
+2. WHERE filters rows.
+3. GROUP BY forms groups.
+4. HAVING filters groups.
+5. SELECT computes output expressions.
+6. DISTINCT removes duplicate result rows when requested.
+7. ORDER BY sorts the result.
+8. FETCH/OFFSET or a product-specific limit may restrict returned rows.
+
+This is a logical model, not a promise about the physical execution plan. The optimizer may execute operations in another order while preserving query semantics.
+
+## 7. Common mistakes and edge cases
+
+- COUNT(*) and COUNT(column) are not interchangeable when NULL exists.
+- AVG ignores NULL values; it does not divide by the total row count if some inputs are NULL.
+- WHERE cannot normally reference an aggregate result from the same query level.
+- HAVING can filter groups even without a separate WHERE clause.
+- NULL grouping keys form a group; do not confuse grouping with equality predicates.
+- Integer division and numeric result types vary by DBMS; cast when decimal precision is required.
+- GROUP BY does not guarantee output order.
+- Averages of group averages can be wrong when group sizes differ.
+- DISTINCT aggregates may hide duplicate rows caused by an incorrect join.
+- Selecting a non-grouped, non-aggregated column is not portable.
+
+## Exam answer structure
+
+For a calculation question, show the rows in each group, calculate COUNT and SUM, then derive AVG and apply HAVING. State how NULL values are treated. For a query-writing question, mark every condition as row-level or group-level, place it in WHERE or HAVING, list grouping columns, and add ORDER BY only if a specified order is required.
+
+## Independent practice
+
+**1.** A table has 12 rows, of which 9 have a non-NULL Discount. What do COUNT(*) and COUNT(Discount) return?  
+**Answer:** 12 and 9 respectively.
+
+**2.** Why does AVG(Score) ignore NULL values?  
+**Answer:** Aggregate AVG operates on non-NULL inputs; NULL is not treated as zero.
+
+**3.** Which clause filters rows before grouping?  
+**Answer:** WHERE.
+
+**4.** Which clause filters groups using COUNT(*) or AVG()?  
+**Answer:** HAVING.
+
+**5.** Does GROUP BY guarantee sorted output?  
+**Answer:** No. Use ORDER BY for a guaranteed order.
+
+## Takeaway
+
+Aggregates summarize non-NULL values, GROUP BY defines the calculation grain, WHERE filters rows and HAVING filters groups. Correct SQL depends on identifying the stage at which each condition belongs and calculating the result from the actual rows in each group.

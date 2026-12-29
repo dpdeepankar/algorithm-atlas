@@ -10,10 +10,11 @@ describe("DBMS Unit 1 curriculum", () => {
 
   it("publishes four complete lessons with valid prerequisite and route mappings", () => {
     expect(dbmsRegistry.course.slug).toBe("dbms");
-    expect(dbmsRegistry.modules).toHaveLength(6);
-    expect(dbmsRegistry.lessons).toHaveLength(30);
-    expect(dbmsRegistry.lessons.every((lesson) => lesson.status === "published")).toBe(true);
-    for (const lesson of dbmsRegistry.lessons) {
+    expect(dbmsRegistry.modules).toHaveLength(7);
+    const publishedLessons = dbmsRegistry.lessons.filter((lesson) => lesson.status === "published");
+    expect(publishedLessons).toHaveLength(30);
+    expect(publishedLessons.every((lesson) => lesson.status === "published")).toBe(true);
+    for (const lesson of publishedLessons) {
       for (const prerequisiteId of lesson.prerequisiteLessonIds) {
         expect(dbmsRegistry.getLesson(prerequisiteId)).toBeDefined();
       }
@@ -74,7 +75,6 @@ describe("DBMS Unit 1 curriculum", () => {
     }
   });
 
-
   it("maps all five Unit 3 ER/EER topics to complete lessons with valid routes and prerequisites", () => {
     const unitThree = manifest.modules.find((module) => module.id === "dbms-module-03");
     const lessons = manifest.lessons.filter((lesson) => lesson.moduleId === "dbms-module-03");
@@ -98,7 +98,6 @@ describe("DBMS Unit 1 curriculum", () => {
       expect(source).toMatch(/^## Takeaway/m);
     }
   });
-
 
   it("maps all five Unit 4 file-organisation topics to complete lessons", () => {
     const unitFour = manifest.modules.find((module) => module.id === "dbms-module-04");
@@ -225,5 +224,4 @@ describe("DBMS Unit 1 curriculum", () => {
       expect(question.remediation.length).toBeGreaterThanOrEqual(2);
     }
   });
-
 });

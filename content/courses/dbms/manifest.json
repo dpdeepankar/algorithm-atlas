@@ -122,6 +122,23 @@
         "Join dependencies and Fifth Normal Form",
         "Sixth Normal Form, temporal facts and Domain-Key Normal Form"
       ]
+    },
+    {
+      "id": "dbms-module-07",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-07-structured-query-language",
+      "title": "Unit 7: Structured Query Language",
+      "description": "Define relational structures, manipulate rows, control privileges and summarize data with correct SQL semantics.",
+      "sequence": 7,
+      "level": "Core",
+      "topicLabels": [
+        "SQL environment, schemas, tables and data types",
+        "DDL, table definition and constraints",
+        "DML, SELECT, predicates and NULL logic",
+        "DCL, users, roles and privileges",
+        "Aggregate functions, GROUP BY, HAVING and WHERE"
+      ]
     }
   ],
   "lessons": [
@@ -682,7 +699,97 @@
       ],
       "contentPath": "courses/dbms/lessons/u06-other-normal-forms-and-their-scope.mdx",
       "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u07-environment",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-07",
+      "slug": "sql-environment-schemas-tables-data-types",
+      "title": "SQL Environment, Schemas, Tables and Data Types",
+      "summary": "Establish SQL namespaces, choose types from data domains, and reason about NULL, defaults and portability.",
+      "sequence": 31,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u06-other"
+      ],
+      "contentPath": "courses/dbms/lessons/u07-sql-environment-schemas-tables-data-types.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dbms-lesson-u07-ddl",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-07",
+      "slug": "ddl-table-definition-and-constraints",
+      "title": "DDL, Table Definition and Constraints",
+      "summary": "Create and evolve tables with keys, checks, nullability, defaults and referential actions.",
+      "sequence": 32,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u07-environment"
+      ],
+      "contentPath": "courses/dbms/lessons/u07-ddl-table-definition-and-constraints.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dbms-lesson-u07-dml",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-07",
+      "slug": "dml-insert-update-delete-and-select",
+      "title": "DML, INSERT, UPDATE, DELETE and SELECT",
+      "summary": "Change and retrieve rows with explicit predicates, duplicate semantics, ordering and three-valued logic.",
+      "sequence": 33,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u07-ddl"
+      ],
+      "contentPath": "courses/dbms/lessons/u07-dml-and-select.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dbms-lesson-u07-dcl",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-07",
+      "slug": "dcl-users-roles-and-privileges",
+      "title": "DCL, Users, Roles and Privileges",
+      "summary": "Apply least privilege through object grants, role membership, delegation and revocation.",
+      "sequence": 34,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u07-dml"
+      ],
+      "contentPath": "courses/dbms/lessons/u07-dcl-users-roles-and-privileges.mdx",
+      "status": "draft"
+    },
+    {
+      "id": "dbms-lesson-u07-aggregates",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-07",
+      "slug": "aggregate-functions-grouping-and-having",
+      "title": "Aggregate Functions, GROUP BY and HAVING",
+      "summary": "Calculate summaries and separate row filters from group filters while handling NULL correctly.",
+      "sequence": 35,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u07-dcl"
+      ],
+      "contentPath": "courses/dbms/lessons/u07-aggregate-functions-grouping-and-having.mdx",
+      "status": "draft"
     }
   ],
-  "version": 2
+  "version": 3
 }
