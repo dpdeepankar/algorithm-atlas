@@ -2256,6 +2256,188 @@
           ]
         }
       ]
+    },
+    {
+      "unit": 13,
+      "title": "Object Oriented Database",
+      "questions": [
+        {
+          "id": "dbms-u13-q01",
+          "topic": "Need for object databases",
+          "prompt": "A computer-aided design system stores assemblies containing nested components, geometry, constraints and references to other objects. Explain why direct object persistence may be attractive and why a relational database can still be appropriate.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "An object database can persist complex object graphs and preserve identity and references, reducing application-side object-relational mapping. A relational design remains valuable for set-oriented queries, constraints, interoperability and mature tooling; the choice depends on access patterns and ecosystem.",
+          "solutionSteps": [
+            "Identify the domain: nested assemblies and interrelated component objects form a complex object graph.",
+            "An object model can represent state, identity, relationships and possibly behaviour in one abstraction.",
+            "Persistent objects can be loaded and navigated with less manual row-to-object reconstruction.",
+            "Relational storage can normalize components into tables and represent links with foreign keys.",
+            "Relational systems offer strong set-based querying, mature constraints, reporting and broad interoperability.",
+            "Choose by workload, query patterns, consistency, ecosystem and operational skills rather than assuming one model always wins."
+          ],
+          "remediation": [
+            "Separate the object model from the storage engine; an object-oriented application does not require an OODBMS.",
+            "Discuss both navigation and ad-hoc query requirements."
+          ]
+        },
+        {
+          "id": "dbms-u13-q02",
+          "topic": "Object identity vs value equality",
+          "prompt": "Two employees have the same name and date of birth, but represent different people. Explain object identity and distinguish it from value equality and a relational primary key.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "Object identity distinguishes individual object instances independently of their current attribute values. Value equality compares state. A relational primary key is a declared candidate identifier for a row, but it is not automatically the same abstraction as an OID.",
+          "solutionSteps": [
+            "Create two employee objects E1 and E2 with identical attribute values.",
+            "Value equality may consider E1 and E2 equal because their fields match.",
+            "Object identity still distinguishes E1 and E2 as separate persistent objects.",
+            "An OID is an identity token managed by the object database, often independent of user-visible attributes.",
+            "A relational primary key identifies a row through declared attribute values or a generated key.",
+            "Do not assume OIDs are portable business keys or that a surrogate primary key gives all OID semantics."
+          ],
+          "remediation": [
+            "Identity answers which object instance; equality asks whether values match.",
+            "Explain lifecycle and reference stability when objects are updated."
+          ]
+        },
+        {
+          "id": "dbms-u13-q03",
+          "topic": "Complex types and nested data",
+          "prompt": "A student-record system stores a Student with an address, several phone numbers and a nested emergency-contact object. Show a conceptual object-relational type design and explain the trade-off against separate normalized tables.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "An object-relational design can define structured Address and Contact types and a collection type for phone numbers, then include them in Student. This improves domain structure but can complicate portability, indexing and set-oriented joins; normalized tables remain useful for independent querying and constraints.",
+          "solutionSteps": [
+            "Define a structured Address type with street, city and postal code attributes.",
+            "Define a Contact type with name and phone attributes.",
+            "Define a collection type or supported array representation for multiple phone numbers.",
+            "Define Student with scalar attributes and typed Address, phone collection and Contact attributes.",
+            "Check the chosen DBMS syntax and collection constraints because implementations differ.",
+            "Compare with Address, StudentPhone and EmergencyContact tables when independent querying and referential constraints matter."
+          ],
+          "remediation": [
+            "Distinguish a structured type from a JSON document or an ordinary text column.",
+            "State that exact SQL syntax is vendor-specific."
+          ]
+        },
+        {
+          "id": "dbms-u13-q04",
+          "topic": "Type inheritance in SQL",
+          "prompt": "A database defines a Person type with name and dateOfBirth, then Student extends Person with studentNumber. Explain subtype inheritance and two issues a DBMS must define for substitutability and storage.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "Student inherits Person attributes and adds studentNumber. The DBMS must define whether subtype instances can be used where Person is expected, how type constraints and method dispatch work, and how inherited data is stored and queried.",
+          "solutionSteps": [
+            "Define Person as a structured base type with common attributes.",
+            "Define Student as a subtype that inherits Person and adds studentNumber.",
+            "A Student value contains inherited Person state plus subtype-specific state.",
+            "Substitutability means a Student can be used in a context expecting Person, subject to type rules.",
+            "The DBMS must define inherited constraints, method overriding/dispatch and type checking.",
+            "Physical storage may use one table hierarchy, separate subtype tables or another engine-specific strategy."
+          ],
+          "remediation": [
+            "Do not confuse type inheritance with a foreign-key relationship.",
+            "Mention vendor differences in SQL object-type support."
+          ]
+        },
+        {
+          "id": "dbms-u13-q05",
+          "topic": "ODL and schema definition",
+          "prompt": "Describe how an object database schema for a Library could represent Book and Member classes, object identity, attributes, relationships and operations. Identify the role of ODL.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "ODL is a declarative language for defining object database schemas: classes/interfaces, attributes, relationships, keys or extents and operation signatures. It describes structure and behaviour contracts, not the procedural implementation of every method.",
+          "solutionSteps": [
+            "Define Book and Member as object types/classes.",
+            "Give each object attributes such as ISBN/title or memberId/name.",
+            "Define identity independently of mutable descriptive attributes where the model supports OIDs.",
+            "Define a relationship such as Member borrows Book, including multiplicity and inverse relationship semantics.",
+            "Declare operations such as checkout or return as method signatures where supported.",
+            "Use ODL to specify schema structure and operation interfaces; implement behaviour in the system's supported language."
+          ],
+          "remediation": [
+            "ODL is a schema-definition language, not a query language.",
+            "Do not assume all object databases implement one identical ODL grammar."
+          ]
+        },
+        {
+          "id": "dbms-u13-q06",
+          "topic": "OQL querying object collections",
+          "prompt": "An object database has Department objects, each with employees. Write an OQL-style query to retrieve names of employees whose salary exceeds 100000, and explain navigation and collection iteration.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "An illustrative OQL query can select e.name from the extent of Department d and the collection d.employees e where e.salary > 100000. OQL uses object extents, paths and collection iteration; exact syntax varies by implementation.",
+          "solutionSteps": [
+            "Start from the Department extent, the collection of persistent Department objects.",
+            "Iterate over each department object d.",
+            "Navigate the employees relationship to obtain employee objects e.",
+            "Filter e.salary > 100000.",
+            "Project e.name as the result.",
+            "Explain that the query returns values derived from persistent objects and that exact OQL syntax varies by implementation."
+          ],
+          "remediation": [
+            "Distinguish OQL from SQL: OQL queries object extents and navigable object relationships.",
+            "Treat the syntax as illustrative unless tied to a specific OQL implementation."
+          ]
+        },
+        {
+          "id": "dbms-u13-q07",
+          "topic": "References and dangling objects",
+          "prompt": "An Order object stores a reference to a Customer object. Explain reference types, dereferencing, referential integrity and what should happen if the referenced customer is deleted.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "A reference identifies another object and may be dereferenced to access its state. The DBMS must define deletion and referential actions to avoid dangling references, such as restrict, cascade, set-null or application-managed lifecycle rules.",
+          "solutionSteps": [
+            "Order stores a typed reference to a Customer object rather than copying all customer attributes.",
+            "Dereferencing follows the reference to access the Customer state.",
+            "The reference's type constrains which target objects are valid.",
+            "Deleting a Customer can leave an Order reference dangling unless lifecycle rules are enforced.",
+            "Possible policies include restrict deletion, cascade dependent deletion, set reference null where permitted or explicit application-managed handling.",
+            "Choose a policy consistent with ownership, audit and retention requirements."
+          ],
+          "remediation": [
+            "Distinguish a reference from embedding a copied object value.",
+            "Mention cycles and object graph loading as practical considerations."
+          ]
+        },
+        {
+          "id": "dbms-u13-q08",
+          "topic": "OODBMS vs object-relational choice",
+          "prompt": "A financial reporting platform needs complex domain objects but also extensive SQL reporting, BI tools and integration with existing relational systems. Compare an OODBMS with an object-relational DBMS and recommend a defensible direction.",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "sourceRefs": [],
+          "answerSummary": "An object-relational DBMS is often the more pragmatic starting point when SQL reporting, BI interoperability and existing relational integration dominate, while structured types can represent some complex domain data. A dedicated OODBMS may fit object navigation and persistence more naturally but can reduce SQL/tool interoperability. Validate with workload prototypes.",
+          "solutionSteps": [
+            "Compare the data model: OODBMS persists object graphs; object-relational systems extend relational tables with complex types and references.",
+            "Compare query access: OODBMS may emphasize object navigation and OQL-like querying; ORDBMS retains SQL and relational operators.",
+            "Compare reporting and BI: existing tools commonly integrate more directly with relational SQL engines.",
+            "Compare integrity and transactions: inspect concrete product support rather than infer from model labels.",
+            "Compare portability, skills, ecosystem, operations, backup, monitoring and vendor lock-in.",
+            "Given the stated reporting and integration requirements, prototype an ORDBMS first; reconsider OODBMS only if object navigation and persistence benefits outweigh interoperability costs."
+          ],
+          "remediation": [
+            "Do not recommend solely from the word object-oriented.",
+            "List measurable prototype criteria: query latency, mapping complexity, transaction semantics and integration effort."
+          ]
+        }
+      ]
     }
   ]
 }

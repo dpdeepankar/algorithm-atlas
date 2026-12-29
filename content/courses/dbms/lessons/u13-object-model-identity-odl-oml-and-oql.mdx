@@ -1,0 +1,150 @@
+# Object Models, Identity, ODL, OML and OQL
+
+## The object model
+
+An object database needs a model for defining objects, their types, identity, relationships and operations. The Object Data Management Group (ODMG) model is a widely taught reference model for understanding these concepts. Product support and syntax can differ.
+
+An object has a unique identity, a name or type, a lifetime (transient or persistent), and a structure. Its structure may be atomic or built from constructors such as struct, set, list and array.
+
+A **literal** has a value but no independent object identity. For example, the string "DBMS" can be a literal value; a persistent Book object containing that title has its own identity.
+
+## 1. Core object-model concepts
+
+- **Object:** an identifiable entity with state and possibly behaviour.
+- **Literal:** a value without an independent object identifier.
+- **OID:** a unique identity token for an object, independent of its current attribute values.
+- **Class/type:** defines the structure and operations that instances support.
+- **Interface:** declares operations and contracts that can be inherited or implemented.
+- **Attribute:** stores a value or structured component.
+- **Relationship:** represents a typed association between objects.
+- **Extent:** the collection of persistent objects belonging to a class.
+- **Inheritance:** allows a subtype to reuse and extend state or behaviour.
+- **Collection:** a container such as set, list or array, with its own semantics.
+
+### Worked example 1: object or literal?
+
+A Library stores a Book object with title, ISBN and authors.
+
+1. The persistent Book is an object with an OID.
+2. Its title is a string literal value.
+3. Its ISBN may be a candidate key or business identifier.
+4. Its authors can be represented by a collection of values or references, depending on the model.
+5. Two Book objects may have the same title but different OIDs.
+6. A literal title has no independent identity and cannot be referenced as a persistent Book instance.
+
+## 2. Object Definition Language (ODL)
+
+ODL describes the schema of an object database. It defines classes, attributes, relationships, operations, extents and keys. It is analogous in purpose to DDL, but its vocabulary is object-oriented.
+
+Illustrative ODL-style schema:
+
+```text
+class Book (extent Books key ISBN)
+{
+  attribute string ISBN;
+  attribute string title;
+  attribute set<string> authors;
+  relationship set<Member> borrowers
+    inverse Member::borrowedBooks;
+};
+
+class Member (extent Members key memberId)
+{
+  attribute string memberId;
+  attribute string name;
+  relationship set<Book> borrowedBooks
+    inverse Book::borrowers;
+};
+```
+
+The inverse relationship declaration expresses the two directions of the same association. A class extent names the persistent collection of instances. A key can be declared where the application requires uniqueness by attributes; object identity itself remains conceptually separate.
+
+ODL describes structure and operation signatures. It does not mean that all method implementation code is stored in the schema.
+
+## 3. Object Manipulation Language (OML)
+
+OML refers to operations that create, update, delete and navigate persistent objects. The object model provides operations to work with object state and relationships.
+
+Conceptual lifecycle:
+
+1. Create a transient Book object.
+2. Assign its ISBN, title and author collection.
+3. Persist it, giving it a database-managed identity.
+4. Add a relationship from a Member to the Book.
+5. Update the title or relationship through supported object operations.
+6. Delete or retire the object according to referential and lifecycle rules.
+
+The exact API may be language bindings or product-specific commands. OML is the manipulation role, not the same thing as a single universal SQL-like syntax.
+
+## 4. Object Query Language (OQL)
+
+OQL is a declarative query language for object databases. It supports queries over object extents, paths, relationships and collections. It resembles SQL in its SELECT-FROM-WHERE shape but is designed around the object model.
+
+Illustrative OQL-style query:
+
+```sql
+SELECT e.name
+FROM d IN Departments, e IN d.employees
+WHERE e.salary > 100000;
+```
+
+The query iterates through the Departments extent, navigates each department's employees collection, filters Employee objects and projects their names. This is illustrative syntax; verify exact grammar for a specific OQL implementation.
+
+### Worked example 2: navigate an object relationship
+
+A Department object has a collection of Employee objects.
+
+1. Start from the persistent Department extent.
+2. Bind each department to variable d.
+3. Navigate d.employees to iterate through its Employee objects.
+4. Filter employees whose salary exceeds the threshold.
+5. Return e.name for matching objects.
+6. Explain whether the result is a value (names) or object references (Employee instances).
+
+Changing the SELECT expression changes the result type. Selecting e may return object references; selecting e.name returns values.
+
+### Worked example 2: query an extent and navigate a relationship
+
+Suppose each Department has an employees collection and each Employee has salary and name attributes.
+
+```sql
+SELECT e.name
+FROM d IN Departments, e IN d.employees
+WHERE e.salary > 100000;
+```
+
+1. Departments is the extent containing persistent Department objects.
+2. The variable d binds one department at a time.
+3. The path d.employees exposes the related Employee collection.
+4. The variable e binds each employee object in that collection.
+5. The predicate filters objects by salary.
+6. The SELECT clause returns name values, not Employee object references.
+
+The example is OQL-style and illustrative; the exact grammar depends on the implementation.
+
+## 5. ODL, OML and OQL compared
+
+| Language | Main role | Typical operation |
+|---|---|---|
+| ODL | Define object schema | Declare classes, attributes, relationships, extents |
+| OML | Manipulate persistent objects | Create, update, delete and navigate |
+| OQL | Query object data | Select objects or values using paths and predicates |
+
+A common exam error is to describe all three as query languages. Only OQL has the query role in this comparison.
+
+## Common mistakes
+
+1. Treating an OID as the same as a user-defined key.
+2. Confusing a literal with an object.
+3. Calling an extent a class definition rather than its persistent instance collection.
+4. Describing ODL as a query language.
+5. Describing OML as schema definition.
+6. Presenting illustrative OQL syntax as portable executable SQL.
+
+## Exam answer structure
+
+Define the object model; explain object/literal, OID, class, extent, relationship and collection; show a small ODL schema; state OML's manipulation role; write an OQL-style query and explain its navigation.
+
+## Recap
+
+The object model defines identity, state, relationships and operations. ODL defines schema, OML manipulates persistent objects, and OQL queries objects and their values. Keep object identity separate from attribute values and keys.

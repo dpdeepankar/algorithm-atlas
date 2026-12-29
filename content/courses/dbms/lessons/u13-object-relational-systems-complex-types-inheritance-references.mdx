@@ -1,0 +1,150 @@
+# Object-Relational Systems: Complex Types, Inheritance and References
+
+## The middle ground
+
+An object-relational database management system (ORDBMS) extends the relational model with selected object-oriented capabilities. It keeps tables, rows, SQL and relational operations while adding constructs such as structured/user-defined types, collections, type inheritance and object references.
+
+The goal is not to turn every table into an object graph. It is to represent domain structures more naturally where that helps, without abandoning relational querying and integrity.
+
+Exact syntax and supported features differ between database products. The SQL fragments below are conceptual examples inspired by object-relational SQL; check a specific engine's documentation before execution.
+
+## 1. Complex and structured types
+
+Suppose a Person has an address containing house number, street, city and postal code. A flat table can store each component as a separate column. A structured type groups the fields into a reusable domain type. Structured and collection types are examples of complex data types because they can represent values beyond a single atomic scalar.
+
+```sql
+-- Conceptual object-relational SQL, not portable executable DDL
+CREATE TYPE AddressType AS (
+  house_no   VARCHAR(12),
+  street     VARCHAR(80),
+  city       VARCHAR(60),
+  postal_code VARCHAR(12)
+);
+```
+
+A Person row can then contain an AddressType value. This gives the address a named structure rather than storing a comma-separated string.
+
+Collection types represent multiple values, such as a list of phone numbers or a set of skills. Some products provide arrays, nested tables, multisets or other collection constructs. Their ordering, duplicate and indexing semantics differ.
+
+### Worked example 1: structured address
+
+A customer record needs a reusable address.
+
+1. Define AddressType with house number, street, city and postal code.
+2. Use AddressType as a column type in Customer.
+3. The application can treat the address as one structured value.
+4. Queries can still address individual fields where the engine supports attribute paths.
+5. A separate Address table may be better if addresses are shared, independently searched or require separate lifecycle rules.
+6. A delimited text column is usually the weakest choice because it hides structure and makes validation and querying awkward.
+
+## 2. Type inheritance
+
+A structured type can be extended by a subtype. Conceptually, Student inherits common Person attributes and adds student-specific state.
+
+```sql
+-- Illustrative SQL object-type syntax; vendor support varies
+CREATE TYPE PersonType AS OBJECT (
+  full_name VARCHAR(100),
+  birth_date DATE
+) NOT FINAL;
+
+CREATE TYPE StudentType UNDER PersonType (
+  student_number VARCHAR(24)
+);
+```
+
+The subtype contains the inherited state plus its own attributes. A type system may support substitutability: a Student value can be used where a Person value is expected.
+
+Important design questions include:
+
+- Can the base type be instantiated?
+- Can subtypes override methods?
+- How are inherited constraints enforced?
+- Can a query over Person include Student instances?
+- How are subtype instances physically stored?
+
+Do not confuse type inheritance with a relational foreign-key relationship. A foreign key links rows; inheritance defines an "is-a" type relationship.
+
+## 3. Additional object-oriented type features
+
+Depending on the implementation, object-relational systems may support:
+
+- structured types and nested attributes;
+- collection types;
+- methods associated with types;
+- type inheritance and overriding;
+- typed tables;
+- object identifiers and references;
+- dereferencing operations.
+
+These features can reduce mapping friction, but they add type-system and portability complexity. A vendor-specific collection or reference feature can make migration harder.
+
+## 4. Object identity and reference types
+
+A reference stores a typed link to an object value or row object. It differs from copying the target object's attributes into the referencing row.
+
+Conceptually:
+
+```text
+Order O42
+  customer_ref ─────────> Customer C19
+                           name = "Ravi"
+                           tier = "Gold"
+```
+
+A reference may be dereferenced to access target attributes. The database must define what happens if the target is deleted, becomes inaccessible or changes type. Possible policies include restricting deletion, cascading dependent changes, setting an optional reference to null, or enforcing lifecycle rules in application logic.
+
+References can be convenient, but they do not eliminate referential-integrity design.
+
+### Worked example 2: typed customer reference
+
+An Order needs to refer to a Customer object.
+
+1. Define a Customer object type and an Order object type.
+2. Give Order a typed reference attribute that can point to Customer.
+3. Store the reference to Customer C19 in Order O42.
+4. Dereference the attribute when customer details are required.
+5. Decide whether deleting C19 is restricted, cascaded or handled by a nullable reference.
+6. Verify how the selected DBMS enforces target type, scope and referential actions.
+
+A relational alternative stores CustomerId as a foreign key. Both models need a clear deletion policy.
+
+### Worked example 2: subtype and collection modelling
+
+A media catalogue stores physical books and e-books under a common Item type, and each item can have several tags.
+
+1. Define Item as a structured base type with common fields such as title and publication date.
+2. Define Book as a subtype with ISBN and pageCount, and EBook as a subtype with fileFormat and downloadSize.
+3. Define a collection type for tags if the selected engine supports the required collection semantics.
+4. Querying the Item supertype may include subtype instances only if the DBMS supports the required substitutability rules.
+5. Validate how subtype rows are stored, how constraints are inherited and how the collection is indexed.
+6. If tags need independent ownership, filtering and referential constraints, a separate ItemTag relation may be simpler and more portable.
+
+## 5. Object-relational versus plain relational design
+
+| Requirement | Relational approach | Object-relational extension |
+|---|---|---|
+| Composite address | Several columns or related table | Reusable structured type |
+| Multiple phone values | Child table | Collection type where supported |
+| Shared customer identity | Primary/foreign keys | Object identity/reference |
+| Person/Student hierarchy | Separate tables and constraints | Type inheritance where supported |
+| Reporting and joins | Mature SQL operations | Retains SQL, with added type features |
+| Portability | Usually broad | Depends on vendor-specific features |
+
+An object-relational feature is useful only if it simplifies the design without making queries, constraints or operations harder.
+
+## Common mistakes
+
+1. Treating a delimited string as a proper complex type.
+2. Confusing inheritance with a foreign key.
+3. Assuming SQL object-type syntax is identical across engines.
+4. Storing a reference without defining deletion behaviour.
+5. Choosing nested collections when the elements need independent constraints and reporting.
+
+## Exam answer structure
+
+Define ORDBMS; explain structured and collection types; show inheritance; describe object identity and references; compare a typed reference with a foreign key; state vendor and portability caveats.
+
+## Recap
+
+An ORDBMS keeps relational tables and SQL while adding structured types, inheritance, collections and references. These features help model complex values, but their exact syntax and behaviour are implementation-dependent. Keep integrity, query needs and portability in the design.

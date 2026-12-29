@@ -15,7 +15,7 @@ describe("DBMS Unit 7 SQL fundamentals", () => {
     expect(lessons.map((lesson) => lesson.sequence)).toEqual([31, 32, 33, 34, 35]);
     expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(5);
     expect(lessons.every((lesson) => lesson.status === "published")).toBe(true);
-    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(58);
+    expect(dbmsRegistry.lessons.filter((lesson) => lesson.status === "published")).toHaveLength(62);
     expect(dbmsRegistry.lessons.filter((lesson) => lesson.moduleId === "dbms-module-07" && lesson.status === "published")).toHaveLength(5);
     expect(lessons.every((lesson) => lesson.contentPath.startsWith("courses/dbms/lessons/"))).toBe(true);
     expect(lessons[0].prerequisiteLessonIds).toContain("dbms-lesson-u06-other");
