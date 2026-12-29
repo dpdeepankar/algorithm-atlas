@@ -1,0 +1,82 @@
+# Data Warehouses: Purpose, Characteristics and Analytical Workloads
+
+## Why a separate analytical store?
+
+An operational database answers questions needed to run the business now: accept an order, update an account, reserve inventory or record a payment. These transactions are usually short, selective and write-heavy. Management questions are different: how did revenue change over five years, which regions have declining retention, and which product categories move together? They scan and aggregate large historical ranges, often combining data owned by several operational systems.
+
+Running every analytical query against the production transaction database creates contention. A warehouse is a separately designed analytical store that integrates historical data for reporting, OLAP and data mining. It complements operational systems; it does not replace them.
+
+A useful mental model is a library built from many live filing systems. The operational systems keep the business moving. The warehouse assembles consistent, historically meaningful copies so analysts can ask questions without repeatedly interrupting those systems.
+
+## Four defining characteristics
+
+A data warehouse is subject-oriented, integrated, time-variant and non-volatile.
+
+| Characteristic | Meaning | Example |
+|---|---|---|
+| Subject-oriented | Organised around analytical subjects such as customer, product or sales, rather than one application workflow | A customer view combines orders, support and billing |
+| Integrated | Names, units, codes and meanings are reconciled across sources | USD and INR are converted using a documented currency policy |
+| Time-variant | Historical states are retained with meaningful time context | Sales can be compared by month across several years |
+| Non-volatile | Data is loaded and queried; ordinary business transactions do not continually overwrite warehouse history | A closed monthly snapshot remains reproducible |
+
+Non-volatile does not mean immutable forever. Corrections, controlled reloads, retention and partition maintenance still occur. It means the warehouse is not the primary place for high-frequency operational updates.
+
+## OLTP versus OLAP
+
+| Dimension | OLTP | OLAP / warehouse |
+|---|---|---|
+| Main goal | Run business transactions | Analyse business performance |
+| Data | Current, detailed operational state | Integrated detail plus historical summaries |
+| Queries | Short, selective, predictable | Large scans, joins, grouping and aggregation |
+| Writes | Frequent inserts/updates/deletes | Batch or incremental ingestion |
+| Design | Often normalised for integrity | Often dimensional for understandable analysis |
+| Users | Applications and operational staff | Analysts, managers and data scientists |
+| Correctness concern | Transactional consistency and low latency | Consistent definitions, lineage and reproducible history |
+
+A warehouse can contain detailed records as well as aggregates. It is incorrect to assume that all warehouse data is summarised. The important distinction is purpose, integration and time horizon.
+
+An operational data store (ODS) is sometimes used for integrated, relatively current operational reporting. A data mart is a scoped analytical store for a department or subject. An enterprise warehouse aims for shared definitions across the organisation. These are architectural choices, not mandatory sequential products in every design.
+
+## Worked example 1: identify the workload
+
+A payment service receives a request to debit ₹500 from one account and credit another. This is OLTP: it needs a short transaction, concurrency control and all-or-nothing commit.
+
+A finance analyst asks for monthly net payment volume by region over the last 36 months. This is OLAP: it needs historical data, joins and aggregation. Sending that scan to the payment write path can compete with customer transactions.
+
+**Reasoning:** classify by the business action, access pattern and latency objective, not by whether the SQL contains SELECT. A SELECT can still be an expensive analytical query.
+
+## Worked example 2: apply the four properties
+
+A retailer receives product sales from three stores using different product codes, stores daily snapshots, and reports sales by category over five years.
+
+1. Product/category reporting is subject-oriented.
+2. Mapping three store codes to one governed product identity is integration.
+3. Retaining dated snapshots provides time variance.
+4. Loading controlled history instead of overwriting every historical sale supports non-volatility.
+
+If the organisation silently changes category definitions, old reports may change meaning. Effective dates and versioned dimensions are needed to preserve historical interpretation.
+
+## Design trade-offs and failure modes
+
+- **Stale data:** batch ingestion introduces latency. State the freshness objective; do not promise real-time data from a nightly pipeline.
+- **Conflicting definitions:** “active customer” can mean different things to sales and finance. Govern metrics and ownership.
+- **Unbounded history:** retention, partitioning and storage costs need explicit policies.
+- **False confidence:** a warehouse does not automatically make poor source data accurate.
+- **Production impact:** extraction can overload source systems. Use replicas, change-data capture, throttling and workload windows where appropriate.
+
+A warehouse is useful when cross-source history and analytical query isolation justify its additional storage, pipelines and governance. For a small application with simple transactional reporting, a separate warehouse may be unnecessary.
+
+## Exam answer structure
+
+Define the warehouse, state all four characteristics with one example each, compare OLTP and OLAP on purpose/data/workload, then explain why the warehouse complements rather than replaces operational systems.
+
+## Common mistakes
+
+- Treating a warehouse as merely a large database.
+- Saying every warehouse query is read-only or every warehouse record is aggregated.
+- Confusing ODS, data mart and enterprise warehouse.
+- Calling data integrated merely because it was copied into one location.
+
+## Revision summary
+
+A warehouse integrates historical data around analytical subjects. Its four defining properties are subject-oriented, integrated, time-variant and non-volatile. OLTP runs the business; OLAP analyses it.
