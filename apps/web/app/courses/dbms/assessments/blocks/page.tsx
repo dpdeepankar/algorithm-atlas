@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock3, FileCheck2 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow, SurfaceCard } from "@/components/ui/primitives";
-import blocks from "../../../../../../content/courses/dbms/block-assessments.json";
+import blocks from "../../../../../../../content/courses/dbms/block-assessments.json";
 
 export const metadata: Metadata = {
   title: "DBMS Block Assessments | Database Management Systems",
