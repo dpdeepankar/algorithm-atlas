@@ -171,6 +171,25 @@
         "Triggers and stored procedures",
         "Embedded SQL and dynamic SQL"
       ]
+    },
+    {
+      "id": "dbms-module-10",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-10-transaction-management",
+      "title": "Unit 10: Transaction Management",
+      "description": "Build a rigorous model of transaction correctness, concurrent schedules, serializability, locking, deadlocks, optimistic validation, timestamp ordering and MVCC isolation.",
+      "sequence": 10,
+      "level": "Advanced",
+      "topicLabels": [
+        "Transactions and ACID properties",
+        "Concurrent schedules and anomalies",
+        "Serializability and precedence graphs",
+        "Locks and two-phase locking",
+        "Deadlocks",
+        "Optimistic concurrency and timestamp ordering",
+        "MVCC, isolation and SQL transaction control"
+      ]
     }
   ],
   "lessons": [
@@ -964,6 +983,132 @@
         "dbms-lesson-u09-triggers-procedures"
       ],
       "contentPath": "courses/dbms/lessons/u09-embedded-sql-and-dynamic-sql.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u10-transactions-acid",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-10",
+      "slug": "transactions-states-and-acid-properties",
+      "title": "Transactions, States and ACID Properties",
+      "summary": "Model transaction boundaries and states, then reason about atomicity, consistency, isolation, durability, commit, rollback and savepoints.",
+      "sequence": 44,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u09-embedded-dynamic-sql"
+      ],
+      "contentPath": "courses/dbms/lessons/u10-transactions-states-and-acid-properties.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u10-schedules-anomalies",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-10",
+      "slug": "concurrent-schedules-and-transaction-anomalies",
+      "title": "Concurrent Schedules and Transaction Anomalies",
+      "summary": "Analyse interleavings, lost updates, dirty reads, non-repeatable reads, phantoms and cascading aborts using precise read/write histories.",
+      "sequence": 45,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u10-transactions-acid"
+      ],
+      "contentPath": "courses/dbms/lessons/u10-concurrent-schedules-and-anomalies.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u10-serializability",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-10",
+      "slug": "serializability-and-precedence-graphs",
+      "title": "Serializability and Precedence Graphs",
+      "summary": "Distinguish conflict and view serializability, construct precedence graphs and test whether a schedule is conflict-serializable.",
+      "sequence": 46,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u10-schedules-anomalies"
+      ],
+      "contentPath": "courses/dbms/lessons/u10-serializability-and-precedence-graphs.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u10-locking-2pl",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-10",
+      "slug": "locks-lock-compatibility-and-two-phase-locking",
+      "title": "Locks, Lock Compatibility and Two-Phase Locking",
+      "summary": "Apply shared/exclusive locks, compatibility rules, lock conversion and two-phase locking while understanding strict and rigorous variants.",
+      "sequence": 47,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u10-serializability"
+      ],
+      "contentPath": "courses/dbms/lessons/u10-locks-and-two-phase-locking.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u10-deadlocks",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-10",
+      "slug": "deadlocks-detection-prevention-and-recovery",
+      "title": "Deadlocks: Detection, Prevention and Recovery",
+      "summary": "Build wait-for graphs, detect cycles and compare prevention, avoidance, timeout, victim selection and recovery policies.",
+      "sequence": 48,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u10-locking-2pl"
+      ],
+      "contentPath": "courses/dbms/lessons/u10-deadlocks-detection-prevention-and-recovery.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u10-optimistic-timestamp",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-10",
+      "slug": "optimistic-concurrency-and-timestamp-ordering",
+      "title": "Optimistic Concurrency Control and Timestamp Ordering",
+      "summary": "Explain read/validation/write phases, version validation, timestamp ordering, Thomas write rule and workload trade-offs.",
+      "sequence": 49,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u10-deadlocks"
+      ],
+      "contentPath": "courses/dbms/lessons/u10-optimistic-concurrency-and-timestamp-ordering.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u10-mvcc-isolation",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-10",
+      "slug": "mvcc-isolation-levels-and-sql-control",
+      "title": "MVCC, Isolation Levels and SQL Transaction Control",
+      "summary": "Connect multiversion snapshots, anomalies, isolation-level guarantees, weak consistency and SQL transaction commands to real concurrency behaviour.",
+      "sequence": 50,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u10-optimistic-timestamp"
+      ],
+      "contentPath": "courses/dbms/lessons/u10-mvcc-isolation-and-sql-transaction-control.mdx",
       "status": "published"
     }
   ],
