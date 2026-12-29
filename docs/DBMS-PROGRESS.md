@@ -219,3 +219,5 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Remaining planned lesson: key-value/document modelling and model selection, subject to the authoritative Unit 15 lesson map.
 - Eight original curriculum-practice questions, manifest registration, dedicated tests and the Unit 15 implementation record remain pending. No PYQ provenance is claimed.
 - No Unit 15 PR opened yet; one active development branch only. The branch is five commits ahead of main and zero behind after the third lesson and this ledger update. No CI claimed for the draft commits.
+
+- Fourth substantial unregistered Unit 15 lesson committed: **Key-Value and Document Databases: Access Patterns, Data Shape and Safe Updates**. Covers exact-key access, document structure, conditional/CAS updates, embedding versus referencing, compound indexes, schema-version migration, TTL caveats, hot keys, idempotent retries and failure modes. Lesson commit: adde73bf3d494d8618bb935394ce4c49891903e0. It remains unregistered and unpublished pending the complete Unit 15 milestone.
