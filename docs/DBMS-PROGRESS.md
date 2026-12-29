@@ -312,3 +312,26 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Content is original curriculum practice, not an authentic past paper; no PYQ provenance is claimed.
 - No post-merge push workflow run was returned for the merge SHA.
 - Papers 2 and 3 remain outstanding. DBMS practical companion and final audit remain outstanding.
+
+
+### Full practice paper 2 — implementation in progress
+- Branch: `feat/dbms-full-practice-paper-02`, based on verified main SHA `9b58966ef0f30b47a316e0c4bef8c4298f8172a6`.
+- Adds an original 180-minute, 100-mark paper: Q1 compulsory (40 marks), any three of Q2–Q5 (20 marks each).
+- Twenty-four worked sub-questions cover database architecture, data models, ER, relational algebra, SQL/window functions, FDs, query optimisation, NULL semantics, BCNF/4NF, dependency preservation, serializability, locking, MVCC, 2PC, distributed fragmentation, NoSQL consistency and dimensional modelling.
+- Every part has item-level marking points and the paper has overall marking guidance.
+- Timed attempt stores answers only in browser memory; no readiness/mastery score.
+- All questions are generated curriculum practice, not authentic past-paper questions. No PYQ provenance is claimed.
+- Exact-head CI and merge pending. Paper 3, ten DBMS practical sessions, authentic PYQ mapping and final integrated audit remain outstanding.
+
+
+### Paper 2 — mathematical review correction (29 December 2026)
+- Red-team review found the Q1(f) candidate-key answer omitted valid keys. For R(A,B,C,D,E), F={A→BC, C→D, D→E, E→A}, closure calculations show A+, C+, D+ and E+ each contain all attributes; therefore the complete candidate-key set is {A, C, D, E}. B+={B}.
+- Corrected the worked answer in `content/courses/dbms/practice-papers/paper-02.json` on the active Paper 2 branch in commit `d977baf4a0016d697225394664a8622b9cd9eb64`.
+- This is a content-correctness fix, not a test adjustment. Exact-head CI must validate the corrected commit before merge.
+
+
+### Paper 2 — exact-head CI diagnosis and corrective changes (29 December 2026)
+- Initial corrected-paper head `a8e70f74b1f36c206a45ac0ed20fc7fdff5582bb` ran CI #665 (`52549082033`); lint, typecheck, unit tests and production build passed, while Playwright reported two failures.
+- Failure 1: Paper 1's navigation test used a non-exact accessible-name locator which matched both Paper 1 and Paper 2 links after catalogue expansion. Corrected the locator to `exact: true`; retained the coverage.
+- Failure 2: Paper 2's mobile route had document scroll width 455px at a 390px viewport. Added scoped DBMS assessment width/min-width/box-sizing and long-content wrapping constraints; the 390px overflow assertion remains unchanged.
+- Fix commits: `fca263d25e3a64961fd81a61021a9a4b728b23b9` (responsive containment), `6cd4f8d0e146be1b55137d369d5b1cde64ed8193` (unambiguous Paper 1 route test). Re-run exact-head CI required; no merge until all gates pass.

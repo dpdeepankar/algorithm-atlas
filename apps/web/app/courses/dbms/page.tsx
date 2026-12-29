@@ -45,7 +45,7 @@ export default function DbmsCoursePage() {
             <div>
               <Eyebrow>Learning approach</Eyebrow>
               <h2 className="principle-title">Understand the system. Trace the reasoning. Practise the answer.</h2>
-              <p className="principle-description">All 16 units and 77 theory lessons are published, with 128 worked practice questions. Practice includes unit and block assessments plus original full-length papers. The DBMS-only practical companion and final quality audit remain in progress.</p>
+              <p className="principle-description">All 16 units and 77 theory lessons are published, with 128 worked practice questions. Practice includes unit and block assessments plus two original full-length papers. The DBMS-only practical companion and final quality audit remain in progress.</p>
               <p className="principle-description"><Link href="/courses/dbms/question-bank">Unit-wise worked practice</Link> · <Link href="/courses/dbms/assessments">16 timed unit assessments</Link> · <Link href="/courses/dbms/assessments/blocks">4 timed block assessments</Link> · <Link href="/courses/dbms/practice-papers">Full-length practice papers</Link></p>
             </div>
             <Database aria-hidden="true" size={30} color="var(--color-accent)" />

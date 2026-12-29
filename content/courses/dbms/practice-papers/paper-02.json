@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "id": "dbms-practice-paper-02",
+  "courseId": "dbms",
+  "title": "Full Practice Paper 2",
+  "origin": "generated-curriculum-practice",
+  "authenticity": "This is an original generated practice paper. It is not an authentic past paper and carries no official-paper provenance.",
+  "durationMinutes": 180,
+  "totalMarks": 100,
+  "instructions": [
+    "Time allowed: 3 hours. Maximum marks: 100.",
+    "Question 1 is compulsory and carries 40 marks. Answer all eight parts.",
+    "Answer any three of Questions 2–5. Each carries 20 marks.",
+    "Show intermediate reasoning, assumptions, diagrams, relational algebra and SQL where requested.",
+    "Attempt the paper before opening worked solutions. Answers remain in this browser tab only; no readiness score is calculated."
+  ],
+  "sections": [
+    {
+      "id": "q1",
+      "number": 1,
+      "title": "Compulsory foundations and integrated reasoning",
+      "compulsory": true,
+      "marks": 40,
+      "parts": [
+        {
+          "id": "q1a",
+          "marks": 5,
+          "topic": "Database architecture",
+          "prompt": "Classify the user-facing view, logical schema and storage structures in a three-schema architecture. Explain logical and physical data independence.",
+          "answer": "External schemas serve user views; the conceptual schema defines entities and constraints; the internal schema defines files, pages and indexes. Logical independence isolates external views from conceptual changes; physical independence allows storage/index changes without changing the logical schema.",
+          "marking": [
+            "Identify three levels (2)",
+            "logical independence (1)",
+            "physical independence (1)",
+            "examples (1)."
+          ]
+        },
+        {
+          "id": "q1b",
+          "marks": 5,
+          "topic": "Data-model selection",
+          "prompt": "A platform has order transactions, analytical reporting and a product catalogue. Recommend data-store patterns and explain the cost of using multiple stores.",
+          "answer": "Use a relational OLTP database for order integrity, a warehouse/columnar analytical store for scans and aggregates, and potentially a document/key-value read model for catalogue access. Replication/ETL must define freshness and reconciliation. Multiple stores increase operational, security and consistency complexity.",
+          "marking": [
+            "Three workload mappings (3)",
+            "freshness (1)",
+            "operational trade-off (1)."
+          ]
+        },
+        {
+          "id": "q1c",
+          "marks": 5,
+          "topic": "ER modelling",
+          "prompt": "Model patients, clinicians and appointments. Each appointment belongs to one patient and one clinician; both can have many appointments. Identify entities, keys, cardinalities and a scheduling constraint.",
+          "answer": "PATIENT, CLINICIAN and APPOINTMENT with AppointmentId PK and NOT NULL PatientId/ClinicianId FKs. Both parent-to-appointment relationships are 1:N. Prevent overlapping clinician bookings with an exclusion/temporal constraint or transactionally enforced scheduling rule; FKs alone cannot prevent overlap.",
+          "marking": [
+            "Entities/keys (1)",
+            "cardinalities (2)",
+            "FKs (1)",
+            "overlap constraint (1)."
+          ]
+        },
+        {
+          "id": "q1d",
+          "marks": 5,
+          "topic": "Relational algebra",
+          "prompt": "Given EMPLOYEE(Eid,Name,DeptId) and DEPARTMENT(DeptId,City), express names of employees in Pune departments. Explain safe projection pushdown.",
+          "answer": "Select Pune departments, join EMPLOYEE on DeptId, then project Name. If projection is pushed down, DeptId must remain in both intermediate projections until after the join.",
+          "marking": [
+            "Selection (1)",
+            "join (1)",
+            "projection (1)",
+            "key retained (1)",
+            "reasoning (1)."
+          ]
+        },
+        {
+          "id": "q1e",
+          "marks": 5,
+          "topic": "SQL window functions",
+          "prompt": "Write SQL to rank employees by salary within each department. Explain RANK versus ROW_NUMBER for ties.",
+          "answer": "SELECT EmpId, DeptId, Salary, RANK() OVER (PARTITION BY DeptId ORDER BY Salary DESC) AS salary_rank FROM EMPLOYEE. RANK gives tied rows equal rank and leaves gaps; ROW_NUMBER is unique and needs a deterministic tie-breaker for stable ordering.",
+          "marking": [
+            "Projection (1)",
+            "partition (1)",
+            "order (1)",
+            "RANK semantics (1)",
+            "ROW_NUMBER semantics (1)."
+          ]
+        },
+        {
+          "id": "q1f",
+          "marks": 5,
+          "topic": "Functional dependencies",
+          "prompt": "For R(A,B,C,D,E), F={A→BC,C→D,D→E,E→A}, compute A+, identify candidate keys and explain why B is not a key.",
+          "answer": "A+ is all attributes via A→BC, C→D and D→E. C+ reaches D, E and A, then B; D+ reaches E, A, C and B; E+ reaches A, B, C and D. Therefore A, C, D and E are candidate keys because each is a single attribute that determines the full relation. B+={B}, so B is not a key.",
+          "marking": [
+            "A+ (2)",
+            "E+ (1)",
+            "candidate keys (1)",
+            "B+ (1)."
+          ]
+        },
+        {
+          "id": "q1g",
+          "marks": 5,
+          "topic": "Lost update",
+          "prompt": "Two transactions read inventory quantity 5 and each sells 4. Explain lost update and two safe controls.",
+          "answer": "Both can write quantity 1, losing one decrement. Use an atomic conditional UPDATE that decrements only when quantity>=4 and inspect affected rows, or use locking/optimistic version checks. Enforce the inventory invariant in the database transaction.",
+          "marking": [
+            "Anomaly timeline (2)",
+            "conditional update (1)",
+            "locking/version alternative (1)",
+            "invariant check (1)."
+          ]
+        },
+        {
+          "id": "q1h",
+          "marks": 5,
+          "topic": "WAL recovery",
+          "prompt": "A crash occurs after one updated page reaches disk but before commit. Explain WAL, redo and undo.",
+          "answer": "WAL forces relevant log records to stable storage before dirty pages. Recovery identifies committed and incomplete transactions; redo reapplies required logged changes for committed work, while undo reverses incomplete work, recording compensation as required by the protocol.",
+          "marking": [
+            "WAL ordering (1)",
+            "recovery classification (1)",
+            "redo (1)",
+            "undo (1)",
+            "protocol nuance (1)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "title": "Query processing and SQL semantics",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q2a",
+          "marks": 5,
+          "topic": "Query optimisation",
+          "prompt": "A 50-million-row SALES query filters by CustomerId and date range then groups by Region. Compare a composite B+ tree index with a scan and identify optimiser statistics.",
+          "answer": "A composite (CustomerId,SaleDate) index may reduce page reads for selective predicates; a covering index may include Region but increases write/storage cost. A scan can win for low selectivity. The optimiser needs row/page counts, histograms, distinct counts, selectivity and clustering estimates; validate estimated plans against representative execution.",
+          "marking": [
+            "Index fit (2)",
+            "scan crossover (1)",
+            "statistics (1)",
+            "measurement (1)."
+          ]
+        },
+        {
+          "id": "q2b",
+          "marks": 5,
+          "topic": "Relational rewrites",
+          "prompt": "Rewrite σ City='Delhi' AND Status='Open'(CUSTOMER ⋈ ORDER) using selection pushdown. State the correctness condition.",
+          "answer": "Push City='Delhi' to CUSTOMER and Status='Open' to ORDER before the inner join, retaining the original join predicate. This is valid when each predicate references only its own input and the join is inner; outer joins need care because filtering can change null-extension.",
+          "marking": [
+            "Rewrite (2)",
+            "join predicate (1)",
+            "condition (1)",
+            "outer-join caveat (1)."
+          ]
+        },
+        {
+          "id": "q2c",
+          "marks": 5,
+          "topic": "NOT EXISTS and NULL",
+          "prompt": "Return customers with no orders. Explain why NOT IN can fail when the subquery returns NULL.",
+          "answer": "Use CUSTOMER c WHERE NOT EXISTS (SELECT 1 FROM ORDERS o WHERE o.CustomerId=c.CustomerId). NOT IN uses three-valued logic; a NULL in its subquery can make a non-match UNKNOWN. Filter NULLs or use NOT EXISTS.",
+          "marking": [
+            "Query (2)",
+            "correlation (1)",
+            "NULL logic (1)",
+            "safe alternative (1)."
+          ]
+        },
+        {
+          "id": "q2d",
+          "marks": 5,
+          "topic": "Views and indexes",
+          "prompt": "Compare normal views, materialized views and covering indexes for a frequently read aggregate with a one-minute freshness requirement.",
+          "answer": "A normal view stores a query definition; a materialized view stores derived rows and needs refresh/incremental maintenance; a covering index stores key/include data to support access without full-row lookup. Choose based on measured query cost, DML overhead and refresh SLA.",
+          "marking": [
+            "Distinctions (3)",
+            "freshness (1)",
+            "reasoned trade-off (1)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "title": "Normalisation and schema design",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q3a",
+          "marks": 5,
+          "topic": "BCNF",
+          "prompt": "R(Student,Course,Instructor,Room) has (Student,Course)→Room and Course→Instructor. Identify a key, BCNF violation and lossless decomposition.",
+          "answer": "(Student,Course) is a candidate key. Course→Instructor violates BCNF because Course is not a superkey. Decompose into COURSE_INSTRUCTOR(Course,Instructor) and ENROLMENT_ROOM(Student,Course,Room). The common Course determines the first relation, satisfying the binary lossless criterion.",
+          "marking": [
+            "Key (1)",
+            "violation (1)",
+            "decomposition (2)",
+            "lossless reasoning (1)."
+          ]
+        },
+        {
+          "id": "q3b",
+          "marks": 5,
+          "topic": "4NF",
+          "prompt": "EMPLOYEE_SKILL_LANGUAGE(EmpId,Skill,Language) stores independent skill and language sets. Explain redundancy and decompose.",
+          "answer": "Independent MVDs EmpId↠Skill and EmpId↠Language produce all skill-language combinations per employee. Decompose into EMPLOYEE_SKILL(EmpId,Skill) and EMPLOYEE_LANGUAGE(EmpId,Language), eliminating the Cartesian redundancy under the stated independence.",
+          "marking": [
+            "MVDs (2)",
+            "redundancy (1)",
+            "decomposition (1)",
+            "4NF/lossless reasoning (1)."
+          ]
+        },
+        {
+          "id": "q3c",
+          "marks": 5,
+          "topic": "Dependency preservation",
+          "prompt": "Explain why a lossless decomposition may fail to preserve A→B when decomposed into R1(A,C) and R2(B,C).",
+          "answer": "Losslessness guarantees tuple reconstruction, not local enforcement of every FD. A→B is absent from each projected relation, so enforcement may require a join or extra logic, increasing cost and concurrency risk. Evaluate losslessness and dependency preservation separately.",
+          "marking": [
+            "Distinction (2)",
+            "FD absent locally (1)",
+            "enforcement risk (1)",
+            "trade-off (1)."
+          ]
+        },
+        {
+          "id": "q3d",
+          "marks": 5,
+          "topic": "Key design",
+          "prompt": "Invoice(InvoiceNo,CustomerEmail,CustomerName,InvoiceDate) allows email changes and many invoices per customer. Propose a robust design.",
+          "answer": "Use stable InvoiceNo as invoice key and CustomerId as customer identity. Split CUSTOMER(CustomerId,CustomerName,Email) from INVOICE(InvoiceNo,CustomerId,InvoiceDate). If legal history requires name/address at sale time, store an explicit invoice snapshot.",
+          "marking": [
+            "Stable key (1)",
+            "customer identity (1)",
+            "decomposition (2)",
+            "snapshot caveat (1)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "title": "Transactions, distributed systems and analytics",
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q4a",
+          "marks": 5,
+          "topic": "Conflict serializability",
+          "prompt": "For S: r1(X),w1(X),r2(X),w2(X),r2(Y),w1(Y), build precedence edges and decide conflict serializability.",
+          "answer": "On X, T1 writes before T2 reads/writes, giving T1→T2. On Y, T2 reads before T1 writes, giving T2→T1. The graph has a cycle, so S is not conflict-serializable.",
+          "marking": [
+            "X edge (2)",
+            "Y edge (1)",
+            "cycle (1)",
+            "conclusion (1)."
+          ]
+        },
+        {
+          "id": "q4b",
+          "marks": 5,
+          "topic": "Deadlocks and strict 2PL",
+          "prompt": "T1 holds A and waits for B; T2 holds B and waits for A. Explain wait-for graph, handling methods and strict 2PL.",
+          "answer": "The graph has T1→T2 and T2→T1, a cycle. Use lock ordering, timeout, wait-die/wound-wait or detection with victim rollback. Strict 2PL holds exclusive locks to commit/abort, preventing dirty reads/writes and cascading rollback, but does not remove deadlocks.",
+          "marking": [
+            "Cycle (2)",
+            "handling methods (2)",
+            "strict 2PL limitation (1)."
+          ]
+        },
+        {
+          "id": "q4c",
+          "marks": 5,
+          "topic": "MVCC write skew",
+          "prompt": "Explain MVCC and give a write-skew example under snapshot isolation. Name a stronger control.",
+          "answer": "MVCC lets readers use consistent row versions while writers create newer versions. Two doctors each see two on-call doctors and independently mark themselves off call; they update different rows and both commit, violating the cross-row invariant. Use serializable isolation or explicit coordination/predicate locking.",
+          "marking": [
+            "MVCC (1)",
+            "scenario (2)",
+            "invariant failure (1)",
+            "stronger control (1)."
+          ]
+        },
+        {
+          "id": "q4d",
+          "marks": 5,
+          "topic": "Two-phase commit",
+          "prompt": "Describe 2PC for a transaction spanning two regional databases, its coordinator failure risk and one alternative.",
+          "answer": "Coordinator requests prepare; participants persist prepared state and vote. If all vote yes, coordinator records and broadcasts commit; otherwise abort. Prepared participants may block if the coordinator fails before a recoverable decision. A saga with compensations is an alternative but exposes intermediate states.",
+          "marking": [
+            "Prepare/vote (2)",
+            "decision (1)",
+            "blocking (1)",
+            "alternative trade-off (1)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "compulsory": false,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "q5a",
+          "marks": 5,
+          "topic": "Dimensional modelling",
+          "prompt": "Design a retail sales star schema. State grain, measures, dimensions and Type 2 slowly changing dimension purpose.",
+          "answer": "Grain: one row per product line per completed sale. FACT_SALES stores DATE, PRODUCT and STORE keys plus quantity, gross, discount and net measures. Dimensions store descriptive hierarchies. Type 2 creates a new surrogate-keyed dimension version with effective dates, preserving historical context.",
+          "marking": [
+            "Grain (1)",
+            "fact keys/measures (2)",
+            "dimensions (1)",
+            "SCD2 (1)."
+          ]
+        },
+        {
+          "id": "q5b",
+          "marks": 5,
+          "topic": "Distributed fragmentation",
+          "prompt": "A global retailer wants regional query locality but cross-region reporting. Compare horizontal and vertical fragmentation and state reconstruction requirements.",
+          "answer": "Horizontal fragmentation partitions rows by predicates such as region; vertical fragmentation partitions columns and must retain a key to reconstruct tuples. Union reconstructs horizontal fragments; joins on the preserved key reconstruct vertical fragments. Cross-region queries may require distributed scans and coordination.",
+          "marking": [
+            "Horizontal (1)",
+            "vertical (1)",
+            "reconstruction (2)",
+            "cross-region cost (1)."
+          ]
+        },
+        {
+          "id": "q5c",
+          "marks": 5,
+          "topic": "NoSQL consistency",
+          "prompt": "A shopping cart uses a document database replicated across regions. Explain eventual consistency, a conflict risk and mitigation.",
+          "answer": "Eventual consistency means replicas converge if updates stop and propagation succeeds, but reads may be stale. Concurrent cart updates can overwrite or duplicate quantities. Use version/ETag conditional writes, operation IDs and merge rules, or route writes to an owner; define user-visible conflict semantics.",
+          "marking": [
+            "Definition (1)",
+            "conflict (1)",
+            "mitigation (2)",
+            "trade-off (1)."
+          ]
+        },
+        {
+          "id": "q5d",
+          "marks": 5,
+          "topic": "Warehouse and OLAP",
+          "prompt": "Explain why a warehouse separates analytical workloads from OLTP and compare roll-up, drill-down and slice.",
+          "answer": "A warehouse integrates historical, transformed data and supports large scans/aggregations without competing directly with transactional workloads. Roll-up aggregates to a higher level, drill-down expands detail, and slice fixes one dimension value. ETL/ELT latency means warehouse data may lag source transactions.",
+          "marking": [
+            "Workload separation (2)",
+            "OLAP operations (2)",
+            "freshness limitation (1)."
+          ]
+        }
+      ]
+    }
+  ],
+  "markingGuidance": [
+    "Award partial credit for correct intermediate reasoning and explicit assumptions.",
+    "Equivalent SQL, relational algebra and schema designs earn credit when semantics are preserved.",
+    "Deduct for invalid joins, lost keys, incorrect NULL handling or unsafe concurrency assumptions.",
+    "Diagrams should identify entities, keys, cardinalities and integrity constraints.",
+    "Only three optional questions count; the first three by question number are used if more are selected.",
+    "Naming a technique without explaining when it is correct earns limited credit."
+  ]
+}

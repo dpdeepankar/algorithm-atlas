@@ -2871,3 +2871,24 @@ button {
   .dbms-assessment-question,
   .dbms-assessment-instructions { padding: 14px; }
 }
+
+
+/* Keep the full-length DBMS assessment layout within narrow viewports. */
+.dbms-assessment {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.dbms-assessment * {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.dbms-assessment p,
+.dbms-assessment li,
+.dbms-assessment h2,
+.dbms-assessment h3,
+.dbms-assessment h4,
+.dbms-assessment h5 {
+  overflow-wrap: anywhere;
+}

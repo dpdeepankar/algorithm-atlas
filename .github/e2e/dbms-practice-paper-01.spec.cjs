@@ -5,7 +5,7 @@ test.describe("DBMS full practice paper 1", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/courses/dbms/practice-papers");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Full Practice Papers");
-    await page.getByRole("link", { name: "Open full practice paper" }).click();
+    await page.getByRole("link", { name: "Open full practice paper", exact: true }).click();
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Full Practice Paper 1");
     await expect(page.getByText("180 minutes · 100 marks · Q1 compulsory + any three of Q2–Q5")).toBeVisible();
