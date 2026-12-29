@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "courseId": "dbms",
+  "title": "Block Assessments",
+  "methodology": "Four original curriculum-practice block assessments. Each contains eight existing questions selected from the unit-wise bank across the corresponding official block. They are not authentic past-paper questions. Responses are held only in browser memory and are not persisted or transmitted.",
+  "blocks": [
+    {
+      "block": 1,
+      "title": "Introduction to Database Systems",
+      "slug": "block-01",
+      "durationMinutes": 150,
+      "maxMarks": 55,
+      "questionIds": [
+        "dbms-u01-q01",
+        "dbms-u01-q02",
+        "dbms-u02-q01",
+        "dbms-u02-q02",
+        "dbms-u03-q01",
+        "dbms-u03-q02",
+        "dbms-u04-q01",
+        "dbms-u04-q02"
+      ],
+      "unitNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "instructions": [
+        "Attempt all eight questions. Show intermediate reasoning, diagrams, algebraic steps, SQL and calculations where relevant.",
+        "Do not consult worked solutions until you submit or the timer expires.",
+        "Use the worked reasoning and remediation to review your answers. Responses and scores are not saved or transmitted."
+      ]
+    },
+    {
+      "block": 2,
+      "title": "Normalization and Database Queries",
+      "slug": "block-02",
+      "durationMinutes": 150,
+      "maxMarks": 64,
+      "questionIds": [
+        "dbms-u05-q01",
+        "dbms-u05-q02",
+        "dbms-u06-q01",
+        "dbms-u06-q02",
+        "dbms-u07-q01",
+        "dbms-u07-q02",
+        "dbms-u08-q01",
+        "dbms-u09-q01"
+      ],
+      "unitNumbers": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "instructions": [
+        "Attempt all eight questions. Show intermediate reasoning, diagrams, algebraic steps, SQL and calculations where relevant.",
+        "Do not consult worked solutions until you submit or the timer expires.",
+        "Use the worked reasoning and remediation to review your answers. Responses and scores are not saved or transmitted."
+      ]
+    },
+    {
+      "block": 3,
+      "title": "Transactions, Recovery and Security",
+      "slug": "block-03",
+      "durationMinutes": 150,
+      "maxMarks": 68,
+      "questionIds": [
+        "dbms-u10-q01",
+        "dbms-u10-q02",
+        "dbms-u10-q03",
+        "dbms-u11-q01",
+        "dbms-u11-q02",
+        "dbms-u11-q03",
+        "dbms-u12-q01",
+        "dbms-u12-q02"
+      ],
+      "unitNumbers": [
+        10,
+        11,
+        12
+      ],
+      "instructions": [
+        "Attempt all eight questions. Show intermediate reasoning, diagrams, algebraic steps, SQL and calculations where relevant.",
+        "Do not consult worked solutions until you submit or the timer expires.",
+        "Use the worked reasoning and remediation to review your answers. Responses and scores are not saved or transmitted."
+      ]
+    },
+    {
+      "block": 4,
+      "title": "Advanced Database Models",
+      "slug": "block-04",
+      "durationMinutes": 150,
+      "maxMarks": 64,
+      "questionIds": [
+        "dbms-u13-q01",
+        "dbms-u13-q02",
+        "dbms-u14-q01",
+        "dbms-u14-q02",
+        "dbms-u15-q01",
+        "dbms-u15-q02",
+        "dbms-u16-q01",
+        "dbms-u16-q02"
+      ],
+      "unitNumbers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "instructions": [
+        "Attempt all eight questions. Show intermediate reasoning, diagrams, algebraic steps, SQL and calculations where relevant.",
+        "Do not consult worked solutions until you submit or the timer expires.",
+        "Use the worked reasoning and remediation to review your answers. Responses and scores are not saved or transmitted."
+      ]
+    }
+  ]
+}
