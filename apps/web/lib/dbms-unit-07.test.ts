@@ -40,7 +40,7 @@ describe("DBMS Unit 7 SQL fundamentals", () => {
   });
 
   it("provides eight complete Unit 7 curriculum-practice questions", () => {
-    expect(unit?.questions).toHaveLength(9);
+    expect(unit?.questions).toHaveLength(8);
     expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(8);
     for (const question of unit?.questions ?? []) {
       expect(question.origin).toBe("curriculum-practice");
