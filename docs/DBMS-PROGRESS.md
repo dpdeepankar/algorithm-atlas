@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–7 merged. Unit 8 is in development; its first lesson draft is not registered or learner-visible.
+**Status:** In progress; Units 1–6 are published. Unit 7 PR #150 is merged but its lesson records remained draft on main; Unit 8 is complete on its development branch pending exact-head validation.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 7 published; Unit 8 in development | In progress |
-| Lessons | 77 | 35 published; Unit 8 first lesson draft not registered | In progress |
-| Unit-wise questions | At least 128 | 56 published | In progress |
+| Official units | 16 | 6 published; Units 7–8 awaiting publication correction/release | In progress |
+| Lessons | 77 | 30 published; Unit 7 has 5 merged-but-draft lessons; Unit 8 has 4 release-candidate lessons | In progress |
+| Unit-wise questions | At least 128 | 48 currently visible; Unit 7 and Unit 8 each have 8 banked questions awaiting published-module visibility | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -110,3 +110,16 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - First substantial lesson draft committed: Join Fundamentals: Equi, Theta and Natural Joins. Covers relational-algebra definition, equi/theta/natural semantics, row multiplicity, NULL behaviour, worked result derivation, physical join algorithm trade-offs and exam-answer structure.
 - Lesson commit: 828266a0f4155f8c7c0c88d6050ffe3c6a566118. It is not registered or learner-visible; the Unit 8 module and remaining three lessons plus eight-question bank will be integrated together when the milestone is complete.
 - No Unit 8 PR opened yet; one active development branch only. No CI claimed for this draft commit.
+
+
+### Unit 7 publication-state correction and Unit 8 — release candidate
+- Live main inspection on 29 December 2026 found that PR #150 was merged at 1a207fc26417ab5b54c9fb2511e406e4662a4c5a, but all five Unit 7 manifest lesson records still had status draft. The course and question-bank pages derive visible units from modules with at least one published lesson, so Unit 7 was not actually visible despite the merged PR title and earlier ledger wording.
+- Current main SHA before this milestone: e40efe447c500db0394438829a68052e502a2eba.
+- Existing Unit 8 branch resumed: feat/dbms-unit-08-complex-queries. It was 3 commits ahead and 0 behind main; one substantial join-fundamentals lesson draft existed.
+- Added three substantial lessons: self/outer joins; nested/correlated subqueries; views, updatability, sequences, indexes and synonyms.
+- Added eight original Unit 8 curriculum-practice questions with worked solutions and remediation. All are labelled curriculum-practice with empty sourceRefs; no unsupported PYQ provenance is claimed.
+- Registered Unit 8 module and four stable lesson routes at sequences 36–39. Added Unit 8 regression tests for lesson/prerequisite coverage, SQL topic coverage, question completeness and learner-facing institution-neutrality.
+- Corrected the five already-merged Unit 7 lesson statuses to published and updated its regression test. Unit 8 lesson records are also marked published on the PR branch; neither change is learner-visible until merged to main.
+- Added docs/DBMS-UNIT-08-IMPLEMENTATION.md. Expected visible inventory after merge: Units 1–8, 39 lessons and 64 worked questions.
+- Exact Unit 8 branch head and CI are to be recorded after PR creation and exact-head workflow completion. No CI pass is claimed yet.
+- Frozen scope preserved: no DSA, Statistical Techniques, C++ practical or unrelated product changes.
