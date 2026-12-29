@@ -272,6 +272,26 @@
         "Wide-column partitioning, clustering keys, graph nodes, edges and traversal",
         "Key-value and document access, indexes, conditional updates and schema evolution"
       ]
+    },
+    {
+      "id": "dbms-module-16",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-16-emerging-database-models",
+      "title": "Unit 16: Emerging Database Models",
+      "description": "Understand distributed database architecture, fragmentation, replication and query processing, then study active databases, XML, blockchain, multimedia and database-backed web applications.",
+      "sequence": 16,
+      "level": "Advanced",
+      "topicLabels": [
+        "Distributed database architecture, sites, autonomy and transparency",
+        "Horizontal, vertical and hybrid fragmentation; completeness and reconstruction",
+        "Replication strategies, replica lag and consistency",
+        "Distributed query processing, semijoins and communication cost",
+        "Active databases, ECA rules and triggers",
+        "XML structure, namespaces, XSD, XPath, XQuery and safe parsing",
+        "Blockchain blocks, hashes, consensus, smart contracts and limitations",
+        "Multimedia payloads, metadata, indexing and web application architecture"
+      ]
     }
   ],
   "lessons": [
@@ -1632,6 +1652,159 @@
         "dbms-lesson-u15-wide-column-graph"
       ],
       "contentPath": "courses/dbms/lessons/u15-key-value-and-document-databases.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u16-distributed-architecture",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-16",
+      "slug": "distributed-database-architecture",
+      "title": "Distributed Databases: Architecture, Sites and Transparency",
+      "summary": "Understand distributed DBMS architectures, site autonomy, homogeneous and heterogeneous systems, transparency and network failure trade-offs.",
+      "sequence": 72,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u16-distributed-database",
+        "dbms-u16-ddbms-architecture",
+        "dbms-u16-sites",
+        "dbms-u16-transparency",
+        "dbms-u16-autonomy",
+        "dbms-u16-distributed-transactions"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u15-key-value-document"
+      ],
+      "contentPath": "courses/dbms/lessons/u16-distributed-database-architecture.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u16-fragmentation-replication",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-16",
+      "slug": "fragmentation-replication-distributed-query-processing",
+      "title": "Fragmentation, Replication and Distributed Query Processing",
+      "summary": "Design horizontal, vertical and hybrid fragments, reason about replica consistency, and reduce network cost through distributed query plans.",
+      "sequence": 73,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "dbms-u16-horizontal-fragmentation",
+        "dbms-u16-vertical-fragmentation",
+        "dbms-u16-hybrid-fragmentation",
+        "dbms-u16-completeness",
+        "dbms-u16-reconstruction",
+        "dbms-u16-replication",
+        "dbms-u16-semijoin",
+        "dbms-u16-network-cost"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u16-distributed-architecture"
+      ],
+      "contentPath": "courses/dbms/lessons/u16-fragmentation-replication-query-processing.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u16-active-databases",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-16",
+      "slug": "active-databases-triggers-eca-rules",
+      "title": "Active Databases: Event-Condition-Action Rules and Triggers",
+      "summary": "Explain ECA rules, trigger timing and granularity, transaction effects, recursion and reliable event publication.",
+      "sequence": 74,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "dbms-u16-active-database",
+        "dbms-u16-eca",
+        "dbms-u16-triggers",
+        "dbms-u16-trigger-timing",
+        "dbms-u16-outbox"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u16-fragmentation-replication"
+      ],
+      "contentPath": "courses/dbms/lessons/u16-active-databases-triggers.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u16-xml",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-16",
+      "slug": "xml-data-representation-and-database-integration",
+      "title": "XML Data Representation and Database Integration",
+      "summary": "Model XML trees, validate well-formed and schema-valid documents, use namespaces and query languages, and process XML safely.",
+      "sequence": 75,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "dbms-u16-xml",
+        "dbms-u16-xml-elements-attributes",
+        "dbms-u16-xml-namespaces",
+        "dbms-u16-xsd",
+        "dbms-u16-xpath",
+        "dbms-u16-xquery",
+        "dbms-u16-xxe"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u16-active-databases"
+      ],
+      "contentPath": "courses/dbms/lessons/u16-xml-data-and-database-integration.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u16-blockchain",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-16",
+      "slug": "blockchain-databases-integrity-and-limitations",
+      "title": "Blockchain Databases: Blocks, Transactions, Integrity and Limitations",
+      "summary": "Explain hash-linked blocks, consensus, permissioned and permissionless ledgers, smart contracts, governance and practical limitations.",
+      "sequence": 76,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "dbms-u16-blockchain",
+        "dbms-u16-blocks",
+        "dbms-u16-hashes",
+        "dbms-u16-consensus",
+        "dbms-u16-permissioned-ledger",
+        "dbms-u16-smart-contracts",
+        "dbms-u16-finality"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u16-xml"
+      ],
+      "contentPath": "courses/dbms/lessons/u16-blockchain-databases.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u16-multimedia-web",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-16",
+      "slug": "multimedia-databases-and-web-applications",
+      "title": "Multimedia Databases and Database-Backed Web Applications",
+      "summary": "Design media payload and metadata storage, retrieval and integrity, and secure database-backed web application architectures.",
+      "sequence": 77,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u16-multimedia-database",
+        "dbms-u16-media-metadata",
+        "dbms-u16-media-indexing",
+        "dbms-u16-web-applications",
+        "dbms-u16-web-security",
+        "dbms-u16-outbox"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u16-blockchain"
+      ],
+      "contentPath": "courses/dbms/lessons/u16-multimedia-databases-and-web-applications.mdx",
       "status": "published"
     }
   ],
