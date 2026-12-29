@@ -1,0 +1,53 @@
+name: DBMS PostgreSQL practical validation
+
+on:
+  pull_request:
+    paths:
+      - "content/courses/dbms/practicals/**"
+      - "scripts/dbms-practicals/**"
+      - ".github/workflows/dbms-practicals.yml"
+      - "apps/web/lib/dbms-practicals.test.ts"
+      - "apps/web/app/courses/dbms/practicals/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-practical-smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: dbms_practicals
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d dbms_practicals"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client and jq
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client jq
+      - name: Wait for PostgreSQL
+        run: pg_isready -h 127.0.0.1 -p 5432 -U postgres -d dbms_practicals
+        env:
+          PGPASSWORD: postgres
+      - name: Execute all practical setup and solution SQL in sequence
+        run: |
+          jq -r '.sessions[] | .setupSql[]?, .solutionSql[]?' content/courses/dbms/practicals/sessions.json \
+            | psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d dbms_practicals
+        env:
+          PGPASSWORD: postgres
+      - name: Assert practical outcomes and failed-transfer atomicity
+        run: psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d dbms_practicals -f scripts/dbms-practicals/assertions.sql
+        env:
+          PGPASSWORD: postgres

@@ -21,8 +21,8 @@
 | Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
-| Full timed practice papers | 3 | 2 merged and verified | In progress |
-| DBMS practical sessions | 10 | 0 | Not started |
+| Full timed practice papers | 3 | 3 merged and verified (PRs #163–#165) | Complete |
+| DBMS practical sessions | 10 | 10 drafted; route and static tests added on active PR branch | Validation pending |
 | Final audit | 1 | 0 | Not started |
 
 Counts describe repository content, not learner mastery or guaranteed exam performance.
@@ -361,3 +361,23 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - No post-merge push workflow run was returned for the merge SHA.
 - Three full practice papers are now merged. The DBMS practical companion, authentic PYQ mapping and final integrated audit remain outstanding.
 
+
+
+### Live reconciliation — three papers and practical companion (30 December 2026)
+- PR #166 merged by squash after exact-head pull_request workflow run #670 (52593333865) passed the single validation job, including dependency installation, lint, typecheck, unit tests, production build and Playwright E2E.
+- PR #166 merge SHA: `3881315221e7dfff768cfc7677757402a9c675ec`. It corrects the course landing-page count to three original full-length practice papers and records PR #165's verified completion.
+- Started the DBMS practical companion from that main SHA on branch `feat/dbms-practical-companion`.
+- Added ten original practical session specifications in `content/courses/dbms/practicals/sessions.json`, targeting PostgreSQL 16. Sessions cover schema/constraints, DML, referential integrity, grouping, joins, subqueries, views/indexes/plans, ER mapping/normalization, procedural SQL/triggers and transactions/isolation.
+- Added `apps/web/lib/dbms-practicals.test.ts` for session count/order, required instructional fields, topic coverage, scope safeguards and guarded transfer logic.
+- Added the learner-facing route `/courses/dbms/practicals` and linked it from the DBMS landing page. The route exposes setup SQL, tasks, worked SQL, expected results, common failures, verification and reflection prompts.
+- Lab 10's transfer example was strengthened to lock both accounts in stable key order and validate account existence/funds before updates; failure raises an exception and requires rollback.
+- The JSON parsed successfully and contains ten unique session IDs. Added a dedicated PostgreSQL 16 GitHub Actions service workflow that executes the sessions in sequence and asserts row counts, trigger auditing, balance conservation and failed-transfer atomicity. The workflow has not yet run on the current PR head; static tests, SQL runtime, responsive/accessibility browser checks and exact-head CI remain pending. The ten sessions are drafted, not yet quality-certified or marked complete.
+- Frozen boundaries remain unchanged: no DSA, Statistical Techniques, C++ practical or unrelated course edits.
+
+### DBMS practical companion — exact-head CI diagnosis and corrections (30 December 2026)
+- PR #167 remains open on branch `feat/dbms-practical-companion`. Verified main base SHA: `3881315221e7dfff768cfc7677757402a9c675ec`. The branch was 18 commits ahead and zero behind after two corrective commits; latest exact head: `2503ecadb6fd54a4f63bf31aee1a457bfa96a163`.
+- Exact-head workflow run #677 (52604363410) failed at TypeScript typecheck. The practical route imported the shared JSON catalogue from repository-level `content/`, but the web TypeScript project include glob excluded that directory. Added `../../content/**/*.json` to `apps/web/tsconfig.json` so the canonical catalogue is typechecked and JSON types are inferred; no duplicate content copy or implicit-any workaround was introduced.
+- Dedicated PostgreSQL 16 workflow run #4 (52604363581) successfully installed the schema and executed all ten sessions' SQL, then failed in the assertion script because it expected four retained students. The lab sequence intentionally inserts a fourth test student and deletes that same test row, so the correct stable fixture count is three. Corrected the assertion and its message; the trigger, enrolment, successful-transfer conservation and failed-transfer atomicity checks remain intact.
+- Corrective commits: `5038100d7d62b4888ddbf55cb37b257d59b318e5` (include canonical shared JSON in web typecheck) and `2503ecadb6fd54a4f63bf31aee1a457bfa96a163` (correct retained fixture count).
+- Fresh `pull_request` and `push` workflow lookups for exact head `2503ecadb6fd54a4f63bf31aee1a457bfa96a163` returned no runs at this checkpoint. The fixes are pushed but unvalidated. PR #167 must not be merged until fresh exact-head CI and PostgreSQL 16 runtime assertions pass.
+- Remaining: responsive/accessibility and route checks in the full browser suite, verify all practical SQL outcomes, then complete authentic PYQ provenance audit, formula/revision resources and final integrated quality audit. No DSA or Statistical Techniques changes.

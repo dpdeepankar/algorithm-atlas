@@ -2892,3 +2892,25 @@ button {
 .dbms-assessment h5 {
   overflow-wrap: anywhere;
 }
+
+
+/* DBMS practical companion: keep long SQL examples inside the mobile content grid. */
+.dbms-practicals-page,
+.dbms-practicals-page * {
+  min-width: 0;
+}
+.dbms-practicals-page .module-card {
+  grid-template-columns: 32px minmax(0, 1fr);
+}
+.dbms-practicals-page pre {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+}
+.dbms-practicals-page .module-card h3,
+.dbms-practicals-page .module-card h4,
+.dbms-practicals-page .module-card p,
+.dbms-practicals-page .module-card li {
+  overflow-wrap: anywhere;
+}

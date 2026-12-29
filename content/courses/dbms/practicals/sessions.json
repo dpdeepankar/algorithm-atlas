@@ -1,0 +1,477 @@
+{
+  "version": 1,
+  "courseId": "dbms",
+  "title": "DBMS Practical Companion",
+  "dialect": {
+    "name": "PostgreSQL",
+    "minimumVersion": "16",
+    "scope": "Executable examples in this companion target PostgreSQL 16. Other products may require syntax or behaviour changes.",
+    "safety": "Use a disposable local database. Never run destructive exercises against production data."
+  },
+  "sessions": [
+    {
+      "id": "dbms-lab-01",
+      "sequence": 1,
+      "title": "Create a database, schema and constrained tables",
+      "objectives": [
+        "Create a schema and related tables",
+        "Choose suitable data types",
+        "Enforce primary, foreign, unique, check and not-null constraints"
+      ],
+      "prerequisites": [
+        "Relations, attributes, domains and keys"
+      ],
+      "setupSql": [
+        "CREATE SCHEMA training;",
+        "CREATE TABLE training.department (department_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name text NOT NULL UNIQUE);",
+        "CREATE TABLE training.student (student_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, email text NOT NULL UNIQUE, full_name text NOT NULL, department_id integer NOT NULL REFERENCES training.department(department_id), age integer CHECK (age BETWEEN 16 AND 120));"
+      ],
+      "tasks": [
+        "Create the schema and both tables.",
+        "Insert two departments and three students.",
+        "Attempt a duplicate email, an invalid age and a student referencing a missing department.",
+        "Explain which constraint rejects each invalid row."
+      ],
+      "solutionSql": [
+        "INSERT INTO training.department (name) VALUES ('Computing'), ('Design');",
+        "INSERT INTO training.student (email, full_name, department_id, age) VALUES ('a@example.test', 'Asha Rao', 1, 21), ('b@example.test', 'Bilal Khan', 1, 22), ('c@example.test', 'Chen Li', 2, 20);",
+        "SELECT d.name AS department, count(s.student_id) AS student_count FROM training.department d LEFT JOIN training.student s USING (department_id) GROUP BY d.department_id, d.name ORDER BY d.department_id;"
+      ],
+      "expectedResults": [
+        "Two department rows and three student rows are inserted.",
+        "Duplicate email violates the UNIQUE constraint.",
+        "An age outside the CHECK range is rejected.",
+        "A nonexistent department_id violates the foreign key."
+      ],
+      "commonFailures": [
+        "Creating a foreign key before its referenced table exists.",
+        "Assuming CHECK also rejects NULL; use NOT NULL when NULL is forbidden.",
+        "Using a floating-point type for exact identifiers or currency."
+      ],
+      "verification": [
+        "Query information_schema.table_constraints and information_schema.columns.",
+        "Run each invalid insert in a separate transaction and verify that no invalid row remains."
+      ],
+      "assessment": "Explain the difference between entity integrity, referential integrity and a domain check using the created schema.",
+      "origin": "curriculum-practice"
+    },
+    {
+      "id": "dbms-lab-02",
+      "sequence": 2,
+      "title": "Insert, update, delete and retrieve records safely",
+      "objectives": [
+        "Use INSERT, UPDATE, DELETE and SELECT",
+        "Apply predicates and RETURNING",
+        "Recognise how predicates affect mutation scope"
+      ],
+      "prerequisites": [
+        "Lab 1 schema and constraints"
+      ],
+      "setupSql": [
+        "SELECT setval(pg_get_serial_sequence('training.department','department_id'), COALESCE((SELECT max(department_id) FROM training.department), 1));"
+      ],
+      "tasks": [
+        "Insert a student with an explicit column list.",
+        "Update one student's email using the primary key.",
+        "Delete one test student using a selective predicate.",
+        "Demonstrate a SELECT preview before an UPDATE."
+      ],
+      "solutionSql": [
+        "INSERT INTO training.student (email, full_name, department_id, age) VALUES ('d@example.test', 'Devi Sen', 1, 23) RETURNING student_id;",
+        "SELECT student_id, full_name FROM training.student WHERE student_id = 1;",
+        "UPDATE training.student SET email = 'asha.rao@example.test' WHERE student_id = 1 RETURNING student_id, email;",
+        "DELETE FROM training.student WHERE email = 'd@example.test' RETURNING student_id;",
+        "SELECT student_id, full_name, age FROM training.student WHERE age >= 21 ORDER BY student_id;"
+      ],
+      "expectedResults": [
+        "RETURNING shows exactly the affected rows.",
+        "The update affects only student_id 1.",
+        "The delete removes only the named test student.",
+        "The final SELECT is ordered by student_id; without ORDER BY, row order is not guaranteed."
+      ],
+      "commonFailures": [
+        "UPDATE or DELETE without a WHERE clause.",
+        "Relying on implicit column order in INSERT.",
+        "Assuming physical row order is query result order."
+      ],
+      "verification": [
+        "Count rows before and after each mutation.",
+        "Wrap risky changes in BEGIN and ROLLBACK during practice."
+      ],
+      "assessment": "Describe a safe preview, mutation and verification workflow for a bulk update.",
+      "origin": "curriculum-practice"
+    },
+    {
+      "id": "dbms-lab-03",
+      "sequence": 3,
+      "title": "Primary keys, foreign keys and referential actions",
+      "objectives": [
+        "Model one-to-many relationships",
+        "Compare RESTRICT, CASCADE and SET NULL",
+        "Test parent-child integrity"
+      ],
+      "prerequisites": [
+        "Candidate keys and referential integrity"
+      ],
+      "setupSql": [
+        "CREATE TABLE training.course (course_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code text NOT NULL UNIQUE, title text NOT NULL);",
+        "CREATE TABLE training.enrolment (student_id integer NOT NULL REFERENCES training.student(student_id) ON DELETE CASCADE, course_id integer NOT NULL REFERENCES training.course(course_id) ON DELETE RESTRICT, enrolled_on date NOT NULL DEFAULT CURRENT_DATE, PRIMARY KEY (student_id, course_id));"
+      ],
+      "tasks": [
+        "Insert two courses and enrolments.",
+        "Attempt to insert an enrolment for a missing student.",
+        "Delete a course referenced by an enrolment.",
+        "Delete a student and inspect the child rows."
+      ],
+      "solutionSql": [
+        "INSERT INTO training.course (code, title) VALUES ('DB101', 'Database Systems'), ('NW101', 'Networks');",
+        "INSERT INTO training.enrolment (student_id, course_id) VALUES (1, 1), (2, 1), (1, 2);",
+        "SELECT s.full_name, c.code, e.enrolled_on FROM training.enrolment e JOIN training.student s USING (student_id) JOIN training.course c USING (course_id) ORDER BY s.student_id, c.course_id;"
+      ],
+      "expectedResults": [
+        "The composite primary key prevents duplicate enrolment pairs.",
+        "A missing student is rejected.",
+        "Deleting a referenced course is restricted.",
+        "Deleting a student cascades to that student's enrolments."
+      ],
+      "commonFailures": [
+        "Using CASCADE without understanding the deletion graph.",
+        "Forgetting that a many-to-many relationship needs an associative table.",
+        "Assuming a foreign key automatically creates an index on every referencing column."
+      ],
+      "verification": [
+        "Inspect pg_constraint and information_schema.referential_constraints.",
+        "Query enrolment after each parent mutation."
+      ],
+      "assessment": "Justify the chosen delete actions and identify a case where CASCADE would be unsafe.",
+      "origin": "curriculum-practice"
+    },
+    {
+      "id": "dbms-lab-04",
+      "sequence": 4,
+      "title": "Filtering, sorting, grouping and aggregate queries",
+      "objectives": [
+        "Compose WHERE predicates",
+        "Use aggregate functions",
+        "Distinguish WHERE from HAVING and handle NULL"
+      ],
+      "prerequisites": [
+        "SELECT and relational algebra selection/projection"
+      ],
+      "setupSql": [
+        "CREATE TABLE training.payment (payment_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_id integer NOT NULL REFERENCES training.student(student_id), amount numeric(10,2) NOT NULL CHECK (amount >= 0), paid_at date, status text NOT NULL CHECK (status IN ('pending','paid','refunded')));",
+        "INSERT INTO training.payment (student_id, amount, paid_at, status) VALUES (1, 1200, CURRENT_DATE, 'paid'), (1, 300, CURRENT_DATE, 'pending'), (2, 900, CURRENT_DATE, 'paid'), (3, 500, NULL, 'refunded');"
+      ],
+      "tasks": [
+        "List paid payments above 600.",
+        "Compute count, total and average per student.",
+        "Return students whose paid total exceeds 1000.",
+        "Explain how COUNT(*) differs from COUNT(paid_at)."
+      ],
+      "solutionSql": [
+        "SELECT payment_id, student_id, amount FROM training.payment WHERE status = 'paid' AND amount > 600 ORDER BY amount DESC;",
+        "SELECT student_id, count(*) AS payment_count, sum(amount) AS total_amount, avg(amount) AS average_amount FROM training.payment GROUP BY student_id ORDER BY student_id;",
+        "SELECT student_id, sum(amount) AS paid_total FROM training.payment WHERE status = 'paid' GROUP BY student_id HAVING sum(amount) > 1000;",
+        "SELECT count(*) AS rows_seen, count(paid_at) AS rows_with_date FROM training.payment;"
+      ],
+      "expectedResults": [
+        "The first query returns paid rows above 600.",
+        "Grouping produces one row per student with payments.",
+        "HAVING filters groups after aggregation; WHERE filters rows before grouping.",
+        "COUNT(paid_at) excludes NULL values; COUNT(*) counts rows."
+      ],
+      "commonFailures": [
+        "Putting aggregate predicates in WHERE.",
+        "Selecting non-grouped columns without a valid aggregate or functional dependency.",
+        "Treating NULL as zero in every expression."
+      ],
+      "verification": [
+        "Manually sum the fixture amounts per student.",
+        "Compare COUNT(*) and COUNT(paid_at) on the row with a NULL date."
+      ],
+      "assessment": "Write a query for groups with at least two paid payments and explain the evaluation stages.",
+      "origin": "curriculum-practice"
+    },
+    {
+      "id": "dbms-lab-05",
+      "sequence": 5,
+      "title": "Inner, outer, self and equi joins",
+      "objectives": [
+        "Join relations using explicit predicates",
+        "Preserve unmatched rows with outer joins",
+        "Use aliases for self joins"
+      ],
+      "prerequisites": [
+        "Foreign keys and relational joins"
+      ],
+      "setupSql": [
+        "ALTER TABLE training.student ADD COLUMN mentor_id integer REFERENCES training.student(student_id);",
+        "UPDATE training.student SET mentor_id = 1 WHERE student_id IN (2, 3);"
+      ],
+      "tasks": [
+        "List students with their department names.",
+        "List every student, including those without a payment.",
+        "List each student and mentor name.",
+        "Explain why moving a right-table predicate from ON to WHERE can change a LEFT JOIN result."
+      ],
+      "solutionSql": [
+        "SELECT s.full_name, d.name AS department FROM training.student s JOIN training.department d ON d.department_id = s.department_id ORDER BY s.student_id;",
+        "SELECT s.full_name, p.amount FROM training.student s LEFT JOIN training.payment p ON p.student_id = s.student_id ORDER BY s.student_id, p.payment_id;",
+        "SELECT learner.full_name AS learner, mentor.full_name AS mentor FROM training.student learner LEFT JOIN training.student mentor ON mentor.student_id = learner.mentor_id ORDER BY learner.student_id;"
+      ],
+      "expectedResults": [
+        "The inner join returns matching student-department pairs.",
+        "The left join retains students without payments with NULL payment columns.",
+        "The self join resolves mentor_id to another student row.",
+        "A WHERE predicate on the nullable side can remove unmatched rows and behave like an inner filter."
+      ],
+      "commonFailures": [
+        "Joining on non-key attributes without checking multiplicity.",
+        "Using SELECT * and creating ambiguous duplicate column names.",
+        "Filtering the nullable side in WHERE unintentionally."
+      ],
+      "verification": [
+        "Compare student row count with left-join output's distinct student count.",
+        "Inspect unmatched rows using WHERE p.payment_id IS NULL."
+      ],
+      "assessment": "Draw the row-preservation behaviour of LEFT JOIN and explain ON versus WHERE.",
+      "origin": "curriculum-practice"
+    },
+    {
+      "id": "dbms-lab-06",
+      "sequence": 6,
+      "title": "Nested and correlated subqueries",
+      "objectives": [
+        "Use scalar, IN and EXISTS subqueries",
+        "Write correlated predicates",
+        "Compare subquery and join semantics"
+      ],
+      "prerequisites": [
+        "Joins, grouping and aggregate functions"
+      ],
+      "setupSql": [
+        "-- Reuse training.student and training.payment from earlier sessions."
+      ],
+      "tasks": [
+        "Find students with at least one paid payment.",
+        "Find students whose age is above the overall average.",
+        "Find students whose paid total exceeds the average paid total per student.",
+        "Explain why NOT EXISTS is safer than NOT IN when the subquery may return NULL."
+      ],
+      "solutionSql": [
+        "SELECT s.student_id, s.full_name FROM training.student s WHERE EXISTS (SELECT 1 FROM training.payment p WHERE p.student_id = s.student_id AND p.status = 'paid');",
+        "SELECT student_id, full_name FROM training.student WHERE age > (SELECT avg(age) FROM training.student);",
+        "SELECT s.student_id, s.full_name FROM training.student s WHERE (SELECT COALESCE(sum(p.amount), 0) FROM training.payment p WHERE p.student_id = s.student_id AND p.status = 'paid') > (SELECT avg(total_paid) FROM (SELECT sum(amount) AS total_paid FROM training.payment WHERE status = 'paid' GROUP BY student_id) totals);",
+        "SELECT s.student_id FROM training.student s WHERE NOT EXISTS (SELECT 1 FROM training.payment p WHERE p.student_id = s.student_id AND p.status = 'paid');"
+      ],
+      "expectedResults": [
+        "EXISTS returns students with at least one qualifying payment.",
+        "The scalar average is computed once conceptually and compared with each age.",
+        "The correlated aggregate is evaluated for each candidate student.",
+        "NOT EXISTS expresses absence without NOT IN's NULL-sensitive three-valued logic trap."
+      ],
+      "commonFailures": [
+        "A scalar subquery returning multiple rows.",
+        "Confusing correlated references with independent subqueries.",
+        "Ignoring NULL semantics in NOT IN."
+      ],
+      "verification": [
+        "Run equivalent EXISTS and join forms and compare distinct student IDs.",
+        "Add a NULL to a test subquery result and compare NOT IN with NOT EXISTS."
+      ],
+      "assessment": "Trace one correlated subquery row by row and state its correlation predicate.",
+      "origin": "curriculum-practice"
+    },
+    {
+      "id": "dbms-lab-07",
+      "sequence": 7,
+      "title": "Views, indexes and query plans",
+      "objectives": [
+        "Create and query a view",
+        "Create an index for a workload",
+        "Read EXPLAIN output without assuming an index is always faster"
+      ],
+      "prerequisites": [
+        "Joins, predicates and file/index organisation"
+      ],
+      "setupSql": [
+        "CREATE VIEW training.paid_student_totals AS SELECT student_id, sum(amount) AS paid_total FROM training.payment WHERE status = 'paid' GROUP BY student_id;",
+        "CREATE INDEX payment_student_status_idx ON training.payment (student_id, status);",
+        "ANALYZE training.payment;"
+      ],
+      "tasks": [
+        "Query the view for totals above 1000.",
+        "Compare EXPLAIN for a selective student/status predicate before and after creating an index on a larger generated fixture.",
+        "Explain the difference between a view and a materialized view.",
+        "Identify the write and storage costs of an unnecessary index."
+      ],
+      "solutionSql": [
+        "SELECT s.full_name, v.paid_total FROM training.paid_student_totals v JOIN training.student s USING (student_id) WHERE v.paid_total > 1000;",
+        "EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM training.payment WHERE student_id = 1 AND status = 'paid';",
+        "CREATE MATERIALIZED VIEW training.paid_student_totals_snapshot AS SELECT student_id, sum(amount) AS paid_total FROM training.payment WHERE status = 'paid' GROUP BY student_id;",
+        "REFRESH MATERIALIZED VIEW training.paid_student_totals_snapshot;"
+      ],
+      "expectedResults": [
+        "The ordinary view stores a query definition, not a persisted result set.",
+        "The materialized view stores results and requires refresh to reflect later changes.",
+        "An index may be ignored for a tiny table or low-selectivity predicate.",
+        "EXPLAIN ANALYZE executes the query; use it only on safe, bounded practice statements."
+      ],
+      "commonFailures": [
+        "Claiming an index guarantees an index scan.",
+        "Ignoring stale statistics and table size.",
+        "Running EXPLAIN ANALYZE on expensive or mutating statements without considering side effects."
+      ],
+      "verification": [
+        "Record estimated versus actual rows and buffer reads.",
+        "Drop the index in a disposable environment and compare plans on a sufficiently large fixture."
+      ],
+      "assessment": "Recommend an index from a stated query workload and discuss its read/write trade-off.",
+      "origin": "curriculum-practice"
+    },
+    {
+      "id": "dbms-lab-08",
+      "sequence": 8,
+      "title": "Map an ER design into a normalized relational schema",
+      "objectives": [
+        "Translate entities and relationships into tables",
+        "Represent many-to-many relationships",
+        "Check keys and normal-form risks"
+      ],
+      "prerequisites": [
+        "ER/EER mapping, functional dependencies and normalization"
+      ],
+      "setupSql": [
+        "CREATE TABLE training.instructor (instructor_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name text NOT NULL);",
+        "CREATE TABLE training.teaching_assignment (course_id integer NOT NULL REFERENCES training.course(course_id), instructor_id integer NOT NULL REFERENCES training.instructor(instructor_id), term_code text NOT NULL, PRIMARY KEY (course_id, instructor_id, term_code));"
+      ],
+      "tasks": [
+        "Draw the entities Student, Course and Instructor and their relationships.",
+        "Map Student-Course many-to-many enrolment to an associative relation.",
+        "State candidate keys and foreign keys.",
+        "Explain why storing multiple course IDs in one student column violates first normal form."
+      ],
+      "solutionSql": [
+        "-- Student(student_id PK, email UNIQUE, full_name, department_id FK)",
+        "-- Course(course_id PK, code UNIQUE, title)",
+        "-- Enrolment(student_id FK, course_id FK, enrolled_on, PK(student_id, course_id))",
+        "-- Instructor(instructor_id PK, name)",
+        "-- Teaching_Assignment(course_id FK, instructor_id FK, term_code, PK(course_id, instructor_id, term_code))"
+      ],
+      "expectedResults": [
+        "Each entity has a stable identifier.",
+        "The many-to-many relationship becomes a relation with both endpoint keys.",
+        "Relationship attributes such as enrolled_on belong on the associative relation.",
+        "Atomic values and explicit rows replace comma-separated identifier lists."
+      ],
+      "commonFailures": [
+        "Putting a many-to-many relationship in one foreign-key column.",
+        "Losing relationship attributes during mapping.",
+        "Declaring a key without checking whether it uniquely identifies the intended fact."
+      ],
+      "verification": [
+        "Check every foreign key references a candidate key.",
+        "State the functional dependencies and identify any partial or transitive dependencies."
+      ],
+      "assessment": "Show the ER-to-relational mapping and justify the associative table's composite key.",
+      "origin": "curriculum-practice"
+    },
+    {
+      "id": "dbms-lab-09",
+      "sequence": 9,
+      "title": "Stored functions, procedures, cursors and triggers",
+      "objectives": [
+        "Create a PL/pgSQL function",
+        "Use a trigger to enforce an audit side effect",
+        "Explain when set-based SQL is preferable to row-by-row cursor processing"
+      ],
+      "prerequisites": [
+        "SQL DML, constraints and transaction basics"
+      ],
+      "setupSql": [
+        "CREATE TABLE training.payment_audit (audit_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, payment_id integer NOT NULL, old_status text, new_status text NOT NULL, changed_at timestamptz NOT NULL DEFAULT clock_timestamp());"
+      ],
+      "tasks": [
+        "Create a function returning a student's paid total.",
+        "Create a trigger that records payment status changes.",
+        "Update a payment and inspect the audit row.",
+        "Describe a cursor use case and why a set-based statement is usually preferred."
+      ],
+      "solutionSql": [
+        "CREATE OR REPLACE FUNCTION training.paid_total(p_student_id integer) RETURNS numeric LANGUAGE sql STABLE AS $$ SELECT COALESCE(sum(amount), 0) FROM training.payment WHERE student_id = p_student_id AND status = 'paid' $$;",
+        "CREATE OR REPLACE FUNCTION training.audit_payment_status() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF OLD.status IS DISTINCT FROM NEW.status THEN INSERT INTO training.payment_audit(payment_id, old_status, new_status) VALUES (OLD.payment_id, OLD.status, NEW.status); END IF; RETURN NEW; END $$;",
+        "CREATE TRIGGER payment_status_audit AFTER UPDATE OF status ON training.payment FOR EACH ROW EXECUTE FUNCTION training.audit_payment_status();",
+        "SELECT training.paid_total(1);",
+        "UPDATE training.payment SET status = 'refunded' WHERE payment_id = 1;"
+      ],
+      "expectedResults": [
+        "The function returns zero when no paid rows exist.",
+        "An actual status change inserts one audit row.",
+        "Updating unrelated columns does not create a status audit row.",
+        "The trigger executes in the same transaction as the update; if the transaction rolls back, the audit insert rolls back too.",
+        "Changing payment 1 from paid to refunded inserts exactly one audit row with the old and new status."
+      ],
+      "commonFailures": [
+        "Forgetting trigger return semantics.",
+        "Using equality rather than IS DISTINCT FROM when NULL-safe comparison is required.",
+        "Hiding complex business workflows in triggers without documenting execution order."
+      ],
+      "verification": [
+        "Update status and inspect payment_audit.",
+        "ROLLBACK a test transaction and confirm both base and audit changes disappear.",
+        "Query payment_audit for the changed payment and verify one matching old_status/new_status pair."
+      ],
+      "assessment": "Explain trigger timing, row-level execution and transactional atomicity. Compare a cursor loop with one set-based UPDATE.",
+      "origin": "curriculum-practice"
+    },
+    {
+      "id": "dbms-lab-10",
+      "sequence": 10,
+      "title": "Transactions, isolation and recovery behaviour",
+      "objectives": [
+        "Use BEGIN, COMMIT and ROLLBACK",
+        "Observe isolation behaviour with two sessions",
+        "Explain lost updates, non-repeatable reads and recovery boundaries"
+      ],
+      "prerequisites": [
+        "ACID, schedules, locking and recovery"
+      ],
+      "setupSql": [
+        "CREATE TABLE training.account (account_id integer PRIMARY KEY, balance numeric(12,2) NOT NULL CHECK (balance >= 0));",
+        "INSERT INTO training.account(account_id, balance) VALUES (1, 1000), (2, 500) ON CONFLICT (account_id) DO NOTHING;"
+      ],
+      "tasks": [
+        "Transfer 100 from account 1 to account 2 atomically.",
+        "Force a constraint failure and roll back.",
+        "In two SQL sessions, compare READ COMMITTED and REPEATABLE READ observations.",
+        "Explain why application-level read-modify-write without concurrency control can lose an update."
+      ],
+      "solutionSql": [
+        "CREATE OR REPLACE FUNCTION training.transfer_funds(p_from integer, p_to integer, p_amount numeric) RETURNS void LANGUAGE plpgsql AS $$ DECLARE v_from_balance numeric; BEGIN IF p_amount <= 0 OR p_from = p_to THEN RAISE EXCEPTION 'invalid transfer'; END IF; PERFORM 1 FROM training.account WHERE account_id IN (p_from, p_to) ORDER BY account_id FOR UPDATE; IF (SELECT count(*) FROM training.account WHERE account_id IN (p_from, p_to)) <> 2 THEN RAISE EXCEPTION 'account missing'; END IF; SELECT balance INTO v_from_balance FROM training.account WHERE account_id = p_from; IF v_from_balance < p_amount THEN RAISE EXCEPTION 'insufficient funds'; END IF; UPDATE training.account SET balance = balance - p_amount WHERE account_id = p_from; UPDATE training.account SET balance = balance + p_amount WHERE account_id = p_to; END $$;",
+        "BEGIN;",
+        "SELECT training.transfer_funds(1, 2, 100);",
+        "COMMIT;",
+        "-- If the function raises an exception, the transaction is aborted; issue ROLLBACK before continuing."
+      ],
+      "expectedResults": [
+        "A committed transfer preserves the total balance of 1500.",
+        "The function locks both account rows in stable account_id order, checks that both exist and checks sufficient funds before either balance changes.",
+        "A failed transfer raises an exception and cannot commit a partial debit; roll back the aborted transaction.",
+        "Under PostgreSQL READ COMMITTED, each statement obtains a fresh snapshot; REPEATABLE READ uses a transaction-level snapshot and may abort a conflicting writer.",
+        "PostgreSQL isolation behaviour is product-specific; do not generalize this observation to every DBMS."
+      ],
+      "commonFailures": [
+        "Committing after only one side of a transfer.",
+        "Assuming a transaction automatically prevents every lost update.",
+        "Treating a client disconnect as proof that a transaction committed or rolled back without checking the database outcome."
+      ],
+      "verification": [
+        "Assert SUM(balance) = 1500 after a committed transfer.",
+        "Call the function with insufficient funds and verify both balances remain unchanged after ROLLBACK.",
+        "Use two sessions with a documented step order and record each observed value and blocking/serialization error."
+      ],
+      "assessment": "Write the schedule for two concurrent transfers, identify the anomaly risk and explain how isolation or explicit locking changes the outcome.",
+      "origin": "curriculum-practice"
+    }
+  ]
+}
