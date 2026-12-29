@@ -1,0 +1,162 @@
+# Views, Updatability, Sequences, Indexes and Synonyms
+
+## Why database objects matter
+
+A complex query is often useful beyond the moment it is written. A view gives a query a reusable name. An index provides an access path that can reduce the work needed to find rows. A sequence generates identifiers. A synonym provides an alternate name for an object in database products that support it.
+
+These objects solve different problems. A view is primarily a logical interface, an index is a physical performance structure, a sequence is a value generator, and a synonym is a naming convenience. Confusing them leads to incorrect design and exam answers.
+
+## 1. Views: a named query
+
+A view stores a query definition, not necessarily a separate copy of its result:
+
+~~~sql
+CREATE VIEW ActiveEmployeeSummary AS
+SELECT EmployeeId, EmployeeName, DepartmentId
+FROM Employee
+WHERE IsActive = TRUE;
+~~~
+
+Query it like a table:
+
+~~~sql
+SELECT EmployeeName
+FROM ActiveEmployeeSummary
+WHERE DepartmentId = 10;
+~~~
+
+The database expands or otherwise processes the view definition as part of query planning. A normal view usually does not store its rows independently. A materialized view, where supported, stores results and requires a refresh strategy to keep them current.
+
+### Why views are useful
+
+- **Abstraction:** users see a stable logical interface while base tables can be reorganized.
+- **Simplicity:** repeated joins and filters can be given a meaningful name.
+- **Security:** users can be granted access to selected columns or rows through a view, subject to the database's security and view rules.
+- **Compatibility:** a view can shield applications from some underlying schema changes.
+
+A view is not automatically a security boundary. Review ownership, definer/invoker rights, row-level security, grant behaviour and the ability to access base tables directly for the chosen database engine.
+
+## 2. View updatability
+
+Some views can accept INSERT, UPDATE or DELETE operations, but not every view is updatable. A simple view over one base table that exposes key columns and avoids aggregation is more likely to be updatable.
+
+Consider:
+
+~~~sql
+CREATE VIEW Department10Employees AS
+SELECT EmployeeId, EmployeeName, DepartmentId
+FROM Employee
+WHERE DepartmentId = 10
+WITH CHECK OPTION;
+~~~
+
+WITH CHECK OPTION requires modifications made through the view to continue satisfying its view predicate. Without it, an update through the view might move a row outside the view, depending on the database's rules.
+
+A view that joins multiple tables, groups rows, uses aggregates, DISTINCT, set operations or computed expressions is often non-updatable or only partially updatable. Exact rules vary by product. Do not promise that every view supports DML.
+
+## 3. Indexes: an access path, not a magic speed switch
+
+An index stores search-key values with references to rows or pages. It can reduce the pages examined for selective predicates, joins and ordering. It also consumes storage and adds work to INSERT, UPDATE and DELETE because the index must be maintained.
+
+~~~sql
+CREATE INDEX idx_employee_department
+ON Employee(DepartmentId);
+~~~
+
+This index may help queries that filter or join on DepartmentId. It does not guarantee the optimizer will use it. A full table scan may be cheaper when a query returns a large fraction of the table or when the table is small.
+
+### Composite indexes
+
+~~~sql
+CREATE INDEX idx_employee_department_salary
+ON Employee(DepartmentId, Salary);
+~~~
+
+Many B-tree implementations can efficiently use the leading key prefix. A predicate on DepartmentId can often use this index; a predicate only on Salary may not use it as effectively. Exact behaviour depends on the engine, index type, statistics and query shape.
+
+Index design should follow actual workload:
+1. Identify frequent and expensive predicates, joins and ordering.
+2. Check selectivity and cardinality.
+3. Inspect existing indexes and execution plans.
+4. Consider write amplification and storage.
+5. Measure with representative data.
+
+Avoid indexing every column. Extra indexes can slow writes, increase cache pressure and complicate maintenance.
+
+## 4. Sequences and generated identifiers
+
+A sequence is a database object that generates numeric values, often for surrogate keys. Syntax and availability vary across database products.
+
+A PostgreSQL-style example:
+
+~~~sql
+CREATE SEQUENCE employee_id_seq START WITH 1000 INCREMENT BY 1;
+
+INSERT INTO Employee (EmployeeId, EmployeeName, DepartmentId)
+VALUES (nextval('employee_id_seq'), 'Nila', 10);
+~~~
+
+A sequence is not the same as a row count. Values can be skipped because of rollbacks, caching, failed inserts or concurrent allocation. Gaps do not necessarily indicate missing records. A sequence typically guarantees allocation uniqueness within its configured scope, not gap-free numbering or commit order.
+
+Many products offer identity or auto-increment columns as an alternative. Use the database's supported mechanism and do not assume sequence syntax is portable.
+
+## 5. Synonyms and object naming
+
+A synonym is an alternate name for a database object in products that implement synonyms. It can simplify references or hide a long schema-qualified name.
+
+An Oracle-style example:
+
+~~~sql
+CREATE SYNONYM emp FOR hr.employee;
+SELECT EmployeeId, EmployeeName FROM emp;
+~~~
+
+Synonyms do not copy data, create an index or grant privileges by themselves. Permissions on the underlying object still matter. Synonyms are not part of every SQL implementation; other systems may use schemas, views or search paths for similar naming convenience.
+
+## 6. Views, materialized views and indexes compared
+
+| Object | Main purpose | Stores result rows? | Main cost |
+|---|---|---:|---|
+| Ordinary view | Reusable logical query | Usually no | Query execution at use time |
+| Materialized view | Precomputed query result | Yes | Refresh and storage |
+| Index | Faster access path | Stores keys/references | Write maintenance and storage |
+| Sequence | Generate values | Stores generator state | Allocation/configuration |
+| Synonym | Alternate object name | No | Naming and dependency management |
+
+A materialized view can accelerate expensive reporting, but freshness becomes a design question. An ordinary view keeps query semantics tied to current base data but may repeat expensive work. An index helps the base query access rows; it is not a stored copy of the complete view result.
+
+## 7. Dependencies, permissions and operational risks
+
+Views and synonyms can depend on underlying objects. Renaming or dropping a base table can invalidate dependent objects or break applications. Schema changes should include dependency discovery and migration testing.
+
+Indexes can become redundant or poorly selective. A composite index may overlap with a single-column index, but dropping one without workload evidence is risky. Use query plans and monitoring data rather than naming conventions alone.
+
+Sequence values should not be treated as business chronology. If the requirement is a gap-free legal invoice number or a strict committed order, a simple sequence may not satisfy it. Such requirements need explicit transactional design and careful concurrency analysis.
+
+## 8. Common mistakes and trade-offs
+
+1. Claiming a normal view physically stores rows confuses it with a materialized view.
+2. Assuming every view is updatable ignores joins, grouping and computed columns.
+3. Treating WITH CHECK OPTION as a universal view-security feature is incorrect.
+4. Assuming CREATE INDEX guarantees faster queries ignores selectivity and optimizer costs.
+5. Ignoring composite-index column order can lead to ineffective access paths.
+6. Expecting sequences to be gap-free misunderstands concurrent allocation and rollback.
+7. Assuming synonyms exist in every database product is not portable SQL.
+8. Treating a synonym as a permission grant creates a security mistake.
+
+## 9. Exam answer method
+
+For a question on database objects:
+
+1. Define the object and state its purpose.
+2. Explain whether it stores data or a definition/access path.
+3. Give a short syntax example in a named SQL dialect.
+4. State benefits and operational costs.
+5. Discuss permissions, updatability, freshness or portability where relevant.
+6. Compare it with the closest related object.
+
+## Recap
+
+A view is a named query; a materialized view stores a result for refresh; an index is an access path with write and storage costs; a sequence generates values that may contain gaps; and a synonym is an alternate name where supported. Choose each object for its actual purpose, verify database-product behaviour and measure performance rather than assuming an object name guarantees a result.
+
+**Practice prompt:** A reporting query repeatedly filters Employee by DepartmentId and groups by Salary. Propose an index, explain why the optimizer might still scan the table, and compare an ordinary view with a materialized view for the report. State why a sequence is unsuitable if the business requires gap-free invoice numbers.
