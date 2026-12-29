@@ -709,7 +709,7 @@
       "title": "SQL Environment, Schemas, Tables and Data Types",
       "summary": "Establish SQL namespaces, choose types from data domains, and reason about NULL, defaults and portability.",
       "sequence": 31,
-      "difficulty": "Core",
+      "difficulty": "Intermediate",
       "estimatedMinutes": 60,
       "conceptIds": [],
       "prerequisiteLessonIds": [
@@ -727,7 +727,7 @@
       "title": "DDL, Table Definition and Constraints",
       "summary": "Create and evolve tables with keys, checks, nullability, defaults and referential actions.",
       "sequence": 32,
-      "difficulty": "Core",
+      "difficulty": "Intermediate",
       "estimatedMinutes": 60,
       "conceptIds": [],
       "prerequisiteLessonIds": [
@@ -745,7 +745,7 @@
       "title": "DML, INSERT, UPDATE, DELETE and SELECT",
       "summary": "Change and retrieve rows with explicit predicates, duplicate semantics, ordering and three-valued logic.",
       "sequence": 33,
-      "difficulty": "Core",
+      "difficulty": "Intermediate",
       "estimatedMinutes": 60,
       "conceptIds": [],
       "prerequisiteLessonIds": [
