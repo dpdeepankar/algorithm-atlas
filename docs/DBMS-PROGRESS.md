@@ -20,7 +20,7 @@
 | Lessons | 77 | 77 published | Complete |
 | Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
-| Block assessments | 4 | 4 implemented on the active block-assessment branch | In progress |
+| Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
 | Final audit | 1 | 0 | Not started |
@@ -277,4 +277,14 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Duration is 150 minutes per block assessment. Mark totals are derived from the referenced question records, not hard-coded independently.
 - All selected items remain labelled original curriculum practice; no PYQ provenance is claimed. Responses remain in browser memory only.
 - Implementation includes a block catalogue, dynamic block routes, shared assessment runner, course landing-page integration, dedicated data/mark/block-boundary tests and Playwright navigation/submission/mobile checks.
-- Exact-head CI and merge are pending. Do not mark this milestone complete until all gates pass.
+- PR #161 merged by squash after exact-head CI run #658 (52528779213) passed lint, typecheck, unit tests, production build and Playwright E2E. Exact validated head: `09411123c0ac0c828df57855a988784c532bf9b5`. Merge SHA and verified main SHA: `c218308f3d1cfddd1d97188d2ecf5ed591f10e1f`. No post-merge push workflow was returned.
+
+
+### Block assessments — merged and verified
+- PR #161 merged by squash on 29 December 2026.
+- Exact validated PR head: `09411123c0ac0c828df57855a988784c532bf9b5`.
+- Exact-head CI run #658 (52528779213) passed lint, typecheck, unit tests, production build and Playwright E2E.
+- Merge SHA and independently verified main SHA: `c218308f3d1cfddd1d97188d2ecf5ed591f10e1f`.
+- Four block assessments, eight questions each, 150 minutes each. All 16 units are represented and every selected question resolves to the corresponding official block. Mark totals are derived from source questions.
+- All 32 selected items are original curriculum practice; no PYQ provenance is claimed. Responses remain local to the browser tab.
+- No post-merge push workflow run was returned.
