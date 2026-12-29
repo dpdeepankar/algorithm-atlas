@@ -42,6 +42,14 @@ export default function DbmsPracticePapersPage() {
                   <Link className="course-assessment-link" href="/courses/dbms/practice-papers/paper-02">Open full practice paper 2</Link>
                 </div>
               </SurfaceCard>
+              <SurfaceCard className="module-card">
+                <span className="module-number">03</span>
+                <div>
+                  <h3 className="module-title">Full Practice Paper 3</h3>
+                  <p className="module-topics">Q1 compulsory (40 marks) · Any three of Q2–Q5 (20 marks each) · 24 worked sub-questions</p>
+                  <Link className="course-assessment-link" href="/courses/dbms/practice-papers/paper-03">Open full practice paper 3</Link>
+                </div>
+              </SurfaceCard>
             </div>
           </section>
         </div>
