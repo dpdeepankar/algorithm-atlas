@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import paper from "../../../../content/courses/dbms/practice-papers/paper-01.json";
+import paper from "../../../content/courses/dbms/practice-papers/paper-01.json";
 
 type Part = { id: string; marks: number; topic: string; prompt: string; answer: string; marking: string[] };
 type Section = { id: string; number: number; title: string; compulsory: boolean; marks: number; parts: Part[] };
