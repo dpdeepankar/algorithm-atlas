@@ -1521,6 +1521,188 @@
           "sourceRefs": []
         }
       ]
+    },
+    {
+      "unit": 9,
+      "title": "Advanced SQL",
+      "questions": [
+        {
+          "id": "dbms-u09-q01",
+          "origin": "curriculum-practice",
+          "topic": "Assertions and declarative constraints",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A university database must ensure every course section has at least one instructor and enrolled students never exceed capacity. Explain which rules fit row constraints and which need cross-table enforcement. State the portability issue with SQL ASSERTION.",
+          "answerSummary": "A row CHECK can enforce a stored capacity count and non-negative values. Instructor existence is cross-table; SQL ASSERTION is standard in concept but unsupported by many mainstream engines. A trigger or transactional service must handle concurrency safely.",
+          "solutionSteps": [
+            "Classify each invariant as row-local or cross-table.",
+            "Use NOT NULL and CHECK constraints for non-negative capacity and count values.",
+            "A portable row CHECK cannot query arbitrary related rows.",
+            "The instructor-existence rule can be expressed conceptually as an ASSERTION over Section and TeachingAssignment.",
+            "Many engines do not implement CREATE ASSERTION, so verify product support.",
+            "A trigger that only reads related rows can race; use suitable locks or serializable enforcement."
+          ],
+          "remediation": [
+            "Classify constraint scope before choosing syntax.",
+            "Never assume a standard feature is implemented by every database product."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u09-q02",
+          "origin": "curriculum-practice",
+          "topic": "Advanced views and updatability",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A view joins Employee and Department, filters active employees and omits DepartmentId. Explain why updates may be restricted, how WITH CHECK OPTION affects writes and when a materialized view is suitable.",
+          "answerSummary": "A join view without preserved keys may be non-updatable or partially updatable. WITH CHECK OPTION prevents changes that make rows disappear from the view. Materialized views accelerate repeated reads at the cost of refresh, storage and staleness.",
+          "solutionSteps": [
+            "Check whether each view row maps unambiguously to one base row.",
+            "Joins, aggregates, DISTINCT, grouping and derived expressions commonly restrict updatability.",
+            "WITH CHECK OPTION rejects changes through the view that violate its predicate.",
+            "It does not grant privileges or make an otherwise non-updatable view writable.",
+            "A materialized view stores a query result and can accelerate repeated expensive reports.",
+            "Define refresh timing, acceptable staleness, storage and maintenance cost."
+          ],
+          "remediation": [
+            "Separate visibility rules from authorization.",
+            "Compare freshness requirements with read-latency requirements."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u09-q03",
+          "origin": "curriculum-practice",
+          "topic": "Explicit cursor lifecycle",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "Describe an explicit cursor lifecycle for processing employees in one department. Include declaration, opening, fetching, termination and closing, and explain exception-safe cleanup.",
+          "answerSummary": "Declare the query, OPEN it, FETCH rows until the end-of-data indicator is set, then CLOSE it. Exact syntax differs by procedural SQL dialect; cleanup must also run after errors.",
+          "solutionSteps": [
+            "Declare a cursor query with a department predicate or parameter.",
+            "OPEN establishes or executes the cursor result according to the engine.",
+            "FETCH retrieves the next row into variables or a record.",
+            "Check the end-of-data indicator immediately after fetching.",
+            "Process only a successfully fetched row, then repeat until exhausted.",
+            "CLOSE on normal completion and in an exception cleanup path."
+          ],
+          "remediation": [
+            "Never process stale variable values after an unsuccessful fetch.",
+            "Use cursors only when row-wise procedural work is genuinely needed."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u09-q04",
+          "origin": "curriculum-practice",
+          "topic": "Set-based versus cursor processing",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A program loops through 100,000 overdue invoices and updates each individually. Describe a set-based alternative and compare round trips, atomicity, locking and error handling.",
+          "answerSummary": "A single UPDATE with a qualifying predicate reduces round trips and lets the optimizer process the set. Row-wise work may still be needed for external side effects, but use an outbox or durable queue rather than network calls inside a long cursor transaction.",
+          "solutionSteps": [
+            "Define the overdue predicate and its time-zone/boundary semantics.",
+            "Use one UPDATE Invoice SET Status = 'OVERDUE' WHERE DueDate < CURRENT_DATE AND Status = 'OPEN'.",
+            "Check affected-row count and commit under the required transaction policy.",
+            "Set-based SQL reduces client/server round trips and exposes the full operation to the optimizer.",
+            "Isolation and concurrent updates still affect correctness.",
+            "For external notifications, write an outbox record transactionally and deliver asynchronously with idempotency."
+          ],
+          "remediation": [
+            "Prefer one relational operation for uniform transformations.",
+            "Do not hold database locks while performing slow network calls."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u09-q05",
+          "origin": "curriculum-practice",
+          "topic": "Trigger timing and integrity",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "An audit table must record every salary change with employee id, old salary, new salary and timestamp. Design trigger timing and granularity; explain recursion and transaction implications.",
+          "answerSummary": "An AFTER UPDATE row-level trigger can record OLD and NEW values. The audit insert normally participates in the same transaction and rolls back with the salary update. Trigger syntax and ordering vary by product.",
+          "solutionSteps": [
+            "Choose UPDATE and restrict the trigger to actual salary changes.",
+            "Use row-level execution when each changed row needs its own OLD and NEW values.",
+            "AFTER timing records the change after base-row validation but before transaction commit.",
+            "Insert employee id, old salary, new salary and a database-generated timestamp.",
+            "The audit row normally shares the transaction and rolls back with the base change.",
+            "Guard against recursion and document ordering when multiple triggers exist."
+          ],
+          "remediation": [
+            "Use database timestamps when a consistent database clock matters.",
+            "Clarify whether the audit records successful changes or failed attempts."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u09-q06",
+          "origin": "curriculum-practice",
+          "topic": "Stored procedures and transaction boundaries",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A stored procedure transfers funds between two accounts. Explain validation, locking, update and error-handling steps, and why committing inside a reusable procedure can be dangerous.",
+          "answerSummary": "Validate inputs, lock both rows in deterministic order, verify funds, debit and credit in one transaction, and roll back on error. Transaction ownership must be explicit; an internal COMMIT can break a caller's larger atomic workflow.",
+          "solutionSteps": [
+            "Reject non-positive amounts and invalid or identical account identifiers.",
+            "Lock both account rows in deterministic key order to reduce deadlock risk.",
+            "Validate the source balance while holding the required locks.",
+            "Apply debit and credit in one transaction with constraints as a final guard.",
+            "Roll back the complete transfer on any failure.",
+            "Define whether the caller or procedure owns commit and rollback."
+          ],
+          "remediation": [
+            "A check followed by an unlocked update is a race condition.",
+            "Make transaction ownership part of the procedure contract."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u09-q07",
+          "origin": "curriculum-practice",
+          "topic": "Embedded SQL and parameter binding",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "An application embeds a query that finds an account by user-supplied email. Explain host variables, parameter binding, result handling and why concatenating email into SQL text is unsafe.",
+          "answerSummary": "Bind email as a parameter, execute the prepared statement and handle zero/one/multiple-row outcomes. Binding separates data from SQL syntax and prevents injection through values.",
+          "solutionSteps": [
+            "Write a parameterized statement with a placeholder for email.",
+            "Bind email as a typed value rather than concatenating it into SQL text.",
+            "Execute through the driver or embedded-SQL runtime.",
+            "Handle zero, one or unexpectedly multiple rows explicitly.",
+            "Check database errors and release statement resources.",
+            "Use suitable transaction boundaries and avoid logging secrets."
+          ],
+          "remediation": [
+            "Placeholders bind values, not table or column names.",
+            "Use parameterized statements rather than hand-built escaping."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u09-q08",
+          "origin": "curriculum-practice",
+          "topic": "Safe dynamic SQL",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A reporting API lets users choose a sort column and direction. Design safe dynamic SQL and explain why bind variables cannot bind identifiers and how allow-lists, quoting and least privilege reduce risk.",
+          "answerSummary": "Bind data values. Map identifiers and sort direction to strict server-side allow-lists, quote identifiers using the DBMS API, and execute with least privilege. Bind placeholders cannot substitute identifiers or keywords.",
+          "solutionSteps": [
+            "Keep SQL structure fixed wherever possible and bind filter values.",
+            "Map the requested sort key to a predefined set of allowed identifiers.",
+            "Map direction to exactly ASC or DESC after enum validation.",
+            "Quote identifiers with the DBMS facility; quoting alone does not authorize access.",
+            "Build only from trusted fragments and bind all data values.",
+            "Use least-privilege permissions, result caps and injection tests."
+          ],
+          "remediation": [
+            "Bind variables represent values, not identifiers or keywords.",
+            "An allow-list is an authorization boundary, not cosmetic input cleanup."
+          ],
+          "sourceRefs": []
+        }
+      ]
     }
   ]
 }
