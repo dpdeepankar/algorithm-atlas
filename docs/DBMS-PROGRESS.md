@@ -322,3 +322,9 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Timed attempt stores answers only in browser memory; no readiness/mastery score.
 - All questions are generated curriculum practice, not authentic past-paper questions. No PYQ provenance is claimed.
 - Exact-head CI and merge pending. Paper 3, ten DBMS practical sessions, authentic PYQ mapping and final integrated audit remain outstanding.
+
+
+### Paper 2 — mathematical review correction (29 December 2026)
+- Red-team review found the Q1(f) candidate-key answer omitted valid keys. For R(A,B,C,D,E), F={A→BC, C→D, D→E, E→A}, closure calculations show A+, C+, D+ and E+ each contain all attributes; therefore the complete candidate-key set is {A, C, D, E}. B+={B}.
+- Corrected the worked answer in `content/courses/dbms/practice-papers/paper-02.json` on the active Paper 2 branch in commit `d977baf4a0016d697225394664a8622b9cd9eb64`.
+- This is a content-correctness fix, not a test adjustment. Exact-head CI must validate the corrected commit before merge.
