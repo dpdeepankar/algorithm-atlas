@@ -93,7 +93,7 @@
           "marks": 5,
           "topic": "Functional dependencies",
           "prompt": "For R(A,B,C,D,E), F={A→BC,C→D,D→E,E→A}, compute A+, identify candidate keys and explain why B is not a key.",
-          "answer": "A+ is all attributes via A→BC, C→D and D→E. E is also a key via E→A and then the same chain. A and E are candidate keys. B+={B}, so B is not a key.",
+          "answer": "A+ is all attributes via A→BC, C→D and D→E. C+ reaches D, E and A, then B; D+ reaches E, A, C and B; E+ reaches A, B, C and D. Therefore A, C, D and E are candidate keys because each is a single attribute that determines the full relation. B+={B}, so B is not a key.",
           "marking": [
             "A+ (2)",
             "E+ (1)",
