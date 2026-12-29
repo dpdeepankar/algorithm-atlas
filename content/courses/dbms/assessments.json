@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "courseId": "dbms",
+  "title": "Unit Assessments",
+  "methodology": "Each unit assessment selects four representative questions from the published worked-practice bank. It is a timed, closed-book practice attempt with solutions unlocked only after submission or timer expiry. Responses exist only in the current browser tab and are not persisted. These are original curriculum-practice questions, not authentic past-paper questions.",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Database Management System – An Introduction",
+      "slug": "unit-01",
+      "durationMinutes": 75,
+      "maxMarks": 26,
+      "questionIds": [
+        "dbms-u01-q04",
+        "dbms-u01-q05",
+        "dbms-u01-q07",
+        "dbms-u01-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Relational Database",
+      "slug": "unit-02",
+      "durationMinutes": 75,
+      "maxMarks": 32,
+      "questionIds": [
+        "dbms-u02-q02",
+        "dbms-u02-q04",
+        "dbms-u02-q07",
+        "dbms-u02-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "ER Model",
+      "slug": "unit-03",
+      "durationMinutes": 75,
+      "maxMarks": 36,
+      "questionIds": [
+        "dbms-u03-q03",
+        "dbms-u03-q04",
+        "dbms-u03-q07",
+        "dbms-u03-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "File Organisation in DBMS",
+      "slug": "unit-04",
+      "durationMinutes": 75,
+      "maxMarks": 34,
+      "questionIds": [
+        "dbms-u04-q01",
+        "dbms-u04-q03",
+        "dbms-u04-q05",
+        "dbms-u04-q07"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Integrity, Functional Dependence and Normalization",
+      "slug": "unit-05",
+      "durationMinutes": 75,
+      "maxMarks": 36,
+      "questionIds": [
+        "dbms-u05-q01",
+        "dbms-u05-q02",
+        "dbms-u05-q05",
+        "dbms-u05-q06"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Higher Normal Forms",
+      "slug": "unit-06",
+      "durationMinutes": 75,
+      "maxMarks": 36,
+      "questionIds": [
+        "dbms-u06-q01",
+        "dbms-u06-q03",
+        "dbms-u06-q05",
+        "dbms-u06-q07"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "Structured Query Language",
+      "slug": "unit-07",
+      "durationMinutes": 75,
+      "maxMarks": 34,
+      "questionIds": [
+        "dbms-u07-q01",
+        "dbms-u07-q04",
+        "dbms-u07-q05",
+        "dbms-u07-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "Complex Queries",
+      "slug": "unit-08",
+      "durationMinutes": 75,
+      "maxMarks": 38,
+      "questionIds": [
+        "dbms-u08-q01",
+        "dbms-u08-q03",
+        "dbms-u08-q06",
+        "dbms-u08-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "Advanced SQL",
+      "slug": "unit-09",
+      "durationMinutes": 75,
+      "maxMarks": 36,
+      "questionIds": [
+        "dbms-u09-q03",
+        "dbms-u09-q05",
+        "dbms-u09-q07",
+        "dbms-u09-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 10,
+      "title": "Transaction Management",
+      "slug": "unit-10",
+      "durationMinutes": 75,
+      "maxMarks": 36,
+      "questionIds": [
+        "dbms-u10-q01",
+        "dbms-u10-q03",
+        "dbms-u10-q04",
+        "dbms-u10-q07"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 11,
+      "title": "Database Recovery and Security",
+      "slug": "unit-11",
+      "durationMinutes": 75,
+      "maxMarks": 34,
+      "questionIds": [
+        "dbms-u11-q01",
+        "dbms-u11-q02",
+        "dbms-u11-q04",
+        "dbms-u11-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 12,
+      "title": "Query Evaluation",
+      "slug": "unit-12",
+      "durationMinutes": 75,
+      "maxMarks": 32,
+      "questionIds": [
+        "dbms-u12-q01",
+        "dbms-u12-q03",
+        "dbms-u12-q04",
+        "dbms-u12-q07"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 13,
+      "title": "Object Oriented Database",
+      "slug": "unit-13",
+      "durationMinutes": 75,
+      "maxMarks": 32,
+      "questionIds": [
+        "dbms-u13-q01",
+        "dbms-u13-q02",
+        "dbms-u13-q05",
+        "dbms-u13-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 14,
+      "title": "Data Warehousing and Data Mining",
+      "slug": "unit-14",
+      "durationMinutes": 75,
+      "maxMarks": 32,
+      "questionIds": [
+        "dbms-u14-q01",
+        "dbms-u14-q03",
+        "dbms-u14-q06",
+        "dbms-u14-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 15,
+      "title": "NoSQL Databases",
+      "slug": "unit-15",
+      "durationMinutes": 75,
+      "maxMarks": 32,
+      "questionIds": [
+        "dbms-u15-q01",
+        "dbms-u15-q02",
+        "dbms-u15-q04",
+        "dbms-u15-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    },
+    {
+      "unit": 16,
+      "title": "Emerging Database Models",
+      "slug": "unit-16",
+      "durationMinutes": 75,
+      "maxMarks": 32,
+      "questionIds": [
+        "dbms-u16-q01",
+        "dbms-u16-q02",
+        "dbms-u16-q05",
+        "dbms-u16-q08"
+      ],
+      "instructions": [
+        "Attempt all four questions. Read the full prompt and show intermediate reasoning for calculations, schemas, schedules and query plans.",
+        "Use the published lesson material before the attempt, but do not consult worked solutions during the timed attempt.",
+        "After submission, compare each response with the worked answer and solution steps. Award marks only for correct reasoning, not keyword matching.",
+        "These are self-study assessments. No score, response or mastery estimate is saved or transmitted."
+      ]
+    }
+  ]
+}
