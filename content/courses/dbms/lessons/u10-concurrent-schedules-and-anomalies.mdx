@@ -1,0 +1,60 @@
+# Concurrent Schedules and Transaction Anomalies
+
+## A schedule is an interleaving
+A schedule records the order in which operations from concurrent transactions execute. Operations from different transactions may interleave, but each transaction's own program order must be preserved.
+
+Notation: r1(A) means T1 reads item A; w2(B) means T2 writes B; c1 means T1 commits; a2 means T2 aborts.
+
+## 1. Why interleavings matter
+Concurrency improves throughput and resource utilization, but uncontrolled interleavings can produce results that no correct serial execution would produce. A serial schedule runs one transaction completely before another. A concurrent schedule interleaves operations.
+
+## 2. Core anomalies
+
+**Lost update:** two transactions read the same old value and both write derived replacements. The later write overwrites the earlier transaction's effect.
+
+**Dirty read:** a transaction reads a value written by another transaction that has not committed. If the writer aborts, the reader consumed data that never became committed state.
+
+**Non-repeatable read:** a transaction reads a row twice and sees a different committed value because another transaction updated or deleted it between reads.
+
+**Phantom read:** repeating a predicate query returns a different set of rows because another transaction inserted, deleted or changed rows matching the predicate.
+
+**Dirty write:** one uncommitted write overwrites another uncommitted write. DBMS products generally prevent this with write locking or equivalent controls.
+
+**Cascading rollback:** T2 reads uncommitted data from T1; if T1 aborts, T2 and possibly transactions depending on T2 must also abort. Cascadeless schedules avoid reading uncommitted writes; strict schedules also prevent overwriting uncommitted writes.
+
+## 3. Worked lost-update schedule
+Initial balance A=100:
+
+| Step | T1 | T2 |
+|---|---|---|
+| 1 | r(A)=100 | |
+| 2 | | r(A)=100 |
+| 3 | A=70 | |
+| 4 | w(A=70) | |
+| 5 | | A=50 |
+| 6 | | w(A=50) |
+
+The final value is 50, but serial execution of “subtract 30” and “subtract 50” should produce 20. T1's update was lost.
+
+## 4. How to analyse a schedule
+1. Write each read, write, commit and abort in exact order.
+2. Identify the data item each operation touches.
+3. For conflicts, compare operations from different transactions on the same item where at least one is a write.
+4. Track whether reads observe committed or uncommitted values.
+5. Determine whether the outcome can be explained by a valid serial ordering.
+
+## 5. Isolation is a contract, not a magic word
+An isolation level constrains which anomalies can occur. Exact behaviour depends on DBMS implementation, locking, MVCC and predicate protection. Always distinguish SQL-standard definitions from a product's documented semantics.
+
+## Common mistakes
+1. Calling every inconsistent outcome a lost update.
+2. Confusing dirty read with non-repeatable read.
+3. Forgetting that a phantom changes a result set, not merely one row's value.
+4. Ignoring commit/abort operations when reasoning about recoverability.
+5. Assuming every DBMS implements isolation levels identically.
+
+## Exam answer structure
+Define schedule and serial execution; use a small interleaving; define each anomaly with a distinct example; explain cascading rollback; relate anomalies to isolation.
+
+## Recap
+Schedules describe interleavings. Anomalies describe correctness failures caused by particular interleavings. Precise operation order is the foundation for analysing concurrency.
