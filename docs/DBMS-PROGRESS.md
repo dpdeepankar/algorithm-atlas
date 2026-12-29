@@ -21,8 +21,8 @@
 | Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
-| Full timed practice papers | 3 | 2 merged and verified | In progress |
-| DBMS practical sessions | 10 | 0 | Not started |
+| Full timed practice papers | 3 | 3 merged and verified (PRs #163–#165) | Complete |
+| DBMS practical sessions | 10 | 10 drafted; route and static tests added on active PR branch | Validation pending |
 | Final audit | 1 | 0 | Not started |
 
 Counts describe repository content, not learner mastery or guaranteed exam performance.
@@ -361,3 +361,15 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - No post-merge push workflow run was returned for the merge SHA.
 - Three full practice papers are now merged. The DBMS practical companion, authentic PYQ mapping and final integrated audit remain outstanding.
 
+
+
+### Live reconciliation — three papers and practical companion (30 December 2026)
+- PR #166 merged by squash after exact-head pull_request workflow run #670 (52593333865) passed the single validation job, including dependency installation, lint, typecheck, unit tests, production build and Playwright E2E.
+- PR #166 merge SHA: `3881315221e7dfff768cfc7677757402a9c675ec`. It corrects the course landing-page count to three original full-length practice papers and records PR #165's verified completion.
+- Started the DBMS practical companion from that main SHA on branch `feat/dbms-practical-companion`.
+- Added ten original practical session specifications in `content/courses/dbms/practicals/sessions.json`, targeting PostgreSQL 16. Sessions cover schema/constraints, DML, referential integrity, grouping, joins, subqueries, views/indexes/plans, ER mapping/normalization, procedural SQL/triggers and transactions/isolation.
+- Added `apps/web/lib/dbms-practicals.test.ts` for session count/order, required instructional fields, topic coverage, scope safeguards and guarded transfer logic.
+- Added the learner-facing route `/courses/dbms/practicals` and linked it from the DBMS landing page. The route exposes setup SQL, tasks, worked SQL, expected results, common failures, verification and reflection prompts.
+- Lab 10's transfer example was strengthened to lock both accounts in stable key order and validate account existence/funds before updates; failure raises an exception and requires rollback.
+- The JSON parsed successfully and contains ten unique session IDs. Static tests, SQL execution on PostgreSQL 16, responsive/accessibility browser checks and exact-head CI are still pending. The ten sessions are drafted, not yet quality-certified or marked complete.
+- Frozen boundaries remain unchanged: no DSA, Statistical Techniques, C++ practical or unrelated course edits.
