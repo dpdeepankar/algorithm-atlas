@@ -1,0 +1,57 @@
+# Transactions, States and ACID Properties
+
+## Why transactions exist
+A transaction groups database operations into one logical unit. The DBMS must preserve correctness when operations fail, machines restart or other transactions run at the same time. The key mental model is not “a sequence of SQL statements”; it is a boundary around a state transition that must be all-or-nothing.
+
+## 1. Transaction lifecycle and states
+A transaction begins when work starts under a transaction context. It is active while statements execute. After the final statement, it may enter partially committed state while commit processing completes. It becomes committed when the DBMS confirms durable completion. If an error or explicit rollback occurs, it enters failed/aborted state; rollback restores the prior database state. Some systems allow an aborted transaction to restart.
+
+Typical states:
+- Active: reads and writes are being performed.
+- Partially committed: the final statement has executed, but commit is not yet fully durable.
+- Committed: the transaction completed successfully.
+- Failed: it cannot continue because of an error or constraint/concurrency failure.
+- Aborted: its effects have been undone.
+- Terminated: its resources have been released.
+
+A client losing its connection during COMMIT creates an uncertain outcome: the server may have committed even if the acknowledgement was lost. Do not blindly retry a non-idempotent operation. Use an idempotency key or query a durable transaction/business identifier to discover the outcome.
+
+## 2. ACID properties
+**Atomicity** means all database effects of the transaction commit together or none remain. A debit without its matching credit is a partial business operation.
+
+**Consistency** means a committed transaction preserves declared constraints and application invariants. ACID does not magically invent correct business rules; the schema and transaction logic must encode them.
+
+**Isolation** controls how concurrent transactions observe intermediate and committed changes. The goal depends on the selected isolation model; serializable execution is the strongest familiar target.
+
+**Durability** means a successful commit survives the failures covered by the DBMS durability contract. Logging, flush policies, replication and storage guarantees determine the real failure boundary.
+
+## 3. Example: transfer
+Suppose account A has 500 and B has 200. A transfer of 100 should produce A=400 and B=300. The total remains 700.
+
+~~~sql
+BEGIN;
+UPDATE Account SET Balance = Balance - 100 WHERE AccountId = 'A';
+UPDATE Account SET Balance = Balance + 100 WHERE AccountId = 'B';
+COMMIT;
+~~~
+
+This is conceptual SQL; transaction-start syntax differs by DBMS. Production code must validate both accounts, sufficient funds, affected-row counts and concurrent access. If any step fails, ROLLBACK the whole transaction.
+
+## 4. Database transaction versus distributed workflow
+A database transaction can atomically commit database records. It cannot automatically roll back an external card charge, email, message queue publish or remote API call. For cross-system workflows, use an outbox, idempotent commands, saga steps and compensating actions. Never claim one local ACID transaction spans unrelated services without a distributed transaction protocol.
+
+## 5. Savepoints and transaction control
+SAVEPOINT marks a point within a transaction. ROLLBACK TO SAVEPOINT undoes later work while retaining earlier work in the same transaction, where supported. A savepoint is not necessarily a nested independent transaction. COMMIT makes the transaction complete; ROLLBACK aborts it. Autocommit mode may commit each statement automatically unless explicit transaction control changes the boundary.
+
+## Common mistakes
+1. Confusing consistency with isolation.
+2. Assuming ACID validates business rules that were never encoded.
+3. Assuming a lost COMMIT acknowledgement means the transaction failed.
+4. Treating a database rollback as compensation for an external payment.
+5. Calling a savepoint a nested transaction without checking engine semantics.
+
+## Exam answer structure
+Define a transaction; draw or list its states; define all four ACID properties; illustrate with a transfer; distinguish database atomicity from a distributed workflow; explain COMMIT, ROLLBACK and SAVEPOINT.
+
+## Recap
+A transaction is a controlled state transition. ACID describes its correctness properties, but safe production workflows also need correct invariants, concurrency control, idempotency and explicit boundaries.
