@@ -1346,6 +1346,181 @@
           ]
         }
       ]
+    },
+    {
+      "unit": 8,
+      "title": "Complex Queries",
+      "questions": [
+        {
+          "id": "dbms-u08-q01",
+          "origin": "curriculum-practice",
+          "topic": "Equi, theta and natural joins",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "Employee(EmployeeId, Name, DeptId, Salary) contains (1, Ana, 10, 50000), (2, Bo, 20, 70000), and (3, Cy, NULL, 60000). Department(DeptId, DeptName) contains (10, Engineering) and (20, Finance). Derive the inner equi-join result, explain why Cy is absent, and state one risk of replacing the explicit ON predicate with NATURAL JOIN.",
+          "answerSummary": "The result has Ana–Engineering and Bo–Finance. Cy has no equality match because NULL comparisons are UNKNOWN. NATURAL JOIN may silently use every identically named column.",
+          "solutionSteps": [
+            "Match Employee.DeptId to Department.DeptId using equality.",
+            "Employee 1 matches Department 10, producing Ana–Engineering.",
+            "Employee 2 matches Department 20, producing Bo–Finance.",
+            "Employee 3 has NULL DeptId; equality with a department key is UNKNOWN, so it produces no inner-join row.",
+            "NATURAL JOIN uses all same-named columns, so a later schema change adding another shared name can change the predicate unexpectedly."
+          ],
+          "remediation": [
+            "Show row-pair evaluation rather than guessing the output count.",
+            "State the exact common-column set when discussing NATURAL JOIN."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u08-q02",
+          "origin": "curriculum-practice",
+          "topic": "Self join and hierarchy",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "Employee(EmployeeId, EmployeeName, ManagerId) contains (1, Asha, NULL), (2, Bilal, 1), (3, Chen, 1), and (4, Divya, 2). Write a query listing every employee and manager, including the top-level employee, and derive the four output pairs.",
+          "answerSummary": "Use Employee twice with aliases and LEFT JOIN on employee.ManagerId = manager.EmployeeId. Asha has a NULL manager; Bilal and Chen report to Asha; Divya reports to Bilal.",
+          "solutionSteps": [
+            "Use e for the employee role and m for the manager role; both aliases refer to Employee.",
+            "Join e.ManagerId to m.EmployeeId.",
+            "Use LEFT JOIN because the top-level employee has no manager but must remain in the output.",
+            "Asha maps to NULL; Bilal to Asha; Chen to Asha; Divya to Bilal.",
+            "The query returns four rows, one for each employee."
+          ],
+          "remediation": [
+            "Use aliases to make the two roles explicit.",
+            "An INNER JOIN would incorrectly remove Asha."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u08-q03",
+          "origin": "curriculum-practice",
+          "topic": "Outer join and ON versus WHERE",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Department has rows (10, Engineering), (20, Finance), (30, Support). Employee has (1, Ana, 10, TRUE), (2, Bo, 10, FALSE), and (3, Cy, 20, FALSE). Write a query that lists every department with its active employees, preserving departments with no active employee. Explain why putting IsActive = TRUE in WHERE changes the result.",
+          "answerSummary": "Put e.IsActive = TRUE in the LEFT JOIN ON clause. Support remains with NULL employee columns. Moving the predicate to WHERE removes NULL-extended rows and departments without active employees.",
+          "solutionSteps": [
+            "Start from Department because every department must be preserved.",
+            "LEFT JOIN Employee on matching DepartmentId.",
+            "Add e.IsActive = TRUE to ON so only active employees qualify as matches.",
+            "Engineering matches Ana; Finance has no active employee and remains with NULL employee columns; Support also remains with NULLs.",
+            "If the active predicate is moved to WHERE, Finance and Support evaluate the predicate as UNKNOWN on NULL-extended rows and are removed."
+          ],
+          "remediation": [
+            "Decide preservation requirements before placing predicates.",
+            "Distinguish matching conditions in ON from final row filters in WHERE."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u08-q04",
+          "origin": "curriculum-practice",
+          "topic": "Outer join aggregation",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A LEFT JOIN lists every Department with matching Employee rows. For a department with no employees, compare COUNT(*) with COUNT(Employee.EmployeeId). Explain which expression correctly reports the employee count.",
+          "answerSummary": "The unmatched department still contributes one NULL-extended joined row, so COUNT(*) is 1. COUNT(EmployeeId) is 0 because COUNT(expression) ignores NULL; EmployeeId should be non-null for real employees.",
+          "solutionSteps": [
+            "A LEFT JOIN preserves the department even without a matching employee.",
+            "The preserved row contains NULL in every Employee column.",
+            "COUNT(*) counts the joined row, returning 1.",
+            "COUNT(EmployeeId) ignores the NULL employee identifier and returns 0.",
+            "Use COUNT of a non-nullable key to count matching employees."
+          ],
+          "remediation": [
+            "Count joined rows and count matched entities are different questions.",
+            "Choose a guaranteed non-null key for the right-side count."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u08-q05",
+          "origin": "curriculum-practice",
+          "topic": "Scalar and set subqueries",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "Write one query returning employees whose salary is above the company average and another returning employees in Engineering or Finance. Explain why the first inner query is scalar while the second returns a set.",
+          "answerSummary": "Use Salary > (SELECT AVG(Salary) FROM Employee) for the scalar aggregate and DepartmentId IN (SELECT DepartmentId FROM Department WHERE DepartmentName IN (...)) for set membership.",
+          "solutionSteps": [
+            "AVG without GROUP BY returns one aggregate value, so the inner query is scalar.",
+            "Compare each employee salary to that value using a scalar comparison.",
+            "The department query can return multiple DepartmentId values.",
+            "IN tests whether each employee DepartmentId belongs to that returned set.",
+            "A scalar subquery returning multiple rows is invalid in scalar contexts."
+          ],
+          "remediation": [
+            "Identify the number of rows and columns returned by each inner query.",
+            "Use IN for set membership rather than scalar equality."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u08-q06",
+          "origin": "curriculum-practice",
+          "topic": "Correlated EXISTS and NOT EXISTS",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Employee(EmployeeId, Name) and Assignment(EmployeeId, ProjectId) are given. Write a query returning employees with no assignments using NOT EXISTS. Explain the correlation and why NOT IN can be unsafe if Assignment.EmployeeId contains NULL.",
+          "answerSummary": "Use NOT EXISTS with Assignment.EmployeeId = Employee.EmployeeId. The subquery references the outer employee. A NULL in the NOT IN set can make non-matching comparisons UNKNOWN.",
+          "solutionSteps": [
+            "Select rows from Employee as the outer relation.",
+            "For each employee, search Assignment for a row with the same EmployeeId.",
+            "NOT EXISTS keeps the employee only when no matching assignment row exists.",
+            "The reference to the outer EmployeeId makes the subquery correlated.",
+            "If NOT IN's subquery contains NULL, three-valued logic can make the predicate UNKNOWN and unexpectedly filter rows; NOT EXISTS avoids that NULL-poisoning behaviour."
+          ],
+          "remediation": [
+            "Write the inner predicate with clear outer and inner aliases.",
+            "Prefer NOT EXISTS for absence tests when nullable values may occur."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u08-q07",
+          "origin": "curriculum-practice",
+          "topic": "ANY and ALL quantified comparisons",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Department 10 has salaries 40,000 and 60,000. Explain the conditions represented by Salary > ANY (subquery) and Salary > ALL (subquery). Evaluate both for salaries 50,000 and 70,000.",
+          "answerSummary": "> ANY means greater than at least one value; > ALL means greater than every value. 50,000 satisfies ANY but not ALL. 70,000 satisfies both.",
+          "solutionSteps": [
+            "The set is {40,000, 60,000}.",
+            "> ANY is true if at least one comparison is true.",
+            "50,000 > 40,000 is true, so 50,000 > ANY is true; 50,000 > 60,000 is false, so > ALL is false.",
+            "70,000 exceeds both values, so both > ANY and > ALL are true.",
+            "Mention that NULLs and empty sets affect quantified predicate truth values."
+          ],
+          "remediation": [
+            "Translate ANY as at least one and ALL as every value.",
+            "Evaluate each comparison explicitly."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u08-q08",
+          "origin": "curriculum-practice",
+          "topic": "Views, indexes and sequences",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A reporting application repeatedly filters Employee by DepartmentId and groups by Salary. Explain a suitable index, two reasons the optimizer might still choose a table scan, how an ordinary view differs from a materialized view, and why a sequence does not promise gap-free identifiers.",
+          "answerSummary": "A composite index beginning with DepartmentId may help filtering and grouping. A scan can be cheaper for low-selectivity predicates or small tables. An ordinary view stores a query definition; a materialized view stores results and needs refresh. Sequence values can have gaps due to rollback, caching and concurrency.",
+          "solutionSteps": [
+            "Consider an index such as (DepartmentId, Salary), with leading DepartmentId supporting the filter and Salary available for subsequent access or ordering depending on the engine.",
+            "If the predicate returns a large fraction of rows, sequential scanning may cost less than many index lookups.",
+            "For a small table, scan overhead may be lower than using an index.",
+            "An ordinary view normally stores a query definition, while a materialized view stores a precomputed result and introduces refresh/freshness concerns.",
+            "Sequences allocate values independently of transaction commit order; rollbacks, cached allocations and concurrent requests can create gaps."
+          ],
+          "remediation": [
+            "State the workload and selectivity assumptions behind index recommendations.",
+            "Separate logical views, stored query results and physical indexes.",
+            "Do not treat generated identifiers as gap-free business numbering."
+          ],
+          "sourceRefs": []
+        }
+      ]
     }
   ]
 }
