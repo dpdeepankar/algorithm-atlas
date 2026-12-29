@@ -109,6 +109,17 @@ An Order needs to refer to a Customer object.
 
 A relational alternative stores CustomerId as a foreign key. Both models need a clear deletion policy.
 
+### Worked example 2: subtype and collection modelling
+
+A media catalogue stores physical books and e-books under a common Item type, and each item can have several tags.
+
+1. Define Item as a structured base type with common fields such as title and publication date.
+2. Define Book as a subtype with ISBN and pageCount, and EBook as a subtype with fileFormat and downloadSize.
+3. Define a collection type for tags if the selected engine supports the required collection semantics.
+4. Querying the Item supertype may include subtype instances only if the DBMS supports the required substitutability rules.
+5. Validate how subtype rows are stored, how constraints are inherited and how the collection is indexed.
+6. If tags need independent ownership, filtering and referential constraints, a separate ItemTag relation may be simpler and more portable.
+
 ## 5. Object-relational versus plain relational design
 
 | Requirement | Relational approach | Object-relational extension |
