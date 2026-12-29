@@ -1,0 +1,65 @@
+# Triggers and Stored Procedures
+
+## Two forms of database-side program
+A stored procedure is a named routine invoked explicitly by an application or another routine. A trigger runs automatically when a specified database event occurs. Both can centralize logic, but automatic execution makes triggers harder to reason about when overused.
+
+## 1. Stored procedures
+A procedure can accept input/output parameters, execute SQL, validate inputs and raise errors. It can provide a stable database API and reduce repeated client logic.
+
+A sound procedure contract documents input validation, permissions and execution identity, result/error behaviour, transaction ownership, idempotency and retry expectations, and locking/isolation assumptions.
+
+A procedure should not silently COMMIT if its caller expects to compose several operations into one transaction. Decide whether the caller owns the transaction or the routine does. Nested transaction and savepoint semantics vary by product.
+
+## 2. Trigger timing and granularity
+A trigger is associated with events such as INSERT, UPDATE or DELETE. Common dimensions include BEFORE versus AFTER timing, row-level versus statement-level execution, event-specific definitions and conditional execution based on changed values. A row-level trigger can inspect old and new values for each affected row. A statement-level trigger runs once per statement. Some products offer transition tables containing sets of old/new rows.
+
+Exact syntax, supported timing, trigger ordering and transition-table support differ. Verify the target engine.
+
+## 3. Worked example: salary audit
+Conceptual row-level AFTER UPDATE logic:
+
+~~~sql
+IF OLD.Salary IS DISTINCT FROM NEW.Salary THEN
+  INSERT INTO SalaryAudit
+    (EmployeeId, OldSalary, NewSalary, ChangedAt)
+  VALUES
+    (OLD.EmployeeId, OLD.Salary, NEW.Salary, CURRENT_TIMESTAMP);
+END IF;
+~~~
+
+This is pseudocode: IS DISTINCT FROM and trigger variable names are not universal. The semantic requirement is to record only actual changes.
+
+If the audit insert participates in the same transaction, rollback of the salary update also rolls back the audit record. This is appropriate for a transactional audit of successful changes. Recording failed attempts may require a separate security/audit facility.
+
+## 4. Trigger hazards
+Triggers can create hidden side effects: a trigger updates a table that fires another trigger; two triggers depend on unspecified order; a trigger queries rows concurrently modified by another transaction; an audit trigger blocks bulk loads; or a trigger performs external network work while holding locks.
+
+Avoid recursive chains unless explicitly designed. Keep triggers short, deterministic and transaction-local. Do not depend on undocumented trigger ordering.
+
+## 5. Stored procedure example: transfer
+A transfer between two accounts must be one atomic unit:
+1. Validate account identifiers and positive amount.
+2. Lock both account rows in deterministic key order.
+3. Verify the source balance while holding locks.
+4. Debit and credit in the same transaction.
+5. Roll back the whole operation if either update fails.
+6. Return a stable success/error contract.
+
+A balance check before acquiring a suitable lock can race with another transfer. A CHECK constraint is a useful final guard, but does not replace a correct transaction protocol.
+
+## 6. When to put logic in the database
+Database routines can reduce network round trips and keep invariants close to data. They can also create vendor lock-in, complicate version control/testing and distribute business logic between application and database teams. Put logic in the database when transactional proximity, shared enforcement or data locality provides a real benefit. Avoid turning triggers into an invisible application framework.
+
+## Common mistakes
+1. Assuming trigger syntax and ordering are portable.
+2. Checking cross-row invariants without concurrency protection.
+3. Committing inside a procedure without a transaction contract.
+4. Performing network calls from a trigger.
+5. Ignoring recursive trigger behaviour.
+6. Duplicating business rules without defining the source of truth.
+
+## Exam answer structure
+Define procedure and trigger; compare explicit invocation with automatic event execution; classify timing and granularity; show an audit/validation example; discuss transaction, recursion, portability and performance.
+
+## Recap
+Procedures expose explicit database operations. Triggers react to data events. Both need clear transaction, security and error contracts. Triggers should remain small and predictable because hidden side effects are expensive to debug.
