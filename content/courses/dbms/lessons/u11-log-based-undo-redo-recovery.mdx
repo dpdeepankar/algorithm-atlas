@@ -1,0 +1,52 @@
+# Log-Based Undo/Redo Recovery and Concurrent Transactions
+
+## The log as a history of state transitions
+A recovery log records enough information for the DBMS to determine what happened before a failure. A simplified update record may contain transaction ID, data item or page, old value, new value and a log sequence number (LSN). Real systems use page-oriented records, physiological logging, compensation records and engine-specific metadata.
+
+## 1. Undo and redo
+- **Undo** reverses an update, typically using its before-image or another inverse description.
+- **Redo** reapplies an update using its after-image or operation description.
+- **Undo/redo logging** retains enough information to perform both operations when required.
+
+Undo is needed for effects of transactions that did not commit. Redo is needed when a committed change was logged but its data page was not yet persisted. Whether a particular transaction needs one, both or neither depends on the recovery algorithm and checkpoint state.
+
+## 2. Write-ahead logging rules
+Two essential WAL rules are:
+1. Before a modified data page is written, all log records needed to recover that page must be durable.
+2. Before commit is acknowledged, the commit record and all required earlier log records for that transaction must be durable.
+
+The log is usually flushed in LSN order. A page's pageLSN helps recovery determine whether a log record's effect is already reflected on that page. These details prevent duplicate redo from corrupting state.
+
+## 3. A small recovery example
+Suppose T1 changes an account balance from 100 to 80 and commits. T2 changes another balance from 60 to 50 but has not committed when the system crashes.
+- The log contains T1's update and commit record.
+- The log contains T2's update but no commit record.
+- Recovery ensures T1's committed change is present, redoing it if its page is stale.
+- Recovery removes T2's incomplete change, undoing it if it reached the data page.
+- The recovered database reflects T1 but not T2.
+
+This example assumes the log records are durable and intact. A damaged log or lost storage requires a different restore path.
+
+## 4. Concurrent transactions and interleaved logs
+Transactions execute concurrently, so log records are interleaved. Recovery cannot simply undo the entire log in reverse without tracking transaction boundaries and dependencies. It identifies transaction states and applies the algorithm's ordering rules. ARIES is a well-known family of algorithms organised around analysis, redo and undo phases, using log sequence numbers and compensation log records.
+
+**Analysis** reconstructs transaction and dirty-page information. **Redo** repeats history from an appropriate point to restore page state. **Undo** rolls back loser transactions, recording compensation so recovery itself can resume safely if another crash occurs.
+
+## 5. Compensation log records
+A compensation log record (CLR) describes an action performed while undoing an earlier update. It is redo-only: if recovery crashes again, the CLR's effect can be repeated, but the undo it represents is not undone again. This makes recovery restartable.
+
+## 6. Commit uncertainty and application retries
+If a client loses its connection during COMMIT, the server may have committed even though the client did not receive confirmation. Blindly repeating a non-idempotent operation can duplicate business effects. Use durable operation IDs, unique constraints, idempotency keys and a read-after-reconnect status check.
+
+## Common mistakes
+1. Saying redo always means “committed” and undo always means “uncommitted” without checking the algorithm's phases and page state.
+2. Forgetting WAL requires log durability before data-page write.
+3. Reversing interleaved transactions without transaction-aware recovery.
+4. Treating a CLR as an ordinary undoable update.
+5. Retrying an uncertain commit without an idempotency strategy.
+
+## Exam answer structure
+Define log records; explain before/after images; state WAL rules; solve a committed/uncommitted crash example; describe analysis, redo and undo; explain CLRs and safe retries.
+
+## Recap
+Undo removes incomplete effects; redo restores logged effects that may not have reached data pages. WAL and transaction-aware recovery make this safe even when concurrent logs are interleaved.
