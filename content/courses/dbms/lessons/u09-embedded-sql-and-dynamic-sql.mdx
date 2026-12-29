@@ -1,0 +1,73 @@
+# Embedded SQL and Dynamic SQL
+
+## Connecting application logic to a relational database
+An application combines a general-purpose language with SQL. Embedded SQL places SQL statements inside host-language source. A precompiler or integration layer translates those statements into calls understood by the database runtime. Modern applications commonly use database drivers and prepared statements, which provide a related host-language interface.
+
+## 1. Host variables and embedded SQL
+A host variable is a program variable used to send a value into SQL or receive a query result. Embedded SQL systems define syntax for declaring host variables, marking them in SQL, preparing statements and handling SQL status codes.
+
+Conceptual example:
+
+~~~text
+host variable: customer_id
+SQL: SELECT Name INTO :customer_name
+     FROM Customer
+     WHERE CustomerId = :customer_id
+~~~
+
+The colon notation is illustrative and varies by embedded-SQL language. The important separation is between host-program values and the SQL statement.
+
+A correct integration handles type and NULL indicator mapping, no-row and multiple-row outcomes, SQLSTATE/error codes, connection and statement lifecycle, transaction boundaries, and character/date/time conversion.
+
+## 2. Prepared statements and parameter binding
+A prepared statement separates SQL structure from runtime values:
+
+~~~sql
+SELECT AccountId, Balance FROM Account WHERE Email = ?;
+~~~
+
+The application binds the supplied email as a value. The database parses the statement structure separately from parameter data. This is the primary defence against SQL injection through values.
+
+Do not concatenate user input into SQL text. Escaping is error-prone and context-dependent. Bind values using the driver API.
+
+## 3. Dynamic SQL
+Dynamic SQL constructs some or all of a statement at runtime. It is useful for optional filters, reporting dimensions, administrative tools and metadata-driven operations.
+
+Values can be bound, but identifiers and SQL keywords generally cannot. A placeholder in ORDER BY ? is usually a value expression, not a request to substitute a column name.
+
+Safe design:
+1. Keep statement structure static wherever possible.
+2. Bind every data value.
+3. Map requested table/column names to a strict server-side allow-list.
+4. Map direction/operator choices to enumerated constants.
+5. Quote allowed identifiers using the database's identifier-quoting API.
+6. Execute under a least-privilege database identity.
+
+Quoting protects syntactic boundaries; it does not decide whether a user is authorized to access a column. Allow-listing and authorization remain necessary.
+
+## 4. Worked example: selectable sort column
+A report accepts sort=salary and direction=desc. The application maps salary to the known identifier Salary, maps desc to the constant DESC, and binds department/date filter values. It rejects an unknown sort key. It never pastes arbitrary user text into ORDER BY.
+
+## 5. Dynamic SQL execution risks
+Dynamic statements can create injection vulnerabilities, privilege escalation when routines execute with elevated rights, plan-cache fragmentation, difficult-to-test filter combinations and metadata races when schema objects change.
+
+Use a narrow allow-list, stable statement templates and least-privilege permissions. Where supported, use invoker rights unless elevated definer rights are required and carefully reviewed.
+
+## 6. Transactions and errors
+A database driver may default to autocommit or manual transaction control. Know which mode is active. For a multi-statement workflow, begin a transaction, execute required statements, validate affected-row counts and commit only after the invariant holds. Roll back on failure. Retry only errors known to be transient, and make retryable operations idempotent.
+
+Do not blindly retry a write after an uncertain network failure: the server may have committed even if the client did not receive the response. Use transaction identifiers, idempotency keys or a read-after-uncertain-outcome strategy where required.
+
+## Common mistakes
+1. Treating parameter binding as a way to substitute identifiers.
+2. Concatenating values into SQL.
+3. Assuming embedded-SQL host-variable syntax is universal.
+4. Ignoring NULL indicators and type conversion.
+5. Running dynamic SQL with excessive privileges.
+6. Retrying non-idempotent writes after ambiguous network failure.
+
+## Exam answer structure
+Define embedded SQL and host variables; explain prepared statements and parameter binding; define dynamic SQL and use cases; distinguish values from identifiers; describe allow-listing, identifier quoting, least privilege and transaction error handling.
+
+## Recap
+Embedded SQL connects host-language variables and SQL execution. Prepared statements bind data safely. Dynamic SQL is powerful but requires strict control over identifiers, privileges, transaction behaviour and retry semantics.

@@ -1,0 +1,72 @@
+# Cursors and Row-by-Row Processing
+
+## The mental model
+A query normally describes a set of rows and lets the DBMS choose how to process it. A cursor exposes a result as a sequence that procedural code fetches one row at a time. This is useful when each row needs procedural decisions, but can be slower and more complicated than set-based SQL.
+
+## 1. Cursor lifecycle
+An explicit cursor typically follows this lifecycle: declare the query; OPEN it; FETCH the next row; test the end-of-data condition; process a valid row; repeat; then CLOSE it.
+
+The following is PL/SQL-style pseudocode. Procedural SQL syntax differs across engines.
+
+~~~sql
+DECLARE
+  CURSOR c_employee(p_dept NUMBER) IS
+    SELECT EmployeeId, Salary FROM Employee
+    WHERE DepartmentId = p_dept;
+  v_id Employee.EmployeeId%TYPE;
+  v_salary Employee.Salary%TYPE;
+BEGIN
+  OPEN c_employee(10);
+  LOOP
+    FETCH c_employee INTO v_id, v_salary;
+    EXIT WHEN c_employee%NOTFOUND;
+    -- Process a successfully fetched row.
+  END LOOP;
+  CLOSE c_employee;
+EXCEPTION
+  WHEN OTHERS THEN
+    IF c_employee%ISOPEN THEN CLOSE c_employee; END IF;
+    RAISE;
+END;
+~~~
+
+## 2. Implicit and explicit cursors
+An implicit cursor is created by the DBMS for statements such as INSERT, UPDATE, DELETE and single-row SELECT INTO in procedural SQL. The language may expose row-count and found/not-found attributes.
+
+An explicit cursor is declared by the programmer for a multi-row result requiring controlled fetching. A parameterized cursor makes its filter explicit and reusable. A cursor variable or reference cursor can represent a result selected at runtime, depending on the engine.
+
+Do not confuse a database cursor with a client-side iterator. Drivers may buffer rows, stream them or fetch in batches. Memory, network round trips and transaction lifetime depend on driver settings.
+
+## 3. Cursor correctness
+The common bug is checking end-of-data too late. A failed fetch may leave target variables unchanged, so processing them before testing cursor status can repeat the previous row.
+
+Other hazards include closing only on the happy path, fetching without deterministic ORDER BY when order matters, holding locks while doing slow application work, assuming a fixed snapshot without checking isolation, and updating the scanned table without understanding engine-specific behaviour.
+
+## 4. Set-based alternative
+A row loop applying the same transformation to every qualifying row is usually a candidate for one SQL statement:
+
+~~~sql
+UPDATE Invoice SET Status = 'OVERDUE'
+WHERE DueDate < CURRENT_DATE AND Status = 'OPEN';
+~~~
+
+The optimizer can choose an access path for the full set. One statement reduces client/server round trips and often makes atomic intent clearer.
+
+A cursor may be justified when each row invokes distinct procedural logic, results must be streamed, a controlled batch needs checkpoints, or a database-native routine performs inherently sequential work. Prefer bounded batches, short transactions and explicit restart/idempotency design.
+
+## 5. Worked reasoning: invoice batch
+Suppose 100,000 invoices are overdue. A client loop that SELECTs each invoice and issues one UPDATE per row can create roughly one read plus one write round trip per invoice. A set-based UPDATE expresses the predicate once. If work includes sending email, do not keep a cursor transaction open while calling an external service. Record durable work in an outbox table in the transaction, then let a separate worker deliver notifications idempotently.
+
+## Common mistakes
+1. Using a cursor for a uniform update that one SQL statement can perform.
+2. Processing variables before checking whether FETCH succeeded.
+3. Forgetting exception-safe CLOSE.
+4. Holding row locks across network calls or user interaction.
+5. Assuming fetch order without ORDER BY.
+6. Ignoring restart behaviour after partial batch failure.
+
+## Exam answer structure
+Define a cursor; list declare/open/fetch/test/process/close; distinguish implicit and explicit cursors; explain exception cleanup; compare row-by-row processing with set-based SQL and identify a justified use case.
+
+## Recap
+Cursors provide controlled row iteration, not free performance. Correct lifecycle and cleanup matter. Set-based SQL is usually the better default; use cursors when the operation genuinely needs row-wise procedural control.

@@ -155,6 +155,22 @@
         "Nested and correlated subqueries",
         "Views, updatability, sequences, indexes and synonyms"
       ]
+    },
+    {
+      "id": "dbms-module-09",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-09-advanced-sql",
+      "title": "Unit 9: Advanced SQL",
+      "description": "Advanced constraints, views, cursors, triggers, stored procedures and application-integrated SQL.",
+      "sequence": 9,
+      "level": "Advanced",
+      "topicLabels": [
+        "Assertions, constraints and advanced views",
+        "Cursors and row-by-row processing",
+        "Triggers and stored procedures",
+        "Embedded SQL and dynamic SQL"
+      ]
     }
   ],
   "lessons": [
@@ -876,6 +892,78 @@
         "dbms-lesson-u08-subqueries"
       ],
       "contentPath": "courses/dbms/lessons/u08-views-sequences-indexes-and-synonyms.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u09-assertions-advanced-views",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-09",
+      "slug": "assertions-constraints-and-advanced-views",
+      "title": "Assertions, Constraints and Advanced Views",
+      "summary": "Express cross-row business rules, advanced views, updatability, security and materialized-view trade-offs.",
+      "sequence": 40,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u08-objects"
+      ],
+      "contentPath": "courses/dbms/lessons/u09-assertions-constraints-and-advanced-views.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u09-cursors",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-09",
+      "slug": "cursors-and-row-by-row-processing",
+      "title": "Cursors and Row-by-Row Processing",
+      "summary": "Understand cursor lifecycle, explicit and implicit cursors, fetch loops, cleanup and set-based alternatives.",
+      "sequence": 41,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u09-assertions-advanced-views"
+      ],
+      "contentPath": "courses/dbms/lessons/u09-cursors-and-row-by-row-processing.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u09-triggers-procedures",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-09",
+      "slug": "triggers-and-stored-procedures",
+      "title": "Triggers and Stored Procedures",
+      "summary": "Design stored routines and triggers with clear timing, transaction boundaries, error contracts and recursion safeguards.",
+      "sequence": 42,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u09-cursors"
+      ],
+      "contentPath": "courses/dbms/lessons/u09-triggers-and-stored-procedures.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u09-embedded-dynamic-sql",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-09",
+      "slug": "embedded-sql-and-dynamic-sql",
+      "title": "Embedded SQL and Dynamic SQL",
+      "summary": "Connect host-language programs to SQL and construct safe dynamic statements using parameter binding and identifier allow-lists.",
+      "sequence": 43,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u09-triggers-procedures"
+      ],
+      "contentPath": "courses/dbms/lessons/u09-embedded-sql-and-dynamic-sql.mdx",
       "status": "published"
     }
   ],

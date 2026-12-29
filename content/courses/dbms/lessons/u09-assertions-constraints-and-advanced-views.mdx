@@ -1,0 +1,79 @@
+# Assertions, Constraints and Advanced Views
+
+## Why declarative rules matter
+A database is the final authority for shared data. Important invariants should live as close to the data as practical. Declarative constraints tell the DBMS which states are valid, allowing every client to share the same rules.
+
+## 1. Constraint scope
+Domain constraints restrict attribute values. NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY and CHECK cover common cases.
+
+~~~sql
+CREATE TABLE Account (
+  AccountId BIGINT PRIMARY KEY,
+  Balance DECIMAL(14,2) NOT NULL,
+  CONSTRAINT ck_account_balance CHECK (Balance >= 0)
+);
+~~~
+
+CHECK is evaluated per row. SQL uses three-valued logic: UNKNOWN is not FALSE, so pair CHECK with NOT NULL when null is forbidden.
+
+A foreign key ensures that a referenced key exists. It does not enforce every rule involving multiple rows. “A department must always have at least one employee” is a cross-row invariant, not a simple property of one Employee row.
+
+## 2. Assertions and portability
+The SQL standard describes CREATE ASSERTION for database-wide predicates:
+
+~~~sql
+-- Conceptual standard SQL; support is uncommon.
+CREATE ASSERTION section_has_instructor
+CHECK (NOT EXISTS (
+  SELECT 1 FROM Section s
+  WHERE NOT EXISTS (
+    SELECT 1 FROM TeachingAssignment t
+    WHERE t.SectionId = s.SectionId
+  )
+));
+~~~
+
+This expresses a rule across tables. Many widely used DBMS products do not implement SQL ASSERTION. Never present this syntax as universally executable.
+
+Alternatives include schema redesign so the invariant becomes a foreign key or row constraint, a trigger, a transactionally enforced application service, or a deferred constraint where supported.
+
+Concurrency is the hard part. Two sessions can each observe a valid state and make changes that jointly violate an invariant. A trigger that merely runs SELECT is not automatically safe under every isolation level. Lock a stable parent row, use serializable isolation, or use another engine-supported serialization strategy.
+
+## 3. Advanced views
+A view is a named query, not necessarily a stored copy of its rows.
+
+~~~sql
+CREATE VIEW ActiveEmployee AS
+SELECT EmployeeId, EmployeeName, DepartmentId
+FROM Employee
+WHERE Status = 'ACTIVE'
+WITH CHECK OPTION;
+~~~
+
+WITH CHECK OPTION requires changes made through the view to remain visible through its predicate. It does not grant privileges and does not make a fundamentally non-updatable view writable.
+
+A simple view over one base table that preserves a key and avoids grouping or derived expressions is often updatable. Joins, aggregates, DISTINCT, set operations and computed columns commonly restrict updates. Exact rules vary by DBMS. Ask whether the engine can map a changed view row unambiguously to a base row.
+
+Views can expose selected columns and rows while hiding internal schema details. Combine them with GRANT/REVOKE and correct ownership/security semantics. A view is not a security boundary if users can query the base table directly or if definer/invoker rules are misconfigured.
+
+## 4. Materialized views
+A materialized view stores a query result. It can accelerate repeated expensive reports, but introduces storage, refresh cost and staleness. Choose complete or incremental refresh based on engine support and workload. A normal view usually reflects base data at query time; a materialized view may lag until refresh.
+
+## 5. Worked reasoning: enforce capacity
+Suppose Section(SectionId, Capacity, EnrolledCount) stores a denormalized count. A row CHECK can enforce EnrolledCount <= Capacity and non-negative values. If EnrolledCount is derived from Enrollment rows, however, the counter can drift unless every insert/delete path updates it transactionally. Computing COUNT(*) avoids a stored counter but may increase read cost. A maintained summary needs strict transactional updates.
+
+The correct design is not “add a trigger because triggers exist”. Decide which table owns the fact, whether the count is derived, and how concurrent enrolments are serialized.
+
+## Common mistakes
+1. Assuming CHECK can portably query arbitrary other tables.
+2. Treating CREATE ASSERTION as supported by every product.
+3. Thinking WITH CHECK OPTION is an authorization grant.
+4. Assuming every view is updatable.
+5. Treating materialized-view staleness as an implementation detail.
+6. Using a trigger without reasoning about concurrent sessions and isolation.
+
+## Exam answer structure
+Classify the invariant by scope; name the declarative mechanism; explain unsupported features; propose a concurrency-safe alternative; then compare ordinary and materialized views using freshness, storage, refresh and updateability.
+
+## Recap
+Use declarative constraints for local invariants. Cross-table rules need careful transactional enforcement. Views provide abstraction and controlled updates; materialized views trade freshness and maintenance for faster reads. Verify product support rather than guessing.
