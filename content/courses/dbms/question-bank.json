@@ -2308,7 +2308,7 @@
         {
           "id": "dbms-u13-q03",
           "topic": "Complex types and nested data",
-          "prompt": "A university stores a Student with an address, several phone numbers and a nested emergency-contact object. Show a conceptual object-relational type design and explain the trade-off against separate normalized tables.",
+          "prompt": "A student-record system stores a Student with an address, several phone numbers and a nested emergency-contact object. Show a conceptual object-relational type design and explain the trade-off against separate normalized tables.",
           "marks": 8,
           "difficulty": "Advanced",
           "origin": "curriculum-practice",
