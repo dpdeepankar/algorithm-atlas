@@ -1,0 +1,207 @@
+# Nested and Correlated Subqueries
+
+## Why subqueries matter
+
+A complex database question often contains two stages: first determine a set or value, then use it to filter or calculate another result. A subquery expresses the inner stage inside the outer SQL statement. A correlated subquery goes further: its inner query refers to a row from the outer query and is logically evaluated in that row's context.
+
+The key is to reason about the result type of the inner query. Does it return one scalar value, a set of values, a truth value, or a table expression? Many SQL errors come from using one where another is required.
+
+## Prerequisites and vocabulary
+
+Use these relations:
+
+- Employee(EmployeeId, EmployeeName, DepartmentId, Salary)
+- Department(DepartmentId, DepartmentName)
+- Project(ProjectId, ProjectName, DepartmentId)
+- Assignment(EmployeeId, ProjectId, Hours)
+
+A **subquery** is a SELECT nested inside another statement. The **outer query** consumes its result. A **scalar subquery** returns one value. A **non-scalar subquery** may return multiple rows or columns. A **correlated subquery** references an alias from the outer query.
+
+## 1. Scalar subqueries
+
+A scalar subquery must return at most one row and one column in contexts requiring a scalar value. For example, find employees earning more than the overall average salary:
+
+~~~sql
+SELECT EmployeeId, EmployeeName, Salary
+FROM Employee
+WHERE Salary > (
+    SELECT AVG(Salary)
+    FROM Employee
+);
+~~~
+
+The inner query computes one aggregate value. The outer query compares each employee salary with that value.
+
+Worked reasoning: if salaries are 40,000, 50,000, 60,000 and 90,000, the average is 60,000. Only 90,000 is strictly greater. An employee earning exactly the average is excluded because the predicate uses >, not >=.
+
+A scalar subquery that returns more than one row is an error in many SQL engines. Do not add LIMIT 1 merely to silence the error unless choosing one row is part of the business rule and the ordering is deterministic.
+
+## 2. IN and NOT IN
+
+IN tests whether a value equals any value in a set:
+
+~~~sql
+SELECT EmployeeId, EmployeeName
+FROM Employee
+WHERE DepartmentId IN (
+    SELECT DepartmentId
+    FROM Department
+    WHERE DepartmentName IN ('Engineering', 'Finance')
+);
+~~~
+
+The inner query returns a set of department identifiers. IN is appropriate when membership is the question.
+
+NOT IN has an important NULL trap. If the subquery result contains NULL and no equal value is found, the comparison can evaluate to UNKNOWN rather than TRUE. The row is then filtered out.
+
+For absence tests, NOT EXISTS is usually safer:
+
+~~~sql
+SELECT e.EmployeeId, e.EmployeeName
+FROM Employee AS e
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Assignment AS a
+    WHERE a.EmployeeId = e.EmployeeId
+);
+~~~
+
+This returns employees with no assignment. The inner predicate is tested for each outer employee row. A NULL in an unrelated column of Assignment does not poison the absence test.
+
+## 3. EXISTS and correlated subqueries
+
+EXISTS asks whether the subquery returns at least one row. The selected column is irrelevant; SELECT 1 is a conventional expression of intent.
+
+Find departments that have at least one employee:
+
+~~~sql
+SELECT d.DepartmentId, d.DepartmentName
+FROM Department AS d
+WHERE EXISTS (
+    SELECT 1
+    FROM Employee AS e
+    WHERE e.DepartmentId = d.DepartmentId
+);
+~~~
+
+The reference to d.DepartmentId makes the subquery correlated. Conceptually:
+
+1. Take one department row.
+2. Search Employee for a matching DepartmentId.
+3. If at least one row exists, keep that department.
+4. Repeat for the next department.
+
+This is a logical explanation, not a promise that the database literally runs a separate query for every row. An optimizer may transform EXISTS into a semi-join or another equivalent plan.
+
+## 4. Correlated comparison with an aggregate
+
+Find employees whose salary is above their own department's average:
+
+~~~sql
+SELECT e.EmployeeId, e.EmployeeName, e.Salary, e.DepartmentId
+FROM Employee AS e
+WHERE e.Salary > (
+    SELECT AVG(e2.Salary)
+    FROM Employee AS e2
+    WHERE e2.DepartmentId = e.DepartmentId
+);
+~~~
+
+The inner query uses e.DepartmentId from the current outer row. It calculates a department-specific average, not the company-wide average.
+
+Worked example:
+
+| Employee | Department | Salary |
+|---|---|---:|
+| Ana | 10 | 40 |
+| Bo | 10 | 60 |
+| Cy | 20 | 80 |
+| Di | 20 | 100 |
+
+Department 10 average = (40 + 60) / 2 = 50. Bo qualifies; Ana does not.
+Department 20 average = (80 + 100) / 2 = 90. Di qualifies; Cy does not.
+The output is Bo and Di.
+
+The same result can often be written with a grouped derived table joined to Employee. That form may be easier to inspect or faster for some workloads, but the optimizer and data distribution decide. Compare execution plans rather than assuming one syntax is always superior.
+
+## 5. ANY, SOME and ALL
+
+Quantified comparisons compare one value with a set:
+
+- x > ANY(S) means x is greater than at least one value in S.
+- x > ALL(S) means x is greater than every value in S.
+- SOME is a synonym for ANY in standard SQL.
+
+For salaries greater than every salary in department 10:
+
+~~~sql
+SELECT EmployeeId, EmployeeName, Salary
+FROM Employee
+WHERE Salary > ALL (
+    SELECT Salary
+    FROM Employee
+    WHERE DepartmentId = 10
+);
+~~~
+
+If department 10 salaries are 40 and 60, an employee must earn more than 60. If the subquery returns an empty set, ALL is true by vacuous truth while ANY is false. NULL values can make quantified comparisons UNKNOWN, so nullable inputs require explicit handling.
+
+## 6. Derived tables and FROM subqueries
+
+A subquery in FROM acts as a table expression and normally needs an alias:
+
+~~~sql
+SELECT x.DepartmentId, x.AverageSalary
+FROM (
+    SELECT DepartmentId, AVG(Salary) AS AverageSalary
+    FROM Employee
+    GROUP BY DepartmentId
+) AS x
+WHERE x.AverageSalary > 50000;
+~~~
+
+This separates aggregation from filtering. A derived table is useful when an intermediate result deserves a name or is reused by the outer query. Common table expressions can improve readability for multi-stage queries, but do not assume a CTE is always materialized; behaviour depends on the engine and query.
+
+## 7. Choosing the right form
+
+| Requirement | Common construct |
+|---|---|
+| Compare with one computed value | Scalar subquery |
+| Membership in a set | IN |
+| At least one related row | EXISTS |
+| No related row | NOT EXISTS |
+| Compare with at least one set value | ANY / SOME |
+| Compare with every set value | ALL |
+| Name an intermediate relation | Derived table or CTE |
+
+A join can also express many subquery problems. Use EXISTS when only existence matters, because joining may multiply outer rows when several matches exist. Use a join when columns from both relations are needed. Use a scalar subquery when one computed value is the natural comparison target.
+
+## 8. Common mistakes and edge cases
+
+1. A scalar subquery returning multiple rows violates the scalar contract.
+2. NOT IN can behave unexpectedly when the subquery can return NULL.
+3. A correlated reference must use the correct outer alias; confusing e and e2 changes the meaning.
+4. EXISTS checks row existence, not whether the selected expression is non-NULL.
+5. A correlated aggregate must group or filter by the correct outer key.
+6. ANY and ALL have different empty-set and NULL behaviour.
+7. Rewriting EXISTS as a join can duplicate outer rows.
+8. Assuming correlated SQL means a literal nested-loop execution confuses logical semantics with the physical plan.
+
+When performance matters, inspect the execution plan, indexes, cardinality estimates and actual row counts. A syntactically elegant subquery is not automatically efficient, and a join is not automatically faster.
+
+## 9. Exam answer method
+
+For a nested-query problem:
+
+1. Identify what the inner query returns: scalar, set, existence test or relation.
+2. State whether the inner query references an outer alias.
+3. Work out the inner result on a small example.
+4. Apply the outer predicate, including strict versus inclusive comparison.
+5. Check NULL and empty-set behaviour for IN, NOT IN, ANY and ALL.
+6. Explain whether a join, EXISTS or derived table is an equivalent alternative.
+
+## Recap
+
+Subqueries let one query consume another query's result. Scalar subqueries return one value; IN tests set membership; EXISTS tests row existence; correlated subqueries refer to the current outer row; ANY and ALL quantify comparisons over a set. NULL semantics and result cardinality are essential parts of correctness. Optimizers can transform logical subqueries into joins or semi-joins, so inspect plans for performance questions.
+
+**Practice prompt:** Write two queries that return employees with no project assignment: one with NOT EXISTS and one with a left anti-join. Explain why NOT IN may fail if Assignment.EmployeeId can contain NULL, and state which Employee column should be tested for NULL in the anti-join.

@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–6 merged. Unit 7 is a complete release candidate staged as draft content until exact-head validation and merge.
+**Status:** In progress; Units 1–6 are published. Unit 7 PR #150 is merged but its lesson records remained draft on main; Unit 8 is complete on its development branch pending exact-head validation.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 6 published; Unit 7 release candidate | In progress |
-| Lessons | 77 | 30 published; 5 Unit 7 draft lessons | In progress |
-| Unit-wise questions | At least 128 | 48 published; 8 Unit 7 draft questions | In progress |
+| Official units | 16 | 6 published; Units 7–8 awaiting publication correction/release | In progress |
+| Lessons | 77 | 30 published; Unit 7 has 5 merged-but-draft lessons; Unit 8 has 4 release-candidate lessons | In progress |
+| Unit-wise questions | At least 128 | 48 currently visible; Unit 7 and Unit 8 each have 8 banked questions awaiting published-module visibility | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -103,3 +103,23 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 
 - Publication-gate correction commit: `abe5ab17544e68709b9b7a542aac83389583516b`. Unit 7 lessons are draft, the course overview excludes the unmerged module, and the question-bank page excludes its eight questions. Unit 1/6 regression tests now assert 30 published lessons rather than 30 total registry records. PR #150 remains open pending fresh exact-head CI.
 - Exact-head pull_request workflow run #629 (52446711406) failed at typecheck after lint passed. `apps/web/lib/dbms-unit-07.test.ts` referenced `dbmsRegistry` without importing it, causing TS2304 and implicit-any TS7006 errors. Added the same explicit `dbmsRegistry` import pattern used by the Unit 6 test in commit `8a38206182a3f85fda708745cd4bc7e38643f341`. Unit tests/build/Playwright were skipped by the workflow after typecheck failure. A fresh exact-head run is required.
+
+
+### Unit 8 — in development
+- Branch: feat/dbms-unit-08-complex-queries, created from verified Unit 7 main SHA 1a207fc26417ab5b54c9fb2511e406e4662a4c5a.
+- First substantial lesson draft committed: Join Fundamentals: Equi, Theta and Natural Joins. Covers relational-algebra definition, equi/theta/natural semantics, row multiplicity, NULL behaviour, worked result derivation, physical join algorithm trade-offs and exam-answer structure.
+- Lesson commit: 828266a0f4155f8c7c0c88d6050ffe3c6a566118. It is not registered or learner-visible; the Unit 8 module and remaining three lessons plus eight-question bank will be integrated together when the milestone is complete.
+- No Unit 8 PR opened yet; one active development branch only. No CI claimed for this draft commit.
+
+
+### Unit 7 publication-state correction and Unit 8 — release candidate
+- Live main inspection on 29 December 2026 found that PR #150 was merged at 1a207fc26417ab5b54c9fb2511e406e4662a4c5a, but all five Unit 7 manifest lesson records still had status draft. The course and question-bank pages derive visible units from modules with at least one published lesson, so Unit 7 was not actually visible despite the merged PR title and earlier ledger wording.
+- Current main SHA before this milestone: e40efe447c500db0394438829a68052e502a2eba.
+- Existing Unit 8 branch resumed: feat/dbms-unit-08-complex-queries. It was 3 commits ahead and 0 behind main; one substantial join-fundamentals lesson draft existed.
+- Added three substantial lessons: self/outer joins; nested/correlated subqueries; views, updatability, sequences, indexes and synonyms.
+- Added eight original Unit 8 curriculum-practice questions with worked solutions and remediation. All are labelled curriculum-practice with empty sourceRefs; no unsupported PYQ provenance is claimed.
+- Registered Unit 8 module and four stable lesson routes at sequences 36–39. Added Unit 8 regression tests for lesson/prerequisite coverage, SQL topic coverage, question completeness and learner-facing institution-neutrality.
+- Corrected the five already-merged Unit 7 lesson statuses to published and updated its regression test. Unit 8 lesson records are also marked published on the PR branch; neither change is learner-visible until merged to main.
+- Added docs/DBMS-UNIT-08-IMPLEMENTATION.md. Expected visible inventory after merge: Units 1–8, 39 lessons and 64 worked questions.
+- Exact Unit 8 branch head and CI are to be recorded after PR creation and exact-head workflow completion. No CI pass is claimed yet.
+- Frozen scope preserved: no DSA, Statistical Techniques, C++ practical or unrelated product changes.

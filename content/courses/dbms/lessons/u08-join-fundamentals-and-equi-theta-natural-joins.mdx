@@ -1,0 +1,167 @@
+# Join Fundamentals: Equi, Theta and Natural Joins
+
+## Why joins matter
+
+A relational design separates facts into tables so that each fact has one reliable home. A useful question, however, often needs facts from more than one table. A join combines related rows at query time without requiring the application to copy the same department name into every employee record.
+
+The mental model is a controlled pairing operation: take a row from one input, compare it with rows from another input, and emit the pairs that satisfy a join condition. The condition is part of the meaning of the query, not decoration.
+
+## Prerequisites and vocabulary
+
+Assume two relations:
+
+- `Employee(EmployeeId, EmployeeName, DepartmentId, Salary)`
+- `Department(DepartmentId, DepartmentName)`
+
+A **join condition** decides which row pairs match. A **join key** is the attribute or expression used to relate rows. A **matching pair** satisfies the condition. A **result row** contains the selected columns from one matching pair.
+
+The examples use standard-style SQL. Minor syntax and optimizer behaviour can differ between database products.
+
+## 1. Build the join from first principles
+
+For every Employee row, compare its DepartmentId with Department.DepartmentId. When the values satisfy the condition, combine the two rows.
+
+In relational algebra, a theta join can be expressed as a selection over a Cartesian product:
+
+`R \bowtie_{\theta} S = \sigma_{\theta}(R \times S)`
+
+The Cartesian product creates all possible pairs. The selection retains only pairs satisfying predicate θ. A DBMS normally does not need to materialize the entire product; it can use a hash join, merge join, nested-loop join or another physical algorithm.
+
+## 2. Equi join
+
+An equi join uses equality as its join predicate.
+
+```sql
+SELECT
+    e.EmployeeId,
+    e.EmployeeName,
+    d.DepartmentName
+FROM Employee AS e
+JOIN Department AS d
+  ON e.DepartmentId = d.DepartmentId;
+```
+
+The predicate is equality between the foreign-key column and the referenced key. The query returns one row for each employee with a matching department.
+
+### Worked example 1: calculate the result
+
+Suppose the data is:
+
+**Employee**
+
+| EmployeeId | EmployeeName | DepartmentId |
+|---:|---|---:|
+| 101 | Mira | 10 |
+| 102 | Arun | 20 |
+| 103 | Leena | 10 |
+| 104 | Dev | NULL |
+
+**Department**
+
+| DepartmentId | DepartmentName |
+|---:|---|
+| 10 | Engineering |
+| 20 | Finance |
+| 30 | Support |
+
+Evaluate the equality predicate for each employee:
+
+1. Mira has DepartmentId 10, so she matches Engineering.
+2. Arun has DepartmentId 20, so he matches Finance.
+3. Leena has DepartmentId 10, so she matches Engineering.
+4. Dev has NULL. Equality with any ordinary department key is UNKNOWN, so there is no matching pair.
+5. Support has no employee match, so it contributes no row to this inner join.
+
+The result contains three rows. Notice that two employees can match the same department. A join is not automatically one-to-one; its cardinality follows the data and constraints.
+
+## 3. Theta join
+
+A theta join uses a comparison condition such as =, <>, <, <=, > or >=. Equality is therefore one special case of a theta join.
+
+For example, list employee-department pairs where the employee salary exceeds a department-specific threshold:
+
+```sql
+SELECT e.EmployeeId, e.EmployeeName, d.DepartmentName
+FROM Employee AS e
+JOIN DepartmentBudget AS d
+  ON e.Salary > d.MinimumSalary;
+```
+
+This is a theta join because the condition uses greater-than rather than equality. The condition must express the intended business relationship. Joining two tables with a broad inequality can create many pairs and may be expensive.
+
+### Worked example 2: reason about a non-equality predicate
+
+Suppose DepartmentBudget has thresholds 50,000 for Engineering and 70,000 for Finance. Employees have salaries 60,000, 80,000 and 75,000.
+
+1. Compare each employee salary with each threshold.
+2. 60,000 exceeds only 50,000, so it produces one pair.
+3. 80,000 exceeds both thresholds, so it produces two pairs.
+4. 75,000 also exceeds both thresholds, so it produces two pairs.
+5. The result has five pairs, not three.
+
+This is intentional only if the question asks for every threshold the employee exceeds. If the intended output is one department per employee, the predicate is incomplete and needs a more specific relationship.
+
+## 4. Natural join
+
+A natural join automatically matches columns that have the same name in both inputs and emits one copy of each common join column.
+
+```sql
+SELECT EmployeeId, EmployeeName, DepartmentName
+FROM Employee
+NATURAL JOIN Department;
+```
+
+Here the common column is DepartmentId. Natural join can be concise in a carefully controlled schema, but it is fragile: adding another same-named column to both tables silently changes the join condition. For production queries and teaching examples, an explicit ON clause is usually clearer and safer.
+
+Do not assume natural join means “join on the foreign key”. It means “join on every identically named column”, whether or not those names represent the intended relationship.
+
+## 5. Duplicate rows and NULL values
+
+SQL uses bag (multiset) semantics by default. If one left row matches three right rows, the join emits three rows. Duplicate-looking output can therefore be correct.
+
+NULL does not equal NULL. An equality join predicate involving NULL evaluates to UNKNOWN, which is not a match in an inner join. Outer joins, covered next, preserve selected unmatched rows by filling the missing side with NULLs.
+
+If a join unexpectedly multiplies rows, check:
+- whether the supposed right-side key is actually unique;
+- whether the join predicate includes every required key column;
+- whether a many-to-many relationship is intended;
+- whether a missing predicate created a Cartesian product.
+
+## 6. Logical joins versus physical join algorithms
+
+SQL describes the required result, not a mandatory algorithm. A DBMS optimizer may choose:
+
+| Physical algorithm | Useful conditions | Main caution |
+|---|---|---|
+| Nested-loop join | Small outer input; indexed lookup on inner input | Can be costly when both inputs are large |
+| Hash join | Equality predicate and enough memory for a hash table | Hashing does not directly solve arbitrary range predicates |
+| Sort-merge join | Inputs already sorted or sorting is worthwhile; equality or compatible ordering predicates | Sorting can add substantial I/O |
+
+The chosen algorithm depends on estimated row counts, available indexes, memory, data distribution and cost estimates. An index does not guarantee an index nested-loop join, and writing tables in a particular order does not force the execution order.
+
+## 7. Common mistakes and edge cases
+
+1. **Joining on a descriptive name instead of a stable key.** Names can change or collide; use declared keys where possible.
+2. **Assuming one output row per left row.** That requires a matching uniqueness constraint on the right side and a suitable predicate.
+3. **Forgetting part of a composite key.** Omitting one key column can multiply matches and return incorrect combinations.
+4. **Using NATURAL JOIN casually.** Schema changes can alter its implicit predicate.
+5. **Treating NULL as an ordinary value.** Equality does not match NULLs.
+6. **Confusing a logical join with its physical implementation.** SQL semantics remain the contract even when the optimizer changes the plan.
+7. **Using DISTINCT to hide a faulty join.** First diagnose the relationship and predicate; DISTINCT may conceal missing key conditions.
+
+## 8. How to structure an exam answer
+
+For a join question:
+
+1. State the input relations and relevant key/foreign-key relationship.
+2. Identify the join type and write its predicate explicitly.
+3. Show the matching row pairs or the relational-algebra expression.
+4. Derive the output attributes and rows, preserving duplicates where appropriate.
+5. Explain unmatched rows and NULL behaviour if relevant.
+6. State cardinality assumptions and distinguish logical semantics from physical algorithms.
+
+## Recap
+
+An equi join uses equality. A theta join uses a general comparison predicate. A natural join infers equality over every same-named column and removes duplicate copies of those join columns. Join output multiplicity follows the number of matching pairs. NULL does not match through ordinary equality. The optimizer chooses a physical algorithm while preserving the logical result.
+
+**Practice prompt:** Given Employee and Department, add a second employee in department 10. Predict the inner-join row count, then make DepartmentId non-unique in a separate lookup table and explain why one employee can now produce multiple output rows.

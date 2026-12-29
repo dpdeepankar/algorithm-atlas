@@ -139,6 +139,22 @@
         "DCL, users, roles and privileges",
         "Aggregate functions, GROUP BY, HAVING and WHERE"
       ]
+    },
+    {
+      "id": "dbms-module-08",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-08-complex-queries",
+      "title": "Unit 8: Complex Queries",
+      "description": "Build reliable multi-table and multi-stage SQL by mastering self and outer joins, nested and correlated subqueries, views and supporting database objects.",
+      "sequence": 8,
+      "level": "Advanced",
+      "topicLabels": [
+        "Equi, theta and natural joins",
+        "Self joins and outer joins",
+        "Nested and correlated subqueries",
+        "Views, updatability, sequences, indexes and synonyms"
+      ]
     }
   ],
   "lessons": [
@@ -716,7 +732,7 @@
         "dbms-lesson-u06-other"
       ],
       "contentPath": "courses/dbms/lessons/u07-sql-environment-schemas-tables-data-types.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dbms-lesson-u07-ddl",
@@ -734,7 +750,7 @@
         "dbms-lesson-u07-environment"
       ],
       "contentPath": "courses/dbms/lessons/u07-ddl-table-definition-and-constraints.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dbms-lesson-u07-dml",
@@ -752,7 +768,7 @@
         "dbms-lesson-u07-ddl"
       ],
       "contentPath": "courses/dbms/lessons/u07-dml-and-select.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dbms-lesson-u07-dcl",
@@ -770,7 +786,7 @@
         "dbms-lesson-u07-dml"
       ],
       "contentPath": "courses/dbms/lessons/u07-dcl-users-roles-and-privileges.mdx",
-      "status": "draft"
+      "status": "published"
     },
     {
       "id": "dbms-lesson-u07-aggregates",
@@ -788,7 +804,79 @@
         "dbms-lesson-u07-dcl"
       ],
       "contentPath": "courses/dbms/lessons/u07-aggregate-functions-grouping-and-having.mdx",
-      "status": "draft"
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u08-joins",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-08",
+      "slug": "join-fundamentals-and-equi-theta-natural-joins",
+      "title": "Join Fundamentals: Equi, Theta and Natural Joins",
+      "summary": "Distinguish join predicates, derive matching row pairs, reason about NULL and duplicate behaviour, and separate logical joins from physical algorithms.",
+      "sequence": 36,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u07-aggregates"
+      ],
+      "contentPath": "courses/dbms/lessons/u08-join-fundamentals-and-equi-theta-natural-joins.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u08-self-outer",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-08",
+      "slug": "self-joins-and-outer-joins",
+      "title": "Self Joins and Outer Joins",
+      "summary": "Model hierarchies and optional relationships, preserve unmatched rows, and reason precisely about ON, WHERE, NULL extension and aggregation.",
+      "sequence": 37,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u08-joins"
+      ],
+      "contentPath": "courses/dbms/lessons/u08-self-joins-and-outer-joins.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u08-subqueries",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-08",
+      "slug": "nested-and-correlated-subqueries",
+      "title": "Nested and Correlated Subqueries",
+      "summary": "Choose scalar, set, existence and quantified subqueries while handling correlation, NULL semantics and optimizer transformations.",
+      "sequence": 38,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u08-self-outer"
+      ],
+      "contentPath": "courses/dbms/lessons/u08-nested-and-correlated-subqueries.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u08-objects",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-08",
+      "slug": "views-sequences-indexes-and-synonyms",
+      "title": "Views, Updatability, Sequences, Indexes and Synonyms",
+      "summary": "Compare logical views, materialized results, indexes, sequences and synonyms, including portability, security, freshness and operational trade-offs.",
+      "sequence": 39,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 60,
+      "conceptIds": [],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u08-subqueries"
+      ],
+      "contentPath": "courses/dbms/lessons/u08-views-sequences-indexes-and-synonyms.mdx",
+      "status": "published"
     }
   ],
   "version": 3
