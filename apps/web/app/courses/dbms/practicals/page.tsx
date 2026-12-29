@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Code2, Database, ListChecks } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow, SurfaceCard } from "@/components/ui/primitives";
-import practicals from "../../../../../content/courses/dbms/practicals/sessions.json";
+import practicals from "../../../../../../content/courses/dbms/practicals/sessions.json";
 
 export const metadata: Metadata = {
   title: "DBMS Practical Companion | Database Management Systems",
