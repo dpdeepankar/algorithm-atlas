@@ -1,0 +1,129 @@
+# XML Data Representation and Database Integration
+
+## Why XML still matters
+
+XML (eXtensible Markup Language) represents structured information using nested elements and attributes. It is self-describing in the sense that element names describe the data, and it supports hierarchical documents, namespaces, validation and transformation. XML remains relevant in document exchange, configuration, publishing, enterprise integration and systems with established XML contracts.
+
+XML is not a database by itself. It is a representation format. A database may store XML as text, as a native XML value, or as decomposed relational data. Each approach changes validation, indexing, query and update behaviour.
+
+## Vocabulary and mental model
+
+- **Element:** a named unit with content and possibly child elements.
+- **Attribute:** a name-value property attached to an element.
+- **Well-formed XML:** obeys XML syntax rules, including one root element and correctly nested tags.
+- **Valid XML:** well-formed and conforms to a declared schema or document type where validation is required.
+- **Namespace:** a mechanism that distinguishes names that might otherwise collide.
+- **XSD:** XML Schema Definition, a language for defining permitted XML structure and types.
+- **XPath:** an expression language for selecting nodes in an XML tree.
+- **XQuery:** a language for querying and transforming XML data.
+- **Parsing:** converting the encoded document into a structured representation.
+
+Think of XML as a labelled tree. A parent element contains child elements; attributes describe an element; text nodes contain values. A query navigates the tree rather than treating the document as a flat string.
+
+## Structure and well-formedness
+
+Example:
+
+```xml
+<order id="O-42">
+  <customer>C-9</customer>
+  <lines>
+    <line number="1">
+      <product>P-2</product>
+      <quantity>2</quantity>
+    </line>
+  </lines>
+</order>
+```
+
+The document has one root element, order. The line element is nested inside lines. The id and number values are attributes.
+
+A malformed document might close line before closing product. A parser rejects incorrect nesting. Well-formedness checks syntax, not business meaning. A document can be well-formed but contain a negative quantity or an unknown customer.
+
+## Namespaces
+
+Two XML vocabularies may both use an element named `id` with different meanings. A namespace URI qualifies element names to avoid collisions. Prefixes are aliases for namespace URIs; the URI, not the chosen prefix text, defines the namespace identity.
+
+Example:
+
+```xml
+<inv:invoice xmlns:inv="urn:example:invoice"
+             xmlns:cust="urn:example:customer">
+  <inv:id>INV-9</inv:id>
+  <cust:id>C-4</cust:id>
+</inv:invoice>
+```
+
+The two id elements are distinct because they belong to different namespaces.
+
+## Validation with XSD
+
+An XML Schema can define permitted elements, order, cardinality, data types and attributes. Validation helps reject documents that are structurally invalid before they enter downstream processing.
+
+Validation still does not replace all business checks. An XSD may confirm that quantity is an integer, but the application may still need to check that quantity is positive and that the product can be sold in the requested region.
+
+### Worked example 1: parse, validate and interpret
+
+An order document contains an order ID, customer ID and repeated line elements.
+
+1. Parse the XML to confirm it is well-formed.
+2. Resolve namespaces correctly.
+3. Validate the document against the agreed XSD.
+4. Extract the order ID and customer ID using XPath or an equivalent API.
+5. Validate business rules such as positive quantity and known customer.
+6. Map the values into relational tables or a native XML column.
+7. Preserve the source document or its version where audit and replay requirements demand it.
+
+Each step checks a different property. Syntax validity is not schema validity, and schema validity is not business validity.
+
+## Storing XML in a database
+
+Three common choices:
+
+| Storage choice | Advantages | Trade-offs |
+|---|---|---|
+| Store as text/CLOB | Simple, preserves original bytes/text | Database may not understand structure; string searches are fragile |
+| Native XML type | Can validate, query and index XML structures in supported products | Vendor-specific capabilities and operational costs |
+| Decompose into relational tables | Constraints, joins and familiar SQL access | Mapping complexity; hierarchy and document order may need extra representation |
+
+The right choice depends on query patterns. If the application stores and returns the whole document, text or native XML may be sufficient. If it frequently filters individual fields and enforces relational constraints, decomposition may be appropriate. A hybrid can retain the source XML while projecting important fields into relational columns.
+
+## XPath and XQuery
+
+XPath selects nodes from an XML tree. XQuery can construct, filter and transform XML sequences. Syntax and supported versions vary by product.
+
+For example, an XPath-like expression may select all line elements under an order:
+
+```text
+/order/lines/line
+```
+
+A predicate can select lines whose quantity is greater than one. Do not treat XML as plain text and use substring matching for structural queries; namespace, escaping and nesting make string matching unreliable.
+
+## Security and robust processing
+
+XML parsers must be configured carefully. External entity resolution can allow an attacker-controlled document to make the parser read local files or request internal network resources. This class of issue is commonly called XXE (XML External Entity).
+
+Safe processing practices include disabling external general and parameter entities when not needed, disabling external DTD retrieval, limiting document size and nesting depth, applying time and memory limits, and validating against trusted local schemas. Never fetch arbitrary schema locations supplied by untrusted input.
+
+## Common mistakes
+
+- Confusing well-formedness with schema validity.
+- Treating XML as a flat string instead of a tree.
+- Ignoring namespaces and assuming prefixes are globally meaningful.
+- Assuming an XSD enforces business rules.
+- Storing XML as text and then attempting fragile substring queries.
+- Enabling external entities or unrestricted external schema fetching.
+- Assuming every database implements the same XML query functions.
+
+## When not to use XML
+
+Do not choose XML for a simple high-volume internal record format without a compatibility reason. JSON or relational columns may be simpler for web APIs and application state. Use XML when an established contract, document-centric structure, namespace support, validation or transformation ecosystem makes it the better fit.
+
+## Exam answer structure
+
+Define XML and explain its tree structure. Draw a small element/attribute example. Distinguish well-formed from valid XML. Explain namespaces, XSD, XPath and XQuery. Compare text, native XML and relational decomposition. Include one security concern such as XXE and a safe processing measure.
+
+## Revision summary
+
+XML represents hierarchical structured data with elements and attributes. Well-formedness checks syntax; XSD validation checks declared structure and types; business validation checks application meaning. Namespaces prevent vocabulary collisions. XPath selects nodes and XQuery queries/transforms XML. Databases may store XML as text, native XML or relationally decomposed data. Secure parsers must restrict external entities and resource consumption.
