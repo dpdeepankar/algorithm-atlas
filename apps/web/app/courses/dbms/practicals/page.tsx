@@ -31,7 +31,7 @@ export default function DbmsPracticalsPage() {
             <div>
               <Eyebrow>Safe practice</Eyebrow>
               <h2 className="principle-title">Inspect, execute, verify, then explain.</h2>
-              <p className="principle-description">Run these statements only in a disposable practice database. Read each mutation predicate before executing it. The examples are dialect-specific and are not presented as tested equivalents for other database products.</p>
+              <p className="principle-description">Run the sessions in order in one disposable PostgreSQL 16 practice database. Reset that database before starting the sequence again. Read each mutation predicate before executing it. The examples are dialect-specific and are not presented as tested equivalents for other database products.</p>
             </div>
             <ListChecks aria-hidden="true" size={30} color="var(--color-accent)" />
           </SurfaceCard>
