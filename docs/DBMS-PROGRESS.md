@@ -123,3 +123,19 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Added docs/DBMS-UNIT-08-IMPLEMENTATION.md. Expected visible inventory after merge: Units 1–8, 39 lessons and 64 worked questions.
 - Exact Unit 8 branch head and CI are to be recorded after PR creation and exact-head workflow completion. No CI pass is claimed yet.
 - Frozen scope preserved: no DSA, Statistical Techniques, C++ practical or unrelated product changes.
+
+
+### Unit 8 — merged and verified
+- PR #151 merged by squash on 29 December 2026.
+- Exact validated PR head: 7fc42f78f73d35e430dfa78cad325ef2084f48b1.
+- Merge commit and verified main SHA: ac76ec9dc36ae72cf1a9467e089c02c046411f8a.
+- Exact-head CI run #632 passed all required stages before merge.
+- Corrected Unit 7's five merged-but-draft lesson records to published in the same release.
+- Main inventory verified: 8 units, 39 published lessons, 64 worked questions.
+- Unit 8 includes four lessons and eight curriculum-practice questions; no unsupported PYQ provenance.
+
+### Unit 9 — in development
+- Branch: feat/dbms-unit-09-advanced-sql, based on verified main SHA ac76ec9dc36ae72cf1a9467e089c02c046411f8a.
+- Four lessons integrated at sequences 40–43: assertions/advanced views; cursors; triggers/stored procedures; embedded/dynamic SQL.
+- Eight original curriculum-practice questions with worked solutions and remediation; no PYQ provenance claimed.
+- Exact-head validation and merge are pending.
