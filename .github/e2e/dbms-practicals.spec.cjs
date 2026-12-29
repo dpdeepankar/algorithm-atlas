@@ -13,7 +13,7 @@ test.describe("DBMS practical companion", () => {
     await expect(page.getByRole("heading", { name: "Transactions, isolation and recovery behaviour" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Worked SQL" })).toHaveCount(10);
     await expect(page.getByRole("heading", { name: "Expected results" })).toHaveCount(10);
-    await expect(page.getByText(/Use a disposable local database/)).toBeVisible();
+    await expect(page.getByText(/disposable PostgreSQL 16 practice database/)).toBeVisible();
   });
 
   test("practical route remains within a 390px viewport", async ({ page }) => {
