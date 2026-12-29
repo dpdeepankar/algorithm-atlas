@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–13 are published and Unit 14 is in development.
+**Status:** In progress; Units 1–14 are published and Unit 15 is in development.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 13 published; Unit 14 in development | In progress |
-| Lessons | 77 | 62 published; Unit 14 has 5 release-candidate lessons | In progress |
-| Unit-wise questions | At least 128 | 104 published; Unit 14 has 8 release-candidate questions | In progress |
+| Official units | 16 | 14 published; Unit 15 in development | In progress |
+| Lessons | 77 | 67 published; Unit 15 has 1 unregistered draft lesson | In progress |
+| Unit-wise questions | At least 128 | 112 published; Unit 15 question bank pending | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -201,3 +201,21 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Lesson commit: eb25270364d432fc71df4d152f1365a380e02238. It is not registered or learner-visible.
 - Planned remaining Unit 12 coverage follows the syllabus map: selection/sort/join evaluation costs; relational-expression equivalence and rewrites; statistics/cardinality estimation, plan choice, views and query processing.
 - No Unit 12 PR is open. Complete the four-lesson milestone and eight worked questions before manifest publication and PR creation.
+
+
+### Unit 14 — merged and verified (live reconciliation)
+- PR #157 merged by squash on 29 December 2026.
+- Exact validated PR head: 48b19982f2b92e4e34b4462e539a43b0374e0b8a.
+- Exact-head pull_request workflow run #645 (52485973560) completed successfully. The single validation job passed dependency installation, lint, typecheck, unit tests, production build, Playwright runner/browser installation and browser E2E.
+- Squash merge SHA and independently verified main SHA: 0bf7bcbedde00dde3b0517d6a6befc427f742b8f.
+- Five lessons at sequences 63–67 and eight original curriculum-practice questions are published. Topics include warehouse characteristics/OLTP/OLAP, architecture/metadata/ETL, dimensional modelling/OLAP, KNN/decision trees, clustering and association rules.
+- No post-merge push workflow run was returned for merge SHA 0bf7bcbedde00dde3b0517d6a6befc427f742b8f.
+- Published inventory after merge: 14 units, 67 lessons and 112 worked questions.
+
+### Unit 15 — in development
+- Branch: feat/dbms-unit-15-nosql-databases, created from verified Unit 14 main SHA 0bf7bcbedde00dde3b0517d6a6befc427f742b8f.
+- First substantial unregistered draft committed: NoSQL: Meaning, History, Features and the Problems It Addresses. It explains why NoSQL emerged, the four principal data models, schema flexibility versus schema absence, workload-based selection, distribution, CAP under partition, consistency options and common trade-offs.
+- Lesson commit: b58868d38f388783d6dd732a77fe9b22d347a0de. It is not registered or learner-visible.
+- Remaining planned lessons: relational versus NoSQL trade-offs; column-family modelling; graph, key-value and document model selection.
+- Eight original curriculum-practice questions, manifest registration, dedicated tests and the Unit 15 implementation record remain pending. No PYQ provenance is claimed.
+- No Unit 15 PR opened yet; one active development branch only. No CI claimed for the draft commit.
