@@ -3,7 +3,7 @@
 **Milestone:** Ten-session DBMS-only practical companion  
 **Branch:** `feat/dbms-practical-companion`  
 **Base:** `3881315221e7dfff768cfc7677757402a9c675ec`  
-**Status:** Content and static regression coverage drafted; route integration and executable database validation remain pending.
+**Status:** Ten-session content, a learner-facing index route and static regression coverage drafted; exact-head CI and executable database validation remain pending.
 
 ## Scope
 
@@ -42,7 +42,9 @@ Each session record includes objectives, prerequisites, setup SQL, tasks, soluti
 - The content JSON was parsed after creation and contains ten sessions with unique IDs.
 - The static test has not yet been run in CI.
 - No PostgreSQL execution test has yet been run. Before claiming executable validation, add a disposable PostgreSQL 16 service or a reproducible local test harness and assert the stated outputs.
-- Route integration, course landing-page navigation, accessibility and browser E2E remain pending.
+- Added `/courses/dbms/practicals` with all ten sessions, preparation/solution SQL, expected results, failure modes and verification steps.
+- Added a course landing-page link to the practical companion.
+- Accessibility, responsive and browser E2E checks remain pending until exact-head CI.
 
 ## Publication gate
 
