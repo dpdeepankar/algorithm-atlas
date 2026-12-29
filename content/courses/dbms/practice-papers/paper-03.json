@@ -114,11 +114,12 @@
         {
           "id": "q1h",
           "marks": 5,
-          "topic": "Recovery",
-          "prompt": "Explain why a checkpoint does not simply mean that every dirty page is on disk and how recovery uses checkpoint information.",
-          "answer": "A fuzzy checkpoint records recovery metadata while transactions and page writes may continue; it need not flush every dirty page. Recovery uses checkpoint, transaction-table and dirty-page information to limit analysis and identify redo/undo work. Exact details depend on the recovery algorithm.",
+          "topic": "Database architecture and recovery",
+          "prompt": "Explain how the DBMS storage and recovery architecture uses checkpoint metadata. Why does a checkpoint not simply mean that every dirty page is already on disk?",
+          "answer": "The storage engine separates logical transaction processing from physical page persistence. A fuzzy checkpoint records recovery metadata while transactions and page writes may continue; it need not flush every dirty page. Recovery uses checkpoint, transaction-table and dirty-page information to limit analysis and identify redo/undo work. Exact details depend on the recovery algorithm.",
           "marking": [
-            "Fuzzy checkpoint meaning (2)",
+            "Storage/recovery architecture distinction (1)",
+            "Fuzzy checkpoint meaning (1)",
             "Metadata purpose (1)",
             "Redo/undo relationship (2)."
           ]
@@ -253,13 +254,14 @@
         {
           "id": "q4a",
           "marks": 5,
-          "topic": "Recoverability",
-          "prompt": "Distinguish recoverable, cascadeless and strict schedules. Explain why strictness is useful.",
-          "answer": "A recoverable schedule commits a reader only after the transaction whose value it read commits. Cascadeless schedules read only committed values. Strict schedules prevent reading or overwriting data written by an uncommitted transaction. Strictness avoids dirty reads/writes and cascading aborts, simplifying recovery.",
+          "topic": "Serializability and recoverability",
+          "prompt": "Distinguish conflict-serializable, recoverable, cascadeless and strict schedules. State the graph test for conflict serializability and explain why strictness is useful.",
+          "answer": "A schedule is conflict-serializable when its precedence graph is acyclic; each transaction is a node and a conflicting operation ordered before another transaction creates a directed edge. A recoverable schedule commits a reader only after the transaction whose value it read commits. Cascadeless schedules read only committed values. Strict schedules prevent reading or overwriting data written by an uncommitted transaction. Strictness avoids dirty reads/writes and cascading aborts, simplifying recovery.",
           "marking": [
+            "Precedence graph and acyclic test (1)",
             "Recoverable (1)",
             "Cascadeless (1)",
-            "Strict (2)",
+            "Strict (1)",
             "Recovery benefit (1)."
           ]
         },
