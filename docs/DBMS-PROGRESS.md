@@ -21,7 +21,7 @@
 | Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
-| Full timed practice papers | 3 | 1 implemented on active PR branch; 0 merged | In progress |
+| Full timed practice papers | 3 | 1 merged and verified | In progress |
 | DBMS practical sessions | 10 | 0 | Not started |
 | Final audit | 1 | 0 | Not started |
 
@@ -300,3 +300,15 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - All content is labelled original curriculum practice; no authentic PYQ provenance is claimed.
 - Implementation record: `docs/DBMS-PRACTICE-PAPER-01-IMPLEMENTATION.md`.
 - Exact-head CI, review and merge remain pending. Papers 2 and 3 remain outstanding; this milestone does not satisfy the three-paper requirement.
+
+
+### Full practice paper 1 — merged and verified
+- PR #163 merged by squash on 29 December 2026.
+- Exact validated PR head: `5e5017e6b8249d20478d716bc9596d297cf46cf5`.
+- Exact-head pull_request CI run #661 (52539197315) passed dependency installation, lint, typecheck, unit tests, production build, Playwright runner/browser installation and browser E2E.
+- The first run #660 failed only in the new Playwright assertion because `toBeDisabled` was called on a locator rather than through Playwright's `expect`. Corrected the assertion without weakening the test; run #661 passed.
+- Squash merge SHA and independently verified main SHA: `196f63104c4ffda8f2fd394c76829fea6c9dfcc3`.
+- Paper has 24 sub-questions: Q1 compulsory 40 marks; any three of Q2–Q5, 20 marks each; total 100 marks and 180 minutes. Every sub-question has a worked answer and marking points.
+- Content is original curriculum practice, not an authentic past paper; no PYQ provenance is claimed.
+- No post-merge push workflow run was returned for the merge SHA.
+- Papers 2 and 3 remain outstanding. DBMS practical companion and final audit remain outstanding.
