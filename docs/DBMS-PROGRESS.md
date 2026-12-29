@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–6 merged. Unit 7 is a complete release candidate staged as draft content until exact-head validation and merge.
+**Status:** In progress; Units 1–7 merged. Unit 8 is in development; its first lesson draft is not registered or learner-visible.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 6 published; Unit 7 release candidate | In progress |
-| Lessons | 77 | 30 published; 5 Unit 7 draft lessons | In progress |
-| Unit-wise questions | At least 128 | 48 published; 8 Unit 7 draft questions | In progress |
+| Official units | 16 | 7 published; Unit 8 in development | In progress |
+| Lessons | 77 | 35 published; Unit 8 first lesson draft not registered | In progress |
+| Unit-wise questions | At least 128 | 56 published | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
