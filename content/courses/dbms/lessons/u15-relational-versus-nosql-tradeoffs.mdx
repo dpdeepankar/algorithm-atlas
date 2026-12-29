@@ -1,0 +1,150 @@
+# Relational versus NoSQL Databases: Schema, Scale, Consistency and Trade-offs
+
+## Start with the workload, not the product label
+
+A relational database and a NoSQL database are not competing answers to one universal question. They are different ways to organise, validate, query and distribute data. The correct choice depends on the shape of the data, the operations the application performs, the consistency it needs, the failure behaviour it can tolerate and the team's ability to operate the system.
+
+A relational design is often a strong starting point when entities have important relationships, transactions span several records, and constraints must be enforced centrally. A NoSQL design can be attractive when access patterns are narrow and predictable, records evolve quickly, data is naturally a document or graph, or the workload benefits from partitioning across many nodes.
+
+Do not begin with “we need scale, therefore NoSQL”. First measure which resource is constrained: CPU, memory, storage I/O, lock contention, network, connection count, query shape or operational throughput. Indexing, query design, partitioning, caching and read replicas may solve the problem without introducing another data platform.
+
+## Compare the models precisely
+
+| Dimension | Relational database | NoSQL family |
+|---|---|---|
+| Core structure | Relations with rows and columns | Key-value, document, wide-column/column-family or graph |
+| Relationships | Foreign keys and joins | Embedded data, references, denormalised copies or graph edges |
+| Schema | Declared table definitions and constraints | Product-specific: fixed, validated, flexible or application-managed |
+| Query model | Broad declarative SQL in many systems | Key access, document queries, partition queries, graph traversal or SQL-like APIs |
+| Transactions | Mature ACID transactions; scope depends on product and configuration | Varies: single-record, multi-record, partition-local or distributed transactions |
+| Scaling | Vertical, read replicas, partitioning and distributed designs | Many systems make horizontal partitioning a central design feature |
+| Consistency | Often strong by default for transactional operations | Strong, tunable, session or eventual guarantees depending on product |
+| Data duplication | Normalisation reduces avoidable duplication | Denormalisation is common when it makes reads predictable |
+| Main risk | Expensive joins, contention or scaling limits if poorly designed | Hot partitions, duplicated state, cross-partition work and reconciliation complexity |
+
+“NoSQL” is a family, so no row in this table is a universal guarantee. Always inspect the specific system's transaction scope, isolation level, durability, replication and failure semantics.
+
+## Schema flexibility has a cost
+
+Consider an order with customer identity, line items and a total.
+
+A relational design might separate the order header and order lines:
+
+```sql
+CREATE TABLE orders (
+  order_id BIGINT PRIMARY KEY,
+  customer_id BIGINT NOT NULL,
+  created_at TIMESTAMP NOT NULL
+);
+
+CREATE TABLE order_lines (
+  order_id BIGINT NOT NULL REFERENCES orders(order_id),
+  line_no INTEGER NOT NULL,
+  product_id BIGINT NOT NULL,
+  quantity INTEGER NOT NULL CHECK (quantity > 0),
+  unit_price_minor BIGINT NOT NULL CHECK (unit_price_minor >= 0),
+  PRIMARY KEY (order_id, line_no)
+);
+```
+
+The foreign key and check constraints protect important invariants. A transaction can insert the header and all lines atomically.
+
+A document model may embed the lines:
+
+```json
+{
+  "orderId": "O-42",
+  "customerId": "C-9",
+  "lines": [
+    { "lineNo": 1, "productId": "P-2", "quantity": 2, "unitPriceMinor": 1250 },
+    { "lineNo": 2, "productId": "P-7", "quantity": 1, "unitPriceMinor": 500 }
+  ],
+  "schemaVersion": 3
+}
+```
+
+This makes reading one complete order convenient and can avoid a join. But if the same product description is copied into thousands of order documents, changing the description requires a deliberate update strategy. Embedding is attractive when the child data is usually read with the parent and has a bounded size. Referencing is often safer when the child is independently queried, shared widely or unbounded.
+
+The key question is not whether duplication exists. It is whether the duplication is intentional, bounded and maintainable.
+
+## Worked example 1: decide how to store a shopping cart
+
+Assume the application must load one customer's current cart by customer ID, show all cart lines together and update quantities frequently. A cart is temporary and does not need complex reporting joins.
+
+1. Identify the dominant read: fetch one cart and its bounded set of lines.
+2. Identify the write: update or replace one line in that cart.
+3. A document keyed by customer/cart ID can store the cart and its lines together.
+4. Add a version or conditional update so two browser sessions do not silently overwrite each other's changes.
+5. Set an expiry policy only if abandoned carts are intentionally disposable.
+6. When checkout occurs, create durable order records with the required financial and inventory invariants. Do not treat a temporary cart document as the authoritative completed order.
+
+A document model can fit the cart access pattern. It does not automatically make the payment, inventory reservation and order creation workflow atomic across separate systems.
+
+## Worked example 2: identify a poor partition key
+
+A service stores events with partition key `eventType`. During a promotion, 85% of events are `Purchase`, while the remaining types are rare.
+
+If all purchase events map to one partition, that partition receives most writes. Adding more nodes may not help because the hot key continues to route traffic to the same shard.
+
+A better partition key may combine a high-cardinality tenant or account identifier with a time bucket, provided queries can still target the resulting partitions. The design must balance distribution with query locality. Randomly spreading every event can remove hot spots but make common customer-history queries expensive.
+
+A partition key is therefore part of the data model and API contract, not a storage setting to choose at the end.
+
+## Consistency and transaction scope
+
+A successful write can have different visibility guarantees:
+
+- **Strong / linearizable read:** after a write completes, a later read observes that write or a later one in a single global order.
+- **Session consistency:** a client can be guaranteed to observe its own writes within a session, while another client may temporarily see an older replica.
+- **Eventual consistency:** replicas converge if updates stop and reconciliation completes, but an immediate read may return older data.
+- **Causal consistency:** operations that are causally related preserve their observed order, even if unrelated operations may be seen in different orders.
+
+These labels are not interchangeable. A system may offer several read and write concern levels. An application must choose the guarantee for each operation and handle conflicts or retries accordingly.
+
+For example, a product view counter may tolerate delayed convergence. A bank balance or inventory reservation usually needs stronger invariants and carefully defined transactional behaviour. Do not infer safety from the database category. Verify the actual API and transaction semantics.
+
+## Replication is not the same as partitioning
+
+**Partitioning (sharding)** divides the dataset into subsets stored on different nodes. It helps distribute capacity and work, but queries spanning many partitions may require network fan-out and result merging.
+
+**Replication** stores copies of data on multiple nodes. It can improve availability and read locality, but creates a need to coordinate or reconcile writes. Replication does not by itself increase write capacity if every write must synchronously reach every replica.
+
+A system may use both: each partition has multiple replicas. Failure handling must define which replicas can accept writes, how a leader is chosen if there is one, and how stale or conflicting copies are repaired.
+
+## A practical decision framework
+
+Ask these questions in order:
+
+1. **What are the top reads and writes?** List the query shapes and their frequency, not vague requirements such as “fast”.
+2. **What invariants must always hold?** Identify uniqueness, referential integrity, balance, ordering and atomic multi-record changes.
+3. **What is the natural aggregate?** Decide which data is read and updated together.
+4. **What is the growth pattern?** Estimate record size, cardinality, throughput, retention and skew.
+5. **What consistency is required?** State the acceptable stale-read window and conflict behaviour.
+6. **What happens during a node or network failure?** Define whether the operation fails, waits, uses a replica or accepts a conflict.
+7. **Can the team operate it?** Include backups, restore drills, rebalancing, upgrades, observability, repair and incident skills.
+8. **What is the simplest adequate design?** Compare the NoSQL option against a tuned relational design and a cache or search index where appropriate.
+
+## Common mistakes
+
+- Comparing one relational product with “NoSQL” as if NoSQL were a single product.
+- Treating flexible schema as absence of data contracts.
+- Assuming every NoSQL system scales writes linearly with node count.
+- Confusing replication with partitioning.
+- Denormalising without defining how duplicated values are updated.
+- Assuming a successful write is immediately visible from every replica.
+- Choosing a graph database merely because entities have relationships.
+- Moving a workload before measuring the existing bottleneck.
+
+## When not to introduce a second database
+
+Do not add a NoSQL store just to cache data that a well-designed cache can hold. Do not duplicate customer or order state into a second database unless ownership, freshness and repair are defined. Every additional datastore creates backup, access-control, schema-evolution, monitoring, cost and incident-response work.
+
+Polyglot persistence is useful when different workloads genuinely need different models. It is not a goal in itself.
+
+## Exam answer structure
+
+Compare relational and NoSQL systems using at least six dimensions: data model, schema, relationships/querying, transactions, consistency and scaling. Explain partitioning versus replication. Give one workload where a document or key-value model is suitable and one where relational constraints and multi-row transactions are preferable. Conclude that the choice is workload- and guarantee-driven, not a universal replacement decision.
+
+## Revision summary
+
+Relational and NoSQL systems make different trade-offs. Schema flexibility moves some validation responsibility; it does not remove schema. Partitioning distributes data, replication copies it, and consistency guarantees determine what clients can observe. Choose a model from access patterns, invariants, failure behaviour and operational capability.

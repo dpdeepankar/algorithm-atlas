@@ -2635,6 +2635,201 @@
           "sourceRefs": []
         }
       ]
+    },
+    {
+      "unit": 15,
+      "title": "NoSQL Databases",
+      "questions": [
+        {
+          "id": "dbms-u15-q01",
+          "topic": "Choose among the four principal NoSQL families",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "origin": "curriculum-practice",
+          "prompt": "A platform has four workloads: (a) retrieve a session by a known token and expire it; (b) search customer profiles by nested preferences; (c) ingest high-volume device readings and fetch one device's time range; (d) traverse multi-hop ownership relationships to investigate fraud. Match each workload to a suitable NoSQL family and justify each choice, including one limitation.",
+          "answerSummary": "Use key-value for exact session-token access and expiry, document for nested profile queries, wide-column for partition-scoped time-series ingestion/range reads, and graph for multi-hop ownership traversal. Each choice must be validated against product-specific consistency, indexing, partition and transaction semantics.",
+          "solutionSteps": [
+            "For (a), the application already knows the session token and treats the payload as one value, so key-value access is a natural fit; TTL and authorization behaviour must be verified.",
+            "For (b), a document model can represent nested preferences and index selected fields; flexible structure still needs versioning and validation.",
+            "For (c), partition by a query-relevant device/time key and cluster readings by timestamp; estimate partition growth and guard against skew.",
+            "For (d), represent entities as nodes and ownership as typed edges so variable-length traversals are direct.",
+            "State one limitation for each: hot keys/limited predicates; index write cost and unbounded documents; hot or oversized partitions; traversal explosion and supernodes.",
+            "Do not claim that all products in a family share the same transaction or consistency guarantees.",
+            "Recommend a prototype using representative data volume, query distribution, failure tests and operational measures."
+          ],
+          "remediation": [
+            "Map each workload to its dominant access operation before selecting a database family.",
+            "Mention product-specific guarantees rather than treating NoSQL as one uniform technology."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u15-q02",
+          "topic": "Key-value conditional update and lost-update prevention",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "A key-value record has version 12. Two clients read version 12. Client A successfully changes the record to version 13. Client B then attempts an update based on its stale version 12. Explain the correct conditional-write outcome and show how a retry should proceed.",
+          "answerSummary": "Client B's compare-and-set against expected version 12 must fail because the stored version is 13. B reloads the current value, revalidates its intended change and retries against version 13; blind overwrite risks losing A's update.",
+          "solutionSteps": [
+            "Both clients initially read the same value and version 12.",
+            "Client A submits a conditional update requiring currentVersion=12.",
+            "The condition succeeds and the stored record becomes version 13.",
+            "Client B submits its update with expected version 12.",
+            "The condition fails because the stored version is now 13; B must not assume its write committed.",
+            "B reloads version 13 and checks whether its intended change can be safely merged.",
+            "If valid, B retries with expected version 13, producing version 14; otherwise it reports a conflict for application resolution.",
+            "Use an idempotency token or operation identity when retrying after an ambiguous network timeout so a committed operation is not applied twice."
+          ],
+          "remediation": [
+            "A version check prevents stale overwrites; a plain read followed by an unconditional write does not.",
+            "A timeout does not prove that the server rejected the write."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u15-q03",
+          "topic": "Document embedding versus referencing",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "An order has a bounded list of line items. Product descriptions change independently, and historical orders must preserve the description and price at purchase time. Design a document representation and justify which data should be embedded and which should be referenced.",
+          "answerSummary": "Embed bounded order-line snapshots including product ID, description and purchase-time price; retain a stable product reference for current catalogue navigation. The order snapshot preserves historical facts while the reference avoids copying the entire mutable product record.",
+          "solutionSteps": [
+            "Declare the order document as the aggregate loaded for an order-detail request.",
+            "Embed the bounded line-item array because it is normally read with the order and has a practical size bound.",
+            "Store product ID, description snapshot, quantity and purchase-time unit price in each line so later catalogue edits do not rewrite history.",
+            "Keep a product reference for navigation to current catalogue data rather than embedding the full mutable product profile.",
+            "Define validation for quantity, currency, line identity and schema version.",
+            "If line count becomes unbounded, move line events or history to a separate collection and query them by order ID.",
+            "Specify update semantics so concurrent edits to the order cannot silently overwrite one another.",
+            "State that payment, inventory and shipping remain separate transaction boundaries unless a concrete cross-system transaction mechanism covers them."
+          ],
+          "remediation": [
+            "Embed data read and owned together when its size is bounded.",
+            "Preserve historical business facts as snapshots when current referenced data can change."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u15-q04",
+          "topic": "Wide-column partition sizing calculation",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "A device emits 5 readings per second. Each encoded row averages 160 bytes before replication and storage overhead. Estimate the raw payload for one device-day using a daily bucket, then explain two reasons why the actual partition footprint and suitability may differ.",
+          "answerSummary": "Rows per day = 5×86,400 = 432,000. Raw payload = 432,000×160 = 69,120,000 bytes, approximately 65.9 MiB in binary units, before keys, metadata, indexes, compression effects and replication. Rate skew and product limits may require smaller buckets or sharding.",
+          "solutionSteps": [
+            "Seconds per day = 24×60×60 = 86,400.",
+            "Rows per device-day = 5×86,400 = 432,000.",
+            "Raw payload bytes = 432,000×160 = 69,120,000 bytes.",
+            "Divide by 1,048,576 to obtain approximately 65.9 MiB.",
+            "This excludes partition keys, clustering metadata, indexes, tombstones and other engine overhead.",
+            "Replication multiplies stored copies but does not change the logical row count; compression may reduce bytes while metadata may increase them.",
+            "A device with a much higher event rate can create a hot or oversized partition, so evaluate distribution percentiles, not only the average.",
+            "Choose bucket width or deterministic shards from measured product guidance and ensure common reads can still target a bounded set of partitions."
+          ],
+          "remediation": [
+            "Show the row-count calculation before converting bytes to MiB.",
+            "Do not present the estimate as a product-independent partition-size limit."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u15-q05",
+          "topic": "Compound document index selection",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "A document collection frequently filters orders by customerId and status, then sorts by createdAt descending. Propose a compound index, explain why field order matters, and identify the costs and validation steps before deployment.",
+          "answerSummary": "A candidate index is (customerId, status, createdAt DESC). Equality predicates form a useful prefix and the final field may support ordering, subject to product-specific index rules. Validate explain plans and workload selectivity; account for storage and write amplification.",
+          "solutionSteps": [
+            "Write the exact query shape: equality on customerId and status, followed by descending createdAt order.",
+            "Propose a candidate compound index with customerId, status and createdAt descending, subject to the database's index syntax and ordering rules.",
+            "The leading equality fields can narrow the candidate range before the sort field is considered.",
+            "Changing field order may prevent the index from efficiently supporting the same predicate prefix or sort.",
+            "Measure selectivity and inspect an explain plan with representative data and skew.",
+            "Estimate index storage and the extra work imposed on inserts, deletes and updates.",
+            "Compare query latency and write throughput before and after the index under realistic concurrency.",
+            "Remove or avoid redundant indexes when their marginal read benefit does not justify storage and maintenance cost."
+          ],
+          "remediation": [
+            "Index order must be reasoned from actual predicates and sort order, not from field popularity alone.",
+            "An index is not free; mention write and storage costs."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u15-q06",
+          "topic": "Schema-version migration for documents",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "A document collection currently contains schema versions 1 and 2. A new application release introduces version 3 with a renamed field and a new required attribute. Describe a safe rolling migration that avoids breaking old records or mixed-version readers.",
+          "answerSummary": "Deploy readers that handle versions 1–3, then write version 3, backfill old documents in bounded idempotent batches, validate counts and invariants, and remove old-version support only after the migration is proven complete.",
+          "solutionSteps": [
+            "Add an explicit schemaVersion discriminator and define the mapping from each old shape to version 3.",
+            "Deploy a compatibility reader that safely handles versions 1, 2 and 3 before any new-version writes begin.",
+            "Begin writing version 3 documents while preserving required defaults or derived values for older records.",
+            "Backfill versions 1 and 2 in bounded, retryable batches with checkpoints and idempotent updates.",
+            "Record malformed or ambiguous documents for quarantine and manual resolution rather than silently dropping them.",
+            "Validate required fields, type constraints, document counts and application behaviour after each batch.",
+            "Measure the remaining old-version population and verify that no old writers remain.",
+            "Remove compatibility code only after the migration is complete and rollback requirements are satisfied."
+          ],
+          "remediation": [
+            "Deploy compatible readers before introducing writes that older readers cannot understand.",
+            "A field rename is a data migration, not merely a source-code rename."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u15-q07",
+          "topic": "TTL semantics and security invariants",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "origin": "curriculum-practice",
+          "prompt": "A session store supports TTL, but expiry processing may be asynchronous. Explain why the application must still validate an explicit expiry timestamp and authorization state when reading a session.",
+          "answerSummary": "TTL is a cleanup mechanism and may not remove data exactly at the deadline. The application must reject sessions whose explicit expiry has passed and revalidate authorization; presence in the store does not prove validity.",
+          "solutionSteps": [
+            "TTL commonly makes an item eligible for removal after a deadline rather than guaranteeing exact-time deletion.",
+            "A read immediately after expiry may still return the stored record.",
+            "The application compares the stored expiry timestamp with a trusted current time and rejects an expired session.",
+            "It verifies user identity, revocation or permissions version and any required authentication state.",
+            "A missing or invalid session fails closed; it must never be interpreted as permission.",
+            "The store's TTL eventually reclaims stale data and reduces retention, but it is not the authorization control."
+          ],
+          "remediation": [
+            "Separate storage cleanup from access-control enforcement.",
+            "Treat cache or session presence as data, not proof of authorization."
+          ],
+          "sourceRefs": []
+        },
+        {
+          "id": "dbms-u15-q08",
+          "topic": "Workload-led choice between key-value, document and relational models",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "origin": "curriculum-practice",
+          "prompt": "A service stores shopping carts, completed orders, customer profiles and payment records. Carts are retrieved by customer ID and expire; profiles need nested-field search; completed orders need durable line-item snapshots and reporting joins; payment records require strong multi-record invariants and auditability. Recommend a defensible model for each workload and explain why a single NoSQL choice is not automatically appropriate.",
+          "answerSummary": "Key-value can fit expiring carts, document storage can fit nested searchable profiles, and a relational model is a strong fit for durable orders and payment invariants/reporting. A hybrid design adds operational boundaries, so ownership, integration, reconciliation and failure handling must be explicit.",
+          "solutionSteps": [
+            "For carts, exact customer/cart-key retrieval and expiry make key-value or a bounded cart document plausible; use conditional updates for concurrent sessions.",
+            "For profiles, document storage can support nested attributes and selected secondary indexes, with schema validation and versioning.",
+            "For completed orders, preserve line-level purchase snapshots and use relational constraints or a carefully designed document aggregate depending on reporting and transaction needs; the stated joins favour relational storage.",
+            "For payments, prioritise durable transactions, uniqueness/idempotency, audit trails and enforceable multi-record invariants; choose a relational transactional store unless a specific alternative demonstrates equivalent required guarantees.",
+            "Define the system of record for each business fact and avoid conflicting authoritative copies.",
+            "Specify outbox/events, retries, reconciliation and compensating actions for workflows crossing database boundaries.",
+            "Compare product-specific isolation, durability, backup/restore, replication and failure semantics rather than infer guarantees from labels.",
+            "Prototype representative operations and quantify latency, throughput, correctness, operational burden and total cost before final selection."
+          ],
+          "remediation": [
+            "Do not force every workload into one database family for architectural uniformity.",
+            "A multi-database design requires explicit consistency and recovery ownership across boundaries."
+          ],
+          "sourceRefs": []
+        }
+      ]
     }
   ]
 }

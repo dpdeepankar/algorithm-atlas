@@ -1,0 +1,191 @@
+# Key-Value and Document Databases: Access Patterns, Data Shape and Safe Updates
+
+## Why these models matter
+
+Key-value and document databases are often introduced together because both can retrieve a value using a key. Their data models are not identical. A key-value store treats the value as an opaque payload for most operations; a document database understands fields inside a structured value and can often filter, project and index those fields.
+
+The distinction changes application design. If the application always retrieves a session by an exact session ID and replaces or expires the whole value, a key-value model may be enough. If it must search customers by nested attributes, filter orders by status, or index selected document fields, a document model is usually more suitable.
+
+The correct choice follows the operations, consistency requirements, size limits, update patterns and failure behaviour. “Flexible schema” does not mean “no schema”; it means the database or application may enforce fewer structural rules centrally.
+
+## Prerequisites and vocabulary
+
+- **Key:** a unique identifier used to locate a stored value.
+- **Value:** the payload associated with a key.
+- **Document:** a structured record, commonly represented as JSON or a BSON-like format.
+- **Primary access path:** the lookup pattern the system is designed to serve efficiently.
+- **Secondary index:** an additional structure that supports lookups beyond the primary key.
+- **TTL (time to live):** an expiry policy that makes data eligible for automatic removal after a configured duration.
+- **Compare-and-set (CAS):** a conditional write that succeeds only if the current value/version matches an expected value.
+- **Idempotent operation:** an operation that can be safely repeated without changing the intended final result after the first successful application.
+
+## Mental model
+
+A key-value store resembles a labelled locker room. The key selects one locker; the system returns the stored contents. Unless the product offers additional data structures, it does not need to understand the internal shape of the contents.
+
+A document database resembles a filing system where each folder contains a structured form. The folder ID retrieves the document, but the system can also understand selected fields such as customer ID, status, date or nested line items. Indexes can make some field searches efficient, but each index has storage and write-maintenance costs.
+
+## Key-value modelling
+
+Consider short-lived login sessions. The application knows the session token and needs to retrieve the session state quickly:
+
+```text
+Key: session:7f3a...
+Value: {
+  userId: "U-104",
+  issuedAt: "...",
+  expiresAt: "...",
+  permissionsVersion: 12
+}
+```
+
+The dominant operation is an exact key lookup. A key-value store is a natural fit because the application already knows the key and generally reads or replaces the session as one unit.
+
+A robust design must still answer:
+
+1. Is the key unpredictable enough to resist guessing?
+2. Is the value encrypted or otherwise protected where required?
+3. Does expiry occur at the store, application or both?
+4. Can concurrent requests overwrite a newer session state?
+5. What happens when the store is unavailable?
+6. Is session state reconstructible, or would loss force users to reauthenticate?
+
+TTL is not a substitute for authorization checks. An expired or missing session must fail closed; the application must not interpret a cache miss as permission.
+
+### Worked example 1: conditional session update
+
+Assume a session record has version 8. Two requests read version 8. Request A refreshes the session and writes version 9. Request B then tries to update based on its stale copy.
+
+1. Request A submits a conditional write: update only if the stored version is 8.
+2. The condition succeeds; the stored version becomes 9.
+3. Request B submits the same expected version 8.
+4. The condition fails because the current version is 9.
+5. Request B reloads the record and decides whether its change is still valid.
+
+Without a conditional update, Request B could overwrite Request A's newer state. The exact CAS syntax is product-specific, but the invariant is general: a stale writer must not silently replace a newer value when concurrent updates matter.
+
+## Document modelling
+
+A document can group fields that are commonly read and updated together:
+
+```json
+{
+  "orderId": "O-42",
+  "schemaVersion": 3,
+  "customerId": "C-9",
+  "status": "packed",
+  "createdAt": "2026-12-29T10:15:00Z",
+  "lines": [
+    { "lineNo": 1, "productId": "P-2", "quantity": 2 },
+    { "lineNo": 2, "productId": "P-7", "quantity": 1 }
+  ]
+}
+```
+
+The document boundary should reflect a useful aggregate: fields that are usually fetched together and whose consistency should be managed together. Embedding the lines makes an order read convenient. It does not mean every related object should be embedded. A customer profile shared by thousands of orders is usually better referenced than copied into every order.
+
+### Worked example 2: embed or reference
+
+Suppose an order contains a bounded list of line items, while product descriptions change independently.
+
+1. The order page usually needs the order header and its line items together.
+2. Embed line identifiers, quantities and the price snapshot required to preserve what was ordered.
+3. Reference the current product by stable product ID for navigation to its latest catalogue details.
+4. Do not rely on the current product price to reconstruct the historical order total.
+5. If the order can contain an unbounded number of events, store those events separately rather than growing one document indefinitely.
+
+The model intentionally keeps a historical price snapshot while referencing the current product. Duplication is justified when it preserves a business fact at the time of the transaction.
+
+## Indexes and query design
+
+A document database may support queries such as:
+
+```javascript
+db.orders.find({
+  customerId: "C-9",
+  status: "packed"
+});
+```
+
+An index on `customerId` and `status` may support this filter, depending on the product's index ordering and query planner. An index is not free:
+
+- It consumes storage.
+- Inserts and updates must maintain it.
+- Too many indexes increase write amplification and operational work.
+- A compound index's field order affects which query prefixes it can support.
+- Index selectivity and data distribution influence whether the optimizer uses it.
+
+Do not create an index for every field. Start from measured, important query shapes and inspect actual execution plans.
+
+### Worked example 3: choose a compound index
+
+Assume a frequent query filters by `customerId` and `status`, then sorts by `createdAt` descending.
+
+A candidate index is:
+
+```text
+(customerId, status, createdAt DESC)
+```
+
+Reasoning:
+
+1. The first two fields identify the customer's orders in the requested status.
+2. The final field can support the requested order if the database's index and sort rules match.
+3. The index may reduce scanning and sorting for this query.
+4. It also increases the cost of writes and uses additional storage.
+5. Validate the plan with representative data; a small test collection can hide poor selectivity or skew.
+
+The index is a candidate, not a guarantee. Product-specific compound-index rules must be checked.
+
+## Schema evolution and validation
+
+A flexible document collection can contain old and new shapes at the same time. This is useful during gradual deployments but dangerous when applications silently assume every record has the newest fields.
+
+A safe evolution process is:
+
+1. Add a `schemaVersion` or another reliable shape discriminator.
+2. Deploy readers that understand both old and new versions.
+3. Begin writing the new version.
+4. Backfill old documents in bounded, retryable batches.
+5. Measure remaining old-version records.
+6. Remove old-reader support only after the migration is verified.
+
+Validation rules should enforce essential types, required fields and domain constraints where the product supports them. Application validation is still needed for business rules that span documents or external services.
+
+## Key-value versus document model
+
+| Requirement | Key-value store | Document database |
+|---|---|---|
+| Exact lookup by known identifier | Excellent fit | Excellent fit |
+| Opaque session or cache payload | Strong fit | Often unnecessary complexity |
+| Filter by nested fields | Limited or product-specific | Common capability |
+| Secondary field indexes | Product-dependent | Common capability |
+| Replace a whole aggregate | Natural operation | Natural operation |
+| Ad-hoc relational joins | Usually not the intended model | Limited or product-specific |
+| Unbounded relationship traversal | Poor fit | Poor fit |
+| Strict multi-entity invariants | Requires careful application/product support | Requires careful transaction/product support |
+
+## Invariants, edge cases and failure modes
+
+- **Unbounded documents:** ever-growing arrays can make updates, reads and replication expensive. Split data when the aggregate has no practical size bound.
+- **Lost updates:** two writers can overwrite each other. Use version checks, conditional writes or transactions where supported.
+- **Hot keys:** a popular key can concentrate traffic even when the overall dataset is large. Cache, partition or redesign only after understanding consistency and invalidation requirements.
+- **TTL timing:** expiry may be approximate or asynchronous. Never use TTL as the only enforcement mechanism for a security deadline or financial rule.
+- **Partial schema migration:** mixed document versions can break readers that assume fields always exist. Version and validate shapes.
+- **Index explosion:** indexing every nested field increases write and storage cost without guaranteeing useful plans.
+- **Duplicate business state:** copied values need an ownership and repair policy. Decide which copy is authoritative and how stale copies are detected.
+- **Retry ambiguity:** after a timeout, the client may not know whether a write committed. Use idempotency keys or conditional state transitions for operations that must not be applied twice.
+
+## When not to use these models
+
+Do not choose key-value storage when the core workload needs rich predicates over many attributes and the product cannot support them efficiently. Do not choose a document database merely to avoid designing relationships. If the application needs many-to-many joins, cross-record constraints and broad ad-hoc reporting, a relational database may be simpler and safer.
+
+Do not store a large, unbounded event history inside one customer document. Do not assume a document update makes a workflow across payment, inventory and shipping atomic. Those are separate consistency boundaries unless a specific transaction mechanism covers them.
+
+## Exam answer structure
+
+Define a key-value pair and explain exact-key access. Define a document and explain structured field queries and indexes. Draw or show one example of each model. Compare lookup, schema, indexing, update and transaction characteristics. Work through one embedding/reference decision and identify at least two failure modes, such as lost updates, hot keys, unbounded documents or mixed schema versions. Finish with a workload-based selection rather than claiming one model is universally superior.
+
+## Revision summary
+
+Key-value stores are effective when the application knows the key and treats the value as a unit. Document databases understand structured fields and can index selected attributes. Both require deliberate key design, concurrency control, expiry semantics, schema evolution and operational limits. The data model should follow the access pattern and business invariants, not a technology label.

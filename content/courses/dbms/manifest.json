@@ -256,6 +256,22 @@
         "Data mining process and classification using KNN and decision trees",
         "Clustering, association rules, evaluation and applications"
       ]
+    },
+    {
+      "id": "dbms-module-15",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "slug": "unit-15-nosql-databases",
+      "title": "Unit 15: NoSQL Databases",
+      "description": "Compare key-value, document, wide-column and graph databases; design data around access patterns; and evaluate partitioning, replication, consistency and operational trade-offs.",
+      "sequence": 15,
+      "level": "Advanced",
+      "topicLabels": [
+        "NoSQL meaning, history, features and distributed data models",
+        "Relational versus NoSQL modelling, transactions and consistency trade-offs",
+        "Wide-column partitioning, clustering keys, graph nodes, edges and traversal",
+        "Key-value and document access, indexes, conditional updates and schema evolution"
+      ]
     }
   ],
   "lessons": [
@@ -1519,6 +1535,103 @@
         "dbms-lesson-u14-mining-classification"
       ],
       "contentPath": "courses/dbms/lessons/u14-clustering-association-rules.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u15-nosql-foundations",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-15",
+      "slug": "nosql-meaning-history-features",
+      "title": "NoSQL: Meaning, History, Features and the Problems It Addresses",
+      "summary": "Compare key-value, document, wide-column and graph models; understand distribution, partition tolerance and product-specific consistency guarantees.",
+      "sequence": 68,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u15-nosql-families",
+        "dbms-u15-schema-flexibility",
+        "dbms-u15-distribution",
+        "dbms-u15-cap",
+        "dbms-u15-consistency"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u14-clustering-association"
+      ],
+      "contentPath": "courses/dbms/lessons/u15-nosql-meaning-history-features.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u15-relational-nosql-tradeoffs",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-15",
+      "slug": "relational-versus-nosql-tradeoffs",
+      "title": "Relational versus NoSQL Databases: Schema, Scale, Consistency and Trade-offs",
+      "summary": "Choose a data model from access patterns, transaction boundaries, consistency requirements and operational constraints.",
+      "sequence": 69,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u15-relational-comparison",
+        "dbms-u15-aggregate-boundaries",
+        "dbms-u15-partitioning",
+        "dbms-u15-replication",
+        "dbms-u15-consistency-choice"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u15-nosql-foundations"
+      ],
+      "contentPath": "courses/dbms/lessons/u15-relational-versus-nosql-tradeoffs.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u15-wide-column-graph",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-15",
+      "slug": "wide-column-and-graph-databases",
+      "title": "Wide-Column and Graph Databases: Partitions, Clustering and Relationship Traversal",
+      "summary": "Design partition-scoped wide-column queries and reason about graph traversal, path semantics, skew and supernodes.",
+      "sequence": 70,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u15-wide-column",
+        "dbms-u15-partition-key",
+        "dbms-u15-clustering-key",
+        "dbms-u15-graph",
+        "dbms-u15-traversal"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u15-relational-nosql-tradeoffs"
+      ],
+      "contentPath": "courses/dbms/lessons/u15-wide-column-and-graph-databases.mdx",
+      "status": "published"
+    },
+    {
+      "id": "dbms-lesson-u15-key-value-document",
+      "courseId": "dbms",
+      "domainId": "dbms-domain-foundations",
+      "moduleId": "dbms-module-15",
+      "slug": "key-value-and-document-databases",
+      "title": "Key-Value and Document Databases: Access Patterns, Data Shape and Safe Updates",
+      "summary": "Model exact-key values and structured documents, then reason about conditional writes, indexes, schema evolution and safe retries.",
+      "sequence": 71,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "dbms-u15-key-value",
+        "dbms-u15-document",
+        "dbms-u15-cas",
+        "dbms-u15-document-indexes",
+        "dbms-u15-schema-evolution",
+        "dbms-u15-ttl"
+      ],
+      "prerequisiteLessonIds": [
+        "dbms-lesson-u15-wide-column-graph"
+      ],
+      "contentPath": "courses/dbms/lessons/u15-key-value-and-document-databases.mdx",
       "status": "published"
     }
   ],

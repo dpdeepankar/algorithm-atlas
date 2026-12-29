@@ -1,0 +1,182 @@
+# Wide-Column and Graph Databases: Partitions, Clustering and Relationship Traversal
+
+## Why these two models deserve separate treatment
+
+Wide-column and graph databases are both commonly grouped under NoSQL, but they solve very different access problems. A wide-column store is usually designed around partition-scoped reads and writes over large, sparse datasets. A graph database makes relationships explicit so an application can traverse connections without repeatedly reconstructing them through application-side joins.
+
+The useful question is not “which is more advanced?” It is “what is the expensive operation in the workload?” If the system mostly retrieves a device's readings over a time range, a partitioned wide-column model may fit. If it repeatedly asks who is connected to whom through several relationship types, a graph model may fit.
+
+## Prerequisites and vocabulary
+
+- **Partition key:** attributes used to decide which partition owns a row or record.
+- **Clustering key:** attributes that define ordering and uniqueness within a partition in systems that support this model.
+- **Partition:** a logical subset of data placed and managed together.
+- **Hot partition:** a partition receiving disproportionate traffic or holding too much data.
+- **Node:** an entity in a graph.
+- **Edge:** a relationship connecting graph nodes; it may have a direction and properties.
+- **Traversal:** following edges from one node to discover connected nodes.
+- **Adjacency:** the set of edges connected to a node.
+
+A wide-column database is not simply a relational table stored column-by-column. The term describes a family of distributed data models with product-specific storage and query semantics. Likewise, a graph database is not automatically the right choice for every dataset containing relationships.
+
+## Mental models
+
+Think of a wide-column store as a set of labelled shelves. The partition key selects a shelf; clustering columns arrange records on that shelf. A query that knows the shelf and the required range can be efficient. A query that asks for arbitrary items across every shelf may be expensive.
+
+Think of a graph as a map. Cities are nodes and roads are edges. Asking for all roads leaving one city is local. Asking for routes through several connections is a traversal. The structure of the relationships is part of the stored model rather than something reconstructed from many independent tables for every query.
+
+## Wide-column modelling from queries
+
+Consider telemetry for devices. The application must retrieve readings for one device during a time interval. A conceptual table could be:
+
+```text
+DeviceReading(
+  device_id,
+  day_bucket,
+  observed_at,
+  reading_type,
+  value
+)
+```
+
+A possible primary key is:
+
+```text
+((device_id, day_bucket), observed_at, reading_type)
+```
+
+Here `device_id` and `day_bucket` form the partition key. `observed_at` and `reading_type` order or distinguish rows within that partition, according to the database's key rules.
+
+The query pattern is:
+
+```sql
+-- Illustrative query shape; syntax varies by database.
+SELECT observed_at, reading_type, value
+FROM DeviceReading
+WHERE device_id = 'D-17'
+  AND day_bucket = '2026-12-29'
+  AND observed_at >= '2026-12-29T09:00:00'
+  AND observed_at <  '2026-12-29T10:00:00';
+```
+
+The partition key narrows the request to one device and one day. The clustering order can then support a bounded time-range read. This design is efficient for the stated access path, but it does not imply that arbitrary filters on `reading_type` or `value` are equally efficient.
+
+### Worked example 1: choose a time bucket
+
+Assume each device produces 2 readings per second and a device-day partition is expected to contain one day of readings.
+
+1. Readings per device per day = (2 	imes 60 	imes 60 	imes 24).
+2. This equals 172,800 readings per device per day.
+3. If each stored row averages 120 bytes before replication and storage overhead, raw row payload is (172{,}800 	imes 120 = 20{,}736{,}000) bytes, about 19.8 MiB.
+4. The actual partition footprint will be larger because of keys, indexes, metadata, compression behaviour and database overhead.
+5. If devices have very different rates, a device-day key may still create skew. High-rate devices may need smaller time buckets or an additional deterministic shard component.
+
+The calculation is an estimate, not a universal partition-size limit. Limits and operational guidance vary by product and version. Measure realistic encoded sizes and distribution.
+
+### Worked example 2: detect a hot partition
+
+Suppose 10,000 devices send events, but the partition key is only `region`. One region generates 70% of all writes.
+
+1. Every event from that region is routed to the same logical partition key.
+2. The node or replica set responsible for that key receives disproportionate traffic.
+3. Adding nodes does not necessarily spread that key's traffic.
+4. A better key may include device identity and a time bucket, or a bounded shard value derived from device identity.
+5. Before changing the key, verify that the main reads can still target a small number of partitions.
+
+Randomly adding a shard suffix can distribute writes but may force reads to fan out across all shard values. Partition design is always a balance between write distribution and query locality.
+
+## Graph databases: model relationships directly
+
+A property graph contains nodes, edges and properties. For example:
+
+```text
+(:Person {personId: 'P1', name: 'Asha'})
+  -[:FOLLOWS {since: '2025-04-01'}]->
+(:Person {personId: 'P2', name: 'Ravi'})
+```
+
+Nodes represent entities. Edge labels describe relationship types. Edge direction matters when the domain says that one entity acts on another. Properties can be attached to nodes and edges.
+
+A graph model is useful when queries repeatedly traverse variable-length relationships: friends-of-friends, dependency chains, ownership paths, fraud rings or recommendation connections.
+
+A relational model can represent the same structure with entity tables and relationship tables. The graph advantage is not that relational databases cannot represent edges. It is that graph storage and traversal operators can make connected-neighbourhood queries more direct for suitable workloads.
+
+### Worked example 3: two-hop traversal
+
+Assume the graph has these directed edges:
+
+```text
+Asha -> Ravi
+Asha -> Mei
+Ravi -> Noor
+Mei  -> Noor
+Mei  -> Omar
+```
+
+To find people followed by someone Asha follows:
+
+1. Start at Asha.
+2. Follow one outgoing `FOLLOWS` edge: Ravi and Mei.
+3. From each of those nodes, follow one more outgoing edge.
+4. Ravi reaches Noor. Mei reaches Noor and Omar.
+5. The two-hop result set is Noor and Omar.
+6. If the question asks for distinct people, Noor appears once even though two paths reach Noor. If it asks for paths, both paths to Noor must be retained.
+
+This distinction between nodes and paths matters. A traversal query may return duplicate destination nodes when multiple paths reach the same node. The query must specify whether it wants distinct nodes, paths, shortest paths or path counts.
+
+## Graph query shape
+
+A Cypher-like query can express the two-hop pattern:
+
+```cypher
+MATCH (:Person {name: 'Asha'})-[:FOLLOWS]->(:Person)-[:FOLLOWS]->(candidate:Person)
+RETURN DISTINCT candidate.name;
+```
+
+This is illustrative syntax. Query languages and path semantics differ between graph products. In a production system, use stable identifiers rather than names when names are not unique.
+
+## Choosing between wide-column and graph models
+
+| Requirement | Wide-column model | Graph model |
+|---|---|---|
+| Device readings by device and time | Strong fit when partitioned by device/time | Usually unnecessary |
+| High-volume writes with known key-based queries | Common fit | Not its main purpose |
+| Friends-of-friends traversal | Possible but awkward across relationship records | Natural fit |
+| Fraud rings and multi-hop connections | Often requires repeated lookups or denormalised views | Natural fit |
+| Arbitrary ad-hoc aggregation | Product-dependent and often limited | Not automatically efficient |
+| Large sparse records with partition-local access | Common fit | Usually not the intended model |
+
+## Invariants, trade-offs and failure modes
+
+### Wide-column systems
+
+- **Partition-key skew:** uneven key distribution creates hot partitions.
+- **Unbounded partitions:** a partition that grows forever can become difficult to read, compact, repair or move.
+- **Query-first modelling:** a table may be designed for one query and duplicated for another. Every duplicate view needs a write and repair strategy.
+- **Secondary-index assumptions:** index availability and performance vary; a secondary index is not a substitute for a sound partition key.
+- **Time ordering:** timestamps alone may not be unique. Add a tie-breaker when the database key requires uniqueness.
+- **Retention:** TTL and deletion semantics can create compaction or tombstone costs in some systems. Verify product-specific behaviour.
+
+### Graph systems
+
+- **Supernodes:** a node with an enormous number of edges can become a traversal bottleneck.
+- **Traversal explosion:** branching factor grows quickly with depth. A broad traversal can visit far more nodes than expected.
+- **Direction and semantics:** an undirected business relationship should not accidentally be modelled as a one-way relationship.
+- **Cycles:** path queries must define whether revisiting a node is allowed.
+- **Updates:** changing a highly connected node or edge set may be expensive, depending on the product and transaction model.
+- **Partitioning:** graph edges can cross partitions. Distributed traversal then incurs network hops and coordination.
+
+## When not to use either model
+
+Do not use a wide-column store when the workload needs many unpredictable joins and ad-hoc relational queries. Do not use a graph database merely because a system has foreign keys or parent-child relationships. A small, stable relationship table may be simpler and cheaper in a relational database.
+
+Avoid designing a wide-column table before listing the exact query patterns. Avoid graph traversals without depth, result-size and cycle controls. Both models reward deliberate access-path design and punish vague requirements.
+
+## Exam answer structure
+
+For a wide-column database, define partition and clustering keys, explain query-driven modelling, and work through one access pattern. Show how a poor key creates skew or hot partitions. For a graph database, define nodes, edges and properties, then demonstrate a multi-hop traversal and distinguish returned nodes from returned paths. Compare the models by workload and mention at least two failure modes for each.
+
+## Revision summary
+
+Wide-column stores organise data for efficient partition-scoped access, often with ordered rows inside a partition. Graph databases make relationships first-class and support traversal-heavy workloads. Partition keys, clustering order, graph direction, traversal depth and data skew are design decisions, not implementation details. The correct model follows the access pattern and its operational constraints.
+```

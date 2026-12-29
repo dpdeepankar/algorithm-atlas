@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 29 December 2026  
-**Status:** In progress; Units 1–13 are published and Unit 14 is in development.
+**Status:** In progress; Units 1–14 are published and Unit 15 is integrated on the release-candidate branch pending exact-head validation.
 
 ## Frozen boundaries
 
@@ -16,9 +16,9 @@
 
 | Area | Planned | Published / implemented | Status |
 |---|---:|---:|---|
-| Official units | 16 | 13 published; Unit 14 in development | In progress |
-| Lessons | 77 | 62 published; Unit 14 has 5 release-candidate lessons | In progress |
-| Unit-wise questions | At least 128 | 104 published; Unit 14 has 8 release-candidate questions | In progress |
+| Official units | 16 | 14 published; Unit 15 release candidate | In progress |
+| Lessons | 77 | 67 published; 4 Unit 15 lessons integrated on the release-candidate branch | In progress |
+| Unit-wise questions | At least 128 | 112 published; 8 Unit 15 curriculum-practice questions integrated on the release-candidate branch | In progress |
 | Block assessments | 4 | 0 | Not started |
 | Full timed practice papers | 3 | 0 | Not started |
 | DBMS practical sessions | 10 | 0 | Not started |
@@ -201,3 +201,34 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Lesson commit: eb25270364d432fc71df4d152f1365a380e02238. It is not registered or learner-visible.
 - Planned remaining Unit 12 coverage follows the syllabus map: selection/sort/join evaluation costs; relational-expression equivalence and rewrites; statistics/cardinality estimation, plan choice, views and query processing.
 - No Unit 12 PR is open. Complete the four-lesson milestone and eight worked questions before manifest publication and PR creation.
+
+
+### Unit 14 — merged and verified (live reconciliation)
+- PR #157 merged by squash on 29 December 2026.
+- Exact validated PR head: 48b19982f2b92e4e34b4462e539a43b0374e0b8a.
+- Exact-head pull_request workflow run #645 (52485973560) completed successfully. The single validation job passed dependency installation, lint, typecheck, unit tests, production build, Playwright runner/browser installation and browser E2E.
+- Squash merge SHA and independently verified main SHA: 0bf7bcbedde00dde3b0517d6a6befc427f742b8f.
+- Five lessons at sequences 63–67 and eight original curriculum-practice questions are published. Topics include warehouse characteristics/OLTP/OLAP, architecture/metadata/ETL, dimensional modelling/OLAP, KNN/decision trees, clustering and association rules.
+- No post-merge push workflow run was returned for merge SHA 0bf7bcbedde00dde3b0517d6a6befc427f742b8f.
+- Published inventory after merge: 14 units, 67 lessons and 112 worked questions.
+
+### Unit 15 — in development
+- Branch: feat/dbms-unit-15-nosql-databases, created from verified Unit 14 main SHA 0bf7bcbedde00dde3b0517d6a6befc427f742b8f.
+- Three substantial unregistered lesson drafts committed: (1) NoSQL: Meaning, History, Features and the Problems It Addresses, covering the four principal data models, schema flexibility, distribution, CAP under partition and consistency; (2) Relational versus NoSQL Databases: Schema, Scale, Consistency and Trade-offs, covering modelling, aggregate boundaries, partitioning versus replication, consistency guarantees and workload-led selection; (3) Wide-Column and Graph Databases: Partitions, Clustering and Relationship Traversal, covering query-driven partition/clustering keys, partition-size estimates, skew/hot partitions, graph nodes/edges, two-hop traversal, path-versus-node semantics and model-specific failure modes.
+- Lesson commits: b58868d38f388783d6dd732a77fe9b22d347a0de, cf37bde98fb604717c3436d818c79c8467eded6c and 7482c2378a3eb03eae16c4e7524e297e356b79e6. All three are unregistered and not learner-visible.
+- Remaining planned lesson: key-value/document modelling and model selection, subject to the authoritative Unit 15 lesson map.
+- Eight original curriculum-practice questions, manifest registration, dedicated tests and the Unit 15 implementation record remain pending. No PYQ provenance is claimed.
+- No Unit 15 PR opened yet; one active development branch only. The branch is five commits ahead of main and zero behind after the third lesson and this ledger update. No CI claimed for the draft commits.
+
+- Fourth substantial unregistered Unit 15 lesson committed: **Key-Value and Document Databases: Access Patterns, Data Shape and Safe Updates**. Covers exact-key access, document structure, conditional/CAS updates, embedding versus referencing, compound indexes, schema-version migration, TTL caveats, hot keys, idempotent retries and failure modes. Lesson commit: adde73bf3d494d8618bb935394ce4c49891903e0. It remains unregistered and unpublished pending the complete Unit 15 milestone.
+
+
+### Unit 15 — release candidate, exact-head validation pending
+- Four complete lessons at sequences 68–71 cover NoSQL families and CAP/consistency; relational versus NoSQL trade-offs; wide-column and graph modelling; key-value and document access, conditional writes, indexes, schema evolution and TTL.
+- Eight original curriculum-practice questions include worked solutions and remediation. Topics cover family selection, compare-and-set/lost updates, embedding/referencing, partition sizing, compound indexes, schema migration, TTL/security and workload-led hybrid design. All use origin `curriculum-practice` and empty sourceRefs; no PYQ provenance is claimed.
+- Dedicated `apps/web/lib/dbms-unit-15.test.ts` validates lesson sequencing/prerequisites, topic coverage, question completeness and institution-neutrality.
+- Historical DBMS regression tests were updated to expect 15 registered modules and 71 published lessons; Unit 14 test also updated. This avoids stale fixed-count assertions after adding Unit 15.
+- Implementation record: `docs/DBMS-UNIT-15-IMPLEMENTATION.md`.
+- Latest observed branch comparison: branch is ahead of main and zero commits behind; changed files are DBMS Unit 15 lessons, manifest, question bank, tests and progress/implementation docs only.
+- PR #158 opened against main. Exact current PR head before this validation note: `4581133278d38909588df21edc114018ca17ae7d`. Pull-request workflow run #648 (52508197667) was returned for that exact commit but ended `cancelled`; its sole validation job also reports `cancelled`, with no step-level logs returned. This is not a pass or a code failure. A fresh exact-head workflow is required before merge. No push workflow run was returned.
+- Automation checkpoint: corrected this ledger's top-level inventory to 14 published units, 67 published lessons and 112 published questions, with Unit 15's four lessons/eight questions identified as release-candidate only. The cancelled #648 run is recorded explicitly.

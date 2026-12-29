@@ -1,0 +1,143 @@
+# NoSQL: Meaning, History, Features and the Problems It Addresses
+
+## Why did another family of databases appear?
+
+Relational databases remain an excellent default for many systems. They provide a precise data model, declarative queries, constraints, transactions and decades of mature operational practice. NoSQL did not appear because relational databases suddenly became obsolete. It grew because some workloads made different trade-offs attractive: very high write rates, data spread across many machines, flexible or rapidly changing records, low-latency key lookups, or relationship traversals that are awkward to express as repeated relational joins.
+
+The word **NoSQL** is commonly expanded as “not only SQL”. It describes a broad family of non-relational data stores, not one data model and not one consistency guarantee. Some NoSQL systems support SQL-like query languages; some provide transactions; some enforce schemas; others deliberately leave more responsibility to the application.
+
+A useful mental model is a toolbox. A key-value store is a labelled locker, a document store is a folder containing a structured record, a wide-column store is an access-pattern-oriented filing system, and a graph store is a map of connected entities. These tools solve different problems. Calling all of them “NoSQL” does not make their behaviour interchangeable.
+
+## A short history and the pressures behind it
+
+Early database systems were built for structured records and carefully defined relationships. Relational theory gave applications a logical model that was less coupled to physical storage. As internet services grew, a single machine or a single relational cluster could become a bottleneck for particular workloads. Teams needed to distribute data across commodity machines, keep services available during failures, accept large volumes of events, and evolve record shapes without coordinating every consumer around one rigid table change.
+
+Several ideas contributed to the NoSQL family:
+
+- **Distributed storage:** partition data across machines so capacity and throughput can grow horizontally.
+- **Replication:** keep copies on multiple nodes to improve availability and read locality, while introducing consistency and conflict questions.
+- **Flexible records:** store documents or sparse attributes whose shape can evolve between application versions.
+- **Specialised access paths:** optimise for lookup by key, time-series-like writes, graph traversal or column-family access rather than every possible relational query.
+- **Availability under network failure:** choose which operations can continue when nodes cannot communicate, and how replicas reconcile later.
+
+NoSQL is not a single historical invention or a single architecture. Different systems emerged from different workload requirements. The design lesson is to identify the workload first, then choose a model whose trade-offs match it.
+
+## What “schema flexibility” actually means
+
+A relational table has a declared schema. A row is expected to conform to its columns and types, and the database can enforce constraints such as primary keys, foreign keys, uniqueness and checks.
+
+A document store may accept records such as:
+
+```json
+{
+  "customerId": "C104",
+  "name": "Asha",
+  "preferences": { "language": "en" }
+}
+```
+
+A later record might include a new optional field:
+
+```json
+{
+  "customerId": "C105",
+  "name": "Ravi",
+  "loyaltyTier": "silver"
+}
+```
+
+This can make incremental application evolution easier. But it does not remove the need for a schema. The schema may be implicit in application code, validators, API contracts, version fields or conventions. If one service writes `loyaltyTier` as a string and another writes it as an object, flexibility has become data-quality debt.
+
+**Schema-on-read** means the consumer interprets or validates the structure when reading it. **Schema-on-write** means the system validates structure before accepting the record. These are points on a design spectrum; many real systems combine them.
+
+## Main NoSQL data models
+
+| Model | Mental model | Natural access pattern | Main design concern |
+|---|---|---|---|
+| Key-value | A key identifies an opaque value | Get, put or delete by key | Key design, expiry and limited query flexibility |
+| Document | A key identifies a structured document | Fetch or query fields within documents | Document boundaries, duplicated data and index cost |
+| Wide-column / column-family | Rows contain grouped, potentially sparse columns under a partition key | Partition-scoped and ordered range reads | Partition-key distribution and query-first modelling |
+| Graph | Nodes represent entities and edges represent relationships | Traverse paths and neighbourhoods | Traversal depth, edge direction and hot vertices |
+
+These categories describe data models, not a ranking. A graph database is not automatically more scalable than a relational database; a document database is not automatically schema-free; and a wide-column store is not simply a relational table stored vertically.
+
+## Worked example 1: choose a model from the access pattern
+
+A service stores user sessions. The application already knows a session token and needs to retrieve the session quickly, refresh its expiry and delete it at logout.
+
+1. The dominant operation is lookup by one known token.
+2. The value can be treated as a session payload; the application does not need joins across many entities.
+3. A key-value model is a natural fit: key = session token, value = session state, with a time-to-live (TTL).
+4. The key must be unguessable and treated as a secret. Expiry must be enforced by the store and, where needed, checked by the application.
+5. If the service later needs complex queries across session attributes, a key-value store alone may be insufficient.
+
+The decision follows the access pattern, not a belief that NoSQL is newer or inherently faster.
+
+## Worked example 2: flexible documents still need versioning
+
+Suppose an order document initially stores `total` as a number in major currency units. A later release wants integer minor units to avoid floating-point rounding:
+
+```json
+{ "orderId": "O-7", "total": 19.95, "schemaVersion": 1 }
+{ "orderId": "O-8", "totalMinor": 1995, "currency": "INR", "schemaVersion": 2 }
+```
+
+A safe migration needs an explicit interpretation:
+
+1. Read `schemaVersion` before interpreting the amount.
+2. For version 1, convert using a documented currency and rounding rule.
+3. For version 2, use `totalMinor` and `currency`.
+4. Write new records in version 2.
+5. Measure remaining version 1 records and migrate or retire them deliberately.
+6. Remove the old reader only after the compatibility window and data audit are complete.
+
+A flexible document format makes adding fields easy; it does not make incompatible meaning changes safe.
+
+## Distribution, CAP and consistency: avoid slogans
+
+A distributed database uses multiple networked nodes. Network partitions are possible: two groups of nodes may temporarily be unable to exchange messages. The CAP theorem says that, during a partition, a distributed system cannot guarantee both linearizable consistency and successful responses for every request on both sides of the partition. The practical choice is not “pick any two” for all operating conditions. It concerns behaviour when a partition occurs.
+
+- **Consistency** in CAP means a read sees the latest completed write according to a single-copy, linearizable model.
+- **Availability** means each request to a non-failed node receives a non-error response within a bounded time.
+- **Partition tolerance** means the system continues to operate despite communication loss between node groups.
+
+A system may provide strong consistency for some operations and weaker, tunable consistency for others. “Eventually consistent” means replicas may temporarily disagree but converge if updates stop and reconciliation succeeds. It does not mean reads are always stale or that correctness can be ignored.
+
+The ACID properties of a transaction and the CAP consistency term are related to correctness but are not synonyms. ACID describes transaction guarantees; CAP describes a limit on distributed behaviour during a partition.
+
+## Relational versus NoSQL: the actual trade-off
+
+| Decision area | Relational approach | NoSQL approach |
+|---|---|---|
+| Data shape | Relations with declared columns | Key-value, document, column-family or graph structures |
+| Relationships | Keys, joins and referential constraints | Often embedded, denormalised or represented as edges |
+| Query flexibility | Broad declarative querying | Frequently optimised around known access patterns |
+| Schema change | Explicit migrations and constraints | May allow mixed versions; validation still required |
+| Transactions | Mature multi-row and multi-table transaction models | Varies by product and data model; inspect scope and isolation |
+| Scaling | Vertical scaling and distributed options | Many systems are designed around horizontal partitioning |
+| Consistency | Often strong transactional defaults | Ranges from strong to tunable or eventual |
+| Operations | Mature tooling, but clustering can be complex | Partitioning, repair, hot keys and replica convergence can be complex |
+
+Do not choose NoSQL merely because a system has many users. A well-indexed relational design can handle substantial scale. Conversely, forcing a graph traversal or massive partitioned event workload into a relational schema may create unnecessary complexity. Measure the workload and validate the operational model.
+
+## Common mistakes and failure modes
+
+- **“NoSQL means no SQL.”** False. The label means “not only SQL”; query interfaces vary.
+- **“NoSQL has no schema.”** False. Schema rules may live in validators, application contracts or conventions.
+- **“NoSQL is always eventually consistent.”** False. Consistency guarantees are product- and operation-specific.
+- **“Horizontal scaling is automatic.”** False. Partition-key choice, skew, rebalancing and cross-partition queries require design.
+- **“Denormalisation is free.”** False. Duplicated values require update, repair and reconciliation strategies.
+- **“CAP says choose two.”** Misleading. The trade-off is about consistency and availability during a network partition.
+- **“A graph model is best whenever data has relationships.”** Almost all business data has relationships. Use a graph model when relationship traversal is a dominant workload.
+
+## When not to use a NoSQL store
+
+Avoid adding a NoSQL system when the workload is already served reliably by a relational database, when multi-entity constraints are central and the chosen store cannot enforce them, when the team cannot operate the distributed failure modes, or when a second datastore would introduce more synchronisation risk than business value. Polyglot persistence means choosing multiple models for distinct needs; it should not become a collection of fashionable databases with unclear ownership.
+
+## Exam answer structure
+
+Define NoSQL as a family of non-relational data models and explain “not only SQL”. Briefly describe the historical pressures: internet-scale workloads, distributed storage, flexible records and specialised access patterns. Explain schema flexibility accurately. Name the four major models and give one use case for each. Compare relational and NoSQL systems across schema, querying, transactions, consistency and scaling. Finish with a workload-based selection principle and one limitation.
+
+## Revision summary
+
+NoSQL is a family, not one database. Its main models are key-value, document, wide-column/column-family and graph. It addresses selected workloads involving distribution, scale, flexible records and specialised access patterns. Schema, transactions and consistency still exist, but their guarantees and responsibilities vary by system. Choose from measured access patterns and operational requirements, not from slogans.
