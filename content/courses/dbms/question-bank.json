@@ -1914,7 +1914,8 @@
             "Separate transaction failure, system crash and media failure.",
             "A committed change need not already be present in its final data page if the log is durable."
           ],
-          "sourceRefs": []
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
         },
         {
           "id": "dbms-u11-q02",
@@ -1935,7 +1936,8 @@
             "Write the page rule and commit rule separately.",
             "Explain the failure each rule prevents instead of memorising WAL as a slogan."
           ],
-          "sourceRefs": []
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
         },
         {
           "id": "dbms-u11-q03",
@@ -1956,7 +1958,8 @@
             "Committed status and page-flush status are separate questions.",
             "Do not blindly redo or undo every record; use transaction state and page metadata."
           ],
-          "sourceRefs": []
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
         },
         {
           "id": "dbms-u11-q04",
@@ -1977,7 +1980,8 @@
             "Keep the three phases distinct and in order.",
             "A CLR records progress in undo; it is not an ordinary user transaction update."
           ],
-          "sourceRefs": []
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
         },
         {
           "id": "dbms-u11-q05",
@@ -1998,7 +2002,8 @@
             "Checkpoint means restart optimisation, not historical copy.",
             "Describe crash recovery and media recovery as different scenarios."
           ],
-          "sourceRefs": []
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
         },
         {
           "id": "dbms-u11-q06",
@@ -2019,7 +2024,8 @@
             "Use a two-by-two table or separate definitions before deriving the consequence.",
             "Undo corresponds to possible uncommitted page writes; redo corresponds to possible missing committed page writes."
           ],
-          "sourceRefs": []
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
         },
         {
           "id": "dbms-u11-q07",
@@ -2041,7 +2047,8 @@
             "A successful backup task is not the same as a successful restore.",
             "RPO measures acceptable data loss; RTO measures restoration time."
           ],
-          "sourceRefs": []
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
         },
         {
           "id": "dbms-u11-q08",
@@ -2063,7 +2070,8 @@
             "Authentication proves identity; authorization grants actions.",
             "Integrity constraints do not replace access controls, and access controls do not guarantee valid data."
           ],
-          "sourceRefs": []
+          "sourceRefs": [],
+          "origin": "curriculum-practice"
         }
       ]
     }
