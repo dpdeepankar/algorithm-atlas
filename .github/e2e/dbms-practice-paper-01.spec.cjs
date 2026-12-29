@@ -19,7 +19,7 @@ test.describe("DBMS full practice paper 1", () => {
     await choices.nth(1).check();
     await choices.nth(2).check();
     await expect(submit).toBeEnabled();
-    await choices.nth(3).toBeDisabled();
+    await expect(choices.nth(3)).toBeDisabled();
 
     await page.getByRole("textbox", { name: "Your answer: Question 1 part 1" }).fill("External view, conceptual schema, internal storage.");
     await submit.click();
