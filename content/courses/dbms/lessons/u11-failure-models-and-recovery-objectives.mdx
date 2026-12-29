@@ -1,0 +1,48 @@
+# Failure Models, Atomicity and Recovery Objectives
+
+## Why recovery exists
+A database must preserve committed work and remove incomplete work even when execution is interrupted. Recovery is the mechanism that restores a database to a state consistent with its transaction rules after a failure. Atomicity is not achieved by hoping the process never crashes; it is enforced by durable recovery information.
+
+## 1. Failure classes
+- **Transaction failure:** logic error, constraint violation, explicit abort, deadlock victim selection or resource exhaustion.
+- **System crash:** power loss, kernel panic or database-process failure. Volatile memory is lost; durable storage is expected to survive.
+- **Media failure:** disk, controller or storage corruption destroys or makes database pages unavailable.
+- **Communication failure:** in a distributed deployment, a node may be unreachable while its commit outcome is uncertain.
+
+These classes have different recovery inputs. A process restart can often recover from logs on intact storage. Media loss may require backups and archived logs. A network timeout does not prove that a remote commit failed.
+
+## 2. Recovery objectives and guarantees
+**Atomicity:** effects of an incomplete transaction must not become part of the recovered committed state.  
+**Durability:** once commit is acknowledged under the configured durability contract, the transaction survives the failures covered by that contract.
+
+Recovery point objective (RPO) describes the maximum tolerable data-loss window. Recovery time objective (RTO) describes the target time to restore service. They are business objectives, not magical database settings. Synchronous replication, log shipping, backups and restore testing affect whether targets are achievable.
+
+## 3. Volatile and stable storage
+A database typically has:
+- a buffer pool in volatile memory;
+- data files on persistent storage;
+- a transaction log or equivalent recovery stream;
+- backups and archived logs for media recovery.
+
+A dirty page is a modified buffer page not yet written to its data file. A committed transaction may be durable even while some of its data pages remain dirty, provided the recovery log needed to redo those changes has been safely persisted.
+
+## 4. Write-ahead logging intuition
+With write-ahead logging (WAL), the log record describing a page change must reach stable storage before the changed data page is allowed to reach stable storage. Before acknowledging commit, the commit record and required preceding log records must be durable under the configured policy.
+
+This ordering lets recovery reconstruct committed work even when data pages lag behind the log. It also prevents an unlogged page update from becoming the only surviving representation of a change.
+
+## 5. Recovery decision model
+After restart, the DBMS identifies transactions and page states around the failure. Depending on the logging and checkpoint protocol, it determines which transactions need redo, which need undo, and which are already reflected in data files. The exact algorithm varies by engine; the invariant is that committed effects survive and incomplete effects are removed or remain invisible.
+
+## Common mistakes
+1. Treating a process crash and a storage-device failure as the same event.
+2. Assuming every committed row must already have been written to its data page.
+3. Treating a network timeout as proof that COMMIT did not happen.
+4. Quoting RPO/RTO targets without checking backup, replication and restore evidence.
+5. Assuming a backup is useful without testing restoration.
+
+## Exam answer structure
+Classify the failure; define atomicity and durability; distinguish volatile memory, persistent data and log; explain WAL ordering; then state how recovery restores committed and incomplete transactions.
+
+## Recap
+Recovery uses durable metadata and logs to restore transaction guarantees. The key mental model is that data pages and the log have different persistence roles, and crash recovery reconciles them.
