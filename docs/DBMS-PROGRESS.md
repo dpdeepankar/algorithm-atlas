@@ -348,3 +348,16 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - All items are original curriculum practice, not authentic past-paper questions. No PYQ provenance is claimed.
 - No post-merge push workflow run was returned for the merge SHA.
 - Paper 3, ten DBMS practical sessions, authentic PYQ mapping and final integrated audit remain outstanding.
+
+
+### Full practice paper 3 — merged and verified
+- PR #165 merged by squash on 29 December 2026.
+- Exact validated PR head: `b10a85c350d591edf1edda655b6a5be3901a9454`.
+- Exact-head pull_request workflow run #669 (52582557545) completed successfully. The validation job passed dependency installation, lint, typecheck, unit tests, production build, Playwright runner/browser installation and browser E2E.
+- Squash merge SHA and independently verified main SHA: `75c2f0017c6e698a114ebe9a10ed4989fa83d310`.
+- Paper contains 24 worked sub-questions in the 180-minute/100-mark format: compulsory Q1 (40 marks), any three of Q2–Q5 (20 marks each).
+- Content is generated curriculum practice, not an authentic past paper; no PYQ provenance is claimed.
+- Exact-head CI passed after a substantive content correction added database architecture/checkpoint and serializability coverage. No tests were removed or weakened.
+- No post-merge push workflow run was returned for the merge SHA.
+- Three full practice papers are now merged. The DBMS practical companion, authentic PYQ mapping and final integrated audit remain outstanding.
+
