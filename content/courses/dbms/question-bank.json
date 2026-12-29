@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed.",
   "units": [
     {
       "unit": 1,
@@ -1063,6 +1063,286 @@
           "remediation": [
             "Separate single-row domain/key rules from cross-row aggregate rules.",
             "A naive application-side count can race; mention transaction-safe enforcement."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "Structured Query Language",
+      "questions": [
+        {
+          "id": "dbms-u07-q01",
+          "origin": "curriculum-practice",
+          "topic": "DDL constraints and valid states",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A COURSE table must have a unique code, a non-negative fee, a required title and a publication flag that defaults to false. Write a table definition and explain which invalid states each constraint rejects.",
+          "answerSummary": "Use a primary key, NOT NULL, UNIQUE, CHECK and DEFAULT for distinct rules; DEFAULT supplies an omitted value but does not replace explicit NULL.",
+          "steps": [
+            "Choose CourseId as the row identifier and declare it PRIMARY KEY.",
+            "Declare CourseCode NOT NULL UNIQUE so every course has a present, distinct code.",
+            "Declare Title NOT NULL because the business rule requires a title.",
+            "Declare Fee DECIMAL with NOT NULL and CHECK (Fee >= 0); CHECK alone may accept UNKNOWN when Fee is NULL.",
+            "Declare IsPublished NOT NULL DEFAULT FALSE; explain that an explicitly supplied NULL is still rejected.",
+            "Show CREATE TABLE syntax and note that exact Boolean and identity syntax varies by DBMS."
+          ],
+          "rem": [
+            "Do not treat DEFAULT as a NOT NULL constraint.",
+            "Explain each constraint by naming the invalid state it prevents."
+          ],
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Choose CourseId as the row identifier and declare it PRIMARY KEY.",
+            "Declare CourseCode NOT NULL UNIQUE so every course has a present, distinct code.",
+            "Declare Title NOT NULL because the business rule requires a title.",
+            "Declare Fee DECIMAL with NOT NULL and CHECK (Fee >= 0); CHECK alone may accept UNKNOWN when Fee is NULL.",
+            "Declare IsPublished NOT NULL DEFAULT FALSE; explain that an explicitly supplied NULL is still rejected.",
+            "Show CREATE TABLE syntax and note that exact Boolean and identity syntax varies by DBMS."
+          ],
+          "remediation": [
+            "Do not treat DEFAULT as a NOT NULL constraint.",
+            "Explain each constraint by naming the invalid state it prevents."
+          ]
+        },
+        {
+          "id": "dbms-u07-q02",
+          "origin": "curriculum-practice",
+          "topic": "Composite foreign keys and referential integrity",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "REGISTRATION has columns (LearnerId, CourseId, Term). The parent offering is identified by the composite key (CourseId, Term). Explain and write the foreign-key relationship, then predict what happens if a registration references an offering that does not exist.",
+          "answerSummary": "The child must reference the complete composite candidate key; a partial match on CourseId alone is insufficient.",
+          "steps": [
+            "Declare the parent OFFERING key as PRIMARY KEY (CourseId, Term) or an eligible UNIQUE key.",
+            "Declare both child columns with compatible data types and domains.",
+            "Add FOREIGN KEY (CourseId, Term) REFERENCES OFFERING (CourseId, Term).",
+            "A child pair such as (20, '2026-T1') succeeds only if that exact parent pair exists.",
+            "A matching CourseId with a different Term does not satisfy the composite reference.",
+            "If no parent pair exists, the insert or update is rejected unless a specifically permitted NULL configuration applies."
+          ],
+          "rem": [
+            "A composite foreign key is checked as a tuple, not as independent unrelated references.",
+            "State the nullability and referential-action assumptions when predicting an edge case."
+          ],
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Declare the parent OFFERING key as PRIMARY KEY (CourseId, Term) or an eligible UNIQUE key.",
+            "Declare both child columns with compatible data types and domains.",
+            "Add FOREIGN KEY (CourseId, Term) REFERENCES OFFERING (CourseId, Term).",
+            "A child pair such as (20, '2026-T1') succeeds only if that exact parent pair exists.",
+            "A matching CourseId with a different Term does not satisfy the composite reference.",
+            "If no parent pair exists, the insert or update is rejected unless a specifically permitted NULL configuration applies."
+          ],
+          "remediation": [
+            "A composite foreign key is checked as a tuple, not as independent unrelated references.",
+            "State the nullability and referential-action assumptions when predicting an edge case."
+          ]
+        },
+        {
+          "id": "dbms-u07-q03",
+          "origin": "curriculum-practice",
+          "topic": "Safe schema migration",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A live CUSTOMER table contains millions of rows. A new RegionCode column must eventually be mandatory and populated for every customer. Propose a safe staged migration and explain why adding NOT NULL immediately may be unsafe.",
+          "answerSummary": "Add the column in a compatible nullable or defaulted stage, deploy writers, backfill in controlled batches, validate completeness, then enforce NOT NULL and remove transitional behaviour.",
+          "steps": [
+            "Check table size, lock behaviour, default-expression cost and the target DBMS version before choosing DDL.",
+            "Add RegionCode in a backward-compatible stage, usually nullable or with a safe constant/default where appropriate.",
+            "Deploy application code that writes RegionCode for new or changed customers.",
+            "Backfill existing rows in bounded batches using a deterministic mapping and record progress.",
+            "Validate that no row remains NULL and that every value satisfies the domain rule.",
+            "Add NOT NULL only after validation, then remove temporary compatibility logic when all readers and writers are upgraded."
+          ],
+          "rem": [
+            "Do not assume ALTER TABLE has identical locking or transactional behaviour across engines.",
+            "A default cannot invent a correct business region; define a valid backfill mapping first."
+          ],
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Check table size, lock behaviour, default-expression cost and the target DBMS version before choosing DDL.",
+            "Add RegionCode in a backward-compatible stage, usually nullable or with a safe constant/default where appropriate.",
+            "Deploy application code that writes RegionCode for new or changed customers.",
+            "Backfill existing rows in bounded batches using a deterministic mapping and record progress.",
+            "Validate that no row remains NULL and that every value satisfies the domain rule.",
+            "Add NOT NULL only after validation, then remove temporary compatibility logic when all readers and writers are upgraded."
+          ],
+          "remediation": [
+            "Do not assume ALTER TABLE has identical locking or transactional behaviour across engines.",
+            "A default cannot invent a correct business region; define a valid backfill mapping first."
+          ]
+        },
+        {
+          "id": "dbms-u07-q04",
+          "origin": "curriculum-practice",
+          "topic": "DML predicates and affected rows",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "EMPLOYEE contains (Id, DepartmentId, Active, Salary). Write an UPDATE that increases salary by 5% only for active employees in department 10. Explain how to preview the target set and verify the result.",
+          "answerSummary": "Use both predicates in WHERE, preview the same predicate with SELECT, execute in an appropriate transaction and verify affected rows and resulting values.",
+          "steps": [
+            "Write WHERE DepartmentId = 10 AND Active = TRUE so both conditions must hold.",
+            "Use UPDATE EMPLOYEE SET Salary = Salary * 1.05 with that complete predicate.",
+            "Before mutation, SELECT Id, Salary using the identical WHERE clause and inspect the candidate rows.",
+            "For a high-impact operation, use a transaction and appropriate isolation/locking supported by the DBMS.",
+            "Check the affected-row count and query the resulting salaries before committing if the workflow requires validation.",
+            "Recognize that concurrent changes can make a prior preview differ from the rows later updated."
+          ],
+          "rem": [
+            "A missing WHERE clause targets every row.",
+            "A preview SELECT alone does not freeze the target set against concurrent transactions."
+          ],
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Write WHERE DepartmentId = 10 AND Active = TRUE so both conditions must hold.",
+            "Use UPDATE EMPLOYEE SET Salary = Salary * 1.05 with that complete predicate.",
+            "Before mutation, SELECT Id, Salary using the identical WHERE clause and inspect the candidate rows.",
+            "For a high-impact operation, use a transaction and appropriate isolation/locking supported by the DBMS.",
+            "Check the affected-row count and query the resulting salaries before committing if the workflow requires validation.",
+            "Recognize that concurrent changes can make a prior preview differ from the rows later updated."
+          ],
+          "remediation": [
+            "A missing WHERE clause targets every row.",
+            "A preview SELECT alone does not freeze the target set against concurrent transactions."
+          ]
+        },
+        {
+          "id": "dbms-u07-q05",
+          "origin": "curriculum-practice",
+          "topic": "NULL and three-valued query logic",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A table T has values (5), (NULL), (10). For each row, evaluate X = 5, X <> 5, X IS NULL and NOT (X = 5). State which rows survive WHERE X <> 5.",
+          "answerSummary": "For NULL, equality and inequality comparisons are UNKNOWN; IS NULL is TRUE. WHERE retains only TRUE, so X <> 5 returns only 10.",
+          "steps": [
+            "For X=5, X=5 is TRUE and X<>5 is FALSE.",
+            "For X=NULL, both X=5 and X<>5 evaluate to UNKNOWN.",
+            "For X=10, X=5 is FALSE and X<>5 is TRUE.",
+            "IS NULL is FALSE for 5 and 10, and TRUE for NULL.",
+            "NOT UNKNOWN remains UNKNOWN; NOT does not turn a missing comparison into TRUE.",
+            "WHERE X<>5 retains only the row with 10 because FALSE and UNKNOWN are filtered out."
+          ],
+          "rem": [
+            "Do not replace NULL with zero unless the domain explicitly defines that meaning.",
+            "Use IS NULL and IS NOT NULL for null tests."
+          ],
+          "sourceRefs": [],
+          "solutionSteps": [
+            "For X=5, X=5 is TRUE and X<>5 is FALSE.",
+            "For X=NULL, both X=5 and X<>5 evaluate to UNKNOWN.",
+            "For X=10, X=5 is FALSE and X<>5 is TRUE.",
+            "IS NULL is FALSE for 5 and 10, and TRUE for NULL.",
+            "NOT UNKNOWN remains UNKNOWN; NOT does not turn a missing comparison into TRUE.",
+            "WHERE X<>5 retains only the row with 10 because FALSE and UNKNOWN are filtered out."
+          ],
+          "remediation": [
+            "Do not replace NULL with zero unless the domain explicitly defines that meaning.",
+            "Use IS NULL and IS NOT NULL for null tests."
+          ]
+        },
+        {
+          "id": "dbms-u07-q06",
+          "origin": "curriculum-practice",
+          "topic": "Least-privilege DCL design",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A reporting service needs to read course title and publication status but must not read fees or learner details. Propose a role/view/grant design and explain why granting ALL PRIVILEGES on the schema is excessive.",
+          "answerSummary": "Expose only approved columns through a reporting view, grant SELECT on that view to a dedicated reporting role, and assign the service identity only that role.",
+          "steps": [
+            "Create or identify a view that exposes only CourseTitle and IsPublished from approved published courses.",
+            "Create a dedicated role such as report_reader rather than using a shared administrator identity.",
+            "Grant SELECT on the view to report_reader.",
+            "Grant the reporting service identity membership in that role using the target DBMS's role syntax.",
+            "Do not grant access to Fee, Learner or unrelated schema objects.",
+            "Test that the allowed query succeeds and direct reads of restricted objects fail; inspect inherited grants as well."
+          ],
+          "rem": [
+            "Authentication proves identity; it does not grant object privileges.",
+            "A direct revoke may not remove access inherited from another role."
+          ],
+          "sourceRefs": [],
+          "solutionSteps": [
+            "Create or identify a view that exposes only CourseTitle and IsPublished from approved published courses.",
+            "Create a dedicated role such as report_reader rather than using a shared administrator identity.",
+            "Grant SELECT on the view to report_reader.",
+            "Grant the reporting service identity membership in that role using the target DBMS's role syntax.",
+            "Do not grant access to Fee, Learner or unrelated schema objects.",
+            "Test that the allowed query succeeds and direct reads of restricted objects fail; inspect inherited grants as well."
+          ],
+          "remediation": [
+            "Authentication proves identity; it does not grant object privileges.",
+            "A direct revoke may not remove access inherited from another role."
+          ]
+        },
+        {
+          "id": "dbms-u07-q07",
+          "origin": "curriculum-practice",
+          "topic": "Aggregate NULL semantics",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "BONUS contains the values 100, NULL, 300, NULL. Calculate COUNT(*), COUNT(BONUS), SUM(BONUS) and AVG(BONUS). Explain why AVG is not divided by four.",
+          "answerSummary": "COUNT(*)=4, COUNT(BONUS)=2, SUM=400 and AVG=200 because NULL inputs are ignored by these aggregates except COUNT(*).",
+          "steps": [
+            "There are four rows, so COUNT(*) returns 4.",
+            "Only 100 and 300 are non-NULL, so COUNT(BONUS) returns 2.",
+            "SUM(BONUS) adds non-NULL inputs: 100 + 300 = 400.",
+            "AVG(BONUS) divides the sum by the count of non-NULL inputs: 400 / 2 = 200.",
+            "NULL is not treated as zero; if the business rule means missing bonus equals zero, model or transform that meaning explicitly.",
+            "If every BONUS value were NULL, COUNT(BONUS) would be zero while SUM and AVG would return NULL."
+          ],
+          "rem": [
+            "Distinguish row count from non-NULL expression count.",
+            "Do not silently convert unknown values to zero."
+          ],
+          "sourceRefs": [],
+          "solutionSteps": [
+            "There are four rows, so COUNT(*) returns 4.",
+            "Only 100 and 300 are non-NULL, so COUNT(BONUS) returns 2.",
+            "SUM(BONUS) adds non-NULL inputs: 100 + 300 = 400.",
+            "AVG(BONUS) divides the sum by the count of non-NULL inputs: 400 / 2 = 200.",
+            "NULL is not treated as zero; if the business rule means missing bonus equals zero, model or transform that meaning explicitly.",
+            "If every BONUS value were NULL, COUNT(BONUS) would be zero while SUM and AVG would return NULL."
+          ],
+          "remediation": [
+            "Distinguish row count from non-NULL expression count.",
+            "Do not silently convert unknown values to zero."
+          ]
+        },
+        {
+          "id": "dbms-u07-q08",
+          "origin": "curriculum-practice",
+          "topic": "WHERE, GROUP BY and HAVING",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "EMPLOYEE rows are (10,50000), (10,70000), (20,80000), (20,90000), (30,40000), where each pair is (DepartmentId, Salary). Write a query for departments with at least two employees earning 60000 or more, and show the resulting group calculation.",
+          "answerSummary": "Filter rows with WHERE Salary >= 60000, group by DepartmentId and retain groups with HAVING COUNT(*) >= 2. Only department 20 remains, with count 2 and average 85000.",
+          "steps": [
+            "WHERE Salary >= 60000 removes department 10's 50000 row and department 30's 40000 row.",
+            "Department 10 has one remaining row with salary 70000.",
+            "Department 20 has two remaining rows with salaries 80000 and 90000.",
+            "GROUP BY DepartmentId forms one group for each department with qualifying rows.",
+            "HAVING COUNT(*) >= 2 removes department 10 and retains department 20.",
+            "For department 20, SUM is 170000 and AVG is 170000 / 2 = 85000.",
+            "Use WHERE for the row predicate and HAVING for the aggregate group predicate."
+          ],
+          "rem": [
+            "Do not put COUNT(*) >= 2 in WHERE at the same query level.",
+            "Add ORDER BY only if a guaranteed output order is required."
+          ],
+          "sourceRefs": [],
+          "solutionSteps": [
+            "WHERE Salary >= 60000 removes department 10's 50000 row and department 30's 40000 row.",
+            "Department 10 has one remaining row with salary 70000.",
+            "Department 20 has two remaining rows with salaries 80000 and 90000.",
+            "GROUP BY DepartmentId forms one group for each department with qualifying rows.",
+            "HAVING COUNT(*) >= 2 removes department 10 and retains department 20.",
+            "For department 20, SUM is 170000 and AVG is 170000 / 2 = 85000.",
+            "Use WHERE for the row predicate and HAVING for the aggregate group predicate."
+          ],
+          "remediation": [
+            "Do not put COUNT(*) >= 2 in WHERE at the same query level.",
+            "Add ORDER BY only if a guaranteed output order is required."
           ]
         }
       ]
