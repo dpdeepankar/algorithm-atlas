@@ -38,7 +38,7 @@ describe("DBMS full practice paper 3", () => {
 
   it("includes the core syllabus domains across compulsory and optional questions", () => {
     const topics = paper.sections.flatMap((section) => section.parts.map((part) => part.topic.toLowerCase())).join(" ");
-    for (const term of ["three-schema", "relational", "er modelling", "normalisation", "sql", "serializability", "recovery", "distributed databases"]) {
+    for (const term of ["database architecture", "relational algebra", "er cardinality", "normalisation", "sql", "serializability", "recovery", "distributed replication"]) {
       expect(topics).toContain(term);
     }
   });
