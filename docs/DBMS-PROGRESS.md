@@ -230,4 +230,4 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Historical DBMS regression tests were updated to expect 15 registered modules and 71 published lessons; Unit 14 test also updated. This avoids stale fixed-count assertions after adding Unit 15.
 - Implementation record: `docs/DBMS-UNIT-15-IMPLEMENTATION.md`.
 - Latest observed branch comparison: branch is ahead of main and zero commits behind; changed files are DBMS Unit 15 lessons, manifest, question bank, tests and progress/implementation docs only.
-- Exact latest head SHA and workflow run must be fetched after PR creation. No CI pass is claimed yet.
+- PR #158 opened against main. Exact current PR head at the last live check: `4581133278d38909588df21edc114018ca17ae7d`. No pull_request or push workflow run was returned for that SHA; no CI pass is claimed and merge is on hold.
