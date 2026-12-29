@@ -15,6 +15,7 @@ type Question = {
 
 type Props = {
   unit: number;
+  scopeLabel?: string;
   title: string;
   durationMinutes: number;
   maxMarks: number;
@@ -27,7 +28,7 @@ function formatTime(seconds: number) {
   return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
 }
 
-export function DbmsUnitAssessment({ unit, title, durationMinutes, maxMarks, questions }: Props) {
+export function DbmsUnitAssessment({ unit, title, durationMinutes, maxMarks, questions, scopeLabel = "Unit" }: Props) {
   const [attempt, setAttempt] = useState({
     remainingSeconds: durationMinutes * 60,
     answers: {} as Record<string, string>,
@@ -52,7 +53,7 @@ export function DbmsUnitAssessment({ unit, title, durationMinutes, maxMarks, que
     <section className="dbms-assessment" aria-labelledby="assessment-title">
       <div className="dbms-assessment-toolbar">
         <div>
-          <span className="dbms-assessment-eyebrow">Unit {String(unit).padStart(2, "0")} · Timed practice</span>
+          <span className="dbms-assessment-eyebrow">{scopeLabel} {String(unit).padStart(2, "0")} · Timed practice</span>
           <h2 id="assessment-title">{title}</h2>
           <p>{questions.length} questions · {maxMarks} marks · {durationMinutes} minutes</p>
         </div>
