@@ -11,11 +11,11 @@ Unit 15 covers NoSQL database models through four lessons (sequences 68–71):
 
 ## Practice and provenance
 
-Eight original curriculum-practice questions cover family selection, compare-and-set/lost updates, embedding versus referencing, partition-size calculation, compound-index design, schema migration, TTL/security and workload-led hybrid selection. Every question has worked steps and remediation, uses origin `curriculum-practice`, and has an empty `sourceRefs` array. No unsupported PYQ provenance is claimed.
+Eight original curriculum-practice questions remain distinct. Two paraphrased, independently solved current-code MCS-207-derived exercises are added from December 2025 Q1(h) (document database features) and Q5(c) (graph databases). Each records source ID, paper code, session, exact question part, printed source marks, programme context and official PDF URL. The paper header identifies PGDCA-NEW; this is not represented as a BCA_NEW examination sitting. Source marks are provenance only. Unit 15 now has ten questions: eight original and two sourced.
 
 ## Validation
 
-Dedicated Vitest coverage checks the four lesson records, sequence/prerequisite chain, published inventory, required NoSQL concepts, worked examples, eight-question solution structure and learner-facing neutrality. Historical course-wide inventory assertions are updated to 15 modules and 71 published lessons. Exact-head CI must pass lint, typecheck, unit tests, production build and Playwright E2E before merge.
+Dedicated Vitest coverage checks the four lesson records, sequence/prerequisite chain, published inventory, required NoSQL concepts, worked examples, question completeness and learner-facing neutrality. Course-wide Playwright inventory assertions are updated to 16 modules, 77 published lessons, 158 questions and 30 current-code-derived exercises. Exact-head CI must pass lint, typecheck, unit tests, production build and Playwright E2E before merge.
 
 ## Boundaries
 

@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed. Unit 3 now includes three paraphrased current-code MCS-207-derived exercises from June 2024, December 2024 and June 2025. Each retains exact paper ID, question/part, printed source marks, programme context and official PDF URL; scenarios are changed and worked solutions are authored independently. These are same-code past-paper-derived practice, not claims that the papers were BCA_NEW sittings. Unit 5 retains eight original curriculum-practice questions and adds five paraphrased, independently solved current-code MCS-207-derived normalization exercises from June 2024, June 2025, December 2025 and June 2026. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL. Source marks are provenance, not a claim of identical marking. Unit 5 now contains 13 questions: eight original and five current-code-derived. Unit 7 retains eight original curriculum-practice items and adds four paraphrased, independently solved current-code MCS-207-derived SQL exercises from December 2024, June 2025 and December 2025. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only. Unit 11 retains eight original curriculum-practice questions and adds three paraphrased, independently solved current-code MCS-207-derived exercises from June 2026 Q4(b), Q5(b) and Q5(c), covering log-based recovery, checkpoints, and database security/integrity. Each sourced item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only. Unit 14 retains eight original curriculum-practice questions and adds five paraphrased, independently solved current-code MCS-207-derived exercises from December 2024 Q5(b) and Q5(d), June 2025 Q5(c) and Q5(d), and June 2026 Q5(d). Coverage includes warehouse characteristics, KDD/data mining, dimensional schema choice, supervised classification and warehouse lifecycle. Each item preserves exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only. Same-code PGDCA-NEW/MSCDSA papers are not represented as BCA_NEW examination sittings.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed. Unit 3 now includes three paraphrased current-code MCS-207-derived exercises from June 2024, December 2024 and June 2025. Each retains exact paper ID, question/part, printed source marks, programme context and official PDF URL; scenarios are changed and worked solutions are authored independently. These are same-code past-paper-derived practice, not claims that the papers were BCA_NEW sittings. Unit 5 retains eight original curriculum-practice questions and adds five paraphrased, independently solved current-code MCS-207-derived normalization exercises from June 2024, June 2025, December 2025 and June 2026. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL. Source marks are provenance, not a claim of identical marking. Unit 5 now contains 13 questions: eight original and five current-code-derived. Unit 7 retains eight original curriculum-practice items and adds four paraphrased, independently solved current-code MCS-207-derived SQL exercises from December 2024, June 2025 and December 2025. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only. Unit 11 retains eight original curriculum-practice questions and adds three paraphrased, independently solved current-code MCS-207-derived exercises from June 2026 Q4(b), Q5(b) and Q5(c), covering log-based recovery, checkpoints, and database security/integrity. Each sourced item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only. Unit 14 retains eight original curriculum-practice questions and adds five paraphrased, independently solved current-code MCS-207-derived exercises from December 2024 Q5(b) and Q5(d), June 2025 Q5(c) and Q5(d), and June 2026 Q5(d). Coverage includes warehouse characteristics, KDD/data mining, dimensional schema choice, supervised classification and warehouse lifecycle. Each item preserves exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only. Same-code PGDCA-NEW/MSCDSA papers are not represented as BCA_NEW examination sittings. Unit 15 retains eight original curriculum-practice questions and adds two paraphrased, independently solved current-code MCS-207-derived exercises from December 2025 Q1(h) (document database features) and Q5(c) (graph databases). Each item preserves the exact source ID, paper code, session, programme context, question part, printed source marks and official PDF URL. Source marks are provenance only; the PGDCA-NEW paper is not represented as a BCA_NEW examination sitting.",
   "units": [
     {
       "unit": 1,
@@ -3774,6 +3774,72 @@
             "A multi-database design requires explicit consistency and recovery ownership across boundaries."
           ],
           "sourceRefs": []
+        },
+        {
+          "id": "dbms-u15-pyq-2025-dec-q1h",
+          "origin": "current-pyq-derived",
+          "topic": "Document database features and flexible data modelling",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A customer-profile application stores nested preferences, contact details and a variable set of interests. Explain the main features of a document database and why this model may suit the application. Include one limitation that must be addressed.",
+          "answerSummary": "A document database stores semi-structured records as self-contained documents, often with nested objects and arrays, flexible schema evolution, and indexes on selected fields. It suits aggregate-oriented profile reads, but flexible structure still requires validation, indexing discipline and control of document growth.",
+          "solutionSteps": [
+            "A document database stores records as documents, commonly using JSON-like or BSON-like structures with fields, nested objects and arrays.",
+            "A profile can keep related preferences and interests together in one aggregate, reducing the need for joins on common profile reads.",
+            "Documents in one collection can evolve without every record having an identical physical shape, which helps accommodate optional or changing attributes.",
+            "Applications can validate document shapes using schema rules and explicit version fields; schema flexibility does not mean absence of data governance.",
+            "Indexes on frequently queried fields support retrieval, but each index consumes storage and adds write-maintenance cost.",
+            "Embedding is suitable for bounded data commonly read and updated with the profile; independently growing or shared entities may be referenced instead.",
+            "The design must control maximum document size, update contention, index selectivity and migration of older document versions."
+          ],
+          "remediation": [
+            "Explain documents and nested fields rather than saying only that the schema is flexible.",
+            "Mention at least one operational limitation such as document growth, indexing cost or schema migration."
+          ],
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2025",
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MCS-207.pdf",
+              "questionPart": "Q1(h)",
+              "sourceMarks": 5
+            }
+          ]
+        },
+        {
+          "id": "dbms-u15-pyq-2025-dec-q5c",
+          "origin": "current-pyq-derived",
+          "topic": "Graph databases and relationship-centric queries",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A fraud investigation system must explore chains of ownership and transfers across people, companies and accounts. Explain how a graph database represents this information and why graph traversal may be preferable to repeated relational joins. State one limitation.",
+          "answerSummary": "A graph database represents entities as nodes and relationships as typed edges, optionally with properties on both. Traversal follows connected relationships directly and can suit multi-hop relationship queries, but high-degree nodes, broad traversals and workload-specific consistency/indexing requirements need control.",
+          "solutionSteps": [
+            "Represent people, companies and accounts as nodes with labels and identifying properties.",
+            "Represent ownership, control or transfer relationships as directed or undirected edges with relationship types and relevant properties such as date or amount.",
+            "Use graph traversal to follow connected edges, for example person → company → account → transfer, while applying predicates and depth limits.",
+            "A graph model makes relationship paths explicit and can avoid repeatedly expressing multi-hop connectivity through several relational joins.",
+            "Choose traversal direction, starting-node indexes and bounded path rules from the actual investigation queries.",
+            "Control supernodes and high-degree relationships because broad traversals can expand rapidly and consume substantial memory or time.",
+            "Use relational tables where joins, tabular reporting or strict multi-row constraints dominate; graph storage is not automatically superior for every workload."
+          ],
+          "remediation": [
+            "Distinguish nodes (entities) from edges (relationships).",
+            "Explain the access-pattern advantage and one failure or scaling limitation, not merely that graphs connect data."
+          ],
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2025",
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MCS-207.pdf",
+              "questionPart": "Q5(c)",
+              "sourceMarks": 5
+            }
+          ]
         }
       ]
     },

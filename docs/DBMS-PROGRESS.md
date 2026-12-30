@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons, 156 worked questions (128 original plus 28 current-code-derived), assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Solved current-code PYQ conversion for the remaining units and final integration audits are active.
+**Status:** In progress; all 16 units and 77 theory lessons, 158 worked questions (128 original plus 30 current-code-derived), assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Solved current-code PYQ conversion for the remaining units and final integration audits are active.
 
 ## Frozen boundaries
 
@@ -18,7 +18,7 @@
 |---|---:|---:|---|
 | Official units | 16 | 16 published | Complete |
 | Lessons | 77 | 77 published | Complete |
-| Unit-wise questions | At least 128 | 156 published: 128 original curriculum practice plus 28 current-code MCS-207-derived exercises | Minimum count complete; PYQ conversion in progress |
+| Unit-wise questions | At least 128 | 158 published: 128 original curriculum practice plus 30 current-code MCS-207-derived exercises | Minimum count complete; PYQ conversion in progress |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
 | Full timed practice papers | 3 | 3 merged and verified (PRs #163–#165) | Complete |
@@ -648,3 +648,17 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Unit 14 now contains eight original plus five sourced questions (13 total). Course totals become 128 original + 28 current-code-derived = 156.
 - Unit 14 regression tests and course-wide browser E2E assertions are updated to validate the five provenance records and the 156/28 inventory.
 - Branch: feat/dbms-current-pyq-unit14-warehouse-mining, based on verified main SHA e76ce81e8d9a33d2ea7a289ad930261b14e1a68a. Exact-head CI and merge pending.
+
+
+### PR #196 — Unit 14 sourced warehouse/mining practice verified
+- PR #196 merged after exact-head CI run #726 passed lint, typecheck, unit tests, production build and Playwright browser E2E.
+- Exact validated PR head: a47fb73183707ff62d7d3e3f635cd491832ade2d.
+- Squash merge SHA and independently verified main SHA: 53f42524d95f4827dac69d0d8d30733885afc2da.
+- Unit 14 added five sourced items. Inventory before Unit 15: 128 original plus 28 sourced = 156.
+
+### Unit 15 — current-code NoSQL practice batch
+- Added two paraphrased, independently solved exercises from December 2025 MCS-207: Q1(h) document database features and Q5(c) graph databases.
+- Both retain source ID mcs207-2025-dec, exact question part, PGDCA-NEW programme context, source marks and official PDF URL. Source marks are provenance only; the paper is not represented as a BCA_NEW sitting.
+- Unit 15 now contains eight original plus two sourced questions (10 total). Course totals become 128 original + 30 current-code-derived = 158.
+- Updated Unit 15 provenance regression tests, course-wide Playwright inventory assertions, implementation record and progress ledger.
+- Branch: feat/dbms-current-pyq-unit15-nosql, based on verified main SHA 53f42524d95f4827dac69d0d8d30733885afc2da. Exact-head CI and merge pending.
