@@ -32,7 +32,7 @@ describe("DBMS Unit 11 database recovery and security", () => {
   expect(sourced.map(q=>q.id)).toEqual(["dbms-u11-pyq-2026-jun-q4b","dbms-u11-pyq-2026-jun-q5b","dbms-u11-pyq-2026-jun-q5c"]);
   expect(sourced.map(q=>q.sourceRefs[0]?.questionPart)).toEqual(["Q4(b)","Q5(b)","Q5(c)"]);
   expect(sourced.every(q=>q.sourceRefs[0]?.sourceId==="mcs207-2026-jun" && q.sourceRefs[0]?.officialUrl==="https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf")).toBe(true);
-  expect(new Set(unit?.questions.map(q=>q.id)).size).toBe(8);
+  expect(new Set(unit?.questions.map(q=>q.id)).size).toBe(11);
   for(const q of unit?.questions??[]){
    expect(["curriculum-practice","current-pyq-derived"]).toContain(q.origin);
    if(q.origin==="curriculum-practice") expect(q.sourceRefs).toHaveLength(0);
