@@ -504,3 +504,12 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - December 2019 has seven Q1 parts (40 marks total), followed by four 20-mark optional questions. The index preserves nested bank ER tasks, SQL clauses, recovery subparts and the source's marks.
 - This remains documentation-only legacy MCS-023 evidence, not current-code MCS-207 evidence. Learner-facing PYQ-derived practice and worked solutions remain separate pending work.
 - New branch: `feat/dbms-legacy-pyq-2019-dec-full-index`. Only the DBMS legacy PYQ index and progress ledger are intended to change. Exact-head CI and merge remain pending. DSA and Statistical Techniques remain frozen and untouched.
+
+
+### Legacy predecessor PYQ audit — December 2019 merged; June 2018 complete-paper index in progress
+- PR #181 merged after exact-head pull_request CI run #700 succeeded. Exact validated head: f9ca3ffa57a1d80b8f7adaa66960bf9a7b0f7d9e. Squash merge SHA and independently verified main SHA: 007a254da1cf284bd5888677ea48d607b668c16c. No post-merge push CI is expected.
+- PR #181 indexed all Q1–Q5 parts for predecessor source `mcs023-2019-dec`, preserving source question labels, marks, grouped tasks and official URL.
+- Next bounded milestone indexes all Q1–Q5 parts of June 2018 predecessor source `mcs023-2018-jun`. The official four-page PDF was opened and all pages inspected: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20june%202018/SOCIS/PGDCA.ADCA.MCA/MCS-023.PDF
+- June 2018 includes eight five-mark compulsory Q1 parts; ANSI-SPARC architecture, supplier normalisation, ER modelling, serializability, WAL, wait-for graphs, 2PL/2PC, deadlock prevention, optimistic scheduling and five optional short notes. The index preserves nested marks and the four-of-five Q5 instruction.
+- This is documentation-only legacy MCS-023 evidence, not current-code MCS-207 evidence. Learner-facing PYQ-derived practice and worked solutions remain separate pending work.
+- New branch: `feat/dbms-legacy-pyq-2018-jun-full-index`. Only the DBMS legacy PYQ index and progress ledger are intended to change. Exact-head CI and merge remain pending. DSA and Statistical Techniques remain frozen and untouched.
