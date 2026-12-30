@@ -486,3 +486,12 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - The paper includes relational algebra, entity types, FD verification, lost-update schedule analysis, distributed databases, recovery, keys, checkpoints, normalisation, deadlock protocols, 2PL/2PC, indexing, fragmentation and SQL.
 - This is documentation-only predecessor evidence. Learner-facing PYQ conversion and worked solutions remain separate pending work. Current-code MCS-207 stays distinct.
 - DSA and Statistical Techniques remain frozen and untouched.
+
+
+### Legacy predecessor PYQ audit — December 2020 merged; June 2019 complete-paper index in progress
+- PR #179 merged after exact-head pull_request CI run #698 (52700576366) completed successfully. Exact validated head: 47ba797fee6e25b1835f5c57a8764298eb17a6c1. Squash merge SHA and independently verified main SHA: 68c1180966ed24a86f3cdfbd8911f37b4ba8adcd. No post-merge push workflow run was returned.
+- PR #179 indexed all Q1–Q5 parts for predecessor source mcs023-2020-dec. It preserves the December 2020 archive session and February 2021 printed examination date, including the schedule-diagram-derived lost-update classification. Index and progress ledger were the only changed files.
+- Next bounded milestone indexes all Q1–Q5 parts of June 2019 predecessor source mcs023-2019-jun. The official six-page PDF was opened and all six pages inspected: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202019/SOCIS/PGDCA.ADCA.MCA/MCS-023.PDF
+- June 2019 contains the employee/project normalization and FD problem, serializability, SQL, wound-wait, B-tree indexing, authorization, ER mapping, 2PL, views, dependency preservation, log recovery, replication, concurrency anomalies, BCNF/3NF, fragmentation, optimistic concurrency control and checkpoints. Exact question labels and marks are retained in the index.
+- This is documentation-only predecessor evidence; it does not create learner-facing PYQ exercises or claim solved-problem coverage. Current-code MCS-207 remains separate from predecessor MCS-023.
+- DSA and Statistical Techniques remain frozen and untouched.
