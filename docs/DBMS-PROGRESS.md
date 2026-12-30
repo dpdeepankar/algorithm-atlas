@@ -696,8 +696,9 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Confirmed the landing page, question bank, practical companion and revision guide derive their content from the current DBMS manifest and content JSON rather than hard-coded lesson/question totals.
 - Confirmed the practical companion renders ten ordered PostgreSQL 16 sessions. Its dedicated Vitest test validates session uniqueness, instructional fields and coverage; the PostgreSQL 16 service workflow executes all ten sessions' setup and solution SQL with runtime assertions.
 - Confirmed the revision guide renders 16 ordered units and 59 reference entries; dedicated Vitest and Playwright tests cover unit completeness, key revision content, exam method and 390px overflow.
-- Existing Playwright coverage includes 16 unit assessments, four block assessments, all three full-length practice papers, question-bank provenance and mobile overflow checks. A landing-page companion-link integration assertion is being added in the current audit PR.
-- Remaining gate: exact-head CI for the route/link regression and final progress-ledger correction. Do not call the course closed until that CI passes.
+- Existing Playwright coverage includes 16 unit assessments, four block assessments, all three full-length practice papers, question-bank provenance and mobile overflow checks. The landing-page companion-link test in `.github/e2e/dbms-accessibility-responsive.spec.cjs` verifies all six companion destinations and opens each destination to confirm HTTP 200, a visible main landmark and a visible H1.
+- PR #202 exact-head CI run #736 passed the complete browser E2E suite, including all 77 published lesson routes, all seven DBMS companion routes at 390px, and the landing-page companion-link destination test. The old statement that this link assertion was still being added is stale and superseded.
+- Remaining gate: finish the lesson-by-lesson technical/depth audit, independent worked-answer correctness audit, full assessment and paper marking review, and current-head PostgreSQL 16 execution. Do not call the course closed until each gate has evidence.
 
 
 ### PR #202 — all lesson routes and responsive smoke audit merged
@@ -751,3 +752,12 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Lab 10's transfer function now explicitly rejects NULL amount and account identifiers before acquiring locks or changing balances.
 - Added unit regression assertions and a PostgreSQL 16 integration assertion. The integration fixture expects a zero-inclusive average of 300 after the earlier trigger changes one student's payment from paid to refunded, and exactly one student above that average.
 - The PostgreSQL 16 practical workflow executed all ten sessions' setup and solution SQL successfully and passed the outcome assertions on the preceding branch head. The updated head must pass again before merge.
+
+
+### Live reconciliation — final audit baseline after PRs #219–#221
+- PR #219 (foundational relational and ER invariants) passed exact-head CI run #762 and was squash-merged. Verified merge SHA: `9d49321698e8b3195be02961ec096d16745e0ce6`.
+- PR #220 (procedural SQL, object database and distributed-model invariants) passed corrected exact-head CI run #767 and was squash-merged. Verified merge SHA: `8e7ae88c1de65397351f98210bef73a697fed5a6`.
+- PR #221 (multi-domain homepage) passed exact-head CI run #770 on head `db1dab83ed6a2fc233a1ae1ee6eb413b3d451a41` and was squash-merged. Verified merge SHA and current main SHA at this reconciliation: `2adfadacc769114b16d26570b5c81c71047f1872`. This is a platform integration change, not a DBMS curriculum milestone.
+- Live structural reconciliation on main: 16 modules; 77 published lessons with unique contiguous sequences 1–77; 162 unique question IDs; 34 current-code-derived items with all required source metadata fields; 16 unit assessments with four unique resolvable question IDs each and marks reconciled; four block assessments with eight unique resolvable question IDs each and marks reconciled; ten practical sessions with all required instructional fields; and 16 revision units with 59 reference entries and eight exam-method steps.
+- The above is an inventory/structural audit only. It does not certify the correctness of all 162 worked answers, the depth and accuracy of all 77 lessons, every assessment mark scheme, every practice-paper solution, or a current-head PostgreSQL execution.
+- Next bounded work: conduct independent lesson and answer audits by unit, record each audited unit and each confirmed correction, and add regression coverage for every confirmed defect. Keep DSA and Statistical Techniques frozen.
