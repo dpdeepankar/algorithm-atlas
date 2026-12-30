@@ -230,11 +230,11 @@ describe("DBMS Unit 1 curriculum", () => {
     }
   });
 
-  it("provides eight complete Unit 5 normalization questions with honest provenance", () => {
+  it("preserves eight original Unit 5 normalization questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 5);
-    expect(unit?.questions).toHaveLength(8);
-    for (const question of unit?.questions ?? []) {
-      expect(question.origin).toBe("curriculum-practice");
+    const original = unit?.questions.filter((question) => question.origin === "curriculum-practice") ?? [];
+    expect(original).toHaveLength(8);
+    for (const question of original) {
       expect(question.sourceRefs).toHaveLength(0);
       expect(question.marks).toBeGreaterThan(0);
       expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
