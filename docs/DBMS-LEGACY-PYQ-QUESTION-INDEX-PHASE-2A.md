@@ -393,3 +393,41 @@ Q1's eight parts retain their five-mark allocations. Q1(a) groups five relationa
 | MCS-023, June 2019 | Q5(c) | 6 | U11 | Explain how checkpoints reduce database recovery work |
 
 Q1(a) preserves the original 6+4+5 mark split; Q1(c) groups two SQL tasks under four marks. Q2(a) contains three relational operations under three marks. The paper's printed page breaks place Q3 and Q4 labels across the same page, but the index follows the original question numbering and marks. Mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2K — December 2019 complete paper index
+
+**Source ID:** `mcs023-2019-dec`  
+**Archive session:** December 2019  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202019/SOCIS/PGDCA%20ADCA%20MCA/MCS-023.PDF  
+**Verification:** Official five-page PDF opened; all five pages inspected, including the printed schedule and the Q1(f–g) labels on page 3. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Question/part labels and printed marks are retained; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, December 2019 | Q1(a) | 6 | U5 | Define 2NF and decompose an employee/project relation using its functional dependencies |
+| MCS-023, December 2019 | Q1(b)(i) | 5 | U3 | Design an ER model for a bank with branches, customers and multiple account categories |
+| MCS-023, December 2019 | Q1(b)(ii) | 5 | U3 | Map the bank ER model to relational tables and show their relationships |
+| MCS-023, December 2019 | Q1(c) | 5 | U2 | Explain entity-integrity and referential-integrity rules with examples |
+| MCS-023, December 2019 | Q1(d) | 5 | U10 | Test a supplied two-transaction schedule for serializability |
+| MCS-023, December 2019 | Q1(e) | 6 | U11 | Explain log-based database recovery using a worked example |
+| MCS-023, December 2019 | Q1(f) | 5 | U4 | Explain hashed file organisation and its advantages and disadvantages |
+| MCS-023, December 2019 | Q1(g) | 3 | U10 | Explain the purpose of the two-phase locking protocol |
+| MCS-023, December 2019 | Q2(a) | 5 | U2 | Explain constraint violations that may arise during insertion |
+| MCS-023, December 2019 | Q2(b) | 5 | U2 | Distinguish keys and superkeys and define primary, candidate and foreign keys |
+| MCS-023, December 2019 | Q2(c) | 6 | U10 | Explain the lost-update anomaly and the transaction property whose violation permits it |
+| MCS-023, December 2019 | Q2(d)(i–ii) | 4 | U7–U8 | Explain GROUP BY and HAVING clauses with examples |
+| MCS-023, December 2019 | Q3(a) | 7 | U10 | Explain binary locking as a concurrency-control mechanism |
+| MCS-023, December 2019 | Q3(b) | 5 | U16 | Explain fragmentation objectives and correctness rules |
+| MCS-023, December 2019 | Q3(c) | 5 | U3 | Explain weak entities, their identifying relationship and constraints |
+| MCS-023, December 2019 | Q3(d) | 3 | U11 | Distinguish data security from data integrity |
+| MCS-023, December 2019 | Q4(a) | 6 | U11 | Compare shadow paging and log-based recovery by implementation effort and overhead |
+| MCS-023, December 2019 | Q4(b) | 5 | U1 | Define a data dictionary and describe its contents |
+| MCS-023, December 2019 | Q4(c) | 5 | U7 | Explain ALTER TABLE and give representative uses |
+| MCS-023, December 2019 | Q4(d) | 4 | U4 | Explain why B+ trees are suitable for index-sequential access compared with B-trees |
+| MCS-023, December 2019 | Q5(a) | 6 | U10 | Define a precedence graph and describe its construction and use |
+| MCS-023, December 2019 | Q5(b)(i) | 4 | U11 | Compare backward recovery with forward recovery |
+| MCS-023, December 2019 | Q5(b)(ii) | 2 | U11 | Explain the recovery-work benefit of checkpoints |
+| MCS-023, December 2019 | Q5(c) | 4 | U4 | Explain inverted-file organisation with an example |
+| MCS-023, December 2019 | Q5(d) | 4 | U11 | Discuss two levels of database security mechanisms |
+
+Q1 retains its seven printed parts and totals 40 marks; Q1(b) preserves its two five-mark subparts. Q2–Q5 each retain their printed 20-mark allocation. Q2(d) groups the two SQL clauses under the source's four-mark part; Q5(b) keeps the distinct four- and two-mark recovery subparts. The printed schedule is indexed as a serializability task without inferring an outcome beyond the paper's prompt. Mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
