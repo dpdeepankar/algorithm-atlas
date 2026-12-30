@@ -66,7 +66,7 @@ describe("DBMS Unit 12 query-cost and rewrite invariants", () => {
     expect(steps).toContain("S.C");
     expect(steps).toContain("R.A");
     expect(steps).toContain("S.D");
-    expect(steps).toMatch(/outer joins/i);
+    expect(item.remediation.join(" ")).toMatch(/outer joins/i);
   });
 
   it("distinguishes virtual views from stored materialized results", () => {
