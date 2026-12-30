@@ -569,3 +569,33 @@ Q1(d) contains two 2.5-mark tasks within the printed five-mark SQL/relational-al
 | MCS-023, December 2017 | Q5(e) | 5 | U16 | Discuss advantages and disadvantages of distributed DBMS |
 
 Q1 contains seven parts totalling 40 marks; Q1(f) preserves its two nested query tasks within five marks. Q2(a) and Q2(b) are ten marks each, with Q2(b) retaining its two decomposition subtopics. Q3(a) preserves the four schedule-analysis prompts within ten marks. Q4 contains four five-mark comparisons. Q5 offers five five-mark short notes, of which four are required. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2P — December 2016 complete paper index
+
+**Source ID:** `mcs023-2016-dec`  
+**Archive session:** December 2016  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202016/SOCIS/PGDCA-ADCA-MCA/MCS-023.PDF  
+**Verification:** Official five-page PDF opened; all five pages inspected, including the printed precedence graph and relation instances. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Question labels, nested tasks and printed marks are retained; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, December 2016 | Q1(a) | 8 | U5 | Compute attribute closures from a functional-dependency set and identify all candidate keys |
+| MCS-023, December 2016 | Q1(b)(i–ii) | 8 | U2–U3 | Justify the existence of a relation key and explain key attributes of weak entities |
+| MCS-023, December 2016 | Q1(c) | 10 | U4 | Compare primary, secondary and clustering indexes, their density and clustering-index implementation |
+| MCS-023, December 2016 | Q1(d)(i–iv) | 10 | U2 | Compute union, difference, intersection and Cartesian product for two supplied relations |
+| MCS-023, December 2016 | Q1(e) | 4 | U16 | Explain data replication and its disadvantages |
+| MCS-023, December 2016 | Q2(a) | 10 | U3 | Design an ER model for a book club with members, orders, books, authors and publishers |
+| MCS-023, December 2016 | Q2(b) | 5 | U5 | Test equivalence of two functional-dependency sets |
+| MCS-023, December 2016 | Q2(c) | 5 | U5 | Identify a candidate key from a relation and its functional dependencies |
+| MCS-023, December 2016 | Q3(a) | 5 | U10 | Determine conflict serializability from the supplied five-transaction precedence graph |
+| MCS-023, December 2016 | Q3(b) | 7 | U10 | Explain wait-die and wound-wait deadlock-prevention protocols |
+| MCS-023, December 2016 | Q3(c) | 8 | U11 | Distinguish deferred-update and immediate-update log-based recovery |
+| MCS-023, December 2016 | Q4(a)(i–v) | 10 | U7–U8 | Write SQL queries for company/location joins, salary filters, address retrieval, comparison with all Oracle salaries and exclusion of Infosys employees |
+| MCS-023, December 2016 | Q4(b)(i–iv) | 10 | U2 | Explain domain, entity, referential-integrity and key constraints |
+| MCS-023, December 2016 | Q5(a) | 5 | U5–U6 | Explain insertion, update and deletion anomalies in a non-normalized relation |
+| MCS-023, December 2016 | Q5(b)(i) | 5 | U16 | Short note on web databases |
+| MCS-023, December 2016 | Q5(b)(ii) | 5 | U16 | Short note on distributed databases |
+| MCS-023, December 2016 | Q5(b)(iii) | 5 | U11 | Short note on shadow paging |
+
+Q1 retains its 8+8+10+10+4 allocation; Q1(b) contains two four-mark justifications and Q1(d) four relational operations under ten marks. Q2 preserves its 10+5+5 structure. Q3 retains the 5+7+8 allocation; the supplied precedence graph has five transaction nodes and is indexed as a graph-analysis task without pre-judging the candidate's result. Q4 preserves five SQL tasks and four constraint categories within separate ten-mark parent parts. Q5(b) explicitly offers three five-mark notes (3×5=15), all indexed. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
