@@ -708,3 +708,10 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - PR #202 squash-merged; merge SHA and independently verified `main` SHA: `a57b4ecf782ad46620ccfed4572e455570d435ee`.
 - No post-merge push workflow run was returned for the merge SHA. The route checks are targeted smoke coverage, not full WCAG conformance or assistive-technology certification.
 - Remaining work: verify landing-page companion-link destinations and complete lesson-by-lesson teaching depth, technical accuracy, worked-solution, assessment-marking and SQL reproducibility audits. Do not close the course based on inventory or route smoke tests alone.
+
+
+### Unit 2 — exam-answer guidance strengthened
+- Reviewed all six Unit 2 lessons and expanded their existing exam-answer structures rather than duplicating sections.
+- Guidance now explicitly covers constraint classification and SQL NULL/UNKNOWN; relational set semantics versus SQL behaviour; intermediate relational-algebra results and division; compatibility/product calculations; closure/minimality reasoning; and translation of English quantifiers into algebra.
+- This is a focused teaching-quality slice. It does not certify the unit's full pedagogical, PYQ-provenance or assessment quality.
+- Branch: `audit/dbms-unit02-exam-answer-structure`. Exact-head CI and merge remain pending.

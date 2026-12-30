@@ -99,7 +99,8 @@ Set operations require compatible relation schemas. SQL may require explicit cas
 
 ## Exam answer structure
 
-State compatibility, compute the tuples, and report degree/cardinality. For a product, show the pairings. For difference, state which operand supplies the retained tuples.
+For union, intersection or difference, first verify union compatibility: equal degree and compatible corresponding domains. State whether the operation is commutative and show the resulting tuples. For Cartesian product, calculate degree by adding input degrees and cardinality by multiplying input cardinalities, then show the row pairings or a clearly labelled sample. When translating to SQL, distinguish UNION from UNION ALL. Explain why a missing join predicate can cause an unintended product and a large intermediate result.
+
 
 ## Independent practice with worked answers
 

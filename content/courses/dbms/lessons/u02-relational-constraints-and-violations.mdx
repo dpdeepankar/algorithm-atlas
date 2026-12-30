@@ -113,7 +113,8 @@ Exact timing of constraint checks and NULL behaviour for UNIQUE constraints can 
 
 ## Exam answer structure
 
-Classify each constraint, state the invariant, show the offending value or reference, then describe the expected DBMS response. Include a parent-child example for referential integrity.
+For a constraints scenario, classify each invalid value or operation separately as a domain, key, entity-integrity or referential-integrity violation. State the invariant, identify the exact offending value/reference, and explain whether the DBMS rejects the operation or applies a declared referential action. For NULL cases, distinguish NOT NULL from CHECK and explain SQL UNKNOWN. For a delete/update, identify the parent and child rows and compare RESTRICT/NO ACTION, CASCADE and SET NULL against the stated business rule. Finish with a concise valid-state conclusion.
+
 
 ## Independent practice with worked answers
 
