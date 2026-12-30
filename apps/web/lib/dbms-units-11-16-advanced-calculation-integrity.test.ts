@@ -100,7 +100,7 @@ describe("DBMS Units 11–16 advanced calculation integrity", () => {
     const lift = confidence / (biscuits / baskets);
 
     expect([support, confidence, lift]).toEqual([0.2, 0.5, 5 / 3]);
-    expect(item.answerSummary).toContain("support=20%");
+    expect(item.answerSummary).toContain("Support=20%");
     expect(item.answerSummary).toContain("confidence=50%");
     expect(item.answerSummary).toContain("1.67");
   });
