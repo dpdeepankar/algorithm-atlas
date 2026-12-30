@@ -14,7 +14,7 @@ The scope follows the official Unit 14 study material at https://egyankosh.ac.in
 
 ## Practice and provenance
 
-Eight original curriculum-practice questions include complete worked steps and remediation. Every item uses origin `curriculum-practice` and an empty sourceRefs array. No question is represented as a past-paper question without verified provenance.
+Eight original curriculum-practice questions remain distinct. Five paraphrased, independently solved current-code MCS-207-derived exercises are added from December 2024 Q5(b)/Q5(d), June 2025 Q5(c)/Q5(d), and June 2026 Q5(d). Each records source ID, paper code, session, exact question part, source marks, programme context and official PDF URL. The source programme headers identify PGDCA-NEW or PGDCA-NEW / MSCDSA; they are not represented as BCA_NEW examination sittings. Source marks are provenance only. Unit 14 now has 13 questions: eight original and five sourced.
 
 ## Validation
 

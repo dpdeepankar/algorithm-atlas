@@ -26,11 +26,19 @@ describe("DBMS Unit 14 data warehousing and data mining", () => {
   expect(s).toMatch(/Worked example 1/i); expect(s).toMatch(/Worked example 2/i);
   expect(s).toMatch(/Exam answer/i); expect(s).toMatch(/Common mistakes/i);
  });
- it("provides eight complete original curriculum-practice questions",()=>{
-  expect(unit?.questions).toHaveLength(8);
-  expect(new Set(unit?.questions.map(q=>q.id)).size).toBe(8);
+ it("provides eight original and five sourced questions with exact provenance",()=>{
+  expect(unit?.questions).toHaveLength(13);
+  const original=unit?.questions.filter(q=>q.origin==="curriculum-practice")??[];
+  const sourced=unit?.questions.filter(q=>q.origin==="current-pyq-derived")??[];
+  expect(original).toHaveLength(8);
+  expect(sourced.map(q=>q.id)).toEqual(["dbms-u14-pyq-2024-dec-q5b","dbms-u14-pyq-2024-dec-q5d","dbms-u14-pyq-2025-jun-q5c","dbms-u14-pyq-2025-jun-q5d","dbms-u14-pyq-2026-jun-q5d"]);
+  expect(sourced.map(q=>q.sourceRefs[0]?.questionPart)).toEqual(["Q5(b)","Q5(d)","Q5(c)","Q5(d)","Q5(d)"]);
+  expect(sourced.every(q=>q.sourceRefs.length===1 && q.sourceRefs[0].paperCode==="MCS-207" && q.sourceRefs[0].officialUrl.startsWith("https://"))).toBe(true);
+  expect(new Set(unit?.questions.map(q=>q.id)).size).toBe(13);
   for(const q of unit?.questions??[]){
-   expect(q.origin).toBe("curriculum-practice"); expect(q.sourceRefs).toHaveLength(0);
+   expect(["curriculum-practice","current-pyq-derived"]).toContain(q.origin);
+   if(q.origin==="curriculum-practice") expect(q.sourceRefs).toHaveLength(0);
+   else expect(q.sourceRefs).toHaveLength(1);
    expect(q.marks).toBeGreaterThan(0); expect(q.prompt.length).toBeGreaterThan(40);
    expect(q.answerSummary.length).toBeGreaterThan(0); expect(q.solutionSteps.length).toBeGreaterThanOrEqual(7);
    expect(q.remediation.length).toBeGreaterThanOrEqual(2);
