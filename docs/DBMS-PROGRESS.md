@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons, 162 worked questions (128 original plus 34 current-code-derived), assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Current-code-derived practice is published in 10 units; remaining units retain their original curriculum-practice questions. Final integration audits are active.
+**Status:** Content-complete; final integration verification in progress. All 16 units and 77 theory lessons, 162 worked questions (128 original plus 34 current-code-derived), 16 unit assessments, four block assessments, three original full-length practice papers, ten PostgreSQL 16 practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Current-code-derived practice is published in 10 units. Final route, link and end-to-end integration checks are the remaining gate.
 
 ## Frozen boundaries
 
@@ -18,15 +18,15 @@
 |---|---:|---:|---|
 | Official units | 16 | 16 published | Complete |
 | Lessons | 77 | 77 published | Complete |
-| Unit-wise questions | At least 128 | 158 published: 128 original curriculum practice plus 30 current-code MCS-207-derived exercises | Minimum count complete; PYQ conversion in progress |
+| Unit-wise questions | At least 128 | 162 published: 128 original curriculum practice plus 34 current-code MCS-207-derived exercises | Complete |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
 | Full timed practice papers | 3 | 3 merged and verified (PRs #163–#165) | Complete |
 | DBMS practical sessions | 10 | 10 published; PostgreSQL 16 runtime and browser checks passed in PR #167 | Complete |
-| Revision and quick reference | 16 units | 16 units; 59 rule/example/caveat entries | Published; final audit pending |
-| Current-code PYQ index | 5 papers | Question/part topic index in PR #170 | Merged; solved conversion pending |
+| Revision and quick reference | 16 units | 16 units; 59 rule/example/caveat entries | Complete; route and content checks in final audit |
+| Current-code PYQ index and derived practice | 5 papers | All five papers indexed across Q1–Q5; 34 independently solved, provenance-linked exercises | Complete |
 | Legacy PYQ index | 16 papers | All 16 predecessor MCS-023 papers have complete Q1–Q5 question-level indexes in Phases 2B–2Q | Complete; June 2016 is historical context outside the primary ten-year window |
-| Final audit | 1 | 0 | Not started |
+| Final integration audit | 1 | Inventory/provenance audit merged; route/link/E2E audit in progress | In progress |
 
 Counts describe repository content, not learner mastery or guaranteed exam performance.
 
@@ -94,12 +94,14 @@ Counts describe repository content, not learner mastery or guaranteed exam perfo
 
 ## Outstanding scope
 
-- Units 9–16, with Unit 16 explicitly covering distributed DBMS architecture, fragmentation, replication, distributed query processing, active databases, XML, blockchain, multimedia and web-application databases.
-- At least eight complete worked questions per remaining unit.
-- Four block assessments and three current-format 3-hour/100-mark practice papers, with complete solutions and marking guidance.
-- Formula/reference material, ER and schema practice, relational algebra/normalization/SQL tools where useful and testable, revision sheets and exam-answer strategy.
-- DBMS-only practical companion after corresponding theory is complete.
-- Final integration, accessibility, responsive, content, provenance, calculation and browser audit.
+All planned DBMS content is published. The remaining work is verification, not curriculum expansion:
+
+- Verify that every course landing-page companion link resolves to the intended learner route.
+- Reconcile learner-facing inventory and provenance labels with the 162-question source of truth.
+- Re-run the complete DBMS regression and browser E2E suite, including the practical, revision, assessments and three practice-paper routes.
+- Preserve the PostgreSQL 16 practical runtime gate and the existing mobile viewport checks.
+
+No new syllabus scope is authorised by this audit. DSA and Statistical Techniques remain frozen.
 
 ## Provenance policy
 
@@ -681,3 +683,18 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Assessment inventory audit: 16 unit assessments with four existing original questions each, and four block assessments with eight existing original questions each. These assessment selections resolve to the question bank and do not silently relabel sourced questions as original.
 - Added a course-wide regression test for lesson sequencing, unit counts, total and unique question IDs, sourced-question count, exact source-catalogue metadata, unique source parts and worked-solution completeness. Updated the question-bank methodology and this ledger to remove stale 158/30 inventory claims.
 - Next audit focus: validate all learner routes and question-bank rendering against the live inventory, inspect the practical companion and revision reference links, and run the complete DBMS regression/E2E suite. DSA and Statistical Techniques remain frozen and untouched.
+
+
+### PR #199 — final inventory and provenance reconciliation merged
+- PR #199 merged after exact-head pull_request CI run #730 passed dependency installation, lint, typecheck, unit tests, production build and Playwright browser E2E.
+- Exact validated PR head: `794c95b77fab89b2e9cadeae472bb040a7ca5ba2`.
+- Squash merge SHA and independently verified main SHA: `054d76ed4ce02c9c44f56beb351364c80e1a356e`.
+- Corrected the learner-facing landing-page count and added a regression assertion for 162 questions (128 original plus 34 current-code-derived).
+- The course-wide test validates 16 modules, 77 published lessons, contiguous lesson sequences, per-unit question counts, unique question IDs, all 34 source references and solution/remediation completeness.
+
+### Final integration audit — route and companion checks
+- Confirmed the landing page, question bank, practical companion and revision guide derive their content from the current DBMS manifest and content JSON rather than hard-coded lesson/question totals.
+- Confirmed the practical companion renders ten ordered PostgreSQL 16 sessions. Its dedicated Vitest test validates session uniqueness, instructional fields and coverage; the PostgreSQL 16 service workflow executes all ten sessions' setup and solution SQL with runtime assertions.
+- Confirmed the revision guide renders 16 ordered units and 59 reference entries; dedicated Vitest and Playwright tests cover unit completeness, key revision content, exam method and 390px overflow.
+- Existing Playwright coverage includes 16 unit assessments, four block assessments, all three full-length practice papers, question-bank provenance and mobile overflow checks. A landing-page companion-link integration assertion is being added in the current audit PR.
+- Remaining gate: exact-head CI for the route/link regression and final progress-ledger correction. Do not call the course closed until that CI passes.
