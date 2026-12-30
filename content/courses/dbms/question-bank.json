@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed. Unit 3 now includes three paraphrased current-code MCS-207-derived exercises from June 2024, December 2024 and June 2025. Each retains exact paper ID, question/part, printed source marks, programme context and official PDF URL; scenarios are changed and worked solutions are authored independently. These are same-code past-paper-derived practice, not claims that the papers were BCA_NEW sittings. Unit 5 retains eight original curriculum-practice questions and adds five paraphrased, independently solved current-code MCS-207-derived normalization exercises from June 2024, June 2025, December 2025 and June 2026. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL. Source marks are provenance, not a claim of identical marking. Unit 5 now contains 13 questions: eight original and five current-code-derived.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed. Unit 3 now includes three paraphrased current-code MCS-207-derived exercises from June 2024, December 2024 and June 2025. Each retains exact paper ID, question/part, printed source marks, programme context and official PDF URL; scenarios are changed and worked solutions are authored independently. These are same-code past-paper-derived practice, not claims that the papers were BCA_NEW sittings. Unit 5 retains eight original curriculum-practice questions and adds five paraphrased, independently solved current-code MCS-207-derived normalization exercises from June 2024, June 2025, December 2025 and June 2026. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL. Source marks are provenance, not a claim of identical marking. Unit 5 now contains 13 questions: eight original and five current-code-derived. Unit 7 retains eight original curriculum-practice items and adds four paraphrased, independently solved current-code MCS-207-derived SQL exercises from December 2024, June 2025 and December 2025. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only.",
   "units": [
     {
       "unit": 1,
@@ -1615,6 +1615,146 @@
           "remediation": [
             "Do not put COUNT(*) >= 2 in WHERE at the same query level.",
             "Add ORDER BY only if a guaranteed output order is required."
+          ]
+        },
+        {
+          "id": "dbms-u07-pyq-2024-dec-q1b",
+          "origin": "current-pyq-derived",
+          "topic": "SQL retrieval, ordering and joins across related tables",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A credit union stores MEMBER(MemberId, MemberName, City), ACCOUNT(AccountNo, MemberId, AccountType, Balance) and PAYMENT(PaymentId, AccountNo, PaymentDate, Amount). Write SQL to list account number, member name and balance for accounts in Pune with balance above 50,000, sorted by balance descending and member name ascending. Then list each member and the number of their accounts, including members with no account.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2024-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2024",
+              "questionPart": "Q1(b)(i–iv)",
+              "sourceMarks": 8,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/downloads/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Use an INNER JOIN with WHERE and ORDER BY for qualifying accounts. Use LEFT JOIN plus COUNT(account number) and GROUP BY to retain members with zero accounts.",
+          "solutionSteps": [
+            "Join MEMBER to ACCOUNT on the declared foreign-key relationship ACCOUNT.MemberId = MEMBER.MemberId; do not join on names because names are not stable identifiers.",
+            "Filter City = 'Pune' and Balance > 50000 in WHERE. The comparison is strict, so an account with exactly 50,000 is excluded.",
+            "Select only AccountNo, MemberName and Balance to keep the result focused.",
+            "Order by Balance DESC, then MemberName ASC to make the requested primary and tie-break ordering explicit.",
+            "For the account count, start from MEMBER and LEFT JOIN ACCOUNT so members without accounts remain in the result.",
+            "Use COUNT(ACCOUNT.AccountNo), not COUNT(*): the null-extended row for a member with no account must contribute zero, not one.",
+            "Group by MEMBER.MemberId and MEMBER.MemberName. Include the key in the grouping even if names are not unique.",
+            "Validate the result with a member having two accounts and a member having none; expected counts are two and zero."
+          ],
+          "remediation": [
+            "An INNER JOIN removes unmatched members; use LEFT JOIN when zero-child parents must remain.",
+            "COUNT(*) counts the null-extended outer-join row. Count a non-nullable child key instead.",
+            "ORDER BY is the only reliable way to request output order."
+          ]
+        },
+        {
+          "id": "dbms-u07-pyq-2025-jun-q1b",
+          "origin": "current-pyq-derived",
+          "topic": "SQL filtering, joins, grouping and ordering",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A training provider maintains LEARNER(LearnerId, LearnerName, Region), ENROLMENT(EnrolmentId, LearnerId, CourseId, Score, Status) and COURSE(CourseId, CourseName, Fee). Write a query to show course name, learner name and score for completed enrolments with score at least 70, ordered by course name and score descending. Then return courses with at least five completed enrolments and their average score.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2025",
+              "questionPart": "Q1(b)(i–iv)",
+              "sourceMarks": 8,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Join the three relations through their keys, filter completed high-scoring enrolments, and use GROUP BY with HAVING to filter course-level aggregates.",
+          "solutionSteps": [
+            "Join ENROLMENT to LEARNER using LearnerId and to COURSE using CourseId; these are key-based joins.",
+            "Apply Status = 'Completed' and Score >= 70 in WHERE because both predicates select input rows before grouping.",
+            "Project CourseName, LearnerName and Score; do not include unrelated fee or region columns.",
+            "Order by CourseName ASC, Score DESC. Add LearnerId as a final tie-breaker if deterministic ordering among equal scores is required.",
+            "For the aggregate query, group completed enrolment rows by CourseId and CourseName.",
+            "Compute COUNT(*) as the number of completed enrolments and AVG(Score) as the mean score. If Score is nullable, AVG ignores null values, so state whether null scores are allowed.",
+            "Use HAVING COUNT(*) >= 5 because this condition applies to groups after aggregation, not individual rows.",
+            "Do not put COUNT(*) >= 5 in WHERE; aggregate values do not exist at the row-filtering stage."
+          ],
+          "remediation": [
+            "WHERE filters rows; HAVING filters groups after aggregation.",
+            "Join through declared keys, not descriptive text columns.",
+            "State NULL assumptions when interpreting AVG and counts."
+          ]
+        },
+        {
+          "id": "dbms-u07-pyq-2025-dec-q1d",
+          "origin": "current-pyq-derived",
+          "topic": "DDL and CREATE TABLE constraints",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "Create a relational table COURSE_OFFERING to store an offering identifier, course code, term, capacity and current enrolment. The offering identifier is the primary key, course code and term together must be unique, capacity must be positive, and current enrolment must be between zero and capacity. Write portable SQL DDL and explain the constraints.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2025",
+              "questionPart": "Q1(d)",
+              "sourceMarks": 5,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Define the primary key, composite UNIQUE constraint and row-level CHECK constraints in CREATE TABLE; use suitable integer and character types.",
+          "solutionSteps": [
+            "Choose an integer type for OfferingId and Capacity/Enrolled, and a bounded character type for CourseCode and Term.",
+            "Declare OfferingId as PRIMARY KEY so it is unique and non-null.",
+            "Declare UNIQUE (CourseCode, Term) to prevent duplicate offerings of the same course in the same term.",
+            "Declare CHECK (Capacity > 0) to reject zero or negative capacity.",
+            "Declare CHECK (Enrolled >= 0 AND Enrolled <= Capacity) to enforce the enrolment range in every stored row.",
+            "A representative definition is: CREATE TABLE Course_Offering (OfferingId INTEGER PRIMARY KEY, CourseCode VARCHAR(20) NOT NULL, Term VARCHAR(20) NOT NULL, Capacity INTEGER NOT NULL CHECK (Capacity > 0), Enrolled INTEGER NOT NULL CHECK (Enrolled >= 0 AND Enrolled <= Capacity), CONSTRAINT uq_course_term UNIQUE (CourseCode, Term));",
+            "Explain that NOT NULL is separate from CHECK for portable, explicit null handling; SQL CHECK expressions that evaluate UNKNOWN may not reject nulls.",
+            "Test valid boundary values Enrolled = 0 and Enrolled = Capacity, plus invalid values -1 and Capacity + 1."
+          ],
+          "remediation": [
+            "A CHECK expression that evaluates UNKNOWN because of NULL may pass; pair it with NOT NULL when null is forbidden.",
+            "A composite UNIQUE constraint is different from two independent UNIQUE constraints.",
+            "The primary key already implies uniqueness and non-nullability."
+          ]
+        },
+        {
+          "id": "dbms-u07-pyq-2025-dec-q2a",
+          "origin": "current-pyq-derived",
+          "topic": "SQL joins, aggregate functions and grouped filtering",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A library stores BRANCH(BranchId, BranchName), LOAN(LoanId, BranchId, MemberId, LoanDate, ReturnDate) and MEMBER(MemberId, MemberName). Write SQL to report each branch's number of loans and number of distinct borrowing members for loans issued during 2026. Include only branches with at least 100 loans, and sort by loan count descending. Explain how the query treats duplicate loans by one member.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2025",
+              "questionPart": "Q2(a)(i–v)",
+              "sourceMarks": 10,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Join branch to loan, filter the date range in WHERE, group by branch, count loans and distinct members, and use HAVING to retain groups with at least 100 loans.",
+          "solutionSteps": [
+            "Join BRANCH and LOAN on BranchId. MEMBER is not required to count distinct MemberId; join it only if member attributes are needed.",
+            "Filter LoanDate using a half-open interval: LoanDate >= DATE '2026-01-01' AND LoanDate < DATE '2027-01-01'. This includes all times on 31 December without relying on timestamp precision.",
+            "Group by BranchId and BranchName so the result contains one row per branch.",
+            "Use COUNT(*) for total qualifying loan rows and COUNT(DISTINCT MemberId) for distinct borrowers.",
+            "Use HAVING COUNT(*) >= 100 because the threshold is applied to each branch's aggregate.",
+            "Order by the computed loan count descending; include BranchId as a deterministic tie-breaker.",
+            "A member with several loans contributes several to total loan count but only one to distinct borrower count.",
+            "Check that LoanId is unique per loan row and that MemberId is non-null if every loan must have a borrower."
+          ],
+          "remediation": [
+            "Do not use COUNT(DISTINCT ...) for total loan events; that would collapse separate loans by the same member.",
+            "Use a half-open date interval for timestamp columns to avoid end-of-day boundary errors.",
+            "HAVING applies to groups, while WHERE applies before grouping."
           ]
         }
       ]
