@@ -36,3 +36,14 @@ The Unit 7 and Unit 8 Vitest suites assert lesson counts, stable IDs, sequential
 ## Frozen boundaries
 
 No DSA, Statistical Techniques, C++ practical or unrelated product files are in scope. Unit 8 questions are original practice, not past-paper reproductions.
+
+
+## Current-code past-paper practice addendum
+
+A subsequent, separate practice batch adds three independently authored and paraphrased exercises while preserving the eight original curriculum-practice items:
+
+- December 2024 Q3(c), 6 source marks: self joins and outer joins.
+- June 2025 Q5(f), 5 source marks: nested queries.
+- June 2026 Q3(a), 8 source marks: views and grouped-view updatability.
+
+Each exercise records exact source metadata and an official paper URL. The printed marks are provenance, not a claim that the new exercise has identical marking. Unit 8 now contains 11 questions: eight original and three current-code-derived. The initial eight-question implementation record above remains historically accurate for the original curriculum-practice set.
