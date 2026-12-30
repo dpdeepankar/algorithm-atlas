@@ -468,3 +468,37 @@ Q1 retains its seven printed parts and totals 40 marks; Q1(b) preserves its two 
 | MCS-023, June 2018 | Q5(e) | 5 | U3 | Explain specialisation in an ER model with an example |
 
 Q1 contains eight five-mark parts. Q2(a), Q2(b) and Q2(c) retain the 8+5+7 allocation; Q2(b)'s three subparts preserve their 2+1+2 marks. Q3 retains its 7-, 5- and 8-mark allocation. Q4(a) is split into two five-mark comparisons and Q4(b) carries ten marks. Q5 offers five five-mark short notes, of which the printed instruction requires four. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2M — December 2018 complete paper index
+
+**Source ID:** `mcs023-2018-dec`  
+**Archive session:** December 2018  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202018/SOCIS/PGDCA.ADCA.MCA/MCS-023.PDF  
+**Verification:** Official four-page PDF opened; all four pages inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Question/part labels and nested task marks are retained; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---:|---|
+| MCS-023, December 2018 | Q1(a) | 5 | U5 | Test functional dependencies against a supplied relation instance |
+| MCS-023, December 2018 | Q1(b) | 5 | U6 | Demonstrate with an example why BCNF implies 3NF but not conversely |
+| MCS-023, December 2018 | Q1(c) | 5 | U16 | Explain data replication and fragmentation with examples |
+| MCS-023, December 2018 | Q1(d) | 5 | U2 | Explain integrity-constraint categories with examples |
+| MCS-023, December 2018 | Q1(e) | 5 | U13 | Explain implementation of a hierarchical data model |
+| MCS-023, December 2018 | Q1(f) | 5 | U7 | Define SQL DML and describe its commands |
+| MCS-023, December 2018 | Q1(g) | 5 | U4 | Compare B-tree indexes with binary-search-tree indexes |
+| MCS-023, December 2018 | Q1(h) | 5 | U1 | Distinguish logical and physical data independence |
+| MCS-023, December 2018 | Q2(a) | 10 | U3 | Design an open-university ER model and derive its relational schema |
+| MCS-023, December 2018 | Q2(b) | 10 | U5 | Compute attribute closure and identify candidate keys from a dependency set |
+| MCS-023, December 2018 | Q3(a) | 10 | U12 | Explain query optimisation and relational-algebra operators and transformations |
+| MCS-023, December 2018 | Q3(b) | 10 | U4 | Compare primary, secondary and clustering indexes, including density and construction |
+| MCS-023, December 2018 | Q4(a)(i) | 4 | U2 | Explain integrity constraints and their types |
+| MCS-023, December 2018 | Q4(a)(ii) | 4 | U10 | Explain deadlocks and prevention techniques |
+| MCS-023, December 2018 | Q4(b) | 5 | U11 | Explain checkpoints and their contribution to database recovery |
+| MCS-023, December 2018 | Q4(c) | 7 | U5–U6 | Explain lossless and dependency-preserving decomposition and whether one implies the other |
+| MCS-023, December 2018 | Q5(a) | 5 | U10 | Explain wait-for graphs |
+| MCS-023, December 2018 | Q5(b) | 5 | U10 | Explain the wait-wound protocol |
+| MCS-023, December 2018 | Q5(c) | 5 | U10 | Explain two-phase locking |
+| MCS-023, December 2018 | Q5(d) | 5 | U10–U11 | Explain two-phase commit |
+| MCS-023, December 2018 | Q5(e) | 5 | U16 | Explain data replication in a distributed DBMS |
+
+Q1 has eight five-mark parts (40 marks). Q2 and Q3 each contain two ten-mark parts. Q4(a) retains its two four-mark subparts, followed by five- and seven-mark parts. Q5 offers five five-mark short notes, with four required by the paper's overall attempt rule. Q4(a)(i–ii) are grouped within the source's eight-mark parent part, not treated as independent top-level questions. Mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
