@@ -536,3 +536,36 @@ Q1 has eight five-mark parts (40 marks). Q2 and Q3 each contain two ten-mark par
 | MCS-023, June 2017 | Q5(e) | 5 | U10 | Explain serializable scheduling |
 
 Q1(d) contains two 2.5-mark tasks within the printed five-mark SQL/relational-algebra part. Q3(a) groups four explicitly enumerated SQL tasks within its ten-mark allocation. Q4(a) retains the 3+3+4 nested marks. Q5 offers five five-mark short notes, of which four are required. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2O — December 2017 complete paper index
+
+**Source ID:** `mcs023-2017-dec`  
+**Archive session:** December 2017  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202017/SOCIS/PGDCA.ADCA.MCA/MCS-023.PDF  
+**Verification:** Official five-page PDF opened and all five pages inspected, including the printed concurrent-schedule table. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Question labels, nested tasks and printed marks are retained; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, December 2017 | Q1(a) | 10 | U3 | Model a department with employees, projects and manager responsibilities as an ER diagram, then derive its relational schema |
+| MCS-023, December 2017 | Q1(b) | 6 | U5 | Test three supplied functional dependencies against a relation instance and justify each result |
+| MCS-023, December 2017 | Q1(c) | 4 | U9 | Explain DBMS views and the restrictions on data modification when aggregate functions are present |
+| MCS-023, December 2017 | Q1(d) | 5 | U5–U6 | Explain normalization and compare synthesis and decomposition approaches with examples |
+| MCS-023, December 2017 | Q1(e) | 5 | U11 | Explain checkpoints and their role in database recovery with an example |
+| MCS-023, December 2017 | Q1(f)(i–ii) | 5 | U7–U8 | Write SQL and relational-algebra queries for employee salary filtering and project-based employee retrieval |
+| MCS-023, December 2017 | Q1(g) | 5 | U16 | Explain complete and selective replication in a distributed DBMS |
+| MCS-023, December 2017 | Q2(a) | 10 | U1 | Explain ANSI-SPARC three-level architecture, associated languages and data independence |
+| MCS-023, December 2017 | Q2(b)(i–ii) | 10 | U5–U6 | Explain lossless decomposition and dependency-preserving decomposition with examples |
+| MCS-023, December 2017 | Q3(a)(i–iv) | 10 | U10 | Analyze a supplied concurrent two-transaction schedule for transaction-property violation, final value, serializability and resulting anomaly |
+| MCS-023, December 2017 | Q3(b) | 10 | U4 | Explain the need and categories of database indexes and justify a suitable index data structure |
+| MCS-023, December 2017 | Q4(a) | 5 | U1 | Compare DBMS and file-based systems |
+| MCS-023, December 2017 | Q4(b) | 5 | U10–U11 | Compare two-phase locking and two-phase commit |
+| MCS-023, December 2017 | Q4(c) | 5 | U16 | Compare distributed and centralized DBMS architectures |
+| MCS-023, December 2017 | Q4(d) | 5 | U10 | Compare serial and serializable schedules |
+| MCS-023, December 2017 | Q5(a) | 5 | U11 | Explain the write-ahead log protocol |
+| MCS-023, December 2017 | Q5(b) | 5 | U4 | Explain clustering indexes |
+| MCS-023, December 2017 | Q5(c) | 5 | U10 | Explain locks and their types |
+| MCS-023, December 2017 | Q5(d) | 5 | U10 | Explain deadlock-prevention protocols |
+| MCS-023, December 2017 | Q5(e) | 5 | U16 | Discuss advantages and disadvantages of distributed DBMS |
+
+Q1 contains seven parts totalling 40 marks; Q1(f) preserves its two nested query tasks within five marks. Q2(a) and Q2(b) are ten marks each, with Q2(b) retaining its two decomposition subtopics. Q3(a) preserves the four schedule-analysis prompts within ten marks. Q4 contains four five-mark comparisons. Q5 offers five five-mark short notes, of which four are required. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
