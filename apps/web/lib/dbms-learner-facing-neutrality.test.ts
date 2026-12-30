@@ -15,11 +15,11 @@ describe("DBMS learner-facing provenance", () => {
   ])).join(" ");
 
   it("keeps course and question-bank pages institution-neutral", () => {
-    const forbiddenIdentity = /\\b(?:IGNOU|BCA(?:_NEW)?|MCS-207|MCS-023|PGDCA(?:-NEW)?|MSCDSA|semester|university|board)\\b/i;
+    const forbiddenIdentity = /\b(?:IGNOU|BCA(?:_NEW)?|MCS-207|MCS-023|PGDCA(?:-NEW)?|MSCDSA|semester|university|board)\b/i;
     expect(coursePage).not.toMatch(forbiddenIdentity);
     expect(questionBankPage).not.toMatch(forbiddenIdentity);
     expect(learnerQuestionText).not.toMatch(forbiddenIdentity);
-    expect(questionBankPage).not.toMatch(/source\\.(?:paperCode|programme)/);
+    expect(questionBankPage).not.toMatch(/source\.(?:paperCode|programme)/);
   });
 
   it("retains exact source traceability without exposing source identity in page copy", () => {
