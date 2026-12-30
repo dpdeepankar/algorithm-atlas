@@ -224,3 +224,40 @@ Q1 has seven parts with a 10-mark Q1(e); Q2 has two 10-mark parts; Q3(c) contain
 | MCS-023, December 2022 | Q5(b) | 10 | U5–U6 | Explain BCNF, anomalies and why it is stricter than 3NF with an example |
 
 Q1 retains its seven source parts and printed 40-mark total. Q1(d) contains three 2-mark SQL tasks. Q2(b) retains the source's grouped query-evaluation subparts; Q4(a) retains four schedule/locking subparts under its 12-mark allocation. The index does not split nested tasks into artificial additional questions.
+
+
+## Phase 2F — June 2021 complete paper index
+
+**Source ID:** `mcs023-2021-jun`  
+**Archive session:** June 2021  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202021/SOCIS/PGDCA%20ADCA%20MCA/MCS-023.pdf  
+**Verification:** Official four-page PDF opened; all four pages inspected. Printed paper states 3 hours and 100 marks; Q1 is compulsory and candidates attempt any three of Q2–Q5. Topic descriptions below are paraphrased; source part labels and marks are retained.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, June 2021 | Q1(a) | 5 | U2 | Define integrity constraints and distinguish entity from referential integrity with examples |
+| MCS-023, June 2021 | Q1(b) | 5 | U1 | Explain the three-level DBMS architecture with a diagram |
+| MCS-023, June 2021 | Q1(c) | 5 | U5 | Explain 3NF using a relation and dependency example |
+| MCS-023, June 2021 | Q1(d)(i) | 2 | U7 | Write an ordered SQL query over course titles |
+| MCS-023, June 2021 | Q1(d)(ii) | 2 | U7–U8 | Join student, registration and course relations to filter by course identifier |
+| MCS-023, June 2021 | Q1(d)(iii) | 2 | U7–U8 | Count registrations or students grouped by course |
+| MCS-023, June 2021 | Q1(d)(iv) | 2 | U7 | Filter courses by a numeric credit threshold |
+| MCS-023, June 2021 | Q1(d)(v) | 2 | U8 | Find students registered for more than one course using grouping or an equivalent query |
+| MCS-023, June 2021 | Q1(e) | 7 | U10 | Define a transaction and explain its properties through an example |
+| MCS-023, June 2021 | Q1(f) | 3 | U4 | Compare primary and secondary indexes |
+| MCS-023, June 2021 | Q1(g) | 5 | U16 | Explain the availability and locality benefits of replication in a distributed DBMS |
+| MCS-023, June 2021 | Q2(a)(i–ii) | 10 | U3 | Model employees, projects and an employee-manager relationship, then map the ER design into relations |
+| MCS-023, June 2021 | Q2(b) | 5 | U11 | Explain how data security and integrity relate, using a diagram |
+| MCS-023, June 2021 | Q2(c) | 5 | U3 | Compare strong and weak entity types with an example |
+| MCS-023, June 2021 | Q3(a) | 10 | U10 | Explain concurrent transactions and anomalies or correctness problems that can arise |
+| MCS-023, June 2021 | Q3(b) | 10 | U5 | Explain normalization, state 2NF and relate it to insertion, deletion and update anomalies |
+| MCS-023, June 2021 | Q4(a) | 10 | U11 | Explain log-based recovery and compare backward/undo with forward/redo recovery |
+| MCS-023, June 2021 | Q4(b) | 10 | U1 | Explain database-manager responsibilities and the major components of a database manager |
+| MCS-023, June 2021 | Q5(a) | 4 | U10 | Explain the two-phase locking protocol |
+| MCS-023, June 2021 | Q5(b) | 4 | U10 | Explain a deadlock-prevention protocol |
+| MCS-023, June 2021 | Q5(c) | 4 | U16 | Explain data fragmentation in a distributed DBMS |
+| MCS-023, June 2021 | Q5(d) | 4 | U2 | Explain Cartesian product and relational division |
+| MCS-023, June 2021 | Q5(e) | 4 | U4 | Explain inverted-file organisation and its access characteristics |
+| MCS-023, June 2021 | Q5(f) | 4 | U1 | Explain a client-server database arrangement |
+
+Q1(d) contains five distinct two-mark SQL tasks under a single ten-mark source part. Q2(a) has two ER-design deliverables under one ten-mark allocation. Q5 offers six four-mark short notes and instructs the candidate to answer any five; all six options are indexed, while the exam attempt remains 20 marks. The unit mappings are provisional topic alignment, not a claim that the predecessor and current syllabi are equivalent.
