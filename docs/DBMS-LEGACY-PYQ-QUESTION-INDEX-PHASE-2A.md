@@ -9,7 +9,7 @@
 - Each entry retains the exact paper ID, archive session, question/part identifier, mapped current unit, and official PDF URL.
 - The December 2020 archive session is retained as December 2020 while the PDF's printed examination date is February 2021.
 - Current-unit mappings are provisional topic alignment only. They do not assert syllabus equivalence between the predecessor and current course.
-- Phase 2A indexes Q1 parts visible in the reviewed PDF text. Phase 2B and Phase 2C index all question parts in the December and June 2023 papers respectively; Phase 2D covers June 2022; Phase 2E covers December 2022. Other papers' Q2–Q5 parts and incomplete Q1 extractions remain unaudited. No recurrence percentages are calculated.
+- Phase 2A records the first-pass Q1 index across the 16 predecessor papers. Phases 2B–2Q now add complete Q1–Q5 question/part indexes for all 16 papers, including nested subparts and printed marks. The June 2016 source is historical context outside the primary ten-year window. This is a complete question-level index of the predecessor corpus, not a solved learner question bank. No recurrence percentages are calculated.
 
 ## Q1 index
 
@@ -136,12 +136,13 @@ The paper's printed Q1 has eight five-mark parts. Q3(b) contains four explicitly
 
 ## Evidence and limitations
 
-- All 16 official PDF URLs in `pyq-sources.json` were opened during this audit phase.
-- The index contains Q1 parts visible in extracted PDF text, with marks only where legible.
-- Several PDF text extractions are incomplete or OCR-corrupted. Those parts are explicitly marked as not visible or pending rather than guessed.
-- The December 2023 paper is indexed across Q1–Q5. The other 15 predecessor papers do not yet have complete Q2–Q5 coverage; this is not a complete question-level audit of all 16 papers.
-- Legacy MCS-023 evidence must be labelled `legacy-PYQ-derived` if later converted into learner practice. It must not be relabelled current-PYQ-derived.
-- Every future derived item must carry the source ID, MCS-023 code, archive session, exact question/part and official URL, and must be paraphrased with changed scenario details or values.
+- All 16 official MCS-023 predecessor PDF URLs in `pyq-sources.json` were opened and inspected. Each paper now has a complete Q1–Q5 question/part index in Phases 2B–2Q; Phase 2A retains the cross-paper Q1 overview.
+- The complete indexes preserve the printed question labels, nested subparts, marks, archive session and official PDF URL. The December 2020 archive session remains distinct from the PDF's printed February 2021 examination date.
+- June 2016 is explicitly historical context outside the primary ten-year analysis window. The other 15 papers fall within the stated primary analysis window.
+- Topic descriptions are paraphrased. Current-unit mappings are provisional topic alignment only, not proof of syllabus equivalence.
+- This is a complete question-level provenance index, not a learner-facing solved question bank. No solved-problem coverage is claimed by the index.
+- Legacy MCS-023 evidence must be labelled `legacy-PYQ-derived` if converted into learner practice. It must not be relabelled current MCS-207 PYQ evidence. Current-code MCS-207 sources remain separately identified in `pyq-sources.json` and `DBMS-PYQ-QUESTION-INDEX.md`.
+- Every future derived item must carry the source ID, paper code, archive session, exact question/part, marks and official URL, and must be paraphrased with changed scenario details or values.
 
 ## Official source PDFs
 
@@ -601,7 +602,7 @@ Q1 contains seven parts totalling 40 marks; Q1(f) preserves its two nested query
 Q1 retains its 8+8+10+10+4 allocation; Q1(b) contains two four-mark justifications and Q1(d) four relational operations under ten marks. Q2 preserves its 10+5+5 structure. Q3 retains the 5+7+8 allocation; the supplied precedence graph has five transaction nodes and is indexed as a graph-analysis task without pre-judging the candidate's result. Q4 preserves five SQL tasks and four constraint categories within separate ten-mark parent parts. Q5(b) explicitly offers three five-mark notes (3×5=15), all indexed. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
 
 
-## Phase 2F — June 2016 complete predecessor paper index (historical context)
+## Phase 2Q — June 2016 complete predecessor paper index (historical context)
 
 **Source ID:** `mcs023-2016-jun`  
 **Archive session / printed examination date:** June 2016  
