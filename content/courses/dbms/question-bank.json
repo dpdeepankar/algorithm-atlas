@@ -4038,6 +4038,142 @@
             "Client-side checks are not a security boundary; authorization and validation must occur server-side."
           ],
           "sourceRefs": []
+        },
+        {
+          "id": "dbms-u16-pyq-2024-dec-q5c",
+          "origin": "current-pyq-derived",
+          "topic": "Geographic information systems and spatial database operations",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A municipal planning team maintains roads, parcels, public facilities and flood-risk zones. Explain how a geographic information system represents and queries these spatial features, and describe spatial relationships and indexing choices for identifying parcels that intersect a flood-risk zone.",
+          "answerSummary": "A GIS combines spatial geometry with descriptive attributes. Store points, lines and polygons with a defined coordinate reference system, use predicates such as intersects/within/contains, and use an R-tree or equivalent spatial index to prune candidates before exact checks.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2024-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2024",
+              "questionPart": "Q5(c)",
+              "sourceMarks": 5,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/downloads/MCS-207.pdf"
+            }
+          ],
+          "solutionSteps": [
+            "Represent facilities as points, roads as lines or networks, and parcels and flood-risk zones as polygons; keep descriptive attributes alongside each feature.",
+            "Choose and record a coordinate reference system (CRS). Transform geometries when necessary so comparisons use compatible coordinates.",
+            "Use ST_Intersects(parcel.geometry, flood_zone.geometry) to identify parcels overlapping a flood-risk polygon.",
+            "Use ST_Within when a parcel must lie wholly inside a zone, and ST_Contains for the inverse relationship; these predicates answer different questions.",
+            "Create an R-tree-family or product-supported spatial index to find bounding-box candidates without scanning every geometry.",
+            "Apply the exact geometric predicate after candidate filtering because bounding-box overlap can produce false positives.",
+            "Validate geometry and define boundary semantics, coordinate units and precision before relying on the result.",
+            "Return parcel identifiers and risk attributes, retain the zone/version used, and test touching boundaries and overlapping zones."
+          ],
+          "remediation": [
+            "Do not confuse an index candidate match with an exact geometric intersection.",
+            "State the CRS and distinguish intersects, within and contains."
+          ]
+        },
+        {
+          "id": "dbms-u16-pyq-2025-jun-q5a",
+          "origin": "current-pyq-derived",
+          "topic": "Multimedia database design and retrieval challenges",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A learning platform stores lecture videos, audio recordings, diagrams and scanned documents. Analyse the main database design challenges and propose a storage and retrieval architecture that preserves metadata, supports search and handles large media payloads efficiently.",
+          "answerSummary": "Multimedia systems must handle large heterogeneous payloads, metadata, indexing, streaming, integrity, rights and lifecycle. Store media bytes in object storage and structured metadata in a database, with specialised indexes linked by stable media IDs.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2025",
+              "questionPart": "Q5(a)",
+              "sourceMarks": 5,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MCS-207.pdf"
+            }
+          ],
+          "solutionSteps": [
+            "Identify media types and access patterns: video/audio streaming, image previews, document retrieval and time-based navigation need different representations.",
+            "Separate payload from metadata. Store large media objects in object storage and keep media ID, owner, type, size, duration, codec, checksum, timestamps, rights and object key in relational metadata.",
+            "Use stable generated object keys rather than user-supplied filenames as storage identity; enforce uniqueness and prevent path manipulation.",
+            "Build indexes suited to queries: relational indexes for owner/type/time, full-text indexes for transcripts and captions, and specialised feature indexes for similarity retrieval.",
+            "Generate thumbnails, transcripts, waveform summaries and searchable features asynchronously so uploads do not hold database transactions open during expensive processing.",
+            "Verify content type and file signatures, calculate checksums, scan uploads, enforce size limits and preserve immutable versions where auditability matters.",
+            "Deliver large media through authorised streaming or short-lived signed URLs, with caching and range requests where supported.",
+            "Define retention, deletion, backup, replication and reconciliation across object storage and metadata; handle partial uploads and orphaned objects explicitly."
+          ],
+          "remediation": [
+            "Do not store every large media payload as an ordinary relational row without evaluating streaming and backup costs.",
+            "Metadata consistency and object lifecycle need coordination; a database commit does not make object storage atomic."
+          ]
+        },
+        {
+          "id": "dbms-u16-pyq-2025-jun-q5b",
+          "origin": "current-pyq-derived",
+          "topic": "Knowledge databases, semantic representation and inference",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A technical support organisation wants to represent products, components, symptoms, causes and approved fixes so staff can discover relationships and reuse validated knowledge. Explain the role of a knowledge database and propose a representation and validation approach.",
+          "answerSummary": "A knowledge database stores structured facts, concepts, relationships and sometimes rules. A graph or ontology-backed representation models entities and typed relations; constraints, provenance, versioning and human review keep knowledge trustworthy.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2025",
+              "questionPart": "Q5(b)",
+              "sourceMarks": 5,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MCS-207.pdf"
+            }
+          ],
+          "solutionSteps": [
+            "Distinguish a knowledge database from an operational database: it explicitly represents concepts, facts, relationships and sometimes rules to support reasoning and discovery.",
+            "Define concepts such as Product, Component, Symptom, FailureMode, DiagnosticTest and ApprovedFix, including identifiers and domain definitions.",
+            "Represent typed relationships such as HAS_COMPONENT, MAY_CAUSE, INDICATED_BY and RESOLVED_BY; a graph model is useful when traversing relationships is central.",
+            "Attach confidence, applicability range, source document, author, approval status and effective dates to facts or relationships.",
+            "Use an ontology or controlled vocabulary to define valid concepts and relationship meaning, preventing incompatible labels across teams.",
+            "Apply integrity constraints, for example that an ApprovedFix references a known failure mode and has an accountable reviewer.",
+            "Use rule-based inference or graph traversal to suggest possible causes, but label derived conclusions and preserve their supporting evidence.",
+            "Version knowledge changes, record provenance and require domain review for safety-critical fixes; measure stale or conflicting facts."
+          ],
+          "remediation": [
+            "A knowledge database is not merely a large collection of unvalidated documents.",
+            "Separate asserted facts from inferred conclusions and preserve provenance, confidence and approval state."
+          ]
+        },
+        {
+          "id": "dbms-u16-pyq-2025-dec-q5d",
+          "origin": "current-pyq-derived",
+          "topic": "Distributed database fragmentation and replication design",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A delivery company operates regional database sites. Customers and orders are mostly accessed within one region, but headquarters needs consolidated reporting and disaster recovery. Propose a fragmentation and replication design, explain reconstruction and consistency trade-offs, and identify failure cases.",
+          "answerSummary": "Use horizontal fragmentation for region-owned rows, retain global identifiers and fragment predicates, and replicate selected reference/reporting data according to freshness requirements. Prove completeness and disjointness, define reconstruction, and plan for lag, partitions and failover.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2025",
+              "questionPart": "Q5(d)",
+              "sourceMarks": 5,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MCS-207.pdf"
+            }
+          ],
+          "solutionSteps": [
+            "Partition CUSTOMER and ORDER horizontally by an authoritative region attribute so routine reads and writes remain close to the owning regional site.",
+            "Define mutually exclusive region predicates and prove completeness: every valid row belongs to at least one fragment; prove disjointness where each row has one owner.",
+            "Keep stable global keys and a catalogue mapping each fragment to its site and predicate so queries can locate data and reconstruct a global relation with UNION ALL when fragments are disjoint.",
+            "Replicate read-mostly reference data to regional sites and selected reporting data to headquarters; choose synchronous or asynchronous replication per data class.",
+            "Use synchronous acknowledgement or a quorum policy for writes whose durability/consistency requirement justifies added latency and availability dependency.",
+            "Use asynchronous replication for reporting or disaster-recovery copies when bounded staleness is acceptable, and publish a measurable replication-lag objective.",
+            "Define behaviour during a site or network partition: route writes to the authoritative owner, queue or reject unsafe cross-region updates, and avoid conflicting ownership.",
+            "Specify failover fencing, recovery/reconciliation, duplicate detection, idempotent replay and backup restoration; test lost sites, delayed replicas and partial partitions."
+          ],
+          "remediation": [
+            "Fragmentation decides where data is divided; replication decides which copies are maintained.",
+            "Do not claim a replica is current merely because it is reachable; state the consistency and lag contract."
+          ]
         }
       ]
     }

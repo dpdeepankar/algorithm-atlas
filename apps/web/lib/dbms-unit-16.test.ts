@@ -40,17 +40,39 @@ describe("DBMS Unit 16 emerging database models", () => {
     expect(source).toMatch(/When not to use|When not to distribute/i);
   });
 
-  it("provides eight complete original curriculum-practice questions", () => {
-    expect(unit?.questions).toHaveLength(8);
-    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(8);
-    for (const question of unit?.questions ?? []) {
-      expect(question.origin).toBe("curriculum-practice");
+  it("preserves eight original questions and adds four fully worked sourced exercises", () => {
+    const original = unit?.questions.filter((question) => question.origin === "curriculum-practice") ?? [];
+    const derived = unit?.questions.filter((question) => question.origin === "current-pyq-derived") ?? [];
+    expect(original).toHaveLength(8);
+    expect(derived).toHaveLength(4);
+    expect(unit?.questions).toHaveLength(12);
+    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(12);
+    for (const question of original) {
       expect(question.sourceRefs).toHaveLength(0);
       expect(question.marks).toBeGreaterThan(0);
       expect(question.prompt.length).toBeGreaterThan(40);
       expect(question.answerSummary.length).toBeGreaterThan(0);
       expect(question.solutionSteps.length).toBeGreaterThanOrEqual(6);
       expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+    }
+    const expectedSources = [
+      ["mcs207-2024-dec", "Q5(c)", "December 2024", 5],
+      ["mcs207-2025-jun", "Q5(a)", "June 2025", 5],
+      ["mcs207-2025-jun", "Q5(b)", "June 2025", 5],
+      ["mcs207-2025-dec", "Q5(d)", "December 2025", 5],
+    ];
+    for (const [index, question] of derived.entries()) {
+      expect(question.marks).toBe(8);
+      expect(question.prompt.length).toBeGreaterThan(80);
+      expect(question.answerSummary.length).toBeGreaterThan(40);
+      expect(question.solutionSteps).toHaveLength(8);
+      expect(question.remediation).toHaveLength(2);
+      expect(question.sourceRefs).toHaveLength(1);
+      const source = question.sourceRefs[0];
+      expect([source.sourceId, source.questionPart, source.session, source.sourceMarks]).toEqual(expectedSources[index]);
+      expect(source.paperCode).toBe("MCS-207");
+      expect(source.programme).toBe("PGDCA-NEW");
+      expect(source.officialUrl).toMatch(/^https:\/\//);
     }
   });
 

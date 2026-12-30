@@ -662,3 +662,11 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Unit 15 now contains eight original plus two sourced questions (10 total). Course totals become 128 original + 30 current-code-derived = 158.
 - Updated Unit 15 provenance regression tests, course-wide Playwright inventory assertions, implementation record and progress ledger.
 - Branch: feat/dbms-current-pyq-unit15-nosql, based on verified main SHA 53f42524d95f4827dac69d0d8d30733885afc2da. Exact-head CI and merge pending.
+
+
+### Unit 16 — current-code emerging-models practice batch
+- Added four paraphrased, independently solved exercises: December 2024 Q5(c) (GIS), June 2025 Q5(a) (multimedia database design), June 2025 Q5(b) (knowledge databases), and December 2025 Q5(d) (distributed fragmentation and replication).
+- All four source papers identify PGDCA-NEW. Their programme context is preserved and they are not represented as BCA_NEW examination sittings. Printed source marks are provenance only.
+- Unit 16 now contains eight original curriculum-practice questions plus four sourced questions (12 total). Course totals become 128 original + 34 current-code-derived = 162.
+- Updated Unit 16 provenance regression tests, the course-wide Playwright official-paper-link and inventory assertions, implementation notes and progress ledger.
+- Branch: `feat/dbms-current-pyq-unit16-emerging-models`, based on verified main SHA `c7c97739bdc588de96f25cbbdaebe93b25d9c39b`. Exact-head CI and merge pending.
