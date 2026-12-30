@@ -47,7 +47,7 @@ describe("DBMS practical companion content", () => {
 
   it("includes students with zero paid payments in the per-student average", () => {
     const averageQuery = practicals.sessions[5].solutionSql[2].toLowerCase();
-    expect(averageQuery).toContain("left join training.student s2");
+    expect(averageQuery).toContain("from training.student s2 left join training.payment p2");
     expect(averageQuery).toContain("coalesce(sum(p2.amount), 0)");
     expect(averageQuery).toContain("group by s2.student_id");
   });
