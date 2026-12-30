@@ -40,10 +40,14 @@ No DSA, Statistical Techniques, C++ practical or unrelated product files are in 
 
 ## Current-code past-paper practice addendum
 
-A subsequent, separate practice batch adds three independently authored and paraphrased exercises while preserving the eight original curriculum-practice items:
+A subsequent, separate practice batch added two independently authored and paraphrased Unit 8 exercises while preserving the eight original curriculum-practice items:
 
 - December 2024 Q3(c), 6 source marks: self joins and outer joins.
 - June 2025 Q5(f), 5 source marks: nested queries.
-- June 2026 Q3(a), 8 source marks: views and grouped-view updatability.
 
-Each exercise records exact source metadata and an official paper URL. The printed marks are provenance, not a claim that the new exercise has identical marking. Unit 8 now contains 11 questions: eight original and three current-code-derived. The initial eight-question implementation record above remains historically accurate for the original curriculum-practice set.
+Each exercise records exact source metadata and an official paper URL. The printed marks are provenance, not a claim that the new exercise has identical marking. Unit 8 contains 10 questions: eight original and two current-code-derived. June 2026 Q3(a) is mapped to Unit 9 by the question-level index and is moved there in the Unit 9 provenance-correction milestone. The initial eight-question implementation record above remains historically accurate for the original curriculum-practice set.
+
+
+## Unit 9 sourced practice and provenance correction
+
+The June 2026 question-level index maps Q3(a) to Unit 9 because it covers advanced views, updateability and GROUP BY restrictions. The independently authored exercise is therefore stored in Unit 9, not Unit 8. Unit 9 also contains a separate paraphrased exercise from June 2026 Q3(b)(i), covering stored procedures versus triggers. Both retain exact source metadata, official PDF URL and worked solutions. Unit 9 has eight original and two sourced questions (10 total). The overall question bank is 142: 128 original plus 14 sourced.

@@ -2001,42 +2001,6 @@
             "Use EXISTS when only the presence of a qualifying related row matters.",
             "Check NULL behaviour before replacing NOT EXISTS with NOT IN."
           ]
-        },
-        {
-          "id": "dbms-u08-pyq-2026-jun-q3a",
-          "origin": "current-pyq-derived",
-          "topic": "Views, view updatability and grouped results",
-          "marks": 8,
-          "difficulty": "Advanced",
-          "prompt": "A service company wants a reusable view showing each technician's region and total completed service jobs. Define a view that groups service jobs by technician and region. Explain how a view differs from a base table, whether rows can safely be inserted, updated or deleted through this grouped view, and give two practical advantages of views.",
-          "sourceRefs": [
-            {
-              "sourceId": "mcs207-2026-jun",
-              "paperCode": "MCS-207",
-              "session": "June 2026",
-              "questionPart": "Q3(a)",
-              "sourceMarks": 8,
-              "programme": "PGDCA-NEW / MSCDSA",
-              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf"
-            }
-          ],
-          "answerSummary": "Create a grouped view with COUNT over completed jobs. The view exposes a query result rather than an independently maintained base relation. A grouped/aggregated view is generally not directly updatable because one output row represents multiple base rows; views support abstraction, reuse and controlled exposure.",
-          "solutionSteps": [
-            "One possible view definition: CREATE VIEW TechnicianCompletedJobs AS SELECT TechnicianId, Region, COUNT(*) AS CompletedJobs FROM ServiceJob WHERE Status = 'Completed' GROUP BY TechnicianId, Region;",
-            "Assume ServiceJob(JobId, TechnicianId, Region, Status) and define a view selecting TechnicianId, Region and COUNT(*) for completed jobs.",
-            "Group by TechnicianId and Region so each output row represents one technician-region group.",
-            "A normal view stores its query definition rather than a separate independently editable copy of every result row; the DBMS evaluates it against base data when queried.",
-            "A grouped view is generally not directly updatable because an output row represents an aggregate over multiple base rows, so a single view-row update has no unambiguous base-row target.",
-            "An INSERT through this grouped view cannot identify which base ServiceJob row or values should be created from an aggregate row.",
-            "A DELETE of one aggregate row cannot safely mean deleting all contributing service jobs; exact vendor rules vary, but grouped views are generally non-updatable.",
-            "Views can simplify repeated queries and provide a stable logical interface over underlying tables.",
-            "Views can expose only approved columns or rows, subject to grants, ownership and database-specific security rules."
-          ],
-          "remediation": [
-            "Separate view definition from materialized-view storage; an ordinary view normally stores a query, not its result rows.",
-            "Explain updatability using the mapping from one view row to base-table rows, not merely by saying the database forbids it.",
-            "Avoid promising identical DML behaviour across SQL products."
-          ]
         }
       ]
     },
@@ -2219,6 +2183,75 @@
             "An allow-list is an authorization boundary, not cosmetic input cleanup."
           ],
           "sourceRefs": []
+        },
+        {
+          "id": "dbms-u09-pyq-2026-jun-q3a",
+          "origin": "current-pyq-derived",
+          "topic": "Advanced views, grouped views and updatability",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A service company stores ServiceJob(JobId, TechnicianId, Region, Status). Define a view that shows each technician's region and count of completed jobs. Explain how an ordinary view differs from a base table and a materialized view. State whether INSERT, UPDATE and DELETE are generally permitted through this grouped view, and explain why GROUP BY restricts view updatability. Also explain the purpose and limitation of WITH CHECK OPTION for a simple filtered view.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "questionPart": "Q3(a)",
+              "sourceMarks": 8,
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "A grouped view can expose aggregated results but is generally not directly updatable because each output row represents multiple base rows. An ordinary view stores a query definition, unlike a materialized view's stored result. WITH CHECK OPTION prevents writes through an otherwise updatable filtered view from creating rows that no longer satisfy its predicate; it does not make a grouped view updatable.",
+          "solutionSteps": [
+            "One possible definition is: CREATE VIEW TechnicianCompletedJobs AS SELECT TechnicianId, Region, COUNT(*) AS CompletedJobs FROM ServiceJob WHERE Status = 'Completed' GROUP BY TechnicianId, Region;",
+            "The GROUP BY creates one output row per technician-region group; COUNT(*) summarizes multiple ServiceJob rows.",
+            "An ordinary view stores a query definition and derives its rows from base tables when queried. A materialized view stores a precomputed result and needs a refresh strategy.",
+            "INSERT through the grouped view is generally not meaningful because one aggregate row does not identify a single base ServiceJob row or all required base values.",
+            "UPDATE of an aggregate row is ambiguous because changing the count or group value does not specify which underlying rows should change.",
+            "DELETE of a grouped row cannot safely be interpreted as deleting all contributing service jobs; grouped/aggregate views are therefore generally non-updatable.",
+            "WITH CHECK OPTION applies to an otherwise updatable view with a filter: it rejects an insert or update through the view if the resulting row would not satisfy the view predicate.",
+            "CHECK OPTION does not grant permissions and does not override restrictions caused by GROUP BY, aggregates, DISTINCT or other non-updatable constructs. Exact vendor rules vary."
+          ],
+          "remediation": [
+            "Explain view updatability by mapping one view row to base rows; aggregates break the unambiguous mapping.",
+            "Separate ordinary views from materialized views and state the refresh/freshness trade-off.",
+            "Do not claim WITH CHECK OPTION makes a grouped view writable."
+          ]
+        },
+        {
+          "id": "dbms-u09-pyq-2026-jun-q3bi",
+          "origin": "current-pyq-derived",
+          "topic": "Stored procedures versus triggers",
+          "marks": 4,
+          "difficulty": "Intermediate",
+          "prompt": "A payroll database needs a reusable operation to apply an approved salary adjustment and an automatic audit record whenever a salary changes. Distinguish a stored procedure from a trigger by invocation, purpose and control flow. Identify which mechanism is appropriate for each requirement and state one transaction or maintenance concern.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "questionPart": "Q3(b)(i)",
+              "sourceMarks": 4,
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "A stored procedure is invoked explicitly by an application or caller to perform a defined operation. A trigger runs automatically in response to a database event such as UPDATE. Use a procedure for the approved salary-adjustment operation and an AFTER UPDATE trigger for transactional audit capture; keep trigger side effects small and define transaction ownership.",
+          "solutionSteps": [
+            "A stored procedure is a named routine called explicitly by a client, application or another routine; it can accept parameters and return status or results.",
+            "A trigger is associated with an event such as INSERT, UPDATE or DELETE and executes automatically when that event occurs.",
+            "Use a stored procedure for the approved salary-adjustment workflow because a caller chooses when to invoke it and supplies the employee and adjustment details.",
+            "Use an AFTER UPDATE trigger on the salary column to record old salary, new salary, employee identifier and timestamp when the value actually changes.",
+            "If the audit insert is in the same transaction, it normally commits or rolls back with the salary update, providing atomic audit capture.",
+            "Keep trigger logic short and deterministic; recursive triggers, hidden side effects, ordering and vendor-specific syntax complicate maintenance.",
+            "Define whether the caller or procedure owns COMMIT and ROLLBACK so the procedure composes safely with larger transactions."
+          ],
+          "remediation": [
+            "Compare explicit invocation with automatic event-driven execution, not merely stored versus unstored code.",
+            "Use procedures for caller-controlled workflows and triggers for database-enforced event reactions.",
+            "Mention transaction ownership and hidden side effects when discussing maintainability."
+          ]
         }
       ]
     },
