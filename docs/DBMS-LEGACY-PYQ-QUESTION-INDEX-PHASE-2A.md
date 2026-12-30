@@ -261,3 +261,35 @@ Q1 retains its seven source parts and printed 40-mark total. Q1(d) contains thre
 | MCS-023, June 2021 | Q5(f) | 4 | U1 | Explain a client-server database arrangement |
 
 Q1(d) contains five distinct two-mark SQL tasks under a single ten-mark source part. Q2(a) has two ER-design deliverables under one ten-mark allocation. Q5 offers six four-mark short notes and instructs the candidate to answer any five; all six options are indexed, while the exam attempt remains 20 marks. The unit mappings are provisional topic alignment, not a claim that the predecessor and current syllabi are equivalent.
+
+
+## Phase 2G — December 2021 complete paper index
+
+**Source ID:** `mcs023-2021-dec`  
+**Archive session:** December 2021  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/SOCIS/PGDCA%20ADCA%20MCA/MCS-23.pdf  
+**Verification:** Official six-page PDF opened; all six pages inspected. Printed paper states 3 hours and 100 marks; Q1 is compulsory and candidates attempt any three of Q2–Q5. Descriptions are paraphrased; source part labels and marks are retained.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, December 2021 | Q1(a) | 8 | U2 | Diagnose entity-integrity violations in supplied customer and sales-order tuples, distinguishing a NULL primary-key value from a NULL foreign-key value and an unmatched reference |
+| MCS-023, December 2021 | Q1(b) | 6 | U10 | Determine conflict serializability of a two-transaction schedule containing reads and writes |
+| MCS-023, December 2021 | Q1(c) | 8 | U5 | Test 2NF using a composite key and partial dependencies; decompose to remove them |
+| MCS-023, December 2021 | Q1(d)(i) | 2 | U7–U8 | Retrieve tour records whose associated expenditure exceeds a threshold |
+| MCS-023, December 2021 | Q1(d)(ii) | 2 | U7–U8 | Aggregate tour expenditure for executives in a specified department |
+| MCS-023, December 2021 | Q1(d)(iii) | 2 | U7–U8 | Filter executives by destination, trip duration and expenditure range |
+| MCS-023, December 2021 | Q1(e) | 6 | U3 | Map a Student supertype and Full_Time/Part_Time subtypes into relational tables |
+| MCS-023, December 2021 | Q1(f) | 6 | U4 | Explain B-tree index benefits and structural properties for a stated order |
+| MCS-023, December 2021 | Q2(a) | 8 | U9 | Define a view, illustrate it and state conditions under which view updates are permitted |
+| MCS-023, December 2021 | Q2(b) | 4 | U8 | Identify selection and projection symbols and explain their relational-algebra operations |
+| MCS-023, December 2021 | Q2(c)(i–ii) | 4 | U8 | Compute selection and projection results over a supplied Person relation |
+| MCS-023, December 2021 | Q2(d) | 4 | U7–U8 | Explain GROUP BY and HAVING and evaluate an aggregate query |
+| MCS-023, December 2021 | Q3(a)(i–ii) | 6 | U10 | Explain binary and multiple-mode locking with examples |
+| MCS-023, December 2021 | Q3(b) | 8 | U4 | Define primary and clustering indexes and describe clustering-index implementation |
+| MCS-023, December 2021 | Q3(c) | 6 | U16 | Evaluate replication trade-offs and distinguish complete from selective replication |
+| MCS-023, December 2021 | Q4(a) | 10 | U10 | Construct a precedence graph and use its edges/cycle property to reason about serializability |
+| MCS-023, December 2021 | Q4(b) | 10 | U11 | Explain log-based recovery, log records and the transaction-selection rules for REDO and UNDO |
+| MCS-023, December 2021 | Q5(a)(i–ii) | 10 | U1 | Compare two-tier and three-tier client-server database architectures using diagrams |
+| MCS-023, December 2021 | Q5(b)(i–ii) | 10 | U5–U6 | Explain lossless-join and dependency-preserving decomposition with examples |
+
+Q1(d) contains three two-mark SQL subparts under its six-mark allocation. Q2(c) contains two relational-algebra output tasks under four marks. Q3(a) contains two lock-mode subparts under six marks. Q5 has two paired five-mark topics. The table preserves these source groupings rather than counting every nested task as a separate top-level question. Unit mappings are provisional topic alignment; predecessor MCS-023 is not interchangeable with current-code MCS-207.
