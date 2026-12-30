@@ -1,7 +1,7 @@
-# MCS-023 Predecessor PYQ Index — Phase 2A (Question 1)
+# MCS-023 Predecessor PYQ Index — Phase 2A/2B
 
 **Audit cutoff:** 30 December 2026  
-**Scope:** Question 1 only, across the 16 predecessor MCS-023 archive papers from June 2016 through December 2023. This is a partial question-level index, not a complete paper audit or learner question bank. MCS-023 is legacy evidence and is never interchangeable with current-code MCS-207.
+**Scope:** Q1 first-pass coverage across all 16 predecessor MCS-023 papers, plus complete Q1–Q5 indexing for December 2023. This remains a partial corpus audit and is not a learner question bank. MCS-023 is legacy evidence and is never interchangeable with current-code MCS-207.
 
 ## Method and boundaries
 
@@ -9,7 +9,7 @@
 - Each entry retains the exact paper ID, archive session, question/part identifier, mapped current unit, and official PDF URL.
 - The December 2020 archive session is retained as December 2020 while the PDF's printed examination date is February 2021.
 - Current-unit mappings are provisional topic alignment only. They do not assert syllabus equivalence between the predecessor and current course.
-- This phase indexes only the Q1 parts visible in the reviewed PDF text. Remaining Q1 parts where extraction is incomplete, and all Q2–Q5 parts, remain unaudited. No recurrence percentages are calculated.
+- Phase 2A indexes Q1 parts visible in the reviewed PDF text. Phase 2B indexes all question parts in the December 2023 paper. Other papers' Q2–Q5 parts and incomplete Q1 extractions remain unaudited. No recurrence percentages are calculated.
 
 ## Q1 index
 
@@ -67,12 +67,46 @@
 | mcs023-2023-dec | December 2023 | Q1(f) | 5 | U1 | Distinguish logical and physical data independence |
 | mcs023-2023-dec | December 2023 | Q1(g) | Not visible in extracted lines | Pending | Topic not indexed in this extraction; inspect remaining PDF lines before mapping |
 
+
+## Phase 2B — December 2023 complete paper index
+
+**Source ID:** `mcs023-2023-dec`  
+**Archive session:** December 2023  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOCIS/BCA/MCS-023.pdf  
+**Verification:** Official PDF opened and all five pages' extracted text inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Question/part labels and marks below are transcribed as identifiers and metadata; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, December 2023 | Q1(a) | 5 | U6 | Demonstrate why BCNF implies 3NF but the converse fails |
+| MCS-023, December 2023 | Q1(b) | 5 | U13 | Compare object-based and record-based logical models |
+| MCS-023, December 2023 | Q1(c) | 5 | U10 | Explain dirty reads using a transaction example |
+| MCS-023, December 2023 | Q1(d) | 5 | U4 | Evaluate binary search trees for database indexing |
+| MCS-023, December 2023 | Q1(e) | 5 | U4 | Compare B-tree and binary-search-tree indexes |
+| MCS-023, December 2023 | Q1(f) | 5 | U1 | Distinguish logical and physical data independence |
+| MCS-023, December 2023 | Q1(g) | 5 | U11 | Explain the relationship between data security and integrity with a diagram |
+| MCS-023, December 2023 | Q1(h) | 5 | U1 | Compare DBMS and RDBMS and identify when file-based processing may be preferable |
+| MCS-023, December 2023 | Q2(a) | 5 | U11 | Contrast backward and forward recovery |
+| MCS-023, December 2023 | Q2(b) | 5 | U9 | Define a SQL view, distinguish it from a table and show creation syntax |
+| MCS-023, December 2023 | Q2(c) | 10 | U10 | Explain conflict serializability and assess a precedence graph |
+| MCS-023, December 2023 | Q3(a) | 10 | U5–U6 | Explain lossless and dependency-preserving decomposition and whether one guarantees the other |
+| MCS-023, December 2023 | Q3(b) | 10 | U2, U8 | Explain relational algebra's purpose and demonstrate selection, projection and join |
+| MCS-023, December 2023 | Q4(a) | 10 | U10 | Explain optimistic concurrency control and compare it with timestamp ordering |
+| MCS-023, December 2023 | Q4(b)(i) | 5 | U10–U11 | Distinguish two-phase locking from two-phase commit |
+| MCS-023, December 2023 | Q4(b)(ii) | 5 | U10 | Compare wait-wound and wait-die deadlock-prevention schemes |
+| MCS-023, December 2023 | Q5(a) | 5 | U10 | Explain deadlock-avoidance protocols |
+| MCS-023, December 2023 | Q5(b) | 5 | U16 | Explain data fragmentation and its objectives |
+| MCS-023, December 2023 | Q5(c) | 5 | U10 | Distinguish serial schedules from serializable schedules |
+| MCS-023, December 2023 | Q5(d) | 5 | U10 | Explain transaction properties |
+
+This adds 12 previously unindexed question parts (Q1(g–h), Q2(a–c), Q3(a–b), Q4(a–b)(i–ii), Q5(a–d)) to the earlier Q1(a–f) entries. The Q4(b) subparts are separate five-mark components. The Q3(a) and Q3(b) topics are not collapsed into a single generic "normalisation" or "relational algebra" label.
+
+
 ## Evidence and limitations
 
 - All 16 official PDF URLs in `pyq-sources.json` were opened during this audit phase.
 - The index contains Q1 parts visible in extracted PDF text, with marks only where legible.
 - Several PDF text extractions are incomplete or OCR-corrupted. Those parts are explicitly marked as not visible or pending rather than guessed.
-- This index does not yet cover Q2–Q5. It does not claim a complete question-level audit of the 16 papers.
+- The December 2023 paper is indexed across Q1–Q5. The other 15 predecessor papers do not yet have complete Q2–Q5 coverage; this is not a complete question-level audit of all 16 papers.
 - Legacy MCS-023 evidence must be labelled `legacy-PYQ-derived` if later converted into learner practice. It must not be relabelled current-PYQ-derived.
 - Every future derived item must carry the source ID, MCS-023 code, archive session, exact question/part and official URL, and must be paraphrased with changed scenario details or values.
 
