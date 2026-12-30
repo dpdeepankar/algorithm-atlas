@@ -14,6 +14,8 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
     await expect(courseHeading).toContainText("Database");
     await expect(courseHeading).toContainText("Management Systems");
     await expect(page.getByText(/162 worked practice questions \(128 original and 34 current-code-derived\)/)).toBeVisible();
+    await expect(page.getByText(/Route and responsive smoke checks have passed/)).toBeVisible();
+    await expect(page.getByText(/128 original curriculum-practice items and 34 paraphrased MCS-207-derived items/)).toBeVisible();
     await page.keyboard.press("Tab");
     await expect(page.locator(":focus")).toBeVisible();
 
@@ -28,6 +30,7 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
     await expect(page.getByText("MCS-207 past-paper-derived", { exact: true }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: "Official paper" })).toHaveCount(34);
     await expect(page.getByText("162 questions", { exact: true })).toBeVisible();
+    await expect(page.getByText("128 original · 34 MCS-207-derived", { exact: true })).toBeVisible();
     await expect(page.getByText(/34 MCS-207-derived/).first()).toBeVisible();
   });
 
