@@ -1,7 +1,7 @@
 # MCS-023 Predecessor PYQ Index — Phase 2A/2B
 
 **Audit cutoff:** 30 December 2026  
-**Scope:** Q1 first-pass coverage across all 16 predecessor MCS-023 papers, plus complete Q1–Q5 indexing for December 2023. This remains a partial corpus audit and is not a learner question bank. MCS-023 is legacy evidence and is never interchangeable with current-code MCS-207.
+**Scope:** Q1 first-pass coverage across all 16 predecessor MCS-023 papers, plus complete Q1–Q5 indexing for June and December 2023. This remains a partial corpus audit and is not a learner question bank. MCS-023 is legacy evidence and is never interchangeable with current-code MCS-207.
 
 ## Method and boundaries
 
@@ -9,7 +9,7 @@
 - Each entry retains the exact paper ID, archive session, question/part identifier, mapped current unit, and official PDF URL.
 - The December 2020 archive session is retained as December 2020 while the PDF's printed examination date is February 2021.
 - Current-unit mappings are provisional topic alignment only. They do not assert syllabus equivalence between the predecessor and current course.
-- Phase 2A indexes Q1 parts visible in the reviewed PDF text. Phase 2B indexes all question parts in the December 2023 paper. Other papers' Q2–Q5 parts and incomplete Q1 extractions remain unaudited. No recurrence percentages are calculated.
+- Phase 2A indexes Q1 parts visible in the reviewed PDF text. Phase 2B indexes all question parts in the June and December 2023 papers. Other papers' Q2–Q5 parts and incomplete Q1 extractions remain unaudited. No recurrence percentages are calculated.
 
 ## Q1 index
 
@@ -99,6 +99,39 @@
 | MCS-023, December 2023 | Q5(d) | 5 | U10 | Explain transaction properties |
 
 This adds 12 previously unindexed question parts (Q1(g–h), Q2(a–c), Q3(a–b), Q4(a–b)(i–ii), Q5(a–d)) to the earlier Q1(a–f) entries. The Q4(b) subparts are separate five-mark components. The Q3(a) and Q3(b) topics are not collapsed into a single generic "normalisation" or "relational algebra" label.
+
+
+## Phase 2C — June 2023 complete paper index
+
+**Source ID:** `mcs023-2023-jun`  
+**Archive session:** June 2023  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOCIS/BCA/MCS-023.pdf  
+**Verification:** Official four-page PDF opened; all four pages inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Marks and question/part identifiers are retained; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, June 2023 | Q1(a) | 5 | U1 | Compare file-based processing with a DBMS |
+| MCS-023, June 2023 | Q1(b) | 5 | U16 | Explain complete and selective replication in a distributed DBMS |
+| MCS-023, June 2023 | Q1(c) | 5 | U10 | Explain the lost-update anomaly |
+| MCS-023, June 2023 | Q1(d) | 5 | U6 | Explain why BCNF is stronger than 3NF |
+| MCS-023, June 2023 | Q1(e) | 5 | U12 | Explain query optimisation and relational-algebra transformations |
+| MCS-023, June 2023 | Q1(f) | 5 | U2 | Explain integrity-constraint categories |
+| MCS-023, June 2023 | Q1(g) | 5 | U3 | Distinguish strong and weak entities and explain identifying keys |
+| MCS-023, June 2023 | Q1(h) | 5 | U1 | Explain the responsibilities of database administration |
+| MCS-023, June 2023 | Q2(a) | 5 | U10 | Distinguish serial and serializable schedules |
+| MCS-023, June 2023 | Q2(b) | 10 | U4 | Compare primary, secondary and clustering indexes, including density and construction |
+| MCS-023, June 2023 | Q2(c) | 5 | U11 | Explain log-based recovery with an example |
+| MCS-023, June 2023 | Q3(a) | 10 | U5 | Explain 2NF and the insertion, deletion and update anomalies it addresses |
+| MCS-023, June 2023 | Q3(b)(i–iv) | 10 | U5 | Distinguish full, partial, transitive and trivial functional dependencies |
+| MCS-023, June 2023 | Q4(a) | 8 | U11 | Compare shadow paging and log-based recovery by implementation complexity and overhead |
+| MCS-023, June 2023 | Q4(b) | 7 | U10 | Explain transaction states with a state-transition diagram |
+| MCS-023, June 2023 | Q4(c) | 5 | U16 | Explain the utility of replication and fragmentation in distributed databases |
+| MCS-023, June 2023 | Q5(a) | 5 | U10 | Explain deadlock-prevention protocols |
+| MCS-023, June 2023 | Q5(b) | 5 | U10 | Explain precedence graphs for serializability testing |
+| MCS-023, June 2023 | Q5(c) | 5 | U1 | Explain the two-tier client/server model |
+| MCS-023, June 2023 | Q5(d) | 5 | U2 | Explain integrity constraints and their types |
+
+The paper's printed Q1 has eight five-mark parts. Q3(b) contains four explicitly enumerated dependency categories within its ten-mark allocation. Q5 contains four five-mark short-note parts. The Q4 subparts retain their distinct 8-, 7- and 5-mark allocations.
 
 
 ## Evidence and limitations
