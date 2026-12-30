@@ -54,3 +54,15 @@ Historical DBMS inventory assertions in Unit 1 and Units 6–15 are updated to 1
 ## Boundaries
 
 Only DBMS Unit 16 is in scope. DSA and Statistical Techniques remain frozen. No C++ practical material or unrelated product areas are changed.
+
+
+## Current-code practice batch
+
+Four paraphrased, independently solved exercises are added from current-code MCS-207 papers. The source paper programme context is preserved as PGDCA-NEW; none is represented as a BCA_NEW examination sitting. Printed source marks are provenance only.
+
+- December 2024 Q5(c): geographic information systems, spatial predicates, coordinate reference systems and spatial indexing.
+- June 2025 Q5(a): multimedia database design, payload/metadata separation, retrieval, integrity and lifecycle.
+- June 2025 Q5(b): knowledge databases, semantic relationships, inference, validation and provenance.
+- December 2025 Q5(d): distributed fragmentation and replication, reconstruction, consistency and failure handling.
+
+Unit 16 now contains eight original curriculum-practice questions plus four sourced exercises (12 total). The four sourced items each include a changed scenario, worked solution, remediation and exact source ID, paper code, session, question part, source marks, programme context and official PDF URL. The course inventory becomes 128 original plus 34 current-code-derived = 162 questions.
