@@ -502,3 +502,37 @@ Q1 contains eight five-mark parts. Q2(a), Q2(b) and Q2(c) retain the 8+5+7 alloc
 | MCS-023, December 2018 | Q5(e) | 5 | U16 | Explain data replication in a distributed DBMS |
 
 Q1 has eight five-mark parts (40 marks). Q2 and Q3 each contain two ten-mark parts. Q4(a) retains its two four-mark subparts, followed by five- and seven-mark parts. Q5 offers five five-mark short notes, with four required by the paper's overall attempt rule. Q4(a)(i–ii) are grouped within the source's eight-mark parent part, not treated as independent top-level questions. Mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2N — June 2017 complete paper index
+
+**Source ID:** `mcs023-2017-jun`  
+**Archive session:** June 2017  
+**Official PDF:** https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202017/SOCIS/PGDCA-ADCA-MCA/MCS-023.PDF  
+**Verification:** Official four-page PDF opened; all four pages inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Exact question labels and marks are retained; topics are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---:|---|
+| MCS-023, June 2017 | Q1(a) | 10 | U3 | Design an ER model for an academic institution and transform it into relational tables |
+| MCS-023, June 2017 | Q1(b) | 5 | U6 | Justify why BCNF implies 3NF but the converse does not hold |
+| MCS-023, June 2017 | Q1(c) | 6 | U2 | Perform union, intersection and set difference on two supplied relations |
+| MCS-023, June 2017 | Q1(d)(i) | 2.5 | U7–U8 | Query departments located in a specified city using SQL and relational algebra |
+| MCS-023, June 2017 | Q1(d)(ii) | 2.5 | U7–U8 | Retrieve employees above a stated salary threshold using SQL and relational algebra |
+| MCS-023, June 2017 | Q1(e) | 5 | U2 | Explain integrity constraints and their types |
+| MCS-023, June 2017 | Q1(f) | 5 | U11 | Relate database security to integrity and describe security levels |
+| MCS-023, June 2017 | Q1(g) | 4 | U16 | Compare distributed and centralised databases |
+| MCS-023, June 2017 | Q2(a) | 10 | U5–U6 | Explain insertion, deletion and update anomalies and how normalization addresses them |
+| MCS-023, June 2017 | Q2(b) | 10 | U10 | Explain transactions, their properties and transaction execution states |
+| MCS-023, June 2017 | Q3(a)(i–iv) | 10 | U7–U9 | Write SQL commands and examples for views, sequences, outer joins and granting user permissions |
+| MCS-023, June 2017 | Q3(b) | 10 | U4 | Explain the importance of file organisation and compare available organisation methods |
+| MCS-023, June 2017 | Q4(a)(i) | 3 | U5 | Identify candidate keys from a supplied functional-dependency set |
+| MCS-023, June 2017 | Q4(a)(ii) | 3 | U6 | Determine and justify the highest normal form of a relation |
+| MCS-023, June 2017 | Q4(a)(iii) | 4 | U5–U6 | Normalize the relation using the supplied dependencies |
+| MCS-023, June 2017 | Q4(b) | 10 | U10 | Explain the need for two-phase locking, its basic limitations and ways to address them |
+| MCS-023, June 2017 | Q5(a) | 5 | U10 | Explain optimistic scheduling |
+| MCS-023, June 2017 | Q5(b) | 5 | U10–U11 | Explain the two-phase commit protocol |
+| MCS-023, June 2017 | Q5(c) | 5 | U4 | Explain indexed-sequential file organisation |
+| MCS-023, June 2017 | Q5(d) | 5 | U11 | Explain database recovery techniques |
+| MCS-023, June 2017 | Q5(e) | 5 | U10 | Explain serializable scheduling |
+
+Q1(d) contains two 2.5-mark tasks within the printed five-mark SQL/relational-algebra part. Q3(a) groups four explicitly enumerated SQL tasks within its ten-mark allocation. Q4(a) retains the 3+3+4 nested marks. Q5 offers five five-mark short notes, of which four are required. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
