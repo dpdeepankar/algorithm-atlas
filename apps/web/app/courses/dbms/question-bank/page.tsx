@@ -35,14 +35,14 @@ export default function DbmsQuestionBankPage() {
             <div className="course-meta">
               <span><BookOpenCheck aria-hidden="true" size={14} /> {publishedUnits.length} units published</span>
               <span><FileQuestion aria-hidden="true" size={14} /> {questionCount} questions</span>
-              <span>{originalQuestionCount} original · {derivedQuestionCount} MCS-207-derived</span>
+              <span>{originalQuestionCount} original · {derivedQuestionCount} past-paper-derived</span>
             </div>
           </section>
           <SurfaceCard className="principle-card">
             <div>
               <Eyebrow>Provenance matters</Eyebrow>
               <h2 className="principle-title">Every practice item carries an honest source label.</h2>
-              <p className="principle-description">Original curriculum practice is kept separate from paraphrased MCS-207 past-paper-derived practice. Each derived item identifies its paper session, exact question part, programme context and official source. Same-code papers from PGDCA-NEW are not represented as BCA_NEW examination sittings.</p>
+              <p className="principle-description">Original curriculum practice is kept separate from questions paraphrased from verified past examination papers. Each adapted item identifies its paper session, exact question part and source marks, with a link to the source document.</p>
             </div>
           </SurfaceCard>
           <section className="course-curriculum" aria-labelledby="question-units-title">
@@ -54,19 +54,19 @@ export default function DbmsQuestionBankPage() {
                   <span className="module-number">{String(unit.unit).padStart(2, "0")}</span>
                   <div className="stat-question-unit">
                     <h3 className="module-title">{unit.title}</h3>
-                    <p className="module-topics">{unit.questions.length} questions · {unit.questions.filter((question) => question.origin === "current-pyq-derived").length} MCS-207-derived</p>
+                    <p className="module-topics">{unit.questions.length} questions · {unit.questions.filter((question) => question.origin === "current-pyq-derived").length} past-paper-derived</p>
                     <div className="stat-question-list">
                       {unit.questions.map((question) => (
                         <article className="stat-question-card" key={question.id}>
                           <div className="stat-question-meta">
                             <span>{question.marks} marks</span>
                             <span>{question.difficulty}</span>
-                            <span>{question.origin === "current-pyq-derived" ? "MCS-207 past-paper-derived" : "Original curriculum practice"}</span>
+                            <span>{question.origin === "current-pyq-derived" ? "Past-paper-derived" : "Original curriculum practice"}</span>
                           </div>
                           <h4>{question.topic}</h4>
                           {question.sourceRefs?.map((source) => (
                             <p className="stat-question-source" key={source.sourceId}>
-                              Source: {source.paperCode} · {source.session} · {source.questionPart} · {source.sourceMarks} source marks · {source.programme} · <a href={source.officialUrl} target="_blank" rel="noreferrer">Official paper</a>
+                              Source: {source.session} · {source.questionPart} · {source.sourceMarks} source marks · <a href={source.officialUrl} target="_blank" rel="noreferrer">Source paper</a>
                             </p>
                           ))}
                           <p>{question.prompt}</p>
