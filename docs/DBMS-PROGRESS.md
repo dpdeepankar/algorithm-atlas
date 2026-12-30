@@ -622,3 +622,16 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Unit 10 now contains eight original curriculum-practice questions plus four sourced questions (12 total). Course-wide totals are 148 questions: 128 original plus 20 current-code MCS-207-derived. These totals supersede earlier 142/14 and 144/16 snapshots.
 - Updated Unit 10 provenance regression tests, the course-wide Playwright official-paper-link count and total/derived summary, and this implementation record.
 - Current implementation branch: `feat/dbms-current-pyq-unit10-transactions`. Exact-head pull_request CI and merge are pending. No DSA, Statistical Techniques, C++ practical or unrelated project changes are in scope.
+
+
+### Unit 10 — current-code practice merged
+- PR #194 (`feat(dbms-current-pyq-unit10-transactions`) passed exact-head `pull_request` CI run #722 (52749994568) across dependency installation, lint, typecheck, unit tests, production build, Playwright runner/browser installation and browser E2E.
+- Squash merge SHA `b5ddb132b8598e26daa6b9ef0c5ecb3cd3f92f8f`; independently verified PR #194 is merged and `main` points to the same SHA. No post-merge push workflow was returned.
+- Unit 10 retains eight original questions and adds four June 2026 sourced exercises (12 total). Course totals are now 128 original plus 23 current-code-derived = 151 questions, subject to the learner-page publication filter.
+
+### Unit 11 — current-code recovery and security practice milestone
+- Added three paraphrased, independently solved exercises from June 2026 MCS-207 Q4(b) (8 source marks), Q5(b) (5) and Q5(c) (5): log-based recovery, checkpoints, and security/integrity controls.
+- Each record retains source ID, paper code, session, exact question part, source marks, programme context and official PDF URL. Source header identifies PGDCA-NEW / MSCDSA; the exercises are not represented as BCA_NEW examination sittings. Source marks are provenance only.
+- Unit 11 now contains eight original curriculum-practice questions plus three current-code-derived exercises (11 total). Course inventory is 128 original plus 23 current-code-derived = 151 questions.
+- Dedicated Unit 11 regression tests now validate the eight original items, three exact sourced items, provenance fields, worked-solution structure and learner-facing neutrality.
+- Branch: `feat/dbms-current-pyq-unit11-recovery-security`, based on verified main SHA `b5ddb132b8598e26daa6b9ef0c5ecb3cd3f92f8f`. Exact-head CI and merge remain pending.

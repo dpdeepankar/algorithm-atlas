@@ -1,8 +1,8 @@
 # Unit 11 Implementation Record: Database Recovery and Security
 
-**Status:** Implementation candidate; exact-head CI pending.  
-**Branch:** feat/dbms-unit-11-recovery-security  
-**Base main SHA:** 97bed62c2df30af6aea03bbb38f25da971ed2947
+**Status:** Four lessons and eight original practice questions already on main; three current-code-derived exercises added in this milestone.  
+**Branch:** feat/dbms-current-pyq-unit11-recovery-security  
+**Base main SHA:** b5ddb132b8598e26daa6b9ef0c5ecb3cd3f92f8f
 
 ## Scope
 Four lessons at sequences 51–54:
@@ -21,3 +21,8 @@ Regression tests cover publication, lesson order, prerequisites, required topics
 
 ## Scope boundary
 DBMS Unit 11 only. DSA, Statistical Techniques, C++ practical and unrelated product scope remain frozen.
+
+
+## Current-code-derived practice addition
+
+Three paraphrased, independently solved exercises were added from the June 2026 MCS-207 paper: Q4(b) (8 source marks, log-based recovery), Q5(b) (5 source marks, checkpoints), and Q5(c) (5 source marks, database security and integrity). Each item retains source ID `mcs207-2026-jun`, paper code, session, exact question part, programme context and official PDF URL. The source programme header is PGDCA-NEW / MSCDSA; this is same-code evidence mapped to current Unit 11 outcomes, not a claim that the source sitting was a BCA_NEW examination. Source marks are provenance only. Unit 11 now has 8 original plus 3 sourced questions.

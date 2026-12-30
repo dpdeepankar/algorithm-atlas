@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed. Unit 3 now includes three paraphrased current-code MCS-207-derived exercises from June 2024, December 2024 and June 2025. Each retains exact paper ID, question/part, printed source marks, programme context and official PDF URL; scenarios are changed and worked solutions are authored independently. These are same-code past-paper-derived practice, not claims that the papers were BCA_NEW sittings. Unit 5 retains eight original curriculum-practice questions and adds five paraphrased, independently solved current-code MCS-207-derived normalization exercises from June 2024, June 2025, December 2025 and June 2026. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL. Source marks are provenance, not a claim of identical marking. Unit 5 now contains 13 questions: eight original and five current-code-derived. Unit 7 retains eight original curriculum-practice items and adds four paraphrased, independently solved current-code MCS-207-derived SQL exercises from December 2024, June 2025 and December 2025. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed. Unit 3 now includes three paraphrased current-code MCS-207-derived exercises from June 2024, December 2024 and June 2025. Each retains exact paper ID, question/part, printed source marks, programme context and official PDF URL; scenarios are changed and worked solutions are authored independently. These are same-code past-paper-derived practice, not claims that the papers were BCA_NEW sittings. Unit 5 retains eight original curriculum-practice questions and adds five paraphrased, independently solved current-code MCS-207-derived normalization exercises from June 2024, June 2025, December 2025 and June 2026. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL. Source marks are provenance, not a claim of identical marking. Unit 5 now contains 13 questions: eight original and five current-code-derived. Unit 7 retains eight original curriculum-practice items and adds four paraphrased, independently solved current-code MCS-207-derived SQL exercises from December 2024, June 2025 and December 2025. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only. Unit 11 retains eight original curriculum-practice questions and adds three paraphrased, independently solved current-code MCS-207-derived exercises from June 2026 Q4(b), Q5(b) and Q5(c), covering log-based recovery, checkpoints, and database security/integrity. Each sourced item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL; source marks are provenance only.",
   "units": [
     {
       "unit": 1,
@@ -2753,6 +2753,106 @@
           ],
           "sourceRefs": [],
           "origin": "curriculum-practice"
+        },
+        {
+          "id": "dbms-u11-pyq-2026-jun-q4b",
+          "origin": "current-pyq-derived",
+          "topic": "Log-based recovery and recovery decisions",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A database uses a write-ahead log and permits both steal and no-force buffer management. After a system crash, the log contains updates from transactions that committed and from transactions that were still active. Explain how recovery determines which updates must be repeated and which must be reversed. Include the role of log sequence numbers and durable commit records.",
+          "answerSummary": "Recovery uses durable log and transaction state to preserve committed work and remove incomplete work. Under steal, uncommitted page changes may require undo; under no-force, committed changes may require redo. WAL ensures the log needed for either action reaches stable storage before affected data pages are written.",
+          "solutionSteps": [
+            "Start from the last usable checkpoint information, but do not assume every page at or before the checkpoint is clean; fuzzy checkpoints may leave dirty pages.",
+            "Scan log records to reconstruct transaction state and dirty-page information, tracking transaction identifiers and log sequence numbers (LSNs).",
+            "Classify transactions with durable commit records as committed at the crash boundary; transactions without a completed commit are incomplete/losers.",
+            "Redo logged history from the required recovery point when a page's pageLSN shows that the update is not yet reflected on disk. This covers committed updates lost under no-force and may also repeat history for loser transactions before undo.",
+            "Undo the updates of incomplete transactions in the required reverse order. Steal means some uncommitted changes may already have reached data pages, so their effects must be removed.",
+            "Write compensation log records for undo actions in restartable algorithms such as ARIES; these records make completed undo work durable and redoable if recovery itself crashes.",
+            "Verify that committed effects remain, incomplete effects are removed, and constraints/invariants hold before allowing normal service."
+          ],
+          "remediation": [
+            "Separate transaction status from whether a data page was flushed; commit state decides redo/undo responsibility, while pageLSN helps avoid unnecessary page work.",
+            "Explain why steal implies possible undo and no-force implies possible redo.",
+            "A checkpoint bounds recovery work; it does not replace the log or prove that all dirty pages were flushed."
+          ],
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf",
+              "questionPart": "Q4(b)",
+              "sourceMarks": 8
+            }
+          ]
+        },
+        {
+          "id": "dbms-u11-pyq-2026-jun-q5b",
+          "origin": "current-pyq-derived",
+          "topic": "Checkpoint purpose and crash-recovery boundaries",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A database continues accepting transactions while it records a checkpoint. Explain what recovery information a checkpoint can capture, why a fuzzy checkpoint need not flush every dirty page, and how the checkpoint helps after a crash.",
+          "answerSummary": "A checkpoint records recovery metadata such as active transactions and dirty pages while normal work continues. A fuzzy checkpoint does not require every dirty page to be flushed; recovery uses the recorded state and log to find the necessary redo/undo work, reducing the amount of log that must be examined.",
+          "solutionSteps": [
+            "A checkpoint creates a recovery reference point and records metadata needed to reconstruct transaction and dirty-page state.",
+            "A fuzzy checkpoint allows transactions and page updates to continue, avoiding a long database-wide pause.",
+            "It records information such as active transaction state and dirty-page entries, including relevant recovery LSNs in systems that use them.",
+            "Because dirty pages may remain in memory or may be written later, a fuzzy checkpoint does not mean all prior changes are safely present in data files.",
+            "After a crash, recovery uses checkpoint metadata to determine a safe starting point and scans the required log range to redo or undo work.",
+            "The checkpoint reduces restart work, but the log remains necessary and a checkpoint is not a substitute for an independent backup."
+          ],
+          "remediation": [
+            "Do not define a fuzzy checkpoint as a full database flush; concurrent work is precisely why its metadata matters.",
+            "Distinguish checkpoint-based crash recovery from backup-and-log media recovery."
+          ],
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf",
+              "questionPart": "Q5(b)",
+              "sourceMarks": 5
+            }
+          ]
+        },
+        {
+          "id": "dbms-u11-pyq-2026-jun-q5c",
+          "origin": "current-pyq-derived",
+          "topic": "Database security controls and integrity constraints",
+          "marks": 5,
+          "difficulty": "Intermediate",
+          "prompt": "A database contains payroll records. A payroll clerk may read and update salary fields for assigned employees, while an auditor may read records and review access history but must not change salaries. Explain how authentication, authorization, roles and integrity constraints can enforce these requirements.",
+          "answerSummary": "Authenticate each person with an individual identity, grant least-privilege role permissions for the required operations and scope, and audit sensitive access. Integrity constraints independently ensure that stored salary and employee relationships remain valid; they do not grant or deny access.",
+          "solutionSteps": [
+            "Give each person an individually attributable identity and authenticate that identity before database access.",
+            "Create roles for payroll clerks and auditors rather than granting broad privileges directly to shared accounts.",
+            "Grant the clerk only the required SELECT and UPDATE permissions on the assigned employee scope, using row-level security or controlled views/procedures where supported.",
+            "Grant the auditor read-only access to the necessary records and protected audit history; do not grant salary UPDATE privileges.",
+            "Review role membership and privilege changes periodically, and record principal, operation, object, time and outcome in protected audit logs.",
+            "Use integrity rules such as non-negative salary checks, valid employee foreign keys and required-value constraints to prevent invalid states.",
+            "Explain that authorization controls permitted actions, while integrity constraints validate data regardless of which authorized user attempts the change."
+          ],
+          "remediation": [
+            "Authentication answers who is connecting; authorization answers what that identity may do.",
+            "A role grant alone may not restrict rows to assigned employees; identify the need for row-level policy or a controlled access path.",
+            "Integrity constraints are not a substitute for access control or auditing."
+          ],
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf",
+              "questionPart": "Q5(c)",
+              "sourceMarks": 5
+            }
+          ]
         }
       ]
     },
