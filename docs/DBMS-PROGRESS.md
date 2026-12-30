@@ -564,3 +564,12 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Corrected the phase label for June 2016 to Phase 2Q and replaced stale limitations text that incorrectly said the predecessor Q2–Q5 coverage was incomplete.
 - The complete index is provenance/traceability material only. It does not imply that learner-facing PYQ-derived exercises or worked solutions are complete. Next: audit current-code MCS-207 question sources and mappings, then add separately tagged paraphrased practice with worked solutions and exact provenance.
 - Current MCS-207 and legacy MCS-023 evidence remain distinct. DSA and Statistical Techniques remain frozen and untouched.
+
+
+### Current-code MCS-207-derived learner practice — ER modelling first batch
+- PR milestone adds three paraphrased, independently solved Unit 3 exercises based on current-code MCS-207 source parts: June 2024 Q1(f) (10 source marks), December 2024 Q1(a)(i–vi) (12 source marks), and June 2025 Q1(a)(i–vi) (12 source marks).
+- Each learner item changes the scenario and records source ID, paper code, session, exact question part, printed source marks, programme context and official PDF URL. Source mark allocation is provenance, not a claim that the new exercise has identical marking.
+- Added visible learner-facing distinctions between original curriculum practice and current-code MCS-207-derived practice, with direct official-paper links. Same-code PGDCA-NEW source papers are not represented as BCA_NEW examination sittings.
+- Unit 3 now has 11 questions: 8 original curriculum-practice items plus 3 current-code MCS-207-derived exercises. Existing 128 original questions remain unchanged.
+- Worked solutions cover ER entities, key selection, 1:M and M:N relationships, associative entities, optionality, foreign-key placement and transaction-specific line attributes. Current MCS-207 evidence remains separate from legacy MCS-023 predecessor evidence.
+- Exact-head CI and merge are pending. DSA and Statistical Techniques remain frozen and untouched.
