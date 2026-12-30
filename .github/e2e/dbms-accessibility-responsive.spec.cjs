@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const manifest = require("../../content/courses/dbms/manifest.json");
 
 const unitSixLesson =
   "/learn/dbms/unit-06-higher-normal-forms/multivalued-dependencies-and-independent-multivalued-facts";
@@ -66,6 +67,72 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
       await expect(page.getByRole("main")).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await page.goto("/courses/dbms");
+    }
+  });
+
+  test("all 77 published lesson routes render with named navigation controls", async ({ page }) => {
+    const modules = new Map(manifest.modules.map((module) => [module.id, module]));
+    const lessons = manifest.lessons.filter((lesson) => lesson.status === "published");
+    expect(lessons).toHaveLength(77);
+    const pageErrors = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    for (const lesson of lessons) {
+      const module = modules.get(lesson.moduleId);
+      expect(module, lesson.id).toBeTruthy();
+      const route = `/learn/dbms/${module.slug}/${lesson.slug}`;
+      const response = await page.goto(route);
+      expect(response?.status(), route).toBe(200);
+      await expect(page.getByRole("main"), route).toBeVisible();
+      const pageHeadings = page.getByRole("heading", { level: 1 });
+      await expect(pageHeadings, route).toHaveCount(1);
+      await expect(pageHeadings, route).toBeVisible();
+
+      const unnamedControls = await page.locator("a[href], button").evaluateAll((elements) =>
+        elements.filter((element) => {
+          // Ignore controls in collapsed/hidden navigation; they are not exposed to users yet.
+          if (!element.checkVisibility()) return false;
+          const text = element.textContent?.trim();
+          const label = element.getAttribute("aria-label")?.trim();
+          const title = element.getAttribute("title")?.trim();
+          const labelledBy = element.getAttribute("aria-labelledby")?.trim();
+          return !(text || label || title || labelledBy);
+        }).map((element) => element.outerHTML.slice(0, 180)),
+      );
+      expect(unnamedControls, `Unnamed visible interactive controls on ${route}`).toEqual([]);
+
+      const imagesWithoutAlt = await page.locator("img:not([alt])").count();
+      expect(imagesWithoutAlt, `Images without alt text on ${route}`).toBe(0);
+    }
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("one lesson per unit and every DBMS companion remain usable at 390px", async ({ page }) => {
+    const modules = [...manifest.modules].sort((a, b) => a.sequence - b.sequence);
+    const firstLessons = modules.map((module) => {
+      const lesson = manifest.lessons.find((entry) => entry.moduleId === module.id && entry.status === "published");
+      return `/learn/dbms/${module.slug}/${lesson.slug}`;
+    });
+    const companionRoutes = [
+      "/courses/dbms",
+      "/courses/dbms/question-bank",
+      "/courses/dbms/assessments",
+      "/courses/dbms/assessments/blocks",
+      "/courses/dbms/practice-papers",
+      "/courses/dbms/practicals",
+      "/courses/dbms/revision",
+    ];
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const route of [...firstLessons, ...companionRoutes]) {
+      const response = await page.goto(route);
+      expect(response?.status(), route).toBe(200);
+      await expect(page.getByRole("main"), route).toBeVisible();
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth,
+      }));
+      expect(dimensions.content, `Horizontal overflow on ${route}`).toBeLessThanOrEqual(dimensions.viewport);
     }
   });
 });
