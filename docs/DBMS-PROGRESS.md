@@ -590,7 +590,7 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Coverage: retrieval and ordering across joins; filtering/grouping/HAVING; DDL and integrity constraints; aggregate joins and distinct-member counting.
 - Each item retains exact source ID, paper code, session, question part, source marks, programme context and official PDF URL. The authored scenarios and worked solutions are independent; source marks are provenance only.
 - Unit 7 retains its eight original questions and adds four current-code-derived exercises (12 total). No predecessor MCS-023 material is mixed into this batch.
-- PR #190 merged at `6127108f81b062390535c056da38141810a3fb52`; exact-head validation and merge for this Unit 7 batch are pending.
+- PR #191 merged at `a9c5623b825b1551602be89a69e4b9a03a03b74d`; exact-head pull_request workflow run #714 passed lint, typecheck, unit tests, production build and Playwright browser E2E. The merge SHA is independently verified as the current main SHA.
 - DSA and Statistical Techniques remain frozen and untouched.
 
 
