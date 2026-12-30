@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons, 142 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Solved current-code PYQ conversion for the remaining units and final integration audits are active.
+**Status:** In progress; all 16 units and 77 theory lessons, 156 worked questions (128 original plus 28 current-code-derived), assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Solved current-code PYQ conversion for the remaining units and final integration audits are active.
 
 ## Frozen boundaries
 
@@ -18,7 +18,7 @@
 |---|---:|---:|---|
 | Official units | 16 | 16 published | Complete |
 | Lessons | 77 | 77 published | Complete |
-| Unit-wise questions | At least 128 | 142 published: 128 original curriculum practice plus 14 current-code MCS-207-derived exercises | Minimum count complete; PYQ conversion in progress |
+| Unit-wise questions | At least 128 | 156 published: 128 original curriculum practice plus 28 current-code MCS-207-derived exercises | Minimum count complete; PYQ conversion in progress |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
 | Full timed practice papers | 3 | 3 merged and verified (PRs #163–#165) | Complete |
