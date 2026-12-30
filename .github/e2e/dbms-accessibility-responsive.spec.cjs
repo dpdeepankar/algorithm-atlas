@@ -43,4 +43,29 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
       expect(dimensions.content, `Horizontal overflow on ${route}`).toBeLessThanOrEqual(dimensions.viewport);
     }
   });
+
+  test("course landing exposes the correct companion destinations", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/courses/dbms");
+
+    const destinations = [
+      { name: "Unit-wise worked practice", href: "/courses/dbms/question-bank" },
+      { name: "16 timed unit assessments", href: "/courses/dbms/assessments" },
+      { name: "4 timed block assessments", href: "/courses/dbms/assessments/blocks" },
+      { name: "Full-length practice papers, including three complete papers", href: "/courses/dbms/practice-papers" },
+      { name: "Ten DBMS practical sessions", href: "/courses/dbms/practicals" },
+      { name: "DBMS revision and quick reference", href: "/courses/dbms/revision" },
+    ];
+
+    for (const destination of destinations) {
+      const link = page.getByRole("link", { name: destination.name, exact: true });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", destination.href);
+      const response = await page.goto(destination.href);
+      expect(response?.status(), destination.href).toBe(200);
+      await expect(page.getByRole("main")).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await page.goto("/courses/dbms");
+    }
+  });
 });
