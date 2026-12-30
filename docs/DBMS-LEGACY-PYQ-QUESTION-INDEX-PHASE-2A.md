@@ -324,3 +324,37 @@ Q1(d) contains three two-mark SQL subparts under its six-mark allocation. Q2(c) 
 | MCS-023, June 2020 | Q5(iv) | 5 | U11 | Explain checkpoints and how they reduce recovery work |
 
 Q1 contains eight five-mark parts. Q3(a) groups three relational-algebra operations under its ten-mark allocation; Q4(a) groups four dependency categories and Q4(b) groups two decomposition properties. Q5 contains four five-mark short notes. The source's allocations are retained rather than counting nested tasks as additional top-level questions. Current-unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2I — December 2020 archive paper (printed February 2021) complete index
+
+**Source ID:** mcs023-2020-dec  
+**Archive session:** December 2020  
+**Printed examination date:** February 2021  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202020/SOCIS/PGDCA%20ADCA%20MCA/MCS-23.pdf  
+**Verification:** Official five-page PDF opened; all five pages inspected, including the schedule diagram on printed page 3. The archive session and printed examination date are both retained; this is not relabelled as a December 2020 examination. The paper states 3 hours, 100 marks, Q1 compulsory and any three of Q2–Q5. Topics are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q1(a)(i–v) | 5 | U2 | Compute union, intersection, difference, Cartesian product and division results for supplied relations |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q1(b) | 5 | U3 | Compare strong and weak entities and explain how identifying keys distinguish them |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q1(c)(i–iv) | 5 | U5 | Test four proposed functional dependencies against a supplied relation and justify each result using tuples |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q1(d)(i–iii) | 5 | U10 | Analyse a concurrent two-transaction update schedule, identify the violated correctness property and derive the lost-update outcome |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q1(e) | 5 | U16 | Discuss benefits and costs of distributed database systems |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q1(f) | 5 | U1 | Compare DBMS and relational DBMS and identify cases where a simple file-based approach is more suitable |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q1(g) | 5 | U11 | Explain log-based recovery using a worked transaction example |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q1(h)(i–v) | 5 | U2 | Define super, candidate, primary, alternate and foreign keys and distinguish their roles |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q2(a) | 10 | U11 | Explain checkpoints and show how they limit recovery work after a failure |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q2(b) | 10 | U5 | Explain 3NF and illustrate insertion, deletion and update anomalies in a relation |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q3(i) | 5 | U16 | Compare centralized and distributed database architectures |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q3(ii) | 5 | U10 | Distinguish deadlock avoidance from deadlock prevention |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q3(iii) | 5 | U10–U11 | Distinguish two-phase locking from two-phase commit by purpose and operation |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q3(iv) | 5 | U6 | Compare 3NF and BCNF with respect to determinant/key requirements |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q4(i) | 5 | U10 | Construct and interpret a precedence graph for conflict serializability |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q4(ii) | 5 | U4 | Describe common index structures and their access trade-offs |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q4(iii) | 5 | U16 | Explain distributed-data fragmentation and its objectives |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q4(iv) | 5 | U10 | Compare serial schedules with serializable interleaved schedules |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q5(a) | 10 | U4 | Evaluate unbalanced binary-search-tree indexing, its worst-case behaviour and balanced-tree remedies |
+| MCS-023, Dec 2020 archive (Feb 2021 exam) | Q5(b)(i–iv) | 10 | U7–U8 | Write SQL for issued-book membership, purchase-date filtering, ordered title lookup and members without issued books |
+
+Q1's eight parts retain their five-mark allocations. Q1(a) groups five relational operations; Q1(c) groups four FD tests; Q1(d) refers to the supplied schedule image and is explicitly classified as a lost-update anomaly. Q3 and Q4 each contain four five-mark subtopics. Q5(b) groups four SQL tasks under ten marks. Mappings are provisional topic alignment, not proof of equivalence between predecessor MCS-023 and current-code MCS-207.
