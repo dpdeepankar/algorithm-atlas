@@ -714,4 +714,17 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Reviewed all six Unit 2 lessons and expanded their existing exam-answer structures rather than duplicating sections.
 - Guidance now explicitly covers constraint classification and SQL NULL/UNKNOWN; relational set semantics versus SQL behaviour; intermediate relational-algebra results and division; compatibility/product calculations; closure/minimality reasoning; and translation of English quantifiers into algebra.
 - This is a focused teaching-quality slice. It does not certify the unit's full pedagogical, PYQ-provenance or assessment quality.
-- Branch: `audit/dbms-unit02-exam-answer-structure`. Exact-head CI and merge remain pending.
+- PR #207 (`audit/dbms-unit02-exam-answer-structure`) passed exact-head pull_request CI run #741 and was squash-merged as `26aead78802bfcb92e4bbd97014f68be6f44074f`.
+
+
+### PR #208 — Unit 4 exam-answer guidance merged
+- All five Unit 4 physical-storage and file-organization lessons received tailored exam-answer guidance covering hashing, index types/B+ trees, indexed-sequential organization, blocking-factor calculations and workload-based file-organization choices.
+- Exact-head pull_request CI run #742 passed on head `df70784a3fbbb7181fda27075f4ae0020ea8851e`.
+- Squash merge SHA: `95b58c53c7f17278e30fadec51ad7efe5bee2646`.
+
+### Units 5–6 — targeted normalization technical audit
+- Reviewed the ten Unit 5–6 lesson structures and representative core worked examples covering attribute closure/candidate keys, 2NF/3NF/BCNF, binary lossless-join reasoning, dependency preservation, MVD tuple swapping, 4NF decomposition, join dependencies, 5NF, 6NF and DKNF.
+- Corrected the 6NF definition: a 6NF relation has only trivial join dependencies; the previous wording incorrectly said it could not be further *non-losslessly* decomposed. The meaningful criterion is that no non-trivial lossless decomposition into proper projections remains.
+- Corrected the temporal example's interval count from four rows to three: Jan–Mar, Apr–Jun and Jul onward are the three distinct intersections of the department and salary validity periods.
+- Unit 5's inspected closure, key and normalization examples were internally consistent under their stated FD assumptions. Unit 6's MVD/4NF and 5NF examples were consistent under their stated independence and join-dependency assumptions.
+- This was a targeted lesson-level audit, not certification of every worked answer, assessment mark scheme or the complete 162-question bank. Those remain separate validation gates.
