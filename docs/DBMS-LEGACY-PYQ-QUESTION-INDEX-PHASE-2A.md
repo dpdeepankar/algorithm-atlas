@@ -358,3 +358,38 @@ Q1 contains eight five-mark parts. Q3(a) groups three relational-algebra operati
 | MCS-023, Dec 2020 archive (Feb 2021 exam) | Q5(b)(i–iv) | 10 | U7–U8 | Write SQL for issued-book membership, purchase-date filtering, ordered title lookup and members without issued books |
 
 Q1's eight parts retain their five-mark allocations. Q1(a) groups five relational operations; Q1(c) groups four FD tests; Q1(d) refers to the supplied schedule image and is explicitly classified as a lost-update anomaly. Q3 and Q4 each contain four five-mark subtopics. Q5(b) groups four SQL tasks under ten marks. Mappings are provisional topic alignment, not proof of equivalence between predecessor MCS-023 and current-code MCS-207.
+
+
+## Phase 2J — June 2019 complete paper index
+
+**Source ID:** mcs023-2019-jun  
+**Archive session:** June 2019  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202019/SOCIS/PGDCA.ADCA.MCA/MCS-023.PDF  
+**Verification:** Official six-page PDF opened; all six pages inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Question and subpart labels, printed marks and grouped task boundaries are retained; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, June 2019 | Q1(a)(i) | 6 | U5 | Identify insertion, update and deletion anomalies in an employee/project relation |
+| MCS-023, June 2019 | Q1(a)(ii) | 4 | U5 | Derive functional dependencies for the employee/project relation |
+| MCS-023, June 2019 | Q1(a)(iii) | 5 | U5 | Normalize the employee/project relation into 2NF |
+| MCS-023, June 2019 | Q1(b) | 5 | U10 | Select the correct precedence graph for a supplied two-transaction schedule and determine conflict serializability |
+| MCS-023, June 2019 | Q1(c)(i–ii) | 4 | U7–U8 | Write SQL to retrieve eligible students and summarize courses taught by an instructor over a date range |
+| MCS-023, June 2019 | Q1(d) | 6 | U10 | Explain wound-wait deadlock prevention with an example |
+| MCS-023, June 2019 | Q1(e) | 5 | U4 | Explain B-tree index implementation, illustrate it and state its advantages |
+| MCS-023, June 2019 | Q1(f) | 5 | U11 | Explain simple database authorization with an example |
+| MCS-023, June 2019 | Q2(a)(i–iii) | 3 | U2 | Compute intersection, difference and the requested relational operation over supplied relations |
+| MCS-023, June 2019 | Q2(b) | 5 | U3 | Design a bank ER model with banks, branches, accounts and loans, then map it to relations |
+| MCS-023, June 2019 | Q2(c) | 7 | U10 | Compare basic and strict two-phase locking by atomicity, concurrency and deadlock implications |
+| MCS-023, June 2019 | Q2(d) | 5 | U9 | Explain view benefits and limitations on data-manipulation operations |
+| MCS-023, June 2019 | Q3(a) | 6 | U5–U6 | Explain dependency preservation in decomposition and why it matters |
+| MCS-023, June 2019 | Q3(b) | 10 | U11 | Explain log-based recovery after transaction failure using an example |
+| MCS-023, June 2019 | Q3(c) | 4 | U16 | Compare centralized and distributed database architectures |
+| MCS-023, June 2019 | Q4(a) | 5 | U11 | Define a system log and describe typical log-record categories |
+| MCS-023, June 2019 | Q4(b) | 5 | U16 | Explain replication benefits in a distributed DBMS and identify typical replicated data units |
+| MCS-023, June 2019 | Q4(c) | 6 | U10 | Explain two anomalies or correctness problems caused by concurrent transactions |
+| MCS-023, June 2019 | Q4(d) | 4 | U6 | Prove that BCNF implies 3NF and provide a counterexample to the converse |
+| MCS-023, June 2019 | Q5(a) | 6 | U16 | Explain vertical fragmentation with an example |
+| MCS-023, June 2019 | Q5(b) | 8 | U10 | Explain optimistic concurrency control using an example |
+| MCS-023, June 2019 | Q5(c) | 6 | U11 | Explain how checkpoints reduce database recovery work |
+
+Q1(a) preserves the original 6+4+5 mark split; Q1(c) groups two SQL tasks under four marks. Q2(a) contains three relational operations under three marks. The paper's printed page breaks place Q3 and Q4 labels across the same page, but the index follows the original question numbering and marks. Mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
