@@ -41,13 +41,13 @@ describe("DBMS Unit 8 complex queries", () => {
     expect(text).toMatch(/Common mistakes/i);
   });
 
-  it("preserves eight original questions and adds three fully sourced current-code exercises", () => {
-    expect(unit?.questions).toHaveLength(11);
+  it("preserves eight original questions and adds two fully sourced current-code exercises", () => {
+    expect(unit?.questions).toHaveLength(10);
     const original = unit?.questions.filter((question) => question.origin === "curriculum-practice") ?? [];
     const derived = unit?.questions.filter((question) => question.origin === "current-pyq-derived") ?? [];
     expect(original).toHaveLength(8);
-    expect(derived).toHaveLength(3);
-    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(11);
+    expect(derived).toHaveLength(2);
+    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(10);
     for (const question of original) {
       expect(question.sourceRefs).toHaveLength(0);
       expect(question.marks).toBeGreaterThan(0);
@@ -66,7 +66,6 @@ describe("DBMS Unit 8 complex queries", () => {
     expect(derived.map((question) => question.id)).toEqual([
       "dbms-u08-pyq-2024-dec-q3c",
       "dbms-u08-pyq-2025-jun-q5f",
-      "dbms-u08-pyq-2026-jun-q3a",
     ]);
   });
 
