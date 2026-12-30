@@ -156,3 +156,18 @@ A small local utility that stores one user's temporary preferences may not need 
 ## Takeaway
 
 The central reason databases exist is shared, controlled ownership of data. Once several applications depend on the same facts, independent files turn consistency into a coordination problem. A DBMS provides a common place to define and enforce the rules.
+
+## Exam answer structure
+
+For a question such as “Explain the need for a DBMS and the limitations of file processing”, organise the answer rather than listing disconnected phrases.
+
+1. **Define the terms:** distinguish data, database and DBMS in two or three precise sentences.
+2. **Explain the setting:** state why independent applications begin with separate files and why shared facts create coordination problems.
+3. **Develop the limitations:** explain redundancy and inconsistency, isolation, difficult access, integrity enforcement, concurrent updates, security and recovery. For each, give a short cause-and-effect example.
+4. **Connect the solution:** map each limitation to a DBMS service such as query processing, constraints, transactions, concurrency control, authorisation or recovery.
+5. **Evaluate the trade-off:** mention operational cost and a case where a simple file is sufficient.
+6. **Conclude:** state that a DBMS centralises the management and enforcement of shared-data rules; it does not automatically make incorrect input correct.
+
+For a short answer, define the DBMS and explain two or three limitations with examples. For a long answer, cover the full set of limitations and connect each to a corresponding service. Avoid claiming that a DBMS guarantees zero data errors or zero downtime.
+
+**Concurrency precision:** concurrency control coordinates competing operations, but preventing overselling also requires an enforced business condition. A safe stock decrement can be expressed as `UPDATE Product SET stock = stock - 7 WHERE product_id = 42 AND stock >= 7;`. The application must check whether one row was updated. A constraint such as `CHECK (stock >= 0)` provides an additional invariant. The update must execute transactionally; a DBMS does not infer the business rule from the word “sale”.
