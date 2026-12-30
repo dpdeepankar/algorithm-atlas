@@ -15,7 +15,7 @@
 
 | Source ID | Archive session / printed date | Q1 part | Marks | Current unit mapping | Indexed topic |
 |---|---|---|---:|---|---|
-| mcs023-2016-jun | June 2016 | Q1(a) | Not legible in extracted line | U10 | Place shared and exclusive locks for concurrent transaction operations |
+| mcs023-2016-jun | June 2016 | Q1(a) | 10 | U10 | Place shared and exclusive locks for concurrent transaction operations |
 | mcs023-2016-dec | December 2016 | Q1(a) | 8 | U5 | Compute attribute closure from functional dependencies and identify candidate keys |
 | mcs023-2017-jun | June 2017 | Q1(a) | 10 | U3 | Design an ER model for an institution and convert it to relations |
 | mcs023-2017-jun | June 2017 | Q1(b) | 5 | U6 | Explain why BCNF is stricter than 3NF |
@@ -599,3 +599,31 @@ Q1 contains seven parts totalling 40 marks; Q1(f) preserves its two nested query
 | MCS-023, December 2016 | Q5(b)(iii) | 5 | U11 | Short note on shadow paging |
 
 Q1 retains its 8+8+10+10+4 allocation; Q1(b) contains two four-mark justifications and Q1(d) four relational operations under ten marks. Q2 preserves its 10+5+5 structure. Q3 retains the 5+7+8 allocation; the supplied precedence graph has five transaction nodes and is indexed as a graph-analysis task without pre-judging the candidate's result. Q4 preserves five SQL tasks and four constraint categories within separate ten-mark parent parts. Q5(b) explicitly offers three five-mark notes (3×5=15), all indexed. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2F — June 2016 complete predecessor paper index (historical context)
+
+**Source ID:** `mcs023-2016-jun`  
+**Archive session / printed examination date:** June 2016  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202016/SOCIS/PGDCA-ADCA-MCA/MCS-023.PDF  
+**Verification:** Official four-page PDF opened and all four page images inspected. The printed paper states 3 hours and 100 marks; Q1 is compulsory and candidates attempt any three of Q2–Q5. Question/part identifiers, nested tasks and printed marks are retained; topic descriptions are paraphrased. This source is outside the primary ten-year analysis window as of the audit cutoff and is included only as historical context.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, June 2016 | Q1(a) | 10 | U10 | Place shared and exclusive locks for concurrent transaction operations to avoid concurrency anomalies |
+| MCS-023, June 2016 | Q1(b) | 10 | U5 | Derive the functional dependencies that hold for a supplied three-attribute relation instance |
+| MCS-023, June 2016 | Q1(c) | 5 | U8 | Explain GROUP BY and distinguish WHERE filtering from HAVING filtering |
+| MCS-023, June 2016 | Q1(d)(i–ii) | 10 | U10–U11 | Compare backward with forward recovery, and serial with serializable schedules |
+| MCS-023, June 2016 | Q1(e) | 5 | U1 | Explain the responsibilities of a database administrator |
+| MCS-023, June 2016 | Q2(a) | 8 | U3 | Design an ER model for companies, departments, employees and dependants with stated participation constraints |
+| MCS-023, June 2016 | Q2(b) | 6 | U3 | Explain the constraints applicable to generalization in an ER model |
+| MCS-023, June 2016 | Q2(c)(i–iii) | 6 | U3 | Map aggregation, inheritance and n-ary relationships into relational schemas |
+| MCS-023, June 2016 | Q3(a) | 10 | U16 | Explain client-server databases and distinguish them from distributed databases |
+| MCS-023, June 2016 | Q3(b)(i–ii) | 10 | U5–U6 | Assess the normal form of a book-publishing relation and normalize it through 3NF using supplied dependencies |
+| MCS-023, June 2016 | Q4(a)(i–iii) | 12 | U7–U8 | Write SQL for trip/expense joins, destination filtering and aggregation by salesperson |
+| MCS-023, June 2016 | Q4(b) | 8 | U9 | Define a view, distinguish it from a base table and give view-creation syntax |
+| MCS-023, June 2016 | Q5(a) | 7 | U10 | Explain transaction states using a state-transition diagram |
+| MCS-023, June 2016 | Q5(b) | 8 | U11 | Compare shadow paging and log-based recovery by implementation ease and overhead |
+| MCS-023, June 2016 | Q5(c) | 5 | U11 | Explain database security controls |
+
+Q1 retains its 10+10+5+10+5 allocation. Q2 preserves the 8+6+6 structure and the three distinct ER-to-relational mapping constructs. Q3 and Q4 each retain two parent parts, including the three nested SQL tasks under Q4(a). Q5 retains the printed 7+8+5 marks. All marks were checked against the page images; in particular, the Q1(a) allocation is 10 marks and is not left as OCR-unknown. Provisional current-unit mappings indicate topic alignment only. MCS-023 remains legacy historical evidence and is not interchangeable with current-code MCS-207.
