@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons, 143 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Solved current-code PYQ conversion for the remaining units and final integration audits are active.
+**Status:** In progress; all 16 units and 77 theory lessons, 142 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Solved current-code PYQ conversion for the remaining units and final integration audits are active.
 
 ## Frozen boundaries
 
@@ -18,7 +18,7 @@
 |---|---:|---:|---|
 | Official units | 16 | 16 published | Complete |
 | Lessons | 77 | 77 published | Complete |
-| Unit-wise questions | At least 128 | 143 published: 128 original curriculum practice plus 15 current-code MCS-207-derived exercises | Minimum count complete; PYQ conversion in progress |
+| Unit-wise questions | At least 128 | 142 published: 128 original curriculum practice plus 14 current-code MCS-207-derived exercises | Minimum count complete; PYQ conversion in progress |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
 | Full timed practice papers | 3 | 3 merged and verified (PRs #163–#165) | Complete |
@@ -599,6 +599,17 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Coverage: self joins and outer joins for optional relationships; nested and correlated subqueries using set membership and EXISTS; grouped views, updatability limits and view benefits.
 - Each item retains source ID, paper code, session, exact question part, printed source marks, programme context and official PDF URL. Scenarios and worked solutions are independently authored; source marks are provenance only.
 - Unit 8 preserves eight original curriculum-practice questions and adds three current-code-derived exercises (11 total). Unit 8 current-code-derived practice is distinct from the original questions and from legacy MCS-023 evidence.
-- The question bank now contains 143 exercises: 128 original curriculum-practice questions and 15 current-code MCS-207-derived exercises across Units 3, 5, 7 and 8.
+- The question bank now contains 142 exercises: 128 original curriculum-practice questions and 14 current-code MCS-207-derived exercises across Units 3, 5, 7, 8 and 9.
 - Updated Unit 8 regression tests to require eight original plus three sourced exercises and validate source metadata. Updated the browser E2E smoke test to expect 15 official-paper links and the 128/15 provenance summary.
 - Exact-head pull_request CI and merge are pending. No DSA, Statistical Techniques, C++ practical or unrelated course changes are in scope.
+
+
+### Current-code MCS-207-derived learner practice — Unit 9 advanced SQL and provenance correction
+- PR #192's June 2026 Q3(a) source part is indexed under Unit 9 (advanced views, updateability and GROUP BY restrictions), not Unit 8. This milestone moves the existing independently authored exercise to Unit 9 and corrects the Unit 8 attribution/count rather than double-counting it.
+- Unit 9 adds June 2026 Q3(a) (8 source marks): grouped view definition, ordinary versus materialized views, updatability limits for INSERT/UPDATE/DELETE and the scope of WITH CHECK OPTION.
+- Unit 9 adds June 2026 Q3(b)(i) (4 source marks): stored procedures versus triggers, invocation model, use cases and transaction/maintenance implications.
+- Both exercises are paraphrased, independently solved and retain source ID, paper code, session, exact question part, printed source marks, programme context and official PDF URL. Source marks are provenance, not a claim of identical marking.
+- Unit 8 retains eight original questions and two current-code-derived exercises (10 total). Unit 9 retains eight original questions and adds two current-code-derived exercises (10 total).
+- The corrected bank total is 142: 128 original curriculum-practice questions and 14 current-code MCS-207-derived exercises across Units 3, 5, 7, 8 and 9. The earlier 143/15 total is superseded by this correction.
+- Updated Unit 8 and Unit 9 provenance regression tests and browser E2E expectations to 14 official-paper links and the 128/14 provenance summary.
+- Exact-head pull_request CI and merge are pending. DSA, Statistical Techniques, C++ practical and unrelated courses remain untouched.
