@@ -25,7 +25,7 @@
 | DBMS practical sessions | 10 | 10 published; PostgreSQL 16 runtime and browser checks passed in PR #167 | Complete |
 | Revision and quick reference | 16 units | 16 units; 59 rule/example/caveat entries | Published; final audit pending |
 | Current-code PYQ index | 5 papers | Question/part topic index in PR #170 | Merged; solved conversion pending |
-| Legacy PYQ index | 16 papers | Q1-only first pass in Phase 2A | In progress; Q2–Q5 pending | | 16 units | 16 units; 59 rule/example/caveat entries | Published; final audit pending |
+| Legacy PYQ index | 16 papers | Q1-only first pass in Phase 2A | In progress; Q2–Q5 pending |
 | Final audit | 1 | 0 | Not started |
 
 Counts describe repository content, not learner mastery or guaranteed exam performance.
