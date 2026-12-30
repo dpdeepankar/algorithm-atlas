@@ -22,6 +22,8 @@ export default function DbmsCoursePage() {
     publishedModuleIds.has(`dbms-module-${String(unit.unit).padStart(2, "0")}`),
   );
   const publishedQuestions = publishedQuestionUnits.reduce((total, unit) => total + unit.questions.length, 0);
+  const derivedQuestions = publishedQuestionUnits.reduce((total, unit) => total + unit.questions.filter((question) => question.origin === "current-pyq-derived").length, 0);
+  const originalQuestions = publishedQuestions - derivedQuestions;
   return (
     <>
       <SiteHeader />
@@ -45,7 +47,7 @@ export default function DbmsCoursePage() {
             <div>
               <Eyebrow>Learning approach</Eyebrow>
               <h2 className="principle-title">Understand the system. Trace the reasoning. Practise the answer.</h2>
-              <p className="principle-description">All 16 units and 77 theory lessons are published, with 162 worked practice questions (128 original and 34 current-code-derived). Practice includes 16 unit and four block assessments, three original full-length papers, and ten validated PostgreSQL 16 practical sessions. A unit-by-unit revision and quick-reference guide is also available. Sourced practice preserves exact question-level provenance; the final integration audit is in progress.</p>
+              <p className="principle-description">All 16 units and 77 theory lessons are published, with 162 worked practice questions (128 original and 34 current-code-derived). Practice includes 16 unit and four block assessments, three original full-length papers, and ten validated PostgreSQL 16 practical sessions. A unit-by-unit revision and quick-reference guide is also available. Sourced practice preserves exact question-level provenance. Route and responsive smoke checks have passed; lesson depth, solution correctness and full accessibility conformance remain under review.</p>
               <p className="principle-description"><Link href="/courses/dbms/question-bank">Unit-wise worked practice</Link> · <Link href="/courses/dbms/assessments">16 timed unit assessments</Link> · <Link href="/courses/dbms/assessments/blocks">4 timed block assessments</Link> · <Link href="/courses/dbms/practice-papers">Full-length practice papers, including three complete papers</Link> · <Link href="/courses/dbms/practicals">Ten DBMS practical sessions</Link> · <Link href="/courses/dbms/revision">DBMS revision and quick reference</Link></p>
             </div>
             <Database aria-hidden="true" size={30} color="var(--color-accent)" />
@@ -81,7 +83,7 @@ export default function DbmsCoursePage() {
             <div>
               <Eyebrow>Practice</Eyebrow>
               <h2 className="principle-title">{publishedQuestions} questions. Complete reasoning.</h2>
-              <p className="principle-description">Attempt each question before revealing the solution. All {publishedQuestions} published items are original curriculum practice, not labelled as past-paper questions.</p>
+              <p className="principle-description">Attempt each question before revealing the solution. The published bank includes {originalQuestions} original curriculum-practice items and {derivedQuestions} paraphrased MCS-207-derived items. Sourced exercises retain their paper, session, question-part and official-URL provenance.</p>
               <ButtonLink href="/courses/dbms/question-bank" variant="secondary">Open worked question bank</ButtonLink>
             </div>
             <FileQuestion aria-hidden="true" size={30} color="var(--color-accent)" />
