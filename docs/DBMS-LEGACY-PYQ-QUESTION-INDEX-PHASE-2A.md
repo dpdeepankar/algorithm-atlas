@@ -1,7 +1,7 @@
 # MCS-023 Predecessor PYQ Index — Phase 2A/2B
 
 **Audit cutoff:** 30 December 2026  
-**Scope:** Q1 first-pass coverage across all 16 predecessor MCS-023 papers, plus complete Q1–Q5 indexing for June and December 2023. This remains a partial corpus audit and is not a learner question bank. MCS-023 is legacy evidence and is never interchangeable with current-code MCS-207.
+**Scope:** Q1 first-pass coverage across all 16 predecessor MCS-023 papers, plus complete Q1–Q5 indexing for June and December 2023 and June and December 2022. This remains a partial corpus audit and is not a learner question bank. MCS-023 is legacy evidence and is never interchangeable with current-code MCS-207.
 
 ## Method and boundaries
 
@@ -9,7 +9,7 @@
 - Each entry retains the exact paper ID, archive session, question/part identifier, mapped current unit, and official PDF URL.
 - The December 2020 archive session is retained as December 2020 while the PDF's printed examination date is February 2021.
 - Current-unit mappings are provisional topic alignment only. They do not assert syllabus equivalence between the predecessor and current course.
-- Phase 2A indexes Q1 parts visible in the reviewed PDF text. Phase 2B indexes all question parts in the June and December 2023 papers. Other papers' Q2–Q5 parts and incomplete Q1 extractions remain unaudited. No recurrence percentages are calculated.
+- Phase 2A indexes Q1 parts visible in the reviewed PDF text. Phase 2B and Phase 2C index all question parts in the December and June 2023 papers respectively; Phase 2D covers June 2022; Phase 2E covers December 2022. Other papers' Q2–Q5 parts and incomplete Q1 extractions remain unaudited. No recurrence percentages are calculated.
 
 ## Q1 index
 
@@ -194,3 +194,33 @@ The paper's printed Q1 has eight five-mark parts. Q3(b) contains four explicitly
 | MCS-023, June 2022 | Q5(d) | 5 | U5 | Functional dependencies |
 
 Q1 has seven parts with a 10-mark Q1(e); Q2 has two 10-mark parts; Q3(c) contains three 2-mark SQL tasks; Q4 and Q5 each contain four 5-mark parts. The paper-level structure and allocations are preserved rather than normalised into artificial equal-weight questions.
+
+
+## Phase 2E — December 2022 complete paper index
+
+**Source ID:** `mcs023-2022-dec`  
+**Archive session:** December 2022  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/SOCIS/BCA/MCS-023.pdf  
+**Verification:** Official 11-page PDF opened and all page text inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Question/part identifiers and printed marks are retained; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, December 2022 | Q1(a) | 8 | U2 | Apply entity and referential integrity rules to proposed order rows, including null and missing-reference cases |
+| MCS-023, December 2022 | Q1(b) | 6 | U10 | Determine conflict serializability of a two-transaction schedule |
+| MCS-023, December 2022 | Q1(c) | 6 | U5–U6 | Test a relation against 3NF using a stated functional dependency and decompose if required |
+| MCS-023, December 2022 | Q1(d)(i–iii) | 6 | U7–U8 | Write SQL for name-pattern filtering, department/stipend filtering and a conditional stipend update |
+| MCS-023, December 2022 | Q1(e) | 6 | U3 | Model a many-to-many faculty/course teaching relationship and map it to relations |
+| MCS-023, December 2022 | Q1(f) | 4 | U4 | Compare file-organisation techniques selected by access key and explain their implementation |
+| MCS-023, December 2022 | Q1(g) | 4 | U16 | State fragmentation rules and derive horizontal fragments using selection |
+| MCS-023, December 2022 | Q2(a)(i–ii) | 6 | U2 | Compute union and intersection of two union-compatible relations |
+| MCS-023, December 2022 | Q2(b)(i–iii) | 8 | U7–U8 | Explain ordering and aggregate functions, then evaluate ordered, maximum and average queries on supplied rows |
+| MCS-023, December 2022 | Q2(c) | 6 | U1 | Explain three-level database architecture and its relationship to data independence |
+| MCS-023, December 2022 | Q3(a) | 6 | U2 | Identify primary, candidate and foreign-key roles in related student and department relations |
+| MCS-023, December 2022 | Q3(b) | 6 | U10 | Use COMMIT and ROLLBACK in an atomic two-account transfer |
+| MCS-023, December 2022 | Q3(c) | 8 | U10 | Explain deadlock conditions and show how wait-die prevents deadlock |
+| MCS-023, December 2022 | Q4(a)(i–iv) | 12 | U10 | Explain shared/exclusive and multiple-mode locks; analyse lock grants, serializability and schedule output |
+| MCS-023, December 2022 | Q4(b) | 8 | U11 | Construct an authorization matrix for administrator and ordinary-user access to student attributes |
+| MCS-023, December 2022 | Q5(a)(i–iv) | 10 | U7–U9 | Write and explain SQL for sequences, outer joins, views with CHECK OPTION and access grants |
+| MCS-023, December 2022 | Q5(b) | 10 | U5–U6 | Explain BCNF, anomalies and why it is stricter than 3NF with an example |
+
+Q1 retains its seven source parts and printed 40-mark total. Q1(d) contains three 2-mark SQL tasks. Q2(b) retains the source's grouped query-evaluation subparts; Q4(a) retains four schedule/locking subparts under its 12-mark allocation. The index does not split nested tasks into artificial additional questions.

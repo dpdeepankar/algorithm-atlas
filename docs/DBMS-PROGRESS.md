@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons, 128 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. Five current-code MCS-207 papers are question-indexed; Q1 is first-pass indexed across all 16 predecessor MCS-023 papers, and June/December 2023 plus June 2022 predecessor papers are indexed across Q1–Q5. Remaining paper sections, solved PYQ conversion and final integration audits are active.
+**Status:** In progress; all 16 units and 77 theory lessons, 128 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. Five current-code MCS-207 papers are question-indexed; Q1 is first-pass indexed across all 16 predecessor MCS-023 papers, and June/December 2023 and June/December 2022 predecessor papers are indexed across Q1–Q5. Remaining paper sections, solved PYQ conversion and final integration audits are active.
 
 ## Frozen boundaries
 
@@ -25,7 +25,7 @@
 | DBMS practical sessions | 10 | 10 published; PostgreSQL 16 runtime and browser checks passed in PR #167 | Complete |
 | Revision and quick reference | 16 units | 16 units; 59 rule/example/caveat entries | Published; final audit pending |
 | Current-code PYQ index | 5 papers | Question/part topic index in PR #170 | Merged; solved conversion pending |
-| Legacy PYQ index | 16 papers | Q1 first pass across 16; Q1–Q5 indexed for June 2022, June 2023 and December 2023 | In progress; 13 papers' Q2–Q5 and incomplete Q1 extractions pending |
+| Legacy PYQ index | 16 papers | Q1 first pass across 16; Q1–Q5 indexed for June/December 2022 and June/December 2023 | In progress; 12 papers' Q2–Q5 and incomplete Q1 extractions pending |
 | Final audit | 1 | 0 | Not started |
 
 Counts describe repository content, not learner mastery or guaranteed exam performance.
@@ -440,3 +440,12 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - A separate June 2022 online paper variant was not substituted for the catalogue's exact BCA archive source. The catalogue source ID and official URL are retained.
 - New milestone branch: `feat/dbms-legacy-pyq-2022-jun-full-index`. The index and progress ledger are the only intended changed files. Exact-head CI and merge remain pending.
 - No learner-facing PYQ-derived questions have been created from this index; paraphrased worked-solution conversion remains a separate pending phase.
+
+
+### Legacy predecessor PYQ audit — June 2022 merged; December 2022 complete-paper index in progress
+- PR #174 merged by squash after exact-head pull_request CI run #692 (52668698639) passed. Exact validated head: `b31f7daddafbcc9788d5fa16a015928b7406654e`. Merge SHA and independently fetched merge commit: `6290037b1d573e719b21fd7d777c571a595c4a40`. PR state verified closed/merged. No post-merge push workflow run was returned.
+- PR #174 indexed all Q1–Q5 parts for June 2022 source `mcs023-2022-jun`, retaining the exact catalogue source URL, question labels, marks and provisional topic mappings.
+- The next bounded milestone indexes all Q1–Q5 parts of December 2022 source `mcs023-2022-dec`. Official 11-page PDF opened and all page text inspected: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/SOCIS/BCA/MCS-023.pdf
+- December 2022 index records 17 grouped question/part rows, retaining nested SQL, schedule and authorization subparts and source marks. Topics include integrity, serializability, 3NF, SQL, ER mapping, file organisation, horizontal fragmentation, data independence, deadlocks/wait-die, lock analysis, access control and BCNF.
+- This is legacy MCS-023 evidence, not current-code MCS-207 evidence. Unit mappings are provisional topic alignment only. No learner-facing PYQ-derived questions have yet been created from this index; paraphrased worked-solution conversion remains separate.
+- New milestone branch: `feat/dbms-legacy-pyq-2022-dec-full-index`. Only the DBMS legacy PYQ index and progress ledger are intended to change. Exact-head CI and merge remain pending.
