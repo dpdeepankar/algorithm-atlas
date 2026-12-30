@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons, 158 worked questions (128 original plus 30 current-code-derived), assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Solved current-code PYQ conversion for the remaining units and final integration audits are active.
+**Status:** In progress; all 16 units and 77 theory lessons, 162 worked questions (128 original plus 34 current-code-derived), assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Current-code-derived practice is published in 10 units; remaining units retain their original curriculum-practice questions. Final integration audits are active.
 
 ## Frozen boundaries
 
@@ -670,3 +670,14 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Unit 16 now contains eight original curriculum-practice questions plus four sourced questions (12 total). Course totals become 128 original + 34 current-code-derived = 162.
 - Updated Unit 16 provenance regression tests, the course-wide Playwright official-paper-link and inventory assertions, implementation notes and progress ledger.
 - Branch: `feat/dbms-current-pyq-unit16-emerging-models`, based on verified main SHA `c7c97739bdc588de96f25cbbdaebe93b25d9c39b`. Exact-head CI and merge pending.
+
+
+### Final integration audit — inventory and provenance reconciliation
+- PR #198 (Unit 16 current-code practice) passed exact-head pull_request CI run #727 across dependency installation, lint, typecheck, unit tests, production build, Playwright installation and browser E2E. Squash merge SHA and independently verified main SHA: `7ab13e5eae5511b7431b1c89992c9e6cc5eddbf0`.
+- Reconciled the live main-branch manifest and question bank: 16 modules, 77 published lessons with contiguous sequences 1–77, and 162 unique questions (128 original plus 34 current-code-derived).
+- Unit question counts, in order: 8, 8, 11, 8, 13, 8, 12, 10, 10, 12, 11, 8, 8, 13, 10, 12. Ten units contain sourced practice: 3, 5, 7, 8, 9, 10, 11, 14, 15 and 16.
+- Audited all 34 source references against the official source catalogue: no unknown source IDs, metadata mismatches, missing provenance fields or duplicate paper-part references. All derived items retain one source reference and a worked solution/remediation. All 34 use current-code MCS-207 papers; no legacy MCS-023 paper is misrepresented as current-code learner practice.
+- Unit 16 contains eight original questions and four sourced questions: December 2024 Q5(c), June 2025 Q5(a) and Q5(b), and December 2025 Q5(d). The source papers identify PGDCA-NEW; programme context is preserved and source marks are provenance only.
+- Assessment inventory audit: 16 unit assessments with four existing original questions each, and four block assessments with eight existing original questions each. These assessment selections resolve to the question bank and do not silently relabel sourced questions as original.
+- Added a course-wide regression test for lesson sequencing, unit counts, total and unique question IDs, sourced-question count, exact source-catalogue metadata, unique source parts and worked-solution completeness. Updated the question-bank methodology and this ledger to remove stale 158/30 inventory claims.
+- Next audit focus: validate all learner routes and question-bank rendering against the live inventory, inspect the practical companion and revision reference links, and run the complete DBMS regression/E2E suite. DSA and Statistical Techniques remain frozen and untouched.

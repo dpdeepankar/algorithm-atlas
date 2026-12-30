@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import manifest from "../../../content/courses/dbms/manifest.json";
 import bank from "../../../content/courses/dbms/question-bank.json";
+import pyqSources from "../../../content/courses/dbms/pyq-sources.json";
 import { dbmsRegistry } from "./curriculum";
 
 describe("DBMS Unit 1 curriculum", () => {
@@ -260,5 +261,40 @@ describe("DBMS Unit 1 curriculum", () => {
       expect(question.solutionSteps.length).toBeGreaterThanOrEqual(6);
       expect(question.remediation.length).toBeGreaterThanOrEqual(2);
     }
+  });
+
+  it("passes the DBMS course-wide lesson, question-bank and PYQ provenance integrity audit", () => {
+    const published = manifest.lessons.filter((lesson) => lesson.status === "published");
+    expect(manifest.modules).toHaveLength(16);
+    expect(published).toHaveLength(77);
+    expect(published.map((lesson) => lesson.sequence)).toEqual(Array.from({ length: 77 }, (_, index) => index + 1));
+
+    const questions = bank.units.flatMap((unit) => unit.questions.map((question) => ({ ...question, unit: unit.unit })));
+    expect(bank.units.map((unit) => unit.questions.length)).toEqual([8, 8, 11, 8, 13, 8, 12, 10, 10, 12, 11, 8, 8, 13, 10, 12]);
+    expect(questions).toHaveLength(162);
+    expect(questions.filter((question) => question.origin === "curriculum-practice")).toHaveLength(128);
+    const derived = questions.filter((question) => question.origin === "current-pyq-derived");
+    expect(derived).toHaveLength(34);
+    expect(new Set(questions.map((question) => question.id)).size).toBe(162);
+
+    const sourceParts: string[] = [];
+    for (const question of derived) {
+      expect(question.sourceRefs).toHaveLength(1);
+      const source = question.sourceRefs[0];
+      const catalogue = pyqSources.papers.find((paper) => paper.id === source.sourceId);
+      expect(catalogue, question.id).toBeDefined();
+      expect(source.paperCode).toBe("MCS-207");
+      expect(source.paperCode).toBe(catalogue?.paperCode);
+      expect(source.session).toBe(catalogue?.session);
+      expect(source.programme).toBe(catalogue?.programme);
+      expect(source.officialUrl).toBe(catalogue?.officialUrl);
+      expect(source.sourceMarks).toBeGreaterThan(0);
+      expect(source.sourceId).toMatch(/^mcs207-/);
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(6);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+      sourceParts.push(source.sourceId + ":" + source.questionPart);
+    }
+    expect(new Set(sourceParts).size).toBe(34);
+    expect(derived.filter((question) => question.unit === 16)).toHaveLength(4);
   });
 });
