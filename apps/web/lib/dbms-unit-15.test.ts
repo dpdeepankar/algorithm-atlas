@@ -38,12 +38,29 @@ describe("DBMS Unit 15 NoSQL databases", () => {
     expect(source).toMatch(/failure|failure modes/i);
   });
 
-  it("provides eight complete original curriculum-practice questions", () => {
-    expect(unit?.questions).toHaveLength(8);
-    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(8);
+  it("provides eight original and two sourced questions with exact provenance", () => {
+    expect(unit?.questions).toHaveLength(10);
+    const original = unit?.questions.filter((question) => question.origin === "curriculum-practice") ?? [];
+    const sourcedQuestions = unit?.questions.filter((question) => question.origin === "current-pyq-derived") ?? [];
+    expect(original).toHaveLength(8);
+    expect(sourcedQuestions.map((question) => question.id)).toEqual([
+      "dbms-u15-pyq-2025-dec-q1h",
+      "dbms-u15-pyq-2025-dec-q5c"
+    ]);
+    expect(sourcedQuestions.map((question) => question.sourceRefs[0]?.questionPart)).toEqual(["Q1(h)", "Q5(c)"]);
+    expect(sourcedQuestions.every((question) => question.sourceRefs.length === 1
+      && question.sourceRefs[0].sourceId === "mcs207-2025-dec"
+      && question.sourceRefs[0].paperCode === "MCS-207"
+      && question.sourceRefs[0].session === "December 2025"
+      && question.sourceRefs[0].programme === "PGDCA-NEW"
+      && question.sourceRefs[0].officialUrl === "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MCS-207.pdf")).toBe(true);
+    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(10);
     for (const question of unit?.questions ?? []) {
-      expect(question.origin).toBe("curriculum-practice");
-      expect(question.sourceRefs).toHaveLength(0);
+      if (question.origin === "curriculum-practice") expect(question.sourceRefs).toHaveLength(0);
+      else {
+        expect(question.origin).toBe("current-pyq-derived");
+        expect(question.sourceRefs).toHaveLength(1);
+      }
       expect(question.marks).toBeGreaterThan(0);
       expect(question.prompt.length).toBeGreaterThan(40);
       expect(question.answerSummary.length).toBeGreaterThan(0);
