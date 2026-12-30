@@ -139,19 +139,36 @@ describe("DBMS Unit 1 curriculum", () => {
     }
   });
 
-  it("provides eight complete Unit 3 questions with honest provenance", () => {
+  it("preserves eight original Unit 3 questions with honest provenance", () => {
     const unit = bank.units.find((entry) => entry.unit === 3);
-    expect(unit?.questions).toHaveLength(8);
+    const originalQuestions = unit?.questions.filter((question) => question.origin === "curriculum-practice") ?? [];
+    expect(originalQuestions).toHaveLength(8);
     const ids = unit?.questions.map((question) => question.id) ?? [];
     expect(new Set(ids).size).toBe(ids.length);
-    for (const question of unit?.questions ?? []) {
-      expect(question.origin).toBe("curriculum-practice");
+    for (const question of originalQuestions) {
       expect(question.sourceRefs).toHaveLength(0);
       expect(question.marks).toBeGreaterThan(0);
       expect(question.prompt.length).toBeGreaterThan(40);
       expect(question.answerSummary.length).toBeGreaterThan(0);
       expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
       expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("provides three fully solved current-code MCS-207-derived Unit 3 exercises with exact provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 3);
+    const derived = unit?.questions.filter((question) => question.origin === "current-pyq-derived") ?? [];
+    expect(derived).toHaveLength(3);
+    expect(derived.map((question) => question.sourceRefs[0]?.questionPart)).toEqual(["Q1(f)", "Q1(a)(i–vi)", "Q1(a)(i–vi)"]);
+    expect(new Set(derived.map((question) => question.sourceRefs[0]?.sourceId)).size).toBe(3);
+    for (const question of derived) {
+      expect(question.sourceRefs).toHaveLength(1);
+      expect(question.sourceRefs[0].paperCode).toBe("MCS-207");
+      expect(question.sourceRefs[0].officialUrl).toMatch(/^https:\/\//);
+      expect(question.prompt.length).toBeGreaterThan(80);
+      expect(question.answerSummary.length).toBeGreaterThan(0);
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(8);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(3);
     }
   });
 
