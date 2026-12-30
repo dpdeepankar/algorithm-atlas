@@ -513,3 +513,11 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - June 2018 includes eight five-mark compulsory Q1 parts; ANSI-SPARC architecture, supplier normalisation, ER modelling, serializability, WAL, wait-for graphs, 2PL/2PC, deadlock prevention, optimistic scheduling and five optional short notes. The index preserves nested marks and the four-of-five Q5 instruction.
 - This is documentation-only legacy MCS-023 evidence, not current-code MCS-207 evidence. Learner-facing PYQ-derived practice and worked solutions remain separate pending work.
 - New branch: `feat/dbms-legacy-pyq-2018-jun-full-index`. Only the DBMS legacy PYQ index and progress ledger are intended to change. Exact-head CI and merge remain pending. DSA and Statistical Techniques remain frozen and untouched.
+
+
+### Legacy predecessor PYQ audit — June 2018 merged; December 2018 complete-paper index in progress
+- PR #182 merged after exact-head pull_request CI run #701 (52706547540) completed successfully. Exact validated head: b7ae0365d70b4b2d616e2defffda43dea86a19ff. Squash merge SHA and independently verified main SHA: e383abb9b4ed3a23b6b2837f957cce80a2b0a239.
+- PR #182 indexed all Q1–Q5 parts for predecessor source `mcs023-2018-jun`, preserving question labels, marks, nested tasks, provisional unit mappings and official PDF URL. Index and progress ledger were the only intended changed files.
+- Next bounded milestone indexes all Q1–Q5 parts of December 2018 predecessor source `mcs023-2018-dec`. Official four-page PDF opened and all four pages inspected: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202018/SOCIS/PGDCA.ADCA.MCA/MCS-023.PDF
+- December 2018 has eight five-mark Q1 parts, two ten-mark Q2 parts, two ten-mark Q3 parts, four grouped Q4 parts (including two four-mark subparts) and five optional five-mark Q5 short notes. The index preserves original groupings and marks.
+- This remains documentation-only legacy MCS-023 evidence, not current-code MCS-207 evidence. Learner-facing PYQ-derived practice and worked solutions remain separate pending work. DSA and Statistical Techniques remain frozen and untouched.
