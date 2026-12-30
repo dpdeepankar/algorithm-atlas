@@ -293,3 +293,34 @@ Q1(d) contains five distinct two-mark SQL tasks under a single ten-mark source p
 | MCS-023, December 2021 | Q5(b)(i–ii) | 10 | U5–U6 | Explain lossless-join and dependency-preserving decomposition with examples |
 
 Q1(d) contains three two-mark SQL subparts under its six-mark allocation. Q2(c) contains two relational-algebra output tasks under four marks. Q3(a) contains two lock-mode subparts under six marks. Q5 has two paired five-mark topics. The table preserves these source groupings rather than counting every nested task as a separate top-level question. Unit mappings are provisional topic alignment; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2H — June 2020 complete paper index
+
+**Source ID:** mcs023-2020-jun  
+**Archive session:** June 2020  
+**Official PDF:** https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202020/SOCIS/PGDCA.ADCA.MCA/MCS-023.PDF  
+**Verification:** Official four-page PDF opened; all four pages inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. The PDF's printed session and the catalogue archive session both identify June 2020. Topic descriptions are paraphrased; original question/part labels and marks are retained.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, June 2020 | Q1(a) | 5 | U1 | Explain the ANSI-SPARC three-schema architecture and why separating external, conceptual and internal views is useful |
+| MCS-023, June 2020 | Q1(b) | 5 | U11 | Explain how data security controls and data-integrity rules complement one another, using a diagram |
+| MCS-023, June 2020 | Q1(c) | 5 | U6 | Define 3NF and BCNF and demonstrate why BCNF implies 3NF but not conversely |
+| MCS-023, June 2020 | Q1(d) | 5 | U16 | Explain distributed-database replication, its availability/locality benefits, and complete versus selective replication |
+| MCS-023, June 2020 | Q1(e) | 5 | U3 | Design an ER model for a manufacturer, products, customers, customer offices and orders, stating reasonable attributes |
+| MCS-023, June 2020 | Q1(f) | 5 | U2 | Define integrity constraints, explain their purpose and distinguish their principal types |
+| MCS-023, June 2020 | Q1(g) | 5 | U4 | Explain database indexes and compare when a B-tree is preferable to a binary-search-tree index |
+| MCS-023, June 2020 | Q1(h) | 5 | U3 | Distinguish strong and weak entity types and identify them in the manufacturing ER design |
+| MCS-023, June 2020 | Q2(a) | 10 | U5 | Define normalization, state the 2NF condition and explain insertion, deletion and update anomalies addressed by normalization |
+| MCS-023, June 2020 | Q2(b) | 10 | U10 | Explain concurrent transaction execution and analyse the correctness problems it can introduce |
+| MCS-023, June 2020 | Q3(a)(i–iii) | 10 | U8 | Explain relational algebra and its relationship to SQL, then illustrate selection, projection and join |
+| MCS-023, June 2020 | Q3(b) | 10 | U1 | Explain the database manager's role and major components with a diagram |
+| MCS-023, June 2020 | Q4(a)(i–iv) | 10 | U5 | Define functional dependency and distinguish full, partial, transitive and trivial dependencies |
+| MCS-023, June 2020 | Q4(b)(i–ii) | 10 | U5–U6 | Explain lossless-join decomposition and dependency-preserving decomposition with examples |
+| MCS-023, June 2020 | Q5(i) | 5 | U10 | Explain the two-phase locking protocol |
+| MCS-023, June 2020 | Q5(ii) | 5 | U10–U11 | Explain the two-phase commit protocol and its coordination purpose |
+| MCS-023, June 2020 | Q5(iii) | 5 | U10 | Explain timestamp-ordering concurrency control |
+| MCS-023, June 2020 | Q5(iv) | 5 | U11 | Explain checkpoints and how they reduce recovery work |
+
+Q1 contains eight five-mark parts. Q3(a) groups three relational-algebra operations under its ten-mark allocation; Q4(a) groups four dependency categories and Q4(b) groups two decomposition properties. Q5 contains four five-mark short notes. The source's allocations are retained rather than counting nested tasks as additional top-level questions. Current-unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.

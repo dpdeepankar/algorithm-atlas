@@ -467,3 +467,12 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - December 2021 records 19 grouped question/part entries, retaining nested SQL, relational-algebra, locking and decomposition subparts. Topics include entity integrity, conflict serializability, 2NF, SQL aggregates, ER specialization, B-tree/indexing, views, locks, replication, precedence graphs, log-based recovery and client-server architecture.
 - The December 2021 work is legacy MCS-023 evidence, not current MCS-207 evidence. The index is traceability material only; paraphrased solved learner questions remain a separate pending deliverable.
 - New branch: `feat/dbms-legacy-pyq-2021-dec-full-index`. Only the DBMS legacy PYQ index and progress ledger are intended to change. Exact-head CI and merge are pending.
+
+
+### Legacy predecessor PYQ audit — December 2021 merged; June 2020 complete-paper index in progress
+- PR #177 merged after exact-head pull_request CI run #696 (52692443673) completed successfully. Exact validated head: bddae23bf624d910c763428c9831c88eeb3ad825. The merge commit and updated main ref were independently fetched; current main SHA: a4a16a58f087dd69aca67e8ba6499af8809e4243. No post-merge push workflow run was returned.
+- PR #177 indexes all Q1–Q5 parts for predecessor source mcs023-2021-dec, retaining exact question/part labels, marks, nested tasks and the official PDF URL.
+- The next bounded milestone indexes all Q1–Q5 parts of June 2020 predecessor source mcs023-2020-jun. The official four-page PDF was opened and all four pages inspected: https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202020/SOCIS/PGDCA.ADCA.MCA/MCS-023.PDF
+- June 2020 contains eight five-mark Q1 parts, two 10-mark Q2 parts, two 10-mark Q3 parts, two 10-mark Q4 parts and four five-mark Q5 short notes. The index retains nested relational-algebra, functional-dependency and decomposition groupings.
+- The new June 2020 index is documentation-only traceability work. It does not create learner-facing PYQ exercises or claim solved-problem coverage.
+- Current-code MCS-207 remains separate from predecessor MCS-023. DSA and Statistical Techniques remain frozen and untouched.
