@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons, 128 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. Five current-code MCS-207 papers are question-indexed; Q1 is first-pass indexed across all 16 predecessor MCS-023 papers, and June/December 2023 and June/December 2022 predecessor papers are indexed across Q1–Q5. Remaining paper sections, solved PYQ conversion and final integration audits are active.
+**Status:** In progress; all 16 units and 77 theory lessons, 136 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. Five current-code MCS-207 papers are question-indexed; Q1 is first-pass indexed across all 16 predecessor MCS-023 papers, and June/December 2023 and June/December 2022 predecessor papers are indexed across Q1–Q5. Remaining paper sections, solved PYQ conversion and final integration audits are active.
 
 ## Frozen boundaries
 
@@ -18,7 +18,7 @@
 |---|---:|---:|---|
 | Official units | 16 | 16 published | Complete |
 | Lessons | 77 | 77 published | Complete |
-| Unit-wise questions | At least 128 | 128 published; all are original curriculum practice | Complete for minimum count |
+| Unit-wise questions | At least 128 | 136 published: 128 original curriculum practice plus 8 current-code MCS-207-derived exercises | Minimum count complete; PYQ conversion in progress |
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
 | Full timed practice papers | 3 | 3 merged and verified (PRs #163–#165) | Complete |
@@ -573,3 +573,13 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Unit 3 now has 11 questions: 8 original curriculum-practice items plus 3 current-code MCS-207-derived exercises. Existing 128 original questions remain unchanged.
 - Worked solutions cover ER entities, key selection, 1:M and M:N relationships, associative entities, optionality, foreign-key placement and transaction-specific line attributes. Current MCS-207 evidence remains separate from legacy MCS-023 predecessor evidence.
 - Exact-head CI and merge are pending. DSA and Statistical Techniques remain frozen and untouched.
+
+
+### Current-code MCS-207-derived learner practice — Unit 5 normalization batch
+- PR milestone adds five paraphrased and independently solved Unit 5 exercises sourced from current-code MCS-207 papers: June 2024 Q1(b), June 2025 Q3(a), December 2025 Q1(c), and June 2026 Q2(a) and Q2(b).
+- Coverage: lossless join and dependency preservation; FD closure and transitive dependency; 2NF decomposition; 3NF versus BCNF; dependency-preserving decomposition and a separate lossless-join proof.
+- Each item retains source ID, paper code, session, exact question part, printed source marks, programme context and official PDF URL. The source marks are provenance only; the authored practice is not claimed to share identical marking.
+- Unit 5 retains its eight original curriculum-practice questions and now has five additional current-code-derived exercises (13 total). Unit 3 retains its three derived exercises. The question bank therefore has 136 items: 128 original plus eight current-code-derived.
+- MCS-207 current-code sources remain distinct from the MCS-023 predecessor index. No legacy MCS-023 exercise is claimed as current-code practice.
+- PR #189 was merged at `9c79b663fde0a9464a677ef42fd900648b91bc29`; this milestone is based on that verified main commit. Exact-head CI and merge for the Unit 5 batch remain pending.
+- DSA and Statistical Techniques remain frozen and untouched.

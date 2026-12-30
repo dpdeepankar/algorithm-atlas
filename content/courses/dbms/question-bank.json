@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed. Unit 3 now includes three paraphrased current-code MCS-207-derived exercises from June 2024, December 2024 and June 2025. Each retains exact paper ID, question/part, printed source marks, programme context and official PDF URL; scenarios are changed and worked solutions are authored independently. These are same-code past-paper-derived practice, not claims that the papers were BCA_NEW sittings.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed. Unit 3 now includes three paraphrased current-code MCS-207-derived exercises from June 2024, December 2024 and June 2025. Each retains exact paper ID, question/part, printed source marks, programme context and official PDF URL; scenarios are changed and worked solutions are authored independently. These are same-code past-paper-derived practice, not claims that the papers were BCA_NEW sittings. Unit 5 retains eight original curriculum-practice questions and adds five paraphrased, independently solved current-code MCS-207-derived normalization exercises from June 2024, June 2025, December 2025 and June 2026. Each derived item records exact source ID, paper code, session, question part, printed source marks, programme context and official PDF URL. Source marks are provenance, not a claim of identical marking. Unit 5 now contains 13 questions: eight original and five current-code-derived.",
   "units": [
     {
       "unit": 1,
@@ -992,6 +992,172 @@
           "id": "dbms-u05-q08",
           "origin": "curriculum-practice",
           "sourceRefs": []
+        },
+        {
+          "id": "dbms-u05-pyq-2024-jun-q1b",
+          "origin": "current-pyq-derived",
+          "topic": "Lossless join and dependency preservation",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "An inventory relation R(Item, Warehouse, Manager) is decomposed into ITEM_WAREHOUSE(Item, Warehouse) and WAREHOUSE_MANAGER(Warehouse, Manager). The business rules include Warehouse → Manager and no dependency from Item to Warehouse. Determine whether the decomposition is lossless and whether the original dependencies are preserved. State any assumption needed.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2024-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2024",
+              "questionPart": "Q1(b)",
+              "sourceMarks": 5,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOCIS/PGDCA_NEW/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "The common attribute is Warehouse. Since Warehouse → Manager, Warehouse determines WAREHOUSE_MANAGER, so the binary decomposition is lossless. The stated dependency is preserved in WAREHOUSE_MANAGER; any additional original dependency must be checked against the projected dependencies.",
+          "solutionSteps": [
+            "The intersection of the two component schemas is {Warehouse}.",
+            "For a binary decomposition, a sufficient and necessary lossless-join test is that the common attributes functionally determine all attributes of at least one component under F+.",
+            "Warehouse → Manager is given, so Warehouse+ contains Warehouse and Manager, which is the complete WAREHOUSE_MANAGER schema.",
+            "Therefore joining ITEM_WAREHOUSE and WAREHOUSE_MANAGER on Warehouse cannot introduce spurious tuples, and the decomposition is lossless.",
+            "The dependency Warehouse → Manager is enforceable within WAREHOUSE_MANAGER, so that dependency is preserved.",
+            "The question does not specify every FD in the original relation. It is not valid to claim that all dependencies are preserved without the complete FD set and its projections."
+          ],
+          "remediation": [
+            "Do not confuse lossless join with dependency preservation; test them separately.",
+            "A complete dependency-preservation conclusion requires the complete original FD set, not only one stated dependency."
+          ]
+        },
+        {
+          "id": "dbms-u05-pyq-2025-jun-q3a",
+          "origin": "current-pyq-derived",
+          "topic": "Functional dependencies and decomposition properties",
+          "marks": 7,
+          "difficulty": "Advanced",
+          "prompt": "A service relation R(Ticket, Agent, Team, TeamLead, ResolutionCode) has FDs Ticket → Agent, Agent → Team, Team → TeamLead, and (Ticket, ResolutionCode) → ResolutionCode. Find a candidate key, identify a transitive dependency, and explain how decomposition should be assessed for losslessness and dependency preservation.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2025",
+              "questionPart": "Q3(a)",
+              "sourceMarks": 7,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Ticket and ResolutionCode form a candidate key. Ticket → Agent → Team → TeamLead is a transitive chain; the redundant team facts should be separated while checking lossless join and preservation of each original FD.",
+          "solutionSteps": [
+            "Compute Ticket+ = {Ticket, Agent, Team, TeamLead}; ResolutionCode is not determined by the listed FDs.",
+            "Compute (Ticket, ResolutionCode)+; it contains Ticket, ResolutionCode, Agent, Team and TeamLead, so it is a superkey.",
+            "Neither Ticket nor ResolutionCode alone determines all attributes, so {Ticket, ResolutionCode} is a candidate key.",
+            "The chain Ticket → Agent, Agent → Team and Team → TeamLead implies Ticket → Team and Ticket → TeamLead by transitivity.",
+            "A possible decomposition separates AGENT(Agent, Team), TEAM(Team, TeamLead), and TICKET(Ticket, Agent, ResolutionCode).",
+            "For each decomposition step, test the binary lossless-join criterion using the common attributes and F+; do not infer losslessness merely from removing redundancy.",
+            "Project the original FDs onto the components and verify that their union implies every original FD. If an FD is not preserved, local enforcement is not possible without joins or coordination."
+          ],
+          "remediation": [
+            "A candidate key must determine every attribute; do not treat Ticket alone as a key when ResolutionCode is independent.",
+            "Transitive dependency is a logical implication through intermediate attributes, not merely a long column list.",
+            "Losslessness and dependency preservation are independent correctness properties."
+          ]
+        },
+        {
+          "id": "dbms-u05-pyq-2025-dec-q1c",
+          "origin": "current-pyq-derived",
+          "topic": "2NF decomposition and key derivation from FDs",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A dispatch relation R(ShipmentId, ProductId, ShipmentDate, ProductName, Units) has FDs (ShipmentId, ProductId) → ShipmentDate, ProductName, Units and ProductId → ProductName. Assume the only candidate key is (ShipmentId, ProductId). Identify the 2NF violation and decompose the relation.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2025",
+              "questionPart": "Q1(c)",
+              "sourceMarks": 5,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "ProductName depends on only ProductId, a proper subset of the composite candidate key. Decompose PRODUCT(ProductId, ProductName) and SHIPMENT_LINE(ShipmentId, ProductId, ShipmentDate, Units).",
+          "solutionSteps": [
+            "The declared candidate key is (ShipmentId, ProductId).",
+            "ProductId → ProductName means ProductName is functionally dependent on a proper subset of that candidate key.",
+            "ProductName is non-prime under the stated key assumption, so this is a partial dependency and violates 2NF.",
+            "Create PRODUCT(ProductId, ProductName), with ProductId as its primary key.",
+            "Create SHIPMENT_LINE(ShipmentId, ProductId, ShipmentDate, Units), retaining the composite key and ProductId as a foreign key.",
+            "The decomposition removes the partial dependency from the relation containing the composite key while preserving the product description with its determinant."
+          ],
+          "remediation": [
+            "2NF is defined relative to every candidate key, so state the key assumptions explicitly.",
+            "A partial dependency has a determinant that is a proper subset of a candidate key and determines a non-prime attribute."
+          ]
+        },
+        {
+          "id": "dbms-u05-pyq-2026-jun-q2a",
+          "origin": "current-pyq-derived",
+          "topic": "Third normal form and Boyce-Codd normal form",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "Consider R(Consultant, Client, Specialty) with FDs (Consultant, Client) → Specialty and Specialty → Client. Find all candidate keys and decide whether the relation satisfies 3NF and BCNF. Show the prime-attribute test.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "questionPart": "Q2(a)",
+              "sourceMarks": 10,
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Candidate keys are (Consultant, Client) and (Consultant, Specialty). All three attributes are prime. Specialty → Client violates BCNF because Specialty is not a superkey, but it satisfies 3NF because Client is prime.",
+          "solutionSteps": [
+            "(Consultant, Client)+ contains Specialty through the first FD, so (Consultant, Client) is a superkey.",
+            "Neither Consultant nor Client alone determines all attributes, so (Consultant, Client) is minimal and is a candidate key.",
+            "(Consultant, Specialty)+ contains Client through Specialty → Client, so it also determines all attributes.",
+            "Neither Consultant nor Specialty alone determines all attributes, so (Consultant, Specialty) is a second candidate key.",
+            "Every attribute appears in at least one candidate key; therefore Consultant, Client and Specialty are all prime attributes.",
+            "For Specialty → Client, Specialty is not a superkey because its closure is only {Specialty, Client}. Thus BCNF is violated.",
+            "The right-hand attribute Client is prime, so this FD satisfies the 3NF alternative. The other non-trivial FD has a candidate-key determinant.",
+            "Therefore the relation is in 3NF but not BCNF."
+          ],
+          "remediation": [
+            "BCNF requires every determinant of a non-trivial FD to be a superkey.",
+            "3NF also permits a non-superkey determinant when the dependent attribute is prime.",
+            "Find all candidate keys before deciding which attributes are prime."
+          ]
+        },
+        {
+          "id": "dbms-u05-pyq-2026-jun-q2b",
+          "origin": "current-pyq-derived",
+          "topic": "Dependency-preserving decomposition",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A relation R(A,B,C,D) has FDs A → B, B → C and C → D. A proposed decomposition is R1(A,B), R2(B,C), and R3(C,D). Determine whether the original dependencies are preserved and explain how you would independently test losslessness.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "questionPart": "Q2(b)",
+              "sourceMarks": 5,
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "All three original FDs are directly enforceable within one component each, so the decomposition is dependency-preserving. Losslessness must be proved separately, for example by applying the binary lossless-join criterion to a valid sequence of joins.",
+          "solutionSteps": [
+            "Project A → B onto R1(A,B); it is enforceable within R1.",
+            "Project B → C onto R2(B,C); it is enforceable within R2.",
+            "Project C → D onto R3(C,D); it is enforceable within R3.",
+            "The union of projected dependencies therefore contains every original FD, so the decomposition is dependency-preserving.",
+            "Dependency preservation does not itself prove losslessness.",
+            "For a binary join, identify the common attributes and test whether they determine all attributes of at least one component under F+. For a multiway decomposition, use a valid lossless-join test or a chase/tableau method; do not apply the binary test to the entire three-way split in one step.",
+            "Here, R1 and R2 intersect on B, and B → C determines R2, so their join is lossless. The resulting AB C relation and R3 intersect on C, and C → D determines R3, so the second join is also lossless."
+          ],
+          "remediation": [
+            "Dependency preservation asks whether original FDs can be checked locally; losslessness asks whether decomposition/reconstruction introduces spurious tuples.",
+            "For a multiway decomposition, state the join sequence or use a general chase test rather than pretending one binary test covers all components."
+          ]
         }
       ]
     },
