@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dbmsRegistry } from "@/lib/curriculum";
+import { dbmsRegistry } from "./curriculum";
 
 describe("DBMS published lesson navigation invariants", () => {
   const publishedLessons = dbmsRegistry.lessons.filter((lesson) => lesson.status === "published");
