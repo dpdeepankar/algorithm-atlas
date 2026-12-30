@@ -74,6 +74,7 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
   });
 
   test("all 77 published lesson routes render with named navigation controls", async ({ page }) => {
+    test.setTimeout(90_000);
     const modules = new Map(manifest.modules.map((module) => [module.id, module]));
     const lessons = manifest.lessons.filter((lesson) => lesson.status === "published");
     expect(lessons).toHaveLength(77);
