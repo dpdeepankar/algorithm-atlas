@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** Content-complete; final integration verification in progress. All 16 units and 77 theory lessons, 162 worked questions (128 original plus 34 current-code-derived), 16 unit assessments, four block assessments, three original full-length practice papers, ten PostgreSQL 16 practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Current-code-derived practice is published in 10 units. Final route, link and end-to-end integration checks are the remaining gate.
+**Status:** Published course inventory and route/responsive smoke audit verified; final pedagogical, solution-correctness and link-target audit remains in progress. All 16 units and 77 theory lessons, 162 worked questions (128 original plus 34 current-code-derived), 16 unit assessments, four block assessments, three original full-length practice papers, ten PostgreSQL 16 practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Current-code-derived practice is published in 10 units. The all-lesson route and mobile smoke audit passed on exact PR head; this is not a full WCAG conformance claim or a substitute for content-level correctness review.
 
 ## Frozen boundaries
 
@@ -698,3 +698,13 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Confirmed the revision guide renders 16 ordered units and 59 reference entries; dedicated Vitest and Playwright tests cover unit completeness, key revision content, exam method and 390px overflow.
 - Existing Playwright coverage includes 16 unit assessments, four block assessments, all three full-length practice papers, question-bank provenance and mobile overflow checks. A landing-page companion-link integration assertion is being added in the current audit PR.
 - Remaining gate: exact-head CI for the route/link regression and final progress-ledger correction. Do not call the course closed until that CI passes.
+
+
+### PR #202 — all lesson routes and responsive smoke audit merged
+- PR #202 passed exact-head pull_request CI run #736 (run ID 52788405929) on head `462d6e40559f9261bf1df8b809756207bfab0b2a`.
+- The single validation job passed dependency installation, lint, typecheck, unit tests, production build, Playwright setup and the complete browser E2E suite.
+- Browser checks exercised all 77 published lesson routes for HTTP 200, visible main landmark, exactly one visible H1, named visible links/buttons, images with alt attributes and no uncaught page errors.
+- Mobile checks exercised one lesson from each of 16 units and all seven DBMS companion routes at 390px, requiring no horizontal overflow.
+- PR #202 squash-merged; merge SHA and independently verified `main` SHA: `a57b4ecf782ad46620ccfed4572e455570d435ee`.
+- No post-merge push workflow run was returned for the merge SHA. The route checks are targeted smoke coverage, not full WCAG conformance or assistive-technology certification.
+- Remaining work: verify landing-page companion-link destinations and complete lesson-by-lesson teaching depth, technical accuracy, worked-solution, assessment-marking and SQL reproducibility audits. Do not close the course based on inventory or route smoke tests alone.
