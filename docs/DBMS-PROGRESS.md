@@ -581,5 +581,14 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Each item retains source ID, paper code, session, exact question part, printed source marks, programme context and official PDF URL. The source marks are provenance only; the authored practice is not claimed to share identical marking.
 - Unit 5 retains its eight original curriculum-practice questions and now has five additional current-code-derived exercises (13 total). Unit 3 retains its three derived exercises. The question bank therefore has 136 items: 128 original plus eight current-code-derived.
 - MCS-207 current-code sources remain distinct from the MCS-023 predecessor index. No legacy MCS-023 exercise is claimed as current-code practice.
-- PR #189 was merged at `9c79b663fde0a9464a677ef42fd900648b91bc29`; this milestone is based on that verified main commit. Exact-head CI and merge for the Unit 5 batch remain pending.
+- PR #189 was merged at `9c79b663fde0a9464a677ef42fd900648b91bc29`; PR #190 added five Unit 5 current-code-derived exercises and was merged at `6127108f81b062390535c056da38141810a3fb52`. Unit 5 now has 13 questions; Unit 3 has 11.
+- DSA and Statistical Techniques remain frozen and untouched.
+
+
+### Current-code MCS-207-derived learner practice — Unit 7 SQL batch
+- Adds four paraphrased, independently solved SQL exercises from December 2024 Q1(b)(i–iv), June 2025 Q1(b)(i–iv), December 2025 Q1(d), and December 2025 Q2(a)(i–v).
+- Coverage: retrieval and ordering across joins; filtering/grouping/HAVING; DDL and integrity constraints; aggregate joins and distinct-member counting.
+- Each item retains exact source ID, paper code, session, question part, source marks, programme context and official PDF URL. The authored scenarios and worked solutions are independent; source marks are provenance only.
+- Unit 7 will retain its eight original questions and add four current-code-derived exercises (12 total). No predecessor MCS-023 material is mixed into this batch.
+- PR #190 merged at `6127108f81b062390535c056da38141810a3fb52`; exact-head validation and merge for this Unit 7 batch are pending.
 - DSA and Statistical Techniques remain frozen and untouched.
