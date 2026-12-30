@@ -2439,6 +2439,136 @@
             "Always verify transaction syntax and isolation behaviour for the target DBMS."
           ],
           "sourceRefs": []
+        },
+        {
+          "id": "dbms-u10-pyq-2026-jun-q3c",
+          "origin": "current-pyq-derived",
+          "topic": "Transaction properties and concurrent execution",
+          "marks": 8,
+          "difficulty": "Intermediate",
+          "prompt": "A clinic system creates an appointment, reserves a room and records a payment intent. Explain how a transaction protects these related changes, then describe two concurrency problems that could occur if two receptionists book the last available room at the same time.",
+          "answerSummary": "A transaction groups the database changes so they commit together or roll back together. Atomicity prevents partial database booking state, consistency preserves constraints such as one active reservation per room and time slot, isolation controls interference, and durability protects committed state. Concurrent booking attempts need a uniqueness/exclusion constraint or suitable locking/serializable retry; a prior availability read alone is not sufficient.",
+          "solutionSteps": [
+            "Identify the database effects that must form one logical unit: appointment, room reservation and payment-intent record.",
+            "Begin a transaction and check room availability using a concurrency-safe operation, not an unprotected read followed later by an insert.",
+            "Apply the reservation and related rows while enforcing a database constraint that prevents two active reservations for the same room and time slot.",
+            "Atomicity means all database changes commit or none do; consistency means declared and business invariants remain true.",
+            "Isolation governs what concurrent transactions can observe and whether their interleavings are equivalent to a correct serial execution.",
+            "Durability means a successful commit survives failures covered by the database's durability contract.",
+            "Handle a uniqueness conflict or serialization failure by rolling back and retrying or reporting that the slot was taken; a remote payment provider still requires idempotency and compensation because it is outside the database transaction."
+          ],
+          "remediation": [
+            "Separate the four ACID properties instead of describing them as synonyms.",
+            "Do not rely on an availability SELECT without a lock, constraint or serializable conflict check."
+          ],
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf",
+              "questionPart": "Q3(c)",
+              "sourceMarks": 4
+            }
+          ]
+        },
+        {
+          "id": "dbms-u10-pyq-2026-jun-q4a",
+          "origin": "current-pyq-derived",
+          "topic": "Serial and serializable schedules, precedence graphs and locks",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "Consider a schedule with T1 writing item A before T2 reads A, and T2 writing item B before T1 reads B. Construct its precedence graph and decide whether it is conflict-serializable. Explain how locking can prevent this interleaving from violating serializability.",
+          "answerSummary": "The write-read conflict on A creates T1→T2; the write-read conflict on B creates T2→T1. The resulting cycle proves the schedule is not conflict-serializable. A correct locking protocol such as two-phase locking constrains lock acquisition and release so every permitted schedule is conflict-serializable, although deadlocks can still occur.",
+          "solutionSteps": [
+            "Create one graph vertex for each transaction, here T1 and T2.",
+            "For item A, T1's write precedes T2's read, so add the directed edge T1→T2.",
+            "For item B, T2's write precedes T1's read, so add the directed edge T2→T1.",
+            "Inspect the graph: T1→T2→T1 is a directed cycle.",
+            "A schedule is conflict-serializable exactly when its precedence graph is acyclic, so this schedule is not conflict-serializable.",
+            "With two-phase locking, transactions acquire the required shared or exclusive locks during the growing phase and release locks only in the shrinking phase; conflicting operations wait until compatible.",
+            "The lock-point order yields a serial order for a 2PL schedule, but transactions may still wait cyclically, so deadlock handling remains necessary."
+          ],
+          "remediation": [
+            "Add an edge for each cross-transaction same-item conflict where at least one operation is a write.",
+            "A schedule being serializable is not the same as being serial; serial schedules have no interleaving."
+          ],
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf",
+              "questionPart": "Q4(a)",
+              "sourceMarks": 8
+            }
+          ]
+        },
+        {
+          "id": "dbms-u10-pyq-2026-jun-q4c",
+          "origin": "current-pyq-derived",
+          "topic": "Optimistic concurrency control and validation",
+          "marks": 4,
+          "difficulty": "Advanced",
+          "prompt": "An inventory service allows transactions to read stock quantities and buffer proposed updates locally. At commit time, it checks whether another committed transaction changed data that the first transaction relied on. Identify the concurrency-control method, explain its phases and state what happens when validation fails.",
+          "answerSummary": "This is optimistic concurrency control (OCC). A transaction performs reads and buffers writes, validates its read/write sets against relevant concurrent transactions, then installs its writes only if validation succeeds. A failed validation aborts the transaction and normally requires a safe retry.",
+          "solutionSteps": [
+            "Identify the method as optimistic concurrency control because reads proceed without acquiring the usual read locks and conflicts are checked at validation.",
+            "During the read phase, collect the values or versions read and buffer tentative writes privately.",
+            "During validation, compare the transaction's read/write sets and execution interval with relevant concurrent transactions to establish that the proposed commit preserves the protocol's serial order.",
+            "If validation succeeds, apply the buffered writes atomically in the write phase.",
+            "If validation fails, abort and discard the tentative writes; retry only when the operation is safe to repeat and has no unprotected external side effects.",
+            "OCC is attractive when conflicts are uncommon and validation/retry costs are lower than maintaining locks throughout execution."
+          ],
+          "remediation": [
+            "Optimistic control does not mean the system assumes every transaction succeeds; validation is mandatory.",
+            "Keep tentative writes invisible until successful validation and commit."
+          ],
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf",
+              "questionPart": "Q4(c)",
+              "sourceMarks": 4
+            }
+          ]
+        },
+        {
+          "id": "dbms-u10-pyq-2026-jun-q5a",
+          "origin": "current-pyq-derived",
+          "topic": "Wound-wait deadlock prevention",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "Two transactions use timestamps where T_old is older than T_young. T_young currently holds an exclusive lock on record R, and T_old requests the same lock. Apply the wound-wait rule. Then explain the opposite request, when T_young requests a lock held by T_old.",
+          "answerSummary": "In wound-wait, an older requester wounds (forces rollback of) a younger lock holder, so T_old aborts T_young and obtains the lock after it is released. A younger requester must wait when the holder is older. The age-based rule prevents cycles in the wait-for graph; restarted transactions generally retain their original timestamps to avoid starvation.",
+          "solutionSteps": [
+            "Assign a fixed age order using transaction timestamps; the smaller/earlier timestamp represents the older transaction.",
+            "When T_old requests a lock held by T_young, the requester is older, so T_old wounds T_young.",
+            "The younger holder T_young is rolled back and releases its locks; T_old can then acquire the requested lock.",
+            "For the opposite case, if T_young requests a lock held by T_old, the requester is younger, so T_young waits.",
+            "The rule permits waits only in the younger-to-older direction, preventing a cycle in the wait-for graph.",
+            "When a wounded transaction restarts, retaining its original timestamp helps prevent it from repeatedly becoming the youngest and starving."
+          ],
+          "remediation": [
+            "Do not reverse the names: wound-wait lets the older requester abort the younger holder.",
+            "Compare requester age with holder age before deciding wait versus rollback."
+          ],
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf",
+              "questionPart": "Q5(a)",
+              "sourceMarks": 5
+            }
+          ]
         }
       ]
     },
