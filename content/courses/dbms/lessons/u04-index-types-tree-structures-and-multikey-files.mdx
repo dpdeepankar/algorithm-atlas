@@ -72,6 +72,10 @@ Tree node occupancy and order notation vary across textbooks. Product implementa
 - Assuming a table can have multiple independent clustered physical orders.
 - Ignoring index maintenance cost on writes.
 
+## Exam answer structure
+
+Classify the index before describing it: primary or secondary, clustered or non-clustered, dense or sparse, single-key or composite. For a B+ tree question, show the search path and distinguish internal separator keys from leaf entries; state that leaf-level ordering supports range scans. For composite indexes, state the key-column order and explain which leftmost-prefix predicates can use the index. Finish with maintenance and storage trade-offs rather than claiming that every index improves every query.
+
 ## Independent practice with worked answers
 
 **1.** What is the main advantage of a B+ tree for range queries?  
