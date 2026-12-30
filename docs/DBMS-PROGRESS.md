@@ -735,3 +735,9 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - For FDs `A→B, BC→D, D→E, E→C`, only A is absent from all right-hand sides. The complete minimal key set is AC, AD and AE; the former answer incorrectly claimed AC was the only key.
 - Corrected the answer, closure derivations and remediation. Added a regression test that enumerates all attribute subsets, computes closures and verifies the exact minimal candidate-key set.
 - The 162-question bank contains 1,032 worked solution steps. This inventory and targeted audit do not constitute independent mathematical verification of all 162 answers; that remains a release gate.
+
+
+### PostgreSQL practical correctness findings
+- Lab 6's average-paid-total query previously averaged only students with at least one paid payment. This excluded zero-paid students and changed the denominator. Rewrote it to aggregate from all students with a LEFT JOIN and COALESCE, so zero-paid students contribute zero to the per-student average.
+- Lab 10's transfer function now explicitly rejects NULL amount and account identifiers before acquiring locks or changing balances.
+- Added regression assertions for both cases. These are static content/regression checks; the full practical sequence still needs execution against a disposable PostgreSQL 16 instance as a separate release gate.
