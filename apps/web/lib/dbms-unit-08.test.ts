@@ -41,11 +41,14 @@ describe("DBMS Unit 8 complex queries", () => {
     expect(text).toMatch(/Common mistakes/i);
   });
 
-  it("provides eight complete Unit 8 curriculum-practice questions", () => {
-    expect(unit?.questions).toHaveLength(8);
-    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(8);
-    for (const question of unit?.questions ?? []) {
-      expect(question.origin).toBe("curriculum-practice");
+  it("preserves eight original questions and adds three fully sourced current-code exercises", () => {
+    expect(unit?.questions).toHaveLength(11);
+    const original = unit?.questions.filter((question) => question.origin === "curriculum-practice") ?? [];
+    const derived = unit?.questions.filter((question) => question.origin === "current-pyq-derived") ?? [];
+    expect(original).toHaveLength(8);
+    expect(derived).toHaveLength(3);
+    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(11);
+    for (const question of original) {
       expect(question.sourceRefs).toHaveLength(0);
       expect(question.marks).toBeGreaterThan(0);
       expect(question.prompt.length).toBeGreaterThan(40);
@@ -53,6 +56,18 @@ describe("DBMS Unit 8 complex queries", () => {
       expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
       expect(question.remediation.length).toBeGreaterThanOrEqual(2);
     }
+    for (const question of derived) {
+      expect(question.sourceRefs).toHaveLength(1);
+      expect(question.sourceRefs[0].sourceId).toMatch(/^mcs207-/);
+      expect(question.sourceRefs[0].officialUrl).toMatch(/^https:\/\//);
+      expect(question.sourceRefs[0].questionPart.length).toBeGreaterThan(0);
+      expect(question.sourceRefs[0].sourceMarks).toBeGreaterThan(0);
+    }
+    expect(derived.map((question) => question.id)).toEqual([
+      "dbms-u08-pyq-2024-dec-q3c",
+      "dbms-u08-pyq-2025-jun-q5f",
+      "dbms-u08-pyq-2026-jun-q3a",
+    ]);
   });
 
   it("keeps Unit 8 learner-facing content institution-neutral", () => {

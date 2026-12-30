@@ -1931,6 +1931,112 @@
             "Do not treat generated identifiers as gap-free business numbering."
           ],
           "sourceRefs": []
+        },
+        {
+          "id": "dbms-u08-pyq-2024-dec-q3c",
+          "origin": "current-pyq-derived",
+          "topic": "Self joins and outer joins for optional relationships",
+          "marks": 6,
+          "difficulty": "Advanced",
+          "prompt": "A training organisation stores Staff(StaffId, StaffName, SupervisorId) and Workshop(WorkshopId, Title). Each workshop may have zero or many registrations, and each registration belongs to one staff member. Write SQL to show every staff member with their supervisor's name, including staff members who have no supervisor. Then explain how an outer join preserves a workshop that has no registrations, and distinguish this from an inner join.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2024-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2024",
+              "questionPart": "Q3(c)",
+              "sourceMarks": 6,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/downloads/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Use a self LEFT JOIN from Staff to Staff with separate staff and supervisor aliases. Use a second LEFT JOIN from Workshop to Registration when workshops without registrations must remain. An inner join would remove unmatched rows.",
+          "solutionSteps": [
+            "Staff-to-supervisor query: SELECT s.StaffName AS staff_member, p.StaffName AS supervisor FROM Staff AS s LEFT JOIN Staff AS p ON p.StaffId = s.SupervisorId;",
+            "Workshop-preservation query: SELECT w.WorkshopId, w.Title, r.StaffId FROM Workshop AS w LEFT JOIN Registration AS r ON r.WorkshopId = w.WorkshopId;",
+            "Alias Staff twice: s represents the staff member and p represents that staff member's supervisor.",
+            "Join s.SupervisorId to p.StaffId with LEFT JOIN so a staff member with a NULL or unmatched supervisor remains in the result.",
+            "Select s.StaffName and p.StaffName; the supervisor name is NULL when no supervisor row matches.",
+            "To preserve workshops without registrations, start from Workshop and LEFT JOIN Registration on WorkshopId.",
+            "A workshop with no registration receives NULL-extended registration columns but still appears once in the result.",
+            "An INNER JOIN returns only matching row pairs and therefore removes staff without a supervisor and workshops without registrations."
+          ],
+          "remediation": [
+            "Use distinct aliases when the same relation plays two roles.",
+            "State which input must be preserved before choosing LEFT, RIGHT or INNER JOIN.",
+            "Do not filter NULL-extended columns in WHERE unless unmatched rows should be removed."
+          ]
+        },
+        {
+          "id": "dbms-u08-pyq-2025-jun-q5f",
+          "origin": "current-pyq-derived",
+          "topic": "Nested SQL queries using set membership and correlated existence",
+          "marks": 5,
+          "difficulty": "Advanced",
+          "prompt": "A college stores Learner(LearnerId, LearnerName, ProgrammeId), Programme(ProgrammeId, ProgrammeName) and Submission(LearnerId, AssessmentId, Score). Write (1) a nested query that returns learners enrolled in the 'Data Systems' or 'Cloud Operations' programmes, and (2) a correlated query that returns learners who have at least one submission scoring 80 or more. Explain what each inner query returns and how the second query refers to the outer row.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2025",
+              "questionPart": "Q5(f)",
+              "sourceMarks": 5,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Use ProgrammeId IN (subquery) for set membership. Use correlated EXISTS with Submission.LearnerId = Learner.LearnerId and Score >= 80 for the existence test.",
+          "solutionSteps": [
+            "Set-membership query: SELECT l.LearnerId, l.LearnerName FROM Learner AS l WHERE l.ProgrammeId IN (SELECT p.ProgrammeId FROM Programme AS p WHERE p.ProgrammeName IN ('Data Systems', 'Cloud Operations'));",
+            "Correlated-existence query: SELECT l.LearnerId, l.LearnerName FROM Learner AS l WHERE EXISTS (SELECT 1 FROM Submission AS s WHERE s.LearnerId = l.LearnerId AND s.Score >= 80);",
+            "The first inner query selects ProgrammeId values for the two named programmes.",
+            "The outer query filters Learner rows with ProgrammeId IN that returned set.",
+            "IN is appropriate because the inner query can return more than one ProgrammeId.",
+            "The second query selects from Learner as the outer relation and uses EXISTS over Submission.",
+            "The predicate s.LearnerId = l.LearnerId correlates each inner search to the current learner row.",
+            "The learner is returned only when at least one related submission has Score >= 80; duplicate qualifying submissions do not duplicate the learner."
+          ],
+          "remediation": [
+            "Classify the subquery result as a scalar, set, existence test or relation before choosing the operator.",
+            "Use EXISTS when only the presence of a qualifying related row matters.",
+            "Check NULL behaviour before replacing NOT EXISTS with NOT IN."
+          ]
+        },
+        {
+          "id": "dbms-u08-pyq-2026-jun-q3a",
+          "origin": "current-pyq-derived",
+          "topic": "Views, view updatability and grouped results",
+          "marks": 8,
+          "difficulty": "Advanced",
+          "prompt": "A service company wants a reusable view showing each technician's region and total completed service jobs. Define a view that groups service jobs by technician and region. Explain how a view differs from a base table, whether rows can safely be inserted, updated or deleted through this grouped view, and give two practical advantages of views.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2026-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2026",
+              "questionPart": "Q3(a)",
+              "sourceMarks": 8,
+              "programme": "PGDCA-NEW / MSCDSA",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Create a grouped view with COUNT over completed jobs. The view exposes a query result rather than an independently maintained base relation. A grouped/aggregated view is generally not directly updatable because one output row represents multiple base rows; views support abstraction, reuse and controlled exposure.",
+          "solutionSteps": [
+            "One possible view definition: CREATE VIEW TechnicianCompletedJobs AS SELECT TechnicianId, Region, COUNT(*) AS CompletedJobs FROM ServiceJob WHERE Status = 'Completed' GROUP BY TechnicianId, Region;",
+            "Assume ServiceJob(JobId, TechnicianId, Region, Status) and define a view selecting TechnicianId, Region and COUNT(*) for completed jobs.",
+            "Group by TechnicianId and Region so each output row represents one technician-region group.",
+            "A normal view stores its query definition rather than a separate independently editable copy of every result row; the DBMS evaluates it against base data when queried.",
+            "A grouped view is generally not directly updatable because an output row represents an aggregate over multiple base rows, so a single view-row update has no unambiguous base-row target.",
+            "An INSERT through this grouped view cannot identify which base ServiceJob row or values should be created from an aggregate row.",
+            "A DELETE of one aggregate row cannot safely mean deleting all contributing service jobs; exact vendor rules vary, but grouped views are generally non-updatable.",
+            "Views can simplify repeated queries and provide a stable logical interface over underlying tables.",
+            "Views can expose only approved columns or rows, subject to grants, ownership and database-specific security rules."
+          ],
+          "remediation": [
+            "Separate view definition from materialized-view storage; an ordinary view normally stores a query, not its result rows.",
+            "Explain updatability using the mapping from one view row to base-table rows, not merely by saying the database forbids it.",
+            "Avoid promising identical DML behaviour across SQL products."
+          ]
         }
       ]
     },
