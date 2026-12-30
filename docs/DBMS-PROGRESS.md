@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons, 128 worked questions, assessments, three original practice papers, ten DBMS practical sessions and a 16-unit revision reference are published. PYQ provenance and final integration audits remain active.
+**Status:** In progress; all 16 units and 77 theory lessons, 128 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. Five current-code MCS-207 papers are question-indexed; a first Q1-only pass across all 16 predecessor MCS-023 papers is recorded. Remaining paper sections, solved PYQ conversion and final integration audits are active.
 
 ## Frozen boundaries
 
@@ -22,7 +22,10 @@
 | Unit assessments | 16 | 16 integrated and merged in PR #160 | Complete |
 | Block assessments | 4 | 4 implemented and merged in PR #161 | Complete |
 | Full timed practice papers | 3 | 3 merged and verified (PRs #163–#165) | Complete |
-| DBMS practical sessions | 10 | 10 published; PostgreSQL 16 runtime and browser checks passed in PR #167 | Complete |\n| Revision and quick reference | 16 units | 16 units; 59 rule/example/caveat entries | Published; final audit pending |
+| DBMS practical sessions | 10 | 10 published; PostgreSQL 16 runtime and browser checks passed in PR #167 | Complete |
+| Revision and quick reference | 16 units | 16 units; 59 rule/example/caveat entries | Published; final audit pending |
+| Current-code PYQ index | 5 papers | Question/part topic index in PR #170 | Merged; solved conversion pending |
+| Legacy PYQ index | 16 papers | Q1-only first pass in Phase 2A | In progress; Q2–Q5 pending |
 | Final audit | 1 | 0 | Not started |
 
 Counts describe repository content, not learner mastery or guaranteed exam performance.
@@ -394,11 +397,27 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Scope remains DBMS only. DSA remains paused; Statistical Techniques remains untouched.
 
 
-### Revision and quick-reference guide — in development
+### Revision and quick-reference guide — merged and verified
 - Branch: `feat/dbms-revision-reference-guide`, based on main after PR #168 merge SHA `392c649fbeadd2e70571bcc838fdead075ac0c51`.
 - Added `content/courses/dbms/revision-guide.json` with all 16 units, 59 concise rule/example/caveat entries and eight exam-answer method steps.
 - Coverage includes relational algebra, key closure, ER mapping, file/index trade-offs, 1NF–5NF, SQL NULL/grouping semantics, transactions and precedence graphs, WAL/undo/redo, query-cost estimation, mining metrics, NoSQL trade-offs and distributed fragmentation/replication/query processing.
 - Added the learner route `/courses/dbms/revision`, unit coverage tests and Playwright desktop/mobile checks. Linked the guide from the DBMS landing page.
 - The guide is explicitly a revision aid, not a replacement for the 77 full lessons. Learner-facing content is institution-neutral.
-- Exact-head CI and merge are pending. The content does not add PYQ-derived questions or invent provenance.
-- Next priority after this milestone: question-by-question audit of the 21 official paper PDFs, with exact source paper, session, question/part and URL; then final integrated quality audit.
+- PR #169 merged by squash after exact-head CI passed lint, typecheck, unit tests, production build and Playwright browser E2E. Exact validated head: `947180f2889b3fd99b5354d828ae2b4b0c23e468`. Merge SHA and verified main SHA: `8fa3417b27208fde25d910d562a0c9226e56165d`.
+- The content does not add PYQ-derived questions or invent provenance.
+
+
+### Current-code PYQ question index — merged and verified
+- PR #170 merged by squash after exact-head pull_request workflow run #686 (52634092145) passed dependency installation, lint, typecheck, unit tests, production build, Playwright setup and browser E2E.
+- Exact validated PR head: `e574e49cb700c0619f68719f508aa2f1f200ea0f`.
+- Merge SHA and verified main SHA: `6921e61b4ba5dfc8e8f3d4b5f98e0e14b2d9f81e`.
+- Added `docs/DBMS-PYQ-QUESTION-INDEX.md`: question/part topic index for the five current-code MCS-207 papers from June 2024 through June 2026, with source IDs, sessions, unit mappings and official URLs.
+- This index is traceability evidence only; it does not claim that learner-facing PYQ-derived questions or worked solutions have been added. No post-merge push workflow run was returned for the merge SHA.
+
+### Legacy predecessor PYQ audit — Phase 2A in progress
+- Branch: `feat/dbms-legacy-pyq-q1-index`, based on verified main SHA `6921e61b4ba5dfc8e8f3d4b5f98e0e14b2d9f81e`.
+- Added `docs/DBMS-LEGACY-PYQ-QUESTION-INDEX-PHASE-2A.md` with the Q1-only first pass across all 16 MCS-023 predecessor papers (June 2016–December 2023).
+- All 16 official PDF URLs were opened during this pass. Each visible Q1 part is mapped provisionally to current units; unreadable or not-yet-extracted parts are explicitly marked rather than guessed.
+- December 2020 remains labelled as the archive session, with February 2021 preserved as the PDF-printed examination date.
+- This is deliberately not a full question-level audit: Q2–Q5 for all 16 papers remain pending, as do incomplete Q1 extractions, detailed unit-outcome mapping and any paraphrased solved learner questions.
+- Next: complete the remaining Q1 extraction and Q2–Q5 indexing in bounded phases, then build only provenance-complete legacy-PYQ-derived practice items. Keep MCS-023 visibly separate from MCS-207.
