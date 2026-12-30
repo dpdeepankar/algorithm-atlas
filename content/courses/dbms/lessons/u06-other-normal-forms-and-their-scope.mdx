@@ -20,7 +20,7 @@ Keep three questions separate:
 
 ## 2. Sixth Normal Form
 
-A relation is in **Sixth Normal Form (6NF)** when it has no non-trivial join dependencies; equivalently, under the classical definition, it cannot be further non-losslessly decomposed into smaller projections.
+A relation is in **Sixth Normal Form (6NF)** when every join dependency that holds is trivial. Equivalently, it cannot be further decomposed into two or more proper projections in a lossless way under a non-trivial join dependency.
 
 6NF is especially associated with temporal database designs. A temporal relation may combine facts that change at different times. For example, an employee's department, salary and office location may each have different validity periods. If stored as one wide temporal row, a change to one fact can force the representation to split or repeat time intervals for unrelated facts.
 
@@ -41,7 +41,7 @@ Suppose employee E9 has:
 - Department D1 from January through June, then D2 from July onward.
 - Salary 50,000 from January through March, then 55,000 from April onward.
 
-The department and salary facts have different change boundaries. A single combined temporal table may need four rows to represent the combinations of intervals:
+The department and salary facts have different change boundaries. A single combined temporal table needs three rows to represent the intersections of their validity intervals:
 
 | Employee | Department | Salary | Valid interval |
 |---|---|---:|---|
