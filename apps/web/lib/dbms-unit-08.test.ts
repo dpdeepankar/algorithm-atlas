@@ -47,7 +47,7 @@ describe("DBMS Unit 8 complex queries", () => {
     const derived = unit?.questions.filter((question) => question.origin === "current-pyq-derived") ?? [];
     expect(original).toHaveLength(8);
     expect(derived).toHaveLength(3);
-    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(8);
+    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(11);
     for (const question of original) {
       expect(question.sourceRefs).toHaveLength(0);
       expect(question.marks).toBeGreaterThan(0);
