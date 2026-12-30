@@ -1,67 +1,109 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
-  Braces,
   ChartNoAxesCombined,
+  Code2,
+  Database,
+  GitBranch,
+  Layers3,
   Play,
   Sparkles,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
-import {
-  ButtonLink,
-  Eyebrow,
-  SectionHeading,
-  SurfaceCard,
-} from "@/components/ui/primitives";
+import { ButtonLink, SectionHeading } from "@/components/ui/primitives";
 
-const pillars = [
-  {
-    icon: BookOpen,
-    title: "Learn the foundations",
-    text: "Build a precise mental model before memorising implementation details.",
-  },
-  {
-    icon: Play,
-    title: "Visualize execution",
-    text: "Watch state change, inspect invariants, and understand why each operation happens.",
-  },
-  {
-    icon: Braces,
-    title: "Implement it yourself",
-    text: "Turn ideas into working code and reason about edge cases.",
-  },
-  {
-    icon: ChartNoAxesCombined,
-    title: "Analyse the trade-offs",
-    text: "Derive time and space complexity with assumptions made explicit.",
-  },
-];
-
-const domains = [
+const learningPaths = [
   {
     number: "01",
-    title: "Foundations",
-    detail: "Complexity, correctness, recursion, mathematical reasoning",
-    status: "Start here",
+    title: "Data Structures & Algorithms",
+    category: "COMPUTER SCIENCE",
+    description:
+      "Build algorithmic thinking from first principles. Study data structures, problem-solving patterns, correctness, and complexity.",
+    detail: "64-lesson core · 20 problem-solving patterns",
+    href: "/courses/dsa",
+    action: "Explore DSA",
+    icon: GitBranch,
+    className: "atlas-course-dsa",
   },
   {
     number: "02",
-    title: "Core data structures",
-    detail: "Arrays, linked lists, stacks, queues, hash tables",
-    status: "Core track",
+    title: "Database Management Systems",
+    category: "DATA & SYSTEMS",
+    description:
+      "Understand relational design, SQL, transactions, storage, query processing, recovery, and distributed databases.",
+    detail: "16 units · PostgreSQL practical sessions",
+    href: "/courses/dbms",
+    action: "Explore DBMS",
+    icon: Database,
+    className: "atlas-course-dbms",
   },
   {
     number: "03",
-    title: "Trees and graphs",
-    detail: "Traversal, search, shortest paths, spanning trees",
-    status: "Core track",
+    title: "Statistical Techniques",
+    category: "MATHEMATICS & DATA",
+    description:
+      "Develop statistical reasoning through probability, distributions, inference, regression, forecasting, and sampling.",
+    detail: "14 units · Worked examples · Interactive calculators",
+    href: "/courses/statistical-techniques",
+    action: "Explore statistics",
+    icon: ChartNoAxesCombined,
+    className: "atlas-course-statistics",
+  },
+];
+
+const learningLoop = [
+  {
+    number: "01",
+    title: "Understand",
+    text: "Start with the problem, the mental model, and the assumptions behind each concept.",
+    icon: BookOpen,
+  },
+  {
+    number: "02",
+    title: "Explore",
+    text: "Use visual explanations and worked examples to see how the pieces fit together.",
+    icon: Layers3,
+  },
+  {
+    number: "03",
+    title: "Practise",
+    text: "Work through problems, labs, SQL exercises, and numerical checks.",
+    icon: Code2,
   },
   {
     number: "04",
-    title: "Algorithmic paradigms",
-    detail: "Divide and conquer, greedy, backtracking, dynamic programming",
-    status: "Core track",
+    title: "Reason",
+    text: "Check correctness, edge cases, trade-offs, and explain why an approach works.",
+    icon: ChartNoAxesCombined,
+  },
+];
+
+const practiceSpaces = [
+  {
+    title: "Interactive labs",
+    description:
+      "Step through algorithm execution and inspect how state changes after each operation.",
+    href: "/labs",
+    label: "Open labs",
+    icon: Play,
+  },
+  {
+    title: "Problem-solving patterns",
+    description:
+      "Recognise reusable approaches and understand when each pattern is useful.",
+    href: "/patterns",
+    label: "Explore patterns",
+    icon: GitBranch,
+  },
+  {
+    title: "PostgreSQL practice",
+    description:
+      "Pair database concepts with practical SQL sessions, exercises, and verification.",
+    href: "/courses/dbms/practicals",
+    label: "Open DBMS practicals",
+    icon: Database,
   },
 ];
 
@@ -69,121 +111,173 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content">
-      <section className="container hero-section">
-        <div className="hero-copy">
-          <Eyebrow>
-            <Sparkles aria-hidden="true" size={14} />
-            A different way to learn computer science
-          </Eyebrow>
-          <h1 className="hero-title">
-            Understand the
-            <br />
-            algorithm. <span>Own the skill.</span>
-          </h1>
-          <p className="hero-description">
-            Go beyond memorising solutions. Build the mental models,
-            implementation skills, and analytical depth to solve problems you
-            have never seen before.
-          </p>
-          <div className="hero-actions">
-            <ButtonLink href="/courses/dsa">
-              Explore the DSA curriculum <ArrowRight aria-hidden="true" size={16} />
-            </ButtonLink>
-            <ButtonLink href="#method" variant="secondary">
-              How it works
-            </ButtonLink>
+      <main id="main-content" className="atlas-home">
+        <section className="container atlas-hero">
+          <div className="atlas-hero-copy">
+            <p className="eyebrow atlas-hero-eyebrow">
+              <Sparkles aria-hidden="true" size={14} />
+              A technical learning platform
+            </p>
+            <h1 className="atlas-hero-title">
+              Learn the ideas.
+              <br />
+              <span>Understand the systems.</span>
+            </h1>
+            <p className="atlas-hero-description">
+              Structured learning paths across computer science, databases,
+              and statistics. Build strong mental models, practise with
+              interactive tools, and learn to reason beyond the example.
+            </p>
+            <div className="atlas-hero-actions">
+              <ButtonLink href="#learning-paths">
+                Explore learning paths <ArrowRight aria-hidden="true" size={16} />
+              </ButtonLink>
+              <ButtonLink href="/labs" variant="secondary">
+                Try interactive labs <ArrowUpRight aria-hidden="true" size={15} />
+              </ButtonLink>
+            </div>
+            <div className="atlas-hero-notes" aria-label="Platform principles">
+              <span>First principles</span>
+              <span>Structured curricula</span>
+              <span>Practice-led learning</span>
+            </div>
           </div>
-          <div className="hero-meta" aria-label="Learning principles">
-            <span>01 / First principles</span>
-            <span>02 / Interactive learning</span>
-            <span>03 / Engineering depth</span>
-          </div>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-art-orbit hero-art-orbit-outer" />
-          <div className="hero-art-orbit hero-art-orbit-inner" />
-          <div className="hero-art-core">
-            <Braces size={46} strokeWidth={1.35} />
-          </div>
-          <span className="hero-art-node hero-art-node-top">O(log n)</span>
-          <span className="hero-art-node hero-art-node-right">f(n)</span>
-          <span className="hero-art-node hero-art-node-bottom">Σ</span>
-        </div>
-      </section>
 
-      <section id="method" className="learning-section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="The learning loop"
-            title="Five steps. One real outcome."
-            description="A concept is not learned when you have read it. It is learned when you can derive it, build it, and explain where it breaks."
-          />
-          <div className="pillar-grid">
-            {pillars.map(({ icon: Icon, title, text }, index) => (
-              <SurfaceCard className="pillar-card" key={title}>
-                <div className="pillar-icon-row">
-                  <Icon aria-hidden="true" size={21} />
-                  <span>0{index + 1}</span>
-                </div>
-                <h3 className="pillar-title">{title}</h3>
-                <p className="pillar-description">{text}</p>
-              </SurfaceCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="curriculum" className="container curriculum-section">
-        <SectionHeading
-          eyebrow="The first learning path"
-          title="Data Structures & Algorithms"
-          description="A structured path from fundamentals to advanced problem solving."
-          action={{ href: "/courses/dsa", label: "View full curriculum" }}
-        />
-        <div className="domain-list">
-          {domains.map((domain) => (
-            <Link
-              href="/courses/dsa"
-              key={domain.number}
-              className="surface-card domain-card"
-            >
-              <span className="domain-index">{domain.number}</span>
-              <div className="domain-copy">
-                <h3 className="domain-title">{domain.title}</h3>
-                <p className="domain-detail">{domain.detail}</p>
+          <div className="atlas-hero-visual" aria-label="Three connected learning domains">
+            <div className="atlas-visual-topline">
+              <span>THE KNOWLEDGE GRAPH</span>
+              <span>01 — 03</span>
+            </div>
+            <div className="atlas-visual-network">
+              <div className="atlas-network-line atlas-network-line-one" />
+              <div className="atlas-network-line atlas-network-line-two" />
+              <div className="atlas-network-line atlas-network-line-three" />
+              <div className="atlas-network-node atlas-network-node-main">
+                <Layers3 aria-hidden="true" size={25} />
+                <strong>Engineering</strong>
+                <small>Build understanding</small>
               </div>
-              <span className="domain-status">
-                {domain.status}
-                <ArrowRight aria-hidden="true" size={14} />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="container curriculum-section" aria-labelledby="statistics-course-title">
-        <SectionHeading
-          eyebrow="A second learning path"
-          title="Statistical Techniques"
-          description="Build confidence with data, probability, inference, regression, forecasting, quality control and sampling."
-          action={{ href: "/courses/statistical-techniques", label: "Explore the course" }}
-        />
-        <Link href="/courses/statistical-techniques" className="surface-card domain-card">
-          <span className="domain-index">ST</span>
-          <div className="domain-copy">
-            <h3 id="statistics-course-title" className="domain-title">Statistical Techniques</h3>
-            <p className="domain-detail">14 units across four domains, with worked numerical examples and structured practice.</p>
+              <div className="atlas-network-node atlas-network-node-dsa">
+                <GitBranch aria-hidden="true" size={18} />
+                <span>Algorithms</span>
+              </div>
+              <div className="atlas-network-node atlas-network-node-db">
+                <Database aria-hidden="true" size={18} />
+                <span>Databases</span>
+              </div>
+              <div className="atlas-network-node atlas-network-node-stats">
+                <ChartNoAxesCombined aria-hidden="true" size={18} />
+                <span>Statistics</span>
+              </div>
+            </div>
+            <div className="atlas-visual-footer">
+              <span>LEARN</span><i /><span>EXPLORE</span><i /><span>APPLY</span>
+            </div>
           </div>
-          <span className="domain-status">Explore course <ArrowRight aria-hidden="true" size={14} /></span>
-        </Link>
-      </section>
+        </section>
 
+        <section id="learning-paths" className="atlas-paths-section">
+          <div className="container">
+            <SectionHeading
+              eyebrow="Choose your starting point"
+              title="Explore the learning paths"
+              description="Different disciplines. One consistent standard: understand the fundamentals, practise deliberately, and learn to explain your reasoning."
+            />
+            <div className="atlas-course-grid">
+              {learningPaths.map((course) => {
+                const Icon = course.icon;
+                return (
+                  <Link
+                    href={course.href}
+                    className={`surface-card atlas-course-card ${course.className}`}
+                    key={course.href}
+                  >
+                    <div className="atlas-course-card-top">
+                      <span className="atlas-course-number">{course.number}</span>
+                      <span className="atlas-course-icon"><Icon aria-hidden="true" size={21} /></span>
+                    </div>
+                    <p className="atlas-course-category">{course.category}</p>
+                    <h3>{course.title}</h3>
+                    <p className="atlas-course-description">{course.description}</p>
+                    <p className="atlas-course-detail">{course.detail}</p>
+                    <span className="atlas-course-action">
+                      {course.action} <ArrowUpRight aria-hidden="true" size={16} />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="container atlas-method-section" aria-labelledby="atlas-method-title">
+          <div className="atlas-method-intro">
+            <p className="eyebrow">The learning approach</p>
+            <h2 id="atlas-method-title">Reading is the beginning.<br /><span>Understanding is the outcome.</span></h2>
+            <p>
+              A course should do more than organise information. It should
+              help you connect ideas, test what you know, and apply concepts
+              when the problem looks unfamiliar.
+            </p>
+          </div>
+          <div className="atlas-loop-list">
+            {learningLoop.map((step) => {
+              const Icon = step.icon;
+              return (
+                <article className="atlas-loop-step" key={step.number}>
+                  <span className="atlas-loop-number">{step.number}</span>
+                  <span className="atlas-loop-icon"><Icon aria-hidden="true" size={19} /></span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="atlas-practice-section">
+          <div className="container">
+            <SectionHeading
+              eyebrow="Go beyond the lesson"
+              title="Learn by doing"
+              description="Move from explanations into tools and practical work that make concepts tangible."
+            />
+            <div className="atlas-practice-grid">
+              {practiceSpaces.map((space) => {
+                const Icon = space.icon;
+                return (
+                  <article className="surface-card atlas-practice-card" key={space.href}>
+                    <span className="atlas-practice-icon"><Icon aria-hidden="true" size={20} /></span>
+                    <h3>{space.title}</h3>
+                    <p>{space.description}</p>
+                    <Link href={space.href}>
+                      {space.label} <ArrowRight aria-hidden="true" size={15} />
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="container atlas-closing">
+          <div>
+            <p className="eyebrow">Start with a question</p>
+            <h2>Build knowledge that<br /><span>travels with you.</span></h2>
+            <p>Choose a subject, follow the ideas, and put them to work.</p>
+          </div>
+          <ButtonLink href="#learning-paths">
+            Find your learning path <ArrowRight aria-hidden="true" size={16} />
+          </ButtonLink>
+        </section>
       </main>
+
       <footer className="site-footer">
         <div className="container site-footer-inner">
           <span>© {new Date().getFullYear()} Algorithm Atlas</span>
-          <span>Built for understanding, not memorisation.</span>
+          <span>Learn deeply. Think clearly. Build confidently.</span>
         </div>
       </footer>
     </>
