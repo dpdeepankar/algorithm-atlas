@@ -43,7 +43,7 @@ describe("DBMS Unit 9 advanced SQL", () => {
    expect(q.sourceRefs).toHaveLength(1);
    expect(q.sourceRefs[0].sourceId).toBe("mcs207-2026-jun");
    expect(q.sourceRefs[0].officialUrl).toMatch(/^https:\/\//);
-   expect(q.sourceRefs[0].questionPart).toMatch(/^Q3\\(a\\)|^Q3\\(b\\)\\(i\\)$/);
+   expect(["Q3(a)", "Q3(b)(i)"]).toContain(q.sourceRefs[0].questionPart);
    expect(q.sourceRefs[0].sourceMarks).toBeGreaterThan(0);
    expect(q.solutionSteps.length).toBeGreaterThanOrEqual(5);
    expect(q.remediation.length).toBeGreaterThanOrEqual(2);
