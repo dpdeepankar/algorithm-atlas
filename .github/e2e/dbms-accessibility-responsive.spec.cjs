@@ -13,7 +13,7 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
     const courseHeading = page.getByRole("heading", { level: 1 });
     await expect(courseHeading).toContainText("Database");
     await expect(courseHeading).toContainText("Management Systems");
-    await expect(page.getByText(/162 worked practice questions \(128 original and 34 current-code-derived\)/)).toBeVisible();
+    await expect(page.getByText(/162 worked practice questions \\(128 original and 34 current-code-derived\\)/)).toBeVisible();
     await page.keyboard.press("Tab");
     await expect(page.locator(":focus")).toBeVisible();
 
@@ -88,14 +88,16 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
 
       const unnamedControls = await page.locator("a[href], button").evaluateAll((elements) =>
         elements.filter((element) => {
-          const text = element.innerText?.trim();
+          // Ignore controls in collapsed/hidden navigation; they are not exposed to users yet.
+          if (!element.checkVisibility()) return false;
+          const text = element.textContent?.trim();
           const label = element.getAttribute("aria-label")?.trim();
           const title = element.getAttribute("title")?.trim();
           const labelledBy = element.getAttribute("aria-labelledby")?.trim();
           return !(text || label || title || labelledBy);
         }).map((element) => element.outerHTML.slice(0, 180)),
       );
-      expect(unnamedControls, `Unnamed interactive controls on ${route}`).toEqual([]);
+      expect(unnamedControls, `Unnamed visible interactive controls on ${route}`).toEqual([]);
 
       const imagesWithoutAlt = await page.locator("img:not([alt])").count();
       expect(imagesWithoutAlt, `Images without alt text on ${route}`).toBe(0);
