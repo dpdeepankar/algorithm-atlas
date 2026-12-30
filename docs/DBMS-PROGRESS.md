@@ -2,7 +2,7 @@
 
 **Active course:** Database Management Systems  
 **Last updated:** 30 December 2026  
-**Status:** In progress; all 16 units and 77 theory lessons, 143 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. Five current-code MCS-207 papers are question-indexed; Q1 is first-pass indexed across all 16 predecessor MCS-023 papers, and June/December 2023 and June/December 2022 predecessor papers are indexed across Q1–Q5. Remaining paper sections, solved PYQ conversion and final integration audits are active.
+**Status:** In progress; all 16 units and 77 theory lessons, 143 worked questions, assessments, three original practice papers, ten DBMS practical sessions and the 16-unit revision reference are published. All five current-code MCS-207 papers and all 16 predecessor MCS-023 papers are fully question-indexed across Q1–Q5. Solved current-code PYQ conversion for the remaining units and final integration audits are active.
 
 ## Frozen boundaries
 
@@ -25,7 +25,7 @@
 | DBMS practical sessions | 10 | 10 published; PostgreSQL 16 runtime and browser checks passed in PR #167 | Complete |
 | Revision and quick reference | 16 units | 16 units; 59 rule/example/caveat entries | Published; final audit pending |
 | Current-code PYQ index | 5 papers | Question/part topic index in PR #170 | Merged; solved conversion pending |
-| Legacy PYQ index | 16 papers | Q1 first pass across 16; Q1–Q5 indexed for June/December 2022 and June/December 2023 | In progress; 12 papers' Q2–Q5 and incomplete Q1 extractions pending |
+| Legacy PYQ index | 16 papers | All 16 predecessor MCS-023 papers have complete Q1–Q5 question-level indexes in Phases 2B–2Q | Complete; June 2016 is historical context outside the primary ten-year window |
 | Final audit | 1 | 0 | Not started |
 
 Counts describe repository content, not learner mastery or guaranteed exam performance.
