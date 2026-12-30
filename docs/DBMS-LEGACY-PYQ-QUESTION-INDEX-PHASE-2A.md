@@ -9,7 +9,7 @@
 - Each entry retains the exact paper ID, archive session, question/part identifier, mapped current unit, and official PDF URL.
 - The December 2020 archive session is retained as December 2020 while the PDF's printed examination date is February 2021.
 - Current-unit mappings are provisional topic alignment only. They do not assert syllabus equivalence between the predecessor and current course.
-- Phase 2A indexes Q1 parts visible in the reviewed PDF text. Phase 2B indexes all question parts in the June and December 2023 papers; Phase 2C covers June 2022; Phase 2D covers December 2022. Other papers' Q2–Q5 parts and incomplete Q1 extractions remain unaudited. No recurrence percentages are calculated.
+- Phase 2A indexes Q1 parts visible in the reviewed PDF text. Phase 2B and Phase 2C index all question parts in the December and June 2023 papers respectively; Phase 2D covers June 2022; Phase 2E covers December 2022. Other papers' Q2–Q5 parts and incomplete Q1 extractions remain unaudited. No recurrence percentages are calculated.
 
 ## Q1 index
 
