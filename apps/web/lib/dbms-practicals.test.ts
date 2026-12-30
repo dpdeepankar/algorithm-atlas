@@ -45,6 +45,20 @@ describe("DBMS practical companion content", () => {
     expect(transfer).toContain("training.transfer_funds");
   });
 
+  it("includes students with zero paid payments in the per-student average", () => {
+    const averageQuery = practicals.sessions[5].solutionSql[2].toLowerCase();
+    expect(averageQuery).toContain("from training.student s2 left join training.payment p2");
+    expect(averageQuery).toContain("coalesce(sum(p2.amount), 0)");
+    expect(averageQuery).toContain("group by s2.student_id");
+  });
+
+  it("rejects null transfer amounts and account identifiers", () => {
+    const transfer = practicals.sessions[9].solutionSql[0].toLowerCase();
+    expect(transfer).toContain("p_amount is null");
+    expect(transfer).toContain("p_from is null");
+    expect(transfer).toContain("p_to is null");
+  });
+
   it("keeps learner-facing practical content institution-neutral", () => {
     const text = practicals.sessions.map((session) => [
       session.title, ...session.objectives, ...session.prerequisites,
