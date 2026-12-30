@@ -2,7 +2,7 @@
   "version": 1,
   "courseId": "dbms",
   "title": "Unit-wise worked practice",
-  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed.",
+  "methodology": "All Unit 1–4 items in this release are original curriculum-practice questions. No item is represented as an authentic past-paper question. PYQ-derived records will be added only after each exact paper question and its current-syllabus mapping have been independently verified. Unit 5 questions are original curriculum-practice items; no unsupported PYQ provenance is claimed. Unit 6 questions are original curriculum-practice items covering MVDs, 4NF, join dependencies, 5NF, 6NF and DKNF; no unsupported PYQ provenance is claimed. Unit 7 questions are original curriculum-practice items covering DDL, constraints, safe migrations, DML, NULL semantics, least-privilege DCL and aggregate/grouping logic; no unsupported PYQ provenance is claimed. Unit 10 questions are original curriculum-practice items covering transaction management; no unsupported PYQ provenance is claimed. Unit 11 questions are original curriculum-practice items covering recovery, logging, checkpoints, buffer management, security and auditing; no unsupported PYQ provenance is claimed. Unit 3 now includes three paraphrased current-code MCS-207-derived exercises from June 2024, December 2024 and June 2025. Each retains exact paper ID, question/part, printed source marks, programme context and official PDF URL; scenarios are changed and worked solutions are authored independently. These are same-code past-paper-derived practice, not claims that the papers were BCA_NEW sittings.",
   "units": [
     {
       "unit": 1,
@@ -531,6 +531,112 @@
             "State the enforcement gap and choose a strategy supported by the target DBMS."
           ],
           "sourceRefs": []
+        },
+        {
+          "id": "dbms-u03-pyq-2024-jun-q1f",
+          "origin": "current-pyq-derived",
+          "topic": "Hospital ER design: entities, relationships and cardinality",
+          "marks": 10,
+          "difficulty": "Advanced",
+          "prompt": "A regional hospital wants to track patients, clinicians, outpatient visits and diagnostic tests. A patient can attend many visits; each visit is handled by one clinician; a visit can request several tests, and the same test type can be requested during many visits. Design a conceptual ER model. Identify entities, keys, attributes, relationships, cardinalities and the associative structure needed for test requests.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2024-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2024",
+              "questionPart": "Q1(f)",
+              "sourceMarks": 10,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOCIS/PGDCA_NEW/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Model PATIENT, CLINICIAN, VISIT, TEST and TEST_REQUEST. VISIT resolves the patient–clinician encounter; TEST_REQUEST resolves the many-to-many relationship between visits and test types and stores request-specific facts.",
+          "solutionSteps": [
+            "Create PATIENT(PatientId, Name, DateOfBirth, Contact) with PatientId as the primary key.",
+            "Create CLINICIAN(ClinicianId, Name, Specialty) with ClinicianId as the primary key.",
+            "Create VISIT(VisitId, VisitDateTime, PatientId, ClinicianId, Reason). Each VISIT belongs to exactly one PATIENT and one CLINICIAN; each patient and clinician may be associated with many visits. PatientId and ClinicianId are foreign keys.",
+            "Create TEST(TestId, TestName, StandardDescription) with TestId as the primary key.",
+            "A visit may request zero or many test types, and a test type may be requested in many visits. Resolve this M:N relationship using TEST_REQUEST(VisitId, TestId, RequestedAt, Status).",
+            "Use (VisitId, TestId, RequestedAt) as a possible composite key if repeat requests for the same test during one visit are allowed; otherwise (VisitId, TestId) can be the key. State the business rule explicitly.",
+            "TEST_REQUEST has foreign keys to VISIT and TEST. Its Status and RequestedAt belong to the request relationship, not to the reusable TEST type.",
+            "State optionality: a visit can exist before tests are requested; every test request must reference an existing visit and test type."
+          ],
+          "remediation": [
+            "Do not attach clinician directly to patient as a single-valued attribute; their relationship is time-dependent and represented by VISIT.",
+            "Do not store a comma-separated list of test IDs in VISIT. Use an associative entity for the M:N relationship.",
+            "Choose a key that permits repeat test requests if the business process allows them."
+          ]
+        },
+        {
+          "id": "dbms-u03-pyq-2024-dec-q1a",
+          "origin": "current-pyq-derived",
+          "topic": "Bookstore ER design and relational mapping",
+          "marks": 12,
+          "difficulty": "Advanced",
+          "prompt": "Design an ER model for a bookshop that sells printed books and e-books. Customers place orders containing one or more titles. A title may have multiple authors, while each title has one publisher. Show the entities, keys, attributes, relationship cardinalities and the relational mapping, including where quantity and sale price should be stored.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2024-dec",
+              "paperCode": "MCS-207",
+              "session": "December 2024",
+              "questionPart": "Q1(a)(i–vi)",
+              "sourceMarks": 12,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/downloads/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Use CUSTOMER, SALES_ORDER, ORDER_LINE, BOOK, AUTHOR, BOOK_AUTHOR and PUBLISHER. ORDER_LINE resolves the order–book M:N relationship; BOOK_AUTHOR resolves book–author M:N. Unit sale price and quantity belong to ORDER_LINE.",
+          "solutionSteps": [
+            "Define CUSTOMER(CustomerId, Name, Email) with CustomerId as the primary key and Email unique if the business rule guarantees uniqueness.",
+            "Define SALES_ORDER(OrderId, OrderDate, CustomerId, Status). Each order belongs to one customer; a customer may place many orders. CustomerId is a foreign key.",
+            "Define PUBLISHER(PublisherId, PublisherName) and BOOK(BookId, ISBN, Title, Format, PublisherId). Each book title has one publisher under the stated rule; a publisher may publish many titles.",
+            "Define AUTHOR(AuthorId, AuthorName). A book may have several authors and an author may contribute to several books, so create BOOK_AUTHOR(BookId, AuthorId, AuthorSequence) with composite key (BookId, AuthorId).",
+            "An order contains one or more books, and a book can appear on many orders. Resolve this M:N relationship with ORDER_LINE(OrderId, BookId, Quantity, UnitSalePrice).",
+            "Use (OrderId, BookId) as ORDER_LINE's key if a book appears at most once per order; otherwise introduce LineNo and use (OrderId, LineNo).",
+            "Store Quantity and UnitSalePrice on ORDER_LINE because they describe the particular sale of a book, not the book's catalogue identity.",
+            "Map each 1:M relationship using a foreign key on the many side: SALES_ORDER.CustomerId and BOOK.PublisherId.",
+            "Enforce Quantity > 0 and UnitSalePrice >= 0 with appropriate constraints. Preserve the sale price at purchase time rather than deriving old orders from the current catalogue price."
+          ],
+          "remediation": [
+            "Do not place CustomerId in BOOK or PublisherId in SALES_ORDER; put each foreign key on the many side of its relationship.",
+            "Do not store multiple author IDs in one BOOK column. Use BOOK_AUTHOR.",
+            "Do not use the current catalogue price to reconstruct historical order totals."
+          ]
+        },
+        {
+          "id": "dbms-u03-pyq-2025-jun-q1a",
+          "origin": "current-pyq-derived",
+          "topic": "Retail ER design, keys and relationship constraints",
+          "marks": 12,
+          "difficulty": "Advanced",
+          "prompt": "A retail chain operates multiple stores. Each store employs staff and records sales. A sale is made at one store by one staff member and may contain several products; each product can appear in many sales. Design the ER model and map it to relations. Include keys, foreign keys, cardinalities and the attributes that belong to the sale line rather than the product catalogue.",
+          "sourceRefs": [
+            {
+              "sourceId": "mcs207-2025-jun",
+              "paperCode": "MCS-207",
+              "session": "June 2025",
+              "questionPart": "Q1(a)(i–vi)",
+              "sourceMarks": 12,
+              "programme": "PGDCA-NEW",
+              "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MCS-207.pdf"
+            }
+          ],
+          "answerSummary": "Use STORE, STAFF, SALE, PRODUCT and SALE_LINE. SALE_LINE resolves the sale–product M:N relationship and stores quantity and the actual unit price charged for that sale.",
+          "solutionSteps": [
+            "Define STORE(StoreId, StoreName, Address) and STAFF(StaffId, Name, Role, StoreId). One store employs many staff; each staff member is assigned to one store under the stated rule.",
+            "Define SALE(SaleId, SaleDateTime, StoreId, StaffId). Each sale occurs at one store and is recorded by one staff member; each store and staff member may be associated with many sales.",
+            "Define PRODUCT(ProductId, SKU, ProductName, CurrentListPrice), with ProductId as primary key and SKU unique if guaranteed by the business.",
+            "A sale can contain many products and each product can appear in many sales. Resolve this M:N relationship using SALE_LINE(SaleId, ProductId, Quantity, UnitPriceCharged).",
+            "Use (SaleId, ProductId) as the SALE_LINE primary key if a product appears only once per sale; otherwise use (SaleId, LineNo).",
+            "Add foreign keys from STAFF to STORE, SALE to STORE and STAFF, and SALE_LINE to SALE and PRODUCT.",
+            "Store Quantity and UnitPriceCharged on SALE_LINE because they describe the transaction. CurrentListPrice on PRODUCT may change and must not overwrite the historical price charged.",
+            "Enforce positive quantity and non-negative charged price. State optionality and deletion rules so historical sales are not accidentally cascaded away with catalogue or staff records."
+          ],
+          "remediation": [
+            "Represent the sale–product relationship with a line entity; a repeating product list is not relational design.",
+            "Distinguish current catalogue price from the immutable price charged in a completed sale.",
+            "Do not assume the staff member's current store assignment proves which store recorded a historical sale; if transfers are allowed, record the store on SALE."
+          ]
         }
       ]
     },

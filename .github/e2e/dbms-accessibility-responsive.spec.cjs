@@ -20,6 +20,14 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Multivalued Dependencies");
   });
 
+  test("question bank distinguishes original practice from sourced MCS-207-derived practice", async ({ page }) => {
+    await page.goto("/courses/dbms/question-bank");
+    await expect(page.getByRole("main")).toBeVisible();
+    await expect(page.getByText("MCS-207 past-paper-derived", { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Official paper" })).toHaveCount(3);
+    await expect(page.getByText(/8 original · 3 MCS-207-derived/)).toBeVisible();
+  });
+
   test("DBMS course and lesson fit a narrow mobile viewport without horizontal overflow", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
 
