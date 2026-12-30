@@ -241,4 +241,23 @@ describe("DBMS Unit 1 curriculum", () => {
       expect(question.remediation.length).toBeGreaterThanOrEqual(2);
     }
   });
+  
+  it("provides five fully solved current-code MCS-207-derived Unit 5 normalization exercises with exact provenance", () => {
+    const unit = bank.units.find((entry) => entry.unit === 5);
+    const derived = unit?.questions.filter((question) => question.origin === "current-pyq-derived") ?? [];
+    expect(derived).toHaveLength(5);
+    expect(derived.map((question) => question.sourceRefs[0]?.questionPart)).toEqual([
+      "Q1(b)", "Q3(a)", "Q1(c)", "Q2(a)", "Q2(b)",
+    ]);
+    expect(new Set(derived.map((question) => question.sourceRefs[0]?.sourceId)).size).toBe(5);
+    for (const question of derived) {
+      expect(question.sourceRefs).toHaveLength(1);
+      expect(question.sourceRefs[0].paperCode).toBe("MCS-207");
+      expect(question.sourceRefs[0].officialUrl).toMatch(/^https:\\/\\//);
+      expect(question.prompt.length).toBeGreaterThan(80);
+      expect(question.answerSummary.length).toBeGreaterThan(0);
+      expect(question.solutionSteps.length).toBeGreaterThanOrEqual(6);
+      expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+    }
+  });
 });
