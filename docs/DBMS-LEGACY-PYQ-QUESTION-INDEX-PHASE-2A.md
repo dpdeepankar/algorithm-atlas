@@ -431,3 +431,40 @@ Q1(a) preserves the original 6+4+5 mark split; Q1(c) groups two SQL tasks under 
 | MCS-023, December 2019 | Q5(d) | 4 | U11 | Discuss two levels of database security mechanisms |
 
 Q1 retains its seven printed parts and totals 40 marks; Q1(b) preserves its two five-mark subparts. Q2–Q5 each retain their printed 20-mark allocation. Q2(d) groups the two SQL clauses under the source's four-mark part; Q5(b) keeps the distinct four- and two-mark recovery subparts. The printed schedule is indexed as a serializability task without inferring an outcome beyond the paper's prompt. Mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2L — June 2018 complete paper index
+
+**Source ID:** `mcs023-2018-jun`  
+**Archive session:** June 2018  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20june%202018/SOCIS/PGDCA.ADCA.MCA/MCS-023.PDF  
+**Verification:** Official four-page PDF opened; all four pages inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Question labels and nested tasks are retained; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, June 2018 | Q1(a) | 5 | U6 | Demonstrate with an example why BCNF is stronger than 3NF |
+| MCS-023, June 2018 | Q1(b) | 5 | U16 | Explain complete and selective replication in a distributed DBMS |
+| MCS-023, June 2018 | Q1(c) | 5 | U11 | Explain log-based recovery when several transactions execute concurrently |
+| MCS-023, June 2018 | Q1(d) | 5 | U9 | Explain view operations and restrictions when aggregate functions are present |
+| MCS-023, June 2018 | Q1(e) | 5 | U5 | Compute attribute closure and use it to identify a relation key |
+| MCS-023, June 2018 | Q1(f) | 5 | U4 | Assess binary search trees as a database indexing structure |
+| MCS-023, June 2018 | Q1(g) | 5 | U12 | Explain query optimisation and relational algebra's role in it |
+| MCS-023, June 2018 | Q1(h) | 5 | U1 | Explain database-manager components with an architecture diagram |
+| MCS-023, June 2018 | Q2(a) | 8 | U1 | Explain ANSI-SPARC three-level architecture, associated languages and data independence |
+| MCS-023, June 2018 | Q2(b)(i) | 2 | U5–U6 | Determine the highest normal form of a supplier relation from its dependencies |
+| MCS-023, June 2018 | Q2(b)(ii) | 1 | U5–U6 | Decompose the supplier relation into the next higher normal form |
+| MCS-023, June 2018 | Q2(b)(iii) | 2 | U5–U6 | Identify insertion and deletion anomalies in the supplier relation |
+| MCS-023, June 2018 | Q2(c) | 7 | U3 | Design an ER model for a finance-company loan-management system, stating assumptions |
+| MCS-023, June 2018 | Q3(a) | 7 | U10 | Compare serial and serializable schedules and relate scheduling to deadlock and starvation |
+| MCS-023, June 2018 | Q3(b) | 5 | U11 | Explain the write-ahead logging protocol and its role in recovery |
+| MCS-023, June 2018 | Q3(c) | 8 | U10 | Explain wait-for graphs and how cycles help identify deadlocks |
+| MCS-023, June 2018 | Q4(a)(i) | 5 | U10–U11 | Distinguish two-phase locking from two-phase commit |
+| MCS-023, June 2018 | Q4(a)(ii) | 5 | U10 | Compare wait-wound and wait-die deadlock-prevention protocols |
+| MCS-023, June 2018 | Q4(b) | 10 | U10 | Explain optimistic scheduling for concurrent transactions and compare it with timestamp ordering |
+| MCS-023, June 2018 | Q5(a) | 5 | U16 | Describe distributed DBMS concepts and characteristics |
+| MCS-023, June 2018 | Q5(b) | 5 | U4 | Explain clustering indexes and their implementation |
+| MCS-023, June 2018 | Q5(c) | 5 | U11 | Explain shadow paging as a recovery technique |
+| MCS-023, June 2018 | Q5(d) | 5 | U3 | Explain weak entities with an example |
+| MCS-023, June 2018 | Q5(e) | 5 | U3 | Explain specialisation in an ER model with an example |
+
+Q1 contains eight five-mark parts. Q2(a), Q2(b) and Q2(c) retain the 8+5+7 allocation; Q2(b)'s three subparts preserve their 2+1+2 marks. Q3 retains its 7-, 5- and 8-mark allocation. Q4(a) is split into two five-mark comparisons and Q4(b) carries ten marks. Q5 offers five five-mark short notes, of which the printed instruction requires four. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
