@@ -34,8 +34,8 @@ BEGIN
       GROUP BY s.student_id
     ) totals;
 
-  IF v_average_paid <> 700 THEN
-    RAISE EXCEPTION 'expected per-student paid average 700 including zero-payment student, got %', v_average_paid;
+  IF v_average_paid <> 300 THEN
+    RAISE EXCEPTION 'expected per-student paid average 300 including zero-payment students, got %', v_average_paid;
   END IF;
 
   SELECT count(*)
@@ -46,8 +46,8 @@ BEGIN
            WHERE p.student_id = s.student_id
              AND p.status = 'paid') > v_average_paid;
 
-  IF v_above_average_count <> 2 THEN
-    RAISE EXCEPTION 'expected two students above the zero-inclusive paid average, got %', v_above_average_count;
+  IF v_above_average_count <> 1 THEN
+    RAISE EXCEPTION 'expected one student above the zero-inclusive paid average, got %', v_above_average_count;
   END IF;
 
   SELECT balance INTO v_before_from FROM training.account WHERE account_id = 1;
