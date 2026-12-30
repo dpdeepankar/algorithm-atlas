@@ -844,18 +844,20 @@
           "marks": 10,
           "difficulty": "Advanced",
           "prompt": "For R(A,B,C,D,E) with F={A→B, BC→D, D→E, E→C}, find all candidate keys. Prove minimality and completeness.",
-          "answerSummary": "A and C never occur on a right-hand side, so both must be in every key. (AC)+=ABCDE; neither A nor C alone is a superkey. AC is the only candidate key.",
+          "answerSummary": "A never appears on a right-hand side, so every key must contain A. The candidate keys are AC, AD and AE: each closure is ABCDE, while A alone is not a superkey.",
           "solutionSteps": [
-            "Inspect right-hand sides: A and C never appear, so every key must contain A and C.",
-            "Compute (AC)+ starting with {A,C}.",
-            "A→B adds B; BC→D adds D; D→E adds E.",
-            "The closure is ABCDE, so AC is a superkey.",
-            "A+={A,B} and C+={C}; neither alone determines all attributes.",
-            "Every key must contain AC, and AC is already minimal; therefore it is the only candidate key."
+            "Inspect the right-hand sides: B, D, E and C. A never appears, so every candidate key must contain A. C does appear on the right side of E → C, so C is not mandatory.",
+            "Compute A+ starting with {A}. A → B adds B, so A+ = {A,B}; A alone is not a superkey.",
+            "Compute (AC)+: A → B gives B; BC → D gives D; D → E gives E. Therefore (AC)+ = {A,B,C,D,E}.",
+            "Compute (AD)+: A → B gives B; D → E gives E; E → C gives C. Therefore (AD)+ = {A,B,C,D,E}.",
+            "Compute (AE)+: A → B gives B; E → C gives C; BC → D gives D. Therefore (AE)+ = {A,B,C,D,E}.",
+            "Each of AC, AD and AE is minimal: A alone is not a superkey, and C, D or E alone cannot determine A because A never appears on any right-hand side.",
+            "To establish completeness, every key must contain A. Adding B alone does not derive C, D or E; adding any one of C, D or E completes the closure. Larger combinations are supersets of AC, AD or AE and are not minimal.",
+            "Therefore the complete candidate-key set is {A,C}, {A,D} and {A,E}."
           ],
           "remediation": [
-            "Attributes absent from all right-hand sides are mandatory in every key.",
-            "To prove all keys, combine the mandatory-attribute argument with a closure and minimality check."
+            "Inspect every right-hand side: E → C means C is derivable and must not be labelled mandatory.",
+            "Prove candidate-key completeness by identifying mandatory attributes, computing closures and checking minimality."
           ],
           "id": "dbms-u05-q02",
           "origin": "curriculum-practice",

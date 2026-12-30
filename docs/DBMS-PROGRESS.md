@@ -728,3 +728,10 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Corrected the temporal example's interval count from four rows to three: Jan–Mar, Apr–Jun and Jul onward are the three distinct intersections of the department and salary validity periods.
 - Unit 5's inspected closure, key and normalization examples were internally consistent under their stated FD assumptions. Unit 6's MVD/4NF and 5NF examples were consistent under their stated independence and join-dependency assumptions.
 - This was a targeted lesson-level audit, not certification of every worked answer, assessment mark scheme or the complete 162-question bank. Those remain separate validation gates.
+
+
+### Unit 5 question-bank correctness finding
+- A targeted worked-answer audit found an incorrect candidate-key conclusion in `dbms-u05-q02`.
+- For FDs `A→B, BC→D, D→E, E→C`, only A is absent from all right-hand sides. The complete minimal key set is AC, AD and AE; the former answer incorrectly claimed AC was the only key.
+- Corrected the answer, closure derivations and remediation. Added a regression test that enumerates all attribute subsets, computes closures and verifies the exact minimal candidate-key set.
+- The 162-question bank contains 1,032 worked solution steps. This inventory and targeted audit do not constitute independent mathematical verification of all 162 answers; that remains a release gate.
