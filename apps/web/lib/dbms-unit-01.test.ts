@@ -249,7 +249,8 @@ describe("DBMS Unit 1 curriculum", () => {
     expect(derived.map((question) => question.sourceRefs[0]?.questionPart)).toEqual([
       "Q1(b)", "Q3(a)", "Q1(c)", "Q2(a)", "Q2(b)",
     ]);
-    expect(new Set(derived.map((question) => question.sourceRefs[0]?.sourceId)).size).toBe(5);
+    expect(new Set(derived.map((question) => question.sourceRefs[0]?.sourceId)).size).toBe(4);
+    expect(derived.filter((question) => question.sourceRefs[0]?.sourceId === "mcs207-2026-jun")).toHaveLength(2);
     for (const question of derived) {
       expect(question.sourceRefs).toHaveLength(1);
       expect(question.sourceRefs[0].paperCode).toBe("MCS-207");
