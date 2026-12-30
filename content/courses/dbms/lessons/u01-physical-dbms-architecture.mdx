@@ -186,3 +186,17 @@ Managing access and validating backup/recovery are still customer responsibiliti
 ## Takeaway
 
 A DBMS is not one magic box. It is a set of cooperating responsibilities. The query processor turns a request into a plan; managers coordinate safe access; storage structures hold and locate data; metadata describes the system; and the DBA keeps the environment trustworthy.
+
+## Exam answer structure
+
+For a question asking you to describe DBMS components and explain how a query is processed, structure the answer as a labelled flow:
+
+1. **Separate language categories:** DDL defines database structures; DML retrieves or changes stored data.
+2. **Describe DDL processing:** parse and validate the definition, check authorisation, update the system catalogue and create or prepare required structures.
+3. **Describe query processing:** parse SQL, resolve names and types using catalogue metadata, check permissions, optimise alternatives and produce an execution plan.
+4. **Describe execution and storage:** explain how the execution engine and database/storage managers access buffers, data files and indexes.
+5. **Explain metadata:** distinguish the system catalogue, which describes database objects and constraints, from the business rows stored in tables.
+6. **Add the DBA role:** include security, backup/recovery, monitoring, capacity, performance and maintenance.
+7. **Evaluate an access path:** an index can reduce lookup work but consumes storage and adds write-maintenance cost; a scan may be cheaper when many rows are needed.
+
+In a diagram, use arrows to show the request moving through processing and execution, and show the catalogue supplying metadata to the processor. Do not present a teaching diagram as a universal product-specific internal architecture: component names and boundaries differ between DBMS implementations.

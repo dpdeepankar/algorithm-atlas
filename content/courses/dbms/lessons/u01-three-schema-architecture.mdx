@@ -173,3 +173,17 @@ Logical changes can alter the meaning, structure or relationships used by applic
 ## Takeaway
 
 The three-schema architecture reduces coupling. Users work with the information they need, designers maintain one logical model, and the DBMS manages physical storage. Data independence is the benefit of keeping those descriptions separate.
+
+## Exam answer structure
+
+For a question asking you to explain the three-schema architecture and distinguish logical from physical data independence, use this sequence:
+
+1. **Define the purpose:** explain that the architecture separates user views, the organisation-wide logical design and physical storage.
+2. **Draw and label the three levels:** external at the top, conceptual in the middle and internal at the bottom. State what each describes.
+3. **Explain both mappings:** external–conceptual and conceptual–internal. Show how a user request is translated towards stored data.
+4. **Define physical independence:** an internal storage change should not require a conceptual-schema change. Give an index or file-organisation example.
+5. **Define logical independence:** a conceptual change should not force every external view to change. Give an added-column or compatible-view example.
+6. **Compare difficulty and limits:** physical independence is usually easier; logical independence is harder because applications may depend on names, relationships and meaning.
+7. **Conclude:** the architecture reduces coupling, but independence is conditional on preserving mappings and the information applications require.
+
+A common marking loss is reversing the two forms of independence. Remember: physical changes occur below the conceptual level; logical changes occur at the conceptual level and must be hidden from external views where possible.
