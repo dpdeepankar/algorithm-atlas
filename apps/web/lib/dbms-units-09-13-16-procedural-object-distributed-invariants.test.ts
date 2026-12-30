@@ -38,7 +38,7 @@ describe("DBMS Units 9, 13 and 16 procedural, object and distributed invariants"
     expect(steps).toMatch(/one UPDATE/i);
     expect(steps).toMatch(/outbox/i);
     expect(steps).toMatch(/asynchronously/i);
-    expect(question(9, "dbms-u09-q06").answerSummary).toMatch(/caller or procedure owns commit and rollback/i);
+    expect(question(9, "dbms-u09-q06").answerSummary).toMatch(/transaction ownership must be explicit/i);
   });
 
   it("distinguishes persistent object identity from equal attribute values", () => {
