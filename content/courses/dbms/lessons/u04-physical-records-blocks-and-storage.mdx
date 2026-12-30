@@ -62,6 +62,10 @@ The blocking-factor formulas assume fixed-length records and ignore page headers
 - Claiming an index is always faster than a scan.
 - Applying fixed-record blocking formulas unchanged to variable-length rows.
 
+## Exam answer structure
+
+For a storage calculation, list the given record size, block size and whether records may span blocks. Show the blocking-factor formula and round down to a whole number of records per block for unspanned storage. Then calculate the number of data blocks, stating whether the final block may be partially filled. Distinguish logical records from physical pages and explain why I/O cost is usually counted in page transfers rather than individual field accesses.
+
 ## Independent practice with worked answers
 
 **1.** A 4,000-byte page stores 250-byte fixed records. Estimate the blocking factor.  
