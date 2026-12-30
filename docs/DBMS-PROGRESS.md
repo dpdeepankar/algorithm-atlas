@@ -555,3 +555,12 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Next bounded milestone indexes all Q1–Q5 parts of `mcs023-2016-jun`. The official four-page PDF was opened and all four page images inspected: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202016/SOCIS/PGDCA-ADCA-MCA/MCS-023.PDF
 - June 2016 is outside the primary ten-year analysis window at the audit cutoff; it is explicitly labelled historical context only. The paper's printed date is June 2016, duration three hours, maximum 100 marks; Q1 compulsory and any three of Q2–Q5. All Q1–Q5 parts, nested tasks and printed marks are indexed. Q1(a) is 10 marks, confirmed visually from the PDF page image.
 - This milestone changes only the DBMS legacy predecessor index and DBMS progress ledger. It remains documentation-only traceability work; learner-facing paraphrased PYQ exercises with worked solutions remain a separate pending deliverable. Current-code MCS-207 remains distinct from predecessor MCS-023. DSA and Statistical Techniques remain frozen and untouched.
+
+
+### Legacy predecessor PYQ corpus — complete question-level index merged; provenance audit next
+- PR #187 merged after exact-head pull_request CI run #706 succeeded. Exact validated PR head: `bb5cc9ca768550216958263480bb150a6bbae4ed`. Squash merge SHA and independently verified `main` SHA: `a5db814d5db430a25a209227ed1cc551ce57f5cb`.
+- PR #187 completed the full Q1–Q5 index for historical-context source `mcs023-2016-jun`, preserving all question labels, nested subparts, marks and the official PDF URL. The Q1(a) mark was corrected to 10 after visual verification.
+- Structural audit confirms Phases 2B–2Q now cover all 16 MCS-023 predecessor papers from June 2016 through December 2023. June 2016 is historical context outside the primary ten-year window; the remaining 15 sources fall within it. Phase 2A remains the cross-paper Q1 overview.
+- Corrected the phase label for June 2016 to Phase 2Q and replaced stale limitations text that incorrectly said the predecessor Q2–Q5 coverage was incomplete.
+- The complete index is provenance/traceability material only. It does not imply that learner-facing PYQ-derived exercises or worked solutions are complete. Next: audit current-code MCS-207 question sources and mappings, then add separately tagged paraphrased practice with worked solutions and exact provenance.
+- Current MCS-207 and legacy MCS-023 evidence remain distinct. DSA and Statistical Techniques remain frozen and untouched.
