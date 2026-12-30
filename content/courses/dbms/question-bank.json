@@ -40,7 +40,7 @@
           "answerSummary": "The copies become inconsistent because the same fact has multiple owners. Other limitations include data isolation, difficult ad-hoc access, weak integrity enforcement, concurrency conflicts and fragile recovery.",
           "solutionSteps": [
             "The address is redundant because it is stored in several independent files.",
-            "Only one copy is updated, so the organisation now has conflicting values for the same student.",
+            "Only one copy is updated, so the organisation now has conflicting values for the same employee.",
             "A report may return different addresses depending on which file it reads.",
             "Independent formats create data isolation and make cross-file queries difficult.",
             "Every application must separately enforce rules, and concurrent updates or crashes can leave inconsistent data."
