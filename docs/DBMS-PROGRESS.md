@@ -538,3 +538,12 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - December 2017 includes seven compulsory Q1 parts (40 marks), two ten-mark Q2 parts, two ten-mark Q3 parts, four five-mark comparisons in Q4 and five optional five-mark short notes in Q5. Nested SQL, decomposition and transaction-schedule tasks are retained.
 - This remains documentation-only legacy MCS-023 evidence, not current-code MCS-207 evidence. Learner-facing PYQ-derived practice and worked solutions remain separate pending work. DSA and Statistical Techniques remain frozen and untouched.
 - New branch: `feat/dbms-legacy-pyq-2017-dec-full-index`. Only the DBMS legacy PYQ index and progress ledger are intended to change. Exact-head CI and merge remain pending.
+
+
+### Legacy predecessor PYQ audit — December 2017 merged; December 2016 complete-paper index in progress
+- PR #185 merged after exact-head pull_request workflow run #704 succeeded. The validation job completed lint, typecheck, unit tests, production build and Playwright browser E2E. Exact validated head: `50a85d56eccfa71180536ab9d1ec321cfa40e86a`. Squash merge SHA and independently verified main SHA: `df1e4f98e2ea3053d3e86c10b2dbe30cbd8b3ab9`.
+- PR #185 indexed all Q1–Q5 parts for predecessor source `mcs023-2017-dec`, retaining original question/part labels, marks, nested tasks, provisional unit mappings and official URL. Index and progress ledger were the only changed files.
+- Next bounded milestone indexes all Q1–Q5 parts of December 2016 predecessor source `mcs023-2016-dec`. Official five-page PDF opened and all five pages inspected, including the supplied five-transaction precedence graph and relation instances: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202016/SOCIS/PGDCA-ADCA-MCA/MCS-023.PDF
+- December 2016 preserves Q1's 8+8+10+10+4 marks, nested relational operations and two weak-entity/key justifications; Q4's five SQL tasks and four constraint categories; and all three optional Q5 short notes.
+- This remains documentation-only legacy MCS-023 evidence, not current-code MCS-207 evidence. Learner-facing PYQ-derived practice and worked solutions remain separate pending work. DSA and Statistical Techniques remain frozen and untouched.
+- New branch: `feat/dbms-legacy-pyq-2016-dec-full-index`. Only the DBMS legacy PYQ index and progress ledger are intended to change. Exact-head CI and merge remain pending.
