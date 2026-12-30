@@ -547,3 +547,11 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - December 2016 preserves Q1's 8+8+10+10+4 marks, nested relational operations and two weak-entity/key justifications; Q4's five SQL tasks and four constraint categories; and all three optional Q5 short notes.
 - This remains documentation-only legacy MCS-023 evidence, not current-code MCS-207 evidence. Learner-facing PYQ-derived practice and worked solutions remain separate pending work. DSA and Statistical Techniques remain frozen and untouched.
 - New branch: `feat/dbms-legacy-pyq-2016-dec-full-index`. Only the DBMS legacy PYQ index and progress ledger are intended to change. Exact-head CI and merge remain pending.
+
+
+### Legacy predecessor PYQ audit — December 2016 merged; June 2016 historical-context index in progress
+- PR #186 merged after the user reported exact-head CI green; fresh GitHub inspection verified PR #186 closed/merged. Merge SHA and independently fetched `main` SHA: `b35251495382a7d4f0e58114b2e7571f98fd3e4a`.
+- PR #186 completed the full Q1–Q5 index for predecessor source `mcs023-2016-dec`, retaining exact question/part labels, nested tasks, printed marks, provisional unit mappings and official PDF URL.
+- Next bounded milestone indexes all Q1–Q5 parts of `mcs023-2016-jun`. The official four-page PDF was opened and all four page images inspected: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202016/SOCIS/PGDCA-ADCA-MCA/MCS-023.PDF
+- June 2016 is outside the primary ten-year analysis window at the audit cutoff; it is explicitly labelled historical context only. The paper's printed date is June 2016, duration three hours, maximum 100 marks; Q1 compulsory and any three of Q2–Q5. All Q1–Q5 parts, nested tasks and printed marks are indexed. Q1(a) is 10 marks, confirmed visually from the PDF page image.
+- This milestone changes only the DBMS legacy predecessor index and DBMS progress ledger. It remains documentation-only traceability work; learner-facing paraphrased PYQ exercises with worked solutions remain a separate pending deliverable. Current-code MCS-207 remains distinct from predecessor MCS-023. DSA and Statistical Techniques remain frozen and untouched.
