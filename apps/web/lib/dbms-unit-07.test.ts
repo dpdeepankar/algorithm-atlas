@@ -39,17 +39,26 @@ describe("DBMS Unit 7 SQL fundamentals", () => {
     expect(text).toMatch(/Worked example 3/i);
   });
 
-  it("provides eight complete Unit 7 curriculum-practice questions", () => {
-    expect(unit?.questions).toHaveLength(8);
-    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(8);
+  it("preserves eight original questions and adds four fully sourced current-code exercises", () => {
+    expect(unit?.questions).toHaveLength(12);
+    const original = unit?.questions.filter((question) => question.origin === "curriculum-practice") ?? [];
+    const derived = unit?.questions.filter((question) => question.origin === "current-pyq-derived") ?? [];
+    expect(original).toHaveLength(8);
+    expect(derived).toHaveLength(4);
+    expect(new Set(unit?.questions.map((question) => question.id)).size).toBe(12);
+    for (const question of original) expect(question.sourceRefs).toHaveLength(0);
     for (const question of unit?.questions ?? []) {
-      expect(question.origin).toBe("curriculum-practice");
-      expect(question.sourceRefs).toHaveLength(0);
       expect(question.marks).toBeGreaterThan(0);
       expect(question.prompt.length).toBeGreaterThan(40);
       expect(question.answerSummary.length).toBeGreaterThan(0);
       expect(question.solutionSteps.length).toBeGreaterThanOrEqual(5);
       expect(question.remediation.length).toBeGreaterThanOrEqual(2);
+    }
+    for (const question of derived) {
+      expect(question.sourceRefs).toHaveLength(1);
+      expect(question.sourceRefs[0].sourceId).toMatch(/^mcs207-/);
+      expect(question.sourceRefs[0].officialUrl).toMatch(/^https:\/\//);
+      expect(question.sourceRefs[0].questionPart.length).toBeGreaterThan(0);
     }
   });
 
