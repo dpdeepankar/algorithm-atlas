@@ -635,3 +635,16 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Unit 11 now contains eight original curriculum-practice questions plus three current-code-derived exercises (11 total). Course inventory is 128 original plus 23 current-code-derived = 151 questions.
 - Dedicated Unit 11 regression tests now validate the eight original items, three exact sourced items, provenance fields, worked-solution structure and learner-facing neutrality.
 - Branch: `feat/dbms-current-pyq-unit11-recovery-security`, based on verified main SHA `b5ddb132b8598e26daa6b9ef0c5ecb3cd3f92f8f`. Exact-head CI and merge remain pending.
+
+
+### Unit 11 and course-wide inventory reconciliation — 30 December 2026
+- PR #194 (Unit 10) and PR #195 (Unit 11) are both merged. PR #195 exact-head run #725 passed after the browser E2E expectation was updated from 20 to 23 official-paper links and from 148/20 to 151/23 total/derived questions.
+- PR #195 squash merge SHA and independently verified main SHA: e76ce81e8d9a33d2ea7a289ad930261b14e1a68a.
+- The older progress table and several earlier snapshots are stale. Current main has 16 modules, 77 published lessons, 128 original curriculum-practice questions and 23 current-code MCS-207-derived questions: 151 total before the Unit 14 batch below. Unit 12 and Unit 13 were already published; their existing lessons and eight original questions remain unchanged.
+
+### Unit 14 — current-code warehouse and mining practice batch
+- Added five paraphrased, independently solved exercises from current-code MCS-207: December 2024 Q5(b) (warehouse characteristics) and Q5(d) (data mining/KDD); June 2025 Q5(c) (star/snowflake schemas) and Q5(d) (classification); June 2026 Q5(d) (warehouse lifecycle).
+- Source programme contexts are preserved as PGDCA-NEW or PGDCA-NEW / MSCDSA. Each item retains source ID, paper code, session, exact question part, printed source marks and official PDF URL. Source marks are provenance only.
+- Unit 14 now contains eight original plus five sourced questions (13 total). Course totals become 128 original + 28 current-code-derived = 156.
+- Unit 14 regression tests and course-wide browser E2E assertions are updated to validate the five provenance records and the 156/28 inventory.
+- Branch: feat/dbms-current-pyq-unit14-warehouse-mining, based on verified main SHA e76ce81e8d9a33d2ea7a289ad930261b14e1a68a. Exact-head CI and merge pending.
