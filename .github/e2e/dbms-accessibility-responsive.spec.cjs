@@ -25,7 +25,8 @@ test.describe("DBMS accessibility and responsive smoke checks", () => {
     await expect(page.getByRole("main")).toBeVisible();
     await expect(page.getByText("MCS-207 past-paper-derived", { exact: true }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: "Official paper" })).toHaveCount(16);
-    await expect(page.getByText(/128 original · 14 MCS-207-derived/)).toBeVisible();
+    await expect(page.getByText("142 questions", { exact: true })).toBeVisible();
+    await expect(page.getByText(/14 MCS-207-derived/).first()).toBeVisible();
   });
 
   test("DBMS course and lesson fit a narrow mobile viewport without horizontal overflow", async ({ page }) => {
