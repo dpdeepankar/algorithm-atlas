@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 test.describe("M1 homepage and course navigation", () => {
   test("homepage presents all learning paths and the DSA path opens correctly", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Learn the ideas\.\\s*Understand the systems\./);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Learn the ideas. Understand the systems.");
     await expect(page.getByRole("link", { name: /Explore DSA/i })).toHaveAttribute("href", "/courses/dsa");
     await expect(page.getByRole("link", { name: /Explore DBMS/i })).toHaveAttribute("href", "/courses/dbms");
     await expect(page.getByRole("link", { name: /Explore statistics/i })).toHaveAttribute("href", "/courses/statistical-techniques");
