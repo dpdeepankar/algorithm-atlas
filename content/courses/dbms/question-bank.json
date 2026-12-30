@@ -1952,6 +1952,8 @@
           ],
           "answerSummary": "Use a self LEFT JOIN from Staff to Staff with separate staff and supervisor aliases. Use a second LEFT JOIN from Workshop to Registration when workshops without registrations must remain. An inner join would remove unmatched rows.",
           "solutionSteps": [
+            "Staff-to-supervisor query: SELECT s.StaffName AS staff_member, p.StaffName AS supervisor FROM Staff AS s LEFT JOIN Staff AS p ON p.StaffId = s.SupervisorId;",
+            "Workshop-preservation query: SELECT w.WorkshopId, w.Title, r.StaffId FROM Workshop AS w LEFT JOIN Registration AS r ON r.WorkshopId = w.WorkshopId;",
             "Alias Staff twice: s represents the staff member and p represents that staff member's supervisor.",
             "Join s.SupervisorId to p.StaffId with LEFT JOIN so a staff member with a NULL or unmatched supervisor remains in the result.",
             "Select s.StaffName and p.StaffName; the supervisor name is NULL when no supervisor row matches.",
@@ -1985,6 +1987,8 @@
           ],
           "answerSummary": "Use ProgrammeId IN (subquery) for set membership. Use correlated EXISTS with Submission.LearnerId = Learner.LearnerId and Score >= 80 for the existence test.",
           "solutionSteps": [
+            "Set-membership query: SELECT l.LearnerId, l.LearnerName FROM Learner AS l WHERE l.ProgrammeId IN (SELECT p.ProgrammeId FROM Programme AS p WHERE p.ProgrammeName IN ('Data Systems', 'Cloud Operations'));",
+            "Correlated-existence query: SELECT l.LearnerId, l.LearnerName FROM Learner AS l WHERE EXISTS (SELECT 1 FROM Submission AS s WHERE s.LearnerId = l.LearnerId AND s.Score >= 80);",
             "The first inner query selects ProgrammeId values for the two named programmes.",
             "The outer query filters Learner rows with ProgrammeId IN that returned set.",
             "IN is appropriate because the inner query can return more than one ProgrammeId.",
@@ -2018,6 +2022,7 @@
           ],
           "answerSummary": "Create a grouped view with COUNT over completed jobs. The view exposes a query result rather than an independently maintained base relation. A grouped/aggregated view is generally not directly updatable because one output row represents multiple base rows; views support abstraction, reuse and controlled exposure.",
           "solutionSteps": [
+            "One possible view definition: CREATE VIEW TechnicianCompletedJobs AS SELECT TechnicianId, Region, COUNT(*) AS CompletedJobs FROM ServiceJob WHERE Status = 'Completed' GROUP BY TechnicianId, Region;",
             "Assume ServiceJob(JobId, TechnicianId, Region, Status) and define a view selecting TechnicianId, Region and COUNT(*) for completed jobs.",
             "Group by TechnicianId and Region so each output row represents one technician-region group.",
             "A normal view stores its query definition rather than a separate independently editable copy of every result row; the DBMS evaluates it against base data when queried.",
