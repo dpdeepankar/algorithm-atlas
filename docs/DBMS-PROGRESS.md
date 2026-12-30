@@ -744,3 +744,10 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Each of the three full practice papers has one compulsory 40-mark section plus four optional 20-mark sections, with three optional questions selected, yielding 100 attempted marks. The 120 marks of offered material are intentional choice, not a total-mark defect. Existing tests validate all 24 sub-question IDs, answer text and marking points per paper.
 - All ten PostgreSQL 16 practical sessions have setup SQL, tasks, solution SQL, expected results, common failures and verification content according to the repository tests.
 - This is a targeted correctness and structural audit. It does not certify every individual answer, execute every SQL practical against PostgreSQL, or replace full browser/accessibility/release validation.
+
+
+### PostgreSQL practical correctness findings
+- Lab 6's average-paid-total query previously averaged only students with at least one paid payment. This excluded zero-paid students and changed the denominator. Rewrote it to aggregate from all students with a LEFT JOIN and COALESCE, so zero-paid students contribute zero to the per-student average.
+- Lab 10's transfer function now explicitly rejects NULL amount and account identifiers before acquiring locks or changing balances.
+- Added unit regression assertions and a PostgreSQL 16 integration assertion. The integration fixture expects a zero-inclusive average of 300 after the earlier trigger changes one student's payment from paid to refunded, and exactly one student above that average.
+- The PostgreSQL 16 practical workflow executed all ten sessions' setup and solution SQL successfully and passed the outcome assertions on the preceding branch head. The updated head must pass again before merge.
