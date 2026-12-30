@@ -502,3 +502,33 @@ Q1 contains eight five-mark parts. Q2(a), Q2(b) and Q2(c) retain the 8+5+7 alloc
 | MCS-023, December 2018 | Q5(e) | 5 | U16 | Explain data replication in a distributed DBMS |
 
 Q1 has eight five-mark parts (40 marks). Q2 and Q3 each contain two ten-mark parts. Q4(a) retains its two four-mark subparts, followed by five- and seven-mark parts. Q5 offers five five-mark short notes, with four required by the paper's overall attempt rule. Q4(a)(i–ii) are grouped within the source's eight-mark parent part, not treated as independent top-level questions. Mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
+
+
+## Phase 2N — June 2017 complete paper index
+
+**Source ID:** `mcs023-2017-jun`  
+**Archive session:** June 2017  
+**Official PDF:** https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202017/SOCIS/PGDCA-ADCA-MCA/MCS-023.PDF  
+**Verification:** Official four-page PDF opened and all pages inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Preserve source labels, nested subparts and marks; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---:|---|
+| MCS-023, June 2017 | Q1(a) | 10 | U3 | Design an ER model for an institution and map it to relational tables |
+| MCS-023, June 2017 | Q1(b) | 5 | U6 | Explain why BCNF is stricter than 3NF, with an example |
+| MCS-023, June 2017 | Q1(c) | 6 | U2 | Perform union, intersection and set difference on compatible relations |
+| MCS-023, June 2017 | Q1(d) | 5 | U10 | Explain serializability and its significance for concurrent schedules |
+| MCS-023, June 2017 | Q1(e) | 5 | U11 | Explain database recovery and the role of log records |
+| MCS-023, June 2017 | Q1(f) | 5 | U4 | Explain file organisation and index structures |
+| MCS-023, June 2017 | Q1(g) | 4 | U7–U8 | Write SQL queries using joins, grouping and filtering |
+| MCS-023, June 2017 | Q2(a) | 10 | U5–U6 | Normalise an employee/project relation using its functional dependencies |
+| MCS-023, June 2017 | Q2(b) | 10 | U10 | Test a transaction schedule for conflict serializability using a precedence graph |
+| MCS-023, June 2017 | Q3(a) | 10 | U7–U8 | Formulate SQL queries over an employee/project database schema |
+| MCS-023, June 2017 | Q3(b) | 10 | U10 | Explain concurrency-control techniques and transaction scheduling |
+| MCS-023, June 2017 | Q4(a) | 10 | U3 | Design an ER model for a library-management domain and derive relations |
+| MCS-023, June 2017 | Q4(b) | 10 | U11 | Explain database security, authorization and access-control mechanisms |
+| MCS-023, June 2017 | Q5(a) | 5 | U4 | Explain file organisation and indexing methods |
+| MCS-023, June 2017 | Q5(b) | 5 | U9 | Explain SQL views and their update restrictions |
+| MCS-023, June 2017 | Q5(c) | 5 | U10 | Explain transaction properties and concurrent execution |
+| MCS-023, June 2017 | Q5(d) | 5 | U16 | Explain distributed database concepts and design considerations |
+
+Q1's seven parts retain their printed 10+5+6+5+5+5+4 allocation. Q2–Q4 preserve their two ten-mark subparts. Q5 retains all four five-mark short-note choices. Any apparent topic overlap is not used to infer recurrence or syllabus equivalence. Unit mappings are provisional topic alignment only; predecessor MCS-023 is not interchangeable with current-code MCS-207.
