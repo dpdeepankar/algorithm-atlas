@@ -261,7 +261,7 @@
       "solutionSql": [
         "SELECT s.student_id, s.full_name FROM training.student s WHERE EXISTS (SELECT 1 FROM training.payment p WHERE p.student_id = s.student_id AND p.status = 'paid');",
         "SELECT student_id, full_name FROM training.student WHERE age > (SELECT avg(age) FROM training.student);",
-        "SELECT s.student_id, s.full_name FROM training.student s WHERE (SELECT COALESCE(sum(p.amount), 0) FROM training.payment p WHERE p.student_id = s.student_id AND p.status = 'paid') > (SELECT avg(total_paid) FROM (SELECT sum(amount) AS total_paid FROM training.payment WHERE status = 'paid' GROUP BY student_id) totals);",
+        "SELECT s.student_id, s.full_name FROM training.student s WHERE (SELECT COALESCE(sum(p.amount), 0) FROM training.payment p WHERE p.student_id = s.student_id AND p.status = 'paid') > (SELECT avg(total_paid) FROM (SELECT s2.student_id, COALESCE(sum(p2.amount), 0) AS total_paid FROM training.student s2 LEFT JOIN training.payment p2 ON p2.student_id = s2.student_id AND p2.status = 'paid' GROUP BY s2.student_id) totals);",
         "SELECT s.student_id FROM training.student s WHERE NOT EXISTS (SELECT 1 FROM training.payment p WHERE p.student_id = s.student_id AND p.status = 'paid');"
       ],
       "expectedResults": [
@@ -447,7 +447,7 @@
         "Explain why application-level read-modify-write without concurrency control can lose an update."
       ],
       "solutionSql": [
-        "CREATE OR REPLACE FUNCTION training.transfer_funds(p_from integer, p_to integer, p_amount numeric) RETURNS void LANGUAGE plpgsql AS $$ DECLARE v_from_balance numeric; BEGIN IF p_amount <= 0 OR p_from = p_to THEN RAISE EXCEPTION 'invalid transfer'; END IF; PERFORM 1 FROM training.account WHERE account_id IN (p_from, p_to) ORDER BY account_id FOR UPDATE; IF (SELECT count(*) FROM training.account WHERE account_id IN (p_from, p_to)) <> 2 THEN RAISE EXCEPTION 'account missing'; END IF; SELECT balance INTO v_from_balance FROM training.account WHERE account_id = p_from; IF v_from_balance < p_amount THEN RAISE EXCEPTION 'insufficient funds'; END IF; UPDATE training.account SET balance = balance - p_amount WHERE account_id = p_from; UPDATE training.account SET balance = balance + p_amount WHERE account_id = p_to; END $$;",
+        "CREATE OR REPLACE FUNCTION training.transfer_funds(p_from integer, p_to integer, p_amount numeric) RETURNS void LANGUAGE plpgsql AS $$ DECLARE v_from_balance numeric; BEGIN IF p_amount IS NULL OR p_amount <= 0 OR p_from IS NULL OR p_to IS NULL OR p_from = p_to THEN RAISE EXCEPTION 'invalid transfer'; END IF; PERFORM 1 FROM training.account WHERE account_id IN (p_from, p_to) ORDER BY account_id FOR UPDATE; IF (SELECT count(*) FROM training.account WHERE account_id IN (p_from, p_to)) <> 2 THEN RAISE EXCEPTION 'account missing'; END IF; SELECT balance INTO v_from_balance FROM training.account WHERE account_id = p_from; IF v_from_balance < p_amount THEN RAISE EXCEPTION 'insufficient funds'; END IF; UPDATE training.account SET balance = balance - p_amount WHERE account_id = p_from; UPDATE training.account SET balance = balance + p_amount WHERE account_id = p_to; END $$;",
         "BEGIN;",
         "SELECT training.transfer_funds(1, 2, 100);",
         "COMMIT;",
