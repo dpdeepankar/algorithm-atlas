@@ -613,3 +613,12 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - The corrected bank total is 142: 128 original curriculum-practice questions and 14 current-code MCS-207-derived exercises across Units 3, 5, 7, 8 and 9. The earlier 143/15 total is superseded by this correction.
 - Updated Unit 8 and Unit 9 provenance regression tests and browser E2E expectations to 14 official-paper links and the 128/14 provenance summary.
 - Exact-head pull_request CI and merge are pending. DSA, Statistical Techniques, C++ practical and unrelated courses remain untouched.
+
+
+### Current-code MCS-207-derived learner practice — Unit 10 transaction management
+- PR #193's Unit 9 provenance correction is merged at `4b26a281b67dd0dcfc3dda4ce411b7ed65bf5d94`; the merge SHA was independently verified against `main`.
+- Added four paraphrased, independently solved Unit 10 exercises from June 2026 MCS-207: Q3(c) (4 source marks, transaction properties/concurrency), Q4(a) (8, serializability/precedence/locks), Q4(c) (4, optimistic concurrency control), and Q5(a) (5, wound-wait).
+- The June 2026 source header identifies PGDCA-NEW / MSCDSA. These are same-code evidence mapped to Unit 10 outcomes, not a claim that the source sitting was a BCA_NEW examination. Source marks are provenance only.
+- Unit 10 now contains eight original curriculum-practice questions plus four sourced questions (12 total). Course-wide totals are 148 questions: 128 original plus 20 current-code MCS-207-derived. These totals supersede earlier 142/14 and 144/16 snapshots.
+- Updated Unit 10 provenance regression tests, the course-wide Playwright official-paper-link count and total/derived summary, and this implementation record.
+- Current implementation branch: `feat/dbms-current-pyq-unit10-transactions`. Exact-head pull_request CI and merge are pending. No DSA, Statistical Techniques, C++ practical or unrelated project changes are in scope.
