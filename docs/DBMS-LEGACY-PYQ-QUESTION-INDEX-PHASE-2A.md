@@ -161,3 +161,36 @@ The paper's printed Q1 has eight five-mark parts. Q3(b) contains four explicitly
 - `mcs023-2022-dec` — December 2022: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/SOCIS/BCA/MCS-023.pdf
 - `mcs023-2023-jun` — June 2023: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOCIS/BCA/MCS-023.pdf
 - `mcs023-2023-dec` — December 2023: https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOCIS/BCA/MCS-023.pdf
+
+
+## Phase 2D — June 2022 complete paper index
+
+**Source ID:** `mcs023-2022-jun`  
+**Archive session:** June 2022  
+**Official PDF:** https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/SOCIS/BCA/MCS-23.pdf  
+**Verification:** Official four-page PDF opened; all four pages inspected. Printed paper states 3 hours and 100 marks; Q1 compulsory and any three of Q2–Q5. Question/part identifiers and printed marks are retained; topic descriptions are paraphrased.
+
+| Paper | Question/part | Marks | Current unit mapping | Indexed topic |
+|---|---|---:|---|---|
+| MCS-023, June 2022 | Q1(a) | 5 | U1 | ANSI-SPARC three-level architecture and associated languages |
+| MCS-023, June 2022 | Q1(b) | 5 | U10 | Transaction definition and ACID properties |
+| MCS-023, June 2022 | Q1(c) | 5 | U4 | Serial versus indexed-sequential file organisation |
+| MCS-023, June 2022 | Q1(d) | 5 | U8 | Relational-algebra join versus Cartesian product |
+| MCS-023, June 2022 | Q1(e) | 10 | U5–U6 | BCNF versus 3NF and update anomalies |
+| MCS-023, June 2022 | Q1(f) | 5 | U9 | View update restrictions when aggregate functions are present |
+| MCS-023, June 2022 | Q1(g) | 5 | U16 | Data replication and fragmentation |
+| MCS-023, June 2022 | Q2(a) | 10 | U3 | ER design for a loan-management domain, including assumptions |
+| MCS-023, June 2022 | Q2(b) | 10 | U12 | Query optimisation through relational-algebra transformations and operators |
+| MCS-023, June 2022 | Q3(a) | 10 | U5 | Synthesis versus decomposition; lossless and dependency-preserving decomposition |
+| MCS-023, June 2022 | Q3(b) | 4 | U11 | Checkpoints and their role in recovery |
+| MCS-023, June 2022 | Q3(c)(i–iii) | 6 | U7–U8 | SQL joins and filtering for project staffing and average salary |
+| MCS-023, June 2022 | Q4(a) | 5 | U16 | Client-server versus distributed database |
+| MCS-023, June 2022 | Q4(b) | 5 | U16 | Centralized versus distributed DBMS |
+| MCS-023, June 2022 | Q4(c) | 5 | U1 | DBMS versus file-based systems |
+| MCS-023, June 2022 | Q4(d) | 5 | U10–U11 | Two-phase locking versus two-phase commit |
+| MCS-023, June 2022 | Q5(a) | 5 | U10 | Concurrent transactions |
+| MCS-023, June 2022 | Q5(b) | 5 | U4 | Hashed file organisation |
+| MCS-023, June 2022 | Q5(c) | 5 | U7 | DML command categories and examples |
+| MCS-023, June 2022 | Q5(d) | 5 | U5 | Functional dependencies |
+
+Q1 has seven parts with a 10-mark Q1(e); Q2 has two 10-mark parts; Q3(c) contains three 2-mark SQL tasks; Q4 and Q5 each contain four 5-mark parts. The paper-level structure and allocations are preserved rather than normalised into artificial equal-weight questions.
