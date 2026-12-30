@@ -52,6 +52,10 @@ Big-O comparison counts record-level work and hides page I/O, caching and concur
 - Treating sequential order as a guarantee of constant-time lookup.
 - Ignoring overflow pages and periodic reorganisation.
 
+## Exam answer structure
+
+Compare heap and sequential organisation against the workload dimensions: insertion, equality search, range retrieval, deletion and ordered traversal. Explain the access path rather than simply writing “fast” or “slow”. For a numerical or scenario question, state the assumptions about ordering, available indexes and overflow/reorganisation. Conclude with a justified choice for the stated workload and mention the maintenance cost of keeping records ordered.
+
 ## Independent practice with worked answers
 
 **1.** Which organisation is usually simpler for frequent unordered inserts?  
