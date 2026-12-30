@@ -253,7 +253,7 @@ describe("DBMS Unit 1 curriculum", () => {
     for (const question of derived) {
       expect(question.sourceRefs).toHaveLength(1);
       expect(question.sourceRefs[0].paperCode).toBe("MCS-207");
-      expect(question.sourceRefs[0].officialUrl).toMatch(/^https:\\/\\//);
+      expect(question.sourceRefs[0].officialUrl.startsWith("https://")).toBe(true);
       expect(question.prompt.length).toBeGreaterThan(80);
       expect(question.answerSummary.length).toBeGreaterThan(0);
       expect(question.solutionSteps.length).toBeGreaterThanOrEqual(6);
