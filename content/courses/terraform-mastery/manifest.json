@@ -709,6 +709,38 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/execution-lifecycle.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-hcl-parsing-decoding-evaluation",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "hcl-parsing-decoding-evaluation",
+      "title": "HCL Parsing, Decoding and Expression Evaluation",
+      "summary": "Trace Terraform configuration from HCL syntax through schema-aware decoding, typed expression evaluation and unknown-value handling, with production module-contract and diagnostic design.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 110,
+      "conceptIds": [
+        "hcl-parser",
+        "syntax-tree",
+        "configuration-decoding",
+        "provider-schema",
+        "expression-evaluation",
+        "type-system",
+        "unknown-values",
+        "evaluation-context",
+        "diagnostics",
+        "module-contracts"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-execution-lifecycle",
+        "terraform-lesson-cli-core-provider-architecture",
+        "terraform-lesson-hcl-configuration-fundamentals",
+        "terraform-lesson-advanced-types-collection-expressions"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/hcl-parsing-decoding-evaluation.mdx",
+      "status": "published"
     }
   ]
 }
