@@ -1,0 +1,197 @@
+# HCL Configuration Fundamentals: Blocks, Expressions and Types
+
+## Why HCL needs a mental model
+
+Terraform configuration is not a shell script with curly braces. HCL is a declarative configuration language with a syntax and evaluation model. You describe named objects, their arguments, and relationships. Terraform evaluates those descriptions to build a model of the intended infrastructure.
+
+The important distinction is between **syntax** (how configuration is written), **values** (what expressions evaluate to), and **resource behaviour** (what Terraform and a provider do with those values). Mixing these layers causes confusing plans and fragile modules.
+
+## Blocks, labels, arguments and attributes
+
+A block has a type, optional labels, and a body:
+
+```hcl
+resource "azurerm_resource_group" "platform" {
+  name     = "rg-platform-dev"
+  location = "centralindia"
+}
+```
+
+- `resource` is the block type.
+- `azurerm_resource_group` and `platform` are labels.
+- `name` and `location` are arguments in the block body.
+- The Terraform address is `azurerm_resource_group.platform`.
+
+The first label identifies the resource type understood by the provider. The second is a local name in the current module. It is not the Azure resource name. The `name` argument supplies that remote name.
+
+A module can contain many block types: `terraform`, `provider`, `variable`, `locals`, `resource`, `data`, `output`, and `module`. Each has its own schema and semantics. HCL syntax alone does not make a block meaningful; Terraform and providers interpret block types.
+
+## Arguments, attributes and references
+
+An argument is a value supplied in configuration. An attribute is a value exposed by an object, often a provider-managed resource or data source.
+
+```hcl
+resource "azurerm_resource_group" "platform" {
+  name     = "rg-platform-dev"
+  location = var.location
+}
+
+resource "azurerm_storage_account" "logs" {
+  name                     = var.storage_account_name
+  resource_group_name      = azurerm_resource_group.platform.name
+  location                 = azurerm_resource_group.platform.location
+  account_tier             = "Standard"
+  account_replication_type = "LRS"
+}
+```
+
+Here, `var.location` is an input variable reference. `azurerm_resource_group.platform.name` is a resource attribute reference. The reference creates an implicit dependency: Terraform knows the storage account needs information from the resource group.
+
+Do not add `depends_on` merely to make the order visually obvious. Prefer data references that express the real dependency. Explicit dependencies are for relationships Terraform cannot infer from value references.
+
+## Expressions are values, not commands
+
+An expression produces a value. It can be a literal, reference, function call, conditional, or a composition of these.
+
+```hcl
+locals {
+  name_prefix = "platform"
+  environment = "dev"
+  resource_group_name = "${local.name_prefix}-${local.environment}-rg"
+  is_production = local.environment == "prod"
+  replica_count = local.is_production ? 3 : 1
+}
+```
+
+Terraform does not execute these lines sequentially like imperative assignments. References describe dependencies between values. The language evaluation model resolves those relationships.
+
+A conditional expression chooses one value based on a boolean condition. Both result branches must be type-compatible. Avoid hiding substantial architecture decisions inside deeply nested expressions; readable configuration is easier to review and debug.
+
+## Types: why they matter
+
+Terraform values have types. Common types include:
+
+| Type | Example | Typical use |
+|---|---|---|
+| string | `"centralindia"` | Names, regions, identifiers |
+| number | `3` | Counts, sizes, numeric settings |
+| bool | `true` | Feature switches |
+| list(string) | `["dev", "uat"]` | Ordered homogeneous values |
+| set(string) | `toset(["dev", "uat"])` | Unique unordered values |
+| map(string) | `{ dev = "a", uat = "b" }` | Keyed homogeneous values |
+| object | `{ name = "x", enabled = true }` | Structured values with named attributes |
+| tuple | `["x", 3, true]` | Fixed-position values with potentially different element types |
+
+Type constraints are module interface contracts. A variable declared as `map(object({...}))` communicates the shape callers must provide and allows Terraform to validate inputs early.
+
+## Input variables define a module interface
+
+```hcl
+variable "location" {
+  description = "Azure region for the deployment."
+  type        = string
+  default     = "centralindia"
+}
+
+variable "environment" {
+  description = "Deployment environment."
+  type        = string
+
+  validation {
+    condition     = contains(["dev", "uat", "prod"], var.environment)
+    error_message = "environment must be dev, uat, or prod."
+  }
+}
+```
+
+A variable's type constrains the shape of the value. A default makes the input optional for callers. Validation enforces a domain-specific rule.
+
+Do not add defaults to values that must be deliberately selected by the caller, such as production subscription identifiers or security-sensitive choices. Defaults can make unsafe deployments too easy.
+
+## Locals and outputs
+
+Locals name and reuse expressions inside a module. Outputs expose selected values to a caller or to other Terraform workflows.
+
+```hcl
+locals {
+  common_tags = {
+    managed_by  = "terraform"
+    environment = var.environment
+  }
+}
+
+output "resource_group_id" {
+  description = "ID of the resource group created by this module."
+  value       = azurerm_resource_group.platform.id
+}
+```
+
+Use locals to remove duplication and make intent readable, not to create layers of aliases that obscure the source of a value. Outputs are part of a module's public interface. Expose only values consumers genuinely need; every output can become a dependency that constrains future refactoring.
+
+## Unknown values and evaluation time
+
+Some expressions cannot be fully evaluated during planning because their values are assigned by a provider during apply. Terraform represents these as unknown values in the plan.
+
+For example, a newly created resource's generated ID may be unknown until the provider creates it. A downstream resource can still reference that ID. Terraform knows the dependency even though the concrete value is not yet available.
+
+Unknown is not the same as null, empty string, or false. Treating an unknown value as if it were a known placeholder leads to incorrect reasoning about plans.
+
+## Comments and formatting
+
+Use comments to explain intent, constraints, and non-obvious trade-offs. Do not narrate obvious syntax. Run `terraform fmt` to apply canonical formatting. Formatting is not validation, and validation is not a substitute for a plan against the intended provider and environment.
+
+## Adversarial review: configuration that looks simple
+
+Consider this design:
+
+```hcl
+variable "environment" {
+  type    = string
+  default = "prod"
+}
+
+locals {
+  location = var.environment == "prod" ? "centralindia" : "eastus"
+  name     = "app-${var.environment}"
+}
+```
+
+Questions a reviewer should ask:
+
+1. Should production be the default when a caller omits the environment?
+2. Is the region mapping a real policy or an accidental assumption?
+3. Is the resource name globally unique where the target service requires it?
+4. What happens when a new environment is added?
+5. Does this expression belong in a reusable module, or should region and naming be explicit inputs?
+
+Concise code is not automatically good code. The interface must make dangerous ambiguity difficult.
+
+## Practical lab
+
+Create a disposable root module with:
+- a Terraform version requirement and one pinned provider constraint;
+- a provider configuration;
+- typed variables for environment, location and tags;
+- locals for common naming and tags;
+- one resource that consumes the variables and locals;
+- outputs exposing the resource ID and name.
+
+Then:
+1. Run `terraform fmt -check -recursive`.
+2. Run `terraform init` and `terraform validate`.
+3. Pass an invalid environment and confirm validation fails before apply.
+4. Change a referenced value and inspect how the plan expresses the resulting change.
+5. Identify which values are known during plan and which remain unknown until apply.
+6. Review whether every variable and output is necessary for the module contract.
+
+Do not apply to a production subscription. This lab is about language semantics and interface design, not provisioning something expensive to prove a point.
+
+## Key takeaways
+
+- HCL blocks are interpreted according to Terraform and provider schemas.
+- Labels identify objects; local Terraform names are not necessarily remote names.
+- References express data flow and create implicit dependency edges.
+- Expressions produce values; they are not sequential imperative commands.
+- Type constraints and validation make module interfaces safer.
+- Unknown values are distinct from null and known concrete values.
+- Locals should clarify intent, while outputs should expose a deliberate public contract.
