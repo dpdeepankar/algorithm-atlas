@@ -409,6 +409,33 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/variables-locals-outputs-contracts.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-providers-versions-cli-lockfile",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-01",
+      "moduleId": "terraform-module-01",
+      "slug": "providers-versions-cli-lockfile",
+      "title": "Terraform Providers, Version Constraints, Lock Files and CLI Workflows",
+      "summary": "Configure providers deliberately, constrain Terraform and provider versions, understand dependency lock files, and operate the Terraform CLI safely across local and CI workflows.",
+      "sequence": 6,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 65,
+      "conceptIds": [
+        "terraform-provider-configuration",
+        "provider-aliases",
+        "version-constraints",
+        "dependency-lock-file",
+        "terraform-init",
+        "terraform-cli-workflow",
+        "provider-installation"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-cli-core-provider-architecture",
+        "terraform-lesson-hcl-configuration-fundamentals"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/providers-versions-cli-lockfile.mdx",
+      "status": "published"
     }
   ]
 }
