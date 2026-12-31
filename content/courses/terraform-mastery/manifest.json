@@ -618,6 +618,37 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/validation-preconditions-postconditions-checks.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-import-moved-state-migration",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-02",
+      "moduleId": "terraform-module-02",
+      "slug": "import-moved-state-migration",
+      "title": "Terraform Import, Moved Blocks and Safe State Migration",
+      "summary": "Adopt existing infrastructure, refactor resource addresses, relinquish state ownership and migrate resources between independent states with explicit plans, locks, backups and recovery procedures.",
+      "sequence": 5,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 100,
+      "conceptIds": [
+        "terraform-import",
+        "import-block",
+        "moved-block",
+        "removed-block",
+        "state-migration",
+        "state-ownership",
+        "terraform-state-mv",
+        "resource-refactoring",
+        "state-lineage",
+        "migration-recovery"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-state-fundamentals-resource-addressing",
+        "terraform-lesson-dependencies-lifecycle-replacement",
+        "terraform-lesson-validation-preconditions-postconditions-checks"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/import-moved-state-migration.mdx",
+      "status": "published"
     }
   ]
 }
