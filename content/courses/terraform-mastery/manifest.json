@@ -588,6 +588,36 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/null-unknown-sensitive-ephemeral.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-validation-preconditions-postconditions-checks",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-02",
+      "moduleId": "terraform-module-02",
+      "slug": "validation-preconditions-postconditions-checks",
+      "title": "Terraform Validation: Variable Rules, Preconditions, Postconditions and Checks",
+      "summary": "Choose the correct validation boundary and evaluation stage, understand unknown-value deferral and partial-apply consequences, and distinguish blocking conditions from advisory checks.",
+      "sequence": 4,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 90,
+      "conceptIds": [
+        "variable-validation",
+        "preconditions",
+        "postconditions",
+        "check-blocks",
+        "unknown-condition-evaluation",
+        "partial-apply",
+        "validation-boundaries",
+        "policy-enforcement"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-advanced-types-collection-expressions",
+        "terraform-lesson-dynamic-blocks-nested-configuration",
+        "terraform-lesson-null-unknown-sensitive-ephemeral",
+        "terraform-lesson-dependencies-lifecycle-replacement"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/validation-preconditions-postconditions-checks.mdx",
+      "status": "published"
     }
   ]
 }
