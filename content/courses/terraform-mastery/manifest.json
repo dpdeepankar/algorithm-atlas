@@ -436,6 +436,37 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/providers-versions-cli-lockfile.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-state-fundamentals-resource-addressing",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-01",
+      "moduleId": "terraform-module-01",
+      "slug": "state-fundamentals-resource-addressing",
+      "title": "Terraform State Fundamentals, Resource Addresses and Safe State Operations",
+      "summary": "Understand Terraform state as its infrastructure identity ledger, how resource addresses map configuration to instances, and how refresh, plan and controlled state operations interact.",
+      "sequence": 7,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "terraform-state",
+        "resource-addressing",
+        "state-lineage",
+        "state-serial",
+        "state-refresh",
+        "terraform-state-list",
+        "terraform-state-show",
+        "terraform-state-mv",
+        "terraform-import",
+        "state-backup",
+        "state-security"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-resources-data-sources-dependency-graph",
+        "terraform-lesson-providers-versions-cli-lockfile"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/state-fundamentals-resource-addressing.mdx",
+      "status": "published"
     }
   ]
 }
