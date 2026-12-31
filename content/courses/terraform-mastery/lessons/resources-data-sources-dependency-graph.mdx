@@ -1,0 +1,168 @@
+# Terraform Resources, Data Sources and Dependency Graphs
+
+## Why this distinction matters
+
+Terraform needs to answer three different questions:
+
+1. Which remote objects should this configuration manage?
+2. Which existing remote objects should it only inspect?
+3. In what order can operations safely happen?
+
+Resources, data sources and the dependency graph answer these questions. Confusing them creates accidental ownership, unnecessary API calls, fragile ordering and dangerous plans.
+
+## Resources represent managed objects
+
+A `resource` block declares an object whose lifecycle Terraform manages through a provider. Terraform records the binding between its resource address and the remote object in state.
+
+```hcl
+resource "azurerm_resource_group" "platform" {
+  name     = "rg-platform-dev"
+  location = "centralindia"
+
+  tags = {
+    environment = "dev"
+    managed_by  = "terraform"
+  }
+}
+```
+
+The address `azurerm_resource_group.platform` is Terraform's identity for this instance in the current module. The Azure resource group name is a remote attribute. They are not interchangeable.
+
+A managed resource normally participates in create, read, update and delete behaviour implemented by the provider. Exact update semantics are provider- and resource-specific: a changed argument may update in place, force replacement, or be rejected. Read the provider documentation and inspect the plan rather than assuming every field is mutable.
+
+## Data sources read objects
+
+A `data` block asks a provider to look up information about an existing object. It does not declare that Terraform should create or own that object.
+
+```hcl
+data "azurerm_client_config" "current" {}
+
+data "azurerm_resource_group" "shared" {
+  name = "rg-shared-platform"
+}
+```
+
+Use a data source when another team, process or platform owns the object and your configuration needs information about it. Use a resource when this state is responsible for its lifecycle.
+
+Do not use a data source as a substitute for a stable module interface. Repeated lookups can add API calls, make plans dependent on remote availability and hide ownership relationships. If a value is already known and is an intentional input, pass it as a variable instead.
+
+## State is the ownership ledger
+
+State binds Terraform resource addresses to remote object identities and stores attributes needed for planning. It is not simply a cache of configuration. It is part of Terraform's record of what this state manages.
+
+A resource block without a corresponding state binding may plan a create. A state binding whose configuration has disappeared may plan a destroy, subject to lifecycle and provider behaviour. Import and moved operations change how Terraform associates addresses and remote objects; they do not magically transfer operational ownership between teams.
+
+Never edit state casually or treat state as disposable. Protect it as sensitive infrastructure data, use a backend with appropriate access control and locking, and understand the recovery procedure before changing production state.
+
+## References create implicit dependencies
+
+Consider:
+
+```hcl
+resource "azurerm_resource_group" "platform" {
+  name     = "rg-platform-dev"
+  location = var.location
+}
+
+resource "azurerm_storage_account" "logs" {
+  name                     = var.storage_account_name
+  resource_group_name      = azurerm_resource_group.platform.name
+  location                 = azurerm_resource_group.platform.location
+  account_tier             = "Standard"
+  account_replication_type = "LRS"
+}
+```
+
+The storage account references attributes from the resource group. Terraform can infer that the resource group must be available before the storage account operation that consumes those values. This is an implicit dependency represented in the graph.
+
+The graph is not merely a list sorted alphabetically. Terraform builds relationships between operations and can execute independent graph nodes concurrently. Dependencies constrain concurrency where ordering is required.
+
+## Explicit depends_on: use sparingly
+
+Sometimes a real dependency is behavioural rather than expressed through a value reference. In that case, `depends_on` can declare the relationship:
+
+```hcl
+resource "azurerm_role_assignment" "app_reader" {
+  scope                = azurerm_resource_group.platform.id
+  role_definition_name = "Reader"
+  principal_id         = azurerm_user_assigned_identity.app.principal_id
+}
+
+resource "azurerm_resource_group" "platform" {
+  name     = "rg-platform-dev"
+  location = var.location
+}
+```
+
+The example above already has references that imply dependencies. Adding `depends_on` between these resources would be redundant. A useful explicit dependency is one where Terraform cannot infer a required ordering from data flow, such as a resource that must wait for a separate prerequisite whose output it does not consume.
+
+Broad module-level dependencies can serialize more work than intended and make plans harder to understand. Prefer the narrowest dependency that accurately represents the requirement. Do not use `depends_on` to paper over an unclear architecture.
+
+## Graph reasoning and concurrency
+
+Imagine three operations:
+
+- Create a resource group.
+- Create a storage account inside that group.
+- Create an unrelated monitoring workspace.
+
+The storage account depends on the resource group. The monitoring workspace may be independent. Terraform can schedule the resource group first, then the storage account, while the monitoring workspace may proceed concurrently when graph constraints permit.
+
+This is why adding unnecessary edges can reduce throughput. It is also why removing a genuine edge is unsafe: parallel execution can expose a race that happened to remain hidden in a small manual deployment.
+
+Terraform's `-parallelism` setting limits concurrent operations. Raising it does not remove graph dependencies, speed up a single slow API call, or guarantee a faster apply. It can increase API throttling, transient failures and pressure on provider or cloud control planes. Benchmark only with equivalent workloads and capture failure and throttling rates alongside duration.
+
+## Lifecycle and replacement awareness
+
+A plan can show an in-place update, create, destroy or replacement. Replacement means Terraform/provider semantics require a new object rather than modifying the existing one. Some resources support lifecycle settings such as `create_before_destroy`, `prevent_destroy` and `ignore_changes`, but these are not universal safety switches.
+
+- `create_before_destroy` can reduce downtime when the platform permits two objects to coexist, but may fail where names are globally unique or quotas are tight.
+- `prevent_destroy` blocks planned destruction through Terraform while the rule remains in configuration; it does not protect against out-of-band deletion or every operational failure.
+- `ignore_changes` can be appropriate when another controller intentionally owns selected attributes, but it can also conceal drift and weaken review.
+
+These controls need explicit ownership and recovery reasoning. They are not a replacement for reading the plan.
+
+## Adversarial review
+
+A team proposes putting every shared resource into one root module and looking up everything else through data sources. Challenge the design:
+
+1. Who owns each remote object and its lifecycle?
+2. Which state has authority to change or destroy it?
+3. Do data lookups add API latency or make plans fragile?
+4. Are environment boundaries and permissions actually isolated?
+5. Are implicit dependencies clear from references?
+6. Does an explicit dependency serialize unrelated work?
+7. What happens when a shared object is renamed, replaced or temporarily unavailable?
+
+Reject designs that rely on undocumented tribal knowledge to establish ownership.
+
+## Practical lab: build and inspect a small graph
+
+In a disposable Azure subscription or a provider-free test fixture, model:
+
+- one resource group;
+- one storage account that references the group;
+- one independent resource or a clearly documented independent placeholder;
+- one data source that reads an externally owned object.
+
+Tasks:
+
+1. Run `terraform fmt -check -recursive`, `terraform init` and `terraform validate`.
+2. Generate a plan and identify the managed resources versus the read-only data source.
+3. Draw the dependency graph with `terraform graph` and explain each edge.
+4. Add a redundant `depends_on`, compare the graph, then remove it.
+5. Change a resource argument and inspect whether the plan proposes update or replacement.
+6. Record Terraform/provider versions, resource count, state size, plan duration and any API throttling. Repeat the same workload before drawing performance conclusions.
+7. Explain which object belongs to this state and which is externally owned.
+
+Do not apply against production. Destroy only resources created by this lab and only after verifying the target subscription and state.
+
+## Key takeaways
+
+- Resources declare managed lifecycle; data sources query externally managed objects.
+- State records bindings between Terraform addresses and remote identities.
+- Attribute references express data flow and usually create implicit graph dependencies.
+- Explicit dependencies are for genuine relationships that cannot be inferred from references.
+- Graph edges constrain execution; unnecessary edges reduce concurrency.
+- Parallelism is a limit, not a universal performance fix.
+- Lifecycle settings change planning behaviour but do not replace ownership, security or recovery controls.
