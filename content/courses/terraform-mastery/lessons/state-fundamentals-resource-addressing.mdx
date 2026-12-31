@@ -1,0 +1,177 @@
+# Terraform State Fundamentals, Resource Addresses and Safe State Operations
+
+## Why state exists
+
+Terraform configuration describes the desired infrastructure. It does not, by itself, provide a reliable identity link between a block in HCL and the real object created by a cloud API. Terraform needs to remember which remote object belongs to which configured resource instance, together with provider-managed attributes and metadata. That record is **state**.
+
+Think of configuration as the desired inventory and state as the reconciliation ledger. The ledger is not the infrastructure itself and is not a substitute for cloud-side truth. It is Terraform's mapping between configuration addresses and remote objects, plus information required to plan and manage them.
+
+Without state, Terraform could not reliably answer: which remote object corresponds to `azurerm_resource_group.example`? Is it already managed? Which provider configuration owns it? What prior values and identifiers should be compared during planning?
+
+## State is not a cache you can casually delete
+
+A state snapshot contains resource instances, their attributes, provider references, outputs, and metadata such as lineage and serial. Exact internal representation can evolve across Terraform versions, so treat the file as Terraform-owned data rather than a hand-editable database.
+
+Important distinctions:
+
+- **Configuration** declares what should exist.
+- **State** records Terraform's current management mapping and last-known values.
+- **Remote infrastructure** is what the provider and cloud API report actually exists.
+- **Plan** is a proposed set of actions derived from configuration, state, provider refresh information and input values.
+
+These can disagree. Drift occurs when remote infrastructure changes outside Terraform. A stale state snapshot can also lag behind reality. A plan is Terraform's reconciliation proposal, not proof that the remote system is healthy.
+
+Never edit JSON state manually as a routine fix. Never delete state to force Terraform to recreate resources. That can orphan real infrastructure, lose ownership mappings, or cause Terraform to propose destructive actions. Use supported state commands and a reviewed recovery procedure.
+
+## Resource addresses: identity inside Terraform
+
+A resource address identifies a managed resource instance in Terraform configuration and state.
+
+Examples:
+
+- `azurerm_resource_group.platform`
+- `module.network.azurerm_virtual_network.this`
+- `azurerm_subnet.private[0]`
+- `azurerm_subnet.private["apps"]`
+- `module.workload["payments"].azurerm_container_app.this`
+
+The address is composed from module path, resource type, resource name and, where applicable, an instance key. A resource block can represent multiple instances through `count` or `for_each`. The instance key is part of the address.
+
+This is why stable keys matter. With `count`, an index such as `private[1]` can change meaning when a list is reordered. With `for_each`, a semantic key such as `private["apps"]` is often more stable, provided the key itself remains stable. Neither construct magically prevents replacement; identity design is an explicit architecture decision.
+
+A module call can also be repeated. For example, `module.workload["payments"]` is a distinct module instance. Nested resources inherit that module path.
+
+## How configuration, state and refresh combine
+
+At a high level, a normal plan involves these ideas:
+
+1. Terraform loads and evaluates configuration.
+2. It reads the current state snapshot.
+3. Providers are asked to refresh managed objects where applicable.
+4. Terraform builds the dependency graph and evaluates proposed changes.
+5. It reports create, update, delete, replace or no-op actions, including unknown values that cannot yet be calculated.
+
+The provider is responsible for communicating with the remote system. Terraform Core orchestrates configuration evaluation, graph execution, planning and state management. A successful refresh does not mean every remote system has perfect consistency or that all out-of-band changes are detectable.
+
+A data source is not a managed resource instance. It reads information and contributes values to evaluation; it does not create a state ownership mapping for an object in the same way as a managed resource. Do not confuse data-source results with Terraform ownership.
+
+## Local and remote state
+
+A local backend stores state in the working directory. It is useful for isolated learning and disposable experiments, but it is not a suitable shared production collaboration model.
+
+A remote backend centralizes state storage and can provide locking and access controls depending on the backend. Remote storage does not automatically make a design safe. You still need:
+
+- separate state boundaries based on ownership and lifecycle;
+- least-privilege access to read and mutate state;
+- locking or another concurrency-control mechanism;
+- encryption and protected backups;
+- controlled recovery and audit trails;
+- explicit environment separation.
+
+State decomposition is a trade-off. One giant state increases blast radius, contention and coordination. Too many tiny states create dependency orchestration and cross-state coupling. Choose boundaries around independent ownership and change lifecycles, not arbitrary resource counts.
+
+## Inspect state without changing it
+
+Use read-oriented commands first:
+
+```bash
+terraform state list
+terraform state show 'azurerm_resource_group.platform'
+terraform show
+terraform show -json
+```
+
+- `state list` prints managed instance addresses.
+- `state show` displays attributes for one instance.
+- `show` renders the state or a saved plan in human-readable form.
+- `show -json` emits machine-readable data; treat the output as sensitive.
+
+State and plan output can contain credentials, tokens, connection strings or other sensitive values even when terminal output is marked or redacted in some contexts. Do not paste raw state into tickets, chat, logs or public CI artifacts. Protect backups and JSON output as sensitive infrastructure data.
+
+## Controlled state operations
+
+State commands change Terraform's management records. They do not necessarily change remote infrastructure.
+
+### Move an address
+
+Use a `moved` block for declarative, reviewable refactoring when possible. It records the old-to-new address transition in configuration and is safer for team workflows than an undocumented one-off state edit.
+
+```hcl
+moved {
+  from = terraform_data.naming
+  to   = terraform_data.platform_naming
+}
+```
+
+For a controlled local operation, `terraform state mv` moves the state binding from one address to another. It does not rename or recreate the remote object. Ensure configuration agrees with the destination address before planning.
+
+### Import an existing object
+
+Import associates an existing remote object with a resource address. It does not create the object. The resource configuration must describe the object correctly, and provider-specific import identifiers must be exact. After import, run a plan and investigate all proposed changes before applying anything.
+
+Prefer declarative `import` blocks where they fit your workflow because they can be reviewed and repeated as configuration. CLI import is still useful for supported workflows, but must be followed by configuration reconciliation.
+
+### Remove a binding
+
+`terraform state rm` removes a resource from Terraform state without deleting the remote object. It deliberately stops Terraform managing that object. This can orphan infrastructure if ownership is not transferred or documented. It is not a safe way to resolve a confusing plan.
+
+### Back up before mutation
+
+Before any state-changing operation:
+
+1. Identify the exact backend, workspace and state key.
+2. Confirm the target environment and current state owner.
+3. Stop competing applies and confirm locking.
+4. Take a protected backup using the supported workflow.
+5. Record the current addresses and relevant state metadata.
+6. Make one narrowly scoped change.
+7. Run a plan and inspect all actions.
+8. Verify the remote object and ownership mapping.
+9. Preserve an audit record and recovery instructions.
+
+Do not run state surgery while another pipeline can apply against the same state.
+
+## State lineage and serial
+
+State metadata includes a lineage identifier and serial number. Lineage helps distinguish state histories; serial tracks snapshot progression. They are useful during state recovery and backend migration diagnostics. They are not a substitute for locking, backups or ownership controls, and should not be manipulated manually.
+
+If Terraform reports a state snapshot conflict, do not blindly force-push or overwrite. Compare the backend object, lineage, serial, recent applies and backups. A stale local copy can overwrite newer state if mishandled.
+
+## Failure modes and red-team review
+
+- **State deleted:** remote resources may remain but Terraform loses their bindings. Recovery may require restoring a backup or carefully importing resources.
+- **Two applies overlap:** concurrent operations can race or corrupt the intended deployment sequence. Use backend locking and serialize writes.
+- **Wrong workspace or key:** a valid configuration may target the wrong environment. Verify backend and workspace before every destructive operation.
+- **Address changes after refactor:** Terraform may interpret a rename as destroy/create unless a moved mapping is supplied.
+- **Sensitive state leaked:** access to state can expose infrastructure secrets. Restrict read access, artifact retention and logs.
+- **Manual cloud change:** refresh may detect some drift, but provider read semantics and eventual consistency matter. Review the plan rather than assuming it is complete.
+- **State migration interrupted:** verify both source and destination before retrying. Do not run repeated migrations without establishing which copy is authoritative.
+
+Challenge your design: Who can read production state? Can a developer's local credentials write to it? What prevents two pipelines from applying simultaneously? How do you prove a state backup is restorable? What happens if an address refactor is deployed before the matching moved block? How will a responder identify the authoritative state after a failed migration?
+
+## Practical lab: observe addresses and state safely
+
+The companion fixture in `practicals/state-fundamentals/` uses Terraform's built-in `terraform_data` resource and requires no cloud account or external provider.
+
+1. Run `terraform init` and `terraform validate` from the fixture directory.
+2. Run `terraform plan -out=tfplan`, inspect it with `terraform show tfplan`, then apply the saved plan.
+3. Run `terraform state list` and `terraform state show 'terraform_data.service["payments"]'`.
+4. Inspect `terraform show -json` locally. Do not commit or publish the output.
+5. Change a non-sensitive input and plan again. Explain why Terraform proposes an in-place update or replacement based on the resource schema.
+6. Add a `moved` block for the resource address rename shown in the fixture instructions. Plan and verify that Terraform records an address move rather than proposing remote destruction and recreation.
+7. Back up the local state using `terraform state pull` redirected to a protected local file. Do not commit the backup.
+8. Run `terraform state list` again and explain why state commands do not themselves prove remote runtime health.
+9. Destroy only this disposable local fixture and verify the final state list is empty.
+
+Record the Terraform CLI version, commands, plan actions and before/after addresses. Do not use production state for this lab.
+
+## Key takeaways
+
+- State maps Terraform resource-instance addresses to managed remote objects.
+- Configuration, state and remote reality are different sources of information.
+- Resource addresses include module paths and instance keys; stable identity reduces accidental replacement.
+- Refresh informs planning but does not guarantee complete drift detection.
+- State inspection is safer than mutation; state output must be treated as sensitive.
+- Prefer declarative moved and import blocks when appropriate.
+- Remote backends need locking, access control, backup and recovery procedures.
+- A green plan is not a substitute for reviewing destructive actions and verifying the target environment.
