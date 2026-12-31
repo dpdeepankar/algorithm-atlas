@@ -1,0 +1,216 @@
+# Terraform Validation: Variable Rules, Preconditions, Postconditions and Checks
+
+## Why validation exists
+
+Terraform configuration describes desired infrastructure, but a syntactically valid configuration can still describe something unsafe, unsupported or inconsistent with platform policy. A string can be a valid string and still be an invalid Azure region. A resource can be created successfully and still violate the contract consumers expect. Validation is how a module makes its assumptions executable.
+
+The critical design question is not simply whether a condition can be written. It is **when the information needed to evaluate it becomes available**, and what Terraform should do when the condition fails.
+
+Terraform provides several validation layers:
+
+- Variable validation checks caller input.
+- Preconditions check assumptions before the enclosing resource, data source or output proceeds.
+- Postconditions check guarantees about a resource or data source result.
+- Check blocks evaluate broader assertions and report warnings rather than acting as a hard deployment gate.
+
+These mechanisms overlap syntactically but are not interchangeable operationally.
+
+## What you will learn
+
+- Select a validation mechanism based on the boundary and evaluation timing.
+- Understand how unknown values defer condition evaluation.
+- Write clear, safe validation expressions and actionable errors.
+- Distinguish blocking preconditions/postconditions from non-blocking checks.
+- Design module contracts with cross-field and provider-aware constraints.
+- Understand partial apply implications when a postcondition fails.
+- Test valid and invalid configurations without contacting a cloud API.
+
+## 1. Variable validation: reject bad input early
+
+Variable validation belongs at the module input boundary. It runs while Terraform evaluates input values for a plan. It is appropriate for constraints that can be expressed from the input itself.
+
+```hcl
+variable "environment" {
+  type = string
+
+  validation {
+    condition     = contains(["dev", "uat", "prod"], var.environment)
+    error_message = "environment must be dev, uat or prod."
+  }
+}
+
+variable "replica_count" {
+  type = number
+
+  validation {
+    condition     = var.replica_count >= 1 && var.replica_count <= 20
+    error_message = "replica_count must be between 1 and 20."
+  }
+}
+```
+
+The first condition enforces an allowed set. The second enforces a numeric range. These checks are deterministic and do not need a provider response.
+
+For cross-field rules, validate the relationship at the narrowest contract boundary that owns both fields:
+
+```hcl
+variable "deployment" {
+  type = object({
+    environment = string
+    min_replicas = number
+    max_replicas = number
+  })
+
+  validation {
+    condition = (
+      var.deployment.min_replicas >= 1 &&
+      var.deployment.max_replicas >= var.deployment.min_replicas
+    )
+    error_message = "Replica bounds must be positive and max_replicas must be at least min_replicas."
+  }
+}
+```
+
+Avoid validating the same rule in every nested module. Put ownership where the contract is defined, then use preconditions or postconditions at downstream boundaries where independent guarantees matter.
+
+## 2. Preconditions: validate assumptions before an operation
+
+A precondition states what must be true before Terraform proceeds with the enclosing resource, data source or output. It is useful when the assumption depends on another value or on a relationship that is not merely an input's shape.
+
+```hcl
+resource "terraform_data" "deployment_guard" {
+  input = {
+    environment = var.environment
+    replicas    = var.replica_count
+  }
+
+  lifecycle {
+    precondition {
+      condition     = var.environment != "prod" || var.replica_count >= 2
+      error_message = "Production deployments require at least two replicas."
+    }
+  }
+}
+```
+
+Terraform evaluates preconditions after it has constructed enough of the plan to evaluate their expressions, but before it performs the associated resource operation. If the expression depends on an unknown value, Terraform can defer evaluation until the value becomes known. This is not a loophole: a condition that cannot be proven during planning may still fail during apply.
+
+Preconditions can also protect data-source assumptions and output contracts. Use them to document a dependency's required property, not to duplicate every provider-side validation error.
+
+## 3. Postconditions: validate the result
+
+A postcondition expresses a guarantee about the object Terraform has just created or read. It can use the special `self` object to refer to the enclosing resource or data source.
+
+```hcl
+resource "terraform_data" "published_contract" {
+  input = {
+    environment = var.environment
+    endpoint    = var.endpoint
+  }
+
+  lifecycle {
+    postcondition {
+      condition     = self.output.environment == var.environment
+      error_message = "The resulting contract environment must match the requested environment."
+    }
+  }
+}
+```
+
+A failed postcondition prevents downstream operations that depend on the failed object from proceeding. It does **not** roll back remote actions that already succeeded. This is a major production detail: Terraform is not a database transaction spanning all provider APIs.
+
+If a postcondition fails after some resources have been created, inspect the state and remote infrastructure, understand which actions completed, and plan a safe forward recovery. Do not blindly rerun or destroy resources. The postcondition is a guardrail, not an automatic compensation mechanism.
+
+## 4. Check blocks: assertions that report warnings
+
+A check block describes a broader assertion about infrastructure. Checks run as the final validation stage of plan and apply operations, and can also be used by supported continuous validation workflows. A failed check reports a warning and does not by itself stop the operation.
+
+```hcl
+check "replica_floor" {
+  assert {
+    condition     = var.replica_count >= 2
+    error_message = "The configured replica count is below the recommended resilience floor."
+  }
+}
+```
+
+This is suitable for an advisory posture such as a recommended replica floor. It is not suitable for a hard security invariant that must prevent deployment. Use a variable validation or precondition for a blocking requirement.
+
+Do not assume a check warning means the deployment was rejected. CI policy must parse and treat warnings deliberately if an organisation wants to elevate a particular advisory into a gate. A check block is not a replacement for policy-as-code enforcement.
+
+## 5. Evaluation order and unknown values
+
+Terraform evaluates conditions as early as possible. The broad model is:
+
+1. Variable validation checks input values before plan generation completes.
+2. Preconditions are evaluated before the associated object operation.
+3. Postconditions evaluate the result after planning/applying a resource or reading a data source.
+4. Check blocks run at the end of plan/apply validation.
+
+Exact timing depends on knownness. If a condition references an attribute that is only assigned by a provider during apply, Terraform cannot evaluate the condition during the initial plan. It can defer the condition until the value exists.
+
+This has two consequences. First, a successful plan is not proof that every postcondition will pass. Second, validation design must avoid making critical instance identity depend on values that are unknown until apply. Keep `count` and `for_each` cardinality and keys known during planning.
+
+## 6. Error messages are part of the module interface
+
+An error message should state the violated contract and how to correct it. Avoid exposing credentials, internal identifiers or large raw values. Prefer:
+
+```hcl
+error_message = "Production deployments require a minimum of two replicas."
+```
+
+over a message that prints a complete input object. A validation error is user-facing diagnostic output and can itself become a data-exposure path.
+
+When a condition depends on several fields, name the relevant fields and the relationship. Keep expressions readable with locals if necessary, but do not hide the rule behind a chain of generic helper locals.
+
+## 7. Choosing the correct mechanism
+
+| Requirement | Preferred mechanism | Why |
+|---|---|---|
+| Environment must be one of an allowed set | Variable validation | Caller input contract |
+| Production requires at least two replicas | Variable validation or precondition | Blocking input/operation invariant |
+| Selected object must have a required property before use | Precondition | Assumption about dependency |
+| Created object must expose a required result | Postcondition | Guarantee about result |
+| Non-blocking recommendation or health assertion | Check block | Warning rather than hard failure |
+
+A rule can sometimes be represented at multiple layers. Choose the one that most clearly expresses ownership and runs at the earliest point where its inputs are known. Duplicating every condition everywhere creates noise and inconsistent error messages.
+
+## 8. Production and security implications
+
+Validation does not replace provider validation, Azure Policy, admission controls or organisational policy-as-code. A module-level condition only protects callers who use that module. A user with direct cloud permissions can bypass it.
+
+For production systems:
+
+- Enforce hard security requirements at more than one relevant boundary.
+- Use cloud-side policy for controls that must apply regardless of Terraform.
+- Avoid echoing secret values in error messages.
+- Keep conditions deterministic and side-effect free.
+- Understand whether a failed postcondition can happen after remote changes.
+- Ensure recovery procedures inspect state and remote objects before retrying.
+- Test both valid and invalid paths in a disposable environment.
+
+Do not use check blocks as hard gates. Do not add provider lookups solely to validate static caller input. Do not make a postcondition responsible for preventing an action that must never happen: by definition it evaluates after the result is produced.
+
+## Independent practice with worked answers
+
+1. **A caller supplies environment `sandbox`.** Variable validation should reject it before planning proceeds because the allowed environment set is an input contract.
+2. **Production must have at least two replicas.** A variable validation or precondition can enforce the blocking rule. A check alone is insufficient because it warns without stopping the operation.
+3. **A provider-generated endpoint must be HTTPS.** A postcondition can validate the resulting endpoint after it becomes known. If it fails after creation, inspect the partial result and recover forward.
+4. **A non-critical resilience recommendation is not met.** A check block can report a warning while allowing the operation to continue.
+5. **A condition references an ID unknown until apply.** Terraform may defer evaluation. Do not assume a plan-time pass or a plan-time failure when the value is not yet known.
+6. **An error message includes the entire object input.** Replace it with a concise statement of the violated contract. Raw object rendering can leak sensitive attributes.
+
+## Adversarial review checklist
+
+- Is this a caller input rule, a pre-operation assumption, a result guarantee or an advisory?
+- Can the expression be evaluated during plan, or does it depend on unknown values?
+- Does a failed postcondition leave already-created infrastructure behind?
+- Is a check being mistaken for a blocking control?
+- Can the error message reveal secrets or sensitive identifiers?
+- Can callers bypass the module and violate the same rule through direct cloud permissions?
+- Is the same condition duplicated across layers without clear ownership?
+- Is recovery documented for a condition that fails after partial apply?
+
+## Takeaway
+
+Validation is about contract ownership and evaluation timing. Variable validations protect inputs, preconditions protect assumptions, postconditions protect guarantees, and checks provide non-blocking assertions. Use the earliest correct blocking boundary, and never mistake a failed postcondition for an automatic rollback.
