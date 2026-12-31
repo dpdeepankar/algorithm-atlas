@@ -790,3 +790,17 @@ Every PYQ-derived item must record paper code, session, exact question number/pa
 - Checked that the sparse-index explanation states the ordered-file prerequisite; the overflow explanation accounts for chain lookup cost and reorganisation; hash access is not presented as range preserving; B+ tree leaf links support sequential range traversal; and the composite index example follows lexicographic (Region, SignupDate) ordering. No confirmed answer defect found in this pass.
 - Caveats retained: dense-index entry counts depend on the simplified key-occurrence model; duplicate search-key values and physical index layout can change exact entry counts. The B+ tree discussion is conceptual and does not assert a vendor-specific page layout or fanout. This answer-only review does not certify the five Unit 4 lesson files or its assessment marking.
 - Next bounded work: independently inspect the Unit 4 lesson explanations and diagrams, then continue the remaining lesson/question batches. Assessment, practice-paper, provenance and current-head PostgreSQL gates remain open.
+
+
+
+### PR #226 — Unit 4 worked-answer audit merged
+- PR #226 exact head `4c5db935668ad09bf31d83ca889d16bfa8cad005`; exact-head pull_request CI run #775 (run ID 52868036423) passed dependency installation, lint, typecheck, unit tests, production build, Playwright setup and browser E2E.
+- Squash merge SHA: `bea33196692d2a89d047465159c7ebfa04e67d07`. No post-merge push workflow was returned for this SHA; main push CI is intentionally disabled.
+- The PR records the independent eight-question Unit 4 answer review. This remains distinct from the lesson-depth audit.
+
+### Independent lesson audit — Unit 4
+- Read all five published Unit 4 lesson files on main: physical records/blocks/storage; heap and sequential organisation; indexed and indexed-sequential organisation; hashing/collision handling; and index/tree/multi-key structures.
+- Checked blocking-factor and page-count assumptions, unspanned versus spanned records, slotted-page purpose, page-I/O versus CPU cost, sequential/heap workload trade-offs, sparse-index ordering preconditions, index classification dimensions, indexed-sequential overflow/reorganisation, hash collision and load-factor semantics, extendible versus linear hashing, B-tree/B+ tree node roles, range traversal and composite-index leftmost-prefix behaviour.
+- No confirmed technical defect found in these five lesson files during this pass. The lessons explicitly qualify page-layout simplifications, device differences, textbook index terminology and B-tree order conventions. The B+ tree explanation correctly distinguishes internal separators from leaf-level record/data references and explains linked-leaf range scans.
+- Review boundary: this is a content-level review of the five Unit 4 lessons, not a vendor-by-vendor implementation proof, PostgreSQL execution, assessment marking audit or course-wide certification. Unit 4's eight worked answers were independently reviewed separately and recorded above.
+- Verified baseline for the lesson review: main included PR #226 merge SHA `bea33196692d2a89d047465159c7ebfa04e67d07`. Next bounded batch is Unit 5 lesson and answer audit; do not infer Units 5–16 have been audited.
