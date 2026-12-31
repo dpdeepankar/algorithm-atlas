@@ -1,0 +1,174 @@
+# Terraform Functions, Templates and Advanced Expressions
+
+## Why
+
+Terraform configuration is a programming language for describing desired infrastructure, but it is not intended to become a general-purpose application runtime. Functions and expressions are most useful when they make infrastructure intent explicit: normalising inputs, producing deterministic names, shaping structured documents, and generating provider arguments from typed contracts.
+
+The danger is that a compact expression can hide policy, error handling, or identity decisions. A reviewer should be able to understand why a value is computed and what happens when an input is absent, unknown, malformed, or sensitive.
+
+## Learning objectives
+
+- Distinguish Terraform expressions, built-in functions, provider functions and template evaluation.
+- Choose string, numeric, collection, encoding and filesystem functions appropriately.
+- Understand conditional expression type unification and unknown-value propagation.
+- Generate JSON/YAML safely with encoders instead of hand-built strings.
+- Use `templatefile` with explicit inputs and deterministic files.
+- Recognise impure functions, evaluation timing, sensitive-value propagation and reproducibility risks.
+- Refactor complex expressions into named locals and testable contracts.
+
+## 1. Expressions are evaluated in context
+
+An expression produces a value. Its evaluation may happen while Terraform loads configuration, during planning, or only after a dependency has been created. A value derived from a resource attribute that is not known until apply remains unknown during planning. Do not confuse an unknown value with `null`: null is an intentional absence, while unknown means Terraform cannot determine the value yet.
+
+Conditional expressions have the form `condition ? true_value : false_value`. Terraform must find a common result type for both branches. Make the branches intentionally compatible:
+
+```hcl
+locals {
+  selected_subnet_ids = var.use_private_network
+    ? var.private_subnet_ids
+    : tolist([])
+}
+```
+
+If the true branch is a list of strings, the false branch should also be a list of strings. An empty tuple literal can sometimes be converted, but explicit conversion documents intent and avoids surprising type inference.
+
+Logical operators should not be treated as a general-purpose null-safety mechanism. Prefer explicit conditionals and `try` only when handling a known, expected shape variation. A defensive expression that suppresses malformed input can turn a useful error into a dangerous default.
+
+## 2. String and naming functions
+
+Functions such as `lower`, `upper`, `trimspace`, `replace`, `substr`, `format`, `formatlist`, `join` and `split` are useful for deterministic naming and presentation. `regex` and `regexall` can validate or extract patterns, but a regular expression is not a substitute for a provider's actual naming constraints.
+
+```hcl
+locals {
+  normalised_name = lower(replace(trimspace(var.application_name), " ", "-"))
+  resource_name   = substr("${var.environment}-${local.normalised_name}", 0, 40)
+}
+```
+
+This is only a transformation, not a complete uniqueness strategy. Truncation can create collisions. If names must be globally unique, include a stable suffix derived from an explicit identity input and validate the final constraints. Do not use a random suffix merely to make a plan pass: random identity can create perpetual churn or make recovery harder.
+
+## 3. Numeric and collection functions
+
+Numeric functions include `min`, `max`, `ceil`, `floor`, `abs` and `parseint`. Use them to express real constraints, not to silently clamp invalid platform input unless clamping is an intentional contract.
+
+Collection functions include `length`, `contains`, `distinct`, `sort`, `reverse`, `concat`, `coalesce`, `compact`, `keys`, `values`, `lookup`, `merge`, `flatten`, `setproduct` and `transpose`. The key design questions remain identity, ordering, duplicate handling and precedence.
+
+- `sort` is useful when deterministic display order is required, but should not be used to manufacture identity from a list.
+- `distinct` removes duplicates; do not use it when duplicates indicate invalid input that should fail validation.
+- `coalesce` selects the first non-null, non-empty string-like value; it is not a general replacement for explicit validation.
+- `merge` is shallow and later maps override earlier keys.
+- `setproduct` can generate a combinatorial number of combinations. Estimate cardinality before using it to create resources.
+
+A large generated collection can increase plan size and provider API calls. No performance improvement should be claimed from a shorter expression. Benchmark comparable configurations with the same Terraform binary, provider versions, state, backend, machine, concurrency and API conditions. Record plan/apply duration, API request counts where observable, allocations if relevant, and variance across repeated runs.
+
+## 4. Encode structured data, do not hand-build it
+
+Use `jsonencode` or `yamlencode` to serialise Terraform values. Hand-built JSON strings are fragile because quotes, backslashes, newlines and escaping are easy to mishandle.
+
+```hcl
+locals {
+  application_settings = {
+    environment = var.environment
+    features    = sort(tolist(var.enabled_features))
+    replicas    = var.replicas
+  }
+
+  application_settings_json = jsonencode(local.application_settings)
+  application_settings_yaml = yamlencode(local.application_settings)
+}
+```
+
+The encoded output is deterministic for a given value, but the meaning of sets and maps still deserves attention. Convert sets to sorted lists when consumers require stable order. Do not put credentials into outputs or generated files merely because encoding is convenient. Sensitive marking controls display, not every persistence path.
+
+## 5. Filesystem functions and evaluation timing
+
+Functions such as `file`, `fileexists`, `fileset`, `templatefile`, `filebase64` and `filemd5` read files that must already exist when Terraform evaluates configuration. They do not establish a dependency on a resource that creates a file during the same apply. If a file is generated during apply, model that workflow explicitly or move generation into a separate build step.
+
+Avoid reading arbitrary paths from untrusted input. Filesystem access should be constrained to reviewed module inputs and repository content. A module that silently reads a developer's local file can behave differently in CI and on another workstation.
+
+## 6. templatefile: explicit data, stable output
+
+`templatefile(path, vars)` renders a UTF-8 template with an explicit variable object. It is not a general-purpose runtime and does not wait for resources to write the template file. Keep templates in the module or root module, version them with the code, and pass the smallest necessary data object.
+
+Example template:
+
+```text
+environment = ${environment}
+replicas = ${replicas}
+```
+
+Call it with:
+
+```hcl
+locals {
+  rendered_config = templatefile("${path.module}/templates/app.conf.tftpl", {
+    environment = var.environment
+    replicas    = var.replicas
+  })
+}
+```
+
+Do not interpolate secrets into user data, provisioner commands, outputs or files unless the storage and access model is deliberately designed for them. A generated file may be stored in Terraform state through a resource argument or output. Review provider schema and state behaviour before passing sensitive values.
+
+## 7. Impure and time-dependent functions
+
+Some functions are deliberately impure or can produce values that vary across evaluations, such as `timestamp` and `uuid`. Terraform may defer evaluation of these functions until apply to preserve plan consistency. Using them as resource identity or ordinary desired configuration can cause repeated changes or make plans harder to review.
+
+Prefer caller-supplied stable identifiers, deterministic transformations, or a dedicated resource whose lifecycle semantics are explicit. Use a timestamp only when the timestamp itself is the intended data and its update behaviour is understood. Never use it as a casual cache-busting trick in a resource argument.
+
+## 8. Refactoring expressions for production review
+
+A long nested expression is harder to test and reason about than a few named locals. Extract semantic steps:
+
+```hcl
+locals {
+  normalised_environment = lower(trimspace(var.environment))
+  base_tags = merge(var.organisation_tags, var.application_tags)
+  effective_tags = merge(local.base_tags, {
+    environment = local.normalised_environment
+    managed_by  = "terraform"
+  })
+}
+```
+
+The local names should express policy. The merge order makes precedence explicit. Validation should reject an unsupported environment rather than quietly mapping it to a default.
+
+## 9. Alternatives and when not to use functions
+
+Use a provider argument directly when no transformation is needed. Use a small external build step when generating a complex artefact requires loops, tests, libraries or rich error handling that HCL cannot express clearly. Use a dedicated module when a repeated infrastructure capability has a stable contract. Do not turn Terraform into a templating engine for large application configuration files.
+
+Avoid:
+- Nested expressions that conceal multiple policy decisions.
+- `try` or `coalesce` that mask missing required inputs.
+- Random or time-dependent values as resource identity.
+- Filesystem functions that assume local workstation state.
+- Manual JSON/YAML concatenation.
+- Huge `setproduct` expansions without cardinality analysis.
+- Embedding secrets in rendered outputs or state-backed resource arguments.
+- Claims that a shorter expression is faster without controlled measurement.
+
+## Worked examples
+
+1. **A tag map has three layers.** Merge organisation, application, then enforced platform tags. The last layer wins. Document that enforced keys cannot be overridden.
+2. **A subnet list is a set.** Sort it before serialising if the receiving system expects stable list order. Do not sort merely to make a resource key.
+3. **A template file is created by a resource in the same apply.** `templatefile` cannot wait for that resource. Move generation to a separate stage or use a resource/provider designed for the lifecycle.
+4. **A configuration needs a timestamp.** Decide whether it should change every apply. If not, do not call `timestamp()` in the managed value.
+5. **A generated JSON string contains quotes and newlines.** Build a typed Terraform object and pass it to `jsonencode`.
+6. **A large Cartesian product generates many resources.** Calculate the number of combinations first and consider explicit maps or separate deployment stages.
+
+## Adversarial review
+
+- Are both branches of every conditional type-compatible?
+- Can an unknown value affect a resource address or cardinality?
+- Does a default hide a missing mandatory setting?
+- Are duplicate collection values invalid or intentionally collapsed?
+- Is merge precedence documented and security-safe?
+- Can a filesystem function behave differently in CI?
+- Does a template contain credentials that may enter state or logs?
+- Could an impure function cause perpetual diffs?
+- Is generated collection cardinality bounded?
+- Are performance statements supported by repeatable measurements?
+
+## Takeaway
+
+Functions should clarify intent, not conceal it. Typed values, deterministic transformations, explicit template inputs and named locals make Terraform plans easier to review and safer to operate. When the expression begins to resemble an application, move that complexity to a tool designed to own it.
