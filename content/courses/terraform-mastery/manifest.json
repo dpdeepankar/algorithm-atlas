@@ -308,6 +308,30 @@
       "prerequisiteLessonIds": [],
       "contentPath": "courses/terraform-mastery/lessons/infrastructure-as-code-first-principles.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-cli-core-provider-architecture",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-01",
+      "moduleId": "terraform-module-01",
+      "slug": "terraform-cli-core-provider-architecture",
+      "title": "Terraform CLI, Core, Providers and Cloud APIs",
+      "summary": "Trace Terraform's execution boundaries from the CLI through Core and provider plugins to cloud APIs, and use those boundaries to diagnose failures and performance.",
+      "sequence": 2,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "conceptIds": [
+        "terraform-cli",
+        "terraform-core",
+        "provider-architecture",
+        "plugin-boundaries",
+        "cloud-api-diagnostics"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-iac-first-principles"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/terraform-cli-core-provider-architecture.mdx",
+      "status": "published"
     }
   ]
 }
