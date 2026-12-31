@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(12);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(13);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-iac-first-principles")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-iac-first-principles")).toBe(
       "/learn/terraform-mastery/foundations/infrastructure-as-code-first-principles",
@@ -354,6 +354,10 @@ describe("Terraform Mastery curriculum", () => {
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-validation-preconditions-postconditions-checks")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-validation-preconditions-postconditions-checks")).toBe(
       "/learn/terraform-mastery/advanced-language/validation-preconditions-postconditions-checks",
+    );
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-import-moved-state-migration")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-import-moved-state-migration")).toBe(
+      "/learn/terraform-mastery/advanced-language/import-moved-state-migration",
     );
     expect(getCurriculumRegistry("terraform-mastery")).toBe(terraformMasteryRegistry);
   });
