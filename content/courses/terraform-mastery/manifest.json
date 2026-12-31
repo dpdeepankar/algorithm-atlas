@@ -332,6 +332,30 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/terraform-cli-core-provider-architecture.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-hcl-configuration-fundamentals",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-01",
+      "moduleId": "terraform-module-01",
+      "slug": "hcl-configuration-fundamentals",
+      "title": "HCL Configuration Fundamentals: Blocks, Expressions and Types",
+      "summary": "Read and design Terraform configuration by understanding HCL blocks, arguments, attributes, references, expressions, primitive and collection types, and evaluation boundaries.",
+      "sequence": 3,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "conceptIds": [
+        "hcl-syntax",
+        "terraform-blocks",
+        "terraform-expressions",
+        "terraform-types",
+        "references"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-cli-core-provider-architecture"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/hcl-configuration-fundamentals.mdx",
+      "status": "published"
     }
   ]
 }
