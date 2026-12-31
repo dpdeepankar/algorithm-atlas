@@ -27,17 +27,51 @@ Typical privilege categories include:
 
 A view or stored procedure can expose a controlled interface without granting direct access to underlying tables. Definer-rights execution can be useful but must be narrowly scoped because it may execute with privileges greater than the caller's. Exact SQL syntax and privilege semantics vary by product.
 
-## 4. Auditing and audit trails
+
+## 4. SQL statements that support recovery and security
+
+SQL provides transaction-control statements that let an application commit or undo its own unit of work. These are useful for logical recovery from application errors, but they are not a replacement for crash recovery, backups or archived logs.
+
+```sql
+START TRANSACTION;
+SAVEPOINT before_optional_change;
+
+UPDATE customer_summary
+SET review_flag = 'Y'
+WHERE customer_id = 42;
+
+ROLLBACK TO SAVEPOINT before_optional_change;
+COMMIT;
+```
+
+The example rolls back work performed after the savepoint, then commits any earlier work in the transaction. A full `ROLLBACK` aborts the active transaction; `COMMIT` makes its changes durable according to the database's configured durability contract. Exact transaction-start syntax and savepoint behaviour should be checked for the selected DBMS. Transaction isolation and concurrency control are developed in the transaction unit.
+
+Database security is commonly managed with role and privilege statements. For example:
+
+```sql
+CREATE ROLE reporting_reader;
+GRANT SELECT ON customer_summary TO reporting_reader;
+GRANT reporting_reader TO analyst_user;
+REVOKE UPDATE ON payroll FROM auditor_role;
+```
+
+Here, the reporting role receives read access to the approved summary interface, an analyst is made a member of that role, and the auditor role is explicitly denied the payroll update privilege by revoking it. Real systems may require separate user/role creation, schema qualification, row-level policies or additional grants. Role inheritance, grant-option and definer/invoker semantics vary by product; inspect effective privileges rather than assuming one GRANT line describes the complete access path.
+
+There is no single portable core-SQL statement that performs every full backup, restore or point-in-time recovery operation. These normally use DBMS-specific backup/restore utilities, administrative interfaces and transaction-log facilities. Commands such as `CHECKPOINT` are also engine-specific in syntax and operational meaning. A checkpoint helps bound crash-recovery work; it is not a backup. For media recovery, validate the backup and log chain with an actual restore test.
+
+**Keep the boundary clear:** `COMMIT`, `ROLLBACK` and savepoints control a transaction; WAL, checkpoints and recovery algorithms handle crash restart; backups plus archived logs handle media recovery; `GRANT` and `REVOKE` manage authorization.
+
+## 5. Auditing and audit trails
 An audit trail records security-relevant events: authentication outcomes, privilege changes, schema changes, access to sensitive objects and selected data modifications. Useful records include principal, action, object, timestamp, outcome, source context and correlation identifier.
 
 Protect audit logs from alteration by the same identities being audited. Restrict read access, define retention, synchronise clocks, monitor pipeline failures and send high-value events to a separately controlled destination. Audit collection itself must be tested for completeness and performance impact.
 
-## 5. Security and integrity are related but different
+## 6. Security and integrity are related but different
 **Integrity constraints** preserve valid data states: primary keys, foreign keys, checks, uniqueness and transaction invariants. **Security controls** determine who may read or change data. A user can be authorized to issue an UPDATE that still violates a CHECK constraint; conversely, a valid update may be unauthorized.
 
 Use both. Constraints enforce data correctness even when multiple applications access the database. Authorization limits which principals can attempt operations.
 
-## 6. Common attack and failure paths
+## 7. Common attack and failure paths
 - SQL injection from concatenated untrusted input;
 - excessive privileges and credential reuse;
 - exposed backups or unencrypted exports;
@@ -49,7 +83,7 @@ Use both. Constraints enforce data correctness even when multiple applications a
 
 Mitigate with parameter binding, allow-listed identifiers, least privilege, secret rotation, encryption, separation of duties, tested revocation and protected audit storage.
 
-## 7. Recovery and security together
+## 8. Recovery and security together
 Backups, logs and replicas contain sensitive data. Encrypt them, control restore permissions and audit recovery operations. A restored database must reapply access controls and secrets safely; do not restore production credentials into an untrusted test environment. Recovery tests should validate both data integrity and security posture.
 
 ## Common mistakes
