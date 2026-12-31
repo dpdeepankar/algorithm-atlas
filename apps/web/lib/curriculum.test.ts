@@ -309,7 +309,7 @@ describe("Terraform Mastery curriculum", () => {
     expect(terraformMasteryRegistry.lessons).toHaveLength(15);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-execution-lifecycle")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-execution-lifecycle")).toBe(
-      "/learn/terraform-mastery/core-internals/execution-lifecycle",
+      "/learn/terraform-mastery/terraform-internals/execution-lifecycle",
     );
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-iac-first-principles")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-iac-first-principles")).toBe(
