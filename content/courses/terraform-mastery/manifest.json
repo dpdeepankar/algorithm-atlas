@@ -467,6 +467,37 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/state-fundamentals-resource-addressing.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-dependencies-lifecycle-replacement",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-01",
+      "moduleId": "terraform-module-01",
+      "slug": "dependencies-lifecycle-replacement",
+      "title": "Terraform Dependencies, Lifecycle Rules and Resource Replacement",
+      "summary": "Understand dependency graph ordering, implicit and explicit dependencies, lifecycle meta-arguments, provider-driven replacement and safe recovery from partial applies.",
+      "sequence": 8,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 80,
+      "conceptIds": [
+        "dependency-graph",
+        "implicit-dependencies",
+        "depends-on",
+        "create-before-destroy",
+        "prevent-destroy",
+        "ignore-changes",
+        "replace-triggered-by",
+        "preconditions",
+        "postconditions",
+        "resource-replacement",
+        "terraform-plan-replace"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-resources-data-sources-dependency-graph",
+        "terraform-lesson-state-fundamentals-resource-addressing"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/dependencies-lifecycle-replacement.mdx",
+      "status": "published"
     }
   ]
 }
