@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(9);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(10);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-iac-first-principles")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-iac-first-principles")).toBe(
       "/learn/terraform-mastery/foundations/infrastructure-as-code-first-principles",
@@ -342,6 +342,10 @@ describe("Terraform Mastery curriculum", () => {
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-advanced-types-collection-expressions")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-advanced-types-collection-expressions")).toBe(
       "/learn/terraform-mastery/advanced-language/advanced-types-collection-expressions",
+    );
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-dynamic-blocks-nested-configuration")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-dynamic-blocks-nested-configuration")).toBe(
+      "/learn/terraform-mastery/advanced-language/dynamic-blocks-nested-configuration",
     );
     expect(getCurriculumRegistry("terraform-mastery")).toBe(terraformMasteryRegistry);
   });
