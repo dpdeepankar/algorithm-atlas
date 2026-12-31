@@ -1,0 +1,177 @@
+# Advanced Terraform Types and Collection Expressions
+
+## Why
+
+A small Terraform configuration can start with a few strings and booleans. A real platform contract rarely stays that simple. An application team may submit several environments, a map of regions, a list of subnet definitions, or a nested object describing workload settings. If the configuration treats these values as unstructured text, mistakes survive until a provider API rejects a request, or worse, until an unexpected plan reaches production.
+
+Terraform's type system is a contract boundary. Collection expressions transform structured input into stable resource arguments. The engineering goal is not to write the shortest HCL expression. It is to make invalid infrastructure requests difficult to express, keep resource identity stable, and make the resulting plan understandable.
+
+## What you will learn
+
+- Distinguish primitive, collection and structural types, and understand Terraform's type conversions.
+- Design object contracts with required and optional attributes.
+- Use `for` expressions to transform maps, lists and sets without losing meaning.
+- Apply `flatten`, `merge`, `zipmap`, `lookup`, `try` and `can` deliberately.
+- Recognise ordering, uniqueness and identity hazards when converting collections.
+- Validate input at the module boundary and produce predictable outputs.
+
+## 1. Terraform's type model
+
+Terraform values include primitive types (`string`, `number`, `bool`), collection types (`list(T)`, `set(T)`, `map(T)`) and structural types (`object({...})`, `tuple([...])`). A collection has elements of one declared element type. A tuple can have elements with different types and a fixed positional shape. An object has named attributes whose types can differ.
+
+Use a list when order and duplicate values are meaningful. Use a set when uniqueness matters and ordering does not. Use a map when stable string keys identify values. Use an object when the fields form one named contract. Do not choose a set merely because it sounds more efficient: converting an ordered list to a set discards ordering and duplicates.
+
+```hcl
+variable "workloads" {
+  type = map(object({
+    image   = string
+    cpu     = number
+    memory  = string
+    enabled = optional(bool, true)
+    labels  = optional(map(string), {})
+  }))
+}
+```
+
+This declares a map keyed by workload identity. Each value has a required image, CPU and memory, while enabled and labels have defaults. Optional attributes are useful for backward-compatible module interfaces, but defaults should be intentional. A default can hide a caller omission that should have been an explicit decision.
+
+Terraform may convert compatible values to satisfy a constraint. For example, a numeric-looking string may be converted to a number in a suitable context. Do not depend on implicit conversions as an API design strategy. Validate at the boundary and keep examples explicit, because permissive conversions can make malformed inputs look valid.
+
+## 2. Transforming collections with for expressions
+
+A `for` expression builds a new collection from an existing one. Square brackets produce a tuple/list-like result; braces produce an object/map result when keys are supplied.
+
+```hcl
+locals {
+  enabled_workloads = {
+    for name, workload in var.workloads :
+    name => workload
+    if workload.enabled
+  }
+
+  image_by_workload = {
+    for name, workload in local.enabled_workloads :
+    name => workload.image
+  }
+
+  workload_names = [
+    for name, workload in local.enabled_workloads : name
+  ]
+}
+```
+
+The filter belongs at the end of the expression. The first expression preserves each map key as identity. This is often safer than producing a list and later using numeric indexes. If a list is reordered, a count-based resource can associate index zero with a different real-world workload and trigger replacement. A map plus `for_each` makes the key explicit.
+
+For a list of objects, use a map projection when each object has a unique stable key:
+
+```hcl
+locals {
+  subnet_by_name = {
+    for subnet in var.subnets :
+    subnet.name => subnet
+  }
+}
+```
+
+This assumes names are unique. Duplicate keys cause an error unless grouping mode is deliberately used. Do not use grouping mode to conceal a broken uniqueness contract.
+
+## 3. Collection functions and their failure modes
+
+- `merge(map1, map2)` combines maps. Later arguments win on duplicate keys. That precedence is operationally important; document which layer is allowed to override a value.
+- `flatten(list)` recursively flattens directly nested lists. It does not magically convert arbitrary objects into a flat resource model.
+- `zipmap(keys, values)` builds a map from two lists. Their lengths must match, and duplicate keys overwrite earlier entries. Prefer a map input when the data already has natural keys.
+- `lookup(map, key, default)` returns a value or a default. Use it for genuinely optional keys, not to paper over required configuration.
+- `try(expressions...)` returns the first expression that does not produce an error. Keep it narrow and use it for normalising uncertain input shapes, not to suppress every configuration defect.
+- `can(expression)` tests whether an expression can be evaluated. It is useful in validation conditions, not as a substitute for a clear type contract.
+
+A common mistake is to wrap an entire complex expression in `try(..., {})`. That can turn a malformed input into an empty configuration and produce a plan that appears harmless. Prefer a narrow expression and an explicit validation message.
+
+## 4. Normalise input once
+
+A module often receives values from several callers. Normalise them in locals, then have resources consume the normalised model. This creates a clear boundary between external contract and internal implementation.
+
+```hcl
+locals {
+  defaults = {
+    environment = "dev"
+    tags        = {}
+  }
+
+  settings = merge(local.defaults, var.settings)
+
+  effective_tags = merge(
+    var.common_tags,
+    local.settings.tags,
+    {
+      environment = local.settings.environment
+      managed_by  = "terraform"
+    }
+  )
+}
+```
+
+The final map wins on collisions. If a caller must not override `managed_by`, put that value last as shown. If callers are allowed to override it, that is a different security and governance decision. Map merge order is not cosmetic.
+
+For nested objects, `merge` is shallow. It does not recursively merge nested maps. If two inputs both contain a nested `tags` object, the later object replaces the earlier nested object as a whole. Write an explicit nested merge when that is the intended contract.
+
+## 5. Validate assumptions at the boundary
+
+```hcl
+variable "workloads" {
+  type = map(object({
+    image   = string
+    cpu     = number
+    memory  = string
+    enabled = optional(bool, true)
+  }))
+
+  validation {
+    condition     = length(var.workloads) > 0
+    error_message = "At least one workload must be declared."
+  }
+
+  validation {
+    condition = alltrue([
+      for workload in values(var.workloads) :
+      workload.cpu > 0 && contains(["0.5Gi", "1Gi", "2Gi"], workload.memory)
+    ])
+    error_message = "Each workload needs positive CPU and a supported memory size."
+  }
+}
+```
+
+Validation should encode real platform constraints, not arbitrary preferences. If the cloud service supports a wider range than your module, explain why the module intentionally narrows it. For production contracts, also validate names, regions, SKU compatibility and cross-field relationships.
+
+## 6. When not to use a complex expression
+
+Do not compress five transformations into one nested expression. Intermediate locals are cheap and improve plan review. Do not convert a map to a list and back merely to use a function. Do not use `try` to hide a required field. Do not use `set` where order is part of the interface. Do not use `zipmap` when a map literal is clearer. And do not expose every provider argument as a module input: a module contract should represent supported platform decisions, not mirror an entire provider schema.
+
+At scale, the most important question is identity. If an application team renames a display label, should the Terraform address change? If not, do not use that label as the `for_each` key. Choose an immutable logical key and keep mutable presentation attributes inside the value.
+
+## 7. Worked design review
+
+Suppose a platform receives a list of service definitions. Each has a display name, immutable service key, image and optional tags. A naive implementation uses `count = length(var.services)` and indexes the list. Inserting a service at the beginning shifts every later index. Terraform may propose replacements even though the services themselves did not change.
+
+A safer design converts the list into a map keyed by the immutable service key, validates uniqueness, and uses `for_each`. The display name remains an ordinary attribute. This reduces accidental identity churn, but it does not make key changes harmless: changing a key still changes the resource address. Such a change needs a deliberate migration, commonly a `moved` block or controlled state operation, after confirming the real object identity.
+
+## Independent practice with worked answers
+
+1. **A caller supplies duplicate subnet names.** A map projection fails with duplicate keys. The correct fix is to reject duplicates at the contract boundary, unless grouping is an explicit requirement.
+2. **A tag exists in common, environment and workload maps.** Decide precedence explicitly. If workload-specific tags should win, merge common first, environment second and workload last.
+3. **A list is reordered but the infrastructure identity should not change.** Use a stable map key with `for_each`; do not use list position as identity.
+4. **A required region is missing.** Do not use `lookup(..., "region", "eastus")` unless that fallback is a documented platform policy. Otherwise fail validation with a useful message.
+5. **A nested object is unexpectedly replaced during merge.** Remember that `merge` is shallow. Merge the nested object explicitly.
+
+## Adversarial review checklist
+
+- Can a caller provide duplicate logical identities?
+- Does any list order affect resource addresses?
+- Are map collision precedence and nested merge semantics documented?
+- Can `try` turn invalid input into an empty but successful plan?
+- Are optional attributes genuinely optional, with safe defaults?
+- Are validation rules aligned with actual provider and platform constraints?
+- Would renaming a display label cause replacement or state migration?
+
+## Takeaway
+
+Types define the contract, collection expressions shape the data, and stable keys define identity. Treat all three as production architecture decisions. Read the plan as a proposed identity and lifecycle change, not merely as a list of values.
