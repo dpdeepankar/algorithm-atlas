@@ -306,7 +306,11 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(14);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(15);
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-execution-lifecycle")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-execution-lifecycle")).toBe(
+      "/learn/terraform-mastery/terraform-internals/execution-lifecycle",
+    );
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-iac-first-principles")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-iac-first-principles")).toBe(
       "/learn/terraform-mastery/foundations/infrastructure-as-code-first-principles",
