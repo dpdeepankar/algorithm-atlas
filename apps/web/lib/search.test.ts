@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import rawCatalog from "../../../content/courses/dsa/search-catalog.json";
 import type { SearchCatalogEntry } from "../../../packages/content-engine/src/search";
 import { buildSearchDocuments, searchCurriculum, searchDocuments } from "../../../packages/content-engine/src/search";
-import { dsaRegistry, statisticalTechniquesRegistry, curriculumRegistries } from "./curriculum";
+import { dsaRegistry, statisticalTechniquesRegistry, terraformMasteryRegistry, curriculumRegistries } from "./curriculum";
 
 const catalog = rawCatalog as SearchCatalogEntry[];
 const documents = buildSearchDocuments(dsaRegistry, catalog);
@@ -21,8 +21,8 @@ describe("unified curriculum search", () => {
     expect(searchCurriculum(dsaRegistry, catalog, "skip lists").some((item) => item.title === "Skip Lists")).toBe(true);
     expect(searchCurriculum(dsaRegistry, catalog, "indexed sequential files").some((item) => item.title === "Indexed-Sequential Files")).toBe(true);
   });
-  it("indexes a single course and excludes unpublished lessons", () => {
-    expect(curriculumRegistries).toHaveLength(3);
+  it("registers all courses and excludes unpublished lessons from a single-course index", () => {
+    expect(curriculumRegistries).toHaveLength(4);
     const withDraft = { ...dsaRegistry, lessons: [...dsaRegistry.lessons, { ...dsaRegistry.lessons[0], id: "draft-only", title: "Secret draft lesson", status: "draft" as const }] };
     expect(buildSearchDocuments(withDraft, catalog).some((item) => item.id === "draft-only")).toBe(false);
   });
@@ -30,6 +30,14 @@ describe("unified curriculum search", () => {
     const statsDocuments = buildSearchDocuments(statisticalTechniquesRegistry, []);
     expect(searchDocuments(statsDocuments, "probability")[0]).toMatchObject({ title: "Probability Concepts", kind: "lesson" });
     expect(searchDocuments(statsDocuments, "ANOVA")[0]?.title).toBe("One-Way ANOVA: Comparing Several Population Means");
+  });
+  it("indexes published Terraform Mastery lessons in the shared search engine", () => {
+    const terraformDocuments = buildSearchDocuments(terraformMasteryRegistry, []);
+    expect(searchDocuments(terraformDocuments, "infrastructure as code")[0]).toMatchObject({
+      id: "terraform-lesson-iac-first-principles",
+      kind: "lesson",
+      title: "Infrastructure as Code and Terraform's First Principles",
+    });
   });
   it("returns no results for empty input and supports result limits", () => {
     expect(searchDocuments(documents, "   ")).toEqual([]);
