@@ -1757,7 +1757,7 @@
           "topic": "SQL joins, aggregate functions and grouped filtering",
           "marks": 10,
           "difficulty": "Advanced",
-          "prompt": "A library stores BRANCH(BranchId, BranchName), LOAN(LoanId, BranchId, MemberId, LoanDate, ReturnDate) and MEMBER(MemberId, MemberName). Write SQL to report each branch's number of loans and number of distinct borrowing members for loans issued during 2026. Include only branches with at least 100 loans, and sort by loan count descending. Explain how the query treats duplicate loans by one member.",
+          "prompt": "The relations are Customer(customercode, name, pincode, phone) and Order(order_id, customercode, price). Write SQL to (i) list customers whose pincode is 110001, (ii) find the total number of customers, (iii) find the total price of all orders for customer C001, (iv) list the customercode, name and order_id of all customers with their orders, and (v) find the average price of all orders.",
           "sourceRefs": [
             {
               "sourceId": "mcs207-2025-dec",
@@ -1769,21 +1769,32 @@
               "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MCS-207.pdf"
             }
           ],
-          "answerSummary": "Join branch to loan, filter the date range in WHERE, group by branch, count loans and distinct members, and use HAVING to retain groups with at least 100 loans.",
+          "answerSummary": "Filter Customer by pincode, count Customer rows, sum Order prices for C001, join Customer to Order on customercode for the combined listing, and average all order prices.",
           "solutionSteps": [
-            "Join BRANCH and LOAN on BranchId. MEMBER is not required to count distinct MemberId; join it only if member attributes are needed.",
-            "Filter LoanDate using a half-open interval: LoanDate >= DATE '2026-01-01' AND LoanDate < DATE '2027-01-01'. This includes all times on 31 December without relying on timestamp precision.",
-            "Group by BranchId and BranchName so the result contains one row per branch.",
-            "Use COUNT(*) for total qualifying loan rows and COUNT(DISTINCT MemberId) for distinct borrowers.",
-            "Use HAVING COUNT(*) >= 100 because the threshold is applied to each branch's aggregate.",
-            "Order by the computed loan count descending; include BranchId as a deterministic tie-breaker.",
-            "A member with several loans contributes several to total loan count but only one to distinct borrower count.",
-            "Check that LoanId is unique per loan row and that MemberId is non-null if every loan must have a borrower."
+            "List customers in the requested pincode with SELECT * FROM Customer WHERE pincode = '110001'; use the declared pincode type and a matching literal type.",
+            "Count customers with SELECT COUNT(*) FROM Customer; this counts customer rows, not orders.",
+            "Sum prices for C001 with SELECT SUM(price) FROM Order WHERE customercode = 'C001'; SUM ignores NULL prices, so the data rule should establish whether price is NOT NULL.",
+            "List customer code, name and order ID with Customer JOIN Order ON Customer.customercode = Order.customercode. An inner join returns customers with matching orders; customers without orders are excluded by the wording 'with their orders'.",
+            "Find the average order price with SELECT AVG(price) FROM Order; AVG ignores NULL values. If no non-NULL prices exist, the result is NULL.",
+            "Use the declared primary/foreign-key relationship and do not join on customer name."
           ],
           "remediation": [
-            "Do not use COUNT(DISTINCT ...) for total loan events; that would collapse separate loans by the same member.",
-            "Use a half-open date interval for timestamp columns to avoid end-of-day boundary errors.",
-            "HAVING applies to groups, while WHERE applies before grouping."
+            "Count from Customer for total customers; joining orders would multiply customers with multiple orders.",
+            "SUM and AVG ignore NULL inputs; state the intended nullability of price.",
+            "Use the customer code key to join the two relations, not descriptive names."
+          ],
+          "steps": [
+            "List customers in the requested pincode with SELECT * FROM Customer WHERE pincode = '110001'; use the declared pincode type and a matching literal type.",
+            "Count customers with SELECT COUNT(*) FROM Customer; this counts customer rows, not orders.",
+            "Sum prices for C001 with SELECT SUM(price) FROM Order WHERE customercode = 'C001'; SUM ignores NULL prices, so the data rule should establish whether price is NOT NULL.",
+            "List customer code, name and order ID with Customer JOIN Order ON Customer.customercode = Order.customercode. An inner join returns customers with matching orders; customers without orders are excluded by the wording 'with their orders'.",
+            "Find the average order price with SELECT AVG(price) FROM Order; AVG ignores NULL values. If no non-NULL prices exist, the result is NULL.",
+            "Use the declared primary/foreign-key relationship and do not join on customer name."
+          ],
+          "rem": [
+            "Count from Customer for total customers; joining orders would multiply customers with multiple orders.",
+            "SUM and AVG ignore NULL inputs; state the intended nullability of price.",
+            "Use the customer code key to join the two relations, not descriptive names."
           ]
         }
       ]
