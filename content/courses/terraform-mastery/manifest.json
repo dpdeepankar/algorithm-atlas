@@ -649,6 +649,39 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/import-moved-state-migration.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-functions-templates-advanced-expressions",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-02",
+      "moduleId": "terraform-module-02",
+      "slug": "functions-templates-advanced-expressions",
+      "title": "Terraform Functions, Templates and Advanced Expressions",
+      "summary": "Use built-in functions, conditional expressions, structured encoders and templatefile deterministically, while understanding unknown values, evaluation timing, filesystem boundaries and secret exposure.",
+      "sequence": 6,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 100,
+      "conceptIds": [
+        "terraform-functions",
+        "conditional-expressions",
+        "type-unification",
+        "string-functions",
+        "numeric-functions",
+        "collection-functions",
+        "jsonencode",
+        "yamlencode",
+        "templatefile",
+        "filesystem-functions",
+        "impure-functions",
+        "deterministic-configuration"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-advanced-types-collection-expressions",
+        "terraform-lesson-validation-preconditions-postconditions-checks",
+        "terraform-lesson-import-moved-state-migration"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/functions-templates-advanced-expressions.mdx",
+      "status": "published"
     }
   ]
 }
