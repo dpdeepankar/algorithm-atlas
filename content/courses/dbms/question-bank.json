@@ -1643,7 +1643,8 @@
             "List low-balance accounts with SELECT accountno FROM Account WHERE balance < 2000; the inequality is strict, so a balance of exactly 2,000 is excluded.",
             "For customers named XYZ, join Customer to Accountholder on customerno and select accountno with WHERE Customer.name = 'XYZ'. If more than one customer has that name, the query can return accounts for each matching customer; use DISTINCT only if the question requires unique account numbers.",
             "List every account-holder pair and its balance by joining Account to Accountholder on accountno and selecting Account.accountno, Accountholder.customerno and Account.balance.",
-            "Because an account can be jointly held, one account may appear in multiple rows in the final query, once for each holder. Do not join on customer names."
+            "Because an account can be jointly held, one account may appear in multiple rows in the final query, once for each holder. Do not join on customer names.",
+            "The Accountholder relation is the bridge between Account and Customer: accountno links to Account, while customerno links to Customer. This preserves the stated joint-holder relationship without assuming a direct one-to-one link."
           ],
           "remediation": [
             "Use the bridge relation Accountholder for the many-to-many account/customer relationship.",
@@ -1655,7 +1656,8 @@
             "List low-balance accounts with SELECT accountno FROM Account WHERE balance < 2000; the inequality is strict, so a balance of exactly 2,000 is excluded.",
             "For customers named XYZ, join Customer to Accountholder on customerno and select accountno with WHERE Customer.name = 'XYZ'. If more than one customer has that name, the query can return accounts for each matching customer; use DISTINCT only if the question requires unique account numbers.",
             "List every account-holder pair and its balance by joining Account to Accountholder on accountno and selecting Account.accountno, Accountholder.customerno and Account.balance.",
-            "Because an account can be jointly held, one account may appear in multiple rows in the final query, once for each holder. Do not join on customer names."
+            "Because an account can be jointly held, one account may appear in multiple rows in the final query, once for each holder. Do not join on customer names.",
+            "The Accountholder relation is the bridge between Account and Customer: accountno links to Account, while customerno links to Customer. This preserves the stated joint-holder relationship without assuming a direct one-to-one link."
           ],
           "rem": [
             "Use the bridge relation Accountholder for the many-to-many account/customer relationship.",
@@ -1687,7 +1689,8 @@
             "Find books issued to M001 by joining Issue to Library on book_id and filtering Issue.memberID = 'M001'; select Library.Title. If repeated issue rows are possible, retain duplicates unless the requirement asks for distinct titles.",
             "Count books per member with Member LEFT JOIN Issue on memberID, GROUP BY Member.memberID and Member.name, and COUNT(Issue.book_id). The LEFT JOIN retains members with no issues and COUNT of the non-null child key returns zero for them.",
             "List all books with SELECT Title FROM Library ORDER BY Title ASC; ORDER BY guarantees alphabetical title order under the DBMS collation.",
-            "Assume the stated keys and foreign-key relationship are enforced. If Issue permits repeated issues of the same book, COUNT(Issue.book_id) counts issue rows, not distinct titles."
+            "Assume the stated keys and foreign-key relationship are enforced. If Issue permits repeated issues of the same book, COUNT(Issue.book_id) counts issue rows, not distinct titles.",
+            "For the count query, grouping by the member key and name produces one result per member; the key functionally determines the name, and including both selected non-aggregated columns is portable across common SQL grouping rules."
           ],
           "remediation": [
             "Use LEFT JOIN when members with zero issued books must appear.",
@@ -1699,7 +1702,8 @@
             "Find books issued to M001 by joining Issue to Library on book_id and filtering Issue.memberID = 'M001'; select Library.Title. If repeated issue rows are possible, retain duplicates unless the requirement asks for distinct titles.",
             "Count books per member with Member LEFT JOIN Issue on memberID, GROUP BY Member.memberID and Member.name, and COUNT(Issue.book_id). The LEFT JOIN retains members with no issues and COUNT of the non-null child key returns zero for them.",
             "List all books with SELECT Title FROM Library ORDER BY Title ASC; ORDER BY guarantees alphabetical title order under the DBMS collation.",
-            "Assume the stated keys and foreign-key relationship are enforced. If Issue permits repeated issues of the same book, COUNT(Issue.book_id) counts issue rows, not distinct titles."
+            "Assume the stated keys and foreign-key relationship are enforced. If Issue permits repeated issues of the same book, COUNT(Issue.book_id) counts issue rows, not distinct titles.",
+            "For the count query, grouping by the member key and name produces one result per member; the key functionally determines the name, and including both selected non-aggregated columns is portable across common SQL grouping rules."
           ],
           "rem": [
             "Use LEFT JOIN when members with zero issued books must appear.",
@@ -1731,7 +1735,8 @@
             "CREATE TABLE creates a new table and declares its columns, data types and constraints.",
             "For example: CREATE TABLE Course (CourseId INTEGER PRIMARY KEY, CourseCode VARCHAR(20) NOT NULL UNIQUE, Title VARCHAR(160) NOT NULL, Fee DECIMAL(8,2) NOT NULL CHECK (Fee >= 0));",
             "CourseId is the primary key and is unique and non-null. CourseCode is required and unique. Title is required. Fee is an exact decimal value that must be non-negative.",
-            "Explain that exact identity, Boolean and constraint syntax may vary by DBMS; the example uses broadly supported relational SQL constructs."
+            "Explain that exact identity, Boolean and constraint syntax may vary by DBMS; the example uses broadly supported relational SQL constructs.",
+            "The CREATE TABLE statement defines the table structure but does not insert any rows; INSERT is a separate data-manipulation operation performed after the table exists."
           ],
           "remediation": [
             "Distinguish DDL from DML: DDL defines structures; DML changes table rows.",
@@ -1743,7 +1748,8 @@
             "CREATE TABLE creates a new table and declares its columns, data types and constraints.",
             "For example: CREATE TABLE Course (CourseId INTEGER PRIMARY KEY, CourseCode VARCHAR(20) NOT NULL UNIQUE, Title VARCHAR(160) NOT NULL, Fee DECIMAL(8,2) NOT NULL CHECK (Fee >= 0));",
             "CourseId is the primary key and is unique and non-null. CourseCode is required and unique. Title is required. Fee is an exact decimal value that must be non-negative.",
-            "Explain that exact identity, Boolean and constraint syntax may vary by DBMS; the example uses broadly supported relational SQL constructs."
+            "Explain that exact identity, Boolean and constraint syntax may vary by DBMS; the example uses broadly supported relational SQL constructs.",
+            "The CREATE TABLE statement defines the table structure but does not insert any rows; INSERT is a separate data-manipulation operation performed after the table exists."
           ],
           "rem": [
             "Distinguish DDL from DML: DDL defines structures; DML changes table rows.",
