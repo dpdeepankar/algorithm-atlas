@@ -1,0 +1,252 @@
+# Terraform Execution Lifecycle: From Configuration to Apply
+
+## Why the lifecycle matters
+
+A Terraform command is not a shell script that reads files from top to bottom and executes each resource block. Terraform must turn configuration, input values, provider schemas, prior state and remote observations into a proposed set of operations. It then coordinates those operations while respecting dependencies and provider behaviour.
+
+When an apply fails, the useful question is not simply "which resource failed?" Ask which phase failed, what evidence that phase consumed, and what state or remote side effects may already exist.
+
+This lesson builds a phase-oriented mental model. The sequence below is deliberately high-level: Terraform uses operation-specific graph transformations and evaluation steps, so it is not a promise that every command follows one rigid linear call stack.
+
+## The execution model
+
+Think of a Terraform run as a reconciliation pipeline:
+
+```text
+Configuration + input values + provider schemas
+                    |
+                    v
+          Load and validate configuration
+                    |
+                    v
+       Initialise backend and providers
+                    |
+                    v
+       Read prior state and remote objects
+                    |
+                    v
+       Build operation-specific dependency graph
+                    |
+                    v
+       Evaluate proposed changes and unknowns
+                    |
+                    v
+             Review the plan
+                    |
+                    v
+       Execute provider operations (apply)
+                    |
+                    v
+         Persist the resulting state
+```
+
+This is a reasoning model, not an exact internal call trace. Initialisation is a distinct CLI workflow; planning and applying can construct different operation graphs; provider schema discovery and expression evaluation have dependencies of their own; and refresh behaviour depends on the command and flags.
+
+## Phase 1: Initialise the working directory
+
+`terraform init` prepares a working directory. Depending on configuration and flags, it can:
+
+- initialise or reconfigure the selected backend;
+- download child modules;
+- resolve provider source addresses and version constraints;
+- install provider packages;
+- verify provider package checksums using the dependency lock file;
+- write or update local working-directory metadata.
+
+Initialisation does not create the infrastructure declared by resource blocks. A successful init proves that Terraform prepared the working directory sufficiently for subsequent commands. It does not prove that credentials can create resources, that a plan is safe, or that cloud APIs are healthy.
+
+A slow init should be decomposed into backend initialisation, module retrieval, provider discovery/download and local filesystem work. Do not blame Azure API latency for a provider package download that never contacted Azure.
+
+## Phase 2: Load and validate configuration
+
+Terraform reads the root module and its child modules, parses HCL, decodes blocks according to Terraform's language and provider schemas, and evaluates expressions when their inputs are available.
+
+Validation can identify malformed configuration, incompatible types, missing required arguments and other errors detectable without executing the full deployment. Provider schemas matter because Core needs to know which arguments and nested blocks a provider resource accepts.
+
+Validation is not a complete remote preflight. It cannot guarantee that a resource name is available, an identity has permission, a quota exists, or a cloud API will accept a future request.
+
+Keep three questions separate:
+
+1. Is the HCL syntactically valid?
+2. Is the configuration structurally and semantically valid for the selected Terraform and provider schemas?
+3. Will the target platform accept and successfully execute the requested change?
+
+These questions require different evidence.
+
+## Phase 3: Read state and reconcile remote observations
+
+Terraform state records bindings between Terraform resource-instance addresses and remote object identities, along with stored attribute values and metadata. It is not a live inventory of the cloud.
+
+During a normal plan, Terraform generally refreshes managed objects through provider read operations so that the proposed changes can account for detected drift. The provider communicates with the remote API and returns observations to Core. The resulting state information is used in planning.
+
+Important boundaries:
+
+- A provider read is not proof that every property or external dependency is observable.
+- Eventual consistency and provider read semantics can affect what is reported.
+- A data source reads information; it does not establish the same managed-resource ownership binding as a resource.
+- `-refresh=false` changes the information available to planning. It is not a general performance optimisation to apply blindly.
+
+If remote infrastructure was changed outside Terraform, inspect the refreshed plan. Do not assume every drift event must result in a change: some attributes may be computed, ignored, unavailable or normalised by the provider.
+
+## Phase 4: Build the operation graph
+
+Terraform represents dependencies as relationships between graph nodes. A node may represent a resource instance or an internal operation, depending on the graph being constructed. Edges constrain which operations must happen before others.
+
+A reference such as:
+
+```hcl
+resource "terraform_data" "network" {
+  input = "network-ready"
+}
+
+resource "terraform_data" "application" {
+  input = terraform_data.network.output
+}
+```
+
+expresses data flow and lets Terraform infer an implicit dependency. The application operation needs a value produced by the network resource.
+
+An explicit `depends_on` is appropriate when a real behavioural dependency cannot be expressed through an argument reference. It is not a decorative ordering hint. An unnecessary edge can reduce concurrency and hide the actual data contract.
+
+Terraform can execute independent graph operations concurrently, subject to graph constraints and the configured parallelism limit. Parallelism does not override dependencies, make one slow provider request faster, or guarantee better throughput. Higher concurrency can increase throttling and transient failures.
+
+The graph is operation-specific. Planning, refresh, validation and apply do not necessarily use an identical graph. Treat `terraform graph` as an inspection aid for the selected operation, not as a complete visualisation of every internal decision.
+
+## Phase 5: Calculate and inspect the plan
+
+Planning compares the desired configuration with state and provider observations, then calculates proposed actions. Typical actions include create, update, delete, replace and no-op. Some values remain unknown until apply because a provider or remote system will determine them.
+
+A plan is a proposal, not an execution guarantee. Between plan and apply, credentials can expire, permissions can change, quotas can be consumed, remote objects can be modified, and APIs can become unavailable.
+
+For a saved plan:
+
+```bash
+terraform plan -out=tfplan
+terraform show tfplan
+```
+
+Review at least:
+
+- the target backend, workspace and environment;
+- resources to create, update, delete or replace;
+- replacement reasons and any destroy-before-create ordering;
+- unknown values and sensitive values;
+- changes to identity, network exposure, access policy and data retention;
+- whether the proposed blast radius matches the intended change.
+
+Saved plan files can contain sensitive values. Protect them as deployment artifacts and do not publish them casually.
+
+## Phase 6: Apply and persist state
+
+When you run `terraform apply` without supplying a saved plan, Terraform normally creates a plan and asks for approval before executing it (unless automation flags change that interaction). When you pass a saved plan, Terraform executes the operations represented by that plan rather than asking for a new interactive plan.
+
+During apply, Core coordinates graph operations and invokes provider functionality. A provider may make multiple API calls, poll a long-running operation, retry transient errors, or perform read-after-write work. One resource operation is not necessarily one HTTP request.
+
+A failed apply can leave some remote operations completed and others incomplete. Terraform attempts to persist state as operations progress, but the result must be investigated rather than assumed to be fully rolled back. Cloud APIs and provider operations are not a distributed transaction with universal rollback.
+
+After a failure:
+
+1. Preserve the complete Terraform output and relevant provider diagnostics.
+2. Identify the exact backend, workspace and state key.
+3. Inspect state using read-only commands.
+4. Inspect the remote platform for side effects and partially created objects.
+5. Resolve the root cause before retrying.
+6. Generate and review a fresh plan when appropriate.
+
+Do not delete state or blindly rerun apply as a recovery strategy.
+
+## A worked example: independent and dependent operations
+
+Suppose a root module declares a network marker, an application marker that consumes the network marker's output, and an independent monitoring marker.
+
+```hcl
+resource "terraform_data" "network" {
+  input = "network-ready"
+}
+
+resource "terraform_data" "application" {
+  input = terraform_data.network.output
+}
+
+resource "terraform_data" "monitoring" {
+  input = "monitoring-ready"
+}
+```
+
+Terraform must respect the network-to-application dependency. The monitoring operation has no declared dependency on either resource, so the graph can permit it to run independently. Actual scheduling also depends on other graph nodes and the parallelism limit.
+
+Now imagine adding:
+
+```hcl
+resource "terraform_data" "application" {
+  input      = terraform_data.network.output
+  depends_on = [terraform_data.monitoring]
+}
+```
+
+This introduces an additional edge. If the application does not actually require monitoring to exist first, the edge is false architecture. It serialises work for no correctness benefit.
+
+The lesson is not "remove all depends_on". It is "encode real dependencies and no others".
+
+## Failure diagnosis by phase
+
+| Symptom | Phase to investigate | Evidence |
+|---|---|---|
+| Provider cannot be installed | Initialisation | Init output, version constraints, lock file, registry/network access |
+| Invalid block or type | Load and validation | Source location, Terraform version, provider schema |
+| Backend access denied | Backend initialisation or state access | Backend identity, scope, role and backend diagnostics |
+| Unexpected drift | Refresh and planning | Provider read behaviour, state, remote object and plan |
+| Resource waits unexpectedly | Graph construction or provider operation | Graph, references, explicit dependencies, provider logs |
+| Plan proposes replacement | Planning and provider schema | Replacement attributes and provider change semantics |
+| Apply partially succeeds | Provider execution and state persistence | Full apply output, state and remote inventory |
+| Cloud API throttles | Provider/API boundary | Request IDs, retry logs, throttling responses and latency |
+
+A symptom does not prove a phase. For example, a timeout may be caused by DNS, a proxy, provider retry behaviour or the cloud API. Use timestamps and request identifiers to narrow the boundary.
+
+## Practical lab: observe the lifecycle without cloud credentials
+
+The companion fixture in `practicals/execution-lifecycle/` uses Terraform's built-in `terraform_data` resource. It does not need an Azure subscription or third-party provider.
+
+Run:
+
+```bash
+terraform version
+terraform init
+terraform fmt -check -recursive
+terraform validate
+terraform plan -out=tfplan
+terraform show tfplan
+terraform graph
+terraform apply tfplan
+terraform state list
+```
+
+Then perform the experiments in the lab guide:
+
+1. Identify which commands initialise the directory and which calculate or execute changes.
+2. Inspect the graph and explain the dependency edge.
+3. Change the input and compare the new plan with the prior state.
+4. Save a plan, inspect it, and apply that saved plan.
+5. Explain why a successful apply does not prove the application workload is healthy.
+6. Inspect state and distinguish the Terraform address from the resource's input value.
+7. Record command durations and versions, but do not claim a performance improvement from one run.
+
+Never commit `tfplan`, state files, provider caches or JSON state output.
+
+## Adversarial review
+
+A release engineer proposes this recovery procedure: "If apply fails, delete the state file, increase parallelism to 50, and rerun apply."
+
+Reject it. The proposal can orphan remote resources, increase API throttling, and make an already ambiguous partial deployment harder to reconcile.
+
+A defensible recovery plan identifies the failed phase, captures evidence, checks both state and remote reality, confirms the authoritative backend and then makes one controlled correction.
+
+## Key takeaways
+
+- Terraform is a reconciliation engine, not a sequential HCL interpreter.
+- Init, validation, refresh, planning, graph execution and state persistence have distinct responsibilities.
+- The execution pipeline is a useful mental model, not a rigid internal call trace.
+- Graph edges encode dependencies and constrain concurrency.
+- Plans are proposals based on available state and provider observations.
+- Apply is not a distributed transaction; partial remote success is possible.
+- Diagnose failures at the boundary supported by evidence, and protect state and saved plans as sensitive artifacts.
