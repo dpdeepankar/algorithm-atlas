@@ -1,0 +1,177 @@
+# HCL Evaluation: Parsing, Decoding and Expression Evaluation
+
+## The problem Terraform must solve
+
+A `.tf` file is text. Terraform Core cannot execute text directly. It must turn source bytes into structured syntax, interpret blocks according to Terraform's language rules, decode provider-specific configuration using schemas, and evaluate expressions in a context where some values may not exist yet.
+
+Keep these stages distinct:
+
+1. **Lexing and parsing** recognise tokens and build syntax structures.
+2. **Structural decoding** identifies blocks, labels and attributes and checks their shape against the language.
+3. **Schema-aware decoding and validation** interpret provider resource arguments using schemas supplied by providers.
+4. **Expression evaluation** resolves references, operators, function calls, traversals and collection constructors when their dependencies are available.
+5. **Graph integration** represents dependencies and defers values that cannot be known until later operations.
+
+This is a conceptual decomposition, not a promise that every implementation path is one isolated function call. Terraform's source has shared and staged machinery; errors can surface at different boundaries.
+
+## Parsing is not evaluation
+
+Consider:
+
+```hcl
+resource "terraform_data" "service" {
+  input = "release-${var.release}"
+}
+```
+
+Parsing can identify a resource block, its labels, an attribute assignment and a template expression. It does not need the final value of `var.release` to understand the syntax tree.
+
+A syntax error such as a missing closing brace is different from an undefined variable reference. The first prevents a valid syntax structure. The second may be detected during later validation or evaluation when Terraform resolves the reference in context.
+
+Do not describe every configuration error as a parsing error. Doing so makes diagnostics less useful.
+
+## HCL syntax structures
+
+HCL has a syntax model for bodies, attributes, blocks, expressions, traversals, function calls, object constructors, tuples, templates and operators. Terraform builds on HCL with its own language semantics and block schemas.
+
+An attribute is an expression-bearing assignment:
+
+```hcl
+replicas = var.replicas
+```
+
+A block is a named structural construct with optional labels and a body:
+
+```hcl
+resource "terraform_data" "service" {
+  input = var.release
+}
+```
+
+The labels identify the resource type and local name. The body contains attributes and nested blocks. A nested block is not interchangeable with an object-valued attribute: provider schemas determine which shape is valid.
+
+## Decoding and schemas
+
+Terraform must know which arguments and nested blocks are valid for a given construct. For built-in language constructs, Core defines the relevant structure. For provider resources and data sources, the provider exposes schemas through the plugin protocol.
+
+For example, a provider schema can distinguish:
+- required arguments from optional arguments;
+- configurable arguments from computed attributes;
+- nested block types and their cardinality;
+- primitive and collection types;
+- attributes whose values are sensitive or otherwise specially marked.
+
+A misspelled provider argument may parse as valid HCL but fail schema-aware validation. A syntactically valid nested block can still be invalid for that resource type.
+
+Schemas are versioned contracts. A configuration accepted by one provider version may be rejected or behave differently under another. Pin compatible provider versions and commit the dependency lock file; do not treat schema compatibility as independent of provider selection.
+
+## Expression evaluation and context
+
+Expressions include literals, references, operators, conditionals, function calls, index operations, splats, comprehensions and templates.
+
+```hcl
+locals {
+  name = lower("${var.environment}-${var.service}")
+  tags = merge(var.common_tags, {
+    service = var.service
+  })
+}
+```
+
+Evaluation needs an evaluation context containing variables, local values, resource references, functions and other supported objects. Terraform does not evaluate every expression in arbitrary source order. Dependencies determine which values are available and when.
+
+A reference such as `terraform_data.network.output` has two roles: it produces a value and expresses a dependency on the referenced resource instance. A literal string does neither.
+
+### Type conversion
+
+Terraform's type system distinguishes primitive values, tuples, lists, sets, objects and maps. Contextual conversion can make compatible values fit a declared type, but implicit conversion should not be used as an excuse for vague module interfaces.
+
+Prefer explicit object contracts and validation at module boundaries. Be especially careful when converting collections: sets discard ordering and duplicates, while lists preserve order and may contain duplicates.
+
+### Unknown values
+
+Some expressions cannot be fully evaluated during planning because their inputs depend on resources that have not yet been created or read. Terraform represents these as unknown values, not as ordinary nulls.
+
+Unknown does not mean missing. Null means an intentional absence or unset value in the language model. Sensitive is a marking about disclosure, not a promise that a value is unknown or absent.
+
+A resource argument may accept an unknown value and defer the final result until apply. A value used for resource instance identity, such as a `for_each` key, generally needs to be known during planning because Terraform must know which instances exist.
+
+## Evaluation errors and diagnostics
+
+Classify errors by the earliest boundary that can explain them:
+
+| Error | Likely boundary | Useful evidence |
+|---|---|---|
+| Unexpected token or unclosed block | HCL parsing | File, line, column and surrounding syntax |
+| Unsupported argument | Schema-aware decoding | Resource type and selected provider schema |
+| Invalid type conversion | Type checking/evaluation | Declared type and actual expression type |
+| Invalid reference | Name resolution/evaluation | Scope, address and declared symbol |
+| Function argument error | Expression evaluation | Function signature and argument values/types |
+| Unknown value in instance key | Planning/evaluation constraints | Which key is unknown and why |
+| Provider rejects a validly decoded value | Provider/API boundary | Provider diagnostics, request details and API response |
+
+Do not suppress diagnostics with broad `try` calls. `try` is useful for normalising genuinely optional or uncertain input shapes, but it can conceal a broken contract when used to turn every error into a default.
+
+## Production design implications
+
+**Module contracts.** Declare precise variable types, descriptions, validation rules and sensible defaults. Treat module inputs as APIs. A broad `any` type is justified only when the module deliberately accepts and forwards opaque data.
+
+**Provider compatibility.** Pin provider constraints, review lock-file changes and test upgrades against representative plans. A provider schema change can invalidate configuration before any cloud API call occurs.
+
+**Determinism.** Keep resource identity keys stable and known at plan time. Avoid deriving `for_each` keys from computed IDs that only exist after creation.
+
+**Security.** Sensitive markings redact selected CLI presentation; they do not automatically remove secrets from state or saved plan files. Avoid embedding credentials in expressions, generated files, outputs or diagnostics. Use supported ephemeral and write-only mechanisms when the Terraform and provider versions support them.
+
+**Performance.** Large expressions and deeply nested dynamic configuration can make plans harder to understand and may increase evaluation work. Do not claim that a refactor is faster without repeated, controlled measurements using the same Terraform/provider versions, configuration, state size, machine and remote API conditions. Capture baseline and candidate wall time, CPU, memory and provider/API request behaviour.
+
+## When not to use advanced expression machinery
+
+- Do not use nested comprehensions when a clear input object or small local map is easier to review.
+- Do not use `dynamic` blocks to generate a fixed handful of static blocks.
+- Do not use `try` to hide invalid required input.
+- Do not use `depends_on` as a substitute for a missing data contract.
+- Do not use unknown values as a workaround for unstable resource identity.
+- Do not assume a successful `terraform validate` proves cloud permissions, quotas or API availability.
+
+## Exercise: classify the stage
+
+For each case, identify the earliest likely stage and the evidence you would collect:
+
+1. A missing closing brace.
+2. A resource contains an argument unsupported by its selected provider version.
+3. A variable is declared as a number but receives an incompatible string.
+4. A `for_each` key depends on an ID created in the same apply.
+5. A provider accepts the configuration but the cloud API rejects the requested SKU.
+
+Then explain why a single generic label such as "Terraform parsing failed" is inadequate.
+
+## Adversarial review
+
+A module author proposes `variable "config" { type = any }`, wraps every attribute lookup in `try(..., null)`, and derives resource keys from provider-computed IDs. They claim this makes the module maximally reusable.
+
+Challenge the design:
+- Which invalid inputs now pass the module boundary?
+- Which errors become silent defaults?
+- Can Terraform enumerate instances before apply?
+- How will consumers know which shape is supported?
+- What is the migration and compatibility contract?
+
+A reusable module is not one that accepts everything. It is one whose contract is explicit, stable and testable.
+
+## Further source investigation
+
+Trace these concepts in the public source repositories:
+- HCL parser and syntax representation: https://github.com/hashicorp/hcl
+- Terraform configuration loading and decoding: https://github.com/hashicorp/terraform
+- Provider schema and protocol boundary: https://developer.hashicorp.com/terraform/plugin/how-terraform-works
+
+Record the Terraform release/tag, file path, symbol, call-site and the behaviour you verified. Source names change; do not copy an old line number into permanent notes without checking the selected release.
+
+## Key takeaways
+
+- Parsing builds syntax; it does not resolve every runtime value.
+- Decoding interprets syntax against language and provider schemas.
+- Expression evaluation depends on scope, types, functions and value availability.
+- Unknown, null and sensitive are different concepts.
+- Resource identity must be stable and known when Terraform needs to enumerate instances.
+- Strong module contracts reduce ambiguity and make provider upgrades safer.
