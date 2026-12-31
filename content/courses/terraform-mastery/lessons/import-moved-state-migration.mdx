@@ -1,0 +1,179 @@
+# Import, Moved Blocks and Safe Terraform State Migration
+
+## Why
+
+Terraform state binds a remote object to one resource instance address. Configuration refactoring changes addresses; adoption brings an existing object under management; state decomposition changes which state owns an object. These are identity operations, not ordinary text edits.
+
+The dangerous assumption is that renaming a resource block renames the real object. It does not. Without an explicit migration instruction, Terraform can interpret the old address as an object to destroy and the new address as an object to create. For a database, storage account or production network, that mistake is not a harmless cleanup.
+
+This lesson separates three operations:
+
+1. **Import:** establish a state binding for an object that already exists.
+2. **Move:** change the Terraform address associated with an object without recreating it.
+3. **Remove from management:** remove a binding without necessarily destroying the remote object.
+
+## What you will learn
+
+- Import existing infrastructure with CLI and configuration-driven import blocks.
+- Understand provider-specific import identity and one-object/one-address ownership.
+- Refactor addresses with `moved` blocks and the `terraform state mv` command.
+- Use `removed` blocks to relinquish ownership without destruction.
+- Plan cross-state migration with remove-and-import and understand legacy direct state moves.
+- Protect state backups, coordinate locks and prevent concurrent ownership.
+- Validate migration plans and recover safely from mistakes.
+
+## 1. Import is adoption, not creation
+
+A resource block describes the desired configuration. An import instruction tells Terraform that a remote object already exists and should be bound to a resource address. Import does not create the object, infer the operator's intent, or automatically produce a complete configuration.
+
+The configuration-driven form is reviewable in a normal plan:
+
+```hcl
+resource "azurerm_resource_group" "shared" {
+  name     = "rg-shared-prod"
+  location = "eastus"
+}
+
+import {
+  to = azurerm_resource_group.shared
+  id = "/subscriptions/<subscription-id>/resourceGroups/rg-shared-prod"
+}
+```
+
+The ID is provider-specific. Some providers also support structured `identity` attributes. Check the resource documentation and import support for the exact provider version. Do not assume that an arbitrary resource can be imported or that every resource uses a cloud resource ID.
+
+The workflow is: discover and verify the real object, write a destination resource configuration, add an import block, run a plan, inspect every proposed change, and apply only when the plan matches the intended adoption. After import, run another plan. Importing is not proof that the configuration matches the remote object. Terraform may propose updates or replacement because required arguments, defaults, provider normalization or immutable fields differ.
+
+The CLI command `terraform import ADDRESS ID` remains useful for a one-off workflow, but it imports one resource at a time and does not replace the destination configuration. Configuration-driven import supports review in plan/apply and can use `for_each` for a collection with stable identities.
+
+Never bind one remote object to two Terraform addresses, including addresses in different states. Duplicate ownership causes competing plans and unpredictable operations.
+
+## 2. Refactor an address with moved
+
+A `moved` block declares an old address and its new address:
+
+```hcl
+moved {
+  from = terraform_data.legacy
+  to   = terraform_data.service
+}
+```
+
+Terraform checks whether the old address exists in state and updates the state address before planning the destination. The remote object is not destroyed merely because the address changed. This supports renaming resources, moving resources into modules, renaming module calls, and converting singleton resources into keyed instances when the mapping is explicit.
+
+For a module refactor:
+
+```hcl
+moved {
+  from = terraform_data.service
+  to   = module.workload.terraform_data.service
+}
+```
+
+A move is not a general transformation of the remote object. The destination configuration must still be compatible with the object's provider type and arguments. A move from one resource type to a different type is not a safe universal conversion; provider-specific state migrations or import may be needed.
+
+Keep moved blocks in reusable modules long enough to protect callers upgrading from old addresses. Removing a moved block is a breaking change for any state that still uses the old address. Treat removal as a versioned compatibility decision, not cleanup.
+
+## 3. CLI state mv and state safety
+
+`terraform state mv SOURCE DESTINATION` changes the address binding in the selected state. It is useful for controlled migrations and older Terraform versions, but it is imperative and leaves less durable migration history in configuration than a `moved` block.
+
+Before state operations:
+
+- Confirm the backend, workspace, subscription/account and state lineage.
+- Ensure no competing apply is running; backend locking must work.
+- Pull a protected backup and verify the target state.
+- Use fully qualified addresses, including module and instance keys.
+- Perform one planned migration at a time.
+- Run `terraform plan` immediately afterward and inspect for create, update, replacement or destroy actions.
+- Preserve an audit trail and the exact command/commit used.
+
+Do not edit state JSON manually. Do not copy a state file into another workspace and assume ownership has transferred. State contains sensitive values and is a critical control-plane database.
+
+## 4. Removing a binding without destroying the object
+
+A `removed` block can relinquish Terraform management. To preserve the remote object, set `destroy = false`:
+
+```hcl
+removed {
+  from = azurerm_storage_account.legacy
+
+  lifecycle {
+    destroy = false
+  }
+}
+```
+
+This tells Terraform to remove the object from state without deleting it remotely. It does not automatically add the object to a different state. The destination must separately define a matching resource and import it.
+
+For a move between independent states, HashiCorp recommends a remove-and-import workflow using `removed` and `import` blocks (Terraform 1.7+). Apply the source removal first, then import into the destination. This creates a temporary period where neither state owns the object, so freeze competing changes and coordinate a maintenance window. If the destination import fails, the object remains unmanaged until recovery. The runbook must explain how to re-import it into the source state.
+
+Direct cross-state `terraform state mv` workflows are legacy and involve pulling/pushing state with corruption and concurrency risk. Use them only when the constraints require it and an explicit tested procedure exists.
+
+## 5. State migration is an ownership transfer
+
+A state boundary is an ownership boundary. Moving a resource between state files changes who can plan, update and destroy it. It is not simply a folder restructure.
+
+A safe decomposition plan includes:
+
+1. Inventory resources and dependencies in the source state.
+2. Choose a destination state and identify its backend, access policy, lock and deployment owner.
+3. Freeze source and destination pipelines.
+4. Back up both states and record lineage/serial metadata.
+5. Define destination configuration and import instructions.
+6. Remove source ownership with `removed { lifecycle { destroy = false } }`.
+7. Apply and verify the source removal.
+8. Apply destination import after reviewing the plan.
+9. Verify the destination has one binding and no unexpected changes.
+10. Re-enable pipelines and document cross-state outputs/dependencies.
+
+The two applies are not an atomic transaction. A failure between them leaves an ownership gap. That is why change windows, access freezes and a tested recovery procedure matter.
+
+## 6. Version and capability boundaries
+
+- `moved` blocks require Terraform 1.1 or later.
+- Configuration-driven `import` blocks are available from Terraform 1.5.
+- Configuration-driven `removed` blocks and the recommended remove-and-import state migration workflow require Terraform 1.7 or later.
+- CLI `terraform state mv` remains available, but direct cross-state state-file manipulation is a legacy path.
+- Import identity and importability are provider/resource-specific. Verify the exact provider schema and documentation.
+
+Do not silently raise a module's minimum Terraform version. Version constraints are consumer compatibility contracts. If a migration requires 1.7 but the estate runs 1.5, plan a toolchain upgrade or a separately reviewed legacy migration.
+
+## 7. Failure modes and recovery
+
+**Import plan proposes replacement.** Stop. Compare configuration with remote attributes, provider version and immutable fields. Do not apply to “see what happens.”
+
+**Moved block has the wrong source address.** The plan may propose a create or leave the old object unmanaged. Verify state addresses with `terraform state list` and correct the mapping before apply.
+
+**Two states claim the same object.** Freeze both pipelines. Determine the intended owner, remove the duplicate binding through a controlled procedure and verify one authoritative state remains.
+
+**Source removal succeeded, destination import failed.** Keep all destructive pipelines disabled. Re-run destination import after correcting the provider identity/configuration, or restore ownership to the source using a reviewed recovery procedure.
+
+**State lock cannot be acquired.** Do not force-unlock merely to unblock a pipeline. Identify the lock holder and prove no operation is active. Force-unlock only after confirming a stale lock and following backend-specific recovery steps.
+
+## 8. When not to use a migration
+
+Do not import an object that another active Terraform state or controller already owns. Do not use `moved` to hide a resource-type change. Do not split a state simply because a directory feels large; split when ownership, lifecycle, access or failure domains justify it. Do not move state during an incident unless the migration is itself the recovery plan. Do not use imperative state commands in routine CI when declarative moved/import/removed blocks can preserve a reviewable history.
+
+## Independent practice with worked answers
+
+1. **A manually created storage account should become Terraform-managed.** Define the resource and import block, verify provider-specific ID, inspect the import plan, apply, then run a no-change plan. Import alone does not guarantee config parity.
+2. **A resource is renamed but the cloud object must remain.** Add a moved block from the old address to the new address. Confirm the plan reports an address move and no destroy/create.
+3. **A resource moves from a monolithic state to a platform-owned state.** Prefer source removed-with-destroy-false followed by destination import, with both pipelines frozen and a recovery procedure.
+4. **The same resource appears in two states.** Stop applies and establish one owner. Do not let both pipelines continue.
+5. **A moved block is removed from a shared module release.** Existing consumers may still have the old address. Treat removal as a breaking upgrade and retain migration history until the compatibility policy permits removal.
+
+## Adversarial review checklist
+
+- Is the destination object already owned by another state or controller?
+- Does the provider support importing this resource, and is the identity exact?
+- Does the post-import plan propose replacement or destructive changes?
+- Does every moved block cover supported source addresses and real upgrade paths?
+- Are state lineage, backend, workspace and lock ownership verified?
+- Can both source and destination pipelines apply concurrently?
+- What is the recovery path if the source removal succeeds but destination import fails?
+- Are state backups protected as secrets and retained only as long as necessary?
+
+## Takeaway
+
+Import establishes ownership, moved changes an address, and removed relinquishes ownership. Cross-state migration transfers a control-plane responsibility and is not atomic. Treat every state operation as a production change with a reviewed plan, exclusive ownership, protected backup and recovery procedure.
