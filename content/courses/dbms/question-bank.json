@@ -1625,7 +1625,7 @@
           "topic": "SQL retrieval, ordering and joins across related tables",
           "marks": 8,
           "difficulty": "Advanced",
-          "prompt": "A credit union stores MEMBER(MemberId, MemberName, City), ACCOUNT(AccountNo, MemberId, AccountType, Balance) and PAYMENT(PaymentId, AccountNo, PaymentDate, Amount). Write SQL to list account number, member name and balance for accounts in Pune with balance above 50,000, sorted by balance descending and member name ascending. Then list each member and the number of their accounts, including members with no account.",
+          "prompt": "The relations are Account(accountno, balance), Accountholder(accountno, customerno), and Customer(customerno, name, address). An account can be held jointly by more than one customer. Write SQL to (i) list all customer names in name order, (ii) list account numbers with balance below 2,000, (iii) list account numbers for customers named 'XYZ', and (iv) list accountno, customerno and balance for all accounts.",
           "sourceRefs": [
             {
               "sourceId": "mcs207-2024-dec",
@@ -1637,21 +1637,30 @@
               "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/downloads/MCS-207.pdf"
             }
           ],
-          "answerSummary": "Use an INNER JOIN with WHERE and ORDER BY for qualifying accounts. Use LEFT JOIN plus COUNT(account number) and GROUP BY to retain members with zero accounts.",
+          "answerSummary": "Use ORDER BY for customer-name ordering, a strict balance predicate, a join through Accountholder for customers named XYZ, and a join of Account to Accountholder for all account-holder pairs.",
           "solutionSteps": [
-            "Join MEMBER to ACCOUNT on the declared foreign-key relationship ACCOUNT.MemberId = MEMBER.MemberId; do not join on names because names are not stable identifiers.",
-            "Filter City = 'Pune' and Balance > 50000 in WHERE. The comparison is strict, so an account with exactly 50,000 is excluded.",
-            "Select only AccountNo, MemberName and Balance to keep the result focused.",
-            "Order by Balance DESC, then MemberName ASC to make the requested primary and tie-break ordering explicit.",
-            "For the account count, start from MEMBER and LEFT JOIN ACCOUNT so members without accounts remain in the result.",
-            "Use COUNT(ACCOUNT.AccountNo), not COUNT(*): the null-extended row for a member with no account must contribute zero, not one.",
-            "Group by MEMBER.MemberId and MEMBER.MemberName. Include the key in the grouping even if names are not unique.",
-            "Validate the result with a member having two accounts and a member having none; expected counts are two and zero."
+            "List customer names with SELECT name FROM Customer ORDER BY name; ORDER BY is required for guaranteed ordering.",
+            "List low-balance accounts with SELECT accountno FROM Account WHERE balance < 2000; the inequality is strict, so a balance of exactly 2,000 is excluded.",
+            "For customers named XYZ, join Customer to Accountholder on customerno and select accountno with WHERE Customer.name = 'XYZ'. If more than one customer has that name, the query can return accounts for each matching customer; use DISTINCT only if the question requires unique account numbers.",
+            "List every account-holder pair and its balance by joining Account to Accountholder on accountno and selecting Account.accountno, Accountholder.customerno and Account.balance.",
+            "Because an account can be jointly held, one account may appear in multiple rows in the final query, once for each holder. Do not join on customer names."
           ],
           "remediation": [
-            "An INNER JOIN removes unmatched members; use LEFT JOIN when zero-child parents must remain.",
-            "COUNT(*) counts the null-extended outer-join row. Count a non-nullable child key instead.",
-            "ORDER BY is the only reliable way to request output order."
+            "Use the bridge relation Accountholder for the many-to-many account/customer relationship.",
+            "Do not suppress joint holders with DISTINCT unless the requested output explicitly calls for unique account numbers.",
+            "Use ORDER BY for a guaranteed sort and preserve the strict less-than boundary."
+          ],
+          "steps": [
+            "List customer names with SELECT name FROM Customer ORDER BY name; ORDER BY is required for guaranteed ordering.",
+            "List low-balance accounts with SELECT accountno FROM Account WHERE balance < 2000; the inequality is strict, so a balance of exactly 2,000 is excluded.",
+            "For customers named XYZ, join Customer to Accountholder on customerno and select accountno with WHERE Customer.name = 'XYZ'. If more than one customer has that name, the query can return accounts for each matching customer; use DISTINCT only if the question requires unique account numbers.",
+            "List every account-holder pair and its balance by joining Account to Accountholder on accountno and selecting Account.accountno, Accountholder.customerno and Account.balance.",
+            "Because an account can be jointly held, one account may appear in multiple rows in the final query, once for each holder. Do not join on customer names."
+          ],
+          "rem": [
+            "Use the bridge relation Accountholder for the many-to-many account/customer relationship.",
+            "Do not suppress joint holders with DISTINCT unless the requested output explicitly calls for unique account numbers.",
+            "Use ORDER BY for a guaranteed sort and preserve the strict less-than boundary."
           ]
         },
         {
@@ -1660,7 +1669,7 @@
           "topic": "SQL filtering, joins, grouping and ordering",
           "marks": 8,
           "difficulty": "Advanced",
-          "prompt": "A training provider maintains LEARNER(LearnerId, LearnerName, Region), ENROLMENT(EnrolmentId, LearnerId, CourseId, Score, Status) and COURSE(CourseId, CourseName, Fee). Write a query to show course name, learner name and score for completed enrolments with score at least 70, ordered by course name and score descending. Then return courses with at least five completed enrolments and their average score.",
+          "prompt": "The relations are Member(memberID, name, phone), Library(book_id, Title, first_author), and Issue(memberID, book_id, date_of_issue), with the underlined identifiers as keys. Write SQL to (i) find the phone number of members named 'Rakesh Jain', (ii) find the titles of books issued to member M001, (iii) count the books issued to each member, and (iv) list all books in alphabetical order of title.",
           "sourceRefs": [
             {
               "sourceId": "mcs207-2025-jun",
@@ -1672,21 +1681,30 @@
               "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MCS-207.pdf"
             }
           ],
-          "answerSummary": "Join the three relations through their keys, filter completed high-scoring enrolments, and use GROUP BY with HAVING to filter course-level aggregates.",
+          "answerSummary": "Filter Member by name, join Issue to Library for M001, use a LEFT JOIN and COUNT of the non-null Issue key to include members with zero books, and order book titles ascending.",
           "solutionSteps": [
-            "Join ENROLMENT to LEARNER using LearnerId and to COURSE using CourseId; these are key-based joins.",
-            "Apply Status = 'Completed' and Score >= 70 in WHERE because both predicates select input rows before grouping.",
-            "Project CourseName, LearnerName and Score; do not include unrelated fee or region columns.",
-            "Order by CourseName ASC, Score DESC. Add LearnerId as a final tie-breaker if deterministic ordering among equal scores is required.",
-            "For the aggregate query, group completed enrolment rows by CourseId and CourseName.",
-            "Compute COUNT(*) as the number of completed enrolments and AVG(Score) as the mean score. If Score is nullable, AVG ignores null values, so state whether null scores are allowed.",
-            "Use HAVING COUNT(*) >= 5 because this condition applies to groups after aggregation, not individual rows.",
-            "Do not put COUNT(*) >= 5 in WHERE; aggregate values do not exist at the row-filtering stage."
+            "Find phone numbers with SELECT phone FROM Member WHERE name = 'Rakesh Jain'; multiple members may share the name, so multiple phone values may be returned.",
+            "Find books issued to M001 by joining Issue to Library on book_id and filtering Issue.memberID = 'M001'; select Library.Title. If repeated issue rows are possible, retain duplicates unless the requirement asks for distinct titles.",
+            "Count books per member with Member LEFT JOIN Issue on memberID, GROUP BY Member.memberID and Member.name, and COUNT(Issue.book_id). The LEFT JOIN retains members with no issues and COUNT of the non-null child key returns zero for them.",
+            "List all books with SELECT Title FROM Library ORDER BY Title ASC; ORDER BY guarantees alphabetical title order under the DBMS collation.",
+            "Assume the stated keys and foreign-key relationship are enforced. If Issue permits repeated issues of the same book, COUNT(Issue.book_id) counts issue rows, not distinct titles."
           ],
           "remediation": [
-            "WHERE filters rows; HAVING filters groups after aggregation.",
-            "Join through declared keys, not descriptive text columns.",
-            "State NULL assumptions when interpreting AVG and counts."
+            "Use LEFT JOIN when members with zero issued books must appear.",
+            "COUNT(child-key) ignores the NULL-extended row from an outer join; COUNT(*) would return one for a member with no issue.",
+            "State whether repeated issue rows should count as separate events or distinct books."
+          ],
+          "steps": [
+            "Find phone numbers with SELECT phone FROM Member WHERE name = 'Rakesh Jain'; multiple members may share the name, so multiple phone values may be returned.",
+            "Find books issued to M001 by joining Issue to Library on book_id and filtering Issue.memberID = 'M001'; select Library.Title. If repeated issue rows are possible, retain duplicates unless the requirement asks for distinct titles.",
+            "Count books per member with Member LEFT JOIN Issue on memberID, GROUP BY Member.memberID and Member.name, and COUNT(Issue.book_id). The LEFT JOIN retains members with no issues and COUNT of the non-null child key returns zero for them.",
+            "List all books with SELECT Title FROM Library ORDER BY Title ASC; ORDER BY guarantees alphabetical title order under the DBMS collation.",
+            "Assume the stated keys and foreign-key relationship are enforced. If Issue permits repeated issues of the same book, COUNT(Issue.book_id) counts issue rows, not distinct titles."
+          ],
+          "rem": [
+            "Use LEFT JOIN when members with zero issued books must appear.",
+            "COUNT(child-key) ignores the NULL-extended row from an outer join; COUNT(*) would return one for a member with no issue.",
+            "State whether repeated issue rows should count as separate events or distinct books."
           ]
         },
         {
@@ -1695,7 +1713,7 @@
           "topic": "DDL and CREATE TABLE constraints",
           "marks": 5,
           "difficulty": "Intermediate",
-          "prompt": "Create a relational table COURSE_OFFERING to store an offering identifier, course code, term, capacity and current enrolment. The offering identifier is the primary key, course code and term together must be unique, capacity must be positive, and current enrolment must be between zero and capacity. Write portable SQL DDL and explain the constraints.",
+          "prompt": "Explain the purpose of Data Definition Language (DDL) in SQL. Explain the CREATE TABLE command with a suitable example, identifying the table name, columns, data types and constraints.",
           "sourceRefs": [
             {
               "sourceId": "mcs207-2025-dec",
@@ -1707,21 +1725,30 @@
               "officialUrl": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MCS-207.pdf"
             }
           ],
-          "answerSummary": "Define the primary key, composite UNIQUE constraint and row-level CHECK constraints in CREATE TABLE; use suitable integer and character types.",
+          "answerSummary": "DDL defines and changes database structures. CREATE TABLE creates a table by declaring columns, data types and constraints such as primary key, NOT NULL, UNIQUE and CHECK.",
           "solutionSteps": [
-            "Choose an integer type for OfferingId and Capacity/Enrolled, and a bounded character type for CourseCode and Term.",
-            "Declare OfferingId as PRIMARY KEY so it is unique and non-null.",
-            "Declare UNIQUE (CourseCode, Term) to prevent duplicate offerings of the same course in the same term.",
-            "Declare CHECK (Capacity > 0) to reject zero or negative capacity.",
-            "Declare CHECK (Enrolled >= 0 AND Enrolled <= Capacity) to enforce the enrolment range in every stored row.",
-            "A representative definition is: CREATE TABLE Course_Offering (OfferingId INTEGER PRIMARY KEY, CourseCode VARCHAR(20) NOT NULL, Term VARCHAR(20) NOT NULL, Capacity INTEGER NOT NULL CHECK (Capacity > 0), Enrolled INTEGER NOT NULL CHECK (Enrolled >= 0 AND Enrolled <= Capacity), CONSTRAINT uq_course_term UNIQUE (CourseCode, Term));",
-            "Explain that NOT NULL is separate from CHECK for portable, explicit null handling; SQL CHECK expressions that evaluate UNKNOWN may not reject nulls.",
-            "Test valid boundary values Enrolled = 0 and Enrolled = Capacity, plus invalid values -1 and Capacity + 1."
+            "DDL defines database objects and their structure; common DDL statements include CREATE, ALTER and DROP, with exact transactional and product behaviour varying by DBMS.",
+            "CREATE TABLE creates a new table and declares its columns, data types and constraints.",
+            "For example: CREATE TABLE Course (CourseId INTEGER PRIMARY KEY, CourseCode VARCHAR(20) NOT NULL UNIQUE, Title VARCHAR(160) NOT NULL, Fee DECIMAL(8,2) NOT NULL CHECK (Fee >= 0));",
+            "CourseId is the primary key and is unique and non-null. CourseCode is required and unique. Title is required. Fee is an exact decimal value that must be non-negative.",
+            "Explain that exact identity, Boolean and constraint syntax may vary by DBMS; the example uses broadly supported relational SQL constructs."
           ],
           "remediation": [
-            "A CHECK expression that evaluates UNKNOWN because of NULL may pass; pair it with NOT NULL when null is forbidden.",
-            "A composite UNIQUE constraint is different from two independent UNIQUE constraints.",
-            "The primary key already implies uniqueness and non-nullability."
+            "Distinguish DDL from DML: DDL defines structures; DML changes table rows.",
+            "Explain the role of each constraint rather than merely listing keywords.",
+            "Check vendor-specific syntax against the target DBMS."
+          ],
+          "steps": [
+            "DDL defines database objects and their structure; common DDL statements include CREATE, ALTER and DROP, with exact transactional and product behaviour varying by DBMS.",
+            "CREATE TABLE creates a new table and declares its columns, data types and constraints.",
+            "For example: CREATE TABLE Course (CourseId INTEGER PRIMARY KEY, CourseCode VARCHAR(20) NOT NULL UNIQUE, Title VARCHAR(160) NOT NULL, Fee DECIMAL(8,2) NOT NULL CHECK (Fee >= 0));",
+            "CourseId is the primary key and is unique and non-null. CourseCode is required and unique. Title is required. Fee is an exact decimal value that must be non-negative.",
+            "Explain that exact identity, Boolean and constraint syntax may vary by DBMS; the example uses broadly supported relational SQL constructs."
+          ],
+          "rem": [
+            "Distinguish DDL from DML: DDL defines structures; DML changes table rows.",
+            "Explain the role of each constraint rather than merely listing keywords.",
+            "Check vendor-specific syntax against the target DBMS."
           ]
         },
         {
