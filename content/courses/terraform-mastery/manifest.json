@@ -382,6 +382,33 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/resources-data-sources-dependency-graph.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-variables-locals-outputs-contracts",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-01",
+      "moduleId": "terraform-module-01",
+      "slug": "variables-locals-outputs-contracts",
+      "title": "Terraform Variables, Locals and Outputs: Designing Configuration Contracts",
+      "summary": "Design typed and validated module inputs, derive internal values with locals, expose deliberate outputs, and treat configuration boundaries as versioned contracts.",
+      "sequence": 5,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "terraform-input-variables",
+        "terraform-type-constraints",
+        "variable-validation",
+        "terraform-locals",
+        "terraform-outputs",
+        "module-contracts",
+        "sensitive-outputs"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-hcl-configuration-fundamentals",
+        "terraform-lesson-resources-data-sources-dependency-graph"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/variables-locals-outputs-contracts.mdx",
+      "status": "published"
     }
   ]
 }
