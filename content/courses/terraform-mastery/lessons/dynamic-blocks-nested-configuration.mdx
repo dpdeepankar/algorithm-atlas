@@ -1,0 +1,170 @@
+# Dynamic Blocks and Data-Driven Nested Configuration
+
+## Why nested blocks are different
+
+Terraform expressions normally assign values to arguments. Provider schemas also define repeatable nested blocks. An expression cannot manufacture HCL syntax or turn an object into a block. A `dynamic` block iterates over a collection and emits nested blocks of a schema-defined type.
+
+This matters when a reusable module should accept a typed policy contract but own the provider-specific nested block shape. The module caller describes intent as data; the module translates it into provider configuration.
+
+## What you will learn
+
+- Distinguish arguments from nested blocks and understand the provider schema boundary.
+- Explain `dynamic`, `for_each`, `iterator`, `labels` and `content`.
+- Design typed contracts for repeated blocks.
+- Handle optional single blocks and nested dynamic structures.
+- Understand plan-time known-value constraints.
+- Decide when literal blocks, child modules or dynamic generation are appropriate.
+
+## 1. Arguments, blocks and provider schemas
+
+In a resource, `name = var.name` assigns an argument value. A nested `endpoint { ... }` is a block whose legal name, attributes and cardinality are defined by the provider schema. This is why `endpoint = var.endpoints` is not equivalent to writing endpoint blocks.
+
+A dynamic block generates nested blocks of one schema-defined type:
+
+```hcl
+dynamic "endpoint" {
+  for_each = var.endpoints
+  iterator = endpoint_rule
+
+  content {
+    path = endpoint_rule.value.path
+    port = endpoint_rule.value.port
+  }
+}
+```
+
+The dynamic label must match a nested block accepted at that location. The iterator defaults to the label; an explicit iterator improves clarity, especially with nested dynamic blocks. Its `key` is the map key or list index. For a set, key and value are identical, so do not treat the key as a distinct identity.
+
+## 2. Evaluation mechanics and limits
+
+Terraform evaluates the `for_each` collection and emits one `content` block per element. The collection's shape and cardinality must be known during planning. If the number of blocks depends on apply-time unknown values, Terraform cannot reliably determine the nested configuration structure. Keep keys and shape known, or redesign the resource/module boundary.
+
+Dynamic blocks are not macros. Terraform processes meta-arguments such as `lifecycle` before arbitrary expression evaluation, so dynamic blocks cannot generate `lifecycle` or `provisioner` blocks. They are supported in resource, data, provider and provisioner contexts where the relevant nested schema exists.
+
+## 3. Typed input contracts
+
+A module should expose a narrow contract rather than an unvalidated bag of provider fields:
+
+```hcl
+variable "security_rules" {
+  type = map(object({
+    priority                   = number
+    direction                  = string
+    access                     = string
+    protocol                   = string
+    source_address_prefix      = string
+    destination_address_prefix = string
+    destination_port_ranges    = optional(set(string), [])
+  }))
+
+  validation {
+    condition = alltrue([
+      for rule in values(var.security_rules) :
+      rule.priority >= 100 && rule.priority <= 4096 &&
+      contains(["Inbound", "Outbound"], rule.direction) &&
+      contains(["Allow", "Deny"], rule.access)
+    ])
+    error_message = "Rules require priority 100-4096, Inbound/Outbound direction and Allow/Deny access."
+  }
+}
+```
+
+A map gives each rule a stable logical key for diagnostics and review. Validate priority uniqueness and cross-field constraints too. A priority collision is a policy defect even if HCL parses successfully.
+
+## 4. Azure example
+
+AzureRM's Network Security Group resource defines repeatable `security_rule` nested blocks. A module can render them from the map:
+
+```hcl
+resource "azurerm_network_security_group" "this" {
+  name                = var.name
+  location            = var.location
+  resource_group_name = var.resource_group_name
+
+  dynamic "security_rule" {
+    for_each = var.security_rules
+    iterator = rule
+
+    content {
+      name                       = rule.key
+      priority                   = rule.value.priority
+      direction                  = rule.value.direction
+      access                     = rule.value.access
+      protocol                   = rule.value.protocol
+      source_address_prefix      = rule.value.source_address_prefix
+      destination_address_prefix = rule.value.destination_address_prefix
+      destination_port_ranges    = length(rule.value.destination_port_ranges) == 0 ? null : tolist(rule.value.destination_port_ranges)
+    }
+  }
+
+  tags = var.tags
+}
+```
+
+The provider schema determines whether this block is legal and which attributes it accepts. `terraform validate` checks against the installed schema. It does not prove Azure will accept the request, that the identity has permission, or that the network policy is safe.
+
+## 5. Optional and nested blocks
+
+For an optional single nested block, normalise a nullable object into either an empty tuple or a one-element tuple:
+
+```hcl
+dynamic "identity" {
+  for_each = var.identity == null ? [] : [var.identity]
+  content {
+    type = identity.value.type
+  }
+}
+```
+
+This only works if the provider schema supports that nested block. For nested repeatable structures, give each iterator a distinct name:
+
+```hcl
+dynamic "origin_group" {
+  for_each = var.origin_groups
+  iterator = group
+
+  content {
+    name = group.key
+    dynamic "origin" {
+      for_each = group.value.origins
+      iterator = item
+      content {
+        hostname = item.value.hostname
+      }
+    }
+  }
+}
+```
+
+Deep nesting often signals that a module mirrors provider schema rather than presenting a useful platform abstraction.
+
+## 6. When not to use dynamic blocks
+
+HashiCorp recommends literal nested blocks where those are clearer. Avoid dynamic blocks when there are only one or two stable blocks, when the input merely mirrors every provider argument, when complex transformations obscure the final plan, or when the caller should own the resource lifecycle directly.
+
+Dynamic blocks do not reduce provider API calls or guarantee faster plans. They generate configuration structure. Any performance claim requires a baseline and controlled comparable measurement.
+
+For network rules, reject broad source ranges unless explicitly approved. Validate priority uniqueness, protocol/port compatibility and direction. Mixing inline nested rules and separate rule resources for the same NSG can create ownership conflicts and perpetual diffs. Choose one ownership model.
+
+## Independent practice with worked answers
+
+1. **The dynamic label is not in the provider schema.** Validation fails. Match the exact nested block name from the installed provider version.
+2. **The collection keys are unknown until apply.** Terraform may not know the block cardinality during planning. Redesign the contract so shape and keys are plan-time known.
+3. **There are two fixed rules.** Literal blocks are probably easier to review.
+4. **The module accepts every provider field unchanged.** The abstraction may add no value. Expose a platform-level contract or let the caller own the resource.
+5. **A dynamic block tries to create `lifecycle`.** Unsupported: lifecycle processing precedes dynamic expansion.
+6. **Two rules share a priority.** Add explicit uniqueness validation; schema validity is not security approval.
+
+## Adversarial review checklist
+
+- Does the exact provider schema support the generated nested block?
+- Are keys and cardinality known during planning?
+- Are nested iterators unambiguous?
+- Does the module add meaningful abstraction?
+- Are priorities, ports, protocols and source ranges safe?
+- Is there one clear ownership model for nested and standalone rules?
+- Would literal blocks be simpler?
+
+## Takeaway
+
+Dynamic blocks generate provider-schema-defined nested blocks from known collections. They are a configuration-shaping tool, not a universal abstraction or performance optimisation. Use them only when the data-driven interface makes intent clearer without hiding security and lifecycle decisions.
