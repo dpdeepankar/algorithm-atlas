@@ -682,6 +682,33 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/functions-templates-advanced-expressions.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-execution-lifecycle",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "execution-lifecycle",
+      "title": "Terraform Execution Lifecycle: From Configuration to Apply",
+      "summary": "Trace Terraform's high-level execution phases from initialisation and configuration loading through refresh, graph construction, planning, provider execution and state persistence, and diagnose failures at the correct boundary.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "terraform-execution-lifecycle",
+        "terraform-planning",
+        "terraform-apply",
+        "terraform-graph-execution",
+        "terraform-state-persistence",
+        "terraform-failure-diagnosis"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-cli-core-provider-architecture",
+        "terraform-lesson-resources-data-sources-dependency-graph",
+        "terraform-lesson-state-fundamentals-resource-addressing"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/execution-lifecycle.mdx",
+      "status": "published"
     }
   ]
 }
