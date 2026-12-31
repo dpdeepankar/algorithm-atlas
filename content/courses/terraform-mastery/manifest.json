@@ -498,6 +498,39 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/dependencies-lifecycle-replacement.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-advanced-types-collection-expressions",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-02",
+      "moduleId": "terraform-module-02",
+      "slug": "advanced-types-collection-expressions",
+      "title": "Advanced Terraform Types and Collection Expressions",
+      "summary": "Design strong object and collection contracts, transform structured input with for expressions and collection functions, and preserve stable resource identity through explicit keys and validation.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 95,
+      "conceptIds": [
+        "terraform-object-types",
+        "terraform-collection-types",
+        "optional-object-attributes",
+        "for-expressions",
+        "flatten",
+        "merge",
+        "zipmap",
+        "lookup",
+        "try",
+        "can",
+        "stable-resource-identity",
+        "input-validation"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-hcl-configuration-fundamentals",
+        "terraform-lesson-variables-locals-outputs-contracts",
+        "terraform-lesson-dependencies-lifecycle-replacement"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/advanced-types-collection-expressions.mdx",
+      "status": "published"
     }
   ]
 }
