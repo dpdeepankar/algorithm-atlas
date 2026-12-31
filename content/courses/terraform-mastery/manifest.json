@@ -356,6 +356,32 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/hcl-configuration-fundamentals.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-resources-data-sources-dependency-graph",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-01",
+      "moduleId": "terraform-module-01",
+      "slug": "resources-data-sources-dependency-graph",
+      "title": "Terraform Resources, Data Sources and Dependency Graphs",
+      "summary": "Distinguish managed resources from read-only data sources, understand state ownership, infer graph dependencies, and reason about concurrency and lifecycle changes.",
+      "sequence": 4,
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "conceptIds": [
+        "terraform-resources",
+        "terraform-data-sources",
+        "terraform-state-ownership",
+        "dependency-graph",
+        "implicit-dependencies",
+        "explicit-dependencies",
+        "terraform-lifecycle"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-hcl-configuration-fundamentals"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/resources-data-sources-dependency-graph.mdx",
+      "status": "published"
     }
   ]
 }
