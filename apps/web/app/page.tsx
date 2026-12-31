@@ -7,6 +7,7 @@ import {
   Code2,
   Database,
   GitBranch,
+  Boxes,
   Layers3,
   Play,
   Sparkles,
@@ -50,6 +51,18 @@ const learningPaths = [
     action: "Explore statistics",
     icon: ChartNoAxesCombined,
     className: "atlas-course-statistics",
+  },
+  {
+    number: "04",
+    title: "Terraform Mastery",
+    category: "CLOUD & INFRASTRUCTURE",
+    description:
+      "Progress from Infrastructure as Code fundamentals to enterprise Terraform architecture, production engineering and Core contribution.",
+    detail: "8 levels · Architecture · Security · Performance · Internals",
+    href: "/courses/terraform-mastery",
+    action: "Explore Terraform",
+    icon: Boxes,
+    className: "atlas-course-terraform",
   },
 ];
 
@@ -125,7 +138,7 @@ export default function HomePage() {
             </h1>
             <p className="atlas-hero-description">
               Structured learning paths across computer science, databases,
-              and statistics. Build strong mental models, practise with
+              statistics, databases and cloud infrastructure. Build strong mental models, practise with
               interactive tools, and learn to reason beyond the example.
             </p>
             <div className="atlas-hero-actions">

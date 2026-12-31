@@ -5,11 +5,11 @@ import coverage from "../../../content/courses/dsa/academic-coverage-map.json";
 import statisticalCoverage from "../../../content/courses/statistical-techniques/coverage-map.json";
 import legacyIds from "../../../content/courses/dsa/legacy-lesson-id-map.json";
 import labManifest from "../../../content/courses/dsa/lab-manifest.json";
-import { curriculumRegistries, dsaModules, dsaRegistry, statisticalTechniquesRegistry, getCurriculumRegistry, getLegacyLessonRoute } from "./curriculum";
+import { curriculumRegistries, dsaModules, dsaRegistry, statisticalTechniquesRegistry, terraformMasteryRegistry, getCurriculumRegistry, getLegacyLessonRoute } from "./curriculum";
 
 describe("unified DSA curriculum", () => {
   it("exposes the DSA registry and active course registries", () => {
-    expect(curriculumRegistries).toHaveLength(3);
+    expect(curriculumRegistries).toHaveLength(4);
     expect(dsaRegistry.course.slug).toBe("dsa");
     expect(getCurriculumRegistry("dsa")).toBe(dsaRegistry);
     expect(getCurriculumRegistry("ignou-mcs-208")).toBe(dsaRegistry);
@@ -283,5 +283,34 @@ describe("Statistical Techniques Unit 2 counting and conditional reasoning", () 
     expect(unit.description).toContain("whether order matters");
     expect(unit.description).toContain("Bayes' rule");
     expect(unit.description).toContain("worked checks");
+  });
+});
+
+
+describe("Terraform Mastery curriculum", () => {
+  it("registers the complete frozen eight-level scope", () => {
+    expect(terraformMasteryRegistry.course.slug).toBe("terraform-mastery");
+    expect(terraformMasteryRegistry.domains).toHaveLength(8);
+    expect(terraformMasteryRegistry.modules).toHaveLength(8);
+    expect(terraformMasteryRegistry.modules.map((module) => module.title)).toEqual([
+      "Level 1: Terraform Foundations",
+      "Level 2: Advanced Terraform Language & Resource Management",
+      "Level 3: Terraform Core Internals",
+      "Level 4: Enterprise Terraform Architecture",
+      "Level 5: Terraform Design Patterns",
+      "Level 6: Terraform Anti-Patterns & Adversarial Engineering",
+      "Level 7: Production Excellence",
+      "Level 8: Expert Engineering & Terraform Core Contribution",
+    ]);
+    expect(terraformMasteryRegistry.modules.every((module) => module.topicLabels.length > 0)).toBe(true);
+  });
+
+  it("publishes the first lesson at the canonical Terraform course route", () => {
+    expect(terraformMasteryRegistry.lessons).toHaveLength(1);
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-iac-first-principles")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-iac-first-principles")).toBe(
+      "/learn/terraform-mastery/foundations/infrastructure-as-code-first-principles",
+    );
+    expect(getCurriculumRegistry("terraform-mastery")).toBe(terraformMasteryRegistry);
   });
 });

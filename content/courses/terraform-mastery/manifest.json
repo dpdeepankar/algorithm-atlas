@@ -1,0 +1,313 @@
+{
+  "course": {
+    "id": "terraform-mastery",
+    "slug": "terraform-mastery",
+    "title": "Terraform Mastery",
+    "description": "Progress from Terraform foundations to enterprise architecture, production excellence, provider engineering and Terraform Core contribution.",
+    "version": 1,
+    "domainIds": [
+      "terraform-domain-01",
+      "terraform-domain-02",
+      "terraform-domain-03",
+      "terraform-domain-04",
+      "terraform-domain-05",
+      "terraform-domain-06",
+      "terraform-domain-07",
+      "terraform-domain-08"
+    ]
+  },
+  "domains": [
+    {
+      "id": "terraform-domain-01",
+      "courseId": "terraform-mastery",
+      "slug": "foundations",
+      "title": "Level 1: Terraform Foundations",
+      "description": "Level 1: Terraform Foundations: structured theory, production engineering and practical implementation.",
+      "sequence": 1,
+      "level": "Foundation"
+    },
+    {
+      "id": "terraform-domain-02",
+      "courseId": "terraform-mastery",
+      "slug": "advanced-language",
+      "title": "Level 2: Advanced Terraform Language & Resource Management",
+      "description": "Level 2: Advanced Terraform Language & Resource Management: structured theory, production engineering and practical implementation.",
+      "sequence": 2,
+      "level": "Foundation"
+    },
+    {
+      "id": "terraform-domain-03",
+      "courseId": "terraform-mastery",
+      "slug": "terraform-internals",
+      "title": "Level 3: Terraform Core Internals",
+      "description": "Level 3: Terraform Core Internals: structured theory, production engineering and practical implementation.",
+      "sequence": 3,
+      "level": "Core"
+    },
+    {
+      "id": "terraform-domain-04",
+      "courseId": "terraform-mastery",
+      "slug": "enterprise-architecture",
+      "title": "Level 4: Enterprise Terraform Architecture",
+      "description": "Level 4: Enterprise Terraform Architecture: structured theory, production engineering and practical implementation.",
+      "sequence": 4,
+      "level": "Core"
+    },
+    {
+      "id": "terraform-domain-05",
+      "courseId": "terraform-mastery",
+      "slug": "design-patterns",
+      "title": "Level 5: Terraform Design Patterns",
+      "description": "Level 5: Terraform Design Patterns: structured theory, production engineering and practical implementation.",
+      "sequence": 5,
+      "level": "Core"
+    },
+    {
+      "id": "terraform-domain-06",
+      "courseId": "terraform-mastery",
+      "slug": "anti-patterns",
+      "title": "Level 6: Terraform Anti-Patterns & Adversarial Engineering",
+      "description": "Level 6: Terraform Anti-Patterns & Adversarial Engineering: structured theory, production engineering and practical implementation.",
+      "sequence": 6,
+      "level": "Advanced"
+    },
+    {
+      "id": "terraform-domain-07",
+      "courseId": "terraform-mastery",
+      "slug": "production-excellence",
+      "title": "Level 7: Production Excellence",
+      "description": "Level 7: Production Excellence: structured theory, production engineering and practical implementation.",
+      "sequence": 7,
+      "level": "Advanced"
+    },
+    {
+      "id": "terraform-domain-08",
+      "courseId": "terraform-mastery",
+      "slug": "expert-engineering",
+      "title": "Level 8: Expert Engineering & Terraform Core Contribution",
+      "description": "Level 8: Expert Engineering & Terraform Core Contribution: structured theory, production engineering and practical implementation.",
+      "sequence": 8,
+      "level": "Advanced"
+    }
+  ],
+  "modules": [
+    {
+      "id": "terraform-module-01",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-01",
+      "slug": "foundations",
+      "title": "Level 1: Terraform Foundations",
+      "description": "Complete the Level 1: Terraform Foundations curriculum through first-principles lessons, production examples, exercises and engineering review.",
+      "sequence": 1,
+      "level": "Foundation",
+      "topicLabels": [
+        "Infrastructure as Code: imperative vs declarative, IaC principles, Terraform architecture",
+        "Terraform architecture: CLI, Core, Providers, Plugins, Cloud APIs",
+        "HCL fundamentals: blocks, arguments, attributes, expressions, comments",
+        "Variables: input variables, types, defaults, validation",
+        "Locals and outputs: expressions, reuse, output contracts",
+        "Resources: resource lifecycle, arguments, attributes",
+        "Data sources: lookup, dependencies, remote information",
+        "Providers: configuration, versions, aliases",
+        "Terraform CLI: init, validate, fmt, plan, apply, destroy",
+        "State fundamentals: state files, resource addresses, state mapping",
+        "Dependency management: implicit and explicit dependencies",
+        "Version management: required versions, provider constraints, lock files"
+      ]
+    },
+    {
+      "id": "terraform-module-02",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-02",
+      "slug": "advanced-language",
+      "title": "Level 2: Advanced Terraform Language & Resource Management",
+      "description": "Complete the Level 2: Advanced Terraform Language & Resource Management curriculum through first-principles lessons, production examples, exercises and engineering review.",
+      "sequence": 1,
+      "level": "Foundation",
+      "topicLabels": [
+        "Advanced types: objects, tuples, maps, sets, lists",
+        "Collection functions: for expressions, flatten, merge, zipmap, lookup",
+        "Meta-arguments: count, for_each, depends_on, provider",
+        "Dynamic blocks and dynamic configuration generation",
+        "Lifecycle management: create_before_destroy, prevent_destroy, ignore_changes",
+        "Null and unknown values: evaluation behaviour and planning",
+        "Sensitive data: sensitive, ephemeral, write-only arguments where supported",
+        "Validation: preconditions, postconditions, variable validation",
+        "Resource migration: import, moved blocks, state mv",
+        "Terraform functions: string, numeric, collection, filesystem, encoding",
+        "Templates: templatefile and structured configuration",
+        "Advanced expressions: conditional expressions, optional object attributes, type conversions"
+      ]
+    },
+    {
+      "id": "terraform-module-03",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "slug": "terraform-internals",
+      "title": "Level 3: Terraform Core Internals",
+      "description": "Complete the Level 3: Terraform Core Internals curriculum through first-principles lessons, production examples, exercises and engineering review.",
+      "sequence": 1,
+      "level": "Core",
+      "topicLabels": [
+        "Terraform execution lifecycle: configuration loading to apply",
+        "HCL evaluation: parsing, decoding, expression evaluation",
+        "Dependency graph: graph construction, vertices, edges",
+        "Graph traversal: walkers, parallel execution, dependencies",
+        "Planning engine: proposed changes, diff calculation",
+        "Apply engine: execution ordering and resource operations",
+        "Provider architecture: plugin protocol, RPC, schemas",
+        "State internals: state serialization, lineage, serial",
+        "Refresh mechanism: remote objects vs state",
+        "Unknown values: plan-time unknowns and deferred evaluation",
+        "Resource addressing: module paths, indexes, instances",
+        "Terraform source code: Go codebase navigation and debugging"
+      ]
+    },
+    {
+      "id": "terraform-module-04",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-04",
+      "slug": "enterprise-architecture",
+      "title": "Level 4: Enterprise Terraform Architecture",
+      "description": "Complete the Level 4: Enterprise Terraform Architecture curriculum through first-principles lessons, production examples, exercises and engineering review.",
+      "sequence": 1,
+      "level": "Core",
+      "topicLabels": [
+        "Repository architecture: monorepo vs multirepo",
+        "Root module design: responsibility and ownership boundaries",
+        "Module architecture: reusable modules and composition",
+        "State architecture: state decomposition and boundaries",
+        "Backend architecture: remote state, locking, access control",
+        "Environment isolation: dev, UAT, staging, production",
+        "Multi-subscription design: Azure subscription isolation",
+        "Multi-cloud architecture: Azure, AWS, GCP",
+        "Provider aliases: multiple subscriptions, regions and accounts",
+        "Module versioning: semantic versioning and compatibility",
+        "CI/CD architecture: plan, approval, apply and promotion",
+        "Platform engineering: self-service infrastructure provisioning"
+      ]
+    },
+    {
+      "id": "terraform-module-05",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-05",
+      "slug": "design-patterns",
+      "title": "Level 5: Terraform Design Patterns",
+      "description": "Complete the Level 5: Terraform Design Patterns curriculum through first-principles lessons, production examples, exercises and engineering review.",
+      "sequence": 1,
+      "level": "Core",
+      "topicLabels": [
+        "Composition over inheritance",
+        "Stable resource identity",
+        "Module interface design",
+        "Layered infrastructure architecture",
+        "Environment isolation patterns",
+        "Shared infrastructure patterns",
+        "Infrastructure factory patterns",
+        "Immutable infrastructure",
+        "Policy as Code",
+        "Module contract design",
+        "Cross-module communication",
+        "Infrastructure migration patterns",
+        "Multi-region deployment patterns",
+        "Disaster recovery architecture",
+        "Versioned infrastructure contracts"
+      ]
+    },
+    {
+      "id": "terraform-module-06",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-06",
+      "slug": "anti-patterns",
+      "title": "Level 6: Terraform Anti-Patterns & Adversarial Engineering",
+      "description": "Complete the Level 6: Terraform Anti-Patterns & Adversarial Engineering curriculum through first-principles lessons, production examples, exercises and engineering review.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "Giant Terraform state: blast radius, contention and operational coupling",
+        "Excessive depends_on: unnecessary graph serialization",
+        "count-based identity: index shifting and resource replacement",
+        "Overengineered modules: abstraction without real reuse",
+        "Excessive data sources: API latency and unpredictable plans",
+        "Cross-state coupling: hidden dependencies and deployment ordering",
+        "Provisioner misuse: non-declarative configuration and failure recovery",
+        "Hardcoded secrets: credential exposure",
+        "Unsafe lifecycle rules: accidental destruction or drift",
+        "Unmanaged upgrades: provider compatibility and state migration",
+        "Excessive module nesting: debugging and maintenance complexity",
+        "Shared production state: ownership and release coupling"
+      ]
+    },
+    {
+      "id": "terraform-module-07",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-07",
+      "slug": "production-excellence",
+      "title": "Level 7: Production Excellence",
+      "description": "Complete the Level 7: Production Excellence curriculum through first-principles lessons, production examples, exercises and engineering review.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "Performance engineering: slow init, plan, refresh and apply diagnosis",
+        "Provider startup, API latency, throttling, retries and dependency graph bottlenecks",
+        "State size, backend performance, parallelism and CI/CD overhead",
+        "Controlled performance benchmarking and before/after evidence",
+        "Security engineering: managed identity, workload identity and OIDC",
+        "Secret management: Azure Key Vault and Akeyless integration",
+        "RBAC, least privilege, state protection and provider supply-chain security",
+        "Reliability engineering: drift detection, state locking and recovery",
+        "Failed apply recovery, partial deployments and safe production changes",
+        "Disaster recovery, rollback limitations and forward recovery",
+        "Cost engineering: estimation, sizing, cost-aware modules and FinOps",
+        "Testing and governance: validate, TFLint, Checkov, Trivy, Terratest and native tests",
+        "Policy as Code, automated infrastructure testing and CI/CD quality gates"
+      ]
+    },
+    {
+      "id": "terraform-module-08",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-08",
+      "slug": "expert-engineering",
+      "title": "Level 8: Expert Engineering & Terraform Core Contribution",
+      "description": "Complete the Level 8: Expert Engineering & Terraform Core Contribution curriculum through first-principles lessons, production examples, exercises and engineering review.",
+      "sequence": 1,
+      "level": "Advanced",
+      "topicLabels": [
+        "Go fundamentals: syntax, interfaces, structs and concurrency",
+        "Terraform source code: repository structure and architecture",
+        "Core debugging: execution tracing and debugging",
+        "Graph engine: graph internals and traversal",
+        "Provider development: schemas and resource implementation",
+        "Plugin protocol: RPC and plugin lifecycle",
+        "Provider testing: unit, integration and acceptance tests",
+        "Performance profiling: CPU, memory and execution profiling",
+        "Terraform bugs: reproduction, root cause and fixes",
+        "Open source: issues, PRs, reviews and contribution workflow",
+        "Core engineering: investigating and contributing to Terraform Core",
+        "Advanced research: capabilities, trade-offs and implementation"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "terraform-lesson-iac-first-principles",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-01",
+      "moduleId": "terraform-module-01",
+      "slug": "infrastructure-as-code-first-principles",
+      "title": "Infrastructure as Code and Terraform's First Principles",
+      "summary": "Understand the operational problems Infrastructure as Code solves, the difference between imperative and declarative management, and Terraform's configuration, state, provider and remote-infrastructure model.",
+      "sequence": 1,
+      "difficulty": "Introductory",
+      "estimatedMinutes": 35,
+      "conceptIds": [
+        "infrastructure-as-code",
+        "declarative-management",
+        "terraform-operating-model"
+      ],
+      "prerequisiteLessonIds": [],
+      "contentPath": "courses/terraform-mastery/lessons/infrastructure-as-code-first-principles.mdx",
+      "status": "published"
+    }
+  ]
+}

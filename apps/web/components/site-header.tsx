@@ -9,6 +9,7 @@ const courses = [
   { href: "/courses/dsa", title: "Data Structures & Algorithms", description: "Theory, practicals, and algorithmic patterns" },
   { href: "/courses/statistical-techniques", title: "Statistical Techniques", description: "Statistics, probability, inference, and sampling" },
   { href: "/courses/dbms", title: "Database Management Systems", description: "Database architecture, data models, SQL and design" },
+  { href: "/courses/terraform-mastery", title: "Terraform Mastery", description: "Infrastructure as Code, architecture and Terraform engineering" },
 ];
 
 export function SiteHeader() {

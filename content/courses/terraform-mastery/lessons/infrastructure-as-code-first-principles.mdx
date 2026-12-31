@@ -1,0 +1,155 @@
+# Infrastructure as Code and Terraform's First Principles
+
+## Why Infrastructure as Code exists
+
+Infrastructure is not just a collection of cloud resources. It is a system of configuration decisions: network ranges, identity boundaries, access policies, service settings, dependencies, capacity and operational controls.
+
+When those decisions live only in portal clicks, shell history or individual engineers' memories, an organisation cannot reliably answer basic questions:
+
+- What is supposed to exist?
+- Which change created the current configuration?
+- Can another environment be reproduced consistently?
+- Who reviewed a production change?
+- What changed between the intended and observed configurations?
+
+Manual provisioning can work for a small experiment. It becomes increasingly fragile when many environments, teams and resources must remain consistent over time.
+
+Infrastructure as Code (IaC) moves infrastructure definitions into version-controlled, reviewable artefacts. It makes intended configuration inspectable, repeatable and suitable for automated delivery. It does not make infrastructure automatically correct: bad code can reproduce bad infrastructure very efficiently.
+
+## Imperative and declarative management
+
+An imperative instruction describes an operation to execute. For example, an Azure CLI command asks Azure to create a storage account:
+
+```bash
+az storage account create \
+  --name mystorageaccount001 \
+  --resource-group rg-platform-dev \
+  --location eastus \
+  --sku Standard_LRS
+```
+
+A declarative configuration describes the desired resource:
+
+```hcl
+resource "azurerm_storage_account" "platform" {
+  name                     = "mystorageaccount001"
+  resource_group_name      = "rg-platform-dev"
+  location                 = "eastus"
+  account_tier             = "Standard"
+  account_replication_type = "LRS"
+}
+```
+
+The CLI command says, in effect, “perform this create operation.” The Terraform configuration says, “this managed resource should have these declared properties.” Terraform evaluates the configuration and its recorded state, consults the provider, constructs a proposed change and asks the provider to perform the required operations when an apply is approved.
+
+Declarative does not mean Terraform can infer every operational intention. Provider schemas, lifecycle rules, resource identity, state, API behaviour and configuration all affect the result.
+
+## The four-part mental model
+
+Keep these concepts separate:
+
+1. **Configuration:** the desired properties and relationships expressed in Terraform files.
+2. **State:** Terraform's persisted record of managed resource identities and attributes.
+3. **Provider:** a plugin that exposes resource and data-source schemas and translates Terraform operations into platform API calls.
+4. **Remote infrastructure:** the actual resources and configuration held by Azure, AWS, GCP or another target platform.
+
+Configuration is not the infrastructure. State is not the infrastructure. A successful Terraform apply is not a health check for every application running on the resources.
+
+## The operating loop
+
+A simplified Terraform workflow is:
+
+```text
+Configuration + State
+        |
+        v
+Terraform Core evaluates configuration
+        |
+        v
+Provider schemas and remote observations
+        |
+        v
+Proposed execution graph and plan
+        |
+        v
+Approved apply
+        |
+        v
+Provider operations against cloud APIs
+        |
+        v
+State is updated with resulting resource information
+```
+
+The main CLI commands have different responsibilities:
+
+| Command | Responsibility |
+|---|---|
+| `terraform init` | Initialise the working directory, backend and required providers |
+| `terraform fmt` | Format Terraform configuration |
+| `terraform validate` | Check configuration syntax and internal consistency |
+| `terraform plan` | Calculate and display proposed changes |
+| `terraform apply` | Execute planned infrastructure operations |
+| `terraform destroy` | Plan and execute destruction of managed resources |
+
+A plan is not a guarantee that an apply will succeed. Remote APIs can fail, permissions can change, quotas can be reached and concurrent actors can modify infrastructure. A plan is a proposed change based on the information available during planning.
+
+## Why state exists
+
+Terraform needs to associate a configuration address such as `azurerm_storage_account.platform` with a real remote object. State records that association and stores attributes needed for future planning and operations.
+
+State is therefore operationally important and security-sensitive. It can contain resource metadata and, depending on provider behaviour and configuration, sensitive values. Protect it with access control, encryption, appropriate backend controls and carefully scoped identities.
+
+State is not a complete inventory of every resource in a subscription. It only represents resources tracked by that particular state.
+
+## What Terraform does not guarantee
+
+Terraform does not, by itself, guarantee:
+
+- that an application is healthy;
+- that a resource is secure merely because it was provisioned;
+- that all manual changes are immediately detected;
+- that an apply is atomic across every resource;
+- that a plan remains valid indefinitely;
+- that two separately managed states are consistent with each other.
+
+These are architecture and operations concerns. They require additional controls such as monitoring, policy enforcement, drift detection, state design, release orchestration and recovery procedures.
+
+## When Terraform is not the right primary tool
+
+Use Terraform primarily for infrastructure lifecycle management. It is not a general replacement for every automation system.
+
+| Problem | Commonly suitable tool |
+|---|---|
+| Provision cloud infrastructure | Terraform |
+| Configure operating systems | Ansible or configuration-management tooling |
+| Build container images | Docker or BuildKit |
+| Orchestrate container workloads | Kubernetes |
+| Deliver application releases | GitHub Actions, Argo CD or a deployment system |
+| Monitor application health | Observability and monitoring systems |
+
+Tools can overlap. Choose boundaries based on ownership, lifecycle and failure behaviour rather than forcing every task into one tool.
+
+## Worked scenario: three environments
+
+An organisation operates development, UAT and production subscriptions. Each environment needs a network, container registry, secrets service and application platform. The architecture should be consistent, while names, sizing and subscription identifiers differ.
+
+Copying three complete Terraform configurations may cause configuration drift between environments. A single shared state for all environments may create excessive coupling and an unnecessarily large production blast radius. The correct design depends on ownership boundaries, deployment independence, shared-resource dependencies and operational controls.
+
+We will develop those decisions in Level 4: Enterprise Terraform Architecture. Do not jump to a preferred repository or state pattern before defining the isolation and lifecycle requirements.
+
+## Exercises
+
+1. Describe one infrastructure task as an imperative operation and as a declarative desired state. Identify what each representation leaves implicit.
+2. A storage account is changed manually after Terraform apply. Explain which of configuration, state and remote infrastructure now differ, and how a later plan can help reveal the difference.
+3. Explain why a successful apply does not prove that an application deployed on the provisioned infrastructure is healthy.
+4. For three environments, list the reasons to isolate state and the risks introduced by shared infrastructure.
+5. Identify two operational requirements that Terraform alone cannot guarantee and name the additional control needed.
+
+## Key takeaways
+
+- IaC makes infrastructure definitions reviewable, repeatable and version-controlled.
+- Imperative instructions describe operations; declarative configuration describes intended state.
+- Terraform Core, providers, state, configuration and remote infrastructure have distinct responsibilities.
+- A plan is a proposal, not a guarantee of successful or atomic execution.
+- Terraform provisions and manages infrastructure; application health, security assurance and operational reliability require additional engineering controls.
