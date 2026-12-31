@@ -1,0 +1,176 @@
+# Terraform Providers, Version Constraints, Lock Files and CLI Workflows
+
+## Why versions are part of infrastructure correctness
+
+Terraform configuration is evaluated by Terraform Core, while providers implement resource and data-source behaviour. A configuration can be syntactically valid and still behave differently after a provider upgrade because schemas, defaults, validation and lifecycle behaviour can change.
+
+A repeatable deployment therefore needs more than committed HCL. It needs an explicit Terraform compatibility range, deliberate provider constraints, a committed dependency lock file and a predictable CLI workflow. Without these, two engineers or two CI runs may initialize different dependency versions and produce different plans.
+
+## Terraform Core and provider versions are separate
+
+The `terraform` block declares constraints for Terraform itself and required providers:
+
+```hcl
+terraform {
+  required_version = ">= 1.8.0, < 2.0.0"
+
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 4.0"
+    }
+  }
+}
+
+provider "azurerm" {
+  features {}
+}
+```
+
+The Terraform CLI version constraint is not a provider constraint. Provider source addresses identify which provider package Terraform should install. Version constraints describe the acceptable range.
+
+Common constraint operators include:
+- `=` for an exact version.
+- `>=` and `<=` for inclusive bounds.
+- `>` and `<` for exclusive bounds.
+- `~>` for a pessimistic constraint that permits compatible releases within the specified precision.
+
+For example, `~> 4.0` permits versions from 4.0.0 up to, but not including, 5.0.0. `~> 4.2.0` permits patch releases from 4.2.0 up to, but not including, 4.3.0. Read the precision carefully; these are not interchangeable.
+
+Avoid unconstrained providers in production roots. Also avoid pinning every dependency to an exact version without an upgrade process. Constraints should define an acceptable range, while the lock file records the selected package versions for reproducibility.
+
+## The dependency lock file
+
+After initialization, Terraform writes provider selections and checksums to `.terraform.lock.hcl`. Commit this file for root configurations so future initialization uses the selected provider versions and verifies package checksums.
+
+The lock file:
+- records selected provider versions;
+- records checksums for provider packages;
+- supports consistent installation across supported platforms when checksums are available;
+- is updated intentionally when provider selections change.
+
+It does not lock the Terraform CLI version, pin module source revisions in the same way, freeze cloud API behaviour, or guarantee identical plans when remote infrastructure changes.
+
+Do not delete the lock file to “fix” an initialization problem. That discards useful dependency-selection evidence and can cause a new provider version to be selected. Diagnose the source address, constraints, platform checksums and registry availability first.
+
+Use `terraform providers lock` when you need to pre-populate checksums for additional target platforms. This matters when developers initialize on macOS but CI runs Linux, or when multiple supported architectures are used. Review the resulting diff.
+
+## Provider configuration and aliases
+
+A provider configuration supplies provider-specific settings. A root module may need multiple configurations for distinct subscriptions, regions or accounts.
+
+```hcl
+provider "azurerm" {
+  features {}
+  subscription_id = var.primary_subscription_id
+}
+
+provider "azurerm" {
+  alias           = "shared"
+  features        {}
+  subscription_id = var.shared_subscription_id
+}
+
+module "shared_network" {
+  source = "../../modules/network"
+
+  providers = {
+    azurerm = azurerm.shared
+  }
+}
+```
+
+The child module declares which provider configurations it requires, but the calling root decides which configured provider instance is passed. Provider aliases are explicit dependency injection, not a mechanism for discovering credentials or bypassing authorization.
+
+Do not hardcode credentials in provider blocks. Prefer workload identity federation or managed identity in CI and the appropriate Azure authentication flow. Keep subscription selection explicit and validate the target before production operations.
+
+A module that uses multiple provider configurations must declare its provider requirements carefully. Aliased configurations are not automatically inherited by child modules in the same way as a default provider configuration. Make the mapping visible at the module boundary and test it.
+
+## CLI workflow: what each command actually does
+
+A disciplined workflow separates formatting, initialization, validation, planning and applying:
+
+1. `terraform fmt -check -recursive` checks formatting without rewriting files.
+2. `terraform init` initializes the working directory, configures the backend and installs providers and modules.
+3. `terraform validate` checks configuration consistency after initialization; it does not prove that cloud APIs will accept the deployment.
+4. `terraform plan -out=tfplan` creates a saved execution plan for review.
+5. `terraform show tfplan` inspects the saved plan.
+6. `terraform apply tfplan` applies that exact saved plan, subject to the backend and current execution conditions.
+
+A saved plan is an execution artifact, not a timeless approval. Remote infrastructure, credentials, permissions or provider behaviour can change between plan and apply. Protect plan files because they can contain sensitive values. Use an appropriate retention policy and access controls in CI.
+
+`terraform plan` normally refreshes remote object information as part of planning. `-refresh=false` changes that behaviour and can hide drift; it is not a routine speed optimization. `-target` is an exceptional recovery or troubleshooting tool, not a standard deployment strategy, because it can leave the configuration only partially reconciled.
+
+## Initialization and upgrades
+
+Use ordinary `terraform init` for normal initialization. Use `terraform init -upgrade` when intentionally reconsidering provider and module selections within declared constraints. Review the lock-file changes, provider changelogs and plan impact before merging.
+
+Backend configuration changes require care. `terraform init -reconfigure` tells Terraform to disregard previously recorded backend configuration and initialize with the current configuration. `terraform init -migrate-state` attempts to migrate state to a newly configured backend. These commands are not interchangeable. Confirm the source and destination, access controls, locking and backup/recovery process before migration.
+
+Never run backend migration commands as an unexplained CI retry. A wrong backend target can strand or split state ownership.
+
+## CI workflow and supply-chain controls
+
+A robust pipeline should:
+- install a controlled Terraform CLI version;
+- run formatting and validation;
+- initialize using the committed lock file;
+- avoid `-upgrade` in ordinary validation runs;
+- produce a plan using workload identity and least-privilege permissions;
+- protect plan artifacts and redact logs;
+- require appropriate review before production apply;
+- apply the reviewed saved plan where the workflow supports it;
+- retain enough metadata to identify commit, Terraform version, provider selections and target environment.
+
+Provider packages are executable dependencies. Treat their source and checksums as supply-chain inputs. Use trusted registries or approved mirrors, review provider upgrades and restrict who can modify the lock file and pipeline.
+
+## Common failure modes
+
+- **Provider constraint conflict:** inspect all root and module constraints; do not widen constraints blindly.
+- **Missing checksum for CI platform:** use `terraform providers lock` for the required platform and review the lock-file update.
+- **Registry or network failure:** distinguish provider installation from backend initialization and cloud API errors.
+- **Unexpected provider upgrade:** inspect the lock-file diff and the exact init flags used.
+- **Wrong subscription:** verify identity and subscription context before planning or applying.
+- **Backend mismatch:** stop. Confirm state location and ownership before reinitializing.
+- **Plan differs across machines:** compare Terraform CLI version, lock file, module revisions, variables, workspace/backend and remote state.
+
+## Adversarial review
+
+Challenge a pipeline that runs `terraform init -upgrade` on every build and applies immediately after plan generation.
+
+Ask:
+1. Can two runs select different provider versions?
+2. Who reviews provider schema and behaviour changes?
+3. Is the lock file committed and checked?
+4. Does the plan artifact correspond to the exact commit and environment?
+5. Can a developer accidentally target the production subscription?
+6. Are backend migration and state recovery separate, controlled workflows?
+7. Are provider binaries and plan artifacts treated as supply-chain and sensitive assets?
+
+A green validation job is not evidence that production authorization, remote APIs, quota, policy or runtime health will succeed.
+
+## Practical lab: make provider selection reproducible
+
+In a disposable root configuration:
+
+1. Declare a Terraform CLI compatibility range and a provider source/version constraint.
+2. Run `terraform init` and inspect the generated lock file.
+3. Run initialization again without changing constraints; confirm the selected provider remains locked.
+4. Run `terraform providers` and explain the dependency tree.
+5. Use `terraform providers lock` for another target platform and inspect the checksum changes.
+6. Change a provider constraint so the current lock selection is no longer acceptable. Run ordinary init and observe the diagnostic; then deliberately run `terraform init -upgrade` and review the new selection.
+7. Compare `terraform validate` with a real plan. List the classes of failure that validation cannot detect.
+8. Create a two-provider-alias fixture with explicit subscription inputs. Verify the module provider mapping without applying to production.
+9. Document a safe backend migration checklist. Do not execute migration against shared or production state.
+
+Record Terraform CLI version, provider source and selected version, lock-file hash, target platform and the exact commands used. Do not claim reproducibility without retaining this evidence.
+
+## Key takeaways
+
+- Terraform CLI and provider versions are independent dependencies.
+- Constraints define acceptable versions; the lock file records selected provider packages and checksums.
+- Commit lock files for root configurations and update them deliberately.
+- Provider aliases make account and subscription boundaries explicit.
+- Initialization, validation, planning and applying have different responsibilities.
+- Backend reconfiguration and state migration are high-risk operations, not interchangeable retries.
+- CI must protect credentials, plans, state and provider supply-chain inputs.
