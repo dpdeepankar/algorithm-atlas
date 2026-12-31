@@ -531,6 +531,34 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/advanced-types-collection-expressions.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-dynamic-blocks-nested-configuration",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-02",
+      "moduleId": "terraform-module-02",
+      "slug": "dynamic-blocks-nested-configuration",
+      "title": "Dynamic Blocks and Data-Driven Nested Configuration",
+      "summary": "Understand how dynamic blocks generate provider-schema-defined nested blocks, design typed repeatable-block contracts and evaluate plan-time constraints, security implications and abstraction trade-offs.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 90,
+      "conceptIds": [
+        "dynamic-blocks",
+        "nested-blocks",
+        "provider-schema",
+        "dynamic-iterator",
+        "dynamic-labels",
+        "plan-time-known-values",
+        "nested-configuration",
+        "azure-nsg"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-advanced-types-collection-expressions",
+        "terraform-lesson-dependencies-lifecycle-replacement"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/dynamic-blocks-nested-configuration.mdx",
+      "status": "published"
     }
   ]
 }
