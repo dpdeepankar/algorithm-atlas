@@ -1,0 +1,184 @@
+# Terraform Variables, Locals and Outputs: Designing Configuration Contracts
+
+## Why configuration contracts matter
+
+A Terraform module is an interface between the caller and the infrastructure implementation. Input variables are the parameters a caller is allowed to control. Locals are internal derived values. Outputs are the values a module deliberately makes available to its caller.
+
+Treat these as an API, not as convenient syntax. A weak input contract accepts ambiguous values and fails deep inside a provider operation. A weak output contract leaks implementation details or exposes values callers should not depend on. A good contract makes invalid configurations difficult to express and makes module behaviour predictable.
+
+## Input variables: define the boundary
+
+A variable declaration describes a named input, its type, optional default, description, sensitivity and validation rules.
+
+```hcl
+variable "environment" {
+  description = "Deployment environment."
+  type        = string
+
+  validation {
+    condition     = contains(["dev", "uat", "prod"], var.environment)
+    error_message = "environment must be dev, uat, or prod."
+  }
+}
+
+variable "location" {
+  description = "Azure region for regional resources."
+  type        = string
+  default     = "centralindia"
+}
+
+variable "tags" {
+  description = "Tags applied to resources."
+  type        = map(string)
+  default     = {}
+}
+```
+
+The type constraint is executable documentation. It tells Terraform what shape is accepted and enables earlier diagnostics. Prefer the narrowest type that represents the real contract. A `map(string)` is appropriate for arbitrary string-valued tags; an object is better when keys have distinct meanings and constraints.
+
+For structured platform inputs, use an object:
+
+```hcl
+variable "workload" {
+  description = "Workload identity and sizing contract."
+  type = object({
+    name          = string
+    cpu           = number
+    memory        = string
+    min_replicas  = optional(number, 1)
+    max_replicas  = optional(number, 3)
+  })
+
+  validation {
+    condition = (
+      var.workload.cpu > 0 &&
+      var.workload.min_replicas >= 0 &&
+      var.workload.max_replicas >= var.workload.min_replicas
+    )
+    error_message = "CPU must be positive and replica bounds must be valid."
+  }
+}
+```
+
+Optional object attributes can provide defaults at the type boundary. This is often clearer than scattering null checks through resource arguments. Be explicit about compatibility: changing a required attribute, its type or its meaning can break callers even when the HCL still parses.
+
+## Defaults, null and required values
+
+A variable without a default is required. A variable with a default can be omitted by the caller. Use defaults only when the default is safe and has a clear meaning. Do not default security-sensitive choices, production identity, subscription identifiers or destructive behaviour merely to reduce caller effort.
+
+A value of `null` generally represents omission or absence, but the effect depends on the receiving argument and provider schema. Do not assume null always means “use the provider default” or “do nothing.” Verify the plan and provider documentation.
+
+Input precedence is deterministic, but operationally it can become confusing when values are spread across CLI flags, variable files, environment variables and defaults. Standardize the source of truth in CI and avoid silently overriding production inputs from multiple places.
+
+## Locals: name derived decisions
+
+Locals give names to expressions inside a module. They do not create independently configurable inputs.
+
+```hcl
+locals {
+  name_prefix = "${var.workload.name}-${var.environment}"
+  common_tags = merge(var.tags, {
+    environment = var.environment
+    managed_by  = "terraform"
+  })
+}
+```
+
+Use locals to express a meaningful derivation once, reduce repetition and make intent visible. Avoid creating a local for every trivial expression. Excessive indirection makes reviewers jump between names without improving clarity.
+
+Be careful with `merge`: later maps override earlier keys. In the example, the module enforces its environment and managed_by tags even if the caller supplies conflicting values. That is a policy decision, not a neutral implementation detail. Document it and test it.
+
+Locals are evaluated as part of configuration evaluation. They are not runtime variables and do not create a separate deployment step. A local can still contain an unknown value during planning if it depends on an attribute that is not known until apply.
+
+## Outputs: publish deliberate information
+
+Outputs expose selected values from a module. They can be consumed by a parent module, shown after apply, or made available through remote state to another configuration.
+
+```hcl
+output "resource_group_id" {
+  description = "ID of the resource group managed by this module."
+  value       = azurerm_resource_group.platform.id
+}
+
+output "workload_name" {
+  description = "Normalized workload name used by this module."
+  value       = local.name_prefix
+}
+```
+
+Output values are part of a module's public contract. Prefer stable, useful identifiers over a dump of every resource attribute. Returning a whole resource object couples callers to provider-specific implementation details and makes refactoring harder.
+
+Outputs can be marked `sensitive = true` to suppress ordinary display in CLI output. This is a presentation and propagation signal, not encryption or access control. Sensitive values can still be stored in state. Protect state and avoid outputting secrets unless there is a compelling, reviewed requirement. A secret output does not make an insecure state backend safe.
+
+## Compose contracts across module boundaries
+
+A root module should translate environment-specific configuration into explicit module inputs. A child module should own its implementation details and expose only what its callers need.
+
+```hcl
+module "platform_resource_group" {
+  source      = "../../modules/resource-group"
+  environment = var.environment
+  location    = var.location
+  tags        = var.tags
+}
+
+output "platform_resource_group_id" {
+  value       = module.platform_resource_group.resource_group_id
+  description = "Resource group ID for approved downstream composition."
+}
+```
+
+Avoid passing dozens of unrelated values through every module. That is usually a sign that module boundaries are wrong or that a module is doing too much. Equally, avoid a generic object with dozens of loosely defined optional attributes that turns the contract into an unvalidated bag of settings.
+
+For versioned modules, treat changes to variable names, types, defaults, validation semantics and outputs as API changes. Document compatibility expectations, test representative callers and use a deliberate deprecation path.
+
+## Validation strategy
+
+Validate at the earliest boundary that has enough information:
+
+- Variable validation checks caller-provided input shape and simple invariants.
+- Preconditions and postconditions express assumptions about resources and results.
+- Provider validation enforces provider-specific constraints.
+- Policy-as-code checks organisation-wide rules that should not be left to individual modules.
+
+Do not duplicate complex business logic in multiple validation blocks. A rule repeated in five modules will eventually diverge. Put shared policy in a deliberate common layer and test both accepted and rejected cases.
+
+## Adversarial review
+
+Before publishing a module contract, ask:
+
+1. Can a caller provide an unsupported environment or invalid replica range?
+2. Are defaults safe for production, or do they hide important decisions?
+3. Does null have a documented meaning for each optional input?
+4. Can caller tags override mandatory governance tags?
+5. Do outputs expose secrets or provider-specific details unnecessarily?
+6. Will a type or output change break existing callers?
+7. Are validation rules duplicated or enforced at the wrong layer?
+
+Reject a contract whose correctness depends on tribal knowledge or a README that contradicts the actual type constraints.
+
+## Practical lab: build and test a module contract
+
+Create a small reusable resource-group module with typed inputs for environment, location and tags. Add a workload object with CPU and replica bounds. Derive a normalized name and governance tags with locals. Export the resource group ID and normalized name.
+
+Tasks:
+
+1. Run `terraform fmt -check -recursive`, `terraform init` and `terraform validate`.
+2. Test valid inputs and at least four invalid cases: unsupported environment, non-positive CPU, negative minimum replicas and maximum below minimum.
+3. Supply a caller tag that conflicts with the enforced environment tag. Confirm and document which value wins.
+4. Compare a required input with an optional input default. Explain why the default is safe or unsafe.
+5. Add a sensitive output in a disposable fixture and inspect CLI display and state handling. Do not put real secrets in the lab.
+6. Change an output name in a caller fixture and identify the compatibility impact.
+7. Record the module's public inputs and outputs as a contract table.
+
+Do not apply against production. Use a disposable subscription or provider-free validation fixtures, and destroy only resources created by the lab after checking the target and state.
+
+## Key takeaways
+
+- Variables define caller-controlled inputs; locals name internal derivations; outputs publish selected results.
+- Type constraints and validation make invalid configurations fail earlier.
+- Defaults should encode safe, intentional behaviour, not hide production decisions.
+- Null and unknown values have different evaluation implications; inspect plans rather than guessing.
+- Locals improve meaning when they reduce repetition, but excessive indirection hurts readability.
+- Outputs are API surface. Sensitive marking does not encrypt state or grant access control.
+- Module contract changes need compatibility and migration reasoning.
