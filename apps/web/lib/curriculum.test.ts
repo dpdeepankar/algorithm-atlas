@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(7);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(8);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-iac-first-principles")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-iac-first-principles")).toBe(
       "/learn/terraform-mastery/foundations/infrastructure-as-code-first-principles",
@@ -334,6 +334,10 @@ describe("Terraform Mastery curriculum", () => {
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-state-fundamentals-resource-addressing")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-state-fundamentals-resource-addressing")).toBe(
       "/learn/terraform-mastery/foundations/state-fundamentals-resource-addressing",
+    );
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-dependencies-lifecycle-replacement")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-dependencies-lifecycle-replacement")).toBe(
+      "/learn/terraform-mastery/foundations/dependencies-lifecycle-replacement",
     );
     expect(getCurriculumRegistry("terraform-mastery")).toBe(terraformMasteryRegistry);
   });

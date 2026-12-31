@@ -1,0 +1,164 @@
+# Terraform Dependencies, Lifecycle Rules and Resource Replacement
+
+## The dependency graph is Terraform's execution model
+
+Terraform does not execute resource blocks from top to bottom. It builds a directed graph from references, explicit dependencies, provider relationships and lifecycle constraints. The graph determines which operations can run, which must wait, and where parallelism is safe.
+
+A reference such as `subnet_id = azurerm_subnet.app.id` creates an implicit dependency. Terraform can infer that the subnet must exist before the resource consuming its ID is created. This is better than manually reproducing the same relationship with `depends_on`, because the reference communicates both ordering and the value being consumed.
+
+Use `depends_on` only when a real dependency exists but cannot be expressed through an argument reference. For example, a workload may depend on a role assignment being established even though no resource argument consumes an attribute from that role assignment.
+
+```hcl
+resource "terraform_data" "permission_setup" {
+  input = "permission contract"
+}
+
+resource "terraform_data" "workload" {
+  input = "workload configuration"
+
+  depends_on = [terraform_data.permission_setup]
+}
+```
+
+An explicit dependency is a broad ordering statement. It can make plans more conservative and introduce unnecessary graph serialization. Do not add `depends_on` everywhere as a superstition. If the dependency is already visible through an expression, repeating it adds noise.
+
+## Graph direction and parallelism
+
+If resource B consumes an attribute from resource A, the graph contains an ordering relationship from A to B for the relevant operation. Independent vertices can often execute concurrently, subject to provider behaviour, Terraform's parallelism setting and service-side limits.
+
+A dependency graph is not a guarantee of transactional deployment. If one operation fails after earlier operations succeeded, Terraform may have completed some changes and not others. State is updated as operations complete, and recovery must start from the resulting state and remote reality, not from an assumption that the whole apply rolled back.
+
+Cycles are invalid because Terraform cannot find an execution order that satisfies every dependency. Common causes include mutually referencing outputs, module-level depends_on added in both directions, or resources whose arguments create a circular chain. Break the cycle by redesigning ownership and interfaces, not by hiding it.
+
+## Resource lifecycle: desired state is not always an in-place update
+
+A provider schema determines whether changing an argument can be updated in place or requires replacement. Terraform Core plans according to provider-proposed change semantics. The HCL author cannot assume every changed argument is a simple update.
+
+A plan may show:
+
+- **Create:** no existing managed object is bound to the address.
+- **Update in place:** the provider supports modifying the object without replacement.
+- **Destroy and create:** the provider requires replacement.
+- **Create then destroy:** replacement ordering is adjusted to reduce downtime where supported.
+- **Destroy:** the object is no longer desired or is explicitly removed.
+
+Always inspect the plan's action and replacement details. A plus/minus symbol or a replacement marker is not decorative punctuation. It can represent downtime, data loss, DNS changes, identity changes or a new endpoint.
+
+## Lifecycle meta-arguments
+
+### create_before_destroy
+
+`create_before_destroy = true` asks Terraform to create the replacement before destroying the old object when the graph and provider permit it.
+
+This can reduce downtime, but it is not universally safe. It requires that old and new objects can coexist. A globally unique name, fixed IP, singleton cloud resource or quota limit may make parallel existence impossible. Dependencies can also propagate lifecycle ordering. Verify provider behaviour and actual service constraints before using it.
+
+### prevent_destroy
+
+`prevent_destroy = true` rejects a plan that would destroy the resource while the lifecycle rule remains in configuration. It is a guardrail, not a backup, authorization boundary or recovery mechanism.
+
+It does not protect a resource if the resource block and its lifecycle rule are removed from configuration together. It also does not prevent out-of-band deletion in the cloud. Combine it with access controls, policy, backups and reviewed change workflows.
+
+### ignore_changes
+
+`ignore_changes` tells Terraform to ignore selected attribute differences during update planning. It is appropriate only when another controller intentionally owns those attributes and the boundary is documented.
+
+Ignoring a field can hide meaningful drift and make the declared configuration misleading. Do not use `ignore_changes = all` to silence noisy plans. Be precise about the attribute, owner, reason and reconciliation process.
+
+### replace_triggered_by
+
+`replace_triggered_by` causes a resource to be replaced when a referenced managed resource or one of its instances changes. It is useful when a change in one resource means another resource must be recreated, even if the second resource's own arguments are unchanged.
+
+It accepts resource references rather than arbitrary plain values. When a plain input value must trigger replacement, use a `terraform_data` resource to turn that value into a managed lifecycle signal.
+
+### preconditions and postconditions
+
+Preconditions assert assumptions before an operation or data evaluation proceeds. Postconditions assert guarantees after a resource or data source is evaluated. They help fail early when an invariant is violated.
+
+Use validations to express real contracts, such as an allowed CIDR range or required output property. Avoid assertions that merely restate Terraform's type checking or depend on values that are not yet known at the relevant evaluation stage.
+
+## A practical lifecycle example
+
+```hcl
+variable "release_generation" {
+  type    = number
+  default = 1
+}
+
+resource "terraform_data" "release_marker" {
+  triggers_replace = var.release_generation
+}
+
+resource "terraform_data" "workload" {
+  input = "stable workload configuration"
+
+  lifecycle {
+    create_before_destroy = true
+    replace_triggered_by  = [terraform_data.release_marker]
+  }
+}
+```
+
+Changing `release_generation` replaces the marker. That change triggers replacement of the workload. The fixture lets you observe the plan without provisioning a cloud service.
+
+The example is intentionally small. In a real platform, create-before-destroy may fail because of name uniqueness, capacity, quota or provider API constraints. A successful Terraform plan also does not prove the replacement is operationally safe.
+
+## Explicit replacement and recovery tools
+
+Use `terraform plan -replace=ADDRESS` to request replacement of a specific resource instance in a plan. Review the resulting plan and apply it through the normal controlled workflow.
+
+The older `terraform taint` command is deprecated in favour of `-replace`. Avoid routine targeting with `-target`: it can produce a partial graph operation and leave the overall configuration unreconciled. It is an exceptional recovery tool, not a normal deployment pattern.
+
+If an apply fails partway through, inspect state, the provider error and the remote object before retrying. Do not assume that Terraform rolled back successful operations. Re-run a normal plan after understanding the partial result.
+
+## Dependency and lifecycle design rules
+
+1. Prefer implicit dependencies through real data references.
+2. Use explicit `depends_on` only for hidden behavioural dependencies.
+3. Keep dependencies narrow; broad module-level dependencies can serialize unrelated work.
+4. Understand provider replacement semantics for every critical resource.
+5. Use create-before-destroy only when coexistence is possible and tested.
+6. Treat prevent-destroy as a safety check, not an access-control system.
+7. Keep ignore_changes narrow and document the external owner.
+8. Use replace_triggered_by only when replacement is a real invariant.
+9. Use preconditions and postconditions for meaningful operational contracts.
+10. Inspect every destructive or replacement action in a saved plan.
+
+## Failure modes and adversarial review
+
+- **Dependency cycle:** redesign the module contract or split responsibilities. Do not add more depends_on.
+- **Unnecessary graph serialization:** remove redundant dependencies and measure plan/apply impact.
+- **Create-before-destroy collision:** check uniqueness, quotas, IPs, names and provider support.
+- **Ignored drift:** identify the external controller and define how its changes are audited.
+- **Prevent-destroy false confidence:** remember that deleting the block removes the guardrail.
+- **Partial apply:** reconcile state and remote reality before retrying.
+- **Replacement causes downtime:** inspect service-specific cutover, health checks, data migration and rollback.
+- **Forced replacement:** use -replace with an exact address and review the plan.
+
+Ask the uncomfortable questions: Can old and new instances coexist? What is the maximum temporary capacity? Who owns the ignored field? Is a dependency real or just a workaround for poor module boundaries? What happens when the provider returns an error after creating the remote object but before Terraform records the result?
+
+## Practical lab: dependency ordering and replacement
+
+The companion fixture in `practicals/dependencies-lifecycle/` uses the built-in `terraform_data` resource and makes no cloud API calls.
+
+1. Initialize and validate the fixture.
+2. Create a saved plan and inspect the graph with `terraform graph`.
+3. Apply the initial configuration and inspect the state addresses.
+4. Change `release_generation` and inspect the replacement plan. Identify which resource triggers the workload replacement.
+5. Apply the saved plan, then inspect state again.
+6. Add a second resource that references an output from the first. Compare the implicit dependency graph with an explicit depends_on version.
+7. Add a deliberately redundant depends_on and explain why it provides no extra correctness.
+8. Experiment with a lifecycle precondition that rejects an invalid input.
+9. Review the documented create-before-destroy, prevent_destroy and ignore_changes examples. Explain why each can be harmful when applied without an ownership or coexistence model.
+10. Destroy only the disposable local fixture.
+
+Record the plan actions, graph edges and exact reason for each replacement. Do not infer production safety from this local simulation.
+
+## Key takeaways
+
+- Terraform uses a dependency graph, not source-file order.
+- References create implicit dependencies; depends_on is for hidden dependencies.
+- Providers determine whether changes are in-place or replacement operations.
+- Lifecycle rules alter planning and ordering but cannot override cloud constraints.
+- ignore_changes can hide drift; prevent_destroy is not a security boundary.
+- Partial apply is not a transaction rollback.
+- Every replacement deserves a service-level impact and recovery review.
