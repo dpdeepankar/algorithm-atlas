@@ -1,0 +1,214 @@
+# Terraform CLI, Core, Providers and Cloud APIs
+
+## The architecture question
+
+When you run `terraform plan`, which component parses HCL, decides what must change, understands the Azure resource schema, authenticates to Azure, and sends the API request?
+
+Treating Terraform as one executable hides the boundaries that matter when plans are slow, providers crash, authentication fails, or a cloud API rejects a change. The useful model is a chain of cooperating components:
+
+1. **Terraform CLI** is the user-facing command interface. It loads the working directory, selects the operation, handles flags and orchestrates the local Terraform process.
+2. **Terraform Core** evaluates configuration, coordinates state and planning, constructs and walks the dependency graph, and manages the apply lifecycle.
+3. **Provider plugins** implement provider-specific schemas and resource/data-source behaviour. They translate Terraform's abstract operations into platform-specific API interactions.
+4. **Cloud APIs** are the remote control planes that validate and execute requests against actual infrastructure.
+
+The provider is not Terraform Core, and the provider is not the cloud API. Those distinctions are not pedantry. They define where a failure originates and which team can fix it.
+
+## The request path
+
+A simplified plan/apply path looks like this:
+
+```text
+terraform CLI command
+        |
+        v
+Terraform Core
+  - load configuration
+  - evaluate expressions
+  - read state
+  - build dependency graph
+  - create plan
+        |
+        v
+Provider plugin process
+  - expose resource/data-source schemas
+  - validate and plan resource changes
+  - read or write remote objects
+        |
+        v
+Cloud API
+  - authenticate and authorize
+  - validate request
+  - enforce quota and policy
+  - persist remote change
+```
+
+This is a conceptual boundary diagram, not a claim that every operation is one synchronous request. Providers can make multiple API calls, poll long-running operations, retry transient failures, and perform read-after-write operations. Core can invoke multiple graph nodes concurrently when dependencies allow.
+
+## Terraform CLI is the interface, not the engine
+
+The CLI exposes commands such as:
+
+| Command | Primary responsibility |
+|---|---|
+| `terraform init` | Initialise the working directory, install required providers and configure the backend |
+| `terraform fmt` | Format configuration files |
+| `terraform validate` | Validate configuration structure and internal consistency |
+| `terraform plan` | Ask Core to calculate proposed changes |
+| `terraform apply` | Execute a plan through Core and providers |
+| `terraform providers` | Show provider requirements in the configuration and state |
+| `terraform version` | Report Terraform and installed provider versions |
+
+Do not confuse a CLI command with a single internal operation. For example, `terraform init` can involve backend initialisation, module installation, provider discovery, provider package download, checksum verification and lock-file updates. A slow init is not automatically a slow cloud API problem.
+
+## Terraform Core owns orchestration
+
+Core is responsible for the Terraform execution model. It loads and evaluates configuration, coordinates state, calculates plans, builds dependency relationships and orchestrates operations.
+
+Core does not contain the complete implementation for every Azure, AWS or Kubernetes resource. That would make Core enormous and tightly coupled to every platform API. Instead, Core communicates with providers through a defined plugin interface.
+
+A useful analogy: Core is the workflow engine and the provider is a specialist adapter. The workflow engine knows that a resource must be created or read; the adapter knows how to express that operation to the target platform.
+
+The analogy has limits. Providers are executable plugins with schemas, lifecycle methods and protocol interactions, not merely a thin HTTP wrapper.
+
+## Providers define resource behaviour
+
+A provider supplies schemas for resources and data sources. A resource schema describes the configuration and attributes Terraform can work with. The provider implementation defines how those operations are planned, read, created, updated and deleted, subject to the provider framework and protocol version in use.
+
+For example:
+
+```hcl
+terraform {
+  required_version = ">= 1.6.0, < 2.0.0"
+
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 4.0"
+    }
+  }
+}
+
+provider "azurerm" {
+  features {}
+  subscription_id = var.subscription_id
+}
+```
+
+The `terraform` block declares Terraform and provider requirements. The `provider` block configures an instance of the provider. These are different concerns: a version constraint selects compatible provider releases, while provider configuration supplies runtime settings such as subscription context and feature behaviour.
+
+The version constraint above is illustrative, not a recommendation to upgrade a production estate blindly. A real repository should select a tested version range, commit `.terraform.lock.hcl`, review provider changelogs and test upgrades against representative state.
+
+## Provider installation and the dependency lock file
+
+During initialisation, Terraform resolves provider requirements and installs the selected provider packages. The dependency lock file records selected provider versions and package checksums for reproducible installation.
+
+Important distinctions:
+
+- `required_providers` declares source addresses and acceptable version constraints.
+- `.terraform.lock.hcl` records the selected provider versions and checksums.
+- The `.terraform` directory contains local working-directory data, including installed provider packages.
+- The remote backend stores Terraform state; it is not the provider installation cache.
+
+Commit the lock file for root modules so CI and developer environments use reviewed provider selections. Do not hand-edit checksums to silence an installation error.
+
+## Provider aliases are multiple configured instances
+
+A provider source can have multiple configured instances. This is useful when one root module deliberately manages resources in more than one subscription, region or account.
+
+```hcl
+provider "azurerm" {
+  alias           = "dev"
+  features        {}
+  subscription_id = var.dev_subscription_id
+}
+
+provider "azurerm" {
+  alias           = "prod"
+  features        {}
+  subscription_id = var.prod_subscription_id
+}
+
+resource "azurerm_resource_group" "dev" {
+  provider = azurerm.dev
+  name     = "rg-platform-dev"
+  location = "eastus"
+}
+
+resource "azurerm_resource_group" "prod" {
+  provider = azurerm.prod
+  name     = "rg-platform-prod"
+  location = "eastus"
+}
+```
+
+An alias selects a configured provider instance. It does not create an environment boundary, isolate state, or provide a security boundary by itself. Both subscriptions are still managed by the same root configuration and state unless the architecture separates them.
+
+For production systems, separate root modules and state files are often preferable when environments need independent ownership, permissions, deployment cadence or blast radius. Provider aliases solve provider-context selection, not the larger environment-isolation problem.
+
+## Where failures occur
+
+| Symptom | Likely boundary to investigate | First evidence |
+|---|---|---|
+| HCL syntax or type error | Configuration loading/evaluation in Core | Validate output and source location |
+| Provider version cannot be selected | Provider requirement resolution | Constraints and lock file |
+| Provider executable fails to start | Plugin installation/runtime | Init output, executable and platform compatibility |
+| Authentication rejected | Provider credentials or identity configuration | Identity context and authentication diagnostics |
+| Authorization denied | Cloud API access control | Principal, role assignment and scope |
+| API throttling or timeout | Provider/API interaction | Provider logs, request IDs, retry and latency data |
+| Dependency waits unexpectedly | Core graph and explicit/implicit dependencies | Plan graph and configuration references |
+| Apply partially succeeds | Provider operations and remote platform | Apply output, state, remote resource inventory |
+
+The table is a diagnostic starting point, not proof. A timeout can originate in network connectivity, provider retry behaviour, API latency or a downstream service. Collect evidence before assigning blame.
+
+## Performance implications
+
+The architecture boundaries also give you a useful performance model:
+
+```
+Total observed pipeline time
+= local setup and provider installation
++ Core evaluation and graph work
++ provider execution and API interaction
++ backend/state operations
++ CI orchestration and queue overhead
+```
+
+This is a diagnostic decomposition, not a precise additive timing equation. Some work overlaps, and provider operations can run concurrently.
+
+Measure phases separately. Capture command duration, provider version, Terraform version, state size, resource count, API throttling, CI queue time and concurrency. Compare equivalent plans against equivalent infrastructure. Never claim that increasing `-parallelism` improves performance without checking API throttling, dependency constraints and failure rates.
+
+## Practical investigation
+
+In a disposable repository, run:
+
+```bash
+terraform version
+terraform providers
+terraform init
+terraform validate
+terraform plan
+```
+
+Then answer:
+
+1. Which Terraform version and provider versions were selected?
+2. Which file records the provider checksums?
+3. Which component evaluates HCL and constructs the dependency graph?
+4. Which component knows the Azure resource schema?
+5. Which component actually communicates with the Azure control plane?
+6. If authentication succeeds but Azure returns an authorization error, which boundary should you inspect first?
+7. If init is slow but plan is fast, what evidence would distinguish provider download time from backend initialisation time?
+
+## Adversarial review
+
+Consider a team that says: “Terraform is slow, so we should increase parallelism to 50 and upgrade every provider to the latest version.”
+
+Reject or defend that proposal using evidence. At minimum, identify the phase that is slow, establish a baseline, inspect throttling and dependency graph constraints, pin the provider version under test, and define rollback criteria. Changing two major variables at once destroys the ability to attribute the result.
+
+## Key takeaways
+
+- CLI, Core, provider plugins and cloud APIs have distinct responsibilities.
+- Core orchestrates Terraform; providers implement platform-specific resource behaviour.
+- Provider version constraints and the dependency lock file solve different problems.
+- Provider aliases select configured instances but do not isolate state or create security boundaries.
+- Diagnose failures and performance at the boundary where evidence places them, not at the component with the most familiar name.
