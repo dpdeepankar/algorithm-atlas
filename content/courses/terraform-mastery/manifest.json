@@ -559,6 +559,35 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/dynamic-blocks-nested-configuration.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-null-unknown-sensitive-ephemeral",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-02",
+      "moduleId": "terraform-module-02",
+      "slug": "null-unknown-sensitive-ephemeral",
+      "title": "Null, Unknown and Sensitive Values: Safe Runtime Data Flow",
+      "summary": "Distinguish absence, plan-time unknowns, redaction and non-persistence; design safe secret flows with ephemeral values and provider-supported write-only arguments.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 100,
+      "conceptIds": [
+        "null-values",
+        "unknown-values",
+        "plan-time-knownness",
+        "sensitive-values",
+        "ephemeral-values",
+        "write-only-arguments",
+        "secret-lifecycle",
+        "secret-rotation"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-advanced-types-collection-expressions",
+        "terraform-lesson-dynamic-blocks-nested-configuration",
+        "terraform-lesson-state-fundamentals-resource-addressing"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/null-unknown-sensitive-ephemeral.mdx",
+      "status": "published"
     }
   ]
 }
