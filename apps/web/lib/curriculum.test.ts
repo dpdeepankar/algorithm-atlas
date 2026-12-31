@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(5);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(6);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-iac-first-principles")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-iac-first-principles")).toBe(
       "/learn/terraform-mastery/foundations/infrastructure-as-code-first-principles",
@@ -326,6 +326,10 @@ describe("Terraform Mastery curriculum", () => {
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-variables-locals-outputs-contracts")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-variables-locals-outputs-contracts")).toBe(
       "/learn/terraform-mastery/foundations/variables-locals-outputs-contracts",
+    );
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-providers-versions-cli-lockfile")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-providers-versions-cli-lockfile")).toBe(
+      "/learn/terraform-mastery/foundations/providers-versions-cli-lockfile",
     );
     expect(getCurriculumRegistry("terraform-mastery")).toBe(terraformMasteryRegistry);
   });
