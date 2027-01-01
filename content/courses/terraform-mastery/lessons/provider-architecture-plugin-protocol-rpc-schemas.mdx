@@ -1,0 +1,125 @@
+# Terraform Provider Architecture: Plugin Protocol, RPC and Schemas
+
+## Why a provider is a boundary, not a bag of CRUD functions
+
+Terraform Core understands configuration, dependency graphs, planning, state and execution. It cannot contain bespoke knowledge of every cloud, SaaS product or internal platform. A provider is the adapter that translates Terraform's typed resource operations into a service's API and translates remote observations back into Terraform values.
+
+This boundary is deliberate. Core and provider are separate processes connected through a versioned plugin protocol. Core is the client; a provider plugin is a server. The protocol uses gRPC and Protocol Buffers. The provider is not simply a Go package imported into the Terraform executable, and a resource schema is not merely documentation. It is part of the contract Core uses to validate, plan and exchange typed values.
+
+## What you will learn
+
+- Separate Terraform Core responsibilities from provider responsibilities.
+- Trace discovery, process startup, handshake and protocol negotiation at a conceptual level.
+- Explain how schemas describe provider configuration, resources and data sources.
+- Relate Terraform commands to important provider RPCs and framework methods.
+- Design diagnostics, authentication and resource boundaries safely.
+- Choose between the Plugin Framework, SDKv2 and lower-level protocol work.
+- Test provider behaviour without confusing unit tests with real API acceptance evidence.
+
+## First principles: the plugin process model
+
+A Terraform run begins in the CLI/Core process. Core discovers the selected provider package using its source address, version constraints and dependency lock information. The installed executable is started as a child process. Terraform and the provider establish a local RPC connection after the provider's startup handshake. Core then invokes protocol methods to obtain schemas, validate configuration, configure the provider and operate resources.
+
+The process boundary provides independent release and dependency lifecycles. It also means failures can occur at several layers: executable discovery, checksum or signature verification, process startup, protocol compatibility, RPC transport, provider logic, authentication, network transport and the remote service. A generic message such as "provider failed" is not a root cause. Classify the layer before changing configuration.
+
+The wire protocol is versioned. Protocol major versions define compatibility boundaries; additive minor protocol evolution can add capabilities while retaining compatibility according to the protocol's rules. Protocol v6 supports nested attributes and is commonly the preferred target for new framework-based providers. Do not infer that every installed provider speaks the newest protocol: Core negotiates compatibility with the provider it launches. Pin and test the actual Terraform and provider versions used in production.
+
+## Core and provider responsibilities
+
+Core owns configuration loading and evaluation, graph construction, planning orchestration, state management, command lifecycle and plugin RPC coordination. The provider owns service-specific configuration, authentication/client construction, resource and data-source definitions, service API calls, conversion between API models and Terraform values, and provider-specific diagnostics.
+
+A provider should usually focus on one API or coherent problem domain. A resource should normally represent one remote API object with a stable identity and understandable lifecycle. If a proposed Terraform resource creates five unrelated remote objects through several APIs, the abstraction hides ownership and partial-failure behaviour. Prefer composition through modules unless the underlying service itself exposes one aggregate object with a coherent lifecycle.
+
+## Schema is executable contract
+
+Provider schema describes the shape and constraints of provider configuration. Resource schemas describe configurable, computed and sensitive attributes, nested structures, descriptions, validators and other behaviour. Data-source schemas describe inputs and returned values. Schema information is exchanged with Core through the GetProviderSchema RPC and is used during validation, planning and apply.
+
+An attribute's flags are semantic, not cosmetic. Required means the practitioner must configure it. Optional permits configuration but does not itself mean the provider can always infer a safe value. Computed means the provider supplies the value. Optional plus Computed can express a provider default or service-selected value, but it needs precise planning semantics. Sensitive affects display redaction; it is not encryption, access control or proof that the value is absent from state. Where supported, ephemeral and write-only mechanisms address different persistence concerns and must be selected based on the exact Terraform/provider capability.
+
+Nested object shape is also part of compatibility. Changing a field from a scalar to a nested object, changing requiredness, or changing a value's meaning can break configurations and state upgrades. Descriptions should explain operational meaning and units. Validators should reject invalid input early, but must not duplicate remote rules that can change without a provider release unless the local validation is intentionally conservative.
+
+## RPC lifecycle and command mapping
+
+The exact RPC sequence depends on Terraform command, protocol version, framework implementation and resource capabilities. Use this as a conceptual map, not a promise that every command emits only the listed calls.
+
+- `terraform validate` obtains provider schemas and invokes configuration validation RPCs. Framework schema and validator methods supply much of this behaviour.
+- `terraform plan` can configure the provider, read existing resources and data sources, validate planned values, run plan modifiers and invoke resource planning logic. Provider planning can preserve, refine or mark values unknown according to the schema and lifecycle.
+- `terraform apply` uses resource change operations, including create, update and delete implementations through the protocol's apply/change RPC path. Read operations may also be required to refresh or reconcile state.
+- `terraform providers schema -json` exposes a machine-readable view of installed provider schemas. It is useful for inspection and tooling, but it is not a substitute for protocol tracing or provider source review.
+
+In the Plugin Framework, provider, resource and data-source interfaces expose methods such as Schema and Configure. Resource implementations may expose Read, Create, Update and Delete, plus optional interfaces for plan modification, import, validation or timeouts. The framework maps these higher-level methods to protocol server methods. When debugging, trace both sides: the RPC name in protocol documentation and the framework method that your provider implements.
+
+## Diagnostics and failure semantics
+
+Return structured diagnostics with a concise summary, actionable detail and appropriate severity. Do not leak access tokens, request headers, raw response bodies containing customer data or secret values into diagnostics. Preserve safe correlation identifiers such as a service request ID when policy permits. Distinguish invalid practitioner configuration, authentication failure, authorization denial, throttling, transient transport failure, remote not-found and provider defects. Retrying a permanent 403 does not make it transient; retrying a create after an ambiguous timeout may duplicate an object unless the API offers idempotency or the provider can reconcile by stable identity.
+
+Do not silently convert every API error into an empty result. For a managed resource, a confirmed remote not-found during Read often has lifecycle meaning and must be handled according to Terraform's resource semantics. A network timeout is not the same as remote not-found. Tests must assert diagnostics and state outcomes, not merely that a method returned.
+
+## Authentication and client construction
+
+Provider Configure is the natural boundary for validating provider-level settings and constructing a reusable API client. Prefer workload identity, managed identity or OIDC federation over long-lived static credentials when the service supports them. Avoid putting credentials in resource attributes or outputs. Environment variables can be a supported credential source, but they do not become safe merely because they are not in HCL; runner environment access and logs remain security boundaries.
+
+Do not create a new HTTP client, transport or SDK session for every resource operation without evidence that this is required. Reuse a concurrency-safe configured client where supported. Ensure request contexts and cancellation propagate. Set timeouts, retry budgets and rate limits deliberately. Provider-level concurrency must account for service quotas and SDK behaviour; Terraform's graph parallelism is not a guarantee that the remote API can accept that many requests.
+
+## Implementation choices and alternatives
+
+For new Go providers, the Terraform Plugin Framework is generally the high-level default because it supplies typed schemas, diagnostics and lifecycle abstractions while implementing the protocol. SDKv2 remains relevant for existing providers and migration work. Lower-level terraform-plugin-go is appropriate when implementing protocol-level functionality or building advanced integrations that genuinely need the lower abstraction. Directly implementing the wire protocol is rarely justified for an ordinary provider because it increases compatibility and maintenance burden.
+
+Use a data source for read-only lookup, not as a disguised imperative operation. Use a resource when Terraform should own the object's lifecycle. Use an external deployment controller or service-native API client when the work is not a durable infrastructure object with a meaningful Terraform lifecycle.
+
+## Testing strategy
+
+Separate evidence by boundary:
+
+1. Unit tests: pure conversion, validation, retry classification and helper logic.
+2. Framework/provider tests: schema, diagnostics, plan modifiers and resource lifecycle behaviour with controlled clients.
+3. Protocol/server tests: startup and protocol-facing behaviour where the implementation requires it.
+4. Acceptance tests: real service interactions in an isolated account/subscription, with explicit cleanup and cost controls.
+5. Compatibility tests: supported Terraform CLI versions, protocol versions, provider upgrades and state upgrade paths.
+
+A mock HTTP server can prove request construction and response handling. It cannot prove a cloud service's eventual consistency, IAM propagation, throttling policy or production latency. Acceptance tests should be opt-in, isolated, auditable and never use production credentials by default. Performance claims require repeated controlled runs, a stated baseline, identical workload and environment, and raw measurements. Do not turn a single local timing into a provider performance claim.
+
+## Production anti-patterns
+
+- Treating Sensitive as encryption or a guarantee that state contains no secret.
+- Returning success after swallowing an API error.
+- Retrying all errors identically, including authorization and validation failures.
+- Building a broad "utility provider" with unrelated APIs and credentials.
+- Modelling multiple unrelated remote objects as one resource.
+- Creating clients per resource operation without measurement.
+- Ignoring context cancellation or leaking goroutines.
+- Making schema changes without compatibility and state-upgrade analysis.
+- Using acceptance-test success as proof of every supported Terraform version.
+- Logging raw request/response payloads that may contain credentials or customer data.
+
+## Worked example 1: trace schema discovery
+
+Run `terraform providers schema -json` against a disposable configuration after `terraform init`. Find the provider block, one resource and one data source. Record which fields are required, optional, computed and sensitive. Then locate those schema declarations in the provider source. Explain which information Core needs before it can validate or plan.
+
+## Worked example 2: classify a failed read
+
+A resource Read call receives HTTP 404, while another receives a network timeout. Explain why these are not interchangeable. State what the provider should return, what evidence is needed, and how each outcome can affect the next plan. Include a case where the API uses eventual consistency and a newly created object is briefly not visible.
+
+## Worked example 3: choose a resource boundary
+
+An internal API creates a workspace and returns a workspace ID. Separate endpoints manage workspace membership and audit retention. Decide whether one Terraform resource should own all three. Defend the decision using lifecycle, independent ownership, partial failure, state identity and user expectations.
+
+## Independent practice with worked answers
+
+1. **Why does Core use a separate provider process?** It isolates provider implementation and release dependencies behind a stable protocol boundary. It adds process startup, RPC and compatibility failure modes that must be diagnosed.
+2. **Does Sensitive prevent state persistence?** No. It primarily controls display redaction. State access and persistence controls remain essential.
+3. **When is Optional plus Computed useful?** When a practitioner may supply a value or allow the provider/service to choose it. The provider must define stable planning and read semantics.
+4. **Why is a 403 not a retry candidate by default?** It is usually an authorization or policy problem. Repeated attempts consume time and may worsen throttling without changing permissions.
+5. **What does a mock server prove?** It proves behaviour against the mock contract, not the real service's IAM, consistency, quota or latency characteristics.
+6. **When should a provider use a data source?** For a read-only lookup whose result is not an independently managed lifecycle object.
+7. **Why pin protocol and CLI compatibility in tests?** A provider can compile successfully yet fail to start or negotiate with a particular Terraform CLI version.
+
+## Adversarial review
+
+A provider author proposes one resource that creates a workspace, assigns members, configures retention and writes an audit export. The author marks all fields Sensitive and retries every failed API call three times.
+
+Challenge the design. Identify independent API objects and failure boundaries, distinguish display redaction from secret storage, classify retryable versus permanent errors, and define idempotency/reconciliation for ambiguous outcomes. Propose a narrower resource model and a test matrix. State what evidence would justify combining operations into one resource.
+
+## Takeaway
+
+Terraform Core owns the orchestration contract; the provider owns service-specific semantics. The plugin protocol and schema are the boundary between them. Reliable provider engineering requires typed schemas, explicit lifecycle semantics, safe diagnostics, deliberate authentication, context-aware API clients and tests that state exactly which boundary they validate.
