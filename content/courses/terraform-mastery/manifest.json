@@ -1043,6 +1043,32 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/enterprise-repository-and-root-module-architecture.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-reusable-module-composition-contracts",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-04",
+      "moduleId": "terraform-module-04",
+      "slug": "reusable-module-composition-contracts",
+      "title": "Reusable Terraform Module Composition and Contracts",
+      "summary": "Design versioned capability modules with explicit inputs, outputs, provider ownership, compatibility rules and consumer-focused tests without confusing module boundaries with state or authorization isolation.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 100,
+      "conceptIds": [
+        "module-contracts",
+        "module-composition",
+        "provider-alias-mapping",
+        "module-versioning",
+        "compatibility-testing",
+        "output-minimization"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-enterprise-repository-root-architecture",
+        "terraform-lesson-resource-addressing-module-paths-indexes-instances"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/reusable-module-composition-contracts.mdx",
+      "status": "published"
     }
   ]
 }

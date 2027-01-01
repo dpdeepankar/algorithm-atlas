@@ -1,0 +1,100 @@
+# Reusable Terraform Module Composition and Contracts
+
+## The abstraction problem
+
+A Terraform module is a unit of configuration reuse, not a miniature platform that should hide every provider detail. Its value is reducing repeated decisions while preserving the caller's ability to understand the resulting graph, lifecycle and security posture. A module contract is the set of inputs, outputs, validation rules, provider requirements and lifecycle assumptions that callers rely on.
+
+A weak module merely renames provider arguments. A dangerous module hides important behaviour behind booleans, ambient credentials, implicit subscriptions or broad defaults. A useful module expresses a coherent capability and makes consequential choices explicit.
+
+## Module mechanics
+
+A child module is evaluated as part of the caller's configuration graph. Inputs are expressions evaluated in the calling context; outputs expose selected values back to the caller. Provider configurations are supplied through the module call or inherited according to Terraform's provider configuration rules. The child module does not own an independent backend or state file. State belongs to the root configuration execution.
+
+This distinction matters: module boundaries organize configuration and graph structure, but they do not create independent deployment, authorization or recovery boundaries. If two capabilities need separate approval, state locking, ownership or blast radius, separate root modules may be more appropriate than two child modules in one root.
+
+## Design a capability contract
+
+Start with the consumer's intent, not the provider schema. For an Azure network capability, a contract might accept a resource naming prefix, location, address space, tags and an explicit policy choice for diagnostics. It should validate invariants such as CIDR syntax and supported naming constraints. Outputs should expose stable identifiers and address ranges needed by consumers, not every provider object attribute.
+
+Inputs should have types, descriptions, validation and carefully chosen defaults. A default is appropriate only when it is safe across supported consumers. Avoid defaults for subscription IDs, privileged identities, public exposure or destructive lifecycle choices. Use nullable inputs only when null has a documented semantic meaning; otherwise require the value.
+
+Example:
+
+```hcl
+variable "address_space" {
+  type        = list(string)
+  description = "CIDR ranges assigned to the virtual network."
+
+  validation {
+    condition     = length(var.address_space) > 0
+    error_message = "At least one address range is required."
+  }
+}
+
+variable "tags" {
+  type        = map(string)
+  description = "Ownership and governance metadata."
+  default     = {}
+}
+
+output "virtual_network_id" {
+  description = "Stable Azure resource ID for downstream integration."
+  value       = azurerm_virtual_network.this.id
+}
+```
+
+The example checks presence, not full CIDR correctness or overlap. Do not imply that a shallow validation proves network safety. Use a tested validation function or policy layer for the actual invariant, and account for provider/API validation that can only happen remotely.
+
+## Composition and dependency direction
+
+A root module should compose capabilities and own environment-specific decisions. A network module should not reach into an application module's internals. Prefer a directed dependency: the network root or module publishes a narrow identifier, and the application receives that identifier as an explicit input. Avoid circular contracts and broad remote-state reads.
+
+Do not use remote state as a universal service-discovery database. It couples consumers to the producer's state schema and may grant access to unrelated sensitive values. Prefer a narrow output contract, controlled data source, service catalog or explicit pipeline input when appropriate. If remote state is necessary, expose only the required outputs and scope backend read permissions.
+
+Provider configurations require deliberate design. A reusable child module should normally declare provider requirements but should not configure credentials. The root or execution environment supplies provider configurations. For multi-subscription Azure designs, provider aliases must be mapped explicitly to child modules. An alias is a routing choice, not an authorization boundary; the identity still needs only the permissions required in each subscription.
+
+## Versioning and compatibility
+
+A module's compatibility surface includes input names and types, defaults, validation, output meanings, provider constraints and resource lifecycle behaviour. Removing an input, changing an output's meaning or altering replacement behaviour can break consumers even if the HCL still parses.
+
+Use semantic versioning as a communication convention backed by tests, not as proof of compatibility. Pin released module versions in production roots. Avoid floating Git branches or mutable tags for controlled deployments. Test the module itself and representative consumer roots. For a breaking change, publish a migration guide, show old and new usage, and identify whether the change can cause replacement or state-address movement.
+
+A module release pipeline should validate formatting, static checks, unit-like Terraform tests, provider compatibility and representative plans. Consumer integration tests are essential because module-local tests cannot cover every root's provider aliases, variables, policies or state history.
+
+## Lifecycle, security and performance
+
+Do not hide `create_before_destroy`, `prevent_destroy`, replacement triggers or data-disclosure decisions behind undocumented toggles. Lifecycle meta-arguments can change graph behaviour and may not be configurable from inside a child module in the way consumers expect. Document lifecycle constraints and test actual plan actions for representative changes.
+
+Do not accept secret values as ordinary inputs unless the module truly needs them. Marking an input sensitive redacts display but does not guarantee that the value is absent from state or plan artifacts. Prefer workload identity and secret references; retrieve secret material only at the narrowest boundary and avoid returning it through outputs.
+
+Module count and nesting do not inherently make Terraform slower. Claims require comparable roots, provider versions, state fixtures, runner class, cache state and repeated measurements. Record init, validation and plan duration separately, graph/resource counts, provider request counts and median/p95. A wrapper that adds no useful contract can increase maintenance without improving performance.
+
+## Alternatives and when not to create a module
+
+Keep configuration inline when it is genuinely unique, small and unlikely to be reused. A module adds an API, versioning and testing burden. Use a data source or direct resource when a wrapper would only forward every argument unchanged. Use a platform service or deployment API when the requirement is a controlled product interface rather than HCL reuse.
+
+Avoid a mega-module with dozens of booleans, environment switches and conditional resources. Such a module becomes a hidden framework with a combinatorial test matrix. Split distinct capabilities when they have different lifecycle or ownership, but do not create a module for every single resource just to make the tree look sophisticated.
+
+## Worked design review
+
+A proposed `enterprise_network` module accepts `environment`, `subscription_id`, `client_secret`, `create_firewall`, `use_existing_vnet`, `enable_everything` and 40 provider-shaped arguments. It configures its own provider and outputs the complete resource objects.
+
+Reject it. Credentials do not belong in module inputs; subscription selection and provider configuration belong to the root/execution boundary; the catch-all boolean is ambiguous; pass-through arguments expose provider churn; full-object outputs widen coupling and may disclose values. Refactor into a small network capability contract, explicit provider mapping at the root, narrow outputs and separate composition for firewall lifecycle if ownership differs.
+
+## Exercises
+
+1. Define a contract for a resource-group module and justify each default.
+2. Identify which provider settings belong in the root rather than a child module.
+3. Design a narrow output contract for a network consumed by 15 application roots.
+4. Propose a backward-compatible addition and a breaking change; define tests for each.
+5. Explain why a child module does not create a separate state or authorization boundary.
+6. Review a module with 20 booleans and identify its hidden test matrix.
+7. Define controlled measurements before claiming that module extraction improves plan time.
+
+## Adversarial review
+
+A team proposes one module for all Azure resources, embeds a service-principal secret in a variable, uses a floating Git branch in production and exposes every resource object as an output. Challenge the design. Require an explicit contract, provider ownership, pinned release, minimal outputs, state/plan confidentiality analysis, consumer compatibility tests and a migration plan. Reject any performance claim without repeated comparable baselines.
+
+## Takeaway
+
+Good modules make important decisions explicit and unimportant repetition disappear. They do not replace root-module ownership, state isolation, identity design or platform governance. Treat every reusable module as a versioned API with consumers, compatibility obligations and a security boundary analysis.
