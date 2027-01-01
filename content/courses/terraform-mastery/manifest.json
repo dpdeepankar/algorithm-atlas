@@ -741,6 +741,34 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/hcl-parsing-decoding-evaluation.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-dependency-graph-construction",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "dependency-graph-construction",
+      "title": "Terraform Dependency Graph: Construction, Vertices and Edges",
+      "summary": "Understand Terraform's operation graphs, inferred and explicit dependencies, cycle detection, graph traversal constraints and the limits of concurrency.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 95,
+      "conceptIds": [
+        "dependency-graph",
+        "graph-vertices",
+        "graph-edges",
+        "graph-construction",
+        "graph-cycles",
+        "graph-traversal",
+        "terraform-parallelism"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-execution-lifecycle",
+        "terraform-lesson-hcl-parsing-decoding-evaluation",
+        "terraform-lesson-resources-data-sources-dependency-graph"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/dependency-graph-construction.mdx",
+      "status": "published"
     }
   ]
 }

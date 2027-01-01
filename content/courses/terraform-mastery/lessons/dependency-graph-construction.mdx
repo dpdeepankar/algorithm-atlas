@@ -1,0 +1,150 @@
+# Terraform Dependency Graph: Construction, Vertices and Edges
+
+## Why a graph exists
+
+A Terraform configuration describes desired infrastructure, but resource blocks are not an execution script. Terraform must discover which operations depend on which other operations, then schedule work without violating those constraints. A dependency graph is the model that makes this possible.
+
+A graph is useful because infrastructure is not always a simple chain. A network may be prerequisite to several workloads, while logging and monitoring can be provisioned independently. Terraform can overlap independent work, but only when the graph says that doing so is safe.
+
+## What you will learn
+
+- Distinguish configuration references from graph vertices and dependency edges.
+- Explain how Terraform infers dependencies from expression references.
+- Understand why graph nodes can represent more than a resource block.
+- Diagnose cycles, broad dependencies and unexpectedly serial plans.
+- Use graph output as evidence without treating it as a complete execution trace.
+- Design dependencies that preserve correctness and concurrency.
+
+## First principles: a directed acyclic graph
+
+A directed graph contains vertices and directed edges. In Terraform, an edge expresses an ordering constraint between operations. A valid execution graph must be acyclic for the relevant operation: a cycle would require one operation to happen before another while also requiring the reverse.
+
+Consider three operations:
+
+```text
+network ─────► application
+monitoring
+```
+
+The application consumes a value produced by the network. Monitoring is independent. Terraform must respect network-before-application, but it need not wait for monitoring before starting the application.
+
+Do not confuse a dependency graph with a timeline. The graph constrains legal schedules; it does not promise exact start times or completion order among independent vertices.
+
+## How dependencies are inferred
+
+A reference to another managed object can carry both a value and a dependency. For example:
+
+```hcl
+resource "terraform_data" "network" {
+  input = "ready"
+}
+
+resource "terraform_data" "application" {
+  input = terraform_data.network.output
+}
+```
+
+The application expression requires the network output. Terraform can infer the dependency from this reference. This is usually superior to a separate ordering declaration because it documents the actual data contract.
+
+An explicit dependency is appropriate when there is a real behavioural prerequisite that cannot be represented as an argument value:
+
+```hcl
+resource "terraform_data" "application" {
+  input      = "deploy"
+  depends_on = [terraform_data.network]
+}
+```
+
+Use this sparingly. An unnecessary edge can delay work, propagate unknown values more broadly and make plans harder to understand. A reference should express data flow; `depends_on` should express a genuine hidden prerequisite.
+
+## Vertices are operations, not simply source blocks
+
+Terraform's internal graph can contain vertices for resource instances and additional internal work such as expansion, validation, provider configuration, state refresh, orphan handling and output evaluation. Exact node kinds and graph transformations depend on the operation and Terraform version.
+
+This matters when reading `terraform graph`: the output is an operational representation, not a one-to-one diagram of HCL blocks. A single configuration object can participate in multiple internal steps. Conversely, a graph vertex may exist to coordinate work that has no direct resource block.
+
+Terraform transforms and walks graphs for different commands. A plan graph and an apply graph need not be identical. Avoid asserting that one rendered graph reveals every internal decision made by Terraform Core.
+
+## Graph construction mental model
+
+A useful conceptual sequence is:
+
+1. Load configuration and identify references.
+2. Expand module and resource-instance structure where inputs permit.
+3. Add vertices representing the operations required by the selected command.
+4. Connect vertices using inferred references and explicit dependencies.
+5. Add internal ordering constraints required for provider configuration, state and outputs.
+6. Validate the graph and detect cycles.
+7. Walk ready vertices while respecting dependencies and parallelism limits.
+
+This is a teaching model, not a literal promise of function-by-function implementation order. Terraform's source code contains operation-specific graph builders and transformers. Source investigation should use the exact Terraform release tag being studied.
+
+## Graph traversal and concurrency
+
+A vertex becomes eligible when its prerequisites have completed. Independent eligible vertices may execute concurrently, subject to the global parallelism limit and provider behaviour.
+
+Increasing `-parallelism` cannot make a dependency disappear. It may improve throughput when independent operations are waiting for available execution slots, but it can also increase API throttling, memory pressure and provider contention. Do not change it based on intuition.
+
+A defensible performance experiment records Terraform and provider versions, configuration revision, state size, resource count, dependency shape, backend, region, API conditions and repeated timing samples. Compare the same workload under controlled conditions. Report median and spread, not a cherry-picked run. This lesson makes no performance-improvement claim.
+
+## Cycles and why they are architectural signals
+
+A cycle can arise when resource A requires an output from B while B also requires an output from A. Terraform cannot schedule either operation first.
+
+Do not attempt to solve a cycle by adding more `depends_on` edges. That makes the graph more constrained, not less. Break the design into a valid sequence, separate independently managed concerns, or use a two-phase interface where one side can be created before the other is configured.
+
+Sometimes the real dependency is at a different lifecycle boundary. For example, a service may need a DNS name before deployment, while DNS validation may depend on a service endpoint. Model the actual platform contract rather than hiding the cycle with arbitrary ordering.
+
+## Production design guidance
+
+- Prefer direct references when one resource consumes another resource's value.
+- Use explicit dependencies only for genuine prerequisites that have no value expression.
+- Keep module interfaces narrow so dependencies do not leak across unrelated components.
+- Avoid a root-level dependency on an entire module when only one output is required.
+- Keep state boundaries aligned to ownership and lifecycle, not merely to create more parallelism.
+- Treat provider/API limits as constraints on useful concurrency.
+- Inspect replacement and destroy ordering separately; graph legality does not mean the change is operationally safe.
+
+Do not use Terraform graph output as a substitute for a plan review, provider logs, cloud activity logs or runtime health checks.
+
+## Worked example: identify the false edge
+
+Suppose application consumes network output, while monitoring is independent. Adding `depends_on = [terraform_data.monitoring]` to application creates a false prerequisite if application does not actually need monitoring. The graph now prevents application from proceeding until monitoring completes.
+
+The correction is not to remove all dependencies. Keep the network reference, because it is real, and remove only the false monitoring edge. Correctness and concurrency both improve because the graph now matches the architecture.
+
+## Exercises
+
+1. Draw the vertices and edges for a network, application, monitoring and alerting fixture.
+2. Replace an explicit dependency with an output reference. Explain which value establishes the edge.
+3. Add an unnecessary dependency and compare graph output. Identify the additional ordering constraint.
+4. Create a cycle in a disposable copy. Capture the diagnostic and explain why no legal topological ordering exists.
+5. Explain why a high parallelism value cannot accelerate a single long-running provider operation.
+6. Propose a two-phase design for two resources with mutually dependent configuration requirements.
+7. Define a benchmark protocol for comparing two graph shapes without changing provider versions, API region or state.
+
+## Adversarial review
+
+A platform engineer says: "Our apply is slow, so set parallelism to 100 and add depends_on everywhere to make the order deterministic."
+
+Reject both halves. A larger concurrency limit can overload provider APIs, and adding edges reduces the set of operations that may overlap. Deterministic correctness comes from accurate dependencies, explicit inputs and controlled release workflows, not from serialising every resource.
+
+Another engineer says: "The DOT graph is the complete truth of Terraform execution." Reject that too. It is evidence for a selected graph operation, not a full trace of provider RPCs, remote API retries, state persistence or every internal graph transformation.
+
+## Assumptions and limitations
+
+Graph details are implementation-sensitive. Confirm source-level claims against the exact Terraform release under investigation. Provider behaviour can introduce internal waits and API calls not obvious from HCL. A graph that permits concurrency does not guarantee the remote platform can safely sustain it.
+
+## Quick recap
+
+Terraform builds operation graphs so it can respect dependencies while scheduling independent work. References usually create the clearest dependencies. Explicit edges are for hidden behavioural prerequisites. Cycles indicate an unschedulable design. Graph output is useful diagnostic evidence, but not a complete execution trace or performance benchmark.
+
+## Practice: worked answers
+
+1. Network-to-application is a required edge when application consumes network output. Monitoring remains independent unless a real contract says otherwise.
+2. A resource attribute reference provides both the value and the dependency relationship.
+3. The added edge makes application wait for monitoring even though no value or lifecycle requirement justifies it.
+4. A directed cycle has no topological ordering, so Terraform cannot choose a valid first operation.
+5. Parallelism controls how many eligible operations may run; it does not split one provider request into faster work.
+6. Create a stable foundational object first, then configure the dependent relationship in a later operation or module interface.
+7. Pin versions and fixture, isolate state, repeat runs, capture environment metadata and compare distributions rather than single timings.
