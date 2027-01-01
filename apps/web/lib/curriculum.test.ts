@@ -306,7 +306,11 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(21);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(22);
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-state-internals-serialization-lineage-serial")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-state-internals-serialization-lineage-serial")).toBe(
+      "/learn/terraform-mastery/terraform-internals/state-internals-serialization-lineage-serial",
+    );
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-provider-architecture-plugin-protocol-rpc-schemas")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-provider-architecture-plugin-protocol-rpc-schemas")).toBe(
       "/learn/terraform-mastery/terraform-internals/provider-architecture-plugin-protocol-rpc-schemas",
