@@ -1,0 +1,87 @@
+# Terraform State Decomposition and Independent Boundaries
+
+## Why state architecture is an ownership decision
+
+Terraform state is not a folder, cache or harmless bookkeeping file. It is the binding between configuration addresses and remote object identities, together with provider-produced attributes and metadata needed for future planning. Whoever can read or write a state can influence the next infrastructure change. State decomposition therefore determines operational ownership, locking contention, recovery scope and the blast radius of mistakes.
+
+The first-principles question is not "How many state files should we create?" It is "Which resources must be planned, changed, recovered and authorized together?" A state boundary should follow a coherent lifecycle and ownership boundary. Too few states create a large shared failure domain. Too many states create dependency coordination, duplicated configuration and operational overhead.
+
+## What state isolation actually means
+
+A separate root module and backend key create a distinct state object, but this alone does not guarantee isolation. Effective isolation also depends on backend authorization, cloud IAM, CI identity, approval rules, encryption, locking and administrative access. A pipeline identity that can write every production state defeats the intended separation even if each state has a different key.
+
+Distinguish four boundaries:
+
+- Configuration boundary: which root module and source revision define a deployment.
+- State boundary: which resource bindings and serial history are stored and locked together.
+- Authorization boundary: which principals can read or mutate state and remote resources.
+- Operational boundary: who approves, deploys, recovers and responds to incidents.
+
+These boundaries should align where ownership requires it, but they need not be identical. A shared network may have one owning state and many consumers. An application team can consume a published network identifier without gaining write access to the network state.
+
+## Decomposition heuristics
+
+Split state when resources have materially different owners, privilege requirements, lifecycle cadence, recovery objectives, regulatory scope or blast radius. A foundational identity or network layer often changes less frequently than application workloads and may deserve independent approval and recovery. Separate production from non-production when access and risk differ. Separate high-churn ephemeral environments when their lifecycle should not contend with stable platform state.
+
+Keep resources together when they form one tightly coupled lifecycle and are routinely changed and recovered as a unit. Splitting a database from the network it depends on may create coordination without meaningful isolation if the same team, identity and release process still controls both.
+
+A useful decision record compares: owner, change frequency, dependency direction, state size, lock contention, privilege, recovery objective, data sensitivity, and consequences of partial failure. State count is not a maturity metric.
+
+## Cross-state dependencies
+
+Terraform cannot create one atomic transaction across independent states. If a network state is applied and an application state fails, the network change remains. Design explicit sequencing and recovery. Prefer stable, narrow interfaces: pipeline outputs, a service catalog, controlled data sources or carefully scoped remote-state outputs.
+
+The `terraform_remote_state` data source exposes only declared outputs to expressions, but the caller generally needs permission to access the entire state snapshot in the backend. Do not assume output filtering is a security boundary. If state contains sensitive values, use a separately governed service interface or publish non-secret identifiers to a store designed for consumers.
+
+Avoid circular cross-state dependencies. If network state needs an application output while application state needs a network output, ownership is unclear. Move the shared contract to a third, lower-level owner or redesign the dependency direction.
+
+## Backend, locking and concurrency mechanics
+
+A backend stores state and may provide locking and workspace semantics. Backend capabilities differ. Confirm the actual backend's locking, consistency, encryption, versioning, access-control and recovery behaviour; do not infer guarantees from the word "remote". Locking serializes state operations for a given lock domain, not all infrastructure operations across states.
+
+A lock is not a deployment approval and does not protect remote resources from changes made outside Terraform. Never force-unlock merely because a pipeline appears slow. First identify the lock owner, run and state key, inspect whether an operation is still active, and follow a documented recovery procedure. A stale-lock recovery must preserve evidence and avoid concurrent writers.
+
+For Azure Storage, assess blob data-plane RBAC, lease behaviour, storage firewall/private endpoint configuration, encryption, soft delete/versioning and diagnostic audit. Separate state containers or accounts only when the required administrative and recovery boundaries justify the operational cost. Backend access is highly privileged because state can contain secrets and resource topology.
+
+## Migration between states
+
+Moving a resource between states is a controlled ownership transfer, not a normal refactor. The safe sequence is to freeze both deployment pipelines, back up both states, verify the exact source and destination addresses, remove the binding from the source without destroying the remote object, import or move the binding into the destination, then plan both roots. The exact commands depend on the Terraform version and migration approach; rehearse them against disposable state first.
+
+Never allow both states to manage the same remote object. Never apply the source root after removing the binding until its plan has been reviewed for unintended creation or destruction. Verify provider configuration, resource identity, dependencies and state lineage. Keep backups protected because they may contain sensitive values. A successful import command is not proof that the destination configuration is correct; require a no-unintended-change plan and explicit ownership sign-off.
+
+## Security, cost and performance trade-offs
+
+State splitting can reduce the number of principals with access to sensitive bindings, but it can also multiply backend credentials, pipelines, role assignments and recovery procedures. Minimize permissions at both backend and cloud layers. Prefer OIDC workload identity over long-lived client secrets. Ensure plan files and state backups are encrypted, access logged, short-lived where possible and excluded from source control.
+
+Do not claim that smaller states automatically produce faster plans. Provider refresh and graph evaluation costs depend on resource types, provider behaviour, API latency, dependencies and configuration. Establish a baseline and compare repeated runs with the same Terraform/provider versions, runner, backend region, cache conditions, resource fixture and API conditions. Record median and p95 plan duration, refresh/API request counts, graph size, lock wait and failure rate. Separate queue time from execution time.
+
+## Alternatives and when not to split
+
+Use one state when the resources share ownership, lifecycle and recovery and cross-state coordination would add more risk than it removes. Use workspaces only when the backend/workspace model and access controls truly fit the required isolation; workspaces are not a substitute for separate credentials or authorization. Use a service catalog or deployment platform when consumers need published metadata rather than direct access to Terraform state.
+
+Do not split solely to reduce a plan by a few seconds without controlled evidence. Do not split every module into a state. Do not use remote state as a general-purpose database. Do not create a shared state that every team can mutate because "the pipeline needs access".
+
+## Worked example: enterprise Azure platform
+
+Consider four ownership domains: shared identity, network foundation, application platform and individual workloads. Identity and network foundations may have separate states because their owners, privileges and recovery procedures differ. The application platform consumes network IDs through a narrow published contract. Workload roots deploy independently into dev, UAT and production with environment-specific identities and backend keys.
+
+A failed workload deployment must not require unlocking or applying the network state. A network change must not be silently applied by an application pipeline. A production workload identity must not read non-production state merely because the repositories share a monorepo. These properties must be enforced by backend authorization and cloud RBAC, not merely described in a diagram.
+
+## Exercises
+
+1. Decompose a platform of network, AKS, shared Key Vault and 20 workloads into candidate states. Justify each boundary using ownership and recovery.
+2. Draw the four boundaries for dev and production and identify any mismatch.
+3. Explain why remote-state outputs do not necessarily provide least-privilege data access.
+4. Design a one-way dependency contract from network to workload without a circular reference.
+5. Write a safe stale-lock investigation checklist. Explain why force-unlock is not the first step.
+6. Plan a resource migration between two state files, including backups, freeze, ownership transfer and verification.
+7. Define a controlled benchmark for a proposed state split. State the baseline and measurements required.
+8. Red-team a design where one GitHub Actions identity can read and write every environment state.
+
+## Adversarial review
+
+Reject a proposal that creates one state per module but grants a single broad service principal access to every backend and subscription. It has increased coordination cost without establishing meaningful authorization isolation. Also reject a proposal that splits a tightly coupled resource group across teams without a dependency contract, migration owner or recovery sequence.
+
+## Takeaway
+
+A state boundary is a promise about ownership, authorization, concurrency and recovery. Choose it from lifecycle and failure-domain evidence. Then enforce it in backend permissions, cloud identity, pipeline policy and runbooks. A diagram or directory structure cannot enforce a boundary.
