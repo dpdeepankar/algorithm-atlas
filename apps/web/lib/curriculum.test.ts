@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(26);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(27);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-unknown-values-deferred-evaluation")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-unknown-values-deferred-evaluation")).toBe(
       "/learn/terraform-mastery/terraform-internals/unknown-values-deferred-evaluation",
@@ -414,6 +414,19 @@ describe("Terraform Mastery refresh lesson", () => {
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-refresh-mechanism-remote-state")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-refresh-mechanism-remote-state")).toBe(
       "/learn/terraform-mastery/terraform-internals/refresh-mechanism-remote-objects-state",
+    );
+  });
+});
+
+
+describe("Terraform Mastery enterprise repository architecture", () => {
+  it("publishes the first Level 4 lesson with Core source-navigation prerequisites", () => {
+    const lesson = terraformMasteryRegistry.getLesson("terraform-lesson-enterprise-repository-root-architecture");
+    expect(lesson?.status).toBe("published");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-terraform-source-navigation-debugging");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-resource-addressing-module-paths-indexes-instances");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-enterprise-repository-root-architecture")).toBe(
+      "/learn/terraform-mastery/enterprise-architecture/enterprise-repository-and-root-module-architecture",
     );
   });
 });

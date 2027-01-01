@@ -1017,6 +1017,32 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/terraform-source-navigation-debugging.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-enterprise-repository-root-architecture",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-04",
+      "moduleId": "terraform-module-04",
+      "slug": "enterprise-repository-and-root-module-architecture",
+      "title": "Enterprise Terraform Repository and Root-Module Architecture",
+      "summary": "Choose monorepo, multirepo or hybrid layouts by ownership and change coupling; design root modules as deployment boundaries and prove that source, state and authorization boundaries align intentionally.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 110,
+      "conceptIds": [
+        "terraform-enterprise-repository-architecture",
+        "root-module-boundaries",
+        "monorepo-multirepo",
+        "state-authorization-boundaries",
+        "ci-impact-analysis",
+        "azure-platform-ownership"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-terraform-source-navigation-debugging",
+        "terraform-lesson-resource-addressing-module-paths-indexes-instances"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/enterprise-repository-and-root-module-architecture.mdx",
+      "status": "published"
     }
   ]
 }
