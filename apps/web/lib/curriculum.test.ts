@@ -417,3 +417,16 @@ describe("Terraform Mastery refresh lesson", () => {
     );
   });
 });
+
+
+describe("Terraform Mastery enterprise repository architecture", () => {
+  it("publishes the first Level 4 lesson with Core source-navigation prerequisites", () => {
+    const lesson = terraformMasteryRegistry.getLesson("terraform-lesson-enterprise-repository-root-architecture");
+    expect(lesson?.status).toBe("published");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-terraform-source-navigation-debugging");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-resource-addressing-module-paths-indexes-instances");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-enterprise-repository-root-architecture")).toBe(
+      "/learn/terraform-mastery/enterprise-architecture/enterprise-repository-and-root-module-architecture",
+    );
+  });
+});
