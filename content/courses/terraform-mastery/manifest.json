@@ -962,6 +962,35 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/unknown-values-deferred-evaluation.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-resource-addressing-module-paths-indexes-instances",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "resource-addressing-module-paths-indexes-instances",
+      "title": "Terraform Resource Addressing: Module Paths, Indexes and Instances",
+      "summary": "Parse Terraform addresses, understand instance identity across count, for_each and modules, and refactor bindings safely using moved blocks and controlled state operations.",
+      "sequence": 11,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 110,
+      "conceptIds": [
+        "resource-address-grammar",
+        "module-instance-addresses",
+        "count-instance-identity",
+        "for-each-stable-keys",
+        "state-bindings",
+        "moved-blocks",
+        "import-addresses",
+        "targeting-risks"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-unknown-values-deferred-evaluation",
+        "terraform-lesson-state-internals-serialization-lineage-serial",
+        "terraform-lesson-import-moved-state-migration"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/resource-addressing-module-paths-indexes-instances.mdx",
+      "status": "published"
     }
   ]
 }
