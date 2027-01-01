@@ -1069,6 +1069,34 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/reusable-module-composition-contracts.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-state-decomposition-independent-boundaries",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-04",
+      "moduleId": "terraform-module-04",
+      "slug": "state-decomposition-independent-boundaries",
+      "title": "Terraform State Decomposition and Independent Boundaries",
+      "summary": "Choose state boundaries from ownership, lifecycle, authorization and recovery requirements; design cross-state contracts, backend controls, locking and safe migration without confusing file separation with real isolation.",
+      "sequence": 3,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 120,
+      "conceptIds": [
+        "state-decomposition",
+        "state-ownership",
+        "backend-authorization",
+        "cross-state-contracts",
+        "state-migration",
+        "locking-recovery",
+        "state-performance"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-enterprise-repository-root-architecture",
+        "terraform-lesson-reusable-module-composition-contracts",
+        "terraform-lesson-state-internals-serialization-lineage-serial"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/state-decomposition-independent-boundaries.mdx",
+      "status": "published"
     }
   ]
 }
