@@ -306,7 +306,11 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(20);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(21);
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-provider-architecture-plugin-protocol-rpc-schemas")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-provider-architecture-plugin-protocol-rpc-schemas")).toBe(
+      "/learn/terraform-mastery/terraform-internals/provider-architecture-plugin-protocol-rpc-schemas",
+    );
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-apply-engine-execution-recovery")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-apply-engine-execution-recovery")).toBe(
       "/learn/terraform-mastery/terraform-internals/apply-engine-execution-and-recovery",

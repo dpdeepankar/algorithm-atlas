@@ -852,6 +852,35 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/apply-engine-execution-and-recovery.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-provider-architecture-plugin-protocol-rpc-schemas",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "provider-architecture-plugin-protocol-rpc-schemas",
+      "title": "Terraform Provider Architecture: Plugin Protocol, RPC and Schemas",
+      "summary": "Trace Core/provider process boundaries, protocol negotiation, schema contracts and RPC lifecycle, then design safe provider diagnostics, authentication and test evidence.",
+      "sequence": 7,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 120,
+      "conceptIds": [
+        "provider-plugin-process",
+        "terraform-plugin-protocol",
+        "grpc-rpc",
+        "provider-schema",
+        "resource-schema",
+        "provider-diagnostics",
+        "provider-testing",
+        "provider-authentication"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-apply-engine-execution-recovery",
+        "terraform-lesson-cli-core-provider-architecture",
+        "terraform-lesson-planning-engine-proposed-changes"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/provider-architecture-plugin-protocol-rpc-schemas.mdx",
+      "status": "published"
     }
   ]
 }
