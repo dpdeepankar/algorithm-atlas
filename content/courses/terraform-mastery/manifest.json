@@ -909,6 +909,32 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/state-internals-serialization-lineage-serial.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-refresh-mechanism-remote-state",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "refresh-mechanism-remote-objects-state",
+      "title": "Terraform Refresh: Remote Objects, State and Reconciliation",
+      "summary": "Trace provider reads during refresh, distinguish remote drift from configuration changes, classify missing objects and read failures, and design safe reconciliation under eventual consistency and API limits.",
+      "sequence": 9,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "conceptIds": [
+        "terraform-refresh",
+        "provider-read",
+        "drift-detection",
+        "refresh-only-plan",
+        "eventual-consistency",
+        "reconciliation"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-state-internals-serialization-lineage-serial",
+        "terraform-lesson-provider-architecture-plugin-protocol-rpc-schemas"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/refresh-mechanism-remote-objects-state.mdx",
+      "status": "published"
     }
   ]
 }

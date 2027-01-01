@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(22);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(23);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-state-internals-serialization-lineage-serial")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-state-internals-serialization-lineage-serial")).toBe(
       "/learn/terraform-mastery/terraform-internals/state-internals-serialization-lineage-serial",
@@ -392,5 +392,15 @@ describe("Terraform Mastery curriculum", () => {
       "/learn/terraform-mastery/advanced-language/functions-templates-advanced-expressions",
     );
     expect(getCurriculumRegistry("terraform-mastery")).toBe(terraformMasteryRegistry);
+  });
+});
+
+
+describe("Terraform Mastery refresh lesson", () => {
+  it("publishes refresh after state internals with a canonical route", () => {
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-refresh-mechanism-remote-state")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-refresh-mechanism-remote-state")).toBe(
+      "/learn/terraform-mastery/terraform-internals/refresh-mechanism-remote-objects-state",
+    );
   });
 });
