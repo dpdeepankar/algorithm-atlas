@@ -798,6 +798,35 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/graph-traversal-walkers.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-planning-engine-proposed-changes",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "planning-engine-proposed-changes",
+      "title": "Terraform Planning Engine: Proposed Changes, Diffs and Change Semantics",
+      "summary": "Trace how configuration, prior state, refreshed observations and provider planning semantics become proposed resource actions, and review unknown values, replacements and saved-plan security.",
+      "sequence": 5,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 115,
+      "conceptIds": [
+        "terraform-planning-engine",
+        "proposed-changes",
+        "resource-diff",
+        "unknown-values",
+        "replacement-semantics",
+        "refresh",
+        "saved-plan-security",
+        "plan-review"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-graph-traversal-walkers",
+        "terraform-lesson-hcl-parsing-decoding-evaluation",
+        "terraform-lesson-state-fundamentals-resource-addressing"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/planning-engine-proposed-changes.mdx",
+      "status": "published"
     }
   ]
 }
