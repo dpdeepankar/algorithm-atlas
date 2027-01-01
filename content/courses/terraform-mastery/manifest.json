@@ -881,6 +881,34 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/provider-architecture-plugin-protocol-rpc-schemas.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-state-internals-serialization-lineage-serial",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "state-internals-serialization-lineage-serial",
+      "title": "Terraform State Internals: Serialization, Lineage and Serial",
+      "summary": "Investigate state representations, snapshot metadata, concurrency safeguards, secure inspection, migration and evidence-based recovery.",
+      "sequence": 8,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 110,
+      "conceptIds": [
+        "terraform-state-internals",
+        "state-serialization",
+        "state-lineage",
+        "state-serial",
+        "state-locking",
+        "state-recovery",
+        "state-security"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-provider-architecture-plugin-protocol-rpc-schemas",
+        "terraform-lesson-apply-engine-execution-recovery",
+        "terraform-lesson-state-fundamentals-resource-addressing"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/state-internals-serialization-lineage-serial.mdx",
+      "status": "published"
     }
   ]
 }
