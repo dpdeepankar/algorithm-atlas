@@ -306,7 +306,11 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(17);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(18);
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-graph-traversal-walkers")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-graph-traversal-walkers")).toBe(
+      "/learn/terraform-mastery/terraform-internals/graph-traversal-walkers",
+    );
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-dependency-graph-construction")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-dependency-graph-construction")).toBe(
       "/learn/terraform-mastery/terraform-internals/dependency-graph-construction",

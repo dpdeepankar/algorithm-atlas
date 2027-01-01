@@ -769,6 +769,35 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/dependency-graph-construction.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-graph-traversal-walkers",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "graph-traversal-walkers",
+      "title": "Terraform Graph Traversal: Walkers, Readiness and Parallel Execution",
+      "summary": "Explain how Terraform walks operation graphs, when vertices become eligible, how concurrent execution is bounded, and how provider latency, retries and shared state affect safe throughput.",
+      "sequence": 4,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 110,
+      "conceptIds": [
+        "dag-walkers",
+        "graph-readiness",
+        "parallel-execution",
+        "terraform-parallelism",
+        "concurrency-safety",
+        "provider-throttling",
+        "graph-walk-diagnostics",
+        "benchmark-methodology"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-dependency-graph-construction",
+        "terraform-lesson-hcl-parsing-decoding-evaluation",
+        "terraform-lesson-execution-lifecycle"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/graph-traversal-walkers.mdx",
+      "status": "published"
     }
   ]
 }
