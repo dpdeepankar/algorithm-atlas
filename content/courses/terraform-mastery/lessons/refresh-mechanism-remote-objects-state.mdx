@@ -1,0 +1,122 @@
+# Terraform Refresh: Remote Objects, State and Reconciliation
+
+## Why refresh exists
+
+Terraform state is a record of the last known relationship between configuration addresses and remote objects. It is not a live inventory. A cloud administrator can change an object, a service can apply defaults, an API can return a newly propagated value, or an object can disappear while the state snapshot remains unchanged. Refresh is the observation step that asks providers to read managed objects and updates Terraform's in-memory view before Terraform decides what actions are needed.
+
+Think of state as a cached observation, not the source of truth for the cloud. The remote API is authoritative for the fields it exposes at the moment it answers, but even that answer can be stale, incomplete, eventually consistent or unavailable. Terraform must reconcile three things: configuration (desired intent), prior state (last recorded binding and values), and provider observations (what the remote system reports now).
+
+## What you will learn
+
+- Trace refresh from Terraform Core through provider Read RPCs to remote APIs.
+- Separate configuration drift, remote drift, provider normalization and transient read failure.
+- Explain how refresh affects planning without confusing refresh with apply.
+- Classify not-found responses, authorization failures, throttling and eventual consistency.
+- Use refresh-only plans as reviewed state reconciliation, not as a magic repair button.
+- Design safe retry, observability and recovery behaviour.
+- Measure refresh performance without inventing or generalizing benchmark results.
+
+## The mechanics: a read is not a write
+
+During a normal plan, Terraform loads configuration and prior state, constructs the relevant graph, and asks providers to refresh managed resource instances where required by the selected planning mode. Core invokes the provider's Read operation for each resource instance. The provider uses its configured client and credentials to query the remote API, translates the response into schema values and returns diagnostics plus refreshed state.
+
+A successful Read normally updates Terraform's in-memory state representation. It does not itself modify the remote object. The subsequent planning phase compares configuration with refreshed values and computes proposed actions. If a remote field changed outside Terraform and the configuration still declares the old value, the plan may propose an update to restore the configured value. If configuration changed intentionally, the plan may propose an update even when the remote object has not drifted. These are different causes that can produce similar plan output.
+
+Refresh is not a transaction across providers. Some reads can succeed while others fail. A provider may have observed an object, but the API response may not contain every field. A read failure must not be casually converted into an empty object: doing so can make Terraform interpret an authorization or transient network problem as deletion and propose destructive recreation.
+
+## Four observations that must remain distinct
+
+**Remote drift** means the remote object differs from the last recorded state or declared intent because something outside the Terraform operation changed it. Examples include a portal edit, policy remediation, an operator action or an external controller.
+
+**Configuration change** means the desired HCL changed. A plan can show changes without any out-of-band drift.
+
+**Provider normalization or service defaults** means the provider/API returns a canonical value different from the submitted representation. Case folding, default values, server-generated identifiers and normalized ordering can be legitimate. A provider should model these semantics deliberately rather than hiding meaningful differences with broad diff suppression.
+
+**Read failure** means Terraform does not have a trustworthy observation. A 403 is not not-found. A timeout is not deletion. A 429 is not an empty response. The provider should return a diagnostic that preserves the distinction and enough context for safe retry or operator action without leaking credentials.
+
+## Missing object versus failed observation
+
+A confirmed not-found response may mean an object was deleted out of band. For a managed resource, a provider commonly clears the resource identity in refreshed state so Terraform can plan recreation if configuration still declares it. Exact behaviour is resource and provider specific and must follow the framework's lifecycle contract.
+
+Do not clear identity for every HTTP error. Classify status codes and provider-specific error envelopes. Authentication and authorization errors, throttling, server errors, malformed responses and transport timeouts are failures to observe. A provider must not silently turn them into absence.
+
+Some APIs are eventually consistent. A create can succeed, but an immediate follow-up read may temporarily return not-found. A delete may return success while a subsequent list still shows the object. A robust provider uses bounded, context-aware retry only where the API contract supports it, with jitter and a deadline. It should not retry permanent 400/403 errors indefinitely, and it must respect cancellation and rate limits. Resource-specific waiter logic belongs in the provider when the remote API's lifecycle requires it; global blind retries hide defects and amplify outages.
+
+## Refresh-only plans and state reconciliation
+
+A refresh-only plan asks Terraform to show changes that would be made to state to reflect remote observations, without proposing configuration-driven remote mutations. Applying a reviewed refresh-only plan persists those observations into state. It does not restore remote configuration to match HCL. That is why it is a reconciliation decision, not a drift-remediation shortcut.
+
+Use it when the remote object has intentionally changed and the recorded state should adopt the new observed values, or when a controlled workflow needs to update state without changing infrastructure. Do not use it merely to make a noisy plan disappear. First identify who changed the object, whether the change is approved, whether configuration should also be updated, and whether provider Read accurately represents the remote contract.
+
+A safe review asks:
+1. Which addresses changed and which attributes changed?
+2. Are changes expected service defaults, approved operator changes or unexplained drift?
+3. Will adopting the observation cause future configuration plans to revert it?
+4. Does the provider mark computed and optional/computed attributes correctly?
+5. Are sensitive values absent from review artifacts and logs?
+6. Is the plan based on the intended workspace, backend and credentials?
+
+## Production implementation and observability
+
+Provider Read implementations should be deterministic with respect to a valid API response, preserve stable resource identity, handle pagination and distinguish absence from failure. Use the request context for cancellation and deadlines. Avoid unbounded retries, per-resource serial API calls where safe concurrency exists, and unbounded fan-out that triggers throttling. Respect provider configuration, API quotas and service-specific consistency windows.
+
+For diagnosis, capture structured operation names, resource type, duration, retry count, status category and correlation/request IDs where safe. Do not log access tokens, full request bodies or sensitive state values. A useful incident timeline correlates Terraform operation IDs, provider logs, cloud audit events and backend state versions. Keep diagnostics actionable but redact identifiers where they are sensitive.
+
+Refresh performance depends on more than Terraform's graph parallelism. It can be dominated by provider startup, API latency, pagination, rate limiting, retries, backend reads, network path and dependency ordering. To claim an optimization, establish a baseline with the same Terraform and provider versions, state, resource population, runner, region, credentials, API quota conditions and network path. Repeat runs, report distributions and error rates, and change one variable at a time. Record total plan time and per-resource/API timings. Do not infer that increasing parallelism is faster: it may increase throttling and tail latency.
+
+## Alternatives and when not to use refresh
+
+A normal plan includes refresh behaviour appropriate to its mode. A refresh-only plan is for adopting observations into state. A targeted plan is not a general drift scanner and can omit relevant context. Provider-specific data sources are not a substitute for refreshing managed resource instances. External inventory tools can help detect changes, but they do not update Terraform's state binding safely by themselves.
+
+Do not run refresh-only apply automatically across production merely because a scheduled plan found drift. Do not suppress Read errors to achieve a green plan. Do not use `-refresh=false` as a routine performance fix: it plans against potentially stale state and can conceal remote changes. Use such options only in a carefully understood workflow where stale observations are intentional and the consequences are reviewed.
+
+## Worked example 1: out-of-band property change
+
+A resource is configured with `sku = "standard"`. State records standard. An operator changes the remote object to premium. Refresh reads premium into the in-memory state. The normal plan compares refreshed premium with configured standard and proposes an update back to standard. The plan is evidence of a configuration-versus-observation difference; it does not by itself prove who made the change. Check audit logs before applying.
+
+## Worked example 2: confirmed deletion
+
+A managed resource still exists in configuration and state, but the provider's Read receives a documented not-found response. The provider clears the resource identity according to its lifecycle contract. The plan can propose creation. Before applying, verify the API scope, subscription/account, tenant, resource ID and permissions. A wrong subscription context can make a healthy object appear absent.
+
+## Worked example 3: throttled read
+
+A provider receives 429 responses while refreshing many resources. The correct response is bounded retry with backoff and jitter where supported, respect for Retry-After, cancellation and useful diagnostics. Raising graph parallelism may worsen the incident. A controlled benchmark should compare concurrency settings under equivalent quota and workload conditions and report both latency and throttling/error rates.
+
+## Security, limitations and anti-patterns
+
+Refresh uses provider credentials with read permissions and can reveal sensitive remote attributes into state. Least privilege still matters: grant only the read scopes required for managed resources, protect state and logs, and avoid exporting full state as a troubleshooting artifact. A successful refresh is not proof that every remote property is observable; provider schemas may omit fields, APIs may redact values, and some services expose eventually consistent projections.
+
+Common anti-patterns include treating every read error as deletion, running refresh-only apply without ownership review, disabling refresh to hide slow APIs, retrying permanent failures, logging full API payloads, and interpreting all plan differences as out-of-band drift. Another failure is assuming a provider's Read is harmless: it can be expensive, rate-limited and permission-sensitive even though it should not mutate the remote object.
+
+## Independent practice with worked answers
+
+**1.** Configuration and state both say `eastus`; the portal now shows `westus`. What does a normal refreshed plan likely propose?  
+**Answer:** It can propose restoring eastus, subject to schema and provider semantics. Investigate the external change before applying.
+
+**2.** A provider Read gets HTTP 403. Should it clear the resource ID?  
+**Answer:** No. Authorization failure means the object was not successfully observed. Preserve identity and return a diagnostic.
+
+**3.** A Read gets 404 immediately after create on an eventually consistent API. What is appropriate?  
+**Answer:** Use bounded resource-specific retry only if the API contract documents propagation delay; respect context cancellation and deadline.
+
+**4.** What does refresh-only apply change?  
+**Answer:** It persists refreshed observations into state. It does not mutate remote objects to match configuration.
+
+**5.** Why can more parallelism make refresh slower?  
+**Answer:** It can exceed API quotas, increase 429s and retries, and worsen tail latency. Measure comparable workloads before changing it.
+
+**6.** A resource is absent in one subscription but visible in another. What should be checked first?  
+**Answer:** Provider alias, tenant, subscription, endpoint and resource ID scope. A context mistake can masquerade as deletion.
+
+**7.** Why is `-refresh=false` risky as a standard speed optimization?  
+**Answer:** The plan uses stale observations and may miss out-of-band changes or incorrect assumptions about remote identity.
+
+## Adversarial review
+
+Challenge a proposed provider implementation that maps every 404, 403 and timeout to an empty state. Identify the destructive plan it can create, the evidence needed to classify each response, and a test matrix for confirmed absence, authorization failure, throttling, transient propagation delay and malformed payload.
+
+Then challenge a scheduled production refresh-only pipeline. Define who approves adoption of external changes, how drift ownership is determined, how secrets are protected, and what happens when only a subset of provider reads succeeds.
+
+## Takeaway
+
+Refresh is an observation and reconciliation boundary. Terraform can only plan safely when providers distinguish a trustworthy remote observation from a failed attempt to observe. Treat state as a cached record, provider Read as an API contract, refresh-only as a reviewed state update, and drift as an incident to explain rather than noise to erase.

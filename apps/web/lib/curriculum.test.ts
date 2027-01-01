@@ -394,3 +394,13 @@ describe("Terraform Mastery curriculum", () => {
     expect(getCurriculumRegistry("terraform-mastery")).toBe(terraformMasteryRegistry);
   });
 });
+
+
+describe("Terraform Mastery refresh lesson", () => {
+  it("publishes refresh after state internals with a canonical route", () => {
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-refresh-mechanism-remote-state")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-refresh-mechanism-remote-state")).toBe(
+      "/learn/terraform-mastery/terraform-internals/refresh-mechanism-remote-objects-state",
+    );
+  });
+});
