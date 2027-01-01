@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(19);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(20);\n    expect(terraformMasteryRegistry.getLesson("terraform-lesson-apply-engine-execution-recovery")?.status).toBe("published");\n    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-apply-engine-execution-recovery")).toBe(\n      "/learn/terraform-mastery/terraform-internals/apply-engine-execution-and-recovery",\n    );
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-planning-engine-proposed-changes")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-planning-engine-proposed-changes")).toBe(
       "/learn/terraform-mastery/terraform-internals/planning-engine-proposed-changes",
