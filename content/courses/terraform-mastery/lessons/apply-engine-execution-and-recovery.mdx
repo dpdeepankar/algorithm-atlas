@@ -1,0 +1,153 @@
+# Terraform Apply Engine: Execution Ordering, State Persistence and Recovery
+
+## Why apply is not a database transaction
+
+Planning computes a proposed transition. Applying that plan performs real operations against systems outside Terraform: cloud APIs, provider plugins, network services and a state backend. Those systems do not participate in one distributed ACID transaction. Terraform cannot generally undo a successful cloud API call merely because a later resource operation failed.
+
+The correct mental model is a coordinated sequence of graph operations with provider calls and state updates. Some operations may complete before a later operation reports an error. Recovery is therefore reconciliation, not rollback.
+
+## Learning objectives
+
+- Trace a reviewed plan through graph execution and provider resource operations.
+- Distinguish Terraform Core orchestration, provider RPCs and remote API side effects.
+- Explain how state is updated during and after apply.
+- Diagnose partial apply, cancellation, timeout and ambiguous remote outcomes.
+- Design safe retry and forward-recovery procedures.
+- Protect state, plan artifacts and production apply identities.
+
+## From plan to operations
+
+When a saved plan is supplied, Terraform applies the operations represented by that plan rather than silently creating a different proposal. The plan is decoded and used to construct the apply operation graph. Vertices represent work such as resource changes, data evaluation and dependency-sensitive operations. Edges constrain legal ordering.
+
+A resource operation crosses several boundaries:
+
+1. Core determines that the operation is eligible according to the graph.
+2. Core evaluates the planned configuration and values available at that point.
+3. Core invokes the provider through the plugin protocol.
+4. The provider validates or transforms arguments and calls the remote service.
+5. The provider returns a result or diagnostic.
+6. Core updates its in-memory state representation and coordinates dependent work.
+7. State is persisted through the configured state manager/backend as the operation proceeds and at operation completion boundaries.
+
+This is a conceptual trace, not a promise that every Terraform release uses the same internal function names or writes state at exactly the same point for every operation. For source investigation, pin the Terraform release and follow the command implementation, graph builder, operation vertices, provider interfaces and state manager for that release.
+
+## Provider lifecycle and remote side effects
+
+Provider resource operations commonly include create, read, update and delete. The protocol and framework determine the request and response shapes; the provider implementation translates them into service-specific API calls.
+
+A successful provider response does not mean every downstream system has converged. Some APIs are eventually consistent. A create call may return an identifier while a later read temporarily reports not found. A timeout may occur after the service accepted a request but before the provider received the response.
+
+Treat these outcomes differently:
+
+- **Definite rejection:** the service confirms it did not perform the requested operation.
+- **Definite success:** the service returns a successful result and a usable identity.
+- **Ambiguous outcome:** the client timed out or lost the response, so the remote side effect may or may not have happened.
+
+Blindly retrying an ambiguous create or delete can create duplicates or destroy the wrong object. Provider implementations should use service idempotency tokens where supported, reconcile by stable remote identity, and make read-after-write behaviour explicit.
+
+## State is a record of managed reality, not a transaction log
+
+Terraform state maps resource instance addresses to remote object identities and records attributes needed for future planning. It is not a complete event-sourced history of every API call. State also contains sensitive values and must be protected accordingly.
+
+During apply, Terraform must retain enough information to avoid losing track of completed remote operations. The state manager and backend handle persistence and locking according to the backend's capabilities. Remote backends may provide locking and version history, but the exact guarantees vary.
+
+Do not assume that a state file is atomically coupled to all remote infrastructure operations. The cloud provider and backend are separate systems. A backend write failure after a remote operation can leave remote reality ahead of the last durable state snapshot. Conversely, a provider operation can fail after earlier operations have already changed infrastructure.
+
+## Partial failure: what actually happened?
+
+Consider three independent operations A, B and C, plus D which depends on A. A and B may complete before C fails. D may have started after A succeeded. Terraform reports the error and stops or prevents further dependent work according to the execution state, but it does not reverse A, B or D as a general transaction rollback.
+
+After an apply failure, answer these questions before doing anything else:
+
+1. Which operations returned success?
+2. Which operations returned definite failure?
+3. Which operations timed out or have ambiguous outcomes?
+4. What does the durable state currently record?
+5. What does the remote control plane report now?
+6. Are any operations still running asynchronously in the provider or service?
+7. Is the state lock released, and is another writer attempting to operate?
+
+Preserve the full CLI diagnostics, provider logs, request IDs and cloud activity records. Do not publish raw logs or state snapshots if they contain credentials or customer data.
+
+## Recovery procedure
+
+A safe recovery sequence is:
+
+1. Stop competing Terraform writers for the affected state boundary.
+2. Preserve the failed run's plan, logs and backend version metadata in access-controlled storage.
+3. Inspect state using supported Terraform commands and backend history. Do not edit JSON by hand as the first response.
+4. Query the remote service for every operation with an ambiguous outcome.
+5. Reconcile missing state mappings through normal import or carefully justified state operations only after confirming remote identity and ownership.
+6. Run a fresh plan against the current configuration and reconciled state.
+7. Review destructive, replacement and drift actions independently.
+8. Apply the newly reviewed plan through the normal approval path.
+9. Record the incident, cause, state repair and evidence in the change record.
+
+A fresh plan is essential because the original plan describes assumptions made before the partial execution. Do not blindly replay a stale plan after remote state or Terraform state has changed.
+
+## Locking and concurrent writers
+
+State locking prevents supported concurrent state mutations against the same backend state object. It does not lock cloud resources globally, and it does not prevent an operator from changing infrastructure through another tool or console.
+
+Never disable locking to get around a stuck lock without first establishing that no legitimate operation owns it. Identify the lock owner, process and age; inspect the corresponding run; then use the backend's documented recovery procedure. Force-unlock is a last-resort administrative action, not a routine retry flag.
+
+Independent state files can reduce contention and blast radius, but splitting state introduces cross-state ordering and data-contract concerns. Choose boundaries based on ownership, lifecycle and failure domains rather than chasing maximum parallelism.
+
+## Cancellation and timeouts
+
+Cancelling a local Terraform process does not prove that every remote request was cancelled. A provider may have already sent a request, and a cloud service may continue an asynchronous operation after the client exits. Treat cancellation as an uncertain outcome until the remote system is inspected.
+
+Timeouts should reflect real service behaviour and operational objectives. Excessively short timeouts create ambiguous retries; excessively long timeouts tie up runners and delay incident detection. Provider timeouts do not necessarily cancel server-side work.
+
+## Security and production controls
+
+- Apply only from a trusted runner with a narrowly scoped workload identity.
+- Prefer OIDC or managed identity over long-lived cloud credentials.
+- Separate plan and apply permissions; apply should require an approved, protected artifact.
+- Restrict access to saved plans, state, JSON output and provider logs.
+- Pin Terraform and provider versions and review lock-file changes.
+- Require state locking and protect backend access with least privilege.
+- Record who approved and applied each production change.
+- Keep break-glass state repair separate from routine deployment permissions.
+
+A saved plan is not safe merely because it was generated by CI. Validate its provenance, commit, target environment, backend and age before applying it.
+
+## Failure modes and anti-patterns
+
+**Blind rerun:** repeats an operation whose remote outcome is unknown. Inspect remote identity and current state first.
+
+**Manual state JSON editing:** bypasses Terraform's address and state invariants. Prefer supported state commands and import workflows; use low-level repair only with a verified backup and expert review.
+
+**Force-unlock as a speed hack:** can permit concurrent writers and corrupt the intended workflow. Establish lock ownership first.
+
+**Assuming rollback:** cloud APIs and Terraform state do not form one transaction. Design forward recovery and resource-specific compensation where appropriate.
+
+**One giant state for convenience:** increases blast radius and contention. Decompose by ownership and lifecycle, while documenting cross-state dependencies.
+
+**Treating a successful exit as application health:** provider success may mean only that an API accepted a request. Add service-level health checks and post-deployment verification outside Terraform where needed.
+
+## Alternatives and when not to use Terraform apply
+
+Use a service-native deployment controller when the workload is continuously reconciled and Terraform's plan/apply lifecycle is not the right control loop. Use application rollout tools for application traffic shifting and health-based deployment decisions. Use scripts only for bounded imperative tasks that cannot be represented safely as managed infrastructure, and keep them idempotent and observable.
+
+Do not use Terraform provisioners as a substitute for configuration management or application deployment orchestration. They have weaker lifecycle semantics and complicate retry and recovery.
+
+## Exercises
+
+1. Draw an operation graph with two independent creates, one dependent update and one failing delete. Mark which operations may have completed when the delete fails.
+2. Explain why a provider timeout is an ambiguous outcome rather than proof of failure.
+3. Design a recovery checklist for a resource that exists remotely but is missing from state.
+4. Compare state locking with a cloud resource lock. What does each protect?
+5. Explain why reapplying the original saved plan after partial success may be unsafe.
+6. Propose an OIDC-based plan/apply identity split for production and identify the trust boundaries.
+7. Identify evidence required before force-unlocking a backend.
+
+## Adversarial review
+
+A release engineer says: "Apply failed, so Terraform rolled back everything. We can rerun the same plan."
+
+Reject or qualify each assumption. Identify the remote side effects, durable state, ambiguous requests, lock state and freshness of the original plan. Produce a forward-recovery sequence with explicit evidence gates.
+
+## Practical exit criteria
+
+You are ready to proceed when you can explain the Core-to-provider-to-API boundary, distinguish durable state from remote reality, classify definite and ambiguous outcomes, and produce a safe recovery plan without assuming transactional rollback.

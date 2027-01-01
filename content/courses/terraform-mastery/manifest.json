@@ -827,6 +827,31 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/planning-engine-proposed-changes.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-apply-engine-execution-recovery",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "apply-engine-execution-and-recovery",
+      "title": "Terraform Apply Engine: Execution Ordering, State Persistence and Recovery",
+      "summary": "Trace how Terraform executes a reviewed plan through graph operations and provider calls, understand state persistence and partial failure, and design safe recovery without assuming transactional rollback.",
+      "sequence": 6,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "terraform-apply-engine",
+        "provider-resource-operations",
+        "partial-apply",
+        "state-persistence",
+        "recovery"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-planning-engine-proposed-changes",
+        "terraform-lesson-graph-traversal-walkers"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/apply-engine-execution-and-recovery.mdx",
+      "status": "published"
     }
   ]
 }
