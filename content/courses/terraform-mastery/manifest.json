@@ -935,6 +935,33 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/refresh-mechanism-remote-objects-state.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-unknown-values-deferred-evaluation",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "unknown-values-deferred-evaluation",
+      "title": "Terraform Unknown Values and Deferred Evaluation",
+      "summary": "Model partial knowledge during planning, preserve stable resource identity, diagnose deferred reads, and design safe provider and module contracts around unknown values.",
+      "sequence": 10,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 100,
+      "conceptIds": [
+        "terraform-unknown-values",
+        "deferred-evaluation",
+        "plan-time-knownness",
+        "for-each-identity",
+        "provider-computed-values",
+        "deferred-data-sources"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-refresh-mechanism-remote-state",
+        "terraform-lesson-planning-engine-proposed-changes",
+        "terraform-lesson-null-unknown-sensitive-ephemeral"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/unknown-values-deferred-evaluation.mdx",
+      "status": "published"
     }
   ]
 }
