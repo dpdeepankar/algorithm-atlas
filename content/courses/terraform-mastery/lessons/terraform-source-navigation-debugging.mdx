@@ -1,0 +1,132 @@
+# Terraform Core Source Navigation and Debugging with Go
+
+## Why source navigation is an engineering skill
+
+Terraform behaviour is produced by several layers: command handling, configuration loading, evaluation, graph construction, planning, provider protocol calls, apply execution and state persistence. When a plan surprises you, the useful question is not "which file contains plan?" but "which boundary owns the behaviour, and what evidence proves it?"
+
+Source investigation turns an operational symptom into a reproducible hypothesis. It is not permission to depend on private internals in production integrations. Terraform's internal package structure changes; stable CLI behaviour, documented formats and provider protocols remain the appropriate contracts for external systems.
+
+## Learning objectives
+
+- Navigate the Terraform Core Go repository using package boundaries and call graphs.
+- Trace a CLI command into configuration loading, planning and graph execution.
+- Distinguish Core, provider protocol and remote API responsibilities.
+- Reproduce a defect with a minimal fixture and deterministic evidence.
+- Use Go tests, debugger, logs, CPU and heap profiles without confusing correlation with cause.
+- Propose a narrowly scoped fix and regression test.
+- Decide when to use documentation, issue search, provider logs or source debugging instead.
+
+## First principles: follow data and control
+
+A useful investigation follows two paths simultaneously.
+
+**Control flow** asks which function calls the next operation, under which conditions, and on which goroutine. **Data flow** asks where a value originated, how its type and unknown/null status change, and which component consumes it. A stack trace is a partial control-flow snapshot; a log line is an observation; neither alone proves the data-flow cause.
+
+Start from the user-visible command. Locate its command implementation and follow the concrete path into shared packages. Avoid assuming every command uses an identical pipeline. `plan`, `apply`, `show`, `state` and `init` have different entry points and may share lower-level components only after command-specific setup.
+
+## Repository orientation
+
+Use a pinned checkout, not an unrecorded moving branch:
+
+```bash
+git clone https://github.com/hashicorp/terraform.git
+cd terraform
+git checkout v1.17.3
+go version
+go test ./internal/command
+```
+
+Record the commit SHA, Go toolchain, operating system, Terraform version, environment variables and exact command. The public release page identifies Terraform 1.17.3 as the current release checked for this course run; its release notes state it was published on 2 December 2026 and built with Go 1.26.11. A repository's current main branch may require a different toolchain, so follow its checked-in toolchain declaration rather than forcing the release toolchain onto main.
+
+Useful first commands:
+
+```bash
+go list ./...
+go list -f '{{.Dir}}' ./internal/command
+grep -R "func .*Plan" -n internal
+grep -R "func .*Apply" -n internal
+go test ./internal/terraform -run TestName -count=1
+```
+
+Use `go list` to discover actual package paths. Search terms are entry points, not proof of ownership. Follow interfaces and concrete implementations. Tests often reveal intended invariants more clearly than comments.
+
+## A practical tracing method
+
+1. Reproduce the CLI symptom with the smallest configuration and local or mock provider possible.
+2. Capture the exact command, exit code, stdout/stderr, relevant logs and resulting plan/state metadata. Redact credentials and state values.
+3. Search for the command constructor/implementation, then follow the call into shared Core packages.
+4. Identify the boundary: HCL/config decoding, evaluation, graph transform/walk, planning, provider RPC, apply or backend persistence.
+5. Write a hypothesis that predicts an observable difference. Example: "the provider Read result is marked absent, so the refresh transform removes the instance before diff calculation."
+6. Find the narrowest existing test that exercises that boundary. Add a regression test before changing implementation.
+7. Run the focused test, then the package tests and broader required checks.
+8. Inspect the diff for unintended behaviour, compatibility changes and error-path regressions.
+
+Do not jump from a symptom to a guessed package name. Verify the call path in the checked-out revision. Internal symbols and directory layouts evolve.
+
+## Debugging Go code
+
+The baseline toolchain is the Go compiler and test runner. Use `go test -run TestName -count=1 -v` to avoid relying on cached results while iterating. Use `-race` where the package and test environment support it; race detection finds data races in executed paths, not all possible races.
+
+A debugger such as Delve can stop at a verified function, inspect arguments and follow goroutines. Debug symbols and build tags matter. Avoid logging complete Terraform values or provider request bodies because they can contain secrets. Prefer redacted identifiers, type/knownness summaries and correlation IDs.
+
+Use structured logs to correlate phases, but do not infer strict ordering from timestamps alone when concurrent graph operations are involved. A graph walk can execute independent vertices concurrently. Capture the operation identity and relevant dependency edges before attributing a race or ordering defect.
+
+## Profiles and performance evidence
+
+Use Go profiling only after defining a question. CPU profiles show where sampled CPU time is spent; heap profiles show allocation/retention evidence; goroutine profiles help inspect blocked or live goroutines. A profile is not a benchmark and one run is not a performance claim.
+
+For a defensible comparison:
+- Pin the same source revision except for the change under test.
+- Use identical Go version, OS, CPU allocation, configuration, provider versions and fixture data.
+- Separate cold initialization/cache effects from steady-state runs.
+- Record baseline and candidate with repeated measurements and report distributions, not a hand-picked fastest run.
+- Capture allocations, CPU, wall time and relevant external API call counts.
+- Explain noise, confidence and any changed workload.
+- Never claim improvement if the workload or environment changed materially.
+
+Do not optimize a hot-looking function without evidence. Provider API latency, network retries, graph concurrency and backend I/O can dominate local CPU. A faster Core loop may have no meaningful end-to-end effect.
+
+## Core versus provider debugging
+
+Terraform Core owns configuration semantics, graph orchestration, planning and state coordination. Providers own resource schemas and the provider-specific translation to remote APIs. A provider Read returning an incorrect not-found result is not automatically a Core refresh defect. Conversely, Core mishandling a valid protocol response is not fixed by adding retries in a provider.
+
+Use protocol logs and provider diagnostics carefully. Confirm whether the request reached the provider, what response category came back, and whether Core interpreted it correctly. Never include bearer tokens, client secrets, raw state or sensitive attribute values in issue reports.
+
+## Failure modes and anti-patterns
+
+- **Debugging main without pinning:** behaviour changes under you. Pin a tag or SHA and record it.
+- **Searching only for a function name:** multiple wrappers and interfaces may exist. Trace the concrete call path.
+- **Changing code before writing a failing test:** the fix can encode the investigator's mistaken model.
+- **Treating logs as truth:** logs may omit fields, reorder concurrent events or redact relevant context. Correlate with tests and protocol evidence.
+- **Profiling a synthetic microbenchmark only:** it may not represent end-to-end Terraform work. Use both focused and representative workloads.
+- **Broad refactoring during a bug fix:** it increases review surface and obscures causality. Keep the patch narrow.
+- **Leaking fixtures:** plans, state and provider traces can contain credentials. Use synthetic data and review artifacts.
+- **Assuming a provider bug is Core's fault:** identify the protocol boundary before changing either side.
+
+Do not use source debugging for a documented configuration error, a simple provider schema question, or a transient cloud outage with no reproducible Core behaviour. Start with the supported contract and operational evidence.
+
+## Exercises
+
+1. Pick one Terraform CLI command and identify its command entry point in the pinned source revision. Record the first three verified calls into shared packages.
+2. Trace a plan operation from configuration loading to the point where a provider plan RPC is invoked. Draw only call edges you verified.
+3. Find a test for an unknown value or resource replacement. Explain the invariant the test protects and what regression would violate it.
+4. Create a minimal provider fixture that returns a deterministic read error. Distinguish provider diagnostics from Core's handling of that response.
+5. Write a bug report containing version/SHA, OS, exact command, minimal config, expected/actual behaviour and redacted logs.
+6. Profile a repeatable local workload. Report baseline, repeated measurements, allocations and limitations. Do not claim a speedup unless a controlled candidate comparison supports it.
+7. Perform an adversarial review: what if the reproduction only occurs with concurrency, a remote backend, a provider retry or a stale cache? State which evidence is still missing.
+
+## Adversarial review checklist
+
+Before proposing a fix, answer:
+- Can the failure be reproduced on a pinned release and on the target branch?
+- Is the responsible layer proven by a test or protocol trace?
+- Does the regression test fail before the fix and pass after it?
+- Are cancellation, timeout, partial failure and retry paths covered?
+- Could the change expose sensitive values or alter diagnostics?
+- Does it preserve provider protocol and state compatibility?
+- Is the performance claim based on comparable repeated measurements?
+- Is there a smaller fix with less compatibility risk?
+
+## Key takeaway
+
+Terraform Core debugging is disciplined boundary tracing: pin the revision, reproduce the symptom, follow control and data flow, add a regression test, and measure only what the evidence supports. The goal is not to memorize today's package tree; it is to become effective when that tree changes.
