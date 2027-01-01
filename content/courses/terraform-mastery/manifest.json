@@ -991,6 +991,32 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/resource-addressing-module-paths-indexes-instances.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-terraform-source-navigation-debugging",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-03",
+      "moduleId": "terraform-module-03",
+      "slug": "terraform-source-navigation-debugging",
+      "title": "Terraform Core Source Navigation and Debugging with Go",
+      "summary": "Navigate Terraform Core's Go source, trace command and provider boundaries, reproduce defects, design regression tests and use profiling evidence responsibly.",
+      "sequence": 12,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 75,
+      "conceptIds": [
+        "terraform-go-source",
+        "core-debugging",
+        "call-graph-tracing",
+        "regression-testing",
+        "go-profiling"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-resource-addressing-module-paths-indexes-instances",
+        "terraform-lesson-provider-architecture-plugin-protocol-rpc-schemas",
+        "terraform-lesson-graph-traversal-walkers"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/terraform-source-navigation-debugging.mdx",
+      "status": "published"
     }
   ]
 }
