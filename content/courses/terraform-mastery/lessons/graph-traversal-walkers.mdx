@@ -1,0 +1,163 @@
+# Terraform Graph Traversal: Walkers, Readiness and Parallel Execution
+
+## Why traversal is a separate problem
+
+A dependency graph answers which operations must happen before other operations. Traversal answers how eligible work is selected, started, completed and coordinated. Conflating the two leads to a common operational mistake: assuming that a graph with many independent vertices will automatically run quickly.
+
+A valid graph can still execute slowly because provider calls are slow, a shared prerequisite is slow, the concurrency limit is low, or the remote API is throttling requests. Terraform can expose concurrency, but it cannot repeal service quotas or make a serial dependency chain parallel.
+
+## What you will learn
+
+- Explain readiness in a directed acyclic graph.
+- Distinguish graph depth, width, concurrency and throughput.
+- Describe Terraform's graph walker at a useful source-reading level.
+- Understand why concurrent callbacks require safe shared-state access.
+- Diagnose provider latency, throttling and dependency bottlenecks.
+- Design controlled experiments before changing parallelism.
+
+## First principles: readiness, not source order
+
+A vertex is ready when all of its required predecessor operations have completed successfully. A scheduler may start several ready vertices at once. When one finishes, its successors can become ready. This is different from executing HCL from top to bottom.
+
+Consider this graph:
+
+```text
+          network
+         /       \
+ application    gateway
+         \       /
+          outputs
+```
+
+The network is a prerequisite for both application and gateway. Those two branches may overlap. The final output work waits for both. The graph has a serial dependency depth even though some work can happen concurrently.
+
+Three quantities help reason about this:
+
+- **Width:** how many vertices could be ready at the same time.
+- **Depth:** the longest dependency chain.
+- **Concurrency limit:** the maximum number of operations the walker is allowed to run simultaneously.
+
+The concurrency limit is not the same as useful concurrency. If the graph has only one ready vertex, setting a limit of 50 does not create 50 independent operations.
+
+## Terraform's walker: a safe mental model
+
+Terraform builds operation-specific graphs and walks them while respecting their ordering edges. The low-level DAG walker coordinates vertex readiness; higher-level Terraform graph-walker code supplies evaluation context and operation-specific vertex execution.
+
+At a conceptual level:
+
+1. Identify vertices whose prerequisites have completed.
+2. Start eligible vertices while capacity remains.
+3. Collect completion and diagnostics.
+4. Release successors whose prerequisites are now satisfied.
+5. Continue until all reachable work completes or errors halt the walk.
+
+This is a model for reasoning, not a promise that every Terraform release uses identical internal structs or scheduling details. When investigating source, pin the Terraform release tag and follow the graph builder for the command being studied. Plan, apply and destroy can construct different graphs.
+
+## Concurrency creates correctness obligations
+
+Concurrent graph vertices may access shared operation state. Terraform's implementation therefore needs synchronization around shared structures. A provider or custom integration must not assume that resource operations are invoked serially unless its protocol and implementation explicitly guarantee that.
+
+For engineers building providers or tooling, distinguish:
+- Terraform Core graph concurrency.
+- Provider plugin request handling.
+- Provider SDK/framework internal concurrency.
+- Remote API concurrency and service quotas.
+
+A limit at one layer does not necessarily constrain all other layers. Provider code should protect mutable shared data, avoid global request state, use request-scoped contexts, and implement service-appropriate retry/backoff without retrying non-idempotent operations blindly.
+
+## The parallelism flag: what it does and does not do
+
+The CLI `-parallelism` setting limits concurrent graph operations for supported plan/apply/destroy workflows. It is an execution ceiling, not a target and not a provider-specific rate limiter.
+
+Increasing it may help when:
+- The graph has a broad ready set.
+- Operations spend substantial time waiting on independent I/O.
+- The provider and remote service can safely sustain additional concurrency.
+- Measurements show execution slots are the bottleneck.
+
+It may hurt when:
+- The API enforces strict request quotas.
+- Provider retries amplify traffic during an incident.
+- The runner has constrained CPU or memory.
+- Many operations contend on a shared backend or provider-side lock.
+- The graph is mostly a single chain.
+
+Do not raise parallelism to compensate for a slow single resource operation. Investigate that operation's provider logs, API latency, retry history and dependency prerequisites instead.
+
+## Failure, cancellation and partial progress
+
+A failed vertex can prevent dependent vertices from starting. Independent vertices may already have completed or may be in flight when an error is observed. A failed apply is therefore not a transactional rollback of every remote action.
+
+After failure:
+1. Preserve the full diagnostic and provider logs.
+2. Inspect the resulting state and remote infrastructure.
+3. Run a fresh plan after understanding the failure.
+4. Reconcile partial changes through normal Terraform operations.
+5. Avoid blind reruns when the provider operation may not be idempotent.
+
+Cancellation is also not proof that every in-flight remote request stopped. The CLI can cancel local work, but a remote API may have accepted a request already. Confirm remote outcome before retrying destructive or non-idempotent work.
+
+## Diagnosing traversal bottlenecks
+
+Use evidence from multiple layers:
+- Graph output to understand ordering and possible independent branches.
+- Terraform trace logs to identify vertex start/completion and waits.
+- Provider logs to separate Core scheduling from provider-side delays.
+- Cloud activity logs and service metrics to identify throttling and API latency.
+- State/backend telemetry to identify locking or persistence delays.
+
+A graph image is not a performance profile. A large number of nodes does not prove that graph traversal is the bottleneck.
+
+## Controlled benchmark protocol
+
+Never compare two runs unless the workload and environment are comparable. Record:
+- Terraform CLI version and provider lock-file digest.
+- Runner CPU, memory and operating environment.
+- Configuration commit and graph shape.
+- State size and remote infrastructure starting condition.
+- Provider/API region, service quotas and relevant rate limits.
+- Parallelism value, retries, errors and throttling responses.
+- Wall-clock duration plus per-operation timing where available.
+
+Use a baseline and multiple repeated runs. Alternate or randomize test order where practical to reduce warm-cache and time-of-day bias. Report median and spread, not only the fastest run. Do not claim improvement if the workload, state, provider version or service conditions changed.
+
+## Production design guidance
+
+- Keep real dependency edges narrow and meaningful.
+- Prefer data references over broad module-level `depends_on`.
+- Tune parallelism only after measuring a wide enough graph and identifying slot starvation.
+- Respect provider-specific retry and quota guidance.
+- Separate state by ownership and lifecycle, not as a crude concurrency hack.
+- Treat provider operations as potentially partial and externally observable.
+- Capture diagnostics before attempting recovery.
+
+Do not use a higher parallelism setting as a substitute for fixing a serial architecture, an overloaded API, or a slow provider implementation.
+
+## Worked reasoning
+
+Suppose a graph contains 12 independent resources, each requiring about 20 seconds of remote I/O, and the service safely permits four concurrent operations. The theoretical lower bound from concurrency alone is roughly three waves, not one. Actual duration will also include provider setup, retries, graph overhead and state persistence. This is a scheduling estimate, not a benchmark result.
+
+Now suppose the 12 resources all depend on one bootstrap operation that takes 90 seconds. That prerequisite dominates the critical path. Increasing parallelism from four to twenty cannot remove the 90-second dependency. Redesigning the bootstrap boundary may be more useful, but only if the dependency is genuinely unnecessary and the architecture remains correct.
+
+## Exercises
+
+1. Draw the ready set after each completion for a graph with one root, three branches and a final join.
+2. Explain why graph width does not equal observed concurrency.
+3. Predict the effect of changing parallelism from 5 to 20 for a chain of eight dependent operations.
+4. Design a diagnostic sequence for an apply that is slow only when a particular provider resource is present.
+5. Explain why a provider retry loop can make a throttling incident worse.
+6. Identify what evidence is needed before claiming that parallelism 20 outperforms parallelism 10.
+7. Describe a safe response to cancellation when a remote create request may already have been accepted.
+
+## Adversarial review
+
+Challenge these proposals:
+
+- "Set parallelism to 100 globally so deployments finish faster." Reject or accept only with evidence about graph width, provider behaviour, quotas and runner capacity.
+- "All resources completed eventually, so shared provider state is safe." Explain why successful outcomes do not prove race freedom.
+- "The apply command was cancelled, so no remote changes occurred." Identify the uncertainty around in-flight API requests.
+- "The graph has 200 nodes, so traversal must be slow." Demand timing evidence that separates graph overhead from provider and API latency.
+
+## Takeaway
+
+Terraform traversal schedules ready graph vertices while respecting dependency constraints and a concurrency ceiling. Performance depends on graph shape, provider behaviour, remote service limits and the execution environment. Measure the actual bottleneck before changing concurrency.
