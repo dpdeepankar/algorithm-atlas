@@ -306,7 +306,11 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(16);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(17);
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-dependency-graph-construction")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-dependency-graph-construction")).toBe(
+      "/learn/terraform-mastery/terraform-internals/dependency-graph-construction",
+    );
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-execution-lifecycle")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-execution-lifecycle")).toBe(
       "/learn/terraform-mastery/terraform-internals/execution-lifecycle",
