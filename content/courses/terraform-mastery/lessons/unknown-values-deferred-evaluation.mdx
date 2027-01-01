@@ -1,0 +1,163 @@
+# Terraform Unknown Values and Deferred Evaluation
+
+## Why unknown values exist
+
+Terraform must construct a useful plan before it can create every remote object. A resource identifier, generated hostname, allocated address, or provider-computed attribute may not exist until apply. Terraform therefore needs a representation for a value whose type is known but whose concrete value is not yet available.
+
+An unknown is not null, an empty string, a zero, or an error. It is a promise of a value that may become concrete later. Confusing these states creates brittle module contracts, invalid collection keys, surprising diffs, and unsafe attempts to force evaluation.
+
+The planning model has three inputs: configuration expresses desired intent, prior state records the last known object and values, and provider planning/refresh supplies current observations. Evaluation propagates known values where possible and preserves unknown portions where not. Terraform can often know an object's shape while some attributes remain unknown.
+
+## Learning objectives
+
+- Distinguish known concrete, known null, and unknown values.
+- Explain how unknowns propagate through expressions and object structures.
+- Identify values that must be known during planning, especially resource instance keys.
+- Design module interfaces that preserve useful plan-time information.
+- Diagnose deferred data-source reads and provider-computed values.
+- Explain why unknown is not a provider error and why null is not a safe substitute.
+- Evaluate performance, security, and operational consequences of excessive deferral.
+
+## 1. The value lattice mental model
+
+Think of evaluation as partial knowledge. A string can be known as `"eastus"`, known absent as `null`, or unknown because a resource has not yet produced it. These states have different semantics.
+
+```hcl
+resource "terraform_data" "allocation" {
+  input = "allocate"
+}
+
+resource "terraform_data" "consumer" {
+  input = {
+    # The value is unknown during the initial plan and becomes known after
+    # the allocation resource is applied.
+    allocation_id = terraform_data.allocation.id
+    # This value is already known during planning.
+    region        = "eastus"
+  }
+}
+```
+
+Terraform can plan the consumer because its structure and dependency are known even though one attribute is not. The dependency edge ensures the producer is applied before the consumer needs its final value. Do not describe this as Terraform guessing the ID; it is preserving an unknown placeholder with a known type and dependency provenance.
+
+A null is concrete information: there is no value. Unknown means Terraform cannot yet decide which concrete value will exist. Empty collections are also concrete and can have consequences very different from unknown collections.
+
+## 2. Propagation through expressions
+
+Unknowns generally propagate through operations that need their concrete input. For example, concatenating a known prefix with an unknown resource ID yields an unknown string. A conditional can sometimes retain known information when both branches agree, but if branch selection itself is unknown and the branches differ, the result remains unknown.
+
+```hcl
+locals {
+  endpoint = "https://" + terraform_data.allocation.id
+  # The endpoint is unknown until the ID is known.
+}
+```
+
+Object and tuple values can be partially known. A plan may show known attributes alongside unknown attributes. This is useful: do not collapse an entire object into a fabricated placeholder merely because one field is not known.
+
+Functions have different requirements. Some can operate on type and shape alone; others require concrete values. A function that must inspect an unknown string cannot invent a result. Error messages should be interpreted in the context of whether Terraform has enough information to evaluate the expression at plan time.
+
+## 3. The plan-time identity boundary
+
+The most important practical constraint is that Terraform must know how many resource instances to plan and how to address them. Therefore `count` must be known during planning, and the keys of `for_each` must be known and stable. Values inside each instance can remain unknown.
+
+Bad design:
+
+```hcl
+resource "terraform_data" "items" {
+  for_each = toset([terraform_data.seed.id])
+  input    = each.key
+}
+```
+
+If the seed ID is provider-generated during apply, Terraform cannot know the instance key and cannot construct a stable plan. This is not fixed by adding `depends_on`: dependencies order operations; they do not make a provider-generated value available before creation.
+
+Better design: derive keys from caller-known intent and pass unknown values as payload.
+
+```hcl
+variable "services" {
+  type = map(object({
+    image = string
+  }))
+}
+
+resource "terraform_data" "service" {
+  for_each = var.services
+  input = {
+    name  = each.key
+    image = each.value.image
+  }
+}
+```
+
+The keys are known from configuration. Computed IDs can be outputs or attributes consumed downstream. If a remote API only reveals identity after creation, use a stable caller-supplied key for Terraform addressing and store the remote ID as an attribute.
+
+## 4. Deferred data-source evaluation
+
+A data source can be read during planning when its arguments are known. If its arguments depend on values that will only exist after a managed resource is created or changed, Terraform may defer the read until apply. Its result then becomes unknown in the plan, and downstream expressions inherit that uncertainty.
+
+This can be correct, but it reduces plan-time visibility. A reviewer may not see a final image digest, subnet selection, or remote policy result until apply. Avoid making critical safety decisions depend on data that is necessarily deferred when a known input or explicit contract could be used instead.
+
+Use `depends_on` on data sources sparingly. It can intentionally defer reads, but broad dependencies can turn a mostly-known plan into a plan with many unknowns. Prefer expressing real data dependencies through arguments. Do not add `depends_on` just to silence a misunderstood ordering issue.
+
+## 5. Provider planning and computed attributes
+
+Provider schemas distinguish required, optional, computed, and optional-plus-computed attributes. During planning, providers may preserve unknown values for computed attributes because the remote service will determine them. Providers must not replace unknown planned values with arbitrary defaults. Framework plan modifiers can implement narrowly justified behaviours, but broad unknown-to-known coercion can cause inconsistent result errors or conceal real changes.
+
+For provider authors, the key invariant is that the planned value and applied state must satisfy the framework's consistency rules. Test create, update, import, refresh, replacement, and plan modifiers with unknown and null inputs. A provider should return diagnostics for invalid requests, not manufacture values to make a plan look tidy.
+
+## 6. Debugging unknowns
+
+Use `terraform plan` and inspect the plan's JSON representation with `terraform show -json <planfile>`. Unknown markers in planned values are evidence of deferred knowledge, not a promise that the final value will equal a guessed placeholder. Protect plan files: they can contain sensitive values even when terminal output is redacted.
+
+When a plan contains unexpected unknowns, trace backwards:
+1. Identify the first unknown attribute, not just the final expression that displays it.
+2. Determine whether it comes from a provider-computed field, a resource replacement, a deferred data source, or an input.
+3. Inspect whether the instance key or count is unknown.
+4. Check whether an explicit dependency caused unnecessary deferral.
+5. Decide whether the uncertainty is unavoidable or whether the interface can use known intent.
+6. Re-run a plan after correcting the model; do not assume a textual placeholder is the actual value.
+
+Do not use `-target` as a routine cure. Targeting changes the planning scope and can hide dependencies or unrelated changes. It is a recovery tool for exceptional cases, not a module design strategy.
+
+## 7. Security and performance implications
+
+Unknown values can reduce the information available to policy checks and reviewers. A policy must distinguish a known safe value from an unknown value; treating unknown as safe creates a fail-open control. For security-sensitive fields, use policy semantics that reject, defer, or require an explicit review when the value cannot be established at the required stage.
+
+Sensitive marking controls display, not the underlying knowledge state and not encryption. A value can be both sensitive and unknown. Plan files and state still need access controls. Avoid printing entire plan JSON documents into CI logs.
+
+Excessive deferral can increase apply-time failures because validation moves later, and it can make plans harder to review. However, forcing values to be known through unnecessary data-source reads or graph dependencies can increase API calls and reduce parallelism. Measure before optimising: record provider/API call counts, plan duration, apply duration, and the same fixture or infrastructure state across comparable runs. Never infer a speedup from one anecdotal plan.
+
+## 8. Alternatives and when not to use them
+
+- Use stable caller-known map keys when resource identity must be known during planning.
+- Use outputs for provider-generated values rather than trying to turn them into instance keys.
+- Use explicit validation when a value must be concrete before planning.
+- Use data sources for genuine external lookups, not to recompute values already available from configuration or state.
+- Use `depends_on` only for real hidden ordering dependencies; it does not solve unknown identity.
+- Do not use `-target` to mask an interface that depends on apply-time identity.
+- Do not substitute empty strings or null for unknown values merely to make expressions evaluate.
+
+## Worked reasoning checks
+
+**Case A:** A resource ID is unknown, but the resource's `for_each` keys come from a known input map. The plan can create stable instances; the ID remains unknown in payload attributes.
+
+**Case B:** A data source requires an ID generated by a resource being created in the same apply. The read may be deferred. Downstream attributes remain unknown until apply. This is valid if the consumer does not require those values as instance keys.
+
+**Case C:** A policy sees an unknown public network access setting. It must not interpret the absence of a concrete value as disabled. Require a known secure value or an explicit review path.
+
+## Exercises
+
+1. Classify twelve values as known concrete, known null, or unknown. Explain which distinctions affect provider arguments.
+2. Given a `for_each` map whose values contain generated IDs but whose keys are caller-supplied, predict what can be planned.
+3. Rewrite a configuration that uses a provider-generated ID as a `for_each` key.
+4. Explain why adding `depends_on` does not make an apply-time ID available during planning.
+5. Diagnose a deferred data source and identify the earliest unknown in its argument chain.
+6. Design a policy outcome for unknown encryption and network exposure attributes.
+7. Propose a controlled benchmark comparing broad dependency deferral with direct expression dependencies. Specify fixed inputs, provider version, state fixture, repetitions, API call counts and latency distributions; do not invent measurements.
+
+## Adversarial review
+
+Challenge a module that converts every unknown string to an empty string, uses `-target` in its standard pipeline, and allows unknown security settings through policy. Identify the broken invariants, explain the operational failure modes, and propose a design where instance identity is known while computed payload values remain unknown.
+
+A correct design preserves uncertainty honestly. Terraform can resolve it later; your module should not lie about it now.
