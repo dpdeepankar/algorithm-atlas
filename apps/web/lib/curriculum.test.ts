@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(24);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(25);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-unknown-values-deferred-evaluation")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-unknown-values-deferred-evaluation")).toBe(
       "/learn/terraform-mastery/terraform-internals/unknown-values-deferred-evaluation",
@@ -394,6 +394,11 @@ describe("Terraform Mastery curriculum", () => {
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-functions-templates-advanced-expressions")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-functions-templates-advanced-expressions")).toBe(
       "/learn/terraform-mastery/advanced-language/functions-templates-advanced-expressions",
+    );
+
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-resource-addressing-module-paths-indexes-instances")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-resource-addressing-module-paths-indexes-instances")).toBe(
+      "/learn/terraform-mastery/terraform-internals/resource-addressing-module-paths-indexes-instances",
     );
     expect(getCurriculumRegistry("terraform-mastery")).toBe(terraformMasteryRegistry);
   });

@@ -1,0 +1,150 @@
+# Terraform Resource Addressing: Module Paths, Indexes and Instances
+
+## Why addresses are operational identity
+
+Terraform does not manage a resource block as one vague object. It manages resource instances, each identified by an address. An address connects configuration, state, plans, imports, moved declarations, targeting and diagnostics. A wrong address is therefore not a cosmetic typo: it can select the wrong instance, fail to match an object, or make a refactor appear to require destruction and creation.
+
+A useful model is that a resource block is a factory definition and an instance address is the stable name of one managed instance. The address is not necessarily the remote cloud ID. The provider's remote identity is stored in the state binding associated with the Terraform address.
+
+## What you will learn
+
+- Parse root, child-module, resource and instance addresses.
+- Distinguish singleton, count-indexed and for_each-keyed instances.
+- Explain how addresses map configuration to state and plan changes.
+- Refactor addresses safely with moved blocks and controlled state operations.
+- Diagnose imports, targeting and replacement plans without guessing.
+- Review address changes adversarially before production apply.
+
+## Address grammar and layers
+
+A root resource address can look like `azurerm_resource_group.platform`. A module instance can be addressed as `module.network`; a resource inside it becomes `module.network.azurerm_virtual_network.this`. Nested modules extend the path: `module.foundation.module.network.azurerm_subnet.this`.
+
+Repeated instances add an instance key. With `count`, the key is a zero-based integer, such as `azurerm_linux_virtual_machine.worker[2]`. With `for_each`, the key is a string, such as `azurerm_linux_virtual_machine.worker["api"]`. A module using repetition also has an instance key: `module.service["payments"].azurerm_linux_web_app.this`.
+
+Do not confuse the address of a resource block with an address of one of its instances. When a resource has no repetition, its single instance has no bracketed key. Once count or for_each is used, each instance has a distinct key.
+
+## count and for_each: identity consequences
+
+`count` is appropriate when instances are genuinely interchangeable and positional identity is acceptable. The index becomes part of the Terraform address. If a list is used to derive count and an element is removed from the middle, later indexes can shift. Terraform may then associate a surviving address with a different logical item, producing updates or replacements that are surprising and potentially destructive.
+
+`for_each` is generally safer when instances have meaningful names. A map key or set member becomes the stable address key. Prefer caller-controlled, known, durable keys such as service names or environment identifiers. Do not derive keys from provider-generated IDs because instance identity must be known while Terraform constructs the plan.
+
+Example:
+
+```hcl
+variable "services" {
+  type = map(object({ sku = string }))
+}
+
+resource "terraform_data" "service" {
+  for_each = var.services
+  input = {
+    name = each.key
+    sku  = each.value.sku
+  }
+}
+```
+
+The address `terraform_data.service["payments"]` is tied to the key, not to the order of map elements. Renaming the key is an identity change unless Terraform is explicitly told that the old and new addresses represent the same object.
+
+## Configuration, state and remote identity
+
+Three identities must remain distinct:
+
+1. **Configuration address**: where the desired instance is declared.
+2. **State address and binding**: the Terraform address associated with a provider-managed object and its recorded attributes.
+3. **Remote identity**: the provider/API identifier, such as an Azure resource ID.
+
+Terraform uses addresses to match configured instances to state instances. Providers use remote identity to read or mutate the remote object. A remote ID does not replace the Terraform address, and renaming an HCL label does not rename the cloud object.
+
+When an address disappears from configuration, Terraform may plan to destroy its state-bound object. When a new address appears, Terraform may plan to create another object. A moved block communicates that the address changed while the managed object should remain the same.
+
+## Safe refactoring with moved blocks
+
+For a refactor from a root resource to a child module, declare the address mapping in configuration:
+
+```hcl
+moved {
+  from = azurerm_resource_group.platform
+  to   = module.foundation.azurerm_resource_group.platform
+}
+```
+
+For an instance-key rename, a moved declaration can map one instance address to another. Keep the mapping in version control long enough for all relevant workspaces and state histories to process it. Removing migration declarations too early can break lagging environments.
+
+A moved block is not a general-purpose way to transfer an object between unrelated states. Cross-state migration needs an explicit ownership and coordination procedure, backups, import/removal sequencing and protection against two states managing the same remote object.
+
+## Inspection and operational commands
+
+Start read-only:
+
+```bash
+terraform state list
+terraform state show 'module.network.azurerm_subnet.this["private"]'
+terraform plan -out=tfplan
+terraform show -json tfplan
+```
+
+Use quotes around addresses containing brackets or quoted keys so the shell does not interpret them. Inspect the plan's resource addresses and actions before applying. `terraform state list` reports addresses in the selected workspace/backend context; it is not a global inventory of every state in an organisation.
+
+Targeting is a troubleshooting or recovery tool, not a routine deployment strategy. `-target` can omit dependencies and unrelated changes, leaving a partial result that a later full plan must reconcile. A targeted apply does not prove the whole configuration is converged.
+
+## Import and address selection
+
+Import binds an existing remote object to a Terraform address. The address must identify the intended resource instance and its provider configuration must be correct. For repeated resources, the key must be explicit, for example:
+
+```bash
+terraform import 'terraform_data.service["payments"]' payments-remote-id
+```
+
+Import does not magically generate a correct configuration or prove that every argument matches the remote object. Follow it with a normal plan and review any proposed changes. Never import one remote object into two independent state files unless a carefully designed handoff prevents concurrent ownership.
+
+## Security, performance and failure modes
+
+Addresses often appear in plan output, state listings, logs and CI artifacts. They can disclose internal service names, environment names or topology. Avoid putting secrets in keys, labels or addresses; sensitive marking does not make an address a secret-management system.
+
+Large repeated resources can produce long plans and noisy diffs when keys are unstable. Address design can reduce churn, but performance claims require controlled measurements: same Terraform/provider versions, same state size, same API conditions, repeated runs, recorded request counts and latency distributions. Do not infer speed from a smaller-looking HCL file.
+
+Common failures include shell quoting mistakes, confusing a module block with a module instance, changing keys without a migration, using list position as durable identity, applying a moved block to the wrong workspace, and treating remote IDs as Terraform addresses. Do not use direct state surgery when a declarative moved block expresses the refactor. Do not use targeting as a substitute for fixing the dependency graph.
+
+## Worked example 1: predict addresses
+
+Given `module.app["billing"].terraform_data.release`, identify the module instance key (`billing`), resource type (`terraform_data`), resource label (`release`) and singleton instance (no resource-level key). The module itself is repeated; the resource inside each module instance is not.
+
+## Worked example 2: key stability
+
+A map contains `api`, `worker` and `billing`. Removing `worker` does not renumber `billing` because its key remains `billing`. In contrast, a count derived from a list can shift later indexes after middle deletion. Explain why a business identity belongs in a for_each key when it is known and stable.
+
+## Worked example 3: refactor review
+
+A resource moves from root to `module.platform`. Without a moved declaration, Terraform can interpret the old address as removed and the new address as new. With a correct moved mapping, Terraform can preserve the binding. Validate the mapping against each workspace's state and inspect the plan before apply.
+
+## Independent practice
+
+1. Parse `module.core.module.network.azurerm_subnet.this["private"]`.
+2. Explain the difference between resource block address and instance address.
+3. Predict the effect of deleting the first element from a count-derived list.
+4. Design stable for_each keys for three named services.
+5. Write a moved block for a root resource moved into `module.foundation`.
+6. Explain why a moved block cannot by itself transfer ownership between two backends.
+7. Write a safely quoted state-show command for a keyed instance.
+8. Identify the risk of targeting only a subnet during a network refactor.
+
+### Worked answer checks
+
+1. Two module path segments, then resource type and label, then string instance key.
+2. A block can expand to multiple instances; each instance has its own key/address.
+3. Later indexes may refer to different logical elements and can trigger unintended changes.
+4. Use stable names such as `api`, `worker`, `billing`, not generated remote IDs.
+5. Map the exact old address to the exact new module-qualified address.
+6. Two states can race to manage the same remote object; ownership transfer needs coordinated removal/import and locking.
+7. Quote the complete address as one shell argument.
+8. Dependencies or required related changes may be omitted, leaving a partial deployment.
+
+## Adversarial review
+
+Assume a production plan proposes destroying `module.service["payments"].azurerm_linux_web_app.this` and creating `module.service["billing"].azurerm_linux_web_app.this`. Do not approve based only on a matching remote name. Verify the input map diff, key provenance, moved declarations, workspace, backend, provider subscription and remote IDs. Ask whether the change is an intentional rename, accidental key mutation, wrong workspace or state-binding loss. Require evidence from the plan and state inspection.
+
+## Takeaway
+
+Terraform addresses are the names by which Core tracks instances across configuration, state and plans. Choose stable keys, understand module paths, preserve identity explicitly during refactors, and inspect the exact workspace before any state-changing operation.
