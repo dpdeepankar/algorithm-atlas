@@ -306,7 +306,11 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(23);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(24);
+    expect(terraformMasteryRegistry.getLesson("terraform-lesson-unknown-values-deferred-evaluation")?.status).toBe("published");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-unknown-values-deferred-evaluation")).toBe(
+      "/learn/terraform-mastery/terraform-internals/unknown-values-deferred-evaluation",
+    );
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-state-internals-serialization-lineage-serial")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-state-internals-serialization-lineage-serial")).toBe(
       "/learn/terraform-mastery/terraform-internals/state-internals-serialization-lineage-serial",
