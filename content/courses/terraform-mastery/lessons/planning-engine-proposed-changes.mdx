@@ -1,0 +1,155 @@
+# Terraform Planning Engine: Proposed Changes, Diffs and Change Semantics
+
+## Why planning is more than comparing two files
+
+A Terraform plan is not a textual diff between HCL files. It is a proposed transition from the state Terraform currently knows about to the state implied by configuration, after provider refresh and planning logic have supplied the information available at plan time. The plan must account for provider schemas, prior state, configuration, lifecycle rules, dependencies, and values that may not yet be known.
+
+This distinction matters in production. A one-line configuration edit can cause replacement of a critical resource; a large HCL refactor can produce no infrastructure change when addresses and values remain equivalent. Reviewing source diffs alone is therefore not an adequate change-control process.
+
+## What you will learn
+
+- Distinguish configuration, prior state, refreshed state and planned state.
+- Explain provider planning and computed or unknown attributes.
+- Read create, update, delete and replacement actions.
+- Understand why replacement ordering is graph-dependent.
+- Use saved plans safely and recognise their security implications.
+- Diagnose noisy plans, drift and provider-induced changes.
+- Design evidence-based plan review and controlled performance studies.
+
+## The planning inputs
+
+Think of planning as a reconciliation calculation with four important inputs:
+
+1. **Configuration** describes the desired arguments and resource instances.
+2. **Prior state** records the last known mapping and values Terraform persisted.
+3. **Refreshed observations** are provider results about remote objects, when refresh is performed.
+4. **Provider planning rules** describe schema types, defaults, computed attributes, replacement requirements and provider-specific planning behaviour.
+
+Terraform combines these inputs to produce planned resource changes and an execution graph. This is not a universal field-by-field JSON comparison. Providers can participate in planning, and schema semantics influence whether a value is configurable, computed, optional, unknown or requires replacement.
+
+A useful mental model is:
+
+`configuration + prior state + refreshed observations + provider semantics
+  -> planned values + actions + diagnostics`
+
+The equation is conceptual. It does not specify every internal function call or guarantee that every remote attribute is known during planning.
+
+## Value states: known, null and unknown
+
+A known value can be compared and included in a proposed change. Null generally represents absence or an unset value, subject to the attribute's schema and defaults. An unknown value means Terraform cannot determine the final value yet, commonly because it depends on an object that will be created or changed during apply.
+
+Unknown is not the same as null, empty string or a wildcard. It is a deliberate part of the planning model. For example, a newly created resource's generated identifier cannot usually be known until the provider creates the remote object. Downstream configuration can still refer to that identifier; Terraform records the dependency and defers the value.
+
+Do not force unknown values into guessed defaults merely to make a plan look cleaner. That hides uncertainty and can create incorrect assumptions in policy checks or automation.
+
+## Resource change actions
+
+The common action categories are:
+
+- **Create:** no prior managed object exists at the address and Terraform plans to create one.
+- **Update in place:** the provider indicates that an existing object can be modified without replacement.
+- **Delete:** the object is no longer desired or is explicitly being destroyed.
+- **Replace:** the old object must be destroyed and a new object created, or a new object created before the old one is destroyed when lifecycle and provider semantics permit it.
+- **No-op:** no managed change is proposed for that instance.
+
+Replacement is not just a larger update. It can change identifiers, endpoints, data durability, downtime and dependent resources. The provider schema may mark an argument as replacement-sensitive, or a provider's planning logic may determine that a change cannot be applied in place.
+
+Always inspect the exact action and replacement paths. Never infer replacement safety from a friendly summary alone.
+
+## Diff calculation and provider semantics
+
+A plan's change representation captures before and after values, action sequences, unknown markers and sensitivity metadata. The human-readable output is a projection of that structured plan, not the entire internal representation.
+
+Provider schemas affect the meaning of fields:
+- Required arguments must be supplied by configuration.
+- Optional arguments may have defaults or be omitted.
+- Computed attributes are typically populated from provider observations.
+- Optional-computed attributes can have more nuanced configuration and provider behaviour.
+- Replacement requirements determine whether a change can be updated in place.
+- Sensitive markings affect display and handling, but do not automatically encrypt every artifact containing the value.
+
+Provider bugs or inconsistent remote APIs can produce surprising plans. When a field repeatedly changes without configuration changes, investigate refresh behaviour, normalization, API eventual consistency and provider version changes before adding `ignore_changes`.
+
+## Refresh, drift and planning modes
+
+Refresh asks the provider to observe remote objects and update Terraform's view. Drift exists when remote reality differs from the configuration or the prior state model. A plan may reveal drift, configuration changes, or both.
+
+Refresh-only planning is useful when the goal is to inspect and record remote changes without proposing configuration-driven remediation. It does not mean that the infrastructure has been repaired. A normal plan may propose changes to bring remote objects back toward configuration.
+
+Avoid disabling refresh as a routine way to obtain a faster or quieter plan. It can conceal remote changes and produce decisions from stale observations. Use refresh controls only when the operational reason is understood and the resulting uncertainty is explicitly accepted.
+
+## Replacement ordering and graph implications
+
+A replacement may require two graph operations: destroy the old instance and create the new one, or create the new instance before destroying the old one when `create_before_destroy` is valid. The correct order depends on dependencies, provider constraints, uniqueness rules and lifecycle settings.
+
+Create-before-destroy is not a magic zero-downtime switch. It can fail when the remote platform requires a globally unique name, when capacity is unavailable, when dependent systems cannot tolerate two instances, or when the provider cannot express the transition safely. It can also temporarily double cost.
+
+A replacement plan should trigger explicit review of:
+- Data persistence and backup requirements.
+- Name and address uniqueness.
+- Downstream consumers and dependency edges.
+- Temporary capacity and cost.
+- Cutover, health verification and rollback or forward-recovery procedures.
+
+## Saved plans and security
+
+A saved plan is an executable change artifact, not merely a report. It can contain configuration and state-derived values, including sensitive information even when normal terminal output redacts those values. Treat plan files as confidential: restrict artifact access, encrypt storage and transport, use short retention, and never commit them to source control.
+
+Apply the exact reviewed saved plan when the workflow requires approval of a specific proposal. If configuration, state or relevant execution context changes, regenerate and review a new plan rather than assuming an old artifact remains appropriate. A plan can also become stale when state has changed since it was created.
+
+Do not publish `terraform show -json` output indiscriminately. Machine-readable output can expose values that are redacted in terminal output. Policy engines and CI jobs must handle it as sensitive data.
+
+## Production plan review
+
+A robust review asks more than "does it say two resources will change?"
+
+1. Confirm workspace, backend, account/subscription and target environment.
+2. Confirm Terraform and provider versions and the lock-file changes.
+3. Inspect create, update, delete and replacement counts.
+4. Inspect before/after values for critical resources.
+5. Identify unknown values and understand their dependencies.
+6. Review drift separately from intended configuration changes.
+7. Check IAM, network exposure, encryption, retention and cost implications.
+8. Confirm state locking and that the plan is based on the intended state.
+9. Require explicit approval for destructive or replacement actions.
+10. Apply the reviewed saved plan in a controlled identity context.
+
+Plan policy should fail closed for high-risk unknowns where the policy cannot establish safety. A policy engine must not interpret missing or unknown data as proof of compliance.
+
+## Performance and diagnosis
+
+Planning time can be dominated by provider refresh/API latency, graph size, provider startup, state backend operations, expression evaluation or local CPU. A large diff does not prove diff calculation is the bottleneck.
+
+For a performance claim, record a baseline and hold Terraform version, provider lock digest, configuration commit, state size, remote resource set, runner, credentials, network path and service quota constant. Repeat runs, capture phase and provider timings, and report median plus spread. Do not compare a warm cached run to a cold run and call the difference an engine improvement.
+
+## Alternatives and when not to use them
+
+- Use refresh-only mode to reconcile recorded observations when that is the intended operation, not to avoid reviewing drift.
+- Use a saved plan for approval-bound workflows; use a fresh interactive plan for exploratory local work.
+- Use provider-specific import or migration workflows when adopting existing objects; do not disguise ownership changes as ordinary updates.
+- Use targeted planning only for exceptional recovery or diagnosis. Routine targeting can omit dependencies and produce an incomplete view of the system.
+- Do not use `ignore_changes` to silence unexplained perpetual diffs. Find the normalization or ownership problem first.
+
+## Exercises
+
+1. Explain why a plan is not an HCL text diff.
+2. A new resource's ID is unknown at plan time. Show how a downstream resource can still depend on it.
+3. Classify create, update, delete and replacement actions and list one operational risk for each.
+4. Explain why `create_before_destroy` may fail for a globally unique DNS name.
+5. A plan shows a field changing on every run. Propose a diagnostic sequence before considering `ignore_changes`.
+6. Explain why saved plan files and JSON plan output require confidential handling.
+7. Design a review gate that rejects destructive production changes unless an approved evidence record exists.
+
+## Adversarial review
+
+Challenge these proposals:
+
+- "The plan is green, so production change is safe." Identify missing identity, policy, data, quota and operational checks.
+- "Unknown values are probably empty strings." Explain why this corrupts the model.
+- "A replacement is just delete plus create, so retry is harmless." Explain data and availability risks.
+- "Target only the failed resource to keep the plan small." Explain how omitted dependencies can invalidate the intended change.
+- "The plan JSON is safe because the terminal redacts secrets." Explain artifact exposure and access control.
+
+## Takeaway
+
+Terraform planning combines configuration, state, provider observations and provider-specific semantics into a proposed transition. Review the structured meaning of actions, unknowns and replacements, protect saved plan artifacts, and require evidence proportionate to the production blast radius.
