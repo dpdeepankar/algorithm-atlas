@@ -1,0 +1,138 @@
+# Enterprise Terraform Repository and Root-Module Architecture
+
+## Why repository layout is an operational control
+
+Repository structure determines who can change infrastructure, which changes are reviewed together, what state a pipeline can access, how modules are released, and how far a faulty plan can reach. A repository boundary is not automatically a security boundary, and a directory boundary is not an ownership boundary. The design must connect source layout to execution identity, backend permissions, approval policy and state isolation.
+
+The central question is not monorepo versus multirepo. It is which changes need to be coordinated, reviewed, released and authorized together. A monorepo can make shared-module changes visible across consumers, but needs sound ownership rules and impact-aware CI. Multiple repositories can isolate permissions and release cadence, but create version coordination, duplicated automation and discoverability costs.
+
+## What you will learn
+
+- Distinguish source, deployment, ownership and state boundaries.
+- Compare monorepo, multirepo and hybrid layouts using explicit criteria.
+- Design root modules as deployable compositions rather than giant reusable libraries.
+- Define ownership and blast-radius boundaries.
+- Separate reusable child modules from environment-specific root configuration.
+- Connect repository layout to backend permissions and CI/CD identity.
+- Review an enterprise layout adversarially without assuming folders provide isolation.
+
+## Four boundaries that must not be confused
+
+1. Source boundary: where code is stored and reviewed.
+2. Deployment boundary: what one plan/apply operation can change.
+3. State boundary: which resource bindings share one state snapshot and lock.
+4. Authorization boundary: which identity can read, write, approve or destroy those resources.
+
+These boundaries can align, but often do not. Two directories in one repository can still use the same cloud identity and backend permissions. Two repositories can still write to the same state key. A separate state file does not help if every pipeline identity can access every production backend. State decomposition should follow lifecycle, ownership, failure-domain and coordination requirements, not arbitrary folder count.
+
+## Monorepo, multirepo and hybrid models
+
+A monorepo commonly contains reusable modules, environment root modules, examples, tests and shared automation. Strengths include atomic refactors, consistent tooling, searchable usage and testing a module change against consumers in one change set. Risks include broad write access, expensive CI when path filtering is weak, accidental coupling between unrelated environments and unclear ownership without CODEOWNERS.
+
+A multirepo model may place each shared module in a separately versioned repository and each deployment root in its own repository. This can provide clearer permissions and independent release cadence. It also creates dependency pinning, registry publication, compatibility testing and coordinated rollout work. A module release is not safe merely because its own tests pass: consumer roots must validate the released contract.
+
+A hybrid often works well: a governed modules repository, a platform or landing-zone repository, and separate application/environment roots where authorization or lifecycle isolation warrants it. Avoid splitting every tiny module into a repository. Repository count is not a proxy for security maturity.
+
+Choose using a decision record comparing team ownership, release cadence, change coupling, permission granularity, state boundaries, CI duration, module reuse, audit requirements and recovery ownership. State explicitly which trade-off is accepted.
+
+## Root modules are deployment compositions
+
+A root module is the configuration directory Terraform runs as a deployment unit. It composes providers, backend configuration, child modules, data sources, policy-relevant metadata and outputs. It should represent a coherent lifecycle and authorization boundary.
+
+A root module should not become a generic dumping ground. If unrelated platform components have different owners, change windows, blast radii or recovery procedures, combining them into one root may force unnecessary coordination and enlarge the impact of a plan. Conversely, splitting tightly coupled resources across roots creates orchestration and cross-state dependency problems.
+
+A child module should encapsulate a reusable capability with a deliberate input/output contract. It should not secretly choose the production subscription, backend key, credentials or environment. Those decisions belong at the root or execution platform, where they can be reviewed and controlled.
+
+Illustrative layout:
+
+~~~text
+terraform-platform/
+  modules/resource-group/
+  modules/network/
+  modules/private-dns/
+  live/dev/platform-network/
+  live/dev/shared-services/
+  live/uat/platform-network/
+  live/uat/shared-services/
+  live/prod/platform-network/
+  live/prod/shared-services/
+  policies/
+  docs/adr/
+  docs/runbooks/
+~~~
+
+This layout is illustrative, not a universal prescription. Folders only communicate intent. Actual isolation requires separate backend keys or storage boundaries, scoped identities, branch protections and pipeline permissions.
+
+## Root-module contracts and composition
+
+A root should make environment-specific values explicit: subscription identity, region, naming, network ranges, feature choices and module versions. It should avoid hidden reliance on an operator's ambient CLI login or mutable local files. Inputs should be validated before expensive provider calls where possible.
+
+A reusable module should expose only values consumers need. Avoid leaking every provider argument through a pass-through wrapper. Excessive pass-through creates a weak abstraction that breaks whenever the provider schema changes. Also avoid modules that hide lifecycle behaviour behind dozens of booleans. Prefer small capability modules and compose them at the root.
+
+Outputs are contracts too. Expose stable identifiers and endpoints required by downstream systems, but do not expose credentials or entire objects without need. Remote-state consumption can reveal more outputs than a consumer needs and creates coupling to another state snapshot. Prefer a narrow service contract through a controlled registry, data source or explicit configuration interface where feasible.
+
+## Backend and identity are part of the design
+
+Backend configuration is initialized before normal provider operations. Treat backend access separately from provider access. A pipeline may need one identity to read and lock a state blob and another authorization path to create resources. Least privilege must be tested for both.
+
+Do not embed backend credentials in committed configuration. Use supported workload identity/OIDC flows and short-lived credentials. Restrict production state access, protect plan artifacts, and ensure state backups have equivalent confidentiality controls. State can contain sensitive values even when outputs are marked sensitive.
+
+For Azure, make subscription selection deterministic and verify it before planning. Provider aliases can support multiple subscriptions within one root, but aliases do not create isolation if one identity can administer all subscriptions. Separate roots and identities may be safer when approvals, ownership or blast radius differ.
+
+## CI implications
+
+A pipeline should discover affected roots, initialize with locked provider selections, validate and plan each root independently, and bind approval to the exact saved plan and commit. Applying a plan generated from a different commit or variable set breaks the review contract. Plan artifacts must be protected because they can contain sensitive values.
+
+Path-based CI filtering is an optimization, not a security boundary. A shared-module change must trigger consumer validation. A policy, workflow or backend change must trigger wider checks. If impact cannot be determined reliably, run broader validation rather than silently skipping it.
+
+Promotion between dev, UAT and production should promote reviewed module versions and configuration changes, not copy mutable state between environments. Environments have distinct resource identities and state histories. Production approval must bind to the production root, backend, identity and plan.
+
+## Trade-offs, limitations and anti-patterns
+
+Do not choose a monorepo solely because it is easier to browse. Do not choose multirepo solely because it sounds enterprise-grade. Avoid one root for all subscriptions when independent lifecycle and authorization are required. Avoid a separate root for every resource when it creates fragile orchestration and excessive remote-state dependencies.
+
+Do not store environment secrets in committed tfvars. Do not let developer laptops and CI use different provider versions or implicit identities. Do not assume CODEOWNERS restricts backend access. Do not use workspaces as a substitute for distinct authorization boundaries where environments need different access controls.
+
+Performance claims about repository layout require controlled measurement. Compare identical Terraform/provider versions, root counts, module graph, state fixtures, backend and runner conditions. Record init, plan and CI wall time, cache hit rate, provider request counts and tail latency over repeated runs. A smaller repository does not inherently produce a faster plan.
+
+## Worked example 1: choose the boundary
+
+A networking team owns hub connectivity and changes it monthly. Application teams own app services and deploy daily. If the hub and every app share one root and state, application changes can be blocked by network ownership and a network plan can affect unrelated resources. Separate roots and state boundaries are likely justified, with a narrow published network contract for consumers. The design must still define how network changes are promoted and how consumers learn about endpoint changes.
+
+## Worked example 2: evaluate a monorepo
+
+A central platform team owns modules and three environment roots. A monorepo enables a module change and consumer fixture updates in one PR. CODEOWNERS can require platform review, while CI maps module changes to all consumers. But production backend permissions remain in the deployment workflow, not the Git folder. A developer with write access to the repository must not automatically receive production apply credentials.
+
+## Worked example 3: identify false isolation
+
+Two root directories use different state keys, but the same CI service principal has Owner on every subscription and state-container access everywhere. State files are separate, but the authorization boundary is not. Split workload identities and scope backend/resource permissions. Then test denied access, not merely successful deployment.
+
+## Independent practice
+
+1. Draw source, deployment, state and authorization boundaries for dev, UAT and prod.
+2. Compare monorepo and multirepo for a shared network module consumed by 20 application roots.
+3. Identify which changes should trigger consumer validation.
+4. Design a root input contract that makes subscription and region explicit.
+5. Explain why separate directories do not provide production isolation.
+6. Propose a narrow cross-root contract that avoids broad remote-state access.
+7. List the commit, backend, identity and variable evidence an approval must bind to.
+8. Define measurements for a CI-layout comparison without inventing results.
+
+### Worked answer checks
+
+1. Show each boundary independently; do not infer state or IAM isolation from folder structure.
+2. Compare atomic refactors and discoverability against release independence and permission granularity.
+3. Shared module, policy, workflow, backend and provider-lock changes need impact-aware validation.
+4. Use typed inputs and explicit subscription verification; avoid ambient credentials.
+5. A folder is not an IAM policy or backend ACL.
+6. Publish only required identifiers or service metadata through a controlled interface.
+7. Bind plan artifact to commit SHA, root path, backend/workspace, identity and immutable inputs.
+8. Hold toolchain, runners, fixtures and root graph constant; repeat trials and report distributions.
+
+## Adversarial review
+
+A proposed design places dev, UAT and prod in separate directories, uses one shared backend container and one broadly privileged service principal, and relies on CODEOWNERS for production protection. Reject the claim that this is isolated. Ask for evidence of backend ACLs, workload identity scopes, environment approvals, state-key separation, protected deployment environments and negative authorization tests. Examine whether a compromised dev workflow can read production state or request production credentials.
+
+## Takeaway
+
+Repository architecture is useful only when it expresses real deployment, state, ownership and authorization boundaries. Choose monorepo, multirepo or hybrid from explicit operational requirements, keep roots as coherent deployment units, and prove isolation through permissions and negative tests rather than folder names.
