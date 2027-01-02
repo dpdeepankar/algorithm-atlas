@@ -1187,6 +1187,36 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/multi-cloud-provider-boundaries-failure-domains.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-module-release-versioning-compatibility",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-04",
+      "moduleId": "terraform-module-04",
+      "slug": "module-release-versioning-compatibility",
+      "title": "Terraform Module Release Engineering: Versioning, Compatibility and Consumer Upgrades",
+      "summary": "Define infrastructure module contracts, semantic compatibility, immutable source selection, provider/CLI support, protected releases, consumer migration and recovery evidence.",
+      "sequence": 7,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 135,
+      "conceptIds": [
+        "module-release-engineering",
+        "semantic-versioning",
+        "module-source-integrity",
+        "terraform-provider-compatibility",
+        "consumer-contract-testing",
+        "moved-block-migration",
+        "release-provenance",
+        "deprecation-policy",
+        "module-upgrade-recovery"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-reusable-module-composition-contracts",
+        "terraform-lesson-multi-cloud-provider-boundaries-failure-domains",
+        "terraform-lesson-resource-addressing-module-paths-indexes-instances"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/module-release-versioning-compatibility.mdx",
+      "status": "published"
     }
   ]
 }
