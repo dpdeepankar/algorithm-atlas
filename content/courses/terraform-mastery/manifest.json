@@ -1251,6 +1251,38 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/cicd-plan-approval-environment-promotion.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-platform-self-service-provisioning",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-04",
+      "moduleId": "terraform-module-04",
+      "slug": "platform-self-service-provisioning",
+      "title": "Terraform Platform Engineering: Self-Service Provisioning and Golden Paths",
+      "summary": "Design governed Terraform self-service with typed request contracts, golden paths, tenant isolation, state-scoped orchestration, workload identity, policy, observability and recovery.",
+      "sequence": 9,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 180,
+      "conceptIds": [
+        "terraform-platform-engineering",
+        "self-service-contracts",
+        "golden-paths",
+        "control-plane-execution-plane",
+        "tenant-isolation",
+        "deployment-orchestration",
+        "state-scoped-concurrency",
+        "platform-policy",
+        "deployment-observability",
+        "platform-threat-model"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-cicd-plan-approval-environment-promotion",
+        "terraform-lesson-environment-isolation-multi-subscription-azure",
+        "terraform-lesson-remote-backend-locking-access-control",
+        "terraform-lesson-module-release-versioning-compatibility"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/platform-self-service-provisioning.mdx",
+      "status": "published"
     }
   ]
 }
