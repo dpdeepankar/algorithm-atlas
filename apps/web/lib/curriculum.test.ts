@@ -527,3 +527,19 @@ describe("Terraform Mastery CI/CD plan promotion", () => {
     );
   });
 });
+
+
+describe("Terraform Mastery platform self-service lesson", () => {
+  it("publishes the Level 4 platform lesson with its CI/CD and isolation prerequisites", () => {
+    const lesson = terraformMasteryRegistry.getLesson("terraform-lesson-platform-self-service-provisioning");
+    expect(lesson?.status).toBe("published");
+    expect(lesson?.sequence).toBe(9);
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-cicd-plan-approval-environment-promotion");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-remote-backend-locking-access-control");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-platform-self-service-provisioning")).toContain("platform-self-service-provisioning");
+    const source = readFileSync(join(process.cwd(), "../../content/courses/terraform-mastery/lessons/platform-self-service-provisioning.mdx"), "utf8");
+    for (const required of ["control plane", "execution plane", "golden path", "state boundary", "Adversarial review", "Independent exercises"]) {
+      expect(source.toLowerCase()).toContain(required.toLowerCase());
+    }
+  });
+});
