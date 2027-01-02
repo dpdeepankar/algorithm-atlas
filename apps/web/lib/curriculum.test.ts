@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(29);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(30);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-unknown-values-deferred-evaluation")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-unknown-values-deferred-evaluation")).toBe(
       "/learn/terraform-mastery/terraform-internals/unknown-values-deferred-evaluation",
@@ -440,6 +440,20 @@ describe("Terraform Mastery reusable module contracts", () => {
     expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-resource-addressing-module-paths-indexes-instances");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-reusable-module-composition-contracts")).toBe(
       "/learn/terraform-mastery/enterprise-architecture/reusable-module-composition-contracts",
+    );
+  });
+});
+
+
+describe("Terraform Mastery remote backend architecture", () => {
+  it("publishes the fourth Level 4 lesson after state decomposition and backend prerequisites", () => {
+    const lesson = terraformMasteryRegistry.getLesson("terraform-lesson-remote-backend-locking-access-control");
+    expect(lesson?.status).toBe("published");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-state-decomposition-independent-boundaries");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-state-internals-serialization-lineage-serial");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-reusable-module-composition-contracts");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-remote-backend-locking-access-control")).toBe(
+      "/learn/terraform-mastery/enterprise-architecture/remote-backend-locking-access-control",
     );
   });
 });
