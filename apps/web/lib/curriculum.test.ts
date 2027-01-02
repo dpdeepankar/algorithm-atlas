@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(30);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(31);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-unknown-values-deferred-evaluation")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-unknown-values-deferred-evaluation")).toBe(
       "/learn/terraform-mastery/terraform-internals/unknown-values-deferred-evaluation",
@@ -468,6 +468,20 @@ describe("Terraform Mastery state decomposition", () => {
     expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-state-internals-serialization-lineage-serial");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-state-decomposition-independent-boundaries")).toBe(
       "/learn/terraform-mastery/enterprise-architecture/state-decomposition-independent-boundaries",
+    );
+  });
+});
+
+
+describe("Terraform Mastery environment isolation", () => {
+  it("publishes the fifth Level 4 lesson with backend, state and module prerequisites", () => {
+    const lesson = terraformMasteryRegistry.getLesson("terraform-lesson-environment-isolation-multi-subscription-azure");
+    expect(lesson?.status).toBe("published");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-remote-backend-locking-access-control");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-state-decomposition-independent-boundaries");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-reusable-module-composition-contracts");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-environment-isolation-multi-subscription-azure")).toBe(
+      "/learn/terraform-mastery/enterprise-architecture/environment-isolation-multi-subscription-azure",
     );
   });
 });

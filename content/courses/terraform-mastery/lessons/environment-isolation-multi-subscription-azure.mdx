@@ -1,0 +1,199 @@
+# Terraform Environment Isolation and Multi-Subscription Azure Architecture
+
+## Why environment isolation is an execution property
+
+Separating `dev`, `uat`, staging and production is not a naming convention. Isolation is the ability to constrain which configuration, identity, state, policy and deployment operation can affect each environment. A folder named `prod` does not stop a development pipeline from selecting the production subscription. A separate state key does not help if the same identity can read and overwrite every key.
+
+The design objective is to make an incorrect target difficult to select, unauthorized actions impossible, and intended promotion observable and reviewable. No single Terraform feature provides this guarantee. It emerges from independent controls across source, backend, cloud authorization, CI/CD and human approval.
+
+## Learning outcomes
+
+- Distinguish environment, subscription, tenant, state, provider and pipeline boundaries.
+- Choose subscription-per-environment versus resource-group or management-group isolation using threat and ownership requirements.
+- Configure explicit provider aliases and pass them deliberately to child modules.
+- Prevent ambient credentials and implicit target selection from deciding production destinations.
+- Design promotion as a controlled sequence of independently authorized plans and applies.
+- Prove isolation with negative authorization tests and auditable evidence.
+- Identify when separate subscriptions are excessive or insufficient.
+
+## The boundary model
+
+Treat these as separate dimensions:
+
+1. **Environment** is a lifecycle and change-control classification, such as dev or prod.
+2. **Subscription** is an Azure billing, quota and resource-management boundary. It is not a tenant boundary.
+3. **Tenant** is an identity directory and trust boundary. Cross-tenant access introduces additional federation and governance decisions.
+4. **State** is Terraform's binding and concurrency boundary.
+5. **Provider configuration** selects an API endpoint and credentials for resource operations.
+6. **Execution identity** is the principal whose permissions authorize the operation.
+7. **Pipeline** defines who can propose, approve and execute a change.
+
+A subscription-per-environment design can reduce accidental cross-environment resource operations and make quotas, policy assignments and billing attribution clearer. It does not automatically isolate identities, networking, shared services, tenant administrators or state. Conversely, multiple environments in one subscription may be reasonable for low-risk ephemeral workloads when resource-group scopes, policy, network controls and identities are genuinely independent.
+
+Do not claim a security boundary from a diagram. Identify the enforcement point and the evidence that demonstrates denial.
+
+## Subscription topology decisions
+
+A common enterprise arrangement places dev, UAT and production subscriptions beneath governed management groups. A platform subscription may host shared services such as private DNS, connectivity, monitoring or build infrastructure. The tenant owns directory-level identities and federation configuration.
+
+Evaluate at least these options:
+
+- **One subscription with resource groups:** lower administration overhead, but shared subscription quotas, policy scope and broad-scope role assignments can increase blast radius.
+- **Subscription per environment:** clearer billing, quota and policy boundaries; additional subscription vending, policy inheritance, connectivity and operational overhead.
+- **Separate tenants:** stronger directory separation for distinct organizations or regulatory boundaries, but significantly more complex identity, networking, monitoring and cross-tenant operations.
+
+Choose based on threat model, compliance, ownership, quota isolation, network topology, cost allocation, recovery objectives and operational maturity. Do not create subscriptions merely to make a folder tree symmetrical.
+
+## Explicit provider selection
+
+Provider configuration is part of the deployment contract. Avoid relying on a developer's ambient Azure CLI context or a generic environment variable that silently changes the target. Pin provider versions, define aliases at the root, and pass aliases into child modules using the `providers` mapping.
+
+Illustrative configuration (the identifiers are placeholders):
+
+```hcl
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 4.0"
+      configuration_aliases = [azurerm.shared]
+    }
+  }
+}
+
+provider "azurerm" {
+  features {}
+  subscription_id = var.environment_subscription_id
+  tenant_id       = var.tenant_id
+  use_oidc        = true
+}
+
+provider "azurerm" {
+  alias           = "shared"
+  features        {}
+  subscription_id = var.shared_subscription_id
+  tenant_id       = var.tenant_id
+  use_oidc        = true
+}
+
+module "workload" {
+  source = "../../modules/workload"
+
+  providers = {
+    azurerm        = azurerm
+    azurerm.shared = azurerm.shared
+  }
+}
+```
+
+This is a structural example, not a complete authentication recipe. Verify the exact AzureRM provider version's supported OIDC inputs and CI environment variables before implementation. Provider aliases do not create credentials or permissions. The federated principal still needs appropriately scoped Azure roles, and the workflow must authenticate the intended identity.
+
+A child module should declare the aliases it expects and should not silently configure its own credentials or subscription. The root module owns the mapping because it is the deployment composition and should make target selection reviewable.
+
+## Identity and authorization separation
+
+Prefer separate workload identities for dev, UAT and production. Federate each identity to narrowly scoped GitHub Actions subjects. Scope the federation trust to the intended organization, repository, branch or protected environment subject as appropriate. Do not use a wildcard subject when a narrower claim is practical.
+
+Separate at least:
+
+- Backend data-plane access to the state container and blob.
+- Provider permissions to manage resources in the target subscription or resource scope.
+- Permission to approve production deployment.
+- Permission to change federation credentials, role assignments and policy.
+- Read access to plans and artifacts, which may contain sensitive values.
+
+A pipeline that can deploy dev must not be able to read production state or acquire production provider permissions. A production approval gate is not a substitute for least-privilege cloud authorization. A compromised dev workflow should remain unable to assume the prod identity.
+
+Use negative tests: attempt to read the prod backend with the dev principal; attempt a harmless read against the prod subscription; verify both are denied. Record the principal, scope, timestamp, command and denial result. A successful dev deployment proves nothing about production isolation.
+
+## State and environment mapping
+
+Use a deterministic mapping from environment to backend identity and provider target. Keep backend configuration separate from ordinary input variables because backend initialization happens before normal Terraform expression evaluation. Supply backend settings through reviewed partial configuration or controlled initialization inputs, and keep credentials out of committed files and command histories.
+
+A useful environment contract includes:
+
+| Environment | State boundary | Provider target | Identity | Approval |
+|---|---|---|---|---|
+| dev | dedicated key/container boundary | dev subscription | dev deploy principal | automated within limits |
+| uat | independent state boundary | UAT subscription | UAT deploy principal | test evidence / owner |
+| prod | tightly protected state boundary | prod subscription | prod deploy principal | protected environment approval |
+
+The table is a design template, not evidence that any particular platform has implemented these controls. Confirm that backend ACLs, cloud role assignments and federation subjects enforce the mapping.
+
+Avoid a single shared state for unrelated environments. Avoid giving every environment pipeline write access to a common state container. Where shared infrastructure is intentionally centralized, give it its own state, owner and deployment identity; expose only deliberate outputs or service contracts to consumers.
+
+## Promotion is not state copying
+
+Promotion should move a reviewed artifact and configuration through environments, not copy state from dev into production. State describes bindings to real objects in a specific environment and is not a release artifact.
+
+A safe flow is:
+
+1. Build and test a versioned module or application infrastructure change.
+2. Create a dev plan using the dev backend and dev identity.
+3. Apply under dev authorization and run functional checks.
+4. Promote the same source revision and immutable module/provider selections to UAT.
+5. Produce a new UAT plan against UAT state; review and apply it with UAT identity.
+6. Promote the same source revision to production, create a fresh plan against production state, and require protected approval.
+7. Apply only the reviewed production plan with the production identity.
+8. Record commit SHA, Terraform version, provider lockfile digest, plan artifact digest, target subscription, backend identity, approver and apply result.
+
+A saved plan is bound to the state and inputs from which it was created. Do not apply a dev plan in production. Plans can contain sensitive information; protect storage, access, retention and logs. Recreate a plan if its assumptions or target have changed. Validate the exact workflow behavior and artifact controls in the chosen CI system.
+
+## Failure modes and adversarial analysis
+
+- **Wrong subscription:** an environment variable or default provider selects prod while the operator believes the run targets dev. Mitigate with explicit subscription IDs, identity separation, preflight assertions and denied cross-scope access.
+- **Wrong backend:** a correct provider points at the wrong state key, or vice versa. Validate backend identity independently and display the resolved target before approval.
+- **Overbroad federated subject:** a branch or repository pattern allows an untrusted workflow to obtain production credentials. Narrow federation claims and protect workflow files.
+- **Shared identity:** dev pipeline compromise becomes production compromise. Split identities and role assignments.
+- **Plan substitution:** an artifact from another commit or environment is applied. Bind artifact metadata and digest to commit, backend, subscription and workflow run.
+- **Policy drift:** production policy differs from the expected management-group baseline. Audit assignments and test effective policy, not only Terraform source.
+- **Cross-environment data leakage:** outputs, logs or state expose credentials or tenant data. Minimize outputs and restrict artifacts and state readers.
+- **Central shared-service outage:** environment isolation does not eliminate dependencies on shared DNS, connectivity or identity. Model these as explicit failure domains and recovery dependencies.
+
+## Performance and operational trade-offs
+
+More subscriptions and identities add policy, role-assignment, federation, monitoring and support overhead. Separate roots can increase pipeline count and duplicated initialization. Shared roots can increase plan scope and coordination. Neither model is universally faster.
+
+For a performance comparison, establish a baseline and hold constant Terraform and provider versions, runner class, root count, module source, state size, API conditions, cache strategy and concurrency. Run repeated trials and report median and p95 for queue, init, plan and apply separately. Capture provider request counts, throttling, retries and failures. Do not attribute a faster run to subscription isolation unless the experiment isolates that variable. This lesson supplies no benchmark results.
+
+## When not to use subscription-per-environment
+
+Do not introduce separate subscriptions when the workload is disposable and low-risk, the organization cannot operate the additional governance and identity surface, or the real requirement is only logical naming. Consider resource-group scope and policy controls where they meet the threat model. Do not use a single subscription merely for convenience when regulatory, quota, ownership or compromise-containment requirements demand stronger separation.
+
+## Design review checklist
+
+- Is the environment-to-subscription mapping explicit and immutable for a deployment?
+- Are tenant and subscription boundaries described accurately?
+- Does each environment have a distinct backend access path and deployment identity?
+- Can dev identity read or mutate production state or resources? Evidence?
+- Are provider aliases passed explicitly to modules?
+- Are federated identity subjects narrow and protected?
+- Are backend and provider permissions independently tested?
+- Does promotion create a new plan against each environment's own state?
+- Are plan artifacts bound to commit, target and digest?
+- Are shared services and their failure domains documented?
+- Are cost, quota, policy and recovery ownership clear?
+
+## Exercises
+
+1. Design a management-group and subscription topology for dev, UAT, prod and shared platform services. Defend one rejected topology.
+2. Create an environment mapping table containing subscription, tenant, backend, principal, role scope and approval policy. Use fictional IDs.
+3. Refactor a root module to use explicit provider aliases for workload and shared services. Document every alias passed to each child module.
+4. Write a preflight contract that fails closed if the authenticated tenant or subscription differs from the declared target. Explain why a string comparison alone is not authorization.
+5. Design OIDC federation subjects for dev, UAT and prod. Identify how pull requests from forks and unprotected branches are prevented from obtaining production credentials.
+6. Specify negative authorization tests proving the dev identity cannot read the production backend or manage production resources.
+7. Design a promotion pipeline that rebuilds plans per environment while preserving source revision and dependency locks. Define the metadata attached to each plan artifact.
+8. Conduct an adversarial review: assume the dev workflow is compromised. Trace every path to production state, credentials, resources, shared services and deployment approvals. Propose controls and evidence for each path.
+
+## Deliverables
+
+- Environment and subscription topology diagram.
+- Environment-to-state-to-identity mapping.
+- Provider alias contract and module mapping.
+- OIDC trust and role-scope matrix.
+- Positive and negative authorization test plan.
+- Promotion workflow with plan-artifact integrity controls.
+- ADR comparing subscription-per-environment with alternatives.
+- Adversarial findings and residual-risk register.
+
+Completion requires enforcement evidence, not just HCL or diagrams. Do not claim isolation until the negative tests and platform controls demonstrate it.

@@ -1129,6 +1129,35 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/remote-backend-locking-access-control.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-environment-isolation-multi-subscription-azure",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-04",
+      "moduleId": "terraform-module-04",
+      "slug": "environment-isolation-multi-subscription-azure",
+      "title": "Terraform Environment Isolation and Multi-Subscription Azure Architecture",
+      "summary": "Design enforceable environment boundaries across subscriptions, state, provider aliases, workload identities and promotion pipelines; prove isolation with negative authorization tests and auditable evidence.",
+      "sequence": 5,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 130,
+      "conceptIds": [
+        "environment-isolation",
+        "azure-subscription-boundaries",
+        "provider-aliases",
+        "oidc-federation",
+        "environment-promotion",
+        "negative-authorization-tests",
+        "plan-artifact-integrity",
+        "multi-subscription-architecture"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-remote-backend-locking-access-control",
+        "terraform-lesson-state-decomposition-independent-boundaries",
+        "terraform-lesson-reusable-module-composition-contracts"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/environment-isolation-multi-subscription-azure.mdx",
+      "status": "published"
     }
   ]
 }
