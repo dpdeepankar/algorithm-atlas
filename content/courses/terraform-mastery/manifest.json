@@ -1283,6 +1283,56 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/platform-self-service-provisioning.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-composition-and-stable-resource-identity",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-05",
+      "moduleId": "terraform-module-05",
+      "slug": "composition-and-stable-resource-identity",
+      "title": "Terraform Composition and Stable Resource Identity",
+      "summary": "Compose capabilities through explicit module contracts and preserve durable resource identity with for_each keys, deliberate address migrations and plan-based verification.",
+      "sequence": 1,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 120,
+      "conceptIds": [
+        "module-composition",
+        "stable-resource-identity",
+        "for-each-keys",
+        "resource-address-migration",
+        "module-boundaries"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-platform-self-service-provisioning",
+        "terraform-lesson-reusable-module-composition-contracts"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/composition-and-stable-resource-identity.mdx",
+      "status": "published"
+    },
+    {
+      "id": "terraform-lesson-module-interface-design-versioned-contracts",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-05",
+      "moduleId": "terraform-module-05",
+      "slug": "module-interface-design-versioned-contracts",
+      "title": "Terraform Module Interface Design and Versioned Contracts",
+      "summary": "Design typed module APIs, reason about compatibility and lifecycle, map provider boundaries, and release modules with consumer evidence and safe migrations.",
+      "sequence": 2,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 130,
+      "conceptIds": [
+        "module-interface-design",
+        "versioned-contracts",
+        "provider-boundaries",
+        "semantic-compatibility",
+        "consumer-contract-testing"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-composition-and-stable-resource-identity",
+        "terraform-lesson-module-release-versioning-compatibility"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/module-interface-design-versioned-contracts.mdx",
+      "status": "published"
     }
   ]
 }
