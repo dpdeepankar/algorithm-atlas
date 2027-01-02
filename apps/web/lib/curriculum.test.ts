@@ -498,3 +498,15 @@ describe("Terraform Mastery multi-cloud architecture", () => {
     );
   });
 });
+
+describe("Terraform Mastery module release engineering", () => {
+  it("publishes the seventh Level 4 lesson after module and provider boundary foundations", () => {
+    const lesson = terraformMasteryRegistry.getLesson("terraform-lesson-module-release-versioning-compatibility");
+    expect(lesson?.status).toBe("published");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-reusable-module-composition-contracts");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-multi-cloud-provider-boundaries-failure-domains");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-module-release-versioning-compatibility")).toBe(
+      "/learn/terraform-mastery/enterprise-architecture/module-release-versioning-compatibility",
+    );
+  });
+});
