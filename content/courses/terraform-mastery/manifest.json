@@ -1217,6 +1217,40 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/module-release-versioning-compatibility.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-cicd-plan-approval-environment-promotion",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-04",
+      "moduleId": "terraform-module-04",
+      "slug": "cicd-plan-approval-environment-promotion",
+      "title": "Terraform CI/CD Architecture: Plan, Approval, Apply and Environment Promotion",
+      "summary": "Design trustworthy Terraform delivery pipelines that bind reviewed plans to source, environment, identity and state while handling OIDC, artifact security, concurrency, policy and partial failures.",
+      "sequence": 8,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 165,
+      "conceptIds": [
+        "terraform-cicd-architecture",
+        "speculative-and-authoritative-plans",
+        "saved-plan-integrity",
+        "approval-binding",
+        "environment-promotion",
+        "github-actions-environments",
+        "oidc-workload-identity",
+        "state-scoped-concurrency",
+        "backend-locking",
+        "partial-apply-recovery",
+        "policy-gates",
+        "deployment-provenance"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-module-release-versioning-compatibility",
+        "terraform-lesson-environment-isolation-multi-subscription-azure",
+        "terraform-lesson-remote-backend-locking-access-control",
+        "terraform-lesson-state-decomposition-independent-boundaries"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/cicd-plan-approval-environment-promotion.mdx",
+      "status": "published"
     }
   ]
 }
