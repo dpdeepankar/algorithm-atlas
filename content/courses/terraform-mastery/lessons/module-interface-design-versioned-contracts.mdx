@@ -1,0 +1,77 @@
+# Terraform Module Interface Design and Versioned Contracts
+
+## Why a module interface matters
+
+A reusable module is an API consumed by root configurations. Its contract includes input names and types, defaults, validation, outputs, provider requirements, lifecycle behaviour and supported Terraform/provider versions. HCL that parses is not necessarily a compatible release.
+
+Design the contract around consumer intent, not by exposing every provider argument. A network capability might accept address ranges, location and governance tags. It should not silently choose a subscription, credential, public exposure or destructive lifecycle policy.
+
+## Input and output mechanics
+
+Terraform evaluates input expressions in the caller and passes values into the child module. Outputs expose selected values back to the caller and can establish graph dependencies. Provider configurations are normally owned by the root and passed or inherited according to Terraform's provider rules. Child modules declare provider requirements; they should not embed credentials or configure their own backend.
+
+```hcl
+variable "address_space" {
+  type        = list(string)
+  description = "CIDR ranges assigned to the virtual network."
+  validation {
+    condition     = length(var.address_space) > 0
+    error_message = "At least one address range is required."
+  }
+}
+
+variable "tags" {
+  type        = map(string)
+  description = "Ownership and governance metadata."
+  default     = {}
+}
+
+output "network_id" {
+  description = "Stable network identifier for consumers."
+  value       = azurerm_virtual_network.this.id
+}
+```
+
+The validation proves only that the list is non-empty. It does not prove CIDR validity, non-overlap or organizational address policy. Validate each invariant at the appropriate layer and test it. Provider/API validation may still be required.
+
+## Defaults, null and compatibility
+
+A default is safe only if it is correct for every supported consumer. Defaults for tags may be reasonable; defaults for subscription, region, privileged identity or public exposure usually hide consequential decisions. Use nullable values only when null has a documented meaning. Avoid ambiguous combinations such as null, empty string and omitted value all meaning different things without clear contract rules.
+
+Adding an optional input is often backward compatible, but not always: a new default can change existing plans. Changing an output's meaning, removing an input, tightening validation or changing resource identity can be breaking. A semver label is a promise, not evidence. Test representative consumer roots and inspect plans for replacement.
+
+## Provider and lifecycle boundaries
+
+A child module should declare `required_providers` and compatible version constraints. The root selects provider configurations and maps aliases explicitly when a child needs a non-default configuration. A provider alias routes operations; it is not an authorization boundary. The workload identity still needs least-privilege permissions in the target subscription.
+
+Do not hide `create_before_destroy`, `prevent_destroy`, replacement triggers or `ignore_changes` behind vague flags. Lifecycle behaviour can surprise consumers and has graph implications. Document lifecycle assumptions and add plan assertions for representative changes.
+
+## Versioning and release engineering
+
+Pin released module versions in production roots. Avoid mutable branches and tags for controlled deployments. A release should record source revision, provider compatibility, Terraform version support, changelog, migration notes and test evidence. Test the module in isolation and in consumer fixtures that exercise aliases, policies, variables and state history.
+
+A safe migration sequence is: publish a new compatible version, update one representative consumer, inspect the plan, run tests, deploy to a lower environment, observe, then roll out gradually. For address changes, use explicit moved blocks and preserve state history. Never assume a version bump is a harmless code refresh.
+
+## Alternatives and when not to abstract
+
+Inline configuration is preferable for unique, tiny resources. A direct provider resource is preferable when a wrapper only forwards every provider argument. A platform service/catalogue is preferable when the goal is a governed self-service product rather than HCL reuse. Avoid mega-modules with dozens of booleans: they create combinatorial test matrices and obscure intent.
+
+## Security and performance
+
+Do not accept secret material unless the module must consume it. Sensitive variables redact display but do not guarantee absence from state or saved plans. Prefer workload identity and secret references, and minimize outputs. Module nesting does not inherently make Terraform slower. Benchmark identical consumer roots, provider versions, state snapshots, runner classes and cache conditions; separate init, plan and apply measurements and report repeated distributions.
+
+## Exercises
+
+1. Design a typed contract for a resource-group module and justify every default.
+2. Classify five proposed interface changes as compatible or breaking, explaining why.
+3. Write a consumer fixture that tests provider alias mapping.
+4. Identify a lifecycle behaviour that must be documented rather than hidden behind a boolean.
+5. Design a migration from module v1 to v2 that changes a resource address without replacing the remote object.
+
+## Adversarial review
+
+Review a module that accepts subscription ID, client secret, 40 provider-shaped arguments and `enable_everything`, configures its own provider and exports full resource objects. Produce a rejection report covering identity, contract ambiguity, state disclosure, compatibility, lifecycle and testability.
+
+## Takeaway
+
+Treat modules as versioned APIs. Make consequential choices explicit, keep credentials and backend ownership outside child modules, and prove compatibility with consumer tests and plans.
