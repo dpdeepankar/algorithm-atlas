@@ -1,0 +1,92 @@
+# Terraform Module Release Engineering: Versioning, Compatibility and Consumer Upgrades
+
+## Why versioning is an API contract
+
+A reusable module is a software interface consumed by independently changing roots. Its public contract includes input names and types, defaults, validation, outputs, resource addresses, provider requirements, supported Terraform versions, behavioral guarantees and operational assumptions. A version label is useful only when it truthfully describes compatibility. A module release that silently changes a default, output meaning, identity scope or resource address can break production even when HCL still parses.
+
+Treat module source, provider plugins and Terraform CLI as separate versioned dependencies. They have different compatibility rules and release cadences. A module version does not pin provider binaries; the root's required_providers constraints and dependency lock file govern provider selection. Terraform CLI compatibility is constrained by required_version and tested behavior.
+
+## Source selection mechanics
+
+A module source identifies where Terraform retrieves code. Registry modules use registry version selection; Git sources can select a tag, branch or commit reference; local paths resolve within the caller's source tree and do not have independent remote version resolution. A branch name is mutable. A release tag is more stable by convention but can still be moved by repository administrators. A full commit SHA provides immutable content identity, while registry versions provide discoverability and semantic release metadata.
+
+For production roots, prefer a registry version or immutable Git reference. Avoid floating branches for production deployments. Review the resolved source and provenance before applying. Do not confuse a Git tag with cryptographic signing or publisher verification.
+
+```hcl
+module "network" {
+  source  = "example-org/network/azurerm"
+  version = "~> 3.4"
+}
+```
+
+The constraint above permits compatible 3.x releases at or above 3.4 but below 4.0. It is a selection range, not a lock to one exact module package. Root modules should decide whether controlled patch/minor movement is acceptable and use CI to test the actual resolved configuration.
+
+## Semantic compatibility for infrastructure
+
+Semantic versioning is a communication contract, not a proof. For modules, classify changes by observable consumer impact:
+
+- Patch: correction that preserves the documented interface and intended behavior.
+- Minor: additive optional input/output or capability that preserves existing callers and defaults.
+- Major: removed/renamed inputs, changed types, changed default behavior, incompatible provider/Terraform floor, altered output semantics, or resource-address changes requiring consumer migration.
+
+Infrastructure makes this harder than libraries. A changed default may replace a live resource; a renamed resource block changes its address and may appear as destroy/create; changing an identity role scope may widen privilege. A supposedly additive output may expose sensitive data. Review plans from representative consumers, not only module unit tests.
+
+Resource address changes need explicit migration design. Use moved blocks where appropriate and supported by the consumer's Terraform version. A moved block declares an address transition; it does not make a provider-side immutable property mutable. Test the before/after plan and verify that the intended object is retained. Do not casually use state mv in an automated module upgrade because it is an imperative state mutation requiring exclusive ownership and recovery preparation.
+
+## Compatibility dimensions
+
+A release matrix should record:
+
+1. Terraform CLI versions supported and tested.
+2. Provider source addresses and minimum/maximum constraints.
+3. Provider configuration assumptions, aliases and features required.
+4. Module source and registry/Git distribution channel.
+5. Input/output schema and sensitivity.
+6. Resource address migration requirements.
+7. Azure/API feature floors, regions or SKU assumptions where relevant.
+8. Deprecation window and removal release.
+9. Consumer roots tested, including a minimal and a production-like fixture.
+
+Provider constraints in child modules should express the versions the child can work with, usually as lower bounds or tested ranges; root modules make the final selection. A child module should not force an unnecessarily narrow provider version that conflicts with sibling modules. The root lock file records the selected provider versions and checksums. Commit it for root configurations; reusable child modules generally do not own the caller's lock file.
+
+## Release pipeline and provenance
+
+A defensible release pipeline runs formatting, validation, static analysis, unit/contract tests and representative consumer plans before publishing. Build the release from a reviewed immutable commit. Generate a changelog from actual changes, attach migration notes, record the source commit and publish provenance where the distribution system supports it. Protect tags and registry publishing credentials. Use least-privilege release identities and OIDC federation rather than long-lived tokens where supported.
+
+Do not publish from an untrusted pull request context. Separate verification from publishing: fork PRs can run unprivileged tests, while release jobs require protected refs/environments and narrowly scoped permissions. Pin third-party actions by immutable commit where repository policy requires it. A green test on a branch is not proof that the published artifact corresponds to that branch; verify tag-to-commit and package metadata.
+
+## Consumer upgrade strategy
+
+Use staged adoption. First update a disposable consumer fixture and inspect the plan. Then test representative dev/UAT roots, document address migrations, and promote the same reviewed module release through environments while planning separately against each environment's state. Do not promote a saved plan across different states. Record module version, provider lock-file diff, Terraform CLI version and plan evidence for each environment.
+
+For a breaking release, provide a migration guide with preconditions, backup/rollback limits, expected plan shape and recovery steps. A downgrade is not necessarily safe after a module has changed remote infrastructure or state addresses. Rollback may require a forward fix, import/moved mapping or provider-side repair. Never promise automatic rollback without a tested mechanism.
+
+## Deprecation and support policy
+
+Deprecate before removal when feasible. Emit actionable warnings, identify replacement inputs/outputs, state the first version where removal is planned, and publish a migration example. Keep a support matrix with end-of-support dates. Avoid indefinite compatibility branches that multiply test combinations without a funded maintenance reason. Conversely, do not force every consumer to upgrade immediately when independent teams have release windows.
+
+## Security, performance and cost
+
+Module source is executable infrastructure intent. A compromised module release can redirect resources, weaken network rules, expose secrets or grant broad IAM. Protect publishing, review source changes, inspect transitive modules and providers, and use immutable references. Treat plans, state and outputs as sensitive artifacts. Avoid putting credentials in module inputs, outputs or examples.
+
+Module indirection has costs: more source downloads, version coordination and debugging layers. Do not claim a module abstraction improves plan performance without comparable measurements. Benchmark fixed Terraform/provider versions, runner, module graph, resource count, state size and API conditions; repeat runs and report median/p95 init, plan and apply separately. Measure module retrieval/cache effects separately from provider/API work.
+
+## Anti-patterns and when not to publish a module
+
+Avoid floating branch references in production, unreviewed tag movement, using major versions for cosmetic changes, calling a breaking default change minor, hiding provider constraints, committing credentials, releasing without consumer fixtures, and assuming a passing module test proves every consumer. Do not create a registry module for a one-off root with no independent reuse or ownership need. A local module may be simpler when callers share a repository and lifecycle.
+
+## Exercises and adversarial review
+
+1. Classify twelve proposed changes as patch/minor/major and justify consumer-visible effects.
+2. Compare registry constraint, Git tag and full commit SHA selection; identify mutability and provenance gaps.
+3. Build a compatibility matrix for Terraform CLI and two provider major versions without inventing support.
+4. Review a default change that alters network exposure; decide whether it is breaking and define plan evidence.
+5. Rename a resource address using a moved block in a disposable fixture; prove the plan retains the intended object.
+6. Design a deprecation timeline and migration note for a renamed input.
+7. Threat-model compromised tag publishing and a fork PR attempting to access release credentials.
+8. Upgrade two consumer fixtures and compare plan actions, provider lock changes and output contracts.
+9. Define a rollback decision tree distinguishing code rollback, forward fix and state recovery.
+
+## Review checklist and deliverables
+
+Require a public contract, support matrix, semantic change classification, immutable release source, protected publishing workflow, consumer fixture results, migration notes, deprecation policy, provenance record and adversarial findings. Record unexecuted tests as pending. No performance claim is valid without controlled repeated measurements.
