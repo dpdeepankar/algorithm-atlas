@@ -1,0 +1,84 @@
+# Composition over Inheritance and Stable Resource Identity
+
+## Why composition is the default
+
+Terraform has no class inheritance. Its reusable unit is a module, and modules compose other modules and resources into a dependency graph. The design question is therefore not how to build a deep type hierarchy, but how to assemble small capabilities while keeping ownership and lifecycle visible.
+
+Composition works when each child module owns a coherent capability and receives dependencies through explicit inputs. A root module makes environment decisions, wires providers and composes those capabilities. This keeps deployment ownership at the root and avoids pretending that a child module creates a separate state boundary.
+
+## First principles and mechanics
+
+Terraform evaluates module calls as part of one root configuration. Child resources participate in the same graph and state as the caller's resources. An output is an expression over child values; passing it to another module creates a dependency edge. A module boundary is therefore an API and code-organization boundary, not an authorization, transaction or failure-isolation boundary.
+
+Prefer a directed graph: network capability -> application capability. Avoid circular module references and broad remote-state reads. Use remote state only when independent roots genuinely need a published value and backend read access can be safely scoped. A service catalogue or pipeline contract may be better when consumers should not gain access to state.
+
+## Composition example
+
+```hcl
+module "network" {
+  source   = "./modules/network"
+  name     = var.network_name
+  location = var.location
+}
+
+module "application" {
+  source         = "./modules/application"
+  subnet_id      = module.network.application_subnet_id
+  image          = var.image
+  workload_name  = var.workload_name
+}
+```
+
+The reference to `module.network.application_subnet_id` creates an implicit dependency. Do not add `depends_on` merely to make the order look explicit. Add it only when a real dependency is not represented by data flow, and understand that broad module-level dependencies can serialize unrelated work.
+
+## Stable identity: address is part of the API
+
+Terraform tracks instances by resource address. With `count`, identity is positional: `resource.example[2]`. Inserting an element in the middle can shift indexes and associate an existing remote object with a different logical item. With `for_each`, identity is keyed: `resource.example["payments"]`. Keys should be durable business identifiers, not display names or list positions.
+
+```hcl
+variable "workloads" {
+  type = map(object({
+    image = string
+    cpu   = number
+  }))
+}
+
+resource "example_service" "workload" {
+  for_each = var.workloads
+  name     = each.key
+  image    = each.value.image
+  cpu      = each.value.cpu
+}
+```
+
+Changing a key changes the address. Terraform may propose destroy/create unless the migration is explicitly represented with a `moved` block or carefully executed state move. A moved block records an address transition; it does not magically rename a remote object or guarantee provider-side update semantics. Inspect the plan and provider behaviour.
+
+## Production decisions and alternatives
+
+Use composition when capabilities have independent contracts, meaningful reuse or separate tests. Keep a small one-off resource inline when extraction would only add indirection. A platform API is preferable when callers need a governed product interface rather than direct HCL composition.
+
+Use `for_each` for independently named instances and `count` for genuinely homogeneous positional instances where index identity is acceptable. Do not force a map if the remote system itself has no stable key; define one deliberately and document its immutability.
+
+## Security, performance and failure modes
+
+Module boundaries do not restrict provider credentials. The root's provider configuration and execution identity determine permissions. Avoid passing secrets through module inputs; sensitive marking redacts output but does not by itself remove values from state or plan files. Narrow outputs reduce coupling and accidental disclosure.
+
+Composition and `for_each` do not inherently improve runtime or plan performance. Measure init, plan and apply separately with identical Terraform/provider versions, runner class, state fixture, cache conditions and repeated trials. Record resource count, provider requests and median/p95. Never infer a speedup from fewer lines of HCL.
+
+Common failures include hidden provider configuration, circular module contracts, keys derived from mutable labels, index-shift replacements, over-nested modules and remote-state access granted too broadly.
+
+## Exercises
+
+1. Refactor a root containing network and application resources into two capability modules. State which root retains provider and backend ownership.
+2. Given a list of five workloads, insert one at index 1. Explain the address changes under `count` and under stable `for_each` keys.
+3. Rename a key from `payments` to `billing`. Write a safe moved-block migration and describe plan evidence required before apply.
+4. Identify a case where a single inline resource is better than a module.
+5. Threat-model a child module that accepts a client secret and outputs an entire provider object.
+
+## Adversarial review
+
+A proposal uses a module per resource, three layers of wrappers, mutable list indexes as keys and a shared remote-state output containing every environment's values. Reject the design until the author proves capability boundaries, stable identity, least-privilege data access and a migration strategy. Demand a controlled benchmark before accepting performance claims.
+
+## Takeaway
+
+Compose capabilities, keep ownership explicit and treat resource addresses as durable identity. A module tree is not a substitute for state, security or lifecycle architecture.
