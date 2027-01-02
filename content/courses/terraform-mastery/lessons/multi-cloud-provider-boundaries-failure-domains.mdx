@@ -1,0 +1,109 @@
+# Multi-Cloud Terraform Architecture: Provider Boundaries, Contracts and Failure Domains
+
+## Why multi-cloud is an architecture decision
+
+Terraform can configure multiple providers, but that capability is not a reason to deploy across clouds. Every cloud adds identity systems, network primitives, policy engines, quotas, billing, service semantics and incident paths. Multi-cloud needs a concrete requirement: regulatory placement, acquisition integration, customer portability, workload capability, or resilience against a cloud-specific dependency. “Avoid vendor lock-in” alone is weak because application APIs, data gravity and managed-service semantics still create coupling.
+
+Terraform orchestrates provider APIs. It does not make Azure, AWS and Google Cloud equivalent, and one apply is not a distributed transaction.
+
+## Learning outcomes
+
+- Distinguish provider source requirements, configurations and aliases.
+- Map provider configurations explicitly into child modules.
+- Design cloud-specific workload identity and least-privilege authorization.
+- Choose one multi-provider root versus independent roots using lifecycle and failure boundaries.
+- Define module contracts without hiding provider-specific security semantics.
+- Recover safely from partial cross-cloud applies.
+- Decide when multi-cloud is unjustified.
+
+## Provider mechanics and explicit mapping
+
+A provider requirement declares source and version constraints. A provider configuration supplies runtime settings such as tenant, subscription, account, project, region and authentication. An alias names another configuration of the same provider. Terraform resolves packages during init and records selected versions in the lock file. Provider associations participate in resource/state behavior; moving ownership between configurations requires deliberate planning.
+
+```hcl
+terraform {
+  required_providers {
+    azurerm = { source = "hashicorp/azurerm", version = "~> 4.0" }
+    aws     = { source = "hashicorp/aws",     version = "~> 6.0" }
+    google  = { source = "hashicorp/google",  version = "~> 7.0" }
+  }
+}
+provider "azurerm" {
+  features {}
+  subscription_id = var.azure_subscription_id
+  tenant_id       = var.azure_tenant_id
+  use_oidc        = true
+}
+provider "aws"    { region = var.aws_region }
+provider "google" { project = var.gcp_project_id, region = var.gcp_region }
+provider "aws" {
+  alias  = "security"
+  region = var.security_region
+}
+module "audit" {
+  source = "../../modules/audit"
+  providers = { azurerm = azurerm, aws = aws.security }
+}
+```
+
+This is an illustrative structure, not a complete authentication recipe. Verify supported OIDC inputs and exact version behavior against the provider documentation in use. An alias does not create credentials or permissions. A child module that needs alternate configurations declares them with `configuration_aliases` in `required_providers`; the caller maps concrete configurations with the module `providers` argument. Child modules should not silently choose accounts, subscriptions, projects or credentials.
+
+## Identity and authorization are provider-specific
+
+A common CLI does not unify cloud control planes.
+
+- Azure: Microsoft Entra workload identity federation or managed identity, tenant/subscription selection and Azure RBAC.
+- AWS: IAM role assumption, OIDC trust policy, account/region selection and IAM evaluation, potentially constrained by service control policies.
+- Google Cloud: Workload Identity Federation, service-account impersonation, project/organization hierarchy and IAM bindings.
+
+Use separate CI identities for each cloud and environment. Restrict issuer, audience and subject claims to the intended repository, workflow, protected environment or ref. Avoid long-lived keys and broad shared principals. A shared GitHub workflow does not require shared credentials. Test authorization independently in each provider. A successful Azure plan says nothing about AWS or GCP access. Record principal, target, scope, action, timestamp and result. Negative tests should prove dev identities cannot access production state or APIs. Approval gates do not replace cloud authorization.
+
+## One root or separate roots?
+
+One root can work when resources share a lifecycle and cross-provider dependencies are few and stable. But it creates a shared plan/apply boundary: provider outages or unrelated changes can block the operation, and the pipeline may need permissions across clouds. Separate roots are safer when ownership, lifecycle, credentials, regulatory boundaries, state or recovery objectives differ. Connect them with stable service contracts, APIs, DNS or deliberate outputs. Do not use remote state as a universal discovery bus; state access can reveal more than the output a consumer wants.
+
+| Factor | Multi-provider root | Independent roots |
+|---|---|---|
+| Lifecycle | tightly coupled | independently released |
+| State | shared plan/state boundary | separate state and locks |
+| Identity | several roles in one run | cloud-scoped identities |
+| Failure | outage can block combined apply | failures can be isolated |
+| Coordination | direct references | explicit contracts |
+
+## Module contracts and portability
+
+A module is not portable merely because it has no provider block. Provider-specific resources, IAM, networking, naming, policy and lifecycle semantics still create coupling. Share an interface only where semantics genuinely align. Azure private endpoints, AWS interface endpoints and GCP Private Service Connect are not interchangeable. Hiding differences behind a lowest-common-denominator abstraction can erase controls. Use separate cloud implementation modules behind a thin composition layer when that preserves useful consistency. Pin module/provider versions and test each supported configuration.
+
+## Cross-cloud partial failure
+
+Terraform orders operations within a plan but does not provide a distributed transaction across cloud APIs. If Azure creation succeeds and AWS fails, Terraform cannot atomically roll back the first API call. A subsequent plan must reconcile the partial result. Design for idempotent retries, explicit ownership, clear dependency direction, throttling/eventual consistency handling, independent state recovery and operator runbooks. Do not automatically destroy successful resources after a later provider failure; compensation may be more dangerous than retaining a known partial result.
+
+## Security, cost and performance
+
+Protect tokens, state, plans and logs. Plans may contain sensitive values and provider-private data. Restrict artifact access and retention; never print credentials or full state to debug. Total cost includes egress, duplicated network/security/observability, identity tooling, support, idle resilience capacity and engineering overhead. Multi-cloud is not DR unless data replication, routing and recovery orchestration are tested.
+
+No performance claim is made here. A valid comparison pins Terraform/provider versions, runner, module revisions, resource count, state size, API conditions, cache and concurrency. Repeat trials; report median/p95 for queue, init, plan and apply separately, plus API requests, retries, throttling and failures. Separate queue time from execution time.
+
+## Anti-patterns and when not to use multi-cloud
+
+Avoid adding providers for diagram aesthetics, reusing broad credentials, assuming aliases isolate identity, hiding distinct IAM/network semantics, combining unrelated estates in one root, treating remote state as an integration bus, assuming apply is atomic, or calling multi-cloud automatic DR. Do not use multi-cloud without a concrete portability, regulatory, acquisition or resilience requirement. A governed single-cloud design with tested regional recovery may be safer and cheaper.
+
+## Exercises
+
+1. Defend or reject multi-cloud for a regulated SaaS workload; state the requirement one cloud cannot adequately meet.
+2. Draw provider configurations and aliases for Azure workload, AWS security and GCP analytics.
+3. Design dev/prod OIDC trust and least-privilege roles in all three clouds, including fork and workflow-compromise cases.
+4. Refactor a child module to declare aliases without selecting credentials or targets.
+5. Compare one multi-provider root with independent roots across state, identity, lifecycle and failure boundaries.
+6. Write a partial-apply recovery runbook for Azure success followed by AWS failure; explain why automatic rollback is unsafe.
+7. Define a cross-cloud module interface and identify semantics that must remain provider-specific.
+8. Create a benchmark protocol with controlled variables; do not invent measurements.
+9. Assume central CI is compromised and trace access to identities, state, plans, secrets and production APIs.
+
+## Design review checklist
+
+Is there a concrete requirement and measurable acceptance criteria? Are source, version, configuration and alias distinguished? Are child-module mappings explicit? Are cloud identities separate and narrowly federated? Are targets asserted before apply? Are state boundaries aligned with ownership and recovery? Are cross-root contracts minimal and versioned? Is partial-apply recovery documented? Are provider-specific security semantics preserved? Are cost/performance claims evidence-based?
+
+## Deliverables
+
+ADR with rejected alternatives; provider/alias map; cloud identity matrix; module contract examples; state/failure-domain diagram; partial-apply runbook; benchmark protocol; adversarial findings and residual-risk register.
