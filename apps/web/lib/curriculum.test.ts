@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(33);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(34);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-unknown-values-deferred-evaluation")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-unknown-values-deferred-evaluation")).toBe(
       "/learn/terraform-mastery/terraform-internals/unknown-values-deferred-evaluation",
@@ -507,6 +507,23 @@ describe("Terraform Mastery module release engineering", () => {
     expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-multi-cloud-provider-boundaries-failure-domains");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-module-release-versioning-compatibility")).toBe(
       "/learn/terraform-mastery/enterprise-architecture/module-release-versioning-compatibility",
+    );
+  });
+});
+
+
+describe("Terraform Mastery CI/CD plan promotion", () => {
+  it("publishes the eighth Level 4 lesson with explicit delivery prerequisites", () => {
+    const lesson = terraformMasteryRegistry.getLesson("terraform-lesson-cicd-plan-approval-environment-promotion");
+    expect(lesson?.status).toBe("published");
+    expect(lesson?.prerequisiteLessonIds).toEqual([
+      "terraform-lesson-module-release-versioning-compatibility",
+      "terraform-lesson-environment-isolation-multi-subscription-azure",
+      "terraform-lesson-remote-backend-locking-access-control",
+      "terraform-lesson-state-decomposition-independent-boundaries",
+    ]);
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-cicd-plan-approval-environment-promotion")).toBe(
+      "/learn/terraform-mastery/enterprise-architecture/cicd-plan-approval-environment-promotion",
     );
   });
 });
