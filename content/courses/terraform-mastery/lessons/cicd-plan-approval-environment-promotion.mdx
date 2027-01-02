@@ -1,0 +1,244 @@
+# Terraform CI/CD Architecture: Plan, Approval, Apply and Environment Promotion
+
+## Why infrastructure delivery needs a different pipeline model
+
+A Terraform pipeline is not merely a shell script that runs `terraform apply -auto-approve`. It is a controlled state transition system. It accepts a versioned configuration, resolves a toolchain and provider set, reads a particular state snapshot, computes a proposed transition, obtains authorization for that exact transition, and then attempts to execute it against a remote system.
+
+The central safety property is:
+
+> The configuration, state, identity, environment and reviewed plan used at apply time must be the same ones whose change was authorized.
+
+A pipeline that approves a pull request but applies a newly generated, unreviewed plan has not preserved that property. A pipeline that reuses a development plan in production is even worse: the plan was calculated against a different state, provider identity, account and set of variables.
+
+This lesson treats CI/CD as a trust and consistency architecture. It covers pull-request validation, speculative plans, saved plans, protected apply, environment promotion, concurrency, workload identity, artifact integrity, recovery and alternatives.
+
+## 1. The lifecycle and its trust boundaries
+
+A mature delivery path usually has distinct phases:
+
+1. **Source validation:** formatting, static checks, module tests and policy checks run against a proposed change.
+2. **Dependency resolution:** the pipeline selects the Terraform CLI, providers and modules. Provider selections should be reproducible through committed lock-file data; remote module sources need an explicit release or immutable reference policy.
+3. **Initialization:** Terraform configures the backend and installs the selected providers. Backend access and provider access are separate authorization paths.
+4. **Speculative plan:** a pull-request job may calculate a plan for review, but it must not receive production apply permissions.
+5. **Authoritative plan:** after merge, a protected environment job calculates a plan against that environment's current state and inputs.
+6. **Approval:** a reviewer authorizes the exact plan artifact and its metadata, not merely the branch name or a generic deployment request.
+7. **Apply:** a protected job applies the saved plan with the same configuration revision, workspace/backend, Terraform version and compatible provider selections.
+8. **Post-apply evidence:** the pipeline records the commit, environment, plan digest, actor, run URL, result and any partial-failure information.
+
+These phases may be implemented in one workflow or multiple reusable workflows. The separation of trust is more important than the number of YAML files.
+
+A pull-request plan is speculative. It can become stale as soon as another deployment changes state, a data source changes, a remote object drifts or a provider/API response changes. Therefore, a plan generated several hours earlier is not automatically a valid production change merely because the source commit has not changed.
+
+## 2. Plan files are executable change artifacts
+
+A saved plan created with `terraform plan -out=tfplan` is not a harmless text report. It contains the planned operations and can include sensitive values. Treat it as a sensitive deployment artifact.
+
+A safe plan/apply chain records at least:
+
+- Source commit SHA and repository.
+- Terraform CLI version.
+- Provider lock-file digest.
+- Backend and workspace/environment identity, without exposing credentials.
+- Input-variable source and non-secret configuration revision.
+- Plan file digest.
+- Workflow run and artifact identifiers.
+- Creation time and expiry policy.
+- Approver identity and approval record.
+
+The apply job should verify that the downloaded artifact is the one that was reviewed. It should not silently regenerate a different plan after approval and then apply that new plan. If the plan is stale or invalid, stop and require a new plan and approval.
+
+An artifact digest proves byte identity, not safety. It does not prove that the plan was produced by a trusted workflow, that its source was reviewed, or that its target environment was correct. Provenance and authorization remain necessary.
+
+Never publish raw plan files in public build artifacts, issue comments or untrusted logs. Restrict artifact access, use short retention where appropriate, avoid broad download permissions and consider the risk of forks and untrusted pull requests.
+
+## 3. Why approval must bind to the plan
+
+There are at least three different approvals that teams often confuse:
+
+- **Source approval:** a reviewer approves a code change.
+- **Environment authorization:** an environment protection rule permits a deployment job to proceed.
+- **Plan approval:** a reviewer accepts the actual infrastructure actions proposed against current state.
+
+Source approval does not guarantee the plan is safe. A harmless-looking variable or module change can produce replacement or deletion. Environment approval does not automatically show the reviewer what Terraform intends to do.
+
+A strong process presents a sanitized plan summary, replacement/deletion counts, policy findings, target environment, source commit and plan digest. The reviewer must be able to connect that summary to the exact saved plan that the apply job consumes.
+
+Sanitization must not become a false security claim. Redacting values from a rendered summary does not make the original binary plan safe to disclose.
+
+## 4. Environment promotion is not plan promotion
+
+Promote a reviewed source revision and release metadata through environments, but generate a separate plan for each environment.
+
+For example:
+
+- Dev uses the dev backend, dev state, dev subscription and dev deployment identity.
+- UAT uses its own backend key or state boundary, UAT subscription and UAT identity.
+- Production uses its own backend, production state, production subscription and production identity.
+
+The same Git commit may be promoted to all three environments. The plan should not be copied from dev to UAT or production. Each environment has different state, data sources, provider context, policy inputs and potentially different variable values. A saved plan is bound to the context in which it was produced.
+
+A promotion record should identify the source revision and module versions, while each environment retains its own plan and approval evidence. This is how teams get reproducible source promotion without pretending that environment-specific infrastructure diffs are identical.
+
+## 5. GitHub Actions architecture
+
+A common design uses:
+
+- Pull-request workflow for fmt, validate, lint, tests, policy and speculative plan.
+- Main-branch workflow for release validation and deployment eligibility.
+- Reusable plan workflow parameterized by an allow-listed environment.
+- Protected apply workflow tied to GitHub Environments.
+- Separate cloud identities for dev, UAT and production.
+- Concurrency groups scoped to the actual state boundary.
+- Artifact upload/download with restricted access and bounded retention.
+
+Illustrative structure:
+
+```yaml
+name: terraform-plan
+on:
+  pull_request:
+    paths:
+      - "infra/**"
+      - ".github/workflows/terraform-*.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+      - run: terraform -chdir=infra/dev fmt -check -recursive
+      - run: terraform -chdir=infra/dev init -backend=false
+      - run: terraform -chdir=infra/dev validate
+```
+
+This is a validation illustration, not a complete production workflow. A production workflow should pin third-party actions to reviewed immutable commit SHAs, define a deliberate runner and network model, and use separate workflows or jobs for speculative plan and protected apply. Do not give a pull-request job `id-token: write` plus production federation merely to make a plan convenient.
+
+A production apply job might request `id-token: write` only in the protected job that needs cloud access. The cloud federation trust should constrain repository, branch or GitHub Environment subject claims. A production identity should not be available to arbitrary pull-request code.
+
+## 6. OIDC, workload identity and least privilege
+
+Long-lived cloud credentials in repository secrets create rotation, exposure and audit problems. Workload identity federation allows the CI platform to obtain short-lived cloud credentials based on a signed workload identity token.
+
+The trust chain is:
+
+1. GitHub Actions job requests an OIDC token.
+2. The token identifies repository, workflow/ref or environment claims.
+3. The cloud identity provider validates issuer, audience and subject conditions.
+4. The federated identity obtains a short-lived token.
+5. Terraform backend and provider clients use the appropriate authorization.
+
+Do not assume one cloud identity is required for both state access and resource management. The backend may need data-plane access to a state container, while the provider needs narrowly scoped resource permissions. Where the platform and backend support it, separate these roles and identities.
+
+A workflow condition such as `if: github.ref == 'refs/heads/main'` is not a substitute for cloud-side federation conditions and protected environment rules. Defense must exist at multiple layers.
+
+## 7. Concurrency and state locking
+
+Two workflows can race even when both plans were individually valid. Terraform backend locking protects state operations only when the backend supports locking and all writers use the same lock domain. A GitHub Actions concurrency group can reduce duplicate jobs, but it is not a replacement for backend locking.
+
+Scope concurrency to the state boundary, for example one group per environment and root. Avoid one global lock for unrelated states because that serializes independent deployments. Avoid per-branch concurrency for production if multiple branches can target the same state.
+
+Understand the distinction:
+
+- GitHub concurrency controls workflow scheduling.
+- Terraform backend locking coordinates state operations.
+- Cloud API concurrency and external automation may still cause conflicts.
+- A plan can be stale even when no Terraform lock is currently held.
+
+Do not force-unlock merely because a workflow timed out. Confirm the lock owner and whether the original operation is still active. A force-unlock can allow concurrent writers and corrupt operational assumptions.
+
+## 8. Failure modes and recovery
+
+A pipeline can fail before apply, during apply or after the cloud operation but before Terraform records a complete result.
+
+Examples:
+
+- Provider API succeeds but the runner loses network connectivity before state persistence.
+- Apply creates some resources, then a later resource fails.
+- Approval expires and the saved plan becomes stale.
+- State lock remains after runner termination.
+- Artifact is missing, expired or has a digest mismatch.
+- Identity federation succeeds for the backend but fails for the provider.
+- A second pipeline changes state after the plan was generated.
+- A provider upgrade changes planning behavior.
+
+Do not automatically rerun apply with a newly generated plan after a partial failure. First inspect the current state, remote objects and provider diagnostics. Reconcile using a fresh plan. Terraform is declarative, but remote API operations are not a distributed transaction with guaranteed rollback.
+
+Rollback is not always safe. Reverting source can itself propose destructive changes. Forward recovery is often safer: repair the configuration and converge actual infrastructure toward the intended state.
+
+## 9. Policy and quality gates
+
+Quality gates should be layered and have explicit failure semantics:
+
+- `terraform fmt -check` for canonical formatting.
+- `terraform validate` for configuration validity after initialization.
+- TFLint for provider and Terraform-specific lint rules.
+- Checkov or Trivy configuration scanning for selected security controls.
+- Native Terraform tests and provider/module tests for behavior.
+- Policy as Code for organization-specific invariants.
+- Plan analysis for destructive actions, public exposure, encryption and identity scope.
+- Manual approval for risk classes that cannot be safely automated.
+
+A policy engine cannot prove every operational property. A plan-time policy may not know a value that remains unknown until apply. Define how unknown, missing and null values are handled. Fail closed for critical controls, or require an explicit review path with evidence.
+
+Do not add every scanner merely to decorate a pipeline. Duplicate checks increase runtime and noise. Select controls based on threat model, ownership and demonstrated detection value.
+
+## 10. Alternatives and when not to use this pattern
+
+A custom GitHub Actions pipeline is not always the right control plane.
+
+Consider HCP Terraform or Terraform Enterprise when remote execution, centralized policy, workspace governance, run history and team permissions are valuable enough to justify the platform. Consider a platform orchestrator when many teams need a standardized self-service interface and policy enforcement.
+
+Do not build a large reusable workflow framework for two roots and one team. Start with a small, explicit pipeline. Do not use one monolithic workflow with broad production credentials for every environment. Do not use saved-plan promotion across environments. Do not make every pull request wait for a full production-like apply when a speculative plan and static gates provide adequate feedback.
+
+## 11. Production design review
+
+For an enterprise Azure platform with dev, UAT and production subscriptions, a defensible design has:
+
+- Independent backend/state boundaries.
+- Separate environment identities and federated subjects.
+- Backend data-plane roles separated from resource-management roles where feasible.
+- Pull-request validation with no production credentials.
+- Environment-specific plan generation.
+- Protected GitHub Environments and required reviewers for production.
+- Exact plan artifact identity and provenance.
+- State-scoped concurrency plus backend locking.
+- Explicit expiry and re-plan rules.
+- Auditable apply evidence and recovery runbooks.
+
+The design must also explain who can change federation trust, who can approve production, who can download plan artifacts, and who can access state. These are different privileges.
+
+## 12. Exercises and adversarial review
+
+1. Draw the trust chain from a pull request to a production Azure resource. Mark every identity, token, permission boundary and artifact.
+2. Explain why a saved dev plan must not be applied to production, even when the source commit is identical.
+3. A reviewer approves a plan, then another deployment changes the state. Define the stale-plan response and explain why silently regenerating the plan violates approval binding.
+4. Design concurrency groups for independent network, application and shared-platform states. Explain where backend locks remain necessary.
+5. A workflow has `id-token: write` at workflow scope and a cloud trust rule accepts every branch in the repository. Identify the attack path and propose narrower conditions.
+6. A provider API creates a resource but the runner crashes before state persistence. Write the investigation sequence before any retry.
+7. A policy scanner returns an unknown encryption value. Define whether the pipeline blocks, warns or requires an exception, and justify the decision.
+8. Red-team a workflow that uploads `tfplan` as a public artifact and posts a complete `terraform show` output into a pull-request comment.
+
+### Adversarial review checklist
+
+- Can untrusted pull-request code obtain production credentials?
+- Can a dev identity read or mutate production state?
+- Does approval identify the exact plan digest?
+- Can the apply job silently create a different plan?
+- Can two workflows target the same state concurrently?
+- Is backend locking actually enabled and understood?
+- Can a plan artifact expose secrets?
+- What happens when an apply partially succeeds?
+- What evidence proves which commit and identity changed the environment?
+- Are action dependencies and workflow permissions pinned and reviewed?
+
+## Key takeaways
+
+A safe Terraform pipeline is an authorization and consistency system around state transitions. Source review, environment approval and plan approval are distinct. Plans are environment-specific sensitive artifacts. OIDC reduces long-lived credentials but does not replace least privilege. Workflow concurrency complements, but does not replace, backend locking. Partial apply requires reconciliation, not blind retry.
+
+No performance claim should be made from workflow duration alone. Establish a baseline, hold runner, provider, state, network and workload conditions comparable, repeat measurements, and report distributions. If those controls are absent, report observations rather than an improvement claim.
