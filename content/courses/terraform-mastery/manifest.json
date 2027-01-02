@@ -1168,7 +1168,7 @@
       "title": "Multi-Cloud Terraform Architecture: Provider Boundaries, Contracts and Failure Domains",
       "summary": "Design multi-provider Terraform systems with explicit aliases, cloud-specific identities, state ownership, module contracts and partial-failure recovery; decide when multi-cloud is justified.",
       "sequence": 6,
-      "difficulty": "Expert",
+      "difficulty": "Advanced",
       "estimatedMinutes": 150,
       "conceptIds": [
         "multi-cloud-architecture",
