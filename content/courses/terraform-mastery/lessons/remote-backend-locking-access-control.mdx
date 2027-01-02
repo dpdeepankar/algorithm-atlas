@@ -1,0 +1,117 @@
+# Remote Backend Architecture, Locking and Access Control
+
+## Why a backend is a security and concurrency system
+
+Terraform state is the durable record that connects configuration addresses to remote object identities. A backend decides where that record lives and, depending on the backend, how it is locked, versioned, accessed and recovered. Moving state from a local file to remote storage changes the failure model: network availability, identity, authorization, storage durability, locking and operator recovery now participate in every state operation.
+
+A remote backend is not automatically safer. It centralizes a sensitive artifact and can make a broad CI identity more powerful. Treat backend design as a control-plane design problem, not a storage checkbox.
+
+## Terraform backend mechanics
+
+Backend configuration is evaluated during `terraform init`, before ordinary resource planning. Backend blocks are deliberately restricted: they cannot use normal input variables, locals or data sources because Terraform needs to establish the state location before evaluating the configuration that may itself depend on state.
+
+Use partial backend configuration for environment-specific values. Keep non-secret coordinates in a checked-in backend configuration file where appropriate, and supply credentials through the runtime identity environment. Do not put access keys, client secrets or SAS tokens in source, command history, plan artifacts or backend config files. Terraform may persist backend configuration metadata locally under the working directory, so treat the initialized working directory as sensitive.
+
+A backend migration changes where Terraform reads and writes the state snapshot. It does not migrate the managed cloud resources. `terraform init -migrate-state` should be treated as a controlled data migration: freeze writers, back up state, verify destination permissions and identity, migrate, inspect lineage/serial and run a plan before allowing applies.
+
+## Azure Blob backend: storage and lease model
+
+The AzureRM backend stores the state blob in Azure Blob Storage. The backend uses a blob lease to coordinate state locking. A lease is a storage-side concurrency primitive associated with the blob; it is not a cloud-resource deployment lock and it does not serialize two different state keys. Two roots with different keys can apply concurrently even when they affect related Azure resources.
+
+Separate the permissions needed to access the backend from permissions needed by the AzureRM provider to manage resources. A workload identity might need data-plane access to a specific state container and a distinct, narrowly scoped role on the target subscription. Do not assume subscription Contributor grants the required blob data-plane access, or that storage data access grants resource-management rights.
+
+Prefer Microsoft Entra authentication and GitHub Actions OIDC federation over long-lived storage keys or client secrets. Validate the federated credential subject, issuer and audience, repository/environment restrictions, workflow permissions and role assignments. A wildcard subject or a credential reusable by every branch can turn a deployment workflow into a cross-environment state reader.
+
+## Initialization and configuration example
+
+A root module can declare the backend type without embedding environment-specific credentials:
+
+```hcl
+terraform {
+  required_version = "~> 1.17.0"
+
+  backend "azurerm" {}
+}
+```
+
+A non-secret backend configuration file can provide the location:
+
+```hcl
+resource_group_name  = "rg-tfstate-prod"
+storage_account_name = "sttfstateprod001"
+container_name       = "tfstate"
+key                  = "platform/network/prod.tfstate"
+use_azuread_auth     = true
+```
+
+Initialize with a protected runtime identity:
+
+```bash
+terraform init -backend-config=backend.prod.hcl
+```
+
+The example is a configuration shape, not a complete deployment recipe. Confirm the backend arguments and authentication support against the pinned Terraform version and official AzureRM backend documentation before production use. Do not pass secrets as command-line arguments. Keep backend keys stable and unique per independently owned root/environment.
+
+## Locking, contention and recovery
+
+A lock protects a state operation from concurrent state writers in the same lock domain. It does not prove that the lock holder is healthy, that a pipeline is approved, or that remote infrastructure is unchanged. A long-running apply can legitimately hold a lock while waiting on provider APIs.
+
+When a lock appears stale:
+1. Capture the exact backend, container, key, lock ID and diagnostic message.
+2. Identify the workflow run, actor and operation that acquired it.
+3. Check whether the run is still active, queued, cancelled or lost.
+4. Confirm no process can still write using the same state identity.
+5. Preserve logs and state/blob version evidence.
+6. Follow an approved recovery procedure; force-unlock only after proving the lock is abandoned and coordinating with all writers.
+7. Run a fresh plan and reconcile remote reality before resuming normal deployment.
+
+Never use force-unlock as a timeout workaround. A mistaken unlock can permit two writers to race and corrupt the state history or cause conflicting infrastructure operations.
+
+## Storage security and recoverability
+
+Protect the storage account with private networking where feasible, trusted ingress, TLS, encryption at rest, diagnostic logs and narrowly scoped data-plane roles. Enable blob versioning and soft delete according to an explicit recovery objective, and test restoration. Versioning is not a substitute for an application-consistent backup: a state version may represent an intermediate or partial apply.
+
+State and plan files can contain secrets even when values are marked sensitive in Terraform output. Sensitive controls primarily affect display; they do not guarantee that values are absent from state. Restrict artifact access, retention and logs. Never upload raw state or saved plans to broadly readable CI artifacts.
+
+Recovery must coordinate the state snapshot with actual infrastructure. Restoring an older state version can make Terraform believe resources are absent or have old attributes even though the remote objects continued changing. After restore, freeze applies, inspect the selected version and lineage, refresh/plan carefully, and reconcile bindings. Do not blindly apply a plan generated before the recovery event.
+
+## Alternatives and trade-offs
+
+Local state can be appropriate for isolated learning or disposable experiments, but not for shared production collaboration without a separate, deliberate state-management system. HCP Terraform or Terraform Enterprise can provide managed execution, policy and collaboration controls, but introduces service dependency, cost and organizational operating-model decisions. Other remote backends have different locking, consistency and recovery semantics; do not transfer Azure Blob assumptions to S3, GCS or a generic HTTP backend.
+
+Do not create one storage account per state by default. Separate accounts when administrative, network, key-management, residency or recovery boundaries require them. Containers and blob keys can be sufficient for some ownership models if RBAC and operational controls enforce the intended boundary.
+
+## Performance and reliability measurement
+
+Do not claim remote state is faster or slower without a controlled baseline. Measure initialization latency separately from plan/apply, backend request latency, lock wait, retry count, state size, versioning overhead and failure rate. Keep Terraform/provider versions, runner region, storage region, network path, fixture and concurrency constant. Repeat trials and report median and p95 with raw observations. Separate queue time from execution time. A backend migration benchmark must also verify correctness and recovery, not only elapsed time.
+
+## Failure modes and anti-patterns
+
+- Storage account keys committed to the repository or exposed in workflow logs.
+- One federated identity allowed to read every environment's state.
+- Treating provider subscription permissions as backend data-plane permissions.
+- Force-unlocking without proving the holder is dead.
+- Restoring an old state snapshot without reconciling remote infrastructure.
+- Reusing one backend key for unrelated roots.
+- Assuming blob versioning makes every restore safe.
+- Running backend migration while another pipeline can apply.
+- Using workspace names as a substitute for authorization boundaries.
+
+## Exercises
+
+1. Trace what `terraform init` must know before it can load remote state. Explain why ordinary variables and data sources cannot configure the backend.
+2. Design separate backend and provider role assignments for a production workload. Identify the minimum storage data-plane and subscription permissions.
+3. Review an OIDC trust rule that accepts every branch in a repository. Write a narrower subject policy for a protected production environment and list the assumptions that must be verified.
+4. Construct a lock investigation timeline for an apply that stopped emitting logs but may still be running. Define the evidence required before force-unlock.
+5. Design a blob versioning, soft-delete and recovery test. Explain why restoring state alone may not restore infrastructure consistency.
+6. Rehearse backend migration between disposable keys, including freeze, backup, migration, lineage/serial verification and post-migration plan.
+7. Define a benchmark comparing backend configurations. Specify baseline, controlled variables, repeated trials and p50/p95 metrics without inventing results.
+8. Red-team a design where every PR environment uses the same storage account key and can read all state blobs.
+
+## Adversarial review
+
+Reject any proposal that stores a storage account key in GitHub repository secrets shared across all environments when OIDC with environment-scoped federation is available. Also reject a runbook that says “force-unlock after 15 minutes” without proving the original process cannot still write. A time threshold is not evidence of abandonment.
+
+## Takeaway
+
+A production backend is a security boundary, concurrency coordinator and recovery dependency. Design identity, data-plane permissions, locking, version retention and restore procedures together. Validate the exact backend behaviour and provider/version combination rather than assuming every remote backend behaves alike.
