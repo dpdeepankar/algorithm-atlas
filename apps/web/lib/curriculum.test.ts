@@ -306,7 +306,7 @@ describe("Terraform Mastery curriculum", () => {
   });
 
   it("publishes Terraform lessons at their canonical course routes", () => {
-    expect(terraformMasteryRegistry.lessons).toHaveLength(32);
+    expect(terraformMasteryRegistry.lessons).toHaveLength(33);
     expect(terraformMasteryRegistry.getLesson("terraform-lesson-unknown-values-deferred-evaluation")?.status).toBe("published");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-unknown-values-deferred-evaluation")).toBe(
       "/learn/terraform-mastery/terraform-internals/unknown-values-deferred-evaluation",
@@ -495,6 +495,18 @@ describe("Terraform Mastery multi-cloud architecture", () => {
     expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-remote-backend-locking-access-control");
     expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-multi-cloud-provider-boundaries-failure-domains")).toBe(
       "/learn/terraform-mastery/enterprise-architecture/multi-cloud-provider-boundaries-failure-domains",
+    );
+  });
+});
+
+describe("Terraform Mastery module release engineering", () => {
+  it("publishes the seventh Level 4 lesson after module and provider boundary foundations", () => {
+    const lesson = terraformMasteryRegistry.getLesson("terraform-lesson-module-release-versioning-compatibility");
+    expect(lesson?.status).toBe("published");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-reusable-module-composition-contracts");
+    expect(lesson?.prerequisiteLessonIds).toContain("terraform-lesson-multi-cloud-provider-boundaries-failure-domains");
+    expect(terraformMasteryRegistry.getLessonRoute("terraform-lesson-module-release-versioning-compatibility")).toBe(
+      "/learn/terraform-mastery/enterprise-architecture/module-release-versioning-compatibility",
     );
   });
 });
