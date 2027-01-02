@@ -1,0 +1,194 @@
+# Terraform Platform Engineering: Self-Service Provisioning and Golden Paths
+
+## Why a platform is more than a module catalogue
+
+A Terraform platform is a product that lets application teams request infrastructure safely without becoming backend administrators or learning every provider detail. The platform must turn an intent into a governed deployment while preserving clear ownership, least privilege, auditability and recovery.
+
+A repository containing reusable modules is not yet a platform. A wrapper around `terraform apply` is not yet a platform either. A platform needs a stable request contract, a catalogue of supported capabilities, validation, an execution control plane, environment-aware authorization, observable lifecycle state and a support model.
+
+The design objective is not maximum abstraction. It is to reduce repeated cognitive and operational work while keeping dangerous decisions visible and centrally governed.
+
+## 1. Separate the control plane from the execution plane
+
+The **control plane** accepts requests, validates contracts, selects an approved capability/version, resolves policy and records desired deployment state. The **execution plane** runs Terraform with a narrowly scoped identity against a specific root and backend.
+
+A minimal lifecycle is:
+
+1. A team submits a typed request with owner, workload, environment, region, sizing tier and data classification.
+2. Schema and semantic validation reject malformed or unsupported combinations before cloud credentials are requested.
+3. Policy evaluates tenancy, allowed regions, quota, naming, network exposure, data classification and cost guardrails.
+4. The platform resolves an immutable module release and a versioned root template.
+5. A deployment record binds request digest, source revision, module versions, environment, state key and policy version.
+6. A trusted runner obtains short-lived identity, initializes the exact root, creates a plan and stores the sensitive artifact in a protected location.
+7. Approval rules are applied according to risk and environment; production changes require explicit authorization.
+8. Apply executes the reviewed saved plan. Outputs are published through a narrow service contract.
+9. The platform records result, drift status, resource ownership, audit evidence and any recovery action.
+
+Do not let the API service itself hold broad cloud credentials or execute arbitrary Terraform from user-supplied paths. The API should enqueue a validated deployment request; isolated runners should execute allow-listed roots using ephemeral workspaces and scoped identities.
+
+## 2. Design the request contract as a product API
+
+A request should express business intent, not expose every provider argument. Example:
+
+```json
+{
+  "apiVersion": "platform.example/v1",
+  "kind": "ContainerApp",
+  "metadata": {
+    "name": "orders-api",
+    "owner": "team-orders",
+    "environment": "uat"
+  },
+  "spec": {
+    "region": "centralindia",
+    "tier": "standard",
+    "ingress": "internal",
+    "identity": "workload",
+    "dataClass": "confidential"
+  }
+}
+```
+
+This is illustrative contract data, not a deployable Azure manifest. The platform maps supported fields to a versioned Terraform module interface.
+
+Contract design rules:
+
+- Version the API independently from module versions. API compatibility and infrastructure implementation compatibility are different concerns.
+- Define required, optional and defaulted fields explicitly. Defaults must be safe and documented.
+- Reject unknown enum values and invalid combinations. For example, public ingress may be forbidden for a confidential workload.
+- Require an accountable owner and cost centre where governance needs them.
+- Avoid arbitrary Terraform snippets, arbitrary provider blocks, user-controlled backend keys and free-form command arguments.
+- Return stable resource identifiers and service endpoints, not credentials or entire state objects.
+- Define deprecation windows, migration behaviour and compatibility tests for consumers.
+
+A contract that mirrors every provider field is not a useful abstraction. It exports provider churn to every application team and creates a sprawling support surface.
+
+## 3. Golden paths and module catalogues
+
+A golden path is a supported route for a common workload, with secure defaults and documented escape hatches. Examples include an internal Container App, a private storage capability or a standard application identity binding.
+
+Each catalogue entry should define:
+
+- Capability name and contract API versions.
+- Immutable module release and source digest.
+- Supported Terraform CLI and provider ranges.
+- Supported regions, tiers and environment classes.
+- Security posture and policy bundle version.
+- Ownership, support tier and lifecycle status.
+- Required outputs and operational SLOs.
+- Upgrade, deprecation and rollback/forward-recovery guidance.
+
+Use a small number of opinionated capabilities rather than one universal mega-module. A module should own a coherent capability and expose a narrow interface. Composition belongs in a root or platform workflow where state, provider and environment boundaries are explicit.
+
+Pin released modules to immutable tags or commit references according to the registry/source trust model. A mutable branch reference is not a release. Verify provenance and test consumer compatibility before promoting a new catalogue version.
+
+## 4. Tenancy, state and identity are the real isolation boundaries
+
+A tenant identifier in a request does not isolate infrastructure. Nor does a directory per team.
+
+For each deployment, resolve an allow-listed mapping from tenant and environment to:
+- A specific root configuration.
+- A backend account/container/key or equivalent state boundary.
+- A workload identity with only the required state and resource permissions.
+- An approved subscription and provider configuration.
+- A policy bundle and approval class.
+
+Never accept the backend key or subscription ID as unrestricted user input. Derive them from trusted platform configuration and verify the selected subscription before planning.
+
+Separate state according to lifecycle, ownership, failure domain and authorization. A state per application/environment can be appropriate when teams deploy independently; it can be wasteful when tiny resources have inseparable lifecycle. Avoid both one global state and one state per resource.
+
+State access and cloud resource access are distinct. The runner may need permission to read and lock state but only a narrower role to change resources. Test denied access across tenants and environments. A successful deployment test does not prove isolation.
+
+## 5. Execution orchestration and concurrency
+
+The platform should persist deployment states such as `Queued`, `Validating`, `Planning`, `AwaitingApproval`, `Applying`, `Succeeded`, `Failed` and `NeedsReconciliation`. Transitions must be explicit and idempotent.
+
+Use a durable queue or workflow engine when jobs must survive process restarts, support retries, wait for approvals or coordinate multiple steps. A simple synchronous HTTP request is unsuitable for long-running cloud operations. But do not introduce Kafka or a fleet of microservices merely because the word platform appears in a design document. Begin with the smallest durable orchestration mechanism that meets demonstrated throughput and recovery needs.
+
+Concurrency must be scoped to the actual state boundary. Two applies to the same state must serialize even if they originate from different teams or workflows. Independent states should be able to progress concurrently. Backend locking remains the final coordination mechanism; an application-level queue is not a replacement for it.
+
+Retries require classification. Retrying a transient API read may be safe; retrying an apply blindly after a timeout can repeat an operation whose remote outcome is unknown. Reconcile state and remote objects before resubmitting. Preserve run identifiers and idempotency keys so duplicate requests do not create duplicate deployments.
+
+## 6. Policy and governance layers
+
+Use layered controls:
+- Contract validation for shape and allowed values.
+- Module-level validation and preconditions for local invariants.
+- Plan policy for resource-level and change-level constraints.
+- Cloud-native policy and RBAC as independent enforcement.
+- Approval for high-risk or production changes.
+- Post-deployment checks for actual configuration and service health.
+
+Policy should be explainable and versioned. Record which policy version evaluated a request and plan. Fail closed for missing mandatory policy evaluation, but provide actionable diagnostics. A policy exception needs owner, rationale, expiry and audit record; never silently bypass policy because a team is blocked.
+
+Do not rely on policy alone to secure the platform. A compromised runner with broad credentials can bypass the request path. Scope identity, protect workflow definitions, pin actions, isolate untrusted pull requests and protect plan artifacts.
+
+## 7. Observability and service ownership
+
+Track request acceptance, queue delay, validation failures, plan duration, approval wait, apply duration, provider/API errors, throttling, lock contention, failed deployments and reconciliation backlog.
+
+Useful service indicators include:
+- Percentage of accepted requests reaching a terminal state within the published target.
+- Deployment success rate, segmented by capability and environment.
+- Time from accepted request to usable output.
+- Recovery time for failed or ambiguous applies.
+- Percentage of deployments with complete provenance and policy evidence.
+
+Define SLOs only after measuring a representative baseline. Separate platform processing time from provider API latency and human approval wait. Do not publish a single end-to-end latency number that hides those components.
+
+Every deployment record should link request, source revision, module versions, runner image/toolchain, policy result, plan digest, approver, state boundary and final outcome. Do not log secrets, raw state or unrestricted plan contents.
+
+## 8. Alternatives and when not to build a platform
+
+A module registry plus documented pull-request workflow may be enough for a small engineering organization. A self-service API becomes justified when repeated requests, inconsistent implementation, queueing, audit needs or team cognitive load create measurable operational cost.
+
+Compare:
+- Direct module consumption: simplest and transparent, but requires teams to own Terraform workflows.
+- Template repository: low platform complexity, but templates drift and upgrades are decentralized.
+- Pull-request automation: reviewable and Git-native, but may be slow for frequent requests.
+- Central orchestration service: consistent policy and UX, but creates a critical service and operational ownership burden.
+- Managed Terraform execution service: reduces custom orchestration, but introduces product, cost, integration and control-plane trade-offs.
+
+Do not build a custom platform to hide Terraform from teams if the result is an opaque system only one central team can debug. Preserve an escape hatch for advanced cases, with explicit risk acceptance and support boundaries.
+
+## 9. Adversarial review
+
+Assume a malicious or compromised tenant submits a request targeting production, requests a public endpoint, attempts path traversal to a different root, reuses another tenant's deployment ID, floods the queue, changes a module reference after approval or triggers two applies against the same state.
+
+For each case, identify the rejecting layer and evidence:
+- Contract allow-list and canonicalization.
+- Tenant-to-root mapping controlled by the platform.
+- Policy denial with a recorded reason.
+- Idempotency and authorization checks on every status/output request.
+- Per-tenant quotas and queue backpressure.
+- Immutable module references and plan digest verification.
+- State-scoped serialization plus backend locking.
+- Short-lived workload identity with environment-scoped permissions.
+
+If the only answer is “the UI will not show that option,” the control does not exist.
+
+## Independent exercises
+
+1. Define a request contract for an internal Container App. Identify fields that must never be caller-controlled.
+2. Draw control-plane and execution-plane trust boundaries, including backend and provider identities.
+3. Design a tenant/environment mapping table and explain how a runner proves it selected the expected subscription and state key.
+4. Propose a module catalogue entry with immutable version, support window and compatibility metadata.
+5. Design an idempotency key and state machine for a request whose runner times out during apply.
+6. Show how two teams targeting the same state are serialized while unrelated states run concurrently.
+7. Write policy decisions for public ingress, region allow-list, missing owner and confidential data.
+8. Define deployment SLOs that separate queue, plan, approval and apply time.
+9. Compare a template repository with a central orchestration service for a 5-team and a 50-team organization.
+10. Threat-model path traversal, cross-tenant output access and untrusted pull-request execution.
+
+## Worked answer checks
+
+- Request fields express intent; platform-owned configuration determines root, backend, identity and subscription.
+- A deployment identity must not be able to read another tenant's state, even if a request contains that tenant's name.
+- A timeout after apply begins is an ambiguous outcome, not an automatic retry signal.
+- State locking serializes writes to one state; it does not protect unrelated cloud resources managed outside that state.
+- Policy decisions must be versioned and attached to the exact plan context.
+- A golden path is useful only when its defaults are safer and its lifecycle is supported.
+
+## Takeaway
+
+Self-service is a controlled delegation of infrastructure operations, not a delegation of unrestricted Terraform execution. The platform earns trust by making the safe path easy while keeping state, identity, policy, provenance and recovery enforceable outside the user interface.
