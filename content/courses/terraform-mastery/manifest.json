@@ -1097,6 +1097,38 @@
       ],
       "contentPath": "courses/terraform-mastery/lessons/state-decomposition-independent-boundaries.mdx",
       "status": "published"
+    },
+    {
+      "id": "terraform-lesson-remote-backend-locking-access-control",
+      "courseId": "terraform-mastery",
+      "domainId": "terraform-domain-04",
+      "moduleId": "terraform-module-04",
+      "slug": "remote-backend-locking-access-control",
+      "title": "Remote Backend Architecture, Locking and Access Control",
+      "summary": "Design remote state storage as a security, concurrency and recovery system; understand backend initialization, Azure Blob leases, OIDC, data-plane RBAC, migration and evidence-based recovery.",
+      "sequence": 4,
+      "difficulty": "Advanced",
+      "estimatedMinutes": 120,
+      "conceptIds": [
+        "remote-backends",
+        "backend-initialization",
+        "partial-backend-configuration",
+        "azure-blob-backend",
+        "blob-lease-locking",
+        "backend-rbac",
+        "oidc-federation",
+        "state-versioning",
+        "backend-migration",
+        "state-recovery",
+        "backend-benchmarking"
+      ],
+      "prerequisiteLessonIds": [
+        "terraform-lesson-state-decomposition-independent-boundaries",
+        "terraform-lesson-state-internals-serialization-lineage-serial",
+        "terraform-lesson-reusable-module-composition-contracts"
+      ],
+      "contentPath": "courses/terraform-mastery/lessons/remote-backend-locking-access-control.mdx",
+      "status": "published"
     }
   ]
 }
